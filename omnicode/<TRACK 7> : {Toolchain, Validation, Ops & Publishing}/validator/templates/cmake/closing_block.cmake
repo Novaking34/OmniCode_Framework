@@ -54,6 +54,9 @@ endif()                                                                         
 # || | DOC: HOW  - Publishes `OMNI_TEMPLATE_T4_*` variables mapped 1:1 to `Closing <-- Audit <-- Body` reverse walk.    | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions (OMNI_TEMPLATE_T4_*) ]--------------------------------------------- | || [C.2.1] EXITS   ||
 # || | - - [ Group C.2.1.a: Quad-State Orchestrator Exit Labels ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+# DOC: Safe-stop T4 orchestrator exit descriptions bound to Block 4 DAR_MAP coordinates.                              # | || [C.2.1] DOC_EX1 ||
+#   Invariants: Single HALT recovers via 0:AWAIT; Double HALT locks configure closed.                                 # | || [C.2.1] DOC_EX2 ||
+#   DAR: -1 -> [E-LANG-0501/0502 | Rollback]; NULL -> [E-LANG-0504 | Halt].                                           # | || [C.2.1] DOC_EX3 ||
 set(OMNI_TEMPLATE_T4_PROCEED "+1:PROCEED -> 2/2 CTest probes & Audit --> Closing clear")                              # | || [C.2.1] POS_1   ||
 set(OMNI_TEMPLATE_T4_AWAIT "0:AWAIT -> BUILD_TESTING=OFF holds build tree calmly on standby")                         # | || [C.2.1] POS_2   ||
 set(OMNI_TEMPLATE_T4_ROLLBACK "-1:ROLLBACK -> Closing <-- Audit catches CTest/module drift")                          # | || [C.2.1] POS_3   ||

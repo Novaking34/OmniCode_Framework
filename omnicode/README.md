@@ -20,7 +20,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        v0_2_0_uruo_active
 @doc-created:       2026-11-19
-@doc-updated:       2026-12-25
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -30,7 +30,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-chapter:    root
 @doc-role:       Living Storefront Twin of omnicode/README.adoc Mapping Tracks 0..7 & Tooling
 @doc-audience:   Everyday Builders, Intermediate Developers & Systems Architects / CPI-SI Agents
-@doc-maturity:   Track 0 Wave D (103 Hdrs), Track 3 Scripture, Track 7 (18 Auditors, 108 Tpls)
+@doc-maturity:   Track 0 Wave D (103 Hdrs), Track 3 Scripture, Track 7 (23 Auditors, 131 Tpls)
 @doc-seams:      in: README.adoc, Makefile, .cargo/, cmake/, .agents/ | out: Track 0..7 + docs/
 @doc-invariants: <=100 cols; zero side walls; exact 100-col beams; 7-bit ASCII; Unix LF; V2 seal
 -->
@@ -51,7 +51,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 <!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
 <!--
 @purpose-layman:       Welcomes builders into the clean-room 8-Track trunk without a jargon wall.
-@purpose-intermediate: Maps 103 headers, 8-Floor CMake, 18 auditors, 108 templates & Go batons.
+@purpose-intermediate: Maps 103 headers, 8-Floor CMake, 23 auditors, 131 templates & Go batons.
 @purpose-expert:       Pins Strangler-Fig laws, Option A 143+1, ALGO-02 V2 seals & T4 gates.
 -->
 <!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
@@ -147,23 +147,24 @@ until this clean tree passes full end-to-end verification and replaces root clea
 
 * **Strangler Fig Trunk (`omnicode/`):** Clean Track `0..7` root growing beside legacy layouts
   until verified graduation replaces them cleanly.
-* **Living Schema (`108/108` Templates):** `v0.2.0-dev` templates tagged `[MIN/REQ]`, `[STD]`,
-  and `[OPT/EXT]` across `11` families with `-1:OUTDATED` (`errors=0`) honesty for legacy files.
-* **Earned Verification Baton (`baton.go`):** Content-hashed Track 7 Go conductor token skipping
-  unchanged green stages in `O(1)` while re-running any modified seam.
+* **Living Schema (`131/131` Templates):** `v0.2.0-dev` templates tagged `[MIN/REQ]`, `[STD]`,
+  and `[OPT/EXT]` across `16` families with `-1:OUTDATED` (`errors=0`) honesty for legacy files.
+* **Earned Verification Baton (`baton.go`):** Content-hashed Track 7 Go conductor token with
+  downward-DAG per-domain slice batons skipping unchanged green stages in `O(1)`.
 <!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
 <!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
 
 ### 1.2 Verified Clean-Room Bounds (`v0.2.0-dev`)
 
-- [x] Track 0 Wave D closed (`103/103` headers, `0` stubs, `88` Stage-5 files, `117` CTest probes).
-- [x] Track 7 minimal-root `omnicheck` Rungs `0..5` (`0x003F`) sealed at Option A `+1:STANDARD`
-  (`{core.rs, lib.rs, main.rs}` + `8` folders, Mode A/B `scripture/`, `18` auditors, `14` rule
-  files, `108/108` living templates, `20` `fmt` profiles, 4-stage Clean Water Filter `0x003E`,
-  `566` Mode A / `560` Mode B Rust + `13` Go tests, staged `validator/omniscaffold/`).
-- [x] V2-sealed root & `omnicode/Makefile` plus `8-Floor CMake House` (`0..7`) verified green.
-- [ ] Rungs `6..12` auditor/CLI uplift, `infra/omni/` planning & Tracks `1, 2, 4, 5, 6` wait at
-  `0:AWAIT`.
+* [x] Track 0 Wave D closed (`103/103` headers, `0` stubs, `88` Stage-5 files, `117` CTest probes).
+* [x] Track 7 minimal-root `omnicheck` Rungs `0..8` + Wings `7A..7C` (`0x07FF`) sealed at Option A
+  `+1:STANDARD` (`{core.rs, lib.rs, main.rs}` + `8` folders, Mode A/B `scripture/`, `23` auditors,
+  `14` rule files, `131/131` living templates across `16` families, `24` `fmt` profiles / `108`
+  embedded, 4-stage Clean Water Filter `0x07FE`, `1,113` Mode A / `1,107` Mode B Rust + `13` Go
+  `-race` tests with downward-DAG slice batons, staged `validator/omniscaffold/`).
+* [x] V2-sealed root & `omnicode/Makefile` plus `8-Floor CMake House` (`0..7`) verified green.
+* [ ] Final-stretch Rungs `9..11` (`cli/`, `lib.rs`, `main.rs`, `omnitool`), `infra/omni/` uplift
+  & Tracks `1, 2, 4, 5, 6` wait at `0:AWAIT`.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
@@ -193,7 +194,7 @@ staged organic skeletons honestly:
 | Build Spine | **Active** | V2 [Makefile][mk-local], [.cargo][cg-toml], [8-Floor CMake][cm-toml] |
 | [Track 0][t0-spec] | **Active** | `103/103` C/ASM hdrs (`0` stubs), `88` schemas, `117` CTest |
 | Track 3 | **Scripture** | Dual `KJV`/`WEB` corpus & `VX02` indexes for `ALGO-02` seals |
-| [Track 7][t7-spec] | **Active** | `18` auditors, `14` rules, `108/108` tpls, `20` fmt, `566+13` |
+| [Track 7][t7-spec] | **Active** | `23` auditors, `14` rules, `131/131` tpls, `24` fmt, `1113+13` |
 | Tracks `1,2,4,5,6` | **Staged** | Organic skeletons awaiting Strangler Fig graduation |
 | `docs/` | **Active** | `5` Volumes -> `13` Books -> `55` Chapters, `archive/` & media |
 | [.agents/][bios-doc] | **Active** | `16` skills, `6` Games, Go CLI (`19/19`), `59`-target bridge |
@@ -264,10 +265,11 @@ bash .agents/tools/cpi-si/runners/run.sh audit
 * **Colon-Safe Build Spine:** V2-sealed [Makefile][mk-local], [.cargo/config.toml][cg-toml], and
   [cmake/registry.toml][cm-toml] pin builds into colon-free `target/` (`0` external crates) with
   `file(REAL_PATH)` Ninja out-of-source builds (`ninja: no work to do.`).
-* **Living Templates (`108/108` Across `11` Families):** Every format (`adoc`, `c`, `cmake`,
-  `frame`, `go`, `makefile`, `md`, `rust` incl. `RustBin`, `slate`, `tablet`, `toml`) ships
-  upgraded `v0.2.0-dev` living schemas verified by `20` `omnicheck fmt` profiles (`89` embedded
-  Option A templates) and `7` 1:1 `.toml`/`.tablet` rule pairs (`14` files).
+* **Living Templates (`131/131` Across `16` Families):** Every format (`adoc`, `c`, `cmake`,
+  `frame`, `go`, `json`, `jsonc`, `makefile`, `md`, `omni`, `rust` incl. `RustBin`, `shell`,
+  `slate`, `tablet`, `tape`, `toml`) ships upgraded `v0.2.0-dev` living schemas verified by `24`
+  `omnicheck fmt` profiles (`108` embedded Option A templates) and `7` 1:1 `.toml`/`.tablet` rule
+  pairs (`14` files).
 * **Submodule Sovereignty:** [FaithNet][fn-skill] owns `FNP/1` behind Track 4 and
   [Cornerstone / Tenebris-and-Lux][cs-skill] owns its C23/C11 game cartridge floor behind Track 6.
 <!-- --------------------------------------------------------- end::theorem-sibling-navigation[] -->
@@ -334,9 +336,9 @@ make -C omnicode gate-t7
 
 ### 3.3 Falsification Criteria
 
-- [x] Zero lines `> 100` cols (except exempted Block 1 V2 seal); zero CR/non-ASCII bytes.
-- [x] Zero dead relative links, zero dead `#anchor` slugs, and exact `100`-col HTML seams.
-- [x] `omnicheck md -v` and `omnicheck seal --verify` report `5/5 +1:STANDARD` (`errors=0`).
+* [x] Zero lines `> 100` cols (except exempted Block 1 V2 seal); zero CR/non-ASCII bytes.
+* [x] Zero dead relative links, zero dead `#anchor` slugs, and exact `100`-col HTML seams.
+* [x] `omnicheck md -v` and `omnicheck seal --verify` report `5/5 +1:STANDARD` (`errors=0`).
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
 
@@ -388,10 +390,12 @@ tracks honestly marked at `0:AWAIT`:
 
 ### 4.1 Active Quad-State T4 Closing Switch
 
-* **`+1:PROCEED`:** Track `0`/`3`/`7`, minimal-root `omnicheck` Rungs `0..5` (`0x003F`, `108/108`
-  living templates, `20` `fmt` profiles, 4-stage Clean Water Filter `0x003E`, `566` Mode A / `560`
-  Mode B Rust + `13` Go tests, staged `omniscaffold/`), `8-Floor CMake House`, & V2 READMEs green.
-* **`0:AWAIT`:** Rungs `6..12` auditor/CLI uplift, `infra/omni/`, & Tracks `1, 2, 4, 5, 6`.
+* **`+1:PROCEED`:** Track `0`/`3`/`7`, minimal-root `omnicheck` Rungs `0..8` + Wings `7A..7C`
+  (`0x07FF`, `23` auditors, `131/131` living templates, `24` `fmt` profiles / `108` embedded,
+  4-stage Clean Water Filter `0x07FE`, `1,113` Mode A / `1,107` Mode B Rust + `13` Go `-race`
+  tests with slice batons, staged `omniscaffold/`), `8-Floor CMake House`, & V2 READMEs green.
+* **`0:AWAIT`:** Final-stretch Rungs `9..11` (`cli/`, `lib.rs`, `main.rs`), `infra/omni/` &
+  Tracks `1, 2, 4, 5, 6`.
 * **`-1:ROLLBACK`:** Any dead link, count drift, or width breach stops locally for clean repair.
 * **`NULL:HALT`:** Broken `OMNI-SEAL-V2` digest or operational Python/dep leak halts promotion.
 
@@ -407,7 +411,6 @@ tracks honestly marked at `0:AWAIT`:
 [root-readme]: ../README.md
 [root-agents]: ../AGENTS.md
 [mk-local]: Makefile
-[mk-root]: ../Makefile
 [cg-toml]: .cargo/config.toml
 [cm-toml]: cmake/registry.toml
 [t0-spec]: %3CTRACK%200%3E%20:%20%7BSilicon,%20Boot%20&%20Hardware%20Probes%7D/TRACK.adoc

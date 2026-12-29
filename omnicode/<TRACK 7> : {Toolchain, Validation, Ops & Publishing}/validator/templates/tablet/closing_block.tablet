@@ -29,8 +29,8 @@
 || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 || | proceed  : +1:PROCEED -> 5/5 +1:STANDARD verified + twin .toml 1:1 exact; handing stone baton forward cleanly      | || [POS +1]        ||
 || | await    : 0:AWAIT -> Healthy standby settled cleanly or awaiting paired wave without drift                        | || [POS 0]         ||
-|| | rollback : -1:ROLLBACK -> Closing <-- Audit reverse walk localizes collider, count, or twin parity drift           | || [POS -1]        ||
-|| | halt     : NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT (NULL --> + NULL <--) locks gate to Operator    | || [POS NULL]      ||
+|| | rollback : -1:ROLLBACK -> [E-OMNI-0401/0402] Closing <-- Audit localizes collider, count, or twin parity drift     | || [POS -1]        ||
+|| | halt     : NULL:HALT -> [E-OMNI-0404] Single HALT -> 0:AWAIT; Double HALT (NULL --> + NULL <--) locks to Operator  | || [POS NULL]      ||
 || | ---[ C.2.2: Double-Rail Reverse Walk Diagnostics (ROOM 5.2) ]----------------------------------------------------- | || [C.2.2] RAILS   ||
 || | - - [ Group C.2.2.a: Forward Intent & Bounded Reverse Walk ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.2.a   ||
 || | rail_mode : double_rail | forward : Audit --> Closing | reverse : Closing <-- Audit (bounded to Block 2/1 ruler)   | || [C.2] RAILS     ||

@@ -58,7 +58,7 @@
 // ||   :   "and cast him into the abyss, and shut it, and sealed it over him..."                                       : || [Z:-1] WEB_TXT  ||
 // ||   :   Coordinates: [C81.92[0-0-+]] (Jeremiah 32:44) | [C127.180[+-+--]] (Revelation 20:3) dual-witness coords     : || [Z:-1] ANCHOR   ||
 // ||   : @principle     Subscribed evidences and witnesses seal every Block 5 closing chamber truthfully               : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:86d732b4b66c87f242fa7c11:927a8f077c69bf6bacf5c9a167e3676ccd9104edf158fceb      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:ba4b045b4559b0a18d39d128:cbc1621dec7491e5a21ad4830e4a4a57d3ef3cdccfd889de      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.8] OPEN      ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -152,15 +152,36 @@ use super::types::{CLOSING_TYPES_SEALED, ClosingContractProfile, closing_types_s
 // || | - - [ Group O.3.1.a: `CLOSING_SCAN_MODULE_ID`, `CLOSING_SCAN_REV` & `CLOSING_SCAN_BATON_BIT` ] - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.auditors.framework.closing.scan"`; guaranteed non-empty
+ * and verified at compile time in Block 4 `A.1` (`closing_scan_static_proof`) and Block 5 `C.3`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier trips `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_ID    ||
 pub const CLOSING_SCAN_MODULE_ID: &str =                                                                             // | || [O.3] ID_0      ||
     "omnicode.track7.validator.omnicheck.auditors.framework.closing.scan";                                         // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `closing::scan` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `5` matching Block 1 `@rev` and asserted at compile time in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Any revision drift trips `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CLOSING_SCAN_REV: u32 = 5;                                                                               // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `closing::scan` (`0x02`).
+ *
+ * # Value & Invariants
+ * Bit `1` (`0x02`) of `CLOSING_FULL_MASK` (`0x01 | 0x02 | 0x04 == 0x07`), packed into the high
+ * 16 bits of [`ClosingScanProofSheet::earned_baton`] and returned by [`commit_closing_scan_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Released on `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`; withheld on
+ * `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]` and `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CLOSING_SCAN_BATON_BIT: u32 = 0x02;                                                                      // ==| || [PIN] BIT=0x02  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -173,77 +194,168 @@ pub const CLOSING_SCAN_BATON_BIT: u32 = 0x02;                                   
 /**
  * Quad-state T4 outcome for `closing::scan` Block 5 extraction (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: Block 5 banner plus Closing Frame or `@closing_contract` extracted cleanly.
  * - `Await (0)`: clean minimal Block 5 banner extracted with zero faults.
- * - `Rollback (-1)`: missing banner (`0501`), port drift (`0502`), lie (`0503`), or leak (`0504`).
- * - `Halt (-2)`: lower-leaf interlock or scanner self-audit failure (`E-CLOS-0506`).
+ * - `Rollback (-1)`: missing banner, port drift, contradiction, or leakage detected.
+ * - `Halt (-2)`: lower-leaf interlock or scanner self-audit failure.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` (`1` byte, alignment `1`) matching Track 0 T4 quad-state discriminants.
+ *
+ * # Invariants
+ * Monotone meet across `Halt (-2) < Rollback (-1) < Await (0) < Proceed (+1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed` -> `[Tryte5 246/0xF6 Proceed]` | `Await` -> `[Tryte5 245/0xF5 Await]`.
+ * - `Rollback` -> `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]`,
+ *   `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`, `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`,
+ *   or `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ * - `Halt` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum ClosingScanStatus {                                                                                         // | || [O.4] ST_DEF    ||
-    /** Block 5 extracted cleanly with zero geometry, contract, or leakage faults (`+1:PROCEED`). */                 // | || [O.4] ST_D1     ||
+    /**
+     * Block 5 extracted cleanly with zero geometry, contract, or leakage faults (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Clean minimal Block 5 banner awaiting STD chambers or `@closing_contract` (`0:AWAIT`). */                    // | || [O.4] ST_D2     ||
+    /**
+     * Clean minimal Block 5 banner awaiting STD chambers or `@closing_contract` (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Missing Block 5 banner, port drift, contradiction, or leak caught (`-1:ROLLBACK`). */                        // | || [O.4] ST_D3     ||
+    /**
+     * Missing Block 5 banner, port drift, contradiction, or leak caught (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-leaf interlock or scanner self-audit failure (`NULL:HALT`). */                                         // | || [O.4] ST_D4     ||
+    /**
+     * Lower-leaf interlock or scanner self-audit failure (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `closing::scan` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
+ * # Fields
+ * - `room_count`: count of `C.1..C.N` rooms extracted from Block 5.
+ * - `fault_count`: total geometry, contradiction, leakage, and C++ exception/RTTI faults.
+ * - `macro_cpi`: Macro CPI- rail clarity (`+1` clear, `-2` trip).
+ * - `micro_si`: Micro -SI rail verdict (`+1/0/-1/-2`).
+ * - `witness_count`: count (`0..=4`) of `witness_proceed..witness_halt` statements observed.
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` (`12` bytes, alignment `4`, zero hidden padding):
  * `room_count (4B) + fault_count (4B) + macro_cpi (1B) + micro_si (1B) + witness_count (1B) +`
  * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * `reserved` is always `0`; `can_commit_closing_scan` requires `fault_count == 0`,
+ * `macro_cpi > 0`, and `micro_si >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via `project_closing_scan_diag_tag` into `"CLEAR"`,
+ * `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`, or `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct ClosingScanFlightCard {                                                                                   // | || [O.4] FC_DEF    ||
-    /** Count of `C.1..C.N` rooms extracted from Block 5. */                                                         // | || [O.4] FC_D1     ||
+    /**
+     * Count of `C.1..C.N` rooms extracted from Block 5.
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub room_count: u32,                                                                                             // | || [POD] ROOMS     ||
-    /** Total geometry, contradiction, and leakage faults observed. */                                               // | || [O.4] FC_D2     ||
+    /**
+     * Total geometry, contradiction, and leakage faults observed.
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub fault_count: u32,                                                                                            // | || [POD] FAULTS    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count (`0..=4`) of `witness_proceed..witness_halt` statements observed. */                                   // | || [O.4] FC_D5     ||
+    /**
+     * Count (`0..=4`) of `witness_proceed..witness_halt` statements observed.
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub witness_count: u8,                                                                                           // | || [POD] WITS      ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `closing::scan` Proof Sheet POD synthesized in `A.5`.
  *
- * Interlocks downward on `CLOSING_TYPES_SEALED == 1` and locks `earned_baton` non-zero
- * (`0x02` in high 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ * # Fields
+ * - `earned_baton`: packed baton word (`0x02 << 16` when valid and `t4_verdict >= 0`, else `0`).
+ * - `criteria_mask`: 4-bit pass mask across Sec 1..Sec 4 (`0x000F` full pass).
+ * - `escalation_code`: DAR escalation subcode (`0`, `502`, or `506`).
+ * - `sec1_verify..sec4_emerge`: individual Section 1..4 verdicts (`+1/0/-1/-2`).
+ * - `validity`: formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+ * - `soundness`: live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+ * - `t4_verdict`: monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` (`16` bytes, alignment `4`, zero hidden padding; pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * Interlocks downward on `CLOSING_TYPES_SEALED == 1` and locks `earned_baton` non-zero strictly
+ * when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 0` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+ * - `escalation_code == 502` -> `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `escalation_code == 506` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct ClosingScanProofSheet {                                                                                   // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`CLOSING_SCAN_BATON_BIT = 0x02` in high 16 bits, else `0`). */                            // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`CLOSING_SCAN_BATON_BIT = 0x02` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `502` rollback, `506` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `502` rollback, `506` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -278,17 +390,28 @@ pub struct ClosingScanProofSheet {                                              
 // || | - - [ Group B.1.1.a: Main Extractor & Multi-Grain Frame Geometry ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 /**
  * Extracts Block 5 Closing rooms (`C.0..C.N`), Sovereign/Open-Border Closing Frame geometry,
- * 4-position `T4` switches, profiles, 3rd-key witnesses, and [`ClosingContractProfile`] honesty
+ * 4-position `T4` switches, profiles, closing witnesses, and [`ClosingContractProfile`] honesty
  * signals across all 16 file formats and 4 structural grains.
  *
- * # Four-Grain Behavior
- * - `Json`: parses `"block_5_closing"` (`c0_closing_ledger`, `c1_readiness`, `c2..c5`,
- *   `closing_contract`), rejecting illegal comments inside pure RFC-8259 JSON.
- * - `Jsonc`: scans inside-root `100`-col `// ===[ BLOCK 5: ... ]=== tag::block-5-closing[]`
- *   open-border spans and expands `C.0..C.4` / `C.5` seam ranges cleanly.
- * - `Shell`: scans `143`-col Option A Closing Frames, recognizes `*_is_ready()`, `main`/`exec`,
- *   and `project_verdict`, and traps Block 4 `*_self_audit() {` leakage inside Block 5.
- * - `Generic`: checks `BLOCK 5:` banner, `@closing_contract`, and tri-audience without vault lock.
+ * # Arguments
+ * - `text`: Full UTF-8 source or document text to scan.
+ * - `kind`: Classified [`MetadataFileKind`] governing four-grain Block 5 extraction.
+ * - `rules`: Active [`RuleSet`] configuration governing widths, classes, and markers.
+ *
+ * # Returns
+ * A populated [`ClosingContractProfile`] capturing rooms, geometry faults, witnesses, and
+ * `@closing_contract` contradictions.
+ *
+ * # Panics & Invariants
+ * Never panics; path-agnostic entrypoint delegating to `extract_closing_profile_inner` (`None`).
+ *
+ * # Diagnostic & DAR Codes
+ * Populates profile fault vectors mapped downstream by `closing::verify` to:
+ * - `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]` (missing Block 5 banner or JSON key).
+ * - `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]` (Closing Frame, `C.0` order, or JSON drift).
+ * - `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` (`@closing_contract` contradiction).
+ * - `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]` (Block 1..4 leakage or Commit Law breach).
+ * - `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]` (unknown or conflicting Block 5 class/subclass).
  */                                                                                                                  // | || [B.1] DOC_EXT   ||
 #[must_use]                                                                                                          // | || [B.1] MU_EXT    ||
 pub fn extract_closing_profile_with_rules(                                                                           // | || [B.1] FN_EXT    ||
@@ -298,6 +421,22 @@ pub fn extract_closing_profile_with_rules(                                      
 }                                                                                                                    // | || [B.1] FN_EXTE   ||
 /**
  * Path-aware Block 5 extraction seam shared internally by `closing::verify`.
+ *
+ * # Arguments
+ * - `path`: Optional filesystem path enabling manifest, CMake module, and C++ extension checks.
+ * - `text`: Full UTF-8 file text to extract.
+ * - `kind`: Classified [`MetadataFileKind`] selecting JSON, open-border, framed, or generic path.
+ * - `rules`: Active [`RuleSet`] governing frame geometry, class lists, and flow markers.
+ *
+ * # Returns
+ * A populated [`ClosingContractProfile`] ready for `closing::verify` tier grading.
+ *
+ * # Panics & Invariants
+ * Never panics; locates the final `BLOCK 5:` banner (or JSON `"block_5_closing":` key), scans
+ * pre-Block-5 context, audits `C.x.y` hierarchy, extracts Block 5 signals, and validates honesty.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `DIAG_CLOS_0501..0505` fault vectors downstream into `closing::verify`.
  */                                                                                                                  // | || [B.1] DOC_INN   ||
 pub(crate) fn extract_closing_profile_inner(                                                                         // | || [B.1] FN_INN    ||
     path: Option<&Path>, text: &str, kind: MetadataFileKind, rules: &RuleSet,                                        // | || [B.1] INN_A1    ||
@@ -330,6 +469,28 @@ pub(crate) fn extract_closing_profile_inner(                                    
     verify_closing_contract_consistency(kind, path, cmake_mod, rules, &mut prof);                                    // | || [B.1] INN_VR    ||
     prof                                                                                                           // ==| || [B.1] INN_RET   ||
 }                                                                                                                    // | || [B.1] FN_INNE   ||
+/**
+ * Inspects Block 5 Closing Frame or Open-Border geometry across JSONC, framed code/schema,
+ * AsciiDoc, and Markdown files.
+ *
+ * # Arguments
+ * - `lines`: All source lines of the file.
+ * - `text`: Full UTF-8 source text for span search.
+ * - `b5_line`: 1-based line number of the `BLOCK 5:` banner.
+ * - `kind`: Classified [`MetadataFileKind`] selecting the border inspector.
+ * - `rules`: Active [`RuleSet`] providing vault and open-border column ceilings.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with frame flags, width, and faults.
+ *
+ * # Returns
+ * `()`; populates `has_140_frame`, `is_open_border_doc`, `detected_vault_cols`, and
+ * `frame_geometry_errors`.
+ *
+ * # Panics & Invariants
+ * Never panics; uses saturating index arithmetic and skips non-vaulted `Generic` files cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Appends geometry faults routed downstream to `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.1] DOC_CFG   ||
 fn scan_closing_frame_geometry(                                                                                      // | || [B.1] FN_CFG    ||
     lines: &[&str], text: &str, b5_line: usize, kind: MetadataFileKind, rules: &RuleSet,                             // | || [B.1] CFG_A1    ||
     prof: &mut ClosingContractProfile,                                                                               // | || [B.1] CFG_A2    ||
@@ -407,6 +568,26 @@ fn scan_closing_frame_geometry(                                                 
         }                                                                                                            // | || [B.1] CFG_MDF   ||
     }                                                                                                                // | || [B.1] CFG_END   ||
 }                                                                                                                    // | || [B.1] FN_CFGE   ||
+/**
+ * Scans lines preceding Block 5 for skeleton markers and the Block 4 `t4_verdict` proof anchor.
+ *
+ * # Arguments
+ * - `pre`: Slice of file lines strictly preceding `BLOCK 5:`.
+ * - `kind`: Classified [`MetadataFileKind`] governing active-line extraction in Block 4.
+ * - `vault_cols`: Configured Option A vault width for comment-rail stripping.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving `has_skeleton_marker` and
+ *   `block4_t4_verdict`.
+ *
+ * # Returns
+ * `()`; updates `prof` in place.
+ *
+ * # Panics & Invariants
+ * Never panics; reads strictly from `pre` without mutating or reallocating input lines.
+ *
+ * # Diagnostic & DAR Codes
+ * Supplies Block 4 `t4_verdict` for Commit Law cross-checks under
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.1] DOC_PRE   ||
 fn scan_pre_block5_context(                                                                                          // | || [B.1] FN_PRE    ||
     pre: &[&str], kind: MetadataFileKind, vault_cols: usize, prof: &mut ClosingContractProfile,                      // | || [B.1] PRE_A1    ||
 ) {                                                                                                                  // | || [B.1] PRE_SIG   ||
@@ -430,6 +611,25 @@ fn scan_pre_block5_context(                                                     
         }                                                                                                            // | || [B.1] PRE_B4D   ||
     }                                                                                                                // | || [B.1] PRE_B4E   ||
 }                                                                                                                    // | || [B.1] FN_PREE   ||
+/**
+ * Extracts structured `"block_5_closing"` rooms, witnesses, T4 exits, and `closing_contract`
+ * fields from pure RFC-8259 commentless JSON files.
+ *
+ * # Arguments
+ * - `lines`: All lines of the JSON document.
+ * - `prof`: Mutable [`ClosingContractProfile`] populated with JSON Block 5 findings.
+ *
+ * # Returns
+ * `()`; returns early with `has_block5_banner == false` if `"block_5_closing":` is absent.
+ *
+ * # Panics & Invariants
+ * Never panics; tracks brace depth deterministically and rejects illegal `//`, slash-star, or
+ * `#` comment lines inside pure JSON.
+ *
+ * # Diagnostic & DAR Codes
+ * - Missing key -> `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]`.
+ * - Illegal JSON comment syntax -> `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.1] DOC_EJC   ||
 fn extract_json_closing(lines: &[&str], prof: &mut ClosingContractProfile) {                                         // | || [B.1] FN_EJC    ||
     let Some(start) = lines.iter()                                                                                   // | || [B.1] EJC_ST    ||
         .position(|l| l.contains("\"block_5_closing\":")) else { return; };                                          // | || [B.1] EJC_STB   ||
@@ -497,6 +697,23 @@ fn extract_json_closing(lines: &[&str], prof: &mut ClosingContractProfile) {    
     prof.has_flow_gate = prof.has_closing_map;                                                                       // | || [B.1] EJC_FG    ||
     if has_doc && prof.has_content { prof.has_dual_audience = true; prof.has_tri_audience = true; }                  // | || [B.1] EJC_AU    ||
 }                                                                                                                    // | || [B.1] FN_EJCE   ||
+/**
+ * Parses a single flat JSON `"key": value` property line into normalized lowercase key and string
+ * value, rejecting nested objects or arrays.
+ *
+ * # Arguments
+ * - `tr`: Trimmed single JSON line or comma-separated inline property fragment.
+ *
+ * # Returns
+ * `Some((key, value))` for scalar string/number/boolean properties, or `None` when malformed or
+ * composite (`{` / `[`).
+ *
+ * # Panics & Invariants
+ * Never panics; allocates only for non-empty scalar key-value pairs.
+ *
+ * # Diagnostic & DAR Codes
+ * Pure parser helper feeding `closing_contract` honesty checks (`[Tryte5 246/0xF6 Proceed]`).
+ */                                                                                                                  // | || [B.1] DOC_PJKV  ||
 fn parse_json_kv_line(tr: &str) -> Option<(String, String)> {                                                        // | || [B.1] FN_PJKV   ||
     let (lhs, rhs) = tr.split_once(':')?;                                                                            // | || [B.1] PJKV_SP   ||
     let k = lhs.trim().trim_matches('"').to_ascii_lowercase();                                                       // | || [B.1] PJKV_K    ||
@@ -512,20 +729,173 @@ fn parse_json_kv_line(tr: &str) -> Option<(String, String)> {                   
 // || | DOC: HOW  - Single linear pass across Block 5 slice with zero upward dependencies and clean helper factoring.   | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Block 5 Room, Witness & Language Line Scanners ([MIN/REQ]) ]--------------------------------------- | || [B.2.1] SCAN    ||
 // || | - - [ Group B.2.1.a: `scan_block5_slice`, `inspect_*_block5_line` & `detect_closing_room_and_markers` ] - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Per-line lexical accumulator tracking C/C++ Block 5 guard closure, probes, and safety checks.
+ *
+ * # Fields
+ * - `in_blk`: whether a C block comment spans across the current line boundary.
+ * - `saw_cpp_guard`: whether `#ifdef __cplusplus` appeared inside Block 5.
+ * - `saw_close_brace`: whether a closing `}` for `extern "C"` appeared inside Block 5.
+ * - `brace_opens`: count of `{` tokens observed outside string/char literals.
+ * - `brace_closes`: count of `}` tokens observed outside string/char literals.
+ * - `saw_ready_fn`: whether an `is_ready(` or `_is_ready(` probe was observed.
+ * - `saw_flight_card`: whether a `flight_card(` or `FlightCard` symbol was observed.
+ * - `saw_cpp_module_id`: whether a C++ `constexpr` module-ID constant was observed.
+ * - `saw_raw_null`: whether raw `NULL` appeared in active Block 5 C/C++ code.
+ * - `saw_cpp_bad`: whether C++ exceptions or RTTI (`throw`/`try`/`catch`/`dynamic_cast`/`typeid`)
+ *   appeared inside Block 5.
+ *
+ * # Invariants
+ * Initialized via `Default::default()` at the start of `scan_block5_slice` and rolled into
+ * [`ClosingContractProfile`] at slice completion.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` and
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]` C/C++ honesty checks.
+ */                                                                                                                  // | || [B.2] DOC_CS    ||
 #[derive(Default)]                                                                                                   // | || [B.2] CS_DRV    ||
 struct CBlock5State {                                                                                                // | || [B.2] CS_DEF    ||
-    in_blk: bool, saw_cpp_guard: bool, saw_close_brace: bool, brace_opens: usize,                                    // | || [B.2] CS_F1     ||
-    brace_closes: usize, saw_ready_fn: bool, saw_flight_card: bool,                                                  // | || [B.2] CS_F2     ||
-    saw_cpp_module_id: bool, saw_raw_null: bool, saw_cpp_bad: bool,                                                  // | || [B.2] CS_F3     ||
+    /**
+     * Multi-line C block-comment continuation state across consecutive Block 5 lines.
+     */                                                                                                              // | || [B.2] CS_D1     ||
+    in_blk: bool,                                                                                                    // | || [B.2] CS_F1A    ||
+    /**
+     * Set when `__cplusplus` guard closure appears inside Block 5.
+     */                                                                                                              // | || [B.2] CS_D2     ||
+    saw_cpp_guard: bool,                                                                                             // | || [B.2] CS_F1B    ||
+    /**
+     * Set when an `extern "C"` closing brace line appears inside Block 5.
+     */                                                                                                              // | || [B.2] CS_D3     ||
+    saw_close_brace: bool,                                                                                           // | || [B.2] CS_F1C    ||
+    /**
+     * Count of unquoted `{` braces observed in active C/C++ Block 5 code.
+     */                                                                                                              // | || [B.2] CS_D4     ||
+    brace_opens: usize,                                                                                              // | || [B.2] CS_F1D    ||
+    /**
+     * Count of unquoted `}` braces observed in active C/C++ Block 5 code.
+     */                                                                                                              // | || [B.2] CS_D5     ||
+    brace_closes: usize,                                                                                             // | || [B.2] CS_F2A    ||
+    /**
+     * Set when an `is_ready(` or `_is_ready(` readiness probe appears in Block 5.
+     */                                                                                                              // | || [B.2] CS_D6     ||
+    saw_ready_fn: bool,                                                                                              // | || [B.2] CS_F2B    ||
+    /**
+     * Set when `flight_card(` or `FlightCard` synthesis appears in Block 5.
+     */                                                                                                              // | || [B.2] CS_D7     ||
+    saw_flight_card: bool,                                                                                           // | || [B.2] CS_F2C    ||
+    /**
+     * Set when a `constexpr` C++ module identifier constant appears in Block 5.
+     */                                                                                                              // | || [B.2] CS_D8     ||
+    saw_cpp_module_id: bool,                                                                                         // | || [B.2] CS_F3A    ||
+    /**
+     * Set when raw `NULL` appears in active Block 5 C/C++ code (`omni_null=true` tripwire).
+     */                                                                                                              // | || [B.2] CS_D9     ||
+    saw_raw_null: bool,                                                                                              // | || [B.2] CS_F3B    ||
+    /**
+     * Set when C++ exceptions or RTTI tokens appear in Block 5 (`-fno-exceptions/-fno-rtti`).
+     */                                                                                                              // | || [B.2] CS_D10    ||
+    saw_cpp_bad: bool,                                                                                               // | || [B.2] CS_F3C    ||
 }                                                                                                                    // | || [B.2] CS_END    ||
+/**
+ * Per-line lexical accumulator tracking Rust Block 5 readiness probes, Flight Cards, and leaks.
+ *
+ * # Fields
+ * - `block_depth`: nested Rust block-comment depth carried across lines.
+ * - `saw_ready_fn`: whether `fn is_*_ready(` appeared in active Rust Block 5 code.
+ * - `saw_status_fn`: whether `fn *_status(` appeared in active Rust Block 5 code.
+ * - `saw_fc`: whether `flight_card(` or `FlightCard` appeared in active Rust Block 5 code.
+ * - `saw_lk`: whether upstream Block 4 test macros or static assertions leaked into Block 5.
+ *
+ * # Invariants
+ * Initialized via `Default::default()` per file scan and folded into [`ClosingContractProfile`].
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` and
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_RS    ||
 #[derive(Default)]                                                                                                   // | || [B.2] RS_DRV    ||
 struct RustBlock5State {                                                                                             // | || [B.2] RS_DEF    ||
-    block_depth: usize, saw_ready_fn: bool, saw_status_fn: bool, saw_fc: bool, saw_lk: bool,                         // | || [B.2] RS_F1     ||
+    /**
+     * Nested Rust block-comment depth tracked across consecutive Block 5 lines.
+     */                                                                                                              // | || [B.2] RS_D1     ||
+    block_depth: usize,                                                                                              // | || [B.2] RS_F1A    ||
+    /**
+     * Set when a `fn is_*_ready(` readiness probe appears in Block 5.
+     */                                                                                                              // | || [B.2] RS_D2     ||
+    saw_ready_fn: bool,                                                                                              // | || [B.2] RS_F1B    ||
+    /**
+     * Set when a `fn *_status(` status telemetry function appears in Block 5.
+     */                                                                                                              // | || [B.2] RS_D3     ||
+    saw_status_fn: bool,                                                                                             // | || [B.2] RS_F1C    ||
+    /**
+     * Set when `flight_card(` or `FlightCard` synthesis appears in Block 5.
+     */                                                                                                              // | || [B.2] RS_D4     ||
+    saw_fc: bool,                                                                                                    // | || [B.2] RS_F1D    ||
+    /**
+     * Set when Block 4 test attributes or compile-time static assertions leak into Block 5.
+     */                                                                                                              // | || [B.2] RS_D5     ||
+    saw_lk: bool,                                                                                                    // | || [B.2] RS_F1E    ||
 }                                                                                                                    // | || [B.2] RS_END    ||
+/**
+ * Per-line lexical accumulator tracking Go Block 5 readiness probes, Flight Cards, and leaks.
+ *
+ * # Fields
+ * - `in_blk`: whether a Go block comment spans across the current line boundary.
+ * - `saw_ready_fn`: whether `func Is*Ready(` or `func is*Ready(` appeared in Block 5.
+ * - `saw_status_fn`: whether `func *Status(` appeared in Block 5.
+ * - `saw_fc`: whether `FlightCard` or `flightCard(` appeared in Block 5.
+ * - `saw_lk`: whether `func Test*` or `func Benchmark*` leaked into Block 5.
+ *
+ * # Invariants
+ * Initialized via `Default::default()` per file scan and folded into [`ClosingContractProfile`].
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` and
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_GS    ||
 #[derive(Default)]                                                                                                   // | || [B.2] GS_DRV    ||
 struct GoBlock5State {                                                                                               // | || [B.2] GS_DEF    ||
-    in_blk: bool, saw_ready_fn: bool, saw_status_fn: bool, saw_fc: bool, saw_lk: bool,                               // | || [B.2] GS_F1     ||
+    /**
+     * Multi-line Go block-comment continuation state across consecutive Block 5 lines.
+     */                                                                                                              // | || [B.2] GS_D1     ||
+    in_blk: bool,                                                                                                    // | || [B.2] GS_F1A    ||
+    /**
+     * Set when a Go `Is*Ready(` / `is*Ready(` readiness probe appears in Block 5.
+     */                                                                                                              // | || [B.2] GS_D2     ||
+    saw_ready_fn: bool,                                                                                              // | || [B.2] GS_F1B    ||
+    /**
+     * Set when a Go `*Status(` status function appears in Block 5.
+     */                                                                                                              // | || [B.2] GS_D3     ||
+    saw_status_fn: bool,                                                                                             // | || [B.2] GS_F1C    ||
+    /**
+     * Set when `FlightCard` or `flightCard(` synthesis appears in Block 5.
+     */                                                                                                              // | || [B.2] GS_D4     ||
+    saw_fc: bool,                                                                                                    // | || [B.2] GS_F1D    ||
+    /**
+     * Set when `func Test*` or `func Benchmark*` leaks into Block 5.
+     */                                                                                                              // | || [B.2] GS_D5     ||
+    saw_lk: bool,                                                                                                    // | || [B.2] GS_F1E    ||
 }                                                                                                                    // | || [B.2] GS_END    ||
+/**
+ * Parses JSONC inside-root `[ C.<lo>..C.<hi>:` or `[ C.<n>:` closing seam headers and expands
+ * them into `prof.rooms_found` while checking monotonic chamber order.
+ *
+ * # Arguments
+ * - `raw_line`: Raw JSONC seam line containing `[ C.`.
+ * - `line_no`: 1-based line number for out-of-order diagnostic attribution.
+ * - `last_room`: Mutable high-water mark of the last observed Block 5 chamber number.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with rooms, closing map, and order faults.
+ *
+ * # Returns
+ * `()`; ignores lines lacking a well-formed `[ C.<range>:` prefix cleanly.
+ *
+ * # Panics & Invariants
+ * Never panics; enforces `b >= a` and monotonic chamber progression.
+ *
+ * # Diagnostic & DAR Codes
+ * Out-of-order `C.n` ranges push geometry errors mapped to
+ * `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_PJC   ||
 fn push_jsonc_closing_rooms(                                                                                         // | || [B.2] FN_PJC0   ||
     raw_line: &str, line_no: usize, last_room: &mut usize, prof: &mut ClosingContractProfile,                        // | || [B.2] FN_PJC1   ||
 ) {                                                                                                                  // | || [B.2] FN_PJC2   ||
@@ -554,6 +924,27 @@ fn push_jsonc_closing_rooms(                                                    
         }                                                                                                            // | || [B.2] PJC_B1E   ||
     }                                                                                                                // | || [B.2] PJC_LPE   ||
 }                                                                                                                    // | || [B.2] FN_PJCE   ||
+/**
+ * Runs a single linear pass over the Block 5 slice extracting rooms, T4 switches, witness states,
+ * closing contracts, audience prose, language port probes, and upstream leakage signals.
+ *
+ * # Arguments
+ * - `block_slice`: Lines starting at `BLOCK 5:` through EOF.
+ * - `b5_line`: 1-based line number of `block_slice[0]`.
+ * - `kind`: Classified [`MetadataFileKind`] dispatching language-specific line scanners.
+ * - `is_cpp`: `true` when path extension identifies a C++ header or translation unit.
+ * - `rules`: Active [`RuleSet`] governing vault width, flow markers, and forbidden tokens.
+ * - `prof`: Mutable [`ClosingContractProfile`] populated with all Block 5 observations.
+ *
+ * # Returns
+ * `()`; mutates `prof` deterministically in one pass.
+ *
+ * # Panics & Invariants
+ * Never panics; folds C/Rust/Go lexical accumulators into `prof` cleanly at loop exit.
+ *
+ * # Diagnostic & DAR Codes
+ * Populates fault flags consumed downstream by `DIAG_CLOS_0502..0505` rules.
+ */                                                                                                                  // | || [B.2] DOC_SB5   ||
 #[allow(clippy::too_many_lines)]                                                                                     // | || [B.2] SB5_AL    ||
 fn scan_block5_slice(                                                                                                // | || [B.2] FN_SB5    ||
     block_slice: &[&str], b5_line: usize, kind: MetadataFileKind, is_cpp: bool, rules: &RuleSet,                     // | || [B.2] SB5_A1    ||
@@ -714,6 +1105,24 @@ fn scan_block5_slice(                                                           
     if kind == MetadataFileKind::Go && g_st.saw_lk && enforce_nl { prof.has_block_leakage = true; }                  // | || [B.2] SB5_GLK   ||
     if !prof.rooms_found.is_empty() { prof.has_content = true; }                                                     // | || [B.2] SB5_RF    ||
 }                                                                                                                    // | || [B.2] FN_SB5E   ||
+/**
+ * Inspects one active Shell Block 5 line for readiness probes, `main`/`exec` entrypoints, and
+ * leaked Block 4 `*_self_audit() {` functions.
+ *
+ * # Arguments
+ * - `active`: Stripped non-comment active Shell line inside Block 5.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with Shell readiness and leakage flags.
+ *
+ * # Returns
+ * `()`; mutates `prof` in place.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * Block 4 `*_self_audit() {` leakage inside Block 5 trips
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_ISH5  ||
 fn inspect_shell_block5_line(active: &str, prof: &mut ClosingContractProfile) {                                      // | || [B.2] FN_ISH5   ||
     if active.contains("_is_ready()") && active.ends_with('{') {                                                     // | || [B.2] ISH5_RD   ||
         prof.observed_shell_readiness_probe = true;                                                                  // | || [B.2] ISH5_RD1  ||
@@ -725,6 +1134,23 @@ fn inspect_shell_block5_line(active: &str, prof: &mut ClosingContractProfile) { 
     }                                                                                                                // | || [B.2] ISH5_MNE  ||
     if active.contains("_self_audit()") && active.ends_with('{') { prof.has_block_leakage = true; }                  // | || [B.2] ISH5_LK   ||
 }                                                                                                                    // | || [B.2] FN_ISH5E  ||
+/**
+ * Replaces C/C++ double-quoted string and single-quoted char literals with spaces while
+ * preserving backslash escapes so brace and keyword scans ignore literal text.
+ *
+ * # Arguments
+ * - `active`: Active C/C++ line with comments already stripped.
+ *
+ * # Returns
+ * Newly allocated `String` of equal byte length with literal contents blanked to ASCII spaces.
+ *
+ * # Panics & Invariants
+ * Never panics; handles escaped quotes and unterminated literals safely without out-of-bounds.
+ *
+ * # Diagnostic & DAR Codes
+ * Pure lexical helper preventing false positives in
+ * `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_SCL   ||
 fn strip_c_string_and_char_literals(active: &str) -> String {                                                        // | || [B.2] FN_SCL    ||
     let bytes = active.as_bytes(); let mut out = String::with_capacity(bytes.len());                                 // | || [B.2] SCL_0     ||
     let mut i = 0usize; let mut quote: Option<u8> = None;                                                            // | || [B.2] SCL_1     ||
@@ -739,6 +1165,23 @@ fn strip_c_string_and_char_literals(active: &str) -> String {                   
     }                                                                                                                // | || [B.2] SCL_WHE   ||
     out                                                                                                              // | || [B.2] SCL_RET   ||
 }                                                                                                                    // | || [B.2] FN_SCLE   ||
+/**
+ * Checks whether `token` appears in `text` as a standalone C/C++ identifier bounded by non-word
+ * characters on both sides.
+ *
+ * # Arguments
+ * - `text`: Unquoted C/C++ active line to search.
+ * - `token`: Target identifier token (such as `"NULL"`, `"throw"`, or `"typeid"`).
+ *
+ * # Returns
+ * `true` if `token` appears with non-alphanumeric/non-underscore boundaries on both sides.
+ *
+ * # Panics & Invariants
+ * Never panics; advances monotonically through `text` with zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * Pure token predicate guarding `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` C/C++ laws.
+ */                                                                                                                  // | || [B.2] DOC_HCI   ||
 fn has_c_ident_token(text: &str, token: &str) -> bool {                                                              // | || [B.2] FN_HCI    ||
     let bytes = text.as_bytes(); let tlen = token.len(); let mut start = 0usize;                                     // | || [B.2] HCI_0     ||
     while let Some(rel) = text[start..].find(token) {                                                                // | || [B.2] HCI_WH    ||
@@ -751,6 +1194,24 @@ fn has_c_ident_token(text: &str, token: &str) -> bool {                         
     }                                                                                                                // | || [B.2] HCI_WHE   ||
     false                                                                                                            // | || [B.2] HCI_FL    ||
 }                                                                                                                    // | || [B.2] FN_HCIE   ||
+/**
+ * Extracts a `KEY=VALUE` entry from a pipe-delimited comment metadata line (`PROOF_SHEET` or
+ * `PROOF_CARD`) matching `key_upper` case-insensitively.
+ *
+ * # Arguments
+ * - `clean`: Rail-stripped comment line text.
+ * - `key_upper`: Expected uppercase key name (for example `"T4_VERDICT"` or `"T4_STATE"`).
+ *
+ * # Returns
+ * `Some(value)` trimmed of surrounding whitespace and quotes when found and non-empty, else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics; splits cleanly on `:` and pipe separators.
+ *
+ * # Diagnostic & DAR Codes
+ * Pure metadata helper feeding Commit Law cross-checks under
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_EKV   ||
 fn extract_comment_kv(clean: &str, key_upper: &str) -> Option<String> {                                              // | || [B.2] FN_EKV    ||
     let tail = clean.split_once(':').map_or(clean, |(_, r)| r);                                                      // | || [B.2] EKV_T     ||
     for seg in tail.split('|') {                                                                                     // | || [B.2] EKV_LP    ||
@@ -763,6 +1224,27 @@ fn extract_comment_kv(clean: &str, key_upper: &str) -> Option<String> {         
     }                                                                                                                // | || [B.2] EKV_LPE   ||
     None                                                                                                             // | || [B.2] EKV_NN    ||
 }                                                                                                                    // | || [B.2] FN_EKVE   ||
+/**
+ * Inspects one C/C++ Block 5 line for header guard closure, `extern "C"`, seal macros,
+ * readiness/Flight Card probes, raw `NULL`, heap allocators, static-assert leaks, and C++ RTTI.
+ *
+ * # Arguments
+ * - `raw_line`: Raw line from the Block 5 slice.
+ * - `is_cpp`: `true` when scanning a C++ header or source file.
+ * - `rules`: Active [`RuleSet`] providing `forbidden_includes` and `forbidden_allocs`.
+ * - `st`: Mutable [`CBlock5State`] accumulating multi-line comment and brace balance state.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with leakage and macro flags.
+ *
+ * # Returns
+ * `()`; mutates `st` and `prof` cleanly.
+ *
+ * # Panics & Invariants
+ * Never panics; strips comments and literals before inspecting braces and C++ keywords.
+ *
+ * # Diagnostic & DAR Codes
+ * Detects C/C++ leaks (`[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`) and `-fno-exceptions`/
+ * `omni_null` contract violations (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ */                                                                                                                  // | || [B.2] DOC_IC5   ||
 fn inspect_c_block5_line(                                                                                            // | || [B.2] FN_IC5    ||
     raw_line: &str, is_cpp: bool, rules: &RuleSet,                                                                   // | || [B.2] IC5_A1    ||
     st: &mut CBlock5State, prof: &mut ClosingContractProfile,                                                        // | || [B.2] IC5_A2    ||
@@ -806,6 +1288,25 @@ fn inspect_c_block5_line(                                                       
         || has_c_ident_token(&unlit, "typeid"))                                                                      // | || [B.2] IC5_EX2   ||
     { st.saw_cpp_bad = true; }                                                                                       // | || [B.2] IC5_EXE   ||
 }                                                                                                                    // | || [B.2] FN_IC5E   ||
+/**
+ * Inspects one Rust Block 5 line for readiness/status probes, Flight Card synthesis, module ID
+ * constants, heap allocators, and leaked Block 4 test/assert constructs.
+ *
+ * # Arguments
+ * - `raw_line`: Raw line from the Rust Block 5 slice.
+ * - `st`: Mutable [`RustBlock5State`] carrying nested comment depth and probe flags.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with heap and module-ID observations.
+ *
+ * # Returns
+ * `()`; ignores empty or comment-only lines cleanly.
+ *
+ * # Panics & Invariants
+ * Never panics; preserves nested Rust block-comment depth accurately across lines.
+ *
+ * # Diagnostic & DAR Codes
+ * Detects Block 4 leakage (`[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`) and `zero_heap` /
+ * `readiness_probe` / `module_id` claims (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ */                                                                                                                  // | || [B.2] DOC_IR5   ||
 fn inspect_rust_block5_line(                                                                                         // | || [B.2] FN_IR5    ||
     raw_line: &str, st: &mut RustBlock5State, prof: &mut ClosingContractProfile,                                     // | || [B.2] IR5_A1    ||
 ) {                                                                                                                  // | || [B.2] IR5_SIG   ||
@@ -826,6 +1327,25 @@ fn inspect_rust_block5_line(                                                    
         prof.observed_rust_module_id = true;                                                                         // | || [B.2] IR5_ID1   ||
     }                                                                                                                // | || [B.2] IR5_IDE   ||
 }                                                                                                                    // | || [B.2] FN_IR5E   ||
+/**
+ * Inspects one Go Block 5 line for readiness/status probes, Flight Card synthesis, module-ID
+ * constants, and leaked `func Test*` / `func Benchmark*` definitions.
+ *
+ * # Arguments
+ * - `raw_line`: Raw line from the Go Block 5 slice.
+ * - `st`: Mutable [`GoBlock5State`] carrying comment continuation and probe flags.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with Go module-ID observations.
+ *
+ * # Returns
+ * `()`; ignores empty or comment-only lines cleanly.
+ *
+ * # Panics & Invariants
+ * Never panics; strips Go line and block comments before keyword checks.
+ *
+ * # Diagnostic & DAR Codes
+ * Detects Block 4 test leakage (`[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`) and Go closing
+ * contract honesty (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ */                                                                                                                  // | || [B.2] DOC_IG5   ||
 fn inspect_go_block5_line(                                                                                           // | || [B.2] FN_IG5    ||
     raw_line: &str, st: &mut GoBlock5State, prof: &mut ClosingContractProfile,                                       // | || [B.2] IG5_A1    ||
 ) {                                                                                                                  // | || [B.2] IG5_SIG   ||
@@ -849,6 +1369,24 @@ fn inspect_go_block5_line(                                                      
         prof.observed_go_module_id = true;                                                                           // | || [B.2] IG5_ID1   ||
     }                                                                                                                // | || [B.2] IG5_IDE   ||
 }                                                                                                                    // | || [B.2] FN_IG5E   ||
+/**
+ * Detects canonical T4 quad-state exit position tokens (`proceed`, `await`, `rollback`, `halt`)
+ * in an uppercased Block 5 line and inserts them into `out`.
+ *
+ * # Arguments
+ * - `upper`: Uppercased Block 5 text line.
+ * - `out`: Mutable `BTreeSet` accumulating canonical position names.
+ *
+ * # Returns
+ * `()`; inserts any matched T4 position tags idempotently.
+ *
+ * # Panics & Invariants
+ * Never panics; recognizes Track 0 C constants, colon labels, and prose position forms.
+ *
+ * # Diagnostic & DAR Codes
+ * Supplies observed `t4_positions` cardinality checked under
+ * `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_CT4P  ||
 fn collect_t4_position_tokens(upper: &str, out: &mut BTreeSet<&'static str>) {                                       // | || [B.2] FN_CT4P   ||
     if upper.contains("PROCEED_POS1") || upper.contains("+1:PROCEED")                                                // | || [B.2] CT4_P0    ||
         || upper.contains("+1 : PROCEED") || upper.contains("OMNI_TRACK0_POS_PROCEED")                               // | || [B.2] CT4_P1    ||
@@ -866,6 +1404,25 @@ fn collect_t4_position_tokens(upper: &str, out: &mut BTreeSet<&'static str>) {  
         || upper.contains("OMNI_TRACK0_POS_HALT") || upper.contains("HALTED POSITION")                               // | || [B.2] CT4_H1    ||
     { out.insert("halt"); }                                                                                          // | || [B.2] CT4_HE    ||
 }                                                                                                                    // | || [B.2] FN_CT4PE  ||
+/**
+ * Parses `@closing_contract`, `@closing_contract+`, and `:closing-contract:` directives from a
+ * raw/cleaned Block 5 line into lowercase key-value pairs in `out`.
+ *
+ * # Arguments
+ * - `raw_line`: Original unstripped Block 5 line (handles HTML/AsciiDoc/comment prefixes).
+ * - `clean`: Rail-stripped Block 5 line text.
+ * - `out`: Mutable `BTreeMap` accumulating declared `@closing_contract` attributes.
+ *
+ * # Returns
+ * `()`; ignores lines that do not start a closing contract directive.
+ *
+ * # Panics & Invariants
+ * Never panics; trims trailing frame delimiters and normalizes keys to ASCII lowercase.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `verify_closing_contract_consistency` under
+ * `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` and `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_PCC   ||
 fn parse_closing_contract_directives(                                                                                // | || [B.2] FN_PCC    ||
     raw_line: &str, clean: &str, out: &mut BTreeMap<String, String>,                                                 // | || [B.2] PCC_A1    ||
 ) {                                                                                                                  // | || [B.2] PCC_SIG   ||
@@ -892,6 +1449,24 @@ fn parse_closing_contract_directives(                                           
         }                                                                                                            // | || [B.2] PCC_KVE   ||
     }                                                                                                                // | || [B.2] PCC_LPE   ||
 }                                                                                                                    // | || [B.2] FN_PCCE   ||
+/**
+ * Extracts positive `C.<n>` chamber numbers from a Block 5 header or `C.0` index line while
+ * excluding range spans (`C.1..C.4`) and path/identifier collisions.
+ *
+ * # Arguments
+ * - `s`: Cleaned Block 5 text line.
+ * - `accept_brackets`: `true` inside `C.0` index boxes to allow `[C.n]` tokens.
+ * - `accept_space`: `true` inside `C.0` index boxes to allow `C.n ` space-terminated tokens.
+ *
+ * # Returns
+ * Deduplicated `Vec<usize>` of parsed positive chamber numbers (`n >= 1`) in appearance order.
+ *
+ * # Panics & Invariants
+ * Never panics; verifies byte boundaries cleanly before ASCII slice parsing.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds monotonic Block 5 chamber order validation (`[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`).
+ */                                                                                                                  // | || [B.2] DOC_ECN   ||
 fn extract_c_numbers(s: &str, accept_brackets: bool, accept_space: bool) -> Vec<usize> {                             // | || [B.2] FN_ECN    ||
     let mut out = Vec::new(); let bytes = s.as_bytes(); let mut i = 0usize;                                          // | || [B.2] ECN_0     ||
     while i + 2 < bytes.len() {                                                                                      // | || [B.2] ECN_WH    ||
@@ -913,6 +1488,26 @@ fn extract_c_numbers(s: &str, accept_brackets: bool, accept_space: bool) -> Vec<
     }                                                                                                                // | || [B.2] ECN_WHE   ||
     out                                                                                                              // | || [B.2] ECN_RET   ||
 }                                                                                                                    // | || [B.2] FN_ECNE   ||
+/**
+ * Detects Block 5 `C.0` Closing Index boundaries and `C.1..C.N` chambers, recording monotonic
+ * order violations on framed Block 5 spans.
+ *
+ * # Arguments
+ * - `clean`: Rail-stripped Block 5 line text.
+ * - `line_no`: 1-based line number for order-violation reporting.
+ * - `last_room`: Mutable high-water mark of the previous `C.n` room number.
+ * - `in_c0_box`: Mutable state tracking whether the scanner is currently inside `C.0`.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with rooms, index entries, and faults.
+ *
+ * # Returns
+ * `()`; mutates `last_room`, `in_c0_box`, and `prof` in place.
+ *
+ * # Panics & Invariants
+ * Never panics; ignores `BLOCK 5:` banner and `Level 2` overview lines cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Out-of-order chambers emit geometry faults under `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_DCR   ||
 fn detect_closing_room_and_markers(                                                                                  // | || [B.2] FN_DCR    ||
     clean: &str, line_no: usize, last_room: &mut usize, in_c0_box: &mut bool,                                        // | || [B.2] DCR_A1    ||
     prof: &mut ClosingContractProfile,                                                                               // | || [B.2] DCR_A2    ||
@@ -946,6 +1541,23 @@ fn detect_closing_room_and_markers(                                             
         prof.has_closing_map = true;                                                                                 // | || [B.2] DCR_CM1   ||
     }                                                                                                                // | || [B.2] DCR_CME   ||
 }                                                                                                                    // | || [B.2] FN_DCRE   ||
+/**
+ * Strips Option A right-wall rails and line comments from one Block 5 line to isolate active
+ * payload text for TOML, Slate, Frame, Tablet, Shell, and code formats.
+ *
+ * # Arguments
+ * - `raw_line`: Original line from Block 5.
+ * - `kind`: Classified [`MetadataFileKind`] selecting comment and frame-strip syntax.
+ *
+ * # Returns
+ * `Some(slice)` containing active non-comment payload text, or `None` for pure docs/comments.
+ *
+ * # Panics & Invariants
+ * Never panics; returns `None` unconditionally for `Adoc`, `Md`, and `Jsonc`.
+ *
+ * # Diagnostic & DAR Codes
+ * Pure slicer feeding Block 5 leakage and state scanners (`[Tryte5 246/0xF6 Proceed]`).
+ */                                                                                                                  // | || [B.2] DOC_EAC   ||
 fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option<&str> {                             // | || [B.2] FN_EAC    ||
     if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc) {                     // | || [B.2] EAC_DC    ||
         return None;                                                                                                 // | || [B.2] EAC_DC1   ||
@@ -979,6 +1591,24 @@ fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option
     let act = strip_unquoted_hash(c).trim();                                                                         // | || [B.2] EAC_HS2   ||
     if act.is_empty() { None } else { Some(act) }                                                                    // | || [B.2] EAC_HS3   ||
 }                                                                                                                    // | || [B.2] FN_EACE   ||
+/**
+ * Checks whether an active lowercase Block 5 line leaks upstream Block 1..4 TOML/Slate tables or
+ * CMake setup/test commands into Block 5.
+ *
+ * # Arguments
+ * - `alow`: Lowercased active Block 5 line text.
+ * - `kind`: Classified [`MetadataFileKind`] (`Toml`, `Slate`, `Cmake`, or other).
+ *
+ * # Returns
+ * `true` if forbidden upstream declarations appear in Block 5, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; strips whitespace inside TOML/Slate table headers before prefix matching.
+ *
+ * # Diagnostic & DAR Codes
+ * `true` sets `has_block_leakage`, routed downstream to
+ * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_HCL   ||
 fn has_closing_block_leak(alow: &str, kind: MetadataFileKind) -> bool {                                              // | || [B.2] FN_HCL    ||
     let tr = alow.trim();                                                                                            // | || [B.2] HCL_TR    ||
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate) {                                            // | || [B.2] HCL_TS0   ||
@@ -999,6 +1629,28 @@ fn has_closing_block_leak(alow: &str, kind: MetadataFileKind) -> bool {         
     }                                                                                                                // | || [B.2] HCL_CME   ||
     false                                                                                                            // | || [B.2] HCL_FL    ||
 }                                                                                                                    // | || [B.2] FN_HCLE   ||
+/**
+ * Scans active TOML, Slate, Frame, and Tablet Block 5 lines for Cargo profiles, closing tables,
+ * `t4_state`, closing `role`, and single/multi-line `baton_consumers` lists.
+ *
+ * # Arguments
+ * - `active`: Stripped active payload line.
+ * - `alow`: Lowercased copy of `active`.
+ * - `cur_sec`: Mutable current table/section name.
+ * - `in_baton`: Mutable continuation flag for multi-line bracketed `baton_consumers` arrays.
+ * - `baton_buf`: Mutable accumulator buffer for multi-line bracketed arrays.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with observed tables and key values.
+ *
+ * # Returns
+ * `()`; mutates cursor state and `prof` in place.
+ *
+ * # Panics & Invariants
+ * Never panics; clears `baton_buf` immediately upon matching closing `]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Populates observed Block 5 state cross-checked under
+ * `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_SCP   ||
 fn scan_closing_profiles_and_state(                                                                                  // | || [B.2] FN_SCP    ||
     active: &str, alow: &str, cur_sec: &mut String, in_baton: &mut bool, baton_buf: &mut String,                     // | || [B.2] SCP_A1    ||
     prof: &mut ClosingContractProfile,                                                                               // | || [B.2] SCP_A2    ||
@@ -1054,6 +1706,21 @@ fn scan_closing_profiles_and_state(                                             
         }                                                                                                            // | || [B.2] SCP_LP2E  ||
     }                                                                                                                // | || [B.2] SCP_LP1E  ||
 }                                                                                                                    // | || [B.2] FN_SCPE   ||
+/**
+ * Splits a closing key-value segment across `:=`, `=>`, `=`, or whitelisted `:` operators.
+ *
+ * # Arguments
+ * - `line`: Trimmed active key-value segment from Block 5 or Block 4.
+ *
+ * # Returns
+ * `Some((key, value))` trimmed slices when a recognized operator is present, else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; restricts `:` splitting to `t4_state` and consumer keys.
+ *
+ * # Diagnostic & DAR Codes
+ * Pure parser helper feeding Block 5 honesty validation (`[Tryte5 246/0xF6 Proceed]`).
+ */                                                                                                                  // | || [B.2] DOC_SKV   ||
 fn split_closing_kv(line: &str) -> Option<(&str, &str)> {                                                            // | || [B.2] FN_SKV    ||
     for op in [":=", "=>", "="] {                                                                                    // | || [B.2] SKV_OP    ||
         if let Some((l, r)) = line.split_once(op) { return Some((l.trim(), r.trim())); }                             // | || [B.2] SKV_OP1   ||
@@ -1064,6 +1731,21 @@ fn split_closing_kv(line: &str) -> Option<(&str, &str)> {                       
         Some((k, rhs.trim()))                                                                                        // | || [B.2] SKV_OK1   ||
     } else { None }                                                                                                  // | || [B.2] SKV_OK2   ||
 }                                                                                                                    // | || [B.2] FN_SKVE   ||
+/**
+ * Counts non-empty comma-separated items enclosed between the first `[` and last `]` in `buf`.
+ *
+ * # Arguments
+ * - `buf`: Single- or multi-line bracketed array string (for example `baton_consumers`).
+ *
+ * # Returns
+ * Number of non-empty trimmed items inside `[...]`, or `0` when brackets are absent or empty.
+ *
+ * # Panics & Invariants
+ * Never panics; guards `end <= start + 1` before slicing; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `check_baton_consumers_honesty` under `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_CBI   ||
 fn count_bracket_items(buf: &str) -> usize {                                                                         // | || [B.2] FN_CBI    ||
     let Some(start) = buf.find('[') else { return 0; };                                                              // | || [B.2] CBI_S     ||
     let end = buf.rfind(']').unwrap_or(buf.len());                                                                   // | || [B.2] CBI_E     ||
@@ -1077,6 +1759,28 @@ fn count_bracket_items(buf: &str) -> usize {                                    
 // || | DOC: HOW  - Modular class validator + key-value honesty checks + `eval_closing_scan_status` pure evaluator.     | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: `verify_closing_contract_consistency` & `eval_closing_scan_status` ([MIN/REQ]) ]------------------- | || [B.3.1] HONESTY ||
 // || | - - [ Group B.3.1.a: Class Honesty, Commit Law Honesty & T4 Status Evaluator ] - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+/**
+ * Validates the `@closing_contract` `class=<root>[.<subclass>]` value against `kind`, path
+ * conventions, and `rules`, recording contradictions on `prof`.
+ *
+ * # Arguments
+ * - `v`: Declared `class` attribute value from `@closing_contract`.
+ * - `path`: Optional target file path for filename and extension cross-checks.
+ * - `kind`: Classified [`MetadataFileKind`] selecting the format-specific class validator.
+ * - `cmake_mod`: Precomputed CMake module-vs-orchestrator flag when `kind == Cmake`.
+ * - `rules`: Active [`RuleSet`] holding allowed class and subclass rosters.
+ * - `prof`: Mutable [`ClosingContractProfile`] collecting class contradictions.
+ *
+ * # Returns
+ * `()`; dispatches cleanly across all 16 file kinds.
+ *
+ * # Panics & Invariants
+ * Never panics; uses `split_class_and_subclass` to reject malformed dotted syntax first.
+ *
+ * # Diagnostic & DAR Codes
+ * Contradictions map downstream in `closing::verify` to
+ * `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VCC   ||
 #[allow(clippy::too_many_lines)]                                                                                     // | || [B.3] VCC_AL    ||
 fn validate_closing_class_value(                                                                                     // | || [B.3] FN_VCC    ||
     v: &str, path: Option<&Path>, kind: MetadataFileKind, cmake_mod: Option<bool>, rules: &RuleSet,                  // | || [B.3] VCC_A1    ||
@@ -1144,6 +1848,27 @@ fn validate_closing_class_value(                                                
         _ => {}                                                                                                      // | || [B.3] VCC_DF    ||
     }                                                                                                                // | || [B.3] VCC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_VCCE   ||
+/**
+ * Validates CMake Block 5 `class` (`cmake_closing.<orchestrator|module>` and legacy equivalents)
+ * against `CMakeLists.txt` vs `*.cmake` file paths.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `cmake_mod`: `Some(true)` for `*.cmake`, `Some(false)` for `CMakeLists.txt`, or `None`.
+ * - `rules`: Active [`RuleSet`] holding `closing_cmake_classes`.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; appends contradictions onto `prof.contradictions` when mismatched.
+ *
+ * # Panics & Invariants
+ * Never panics; rejects subclass suffixes on legacy bare CMake classes cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VCM   ||
 fn validate_cmake_closing_class(                                                                                     // | || [B.3] FN_VCM    ||
     v: &str, root: &str, sub: Option<&str>, cmake_mod: Option<bool>, rules: &RuleSet,                                // | || [B.3] VCM_A1    ||
     prof: &mut ClosingContractProfile,                                                                               // | || [B.3] VCM_A2    ||
@@ -1184,6 +1909,27 @@ fn validate_cmake_closing_class(                                                
             "class=cmake_orchestrator"), v));                                                                        // | || [B.3] VCM_JD    ||
     }                                                                                                                // | || [B.3] VCM_K     ||
 }                                                                                                                    // | || [B.3] FN_VCME   ||
+/**
+ * Validates Slate Block 5 `class` (`slate_closing.*` or supported TOML/Cargo closing aliases)
+ * against `cargo.slate`, `config.slate`, `cmake.slate`, and live closing tables.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `fname`: Target file basename for filename-to-subclass verification.
+ * - `rules`: Active [`RuleSet`] holding Slate, TOML, and Cargo closing rosters.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; mutates `prof.contradictions` on mismatch.
+ *
+ * # Panics & Invariants
+ * Never panics; verifies table presence (`closing*`, `package.metadata.closing*`, `term`).
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VSL   ||
 fn validate_slate_closing_class(                                                                                     // | || [B.3] FN_VSL    ||
     v: &str, root: &str, sub: Option<&str>, fname: &str,                                                             // | || [B.3] VSL_A1    ||
     rules: &RuleSet, prof: &mut ClosingContractProfile,                                                              // | || [B.3] VSL_A2    ||
@@ -1244,6 +1990,26 @@ fn validate_slate_closing_class(                                                
             "@closing_contract key 'class={v}' unsupported for Slate Closing"));                                     // | || [B.3] VSL_YB    ||
     }                                                                                                                // | || [B.3] VSL_Z     ||
 }                                                                                                                    // | || [B.3] FN_VSLE   ||
+/**
+ * Validates `.frame` Block 5 `class` (`frame_closing.<track|module|house>`) against `track.frame`
+ * and presence of `+==[ closing.* ]==+` sections.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `fname`: Target file basename (`track.frame` check).
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; mutates `prof.contradictions` on unsupported class, subclass, or missing closing table.
+ *
+ * # Panics & Invariants
+ * Never panics; pins allowed Frame subclasses strictly to `track`, `module`, and `house`.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VFR   ||
 fn validate_frame_closing_class(                                                                                     // | || [B.3] FN_VFR    ||
     v: &str, root: &str, sub: Option<&str>, fname: &str, prof: &mut ClosingContractProfile,                          // | || [B.3] VFR_A1    ||
 ) {                                                                                                                  // | || [B.3] VFR_SIG   ||
@@ -1270,6 +2036,26 @@ fn validate_frame_closing_class(                                                
             "(expected frame_closing.<track|module|house>)"), v));                                                   // | || [B.3] VFR_EC    ||
     }                                                                                                                // | || [B.3] VFR_F     ||
 }                                                                                                                    // | || [B.3] FN_VFRE   ||
+/**
+ * Validates `.tablet` Block 5 `class` (`tablet_closing.<subclass>` and legacy `toml_closing.*`)
+ * against allowed Tablet and TOML subclass tables.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `rules`: Active [`RuleSet`] holding `closing_toml_subclasses`.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; appends contradictions onto `prof.contradictions` on unknown class or subclass.
+ *
+ * # Panics & Invariants
+ * Never panics; enforces exact canonical Tablet subclass whitelist.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VTB   ||
 fn validate_tablet_closing_class(                                                                                    // | || [B.3] FN_VTB    ||
     v: &str, root: &str, sub: Option<&str>, rules: &RuleSet, prof: &mut ClosingContractProfile,                      // | || [B.3] VTB_A1    ||
 ) {                                                                                                                  // | || [B.3] VTB_SIG   ||
@@ -1291,6 +2077,28 @@ fn validate_tablet_closing_class(                                               
             "(expected tablet_closing.<subclass>)"), v));                                                            // | || [B.3] VTB_CC    ||
     }                                                                                                                // | || [B.3] VTB_D     ||
 }                                                                                                                    // | || [B.3] FN_VTBE   ||
+/**
+ * Validates TOML Block 5 `class` (`toml_closing.*` vs `cargo_closing.<manifest|config>`) against
+ * `Cargo.toml`, `.cargo/config.toml`, `track.toml`, hash ledger paths, and live Block 5 tables.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `path`: Optional filesystem path for Cargo manifest/config discrimination.
+ * - `fname`: Target file basename (`track.toml` and `scripture_hash_ledger.toml` checks).
+ * - `rules`: Active [`RuleSet`] holding TOML and Cargo closing class/subclass rosters.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; appends contradictions onto `prof.contradictions` on conflict.
+ *
+ * # Panics & Invariants
+ * Never panics; enforces strict `cargo_closing.config` ban on `[package.metadata.closing*]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VTM   ||
 fn validate_toml_closing_class(                                                                                      // | || [B.3] FN_VTM    ||
     v: &str, root: &str, sub: Option<&str>, path: Option<&Path>, fname: &str, rules: &RuleSet,                       // | || [B.3] VTM_A1    ||
     prof: &mut ClosingContractProfile,                                                                               // | || [B.3] VTM_A2    ||
@@ -1367,6 +2175,27 @@ fn validate_toml_closing_class(                                                 
         }                                                                                                            // | || [B.3] VTM_ZE    ||
     }                                                                                                                // | || [B.3] VTM_END   ||
 }                                                                                                                    // | || [B.3] FN_VTME   ||
+/**
+ * Validates Makefile Block 5 `class` (`makefile_closing.<hub|forwarder>` and legacy aliases)
+ * against forwarder template naming and allowed Makefile subclasses.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `fname`: Target file basename for forwarder conflict detection.
+ * - `rules`: Active [`RuleSet`] holding `closing_makefile_classes` and `makefile_subclasses`.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; mutates `prof.contradictions` on mismatch.
+ *
+ * # Panics & Invariants
+ * Never panics; rejects subclass suffixes on legacy bare Makefile classes.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VMK   ||
 fn validate_makefile_closing_class(                                                                                  // | || [B.3] FN_VMK    ||
     v: &str, root: &str, sub: Option<&str>, fname: &str,                                                             // | || [B.3] VMK_A1    ||
     rules: &RuleSet, prof: &mut ClosingContractProfile,                                                              // | || [B.3] VMK_A2    ||
@@ -1394,6 +2223,28 @@ fn validate_makefile_closing_class(                                             
             "(use makefile_closing.<hub|forwarder>)"), v));                                                          // | || [B.3] VMK_EB    ||
     }                                                                                                                // | || [B.3] VMK_F     ||
 }                                                                                                                    // | || [B.3] FN_VMKE   ||
+/**
+ * Validates C/C++ Block 5 `class` (`c_closing.*`, `cpp_closing.*`, and legacy bare classes)
+ * against `.h`/`.c`/`.hpp`/`.cpp` extensions and sub-orchestrator naming.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `ext`: Optional lowercased file extension for C vs C++ and header vs unit verification.
+ * - `fname`: Target file basename (`_sub_orchestrator.` check).
+ * - `rules`: Active [`RuleSet`] holding `closing_c_classes` and `c_subclasses`.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; mutates `prof.contradictions` on extension, class, or subclass conflict.
+ *
+ * # Panics & Invariants
+ * Never panics; forbids C++ classes on `.h`/`.c` files and C classes on C++ extensions.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VC    ||
 fn validate_c_closing_class(                                                                                         // | || [B.3] FN_VC     ||
     v: &str, root: &str, sub: Option<&str>, ext: Option<&str>, fname: &str, rules: &RuleSet,                         // | || [B.3] VC_A1     ||
     prof: &mut ClosingContractProfile,                                                                               // | || [B.3] VC_A2     ||
@@ -1456,6 +2307,29 @@ fn validate_c_closing_class(                                                    
         }                                                                                                            // | || [B.3] VC_EX9    ||
     }                                                                                                                // | || [B.3] VC_END    ||
 }                                                                                                                    // | || [B.3] FN_VCE    ||
+/**
+ * Validates Rust or Go Block 5 `class` (`rust_closing.<sub|...>` / `go_closing.<sub|...>`)
+ * against the configured class and subclass allowlists.
+ *
+ * # Arguments
+ * - `v`: Full raw `class` string.
+ * - `root`: Root class prefix before any `.`.
+ * - `sub`: Optional subclass suffix after `.`.
+ * - `classes`: Allowed root classes from `RuleSet`.
+ * - `subs`: Allowed subclasses for `canon` from `RuleSet`.
+ * - `canon`: Canonical dotted root (`"rust_closing"` or `"go_closing"`).
+ * - `label`: Human language label (`"Rust"` or `"Go"`) for diagnostic clarity.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; appends contradictions onto `prof.contradictions` when unknown or mismatched.
+ *
+ * # Panics & Invariants
+ * Never panics; rejects subclass suffixes attached to legacy bare class names.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_VRG   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.3] ALW_VRG   ||
 fn validate_rg_closing_class(                                                                                        // | || [B.3] FN_VRG    ||
     v: &str, root: &str, sub: Option<&str>, classes: &[String], subs: &[String],                                     // | || [B.3] VRG_A1    ||
@@ -1474,6 +2348,29 @@ fn validate_rg_closing_class(                                                   
             "@closing_contract legacy class={v} cannot take subclass (use {canon}.<subclass>)"));                    // | || [B.3] VRG_A     ||
     }                                                                                                                // | || [B.3] VRG_B     ||
 }                                                                                                                    // | || [B.3] FN_VRGE   ||
+/**
+ * Cross-checks every declared `@closing_contract` key against live observed Block 5 state,
+ * witnesses, Commit Law, class/subclass rules, and C++ `-fno-exceptions/-fno-rtti` discipline.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] governing language-specific honesty checks.
+ * - `path`: Optional target file path for class/subclass path cross-checks.
+ * - `cmake_mod`: Optional CMake module flag when `kind == Cmake`.
+ * - `rules`: Active [`RuleSet`] holding enum, class, and subclass allowlists.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with all detected contradictions.
+ *
+ * # Returns
+ * `()`; populates `prof.contradictions` in deterministic `BTreeMap` key order.
+ *
+ * # Panics & Invariants
+ * Never panics; checks C++ exception/RTTI ban even when `declared_contract` is empty.
+ *
+ * # Diagnostic & DAR Codes
+ * Contradictions map downstream in `closing::verify` to:
+ * - `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` (general contract honesty drift).
+ * - `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]` (`commit_mode` / `proof_bound` breach).
+ * - `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]` (`class` / `subclass` conflict).
+ */                                                                                                                  // | || [B.3] DOC_VHC   ||
 #[allow(clippy::too_many_lines)]                                                                                     // | || [B.3] VHC_AL    ||
 fn verify_closing_contract_consistency(                                                                              // | || [B.3] FN_VHC    ||
     kind: MetadataFileKind, path: Option<&Path>, cmake_mod: Option<bool>, rules: &RuleSet,                           // | || [B.3] VHC_A1    ||
@@ -1596,6 +2493,28 @@ fn verify_closing_contract_consistency(                                         
         }                                                                                                            // | || [B.3] VHC_MTE   ||
     }                                                                                                                // | || [B.3] VHC_LPE   ||
 }                                                                                                                    // | || [B.3] FN_VHCE   ||
+/**
+ * Validates v0.2.0 `archetype`, `lifecycle`, or `role` enum claims on C/C++, Rust, and Go
+ * `@closing_contract` declarations.
+ *
+ * # Arguments
+ * - `v`: Declared enum value string.
+ * - `kind`: Classified [`MetadataFileKind`] selecting C/C++, Rust, or Go allowlist.
+ * - `c_l`: Allowed C/C++ values from `RuleSet`.
+ * - `r_l`: Allowed Rust values from `RuleSet`.
+ * - `g_l`: Allowed Go values from `RuleSet`.
+ * - `key`: Contract key name (`"archetype"`, `"lifecycle"`, or `"role"`).
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; skips non-v0.2.0 legacy contracts and non-C/Rust/Go file kinds cleanly.
+ *
+ * # Panics & Invariants
+ * Never panics; enforces v0.2.0 enums only when `schema_tier` or dotted `class` is present.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown enum values emit contradictions under `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CCE   ||
 fn check_closing_enum(                                                                                               // | || [B.3] FN_CCE    ||
     v: &str, kind: MetadataFileKind, c_l: &[String], r_l: &[String], g_l: &[String], key: &str,                      // | || [B.3] CCE_A1    ||
     prof: &mut ClosingContractProfile,                                                                               // | || [B.3] CCE_A2    ||
@@ -1612,6 +2531,22 @@ fn check_closing_enum(                                                          
             "@closing_contract declares unknown v0.2.0 {lbl} {key} '{v}' (allowed: {al:?})"));                       // | || [B.3] CCE_ER1   ||
     }                                                                                                                // | || [B.3] CCE_CHE   ||
 }                                                                                                                    // | || [B.3] FN_CCEE   ||
+/**
+ * Verifies `proof_bound=true` honesty: requires a Block 5 Proof Sheet reference in `C.3` and
+ * forbids claiming `+1:PROCEED` over a non-proceed Block 4 `t4_verdict`.
+ *
+ * # Arguments
+ * - `prof`: Mutable [`ClosingContractProfile`] inspected and updated with contradictions.
+ *
+ * # Returns
+ * `()`; pushes contradictions onto `prof.contradictions` when Commit Law proof binding fails.
+ *
+ * # Panics & Invariants
+ * Never panics; cross-checks `observed_t4_state` against `block4_t4_verdict` honestly.
+ *
+ * # Diagnostic & DAR Codes
+ * Proof-bound breaches route downstream to `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_CPB   ||
 fn check_proof_bound_honesty(prof: &mut ClosingContractProfile) {                                                    // | || [B.3] FN_CPB    ||
     if !prof.has_proof_sheet_binding {                                                                               // | || [B.3] CPB_0     ||
         prof.contradictions.push(                                                                                    // | || [B.3] CPB_1     ||
@@ -1627,6 +2562,24 @@ fn check_proof_bound_honesty(prof: &mut ClosingContractProfile) {               
             "while Block 4 t4_verdict is {}"), b4));                                                                 // | || [B.3] CPB_8C    ||
     }                                                                                                                // | || [B.3] CPB_9     ||
 }                                                                                                                    // | || [B.3] FN_CPBE   ||
+/**
+ * Verifies `commit_mode` (`pass_on`, `rest`, or `refused`) agrees with observed Block 5
+ * `t4_state` and any proof-bound Block 4 `t4_verdict`.
+ *
+ * # Arguments
+ * - `v`: Declared `commit_mode` string from `@closing_contract`.
+ * - `prof`: Mutable [`ClosingContractProfile`] updated with Commit Law contradictions.
+ *
+ * # Returns
+ * `()`; rejects invalid mode tokens or state/verdict mismatches.
+ *
+ * # Panics & Invariants
+ * Never panics; enforces exact alignment (`pass_on` -> `+1:PROCEED`, `rest` -> `0:AWAIT`,
+ * `refused` -> `-1:ROLLBACK` or `NULL:HALT`).
+ *
+ * # Diagnostic & DAR Codes
+ * Commit Law breaches route downstream to `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.3] DOC_CCM   ||
 fn check_commit_mode_honesty(v: &str, prof: &mut ClosingContractProfile) {                                           // | || [B.3] FN_CCM    ||
     match v {                                                                                                        // | || [B.3] CCM_MT    ||
         "pass_on" => {                                                                                               // | || [B.3] CCM_P0    ||
@@ -1658,6 +2611,26 @@ fn check_commit_mode_honesty(v: &str, prof: &mut ClosingContractProfile) {      
             "@closing_contract key 'commit_mode={v}' must be pass_on|rest|refused")),                                // | || [B.3] CCM_ER1   ||
     }                                                                                                                // | || [B.3] CCM_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CCME   ||
+/**
+ * Verifies that an unsigned integer minimum count claim (`witness_states` or `t4_positions`)
+ * parses cleanly and does not exceed the observed count.
+ *
+ * # Arguments
+ * - `v`: Declared unsigned integer claim string.
+ * - `obs`: Observed cardinality from Block 5 scanning.
+ * - `key`: Contract key name for diagnostic formatting.
+ * - `set`: Observed tag set printed in mismatch diagnostics.
+ * - `out`: Mutable contradiction vector receiving any error message.
+ *
+ * # Returns
+ * `()`; pushes a contradiction on parse failure or `obs < exp`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero unsafe code.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CMC   ||
 fn check_closing_min_count(                                                                                          // | || [B.3] FN_CMC    ||
     v: &str, obs: usize, key: &str, set: &BTreeSet<&'static str>, out: &mut Vec<String>,                             // | || [B.3] CMC_A1    ||
 ) {                                                                                                                  // | || [B.3] CMC_SIG   ||
@@ -1668,6 +2641,24 @@ fn check_closing_min_count(                                                     
         _ => {}                                                                                                      // | || [B.3] CMC_OK    ||
     }                                                                                                                // | || [B.3] CMC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CMCE   ||
+/**
+ * Verifies `baton_consumers` parses as an unsigned integer and matches the live `baton_consumers`
+ * list count on TOML, Slate, Frame, and Tablet files.
+ *
+ * # Arguments
+ * - `v`: Declared `baton_consumers` integer string.
+ * - `kind`: Classified [`MetadataFileKind`] governing exact-count enforcement.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; pushes contradictions on non-integer strings or observed count mismatches.
+ *
+ * # Panics & Invariants
+ * Never panics; checks parse validity across all formats and exact match on data schemas.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CBC   ||
 fn check_baton_consumers_honesty(                                                                                    // | || [B.3] FN_CBC    ||
     v: &str, kind: MetadataFileKind, prof: &mut ClosingContractProfile,                                              // | || [B.3] CBC_A1    ||
 ) {                                                                                                                  // | || [B.3] CBC_SIG   ||
@@ -1687,6 +2678,24 @@ fn check_baton_consumers_honesty(                                               
         _ => {}                                                                                                      // | || [B.3] CBC_DF    ||
     }                                                                                                                // | || [B.3] CBC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CBCE   ||
+/**
+ * Verifies `@closing_contract` `t4_state` agrees with live observed Block 5 `t4_state` values on
+ * TOML, Slate, Frame, Tablet, and C/C++ files.
+ *
+ * # Arguments
+ * - `v`: Declared `t4_state` string from `@closing_contract`.
+ * - `kind`: Classified [`MetadataFileKind`] controlling strict vs observed comparison.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; mutates `prof.contradictions` when declared and observed `t4_state` diverge.
+ *
+ * # Panics & Invariants
+ * Never panics; ignores kinds without active `t4_state` bindings cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CT4S  ||
 fn check_t4_state_honesty(v: &str, kind: MetadataFileKind, prof: &mut ClosingContractProfile) {                      // | || [B.3] FN_CT4S   ||
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate | MetadataFileKind::Frame                     // | || [B.3] CT4S_0    ||
         | MetadataFileKind::Tablet)                                                                                  // | || [B.3] CT4S_1    ||
@@ -1701,6 +2710,23 @@ fn check_t4_state_honesty(v: &str, kind: MetadataFileKind, prof: &mut ClosingCon
         prof.contradictions.push(format!("@closing_contract claims t4_state={v}, observed {obs}"));                  // | || [B.3] CT4S_8    ||
     }                                                                                                                // | || [B.3] CT4S_E    ||
 }                                                                                                                    // | || [B.3] FN_CT4SE  ||
+/**
+ * Verifies `@closing_contract` `audience` is `dual` or `tri` and that `tri` is backed by live
+ * Everyday, Intermediate, and Senior/Systems WHY prose inside Block 5.
+ *
+ * # Arguments
+ * - `v`: Declared `audience` attribute value.
+ * - `prof`: Mutable [`ClosingContractProfile`] receiving contradiction diagnostics.
+ *
+ * # Returns
+ * `()`; appends contradictions onto `prof.contradictions` when invalid or unsupported by prose.
+ *
+ * # Panics & Invariants
+ * Never panics; guards exact `dual` / `tri` vocabulary.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CAU   ||
 fn check_closing_audience(v: &str, prof: &mut ClosingContractProfile) {                                              // | || [B.3] FN_CAU    ||
     if v == "tri" && !prof.has_tri_audience {                                                                        // | || [B.3] CAU_0     ||
         prof.contradictions.push(concat!(                                                                            // | || [B.3] CAU_1     ||
@@ -1711,6 +2737,25 @@ fn check_closing_audience(v: &str, prof: &mut ClosingContractProfile) {         
             "@closing_contract declares unknown audience='{v}' (expected dual|tri)"));                               // | || [B.3] CAU_5     ||
     }                                                                                                                // | || [B.3] CAU_E     ||
 }                                                                                                                    // | || [B.3] FN_CAUE   ||
+/**
+ * Verifies that an exact-count `@closing_contract` claim (`subsections` or `groups`) parses as an
+ * unsigned integer and equals the live observed Block 5 hierarchy count.
+ *
+ * # Arguments
+ * - `v`: Declared unsigned integer claim string.
+ * - `obs`: Observed subsection or group count in Block 5.
+ * - `key`: Contract key name (`"subsections"` or `"groups"`).
+ * - `out`: Mutable contradiction vector receiving any mismatch or parse error.
+ *
+ * # Returns
+ * `()`; appends to `out` on parse error or `exp != obs`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure numeric equality check.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches route downstream to `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CEC   ||
 fn check_closing_exact_count(v: &str, obs: usize, key: &str, out: &mut Vec<String>) {                                // | || [B.3] FN_CEC    ||
     match v.parse::<usize>() {                                                                                       // | || [B.3] CEC_MT    ||
         Ok(exp) if exp != obs => out.push(format!(                                                                   // | || [B.3] CEC_NE    ||
@@ -1722,11 +2767,25 @@ fn check_closing_exact_count(v: &str, obs: usize, key: &str, out: &mut Vec<Strin
 /**
  * Evaluates an extracted [`ClosingContractProfile`] into [`ClosingScanStatus`].
  *
+ * # Arguments
+ * - `prof`: Reference to an extracted [`ClosingContractProfile`].
+ *
+ * # Returns
+ * [`ClosingScanStatus::Rollback`] on missing banner or hard scan faults,
+ * [`ClosingScanStatus::Proceed`] on framed or contract-backed clean profiles, or
+ * [`ClosingScanStatus::Await`] on clean minimal Block 5 banners.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; deterministic pure classification.
+ *
  * # Diagnostic & DAR Codes
- * - Missing Block 5 banner, geometry fault, contradiction, or leakage -> `Rollback` (`0501..0504`)
- * - Framed Closing Frame or non-empty `@closing_contract` with zero faults ->
- *   `Proceed` (`+1:PROCEED`)
- * - Clean minimal Block 5 banner awaiting enrichment -> `Await` (`0:AWAIT`)
+ * - Missing banner, port drift, contradiction, or leakage -> `Rollback`
+ *   (`[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]`, `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`,
+ *   `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`, or
+ *   `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`).
+ * - Framed Closing Frame or non-empty `@closing_contract` with zero faults -> `Proceed`
+ *   (`[Tryte5 246/0xF6 Proceed]`).
+ * - Clean minimal Block 5 banner awaiting enrichment -> `Await` (`[Tryte5 245/0xF5 Await]`).
  */                                                                                                                  // | || [B.3] DOC_EVS   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EVS    ||
 pub fn eval_closing_scan_status(prof: &ClosingContractProfile) -> ClosingScanStatus {                                // | || [B.3] FN_EVS    ||
@@ -1778,7 +2837,22 @@ const _: () = assert!(                                                          
 );                                                                                                                   // | || [A.1] PIN_DWN1  ||
 /**
  * Compile-time `const` proof certifying Rung-6E (`0x02`) `closing::scan` ABI sizes and downward
- * interlock on `METADATA_SEALED` + `CLOSING_TYPES_SEALED`.
+ * interlock on `METADATA_SEALED` and `CLOSING_TYPES_SEALED`.
+ *
+ * # Arguments
+ * Takes no arguments; evaluates compile-time POD and downward seal constants exclusively.
+ *
+ * # Returns
+ * `true` when `ClosingScanFlightCard` (`12` B), `ClosingScanProofSheet` (`16` B),
+ * `CLOSING_SCAN_REV` (`5`), `CLOSING_SCAN_BATON_BIT` (`0x02`), downward seals, and
+ * `CLOSING_SCAN_MODULE_ID` all hold.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap). Any mismatch trips Block 4 `A.1` static assertions.
+ *
+ * # Diagnostic & DAR Codes
+ * - All pins verified -> `[Tryte5 246/0xF6 Proceed]`.
+ * - Any pin broken -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn closing_scan_static_proof() -> bool {                                                                   // | || [A.1] FN_SP     ||
@@ -1802,8 +2876,21 @@ pub const fn closing_scan_static_proof() -> bool {                              
  * Runs a zero-I/O self-audit over `closing::scan` verifying pure RFC-8259 JSON `"block_5_closing"`,
  * 4-state witness counting, and Shell Block-4 `*_self_audit() {` leakage trapping cleanly.
  *
+ * # Arguments
+ * Takes no arguments; runs deterministic in-memory JSON and Shell fixtures under default rules.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, clean JSON extraction, and Shell leak trapping all agree.
+ *
  * # Errors
- * Returns `"E-CLOS-0506"` if any ABI pin, clean probe, or leakage probe misclassifies.
+ * Returns `Err("E-CLOS-0506")` if any ABI pin, clean probe, or leakage probe misclassifies.
+ *
+ * # Panics & Invariants
+ * Never panics; zero filesystem I/O and non-destructive across all in-memory probes.
+ *
+ * # Diagnostic & DAR Codes
+ * - Self-audit green -> `[Tryte5 246/0xF6 Proceed]`.
+ * - Self-audit fault -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn closing_scan_self_audit() -> Result<(), &'static str> {                                                       // | || [A.2] FN_SA     ||
     if !closing_scan_static_proof() { return Err("E-CLOS-0506"); }                                                   // | || [A.2] SA_SP     ||
@@ -1844,6 +2931,22 @@ pub fn closing_scan_self_audit() -> Result<(), &'static str> {                  
 // || | DAR_ROW_4 | NULL:HALT   | Tryte5 243 (0xF3) | E-CLOS-0506 | Broken ABI pin or scanner self-audit halts leaf.    | || [A.3] DAR_4     ||
 /**
  * Triad gate pairing [`closing_scan_static_proof`] with [`eval_closing_scan_status`].
+ *
+ * # Arguments
+ * - `prof`: Optional extracted [`ClosingContractProfile`] to classify (`None` evaluates standby).
+ *
+ * # Returns
+ * [`ClosingScanStatus::Halt`] on caliper failure, [`eval_closing_scan_status`] for `Some(prof)`,
+ * or [`ClosingScanStatus::Proceed`] when `prof` is `None` and static calipers hold.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation and deterministic across identical profile inputs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed` -> `[Tryte5 246/0xF6 Proceed]` | `Await` -> `[Tryte5 245/0xF5 Await]`.
+ * - `Rollback` -> `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]` or
+ *   `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ * - `Halt` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn closing_scan_triad_gate(prof: Option<&ClosingContractProfile>) -> ClosingScanStatus {                         // | || [A.3] FN_TG     ||
@@ -1864,6 +2967,24 @@ pub fn closing_scan_triad_gate(prof: Option<&ClosingContractProfile>) -> Closing
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`always_pass`): confirms inside-root `100`-col JSONC open-border Block 5 extraction
+     * captures `C.0` map, 4 T4 switches, 4 witness states, third-key seal, Proof Sheet ref, and
+     * `@closing_contract` class cleanly.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if JSONC Block 5 extraction or class parsing drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies clean `[Tryte5 246/0xF6 Proceed]` extraction with zero
+     * `DIAG_CLOS_0501..0505` faults.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_closing_scan_sec1_always_pass_jsonc_and_shell_port() {                                                   // | || [A.4] SEC1_PASS ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T1_R      ||
@@ -1890,6 +3011,23 @@ mod tests {                                                                     
         assert!(p.has_third_key && p.has_proof_sheet_binding);                                                       // | || [A.4] T1_3K     ||
         assert_eq!(p.declared_class(), Some("jsonc_closing.config"));                                                // | || [A.4] T1_CLS    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`never_fail`): verifies pure JSON rejects `//` comments and Shell traps Block 4
+     * `*_self_audit() {` leakage inside Block 5.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if JSON comment drift or Shell Block 4 leakage escapes detection.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]` and
+     * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]` fault detection paths.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_closing_scan_sec2_never_fail_rejects_json_comments_and_audit_leak() {                                    // | || [A.4] SEC2_FAIL ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T2_R      ||
@@ -1903,6 +3041,22 @@ mod tests {                                                                     
         let ps = extract_closing_profile_with_rules(bad_sh, MetadataFileKind::Shell, &rules);                        // | || [A.4] T2_PS     ||
         assert!(ps.has_block_leakage);                                                                               // | || [A.4] T2_SERR   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`invariants`): confirms clean Shell `*_is_ready()` plus `main "$@"` passes leak checks
+     * and minimal `Generic` Block 5 files evaluate cleanly to [`ClosingScanStatus::Await`].
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if Shell closing probes or Generic `Await` status drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[Tryte5 245/0xF5 Await]` non-blocking routing for clean minimal Generic files.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_closing_scan_sec3_invariants_shell_port_and_generic() {                                                  // | || [A.4] SEC3_INV  ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T3_R      ||
@@ -1916,6 +3070,22 @@ mod tests {                                                                     
         let pg = extract_closing_profile_with_rules(gtx, MetadataFileKind::Generic, &rules);                         // | || [A.4] T3_PG     ||
         assert_eq!(eval_closing_scan_status(&pg), ClosingScanStatus::Await);                                         // | || [A.4] T3_AW     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`emerge`): proves [`closing_scan_proof_sheet`], [`closing_scan_flight_card`], and
+     * [`commit_closing_scan_baton`] synthesize and release leaf baton `0x02` end-to-end.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if proof validity, soundness, or baton `0x02` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `1x` baton `0x02` release under `[Tryte5 246/0xF6 Proceed]` (`escalation_code = 0`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_closing_scan_sec4_emergence_proof_sheet_and_commit() {                                                   // | || [A.4] SEC4_EMER ||
         let ps = closing_scan_proof_sheet(None);                                                                     // | || [A.4] T4_PS     ||
@@ -1939,6 +3109,22 @@ mod tests {                                                                     
 /**
  * Evaluates Rung-6E (`0x02`) `closing::scan` calipers and self-audit once (`1x`), returning a
  * fixed 16-byte [`ClosingScanProofSheet`] packing `CLOSING_SCAN_BATON_BIT` (`0x02`).
+ *
+ * # Arguments
+ * - `prof`: Optional extracted [`ClosingContractProfile`] evaluated by Section 3 triad gate.
+ *
+ * # Returns
+ * A 16-byte [`ClosingScanProofSheet`] carrying section verdicts, validity/soundness, escalation
+ * code (`0`, `502`, or `506`), and `earned_baton` (`0x02 << 16` when valid and `t4_verdict >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; runs `closing_scan_self_audit` strictly once (`1x`) with `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Valid and clear -> `escalation_code = 0` (`[Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`).
+ * - Profile rollback -> `escalation_code = 502` (`[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`).
+ * - Caliper or self-audit halt -> `escalation_code = 506`
+ *   (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn closing_scan_proof_sheet(prof: Option<&ClosingContractProfile>) -> ClosingScanProofSheet {                    // | || [A.5] FN_PS     ||
@@ -2001,11 +3187,24 @@ pub fn closing_scan_proof_sheet(prof: Option<&ClosingContractProfile>) -> Closin
 /**
  * Synthesizes a 12-byte [`ClosingScanFlightCard`] from [`closing_scan_proof_sheet`] once (`1x`).
  *
+ * # Arguments
+ * - `prof`: Optional extracted [`ClosingContractProfile`] forwarded once to
+ *   [`closing_scan_proof_sheet`] and summarized into room, fault, and witness counts.
+ *
+ * # Returns
+ * A fixed 12-byte [`ClosingScanFlightCard`] packing `room_count`, `fault_count`, `macro_cpi`,
+ * `micro_si`, `witness_count` (`0..=4`), and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`closing_scan_proof_sheet`] strictly once (`1x`) with `reserved == 0`.
+ *
  * # Diagnostic & DAR Codes
- * - Clean Block 5 extraction -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Clean minimal Block 5 banner -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Missing banner, port drift, contradiction, or leak -> `micro_si = -1` (`E-CLOS-0502`/`0504`)
- * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2` (`E-CLOS-0506`)
+ * - Clean Block 5 extraction -> `macro_cpi = +1`, `micro_si = +1` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Clean minimal Block 5 banner -> `micro_si = 0` (`[Tryte5 245/0xF5 Await]`).
+ * - Missing banner, port drift, lie, or leak -> `micro_si = -1`
+ *   (`[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]` / `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`).
+ * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn closing_scan_flight_card(prof: Option<&ClosingContractProfile>) -> ClosingScanFlightCard {                    // | || [C.1] FN_FC     ||
@@ -2031,11 +3230,37 @@ pub fn closing_scan_flight_card(prof: Option<&ClosingContractProfile>) -> Closin
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `closing::scan` passes its static calipers and four-grain self-audit.
+ *
+ * # Arguments
+ * Takes no arguments; delegates directly to [`closing_scan_self_audit`].
+ *
+ * # Returns
+ * `true` when [`closing_scan_self_audit`] yields `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero filesystem I/O and non-destructive.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_closing_scan_ready() -> bool { closing_scan_self_audit().is_ok() }                                       // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6E `closing::scan` leaf readiness telemetry.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_closing_scan_ready`].
+ *
+ * # Returns
+ * Static ASCII status label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation for the returned string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn closing_scan_status() -> &'static str {                                                                       // | || [C.1] FN_STS    ||
@@ -2055,6 +3280,22 @@ pub fn closing_scan_status() -> &'static str {                                  
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`ClosingScanFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingScanFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt precedence before Rollback, Await, Proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR:PROCEED"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"CLEAR:AWAIT"` -> `[Tryte5 245/0xF5 Await]`.
+ * - `"THROW:ROLLBACK"` -> `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `"TRIP:HALT"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_closing_scan_rail(card: &ClosingScanFlightCard) -> &'static str {                               // | || [C.2] FN_PRL    ||
@@ -2065,6 +3306,20 @@ pub const fn project_closing_scan_rail(card: &ClosingScanFlightCard) -> &'static
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`ClosingScanFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingScanFlightCard`].
+ *
+ * # Returns
+ * `"E-CLOS-0506"` on halt, `"E-CLOS-0502"` on rollback or non-zero `fault_count`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); mirrors `project_closing_scan_rail` safe-stop order.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR"` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+ * - `"E-CLOS-0502"` -> `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `"E-CLOS-0506"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_closing_scan_diag_tag(card: &ClosingScanFlightCard) -> &'static str {                           // | || [C.2] FN_TAG    ||
@@ -2074,6 +3329,21 @@ pub const fn project_closing_scan_diag_tag(card: &ClosingScanFlightCard) -> &'st
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`ClosingScanFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingScanFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); return value is strictly bounded in `243..=246`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` (`0xF6`) -> `Proceed` | `245` (`0xF5`) -> `Await`.
+ * - `244` (`0xF4`) -> `Rollback`.
+ * - `243` (`0xF3`) -> `Halt` (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_closing_scan_tryte5(card: &ClosingScanFlightCard) -> u8 {                                       // | || [C.2] FN_PT5    ||
@@ -2091,10 +3361,25 @@ pub const fn project_closing_scan_tryte5(card: &ClosingScanFlightCard) -> u8 {  
 // || | - - [ Group C.3.1.a: `CLOSING_SCAN_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6E leaf 2 (`closing::scan`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1`; asserted at compile time by `closing::verify` and `closing/mod.rs`
+ * before Rung-6E capsule baton `0x10` compiles.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CLOSING_SCAN_SEALED: u32 = 1;                                                                            // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `CLOSING_SCAN_MODULE_ID` for `@closing_contract` `module_id=true`.
+ *
+ * # Value & Invariants
+ * Aliases [`CLOSING_SCAN_MODULE_ID`]
+ * (`"omnicode.track7.validator.omnicheck.auditors.framework.closing.scan"`) so Block 5 `[C.3]`
+ * identity checks stay synchronized with Block 2 `[O.3]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const CLOSING_SCAN_CLOSING_ID: &str = CLOSING_SCAN_MODULE_ID;                                                  // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -2107,6 +3392,22 @@ pub const CLOSING_SCAN_CLOSING_ID: &str = CLOSING_SCAN_MODULE_ID;               
 // || | - - [ Group C.4.1.a: `can_commit_closing_scan` & `commit_closing_scan_baton` ] - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x02`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingScanFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `CLOSING_SCAN_SEALED == 1`, `fault_count == 0`, `macro_cpi > 0`,
+ * `micro_si >= Await`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); enforces Commit Law refusal for `-1:ROLLBACK` and
+ * `NULL:HALT` cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> baton `0x02` eligible under `[Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`.
+ * - `false` -> rejected under `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]` or
+ *   `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_closing_scan(card: &ClosingScanFlightCard) -> bool {                                         // | || [C.4] FN_CAN    ||
@@ -2120,8 +3421,23 @@ pub const fn can_commit_closing_scan(card: &ClosingScanFlightCard) -> bool {    
 /**
  * Atomically verifies [`can_commit_closing_scan`] before releasing leaf baton `0x02`.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingScanFlightCard`].
+ *
+ * # Returns
+ * `Ok(CLOSING_SCAN_BATON_BIT)` (`0x02`) when [`can_commit_closing_scan`] holds.
+ *
  * # Errors
- * Returns `"E-CLOS-0506"` or `"E-CLOS-0502"` whenever Commit Law refuses baton release.
+ * Returns `Err("E-CLOS-0506")` or `Err("E-CLOS-0502")` from [`project_closing_scan_diag_tag`]
+ * whenever Commit Law refuses baton release.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject gate with no partial release.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(0x02)` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+ * - `Err("E-CLOS-0502")` -> `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `Err("E-CLOS-0506")` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_closing_scan_baton(card: &ClosingScanFlightCard) -> Result<u32, &'static str> {                  // | || [C.4] FN_CMT    ||
     if !can_commit_closing_scan(card) { return Err(project_closing_scan_diag_tag(card)); }                           // | || [C.4] CMT_CHK   ||

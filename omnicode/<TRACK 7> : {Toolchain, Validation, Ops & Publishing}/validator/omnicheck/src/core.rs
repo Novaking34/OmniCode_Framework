@@ -119,6 +119,7 @@
  * - `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds    | -1:ROLLBACK]`: Zone 4 gutter cut/overflow.
  * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds    | -1:ROLLBACK]`: Plain line over `max_cols`.
  * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt          | NULL:HALT  ]`: Rung 1..2 or self-audit halt.
+ * - `[E-CORE-1010 | Tryte5 248/0xF8 TrapBus       | -1:ROLLBACK]`: Unrecognized `--scope` token.
  */                                                                                                                  // | || [O.1] MOD_DOC   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Strict Downward-Only Import Firewall (Zero Upward Rules Imports) | Z=0 FIREWALL ]----------------------+ || [O.2] FIREWALL  ||
@@ -156,8 +157,8 @@ pub use crate::common::vault::{                                                 
 };                                                                                                                   // | || [O.2] EXP_VE    ||
 use crate::common::{COMMON_CRATE_BATON_RUNG2, COMMON_SEALED};                                                        // | || [O.2] USE_COM   ||
 use crate::error::{                                                                                                  // | || [O.2] USE_ERR0  ||
-    DarRepairTicket, DarRepairTier, DiagCoord, DiagDomain, DiagLevel, ERROR_CRATE_BATON_RUNG1,                       // | || [O.2] USE_ERR1  ||
-    ERROR_SEALED, OmniDiagCode, Tryte5Trunk,                                                                         // | || [O.2] USE_ERR2  ||
+    DarRepairTicket, DarRepairTier, DiagCoord, ERROR_CRATE_BATON_RUNG1, ERROR_SEALED,                                // | || [O.2] USE_ERR1  ||
+    OmniDiagCode, Tryte5Trunk,                                                                                       // | || [O.2] USE_ERR2  ||
 };                                                                                                                 // ==| || [O.2] USE_ERRE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Core Revision, 5-Block Spine, Scaffold & Baton Pins | Z=0 PINS ]-----------------------------+ || [REQ] O.3 PINS  ||
@@ -168,22 +169,57 @@ use crate::error::{                                                             
 // || | - - [ Group O.3.1.a: Rev 5, 5-Block Markers, Zero-Heap Scaffold Heads & Rung-3 Masks ] - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Core kernel interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), verified at compile time in Block 4 `A.1` and at runtime inside
+ *   [`can_commit_core`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: ABI revision mismatch halts Rung 3.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CORE_INTERFACE_REV: u32 = 5;                                                                             // ==| || [PIN] REV=5     ||
 /**
  * Sequential 5-Block envelope markers required across clean-room OmniCode artifacts.
+ *
+ * # Value & Invariants
+ * - Exact 5-element ASCII slice `["BLOCK 1:", "BLOCK 2:", "BLOCK 3:", "BLOCK 4:", "BLOCK 5:"]`
+ *   matching Universal 5-Block monotonic envelope order.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing/dup/unordered block.
  */                                                                                                                  // | || [O.3] DOC_BLKS  ||
 pub const REQUIRED_BLOCKS: [&str; 5] = ["BLOCK 1:", "BLOCK 2:", "BLOCK 3:", "BLOCK 4:", "BLOCK 5:"];               // ==| || [PIN] BLKS=5    ||
 /**
  * Zero-heap default explicit scaffold headings rejected in public `.adoc` / `.md` prose.
+ *
+ * # Value & Invariants
+ * - Exact 4-element ASCII array `["PLAY", "PROJECT", "RECORD", "COMMIT"]` consumed by
+ *   [`is_scaffold_heading`] without allocating `RuleSet::builtin_rev5()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: scaffold leak in prose.
  */                                                                                                                  // | || [O.3] DOC_SCF   ||
 pub const DEFAULT_SCAFFOLD_HEADS: [&str; 4] = ["PLAY", "PROJECT", "RECORD", "COMMIT"];                               // | || [PIN] SCF=4     ||
 /**
  * Earned crate-level Rung-3 baton bit matching `src/registry.toml` (`0x0008`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x0008` (`u32`), bitwise-disjoint from Rungs `0..2` (`0x0001..0x0004`), released
+ *   strictly by Block 5 `C.4` [`commit_core_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on preflight fault.
  */                                                                                                                  // | || [O.3] DOC_BR3   ||
 pub const CORE_BATON_RUNG3: u32 = 0x0008;                                                                          // ==| || [PIN] R3=0008   ||
 /**
- * Cumulative foundation baton spanning Rungs `0..3` (`0x0001 | 0x0002 | 0x0004 | 0x0008 = 0x000F`).
+ * Cumulative foundation baton spanning Rungs `0..3` (`0x000F`).
+ *
+ * # Value & Invariants
+ * - Bitwise union of Rung 0 (`0x0001`), Rung 1 (`0x0002`), Rung 2 (`0x0004`), and Rung 3
+ *   (`0x0008`), pinned compile-time to exact `0x000F` in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: foundation bitmask drift halts Rung 3.
  */                                                                                                                  // | || [O.3] DOC_CUM   ||
 pub const CORE_CUMULATIVE_BATON: u32 =                                                                               // | || [PIN] CUM_0     ||
     0x0001 | ERROR_CRATE_BATON_RUNG1 | COMMON_CRATE_BATON_RUNG2 | CORE_BATON_RUNG3;                                // ==| || [PIN] CUM=000F  ||
@@ -199,35 +235,207 @@ pub const CORE_CUMULATIVE_BATON: u32 =                                          
  *
  * Implemented with zero heap by [`DefaultHygieneRulers`] inside Rung 3 (`src/core.rs`) and by
  * Rung-4 `rules::RuleSet` inside `src/rules/schema.rs`.
+ *
+ * # Invariants
+ * - All defaults match Rev-5 Option A (`143+1` LF, `80`-col banner, `100`-col active limit).
+ * - Trait methods are read-only, deterministic, and side-effect-free.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]`: hygiene gates parameterized by these rulers.
+ * - `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Zone 3 active-code advisory threshold.
  */                                                                                                                  // | || [O.4] DOC_HR    ||
 pub trait HygieneRulers {                                                                                            // | || [O.4] HR_DEF    ||
-    /** Returns `true` when non-ASCII bytes (`> 0x7F`) must fail hygiene (`E-CORE-1001`). */                         // | || [O.4] HR_D1     ||
+    /**
+     * Returns `true` when non-ASCII bytes (`> 0x7F`) must fail hygiene.
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the ASCII-floor policy flag.
+     *
+     * # Returns
+     * `bool` (`true` by default under Rev 5).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: non-ASCII byte fault.
+     */                                                                                                              // | || [O.4] HR_D1     ||
     fn ascii_only(&self) -> bool { true }                                                                            // | || [O.4] HR_M1     ||
-    /** Returns `true` when 5-Block banner presence and order are enforced (`E-CORE-1004`). */                       // | || [O.4] HR_D2     ||
+    /**
+     * Returns `true` when 5-Block banner presence and monotonic order are enforced.
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the 5-Block spine policy flag.
+     *
+     * # Returns
+     * `bool` (`true` by default under Rev 5).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: 5-Block order fault.
+     */                                                                                                              // | || [O.4] HR_D2     ||
     fn require_5block(&self) -> bool { true }                                                                        // | || [O.4] HR_M2     ||
-    /** Returns count of sequential block banners enforced (typically `5`). */                                       // | || [O.4] HR_D3     ||
+    /**
+     * Returns count of sequential block banners enforced (typically `5`).
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the required block count.
+     *
+     * # Returns
+     * `usize` equal to `REQUIRED_BLOCKS.len()` (`5`) by default.
+     *
+     * # Panics & Invariants
+     * Never panics. Callers index [`Self::required_block_at`] strictly in `0..count`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing/extra block.
+     */                                                                                                              // | || [O.4] HR_D3     ||
     fn required_block_count(&self) -> usize { REQUIRED_BLOCKS.len() }                                                // | || [O.4] HR_M3     ||
-    /** Returns the `idx`-th required structural block banner marker (`"BLOCK 1:"`..). */                            // | || [O.4] HR_D4     ||
+    /**
+     * Returns the `idx`-th required structural block banner marker (`"BLOCK 1:"`..).
+     *
+     * # Arguments
+     * - `&self` - Ruler set owning the ordered banner marker slice.
+     * - `idx` - Zero-based block index strictly less than [`Self::required_block_count`].
+     *
+     * # Returns
+     * Borrowed `&str` banner token for block `idx + 1`.
+     *
+     * # Panics & Invariants
+     * Panics if `idx >= self.required_block_count()`. Default indexes [`REQUIRED_BLOCKS`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing/unordered block.
+     */                                                                                                              // | || [O.4] HR_D4     ||
     fn required_block_at(&self, idx: usize) -> &str { REQUIRED_BLOCKS[idx] }                                         // | || [O.4] HR_M4     ||
-    /** Returns maximum columns permitted on `====` divider banners (`80`, `E-CORE-1005`). */                        // | || [O.4] HR_D5     ||
+    /**
+     * Returns maximum columns permitted on `====` divider banners (`80`).
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the divider banner ceiling.
+     *
+     * # Returns
+     * `usize` column ceiling (`BANNER_COLS = 80` by default).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1005 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: banner overflow fault.
+     */                                                                                                              // | || [O.4] HR_D5     ||
     fn banner_cols(&self) -> usize { BANNER_COLS }                                                                   // | || [O.4] HR_M5     ||
-    /** Returns maximum line width for standard source lines (`100`, `E-CORE-1008`). */                              // | || [O.4] HR_D6     ||
+    /**
+     * Returns maximum line width for standard source lines (`100`).
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the plain-line column limit.
+     *
+     * # Returns
+     * `usize` column ceiling (`MAX_LINE_COLS = 100` by default).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: line over `max_line_cols`.
+     */                                                                                                              // | || [O.4] HR_D6     ||
     fn max_line_cols(&self) -> usize { MAX_LINE_COLS }                                                               // | || [O.4] HR_M6     ||
-    /** Returns Sovereign Vault frame width (`143`, `E-CORE-1007`). */                                               // | || [O.4] HR_D7     ||
+    /**
+     * Returns Sovereign Vault frame width (`143`).
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the closed Option A vault column width.
+     *
+     * # Returns
+     * `usize` vault width (`SOVEREIGN_VAULT_COLS = 143` by default).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: gutter cut / hull overflow.
+     */                                                                                                              // | || [O.4] HR_D7     ||
     fn vault_cols(&self) -> usize { SOVEREIGN_VAULT_COLS }                                                           // | || [O.4] HR_M7     ||
-    /** Returns maximum line width for modern open-border `.adoc` documents (`100`). */                              // | || [O.4] HR_D8     ||
+    /**
+     * Returns maximum line width for modern open-border `.adoc` documents (`100`).
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the AsciiDoc line ceiling.
+     *
+     * # Returns
+     * `usize` column ceiling (`ADOC_MAX_LINE_COLS = 100` by default).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.adoc` line overflow.
+     */                                                                                                              // | || [O.4] HR_D8     ||
     fn adoc_max_line_cols(&self) -> usize { ADOC_MAX_LINE_COLS }                                                     // | || [O.4] HR_M8     ||
-    /** Returns open-border `.adoc` ceiling/floor beam column width (`100`). */                                      // | || [O.4] HR_D9     ||
+    /**
+     * Returns open-border `.adoc` ceiling/floor beam column width (`100`).
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the AsciiDoc open-border beam width.
+     *
+     * # Returns
+     * `usize` beam width (`ADOC_CEILING_COLS = 100` by default).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.adoc` beam width drift.
+     */                                                                                                              // | || [O.4] HR_D9     ||
     fn adoc_ceiling_cols(&self) -> usize { ADOC_CEILING_COLS }                                                       // | || [O.4] HR_M9     ||
-    /** Returns `true` when legacy closed-border `.adoc` docs retain `1024`-col tolerance. */                        // | || [O.4] HR_D10    ||
+    /**
+     * Returns `true` when legacy closed-border `.adoc` docs retain `1024`-col tolerance.
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying legacy AsciiDoc compatibility policy.
+     *
+     * # Returns
+     * `bool` (`true` by default under Rev 5).
+     *
+     * # Panics & Invariants
+     * Never panics. Evaluated by [`effective_adoc_max_line_cols`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: legacy `.adoc` overflow.
+     */                                                                                                              // | || [O.4] HR_D10    ||
     fn adoc_allow_closed_legacy(&self) -> bool { true }                                                              // | || [O.4] HR_M10    ||
-    /** Returns open-border `.md` HTML-comment ceiling/floor beam column width (`100`). */                           // | || [O.4] HR_D11    ||
+    /**
+     * Returns open-border `.md` HTML-comment ceiling/floor beam column width (`100`).
+     *
+     * # Arguments
+     * - `&self` - Ruler set supplying the Markdown open-border beam width.
+     *
+     * # Returns
+     * `usize` beam width (`MD_CEILING_COLS = 100` by default).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure read-only accessor.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.md` beam width drift.
+     */                                                                                                              // | || [O.4] HR_D11    ||
     fn md_ceiling_cols(&self) -> usize { MD_CEILING_COLS }                                                           // | || [O.4] HR_M11    ||
 }                                                                                                                    // | || [O.4] HR_END    ||
 /**
  * Zero-size, zero-heap Rev-5 default implementation of [`HygieneRulers`].
  *
  * Replaces heap-allocating `RuleSet::builtin_rev5()` inside [`audit_common_hygiene`].
+ *
+ * # Fields
+ * Unit struct carrying zero fields (`size_of::<DefaultHygieneRulers>() == 0`).
+ *
+ * # Invariants
+ * - Inherits every Rev-5 default method from [`HygieneRulers`] verbatim.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]`: default thresholds enforced in hygiene pass.
  */                                                                                                                  // | || [O.4] DOC_DHR   ||
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]                                                                // | || [O.4] DHR_DRV   ||
 pub struct DefaultHygieneRulers;                                                                                     // | || [O.4] DHR_DEF   ||
@@ -235,29 +443,64 @@ impl HygieneRulers for DefaultHygieneRulers {}                                  
 // || | - - [ Group O.4.1.b: Audit Granularity Scopes, Quad-State T4Verdict & Severity ] - - - - - - - - - - - - - - -  | || [GRP] O.4.1.b   ||
 /**
  * Requested audit granularity passed from CLI or callers (`auto`, `whole`, or `block`).
+ *
+ * # Variants
+ * - `Auto`: defaults to `BlockUnit` only on living template schemas, else `WholeFile`.
+ * - `Whole`: mandates all 5 blocks (`BLOCK 1:`..`BLOCK 5:`) in monotonic order.
+ * - `Block`: grades only the present block subset (`1..=5`) for WIP or template prefabs.
+ *
+ * # Invariants
+ * - Parsed from CLI `--scope` tokens via [`ScopeMode::parse`] and formatted via `as_str`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1010 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: unrecognized `--scope` token.
  */                                                                                                                  // | || [O.4] DOC_SM    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]                                                                // | || [O.4] SM_DRV    ||
 pub enum ScopeMode {                                                                                                 // | || [O.4] SM_DEF    ||
-    /** Uses `BlockUnit` only for living template schemas; else `WholeFile`. */                                      // | || [O.4] SM_D1     ||
+    /**
+     * Uses `BlockUnit` only for living template schemas; else `WholeFile`.
+     */                                                                                                              // | || [O.4] SM_D1     ||
     #[default]                                                                                                       // | || [O.4] SM_DF     ||
     Auto,                                                                                                            // | || [O.4] SM_V1     ||
-    /** Strictly requires all 5 blocks (`BLOCK 1:`..`BLOCK 5:`) in monotonic order. */                               // | || [O.4] SM_D2     ||
+    /**
+     * Strictly requires all 5 blocks (`BLOCK 1:`..`BLOCK 5:`) in monotonic order.
+     */                                                                                                              // | || [O.4] SM_D2     ||
     Whole,                                                                                                           // | || [O.4] SM_V2     ||
-    /** Evaluates only the present block(s) (`1..=5`) for block-by-block WIP or prefabs. */                          // | || [O.4] SM_D3     ||
+    /**
+     * Evaluates only the present block(s) (`1..=5`) for block-by-block WIP or prefabs.
+     */                                                                                                              // | || [O.4] SM_D3     ||
     Block,                                                                                                           // | || [O.4] SM_V3     ||
 }                                                                                                                    // | || [O.4] SM_END    ||
 /**
  * Resolved dual-granularity audit scope governing whole-file vs block-unit grading.
+ *
+ * # Variants
+ * - `WholeFile`: requires the complete 5-Block spine (`0x1F`).
+ * - `BlockUnit`: evaluates a single block or partial slice tracked by `present_mask`.
+ *
+ * # Invariants
+ * - Produced deterministically by [`detect_audit_scope`] from `(path, text, mode)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing or empty block scope.
  */                                                                                                                  // | || [O.4] DOC_AS    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] AS_DRV    ||
 pub enum AuditScope {                                                                                                // | || [O.4] AS_DEF    ||
-    /** Full 5-block sovereign artifact (`BLOCK 1:`..`BLOCK 5:` mandatory). */                                       // | || [O.4] AS_D1     ||
+    /**
+     * Full 5-block sovereign artifact (`BLOCK 1:`..`BLOCK 5:` mandatory).
+     */                                                                                                              // | || [O.4] AS_D1     ||
     WholeFile,                                                                                                       // | || [O.4] AS_V1     ||
-    /** Individual block template or WIP slice (`present_mask` bit `i` = Block `i + 1`). */                          // | || [O.4] AS_D2     ||
+    /**
+     * Individual block template or WIP slice (`present_mask` bit `i` = Block `i + 1`).
+     */                                                                                                              // | || [O.4] AS_D2     ||
     BlockUnit {                                                                                                      // | || [O.4] AS_V2     ||
-        /** Bitmask of present `BLOCK 1..5` banners (`bit 0` = Block 1 .. `bit 4` = Block 5). */                     // | || [O.4] AS_F1     ||
+        /**
+         * Bitmask of present `BLOCK 1..5` banners (`bit 0` = Block 1 .. `bit 4` = Block 5).
+         */                                                                                                          // | || [O.4] AS_F1     ||
         present_mask: u8,                                                                                            // | || [O.4] AS_PM     ||
-        /** `true` when buffer is a living template schema under `validator/templates/`. */                          // | || [O.4] AS_F2     ||
+        /**
+         * `true` when buffer is a living template schema under `validator/templates/`.
+         */                                                                                                          // | || [O.4] AS_F2     ||
         is_template_schema: bool,                                                                                    // | || [O.4] AS_TS     ||
     },                                                                                                               // | || [O.4] AS_V2E    ||
 }                                                                                                                    // | || [O.4] AS_END    ||
@@ -266,26 +509,62 @@ pub enum AuditScope {                                                           
  *
  * Maps cleanly to POSIX exit status (`0` on `Proceed`, non-zero on `Rollback` / `Halt`) and
  * Track 0 Tryte5 sentinels (`246 Proceed`, `245 Await`, `244 Rollback`, `243 Halt`).
+ *
+ * # Variants
+ * - `Proceed (+1)`: zero blocking errors; safe to advance (`+1:PROCEED`).
+ * - `Await (0)`: intentionally parked pending prerequisites (`0:AWAIT`).
+ * - `Rollback (-1)`: recoverable structural/contract violation (`-1:ROLLBACK`).
+ * - `Halt (-2)`: fail-closed safety or boundary tripwire (`NULL:HALT`).
+ *
+ * # Invariants
+ * - Maps 1:1 onto [`Tryte5Trunk`] via [`T4Verdict::tryte5_trunk`] and signed `t4_weight`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]`: force `T4Verdict::Rollback`.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: forces `T4Verdict::Halt`.
  */                                                                                                                  // | || [O.4] DOC_T4    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] T4_DRV    ||
 pub enum T4Verdict {                                                                                                 // | || [O.4] T4_DEF    ||
-    /** All invariant checks passed with zero blocking errors (`+1:PROCEED`). */                                     // | || [O.4] T4_D1     ||
+    /**
+     * All invariant checks passed with zero blocking errors (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] T4_D1     ||
     Proceed,                                                                                                         // | || [O.4] T4_V1     ||
-    /** Audit intentionally parked awaiting missing prerequisites (`0:AWAIT`). */                                    // | || [O.4] T4_D2     ||
+    /**
+     * Audit intentionally parked awaiting missing prerequisites (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] T4_D2     ||
     Await,                                                                                                           // | || [O.4] T4_V2     ||
-    /** Structural or contract violation found; reverse and repair (`-1:ROLLBACK`). */                               // | || [O.4] T4_D3     ||
+    /**
+     * Structural or contract violation found; reverse and repair (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] T4_D3     ||
     Rollback,                                                                                                        // | || [O.4] T4_V3     ||
-    /** Hard safety or boundary tripwire fired (`NULL:HALT`). */                                                     // | || [O.4] T4_D4     ||
+    /**
+     * Hard safety or boundary tripwire fired (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] T4_D4     ||
     Halt,                                                                                                            // | || [O.4] T4_V4     ||
 }                                                                                                                    // | || [O.4] T4_END    ||
 /**
  * Diagnostic impact level attached to each [`CheckIssue`].
+ *
+ * # Variants
+ * - `Warn`: non-blocking advisory notice (`W-*`, `0:AWAIT`).
+ * - `Error`: blocking violation forcing [`T4Verdict::Rollback`] (`E-*`, `-1:ROLLBACK`).
+ *
+ * # Invariants
+ * - `CheckReport::verdict` checks solely `Severity::Error` counts; warnings stay advisory.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: recorded with `Severity::Warn`.
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]`: recorded with `Severity::Error`.
  */                                                                                                                  // | || [O.4] DOC_SEV   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] SEV_DRV   ||
 pub enum Severity {                                                                                                  // | || [O.4] SEV_DEF   ||
-    /** Advisory notice; informs the operator without failing the run. */                                            // | || [O.4] SEV_D1    ||
+    /**
+     * Advisory notice; informs the operator without failing the run.
+     */                                                                                                              // | || [O.4] SEV_D1    ||
     Warn,                                                                                                            // | || [O.4] SEV_V1    ||
-    /** Blocking defect; forces [`T4Verdict::Rollback`] and non-zero exit status. */                                 // | || [O.4] SEV_D2    ||
+    /**
+     * Blocking defect; forces [`T4Verdict::Rollback`] and non-zero exit status.
+     */                                                                                                              // | || [O.4] SEV_D2    ||
     Error,                                                                                                           // | || [O.4] SEV_V2    ||
 }                                                                                                                    // | || [O.4] SEV_END   ||
 // || | ---[ O.4.2: CheckIssue, Five-Block Conformance Tiers, CheckReport & Pair Identity ([MIN/REQ]) ]---------------  | || [O.4.2] REPORT  ||
@@ -295,196 +574,461 @@ pub enum Severity {                                                             
  *
  * Carries optional Rung-1 [`OmniDiagCode`] and [`DarRepairTicket`] coordinates alongside plain
  * ASCII prose so both human stewards and CPI-SI DAR agents pinpoint exact faults cleanly.
+ *
+ * # Fields
+ * - `file`, `line`: inspected target path and optional 1-based source line coordinate.
+ * - `severity`, `message`: blocking/advisory impact and self-contained ASCII explanation.
+ * - `diag_code`, `dar_ticket`: structured Rung-1 diagnostic code and actionable repair ticket.
+ *
+ * # Invariants
+ * - Whenever `dar_ticket` is `Some(t)`, `diag_code` equals `Some(t.code)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
  */                                                                                                                  // | || [O.4] DOC_CI    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] CI_DRV    ||
 pub struct CheckIssue {                                                                                              // | || [O.4] CI_DEF    ||
-    /** Path to the inspected file (or synthetic fixture identifier in tests). */                                    // | || [O.4] CI_F1     ||
+    /**
+     * Path to the inspected file (or synthetic fixture identifier in tests).
+     */                                                                                                              // | || [O.4] CI_F1     ||
     pub file: PathBuf,                                                                                               // | || [O.4] CI_FIL    ||
-    /** Optional 1-based source line number where the violation surfaced. */                                         // | || [O.4] CI_F2     ||
+    /**
+     * Optional 1-based source line number where the violation surfaced.
+     */                                                                                                              // | || [O.4] CI_F2     ||
     pub line: Option<usize>,                                                                                         // | || [O.4] CI_LN     ||
-    /** Advisory [`Severity::Warn`] vs. blocking [`Severity::Error`]. */                                             // | || [O.4] CI_F3     ||
+    /**
+     * Advisory [`Severity::Warn`] vs. blocking [`Severity::Error`].
+     */                                                                                                              // | || [O.4] CI_F3     ||
     pub severity: Severity,                                                                                          // | || [O.4] CI_SEV    ||
-    /** Clear, self-contained explanation of the violated invariant. */                                              // | || [O.4] CI_F4     ||
+    /**
+     * Clear, self-contained explanation of the violated invariant.
+     */                                                                                                              // | || [O.4] CI_F4     ||
     pub message: String,                                                                                             // | || [O.4] CI_MSG    ||
-    /** Optional Rung-1 hierarchical diagnostic code and Tryte5 sentinel trunk. */                                   // | || [O.4] CI_F5     ||
+    /**
+     * Optional Rung-1 hierarchical diagnostic code and Tryte5 sentinel trunk.
+     */                                                                                                              // | || [O.4] CI_F5     ||
     pub diag_code: Option<OmniDiagCode>,                                                                             // | || [O.4] CI_DC     ||
-    /** Optional actionable DAR localization and tiered repair ticket. */                                            // | || [O.4] CI_F6     ||
+    /**
+     * Optional actionable DAR localization and tiered repair ticket.
+     */                                                                                                              // | || [O.4] CI_F6     ||
     pub dar_ticket: Option<DarRepairTicket>,                                                                         // | || [O.4] CI_DAR    ||
 }                                                                                                                    // | || [O.4] CI_END    ||
-/** Quad-state Sovereign Metadata Standard classification verdict (`Block 1`). */                                    // | || [O.4] DOC_MT    ||
+/**
+ * Quad-state Sovereign Metadata Standard classification verdict (`Block 1`).
+ *
+ * # Variants
+ * - `Standard (+1:STANDARD)`: full Option A Block 1 vault with valid seal and contract.
+ * - `Minimal (0:MINIMAL)`: clean minimal/skeleton-mode Block 1.
+ * - `AlignedOutdated (-1:OUTDATED)`: clean legacy Rev-5 or `140`-col Block 1.
+ * - `Misaligned (NULL:ERROR)`: broken metadata syntax, tampered seal, or blocking errors.
+ *
+ * # Invariants
+ * - [`MetadataTier::is_passing`] returns `false` solely for `Misaligned`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0101..0108 | Tryte5 248..251]`: force `MetadataTier::Misaligned`.
+ */                                                                                                                  // | || [O.4] DOC_MT    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] MT_DRV    ||
 pub enum MetadataTier {                                                                                              // | || [O.4] MT_DEF    ||
-    /** Full Option A Sovereign Vellum Vault (`+1:STANDARD`). */                                                     // | || [O.4] MT_D1     ||
+    /**
+     * Full Option A Sovereign Vellum Vault (`+1:STANDARD`).
+     */                                                                                                              // | || [O.4] MT_D1     ||
     Standard,                                                                                                        // | || [O.4] MT_V1     ||
-    /** Clean minimal / skeleton-mode Block 1 (`0:MINIMAL`). */                                                      // | || [O.4] MT_D2     ||
+    /**
+     * Clean minimal / skeleton-mode Block 1 (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] MT_D2     ||
     Minimal,                                                                                                         // | || [O.4] MT_V2     ||
-    /** Clean legacy Rev 5 or transitional `140`-col Block 1 (`-1:OUTDATED`). */                                     // | || [O.4] MT_D3     ||
+    /**
+     * Clean legacy Rev 5 or transitional `140`-col Block 1 (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] MT_D3     ||
     AlignedOutdated,                                                                                                 // | || [O.4] MT_V3     ||
-    /** Broken metadata syntax, tampered seal, or errors (`NULL:ERROR`). */                                          // | || [O.4] MT_D4     ||
+    /**
+     * Broken metadata syntax, tampered seal, or errors (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] MT_D4     ||
     Misaligned,                                                                                                      // | || [O.4] MT_V4     ||
 }                                                                                                                    // | || [O.4] MT_END    ||
-/** Quad-state Opening Block conformance classification (`Block 2`). */                                              // | || [O.4] DOC_OT    ||
+/**
+ * Quad-state Opening Block conformance classification (`Block 2`).
+ *
+ * # Variants
+ * - `Standard (+1:STANDARD)`: full Option A Opening Vestibule with honest `@intake_posture`.
+ * - `Minimal (0:MINIMAL)`: clean minimal/skeleton-mode Block 2.
+ * - `AlignedOutdated (-1:OUTDATED)`: clean legacy Rev-5 or `140`-col Block 2.
+ * - `Misaligned (NULL:ERROR)`: missing `BLOCK 2:`, broken hull, or dishonest posture.
+ *
+ * # Invariants
+ * - [`OpeningTier::is_passing`] returns `false` solely for `Misaligned`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-OPEN-0201..0206 | Tryte5 248..251]`: force `OpeningTier::Misaligned`.
+ */                                                                                                                  // | || [O.4] DOC_OT    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] OT_DRV    ||
 pub enum OpeningTier {                                                                                               // | || [O.4] OT_DEF    ||
-    /** Full Option A Opening Vestibule with honest `@intake_posture` (`+1:STANDARD`). */                            // | || [O.4] OT_D1     ||
+    /**
+     * Full Option A Opening Vestibule with honest `@intake_posture` (`+1:STANDARD`).
+     */                                                                                                              // | || [O.4] OT_D1     ||
     Standard,                                                                                                        // | || [O.4] OT_V1     ||
-    /** Clean minimal / skeleton-mode Block 2 (`0:MINIMAL`). */                                                      // | || [O.4] OT_D2     ||
+    /**
+     * Clean minimal / skeleton-mode Block 2 (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] OT_D2     ||
     Minimal,                                                                                                         // | || [O.4] OT_V2     ||
-    /** Clean legacy Rev 5 or transitional `140`-col Block 2 (`-1:OUTDATED`). */                                     // | || [O.4] OT_D3     ||
+    /**
+     * Clean legacy Rev 5 or transitional `140`-col Block 2 (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] OT_D3     ||
     AlignedOutdated,                                                                                                 // | || [O.4] OT_V3     ||
-    /** Missing `BLOCK 2:`, broken hull, or dishonest posture (`NULL:ERROR`). */                                     // | || [O.4] OT_D4     ||
+    /**
+     * Missing `BLOCK 2:`, broken hull, or dishonest posture (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] OT_D4     ||
     Misaligned,                                                                                                      // | || [O.4] OT_V4     ||
 }                                                                                                                    // | || [O.4] OT_END    ||
-/** Quad-state Body Block conformance classification (`Block 3`). */                                                 // | || [O.4] DOC_BT    ||
+/**
+ * Quad-state Body Block conformance classification (`Block 3`).
+ *
+ * # Variants
+ * - `Standard (+1:STANDARD)`: full Option A Body Card with zero leaks & honest `@body_contract`.
+ * - `Minimal (0:MINIMAL)`: clean minimal/skeleton-mode Block 3.
+ * - `AlignedOutdated (-1:OUTDATED)`: clean legacy Rev-5 or `140`-col Block 3.
+ * - `Misaligned (NULL:ERROR)`: missing `BLOCK 3:`, fractured frame, leakage, or drift.
+ *
+ * # Invariants
+ * - [`BodyTier::is_passing`] returns `false` solely for `Misaligned`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-BODY-0301..0306 | Tryte5 248..251]`: force `BodyTier::Misaligned`.
+ */                                                                                                                  // | || [O.4] DOC_BT    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] BT_DRV    ||
 pub enum BodyTier {                                                                                                  // | || [O.4] BT_DEF    ||
-    /** Full Option A Body Card with zero leaks & honest `@body_contract` (`+1:STANDARD`). */                        // | || [O.4] BT_D1     ||
+    /**
+     * Full Option A Body Card with zero leaks & honest `@body_contract` (`+1:STANDARD`).
+     */                                                                                                              // | || [O.4] BT_D1     ||
     Standard,                                                                                                        // | || [O.4] BT_V1     ||
-    /** Clean minimal / skeleton-mode Block 3 (`0:MINIMAL`). */                                                      // | || [O.4] BT_D2     ||
+    /**
+     * Clean minimal / skeleton-mode Block 3 (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] BT_D2     ||
     Minimal,                                                                                                         // | || [O.4] BT_V2     ||
-    /** Clean legacy Rev 5 or transitional `140`-col Block 3 (`-1:OUTDATED`). */                                     // | || [O.4] BT_D3     ||
+    /**
+     * Clean legacy Rev 5 or transitional `140`-col Block 3 (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] BT_D3     ||
     AlignedOutdated,                                                                                                 // | || [O.4] BT_V3     ||
-    /** Missing `BLOCK 3:`, fractured frame, leakage, or contract drift (`NULL:ERROR`). */                           // | || [O.4] BT_D4     ||
+    /**
+     * Missing `BLOCK 3:`, fractured frame, leakage, or contract drift (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] BT_D4     ||
     Misaligned,                                                                                                      // | || [O.4] BT_V4     ||
 }                                                                                                                    // | || [O.4] BT_END    ||
-/** Quad-state Audit Block conformance classification (`Block 4`). */                                                // | || [O.4] DOC_AT    ||
+/**
+ * Quad-state Audit Block conformance classification (`Block 4`).
+ *
+ * # Variants
+ * - `Standard (+1:STANDARD)`: full Option A QA Bench with honest `@audit_contract`.
+ * - `Minimal (0:MINIMAL)`: clean minimal/skeleton-mode Block 4.
+ * - `AlignedOutdated (-1:OUTDATED)`: clean legacy Rev-5 or `140`-col Block 4.
+ * - `Misaligned (NULL:ERROR)`: missing `BLOCK 4:`, destructive op, leakage, or false contract.
+ *
+ * # Invariants
+ * - [`AuditTier::is_passing`] returns `false` solely for `Misaligned`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0401..0406 | Tryte5 248..251]`: force `AuditTier::Misaligned`.
+ */                                                                                                                  // | || [O.4] DOC_AT    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] AT_DRV    ||
 pub enum AuditTier {                                                                                                 // | || [O.4] AT_DEF    ||
-    /** Full Option A QA Bench with honest `@audit_contract` (`+1:STANDARD`). */                                     // | || [O.4] AT_D1     ||
+    /**
+     * Full Option A QA Bench with honest `@audit_contract` (`+1:STANDARD`).
+     */                                                                                                              // | || [O.4] AT_D1     ||
     Standard,                                                                                                        // | || [O.4] AT_V1     ||
-    /** Clean minimal / skeleton-mode Block 4 (`0:MINIMAL`). */                                                      // | || [O.4] AT_D2     ||
+    /**
+     * Clean minimal / skeleton-mode Block 4 (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] AT_D2     ||
     Minimal,                                                                                                         // | || [O.4] AT_V2     ||
-    /** Valid legacy Rev 5 or transitional `140`-col Block 4 (`-1:OUTDATED`). */                                     // | || [O.4] AT_D3     ||
+    /**
+     * Valid legacy Rev 5 or transitional `140`-col Block 4 (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] AT_D3     ||
     AlignedOutdated,                                                                                                 // | || [O.4] AT_V3     ||
-    /** Missing `BLOCK 4:`, destructive op, leakage, or false contract (`NULL:ERROR`). */                            // | || [O.4] AT_D4     ||
+    /**
+     * Missing `BLOCK 4:`, destructive op, leakage, or false contract (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] AT_D4     ||
     Misaligned,                                                                                                      // | || [O.4] AT_V4     ||
 }                                                                                                                    // | || [O.4] AT_END    ||
-/** Quad-state Closing Block conformance classification (`Block 5`). */                                              // | || [O.4] DOC_CT    ||
+/**
+ * Quad-state Closing Block conformance classification (`Block 5`).
+ *
+ * # Variants
+ * - `Standard (+1:STANDARD)`: full Option A Closing Output Port with 4 T4 exits & contract.
+ * - `Minimal (0:MINIMAL)`: clean minimal/skeleton-mode Block 5.
+ * - `AlignedOutdated (-1:OUTDATED)`: clean legacy Rev-5 or `140`-col Block 5.
+ * - `Misaligned (NULL:ERROR)`: missing `BLOCK 5:`, leakage, or false `@closing_contract`.
+ *
+ * # Invariants
+ * - [`ClosingTier::is_passing`] returns `false` solely for `Misaligned`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CLOS-0501..0506 | Tryte5 248..251]`: force `ClosingTier::Misaligned`.
+ */                                                                                                                  // | || [O.4] DOC_CT    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] CT_DRV    ||
 pub enum ClosingTier {                                                                                               // | || [O.4] CT_DEF    ||
-    /** Full Option A Closing Output Port with 4 T4 exits & contract (`+1:STANDARD`). */                             // | || [O.4] CT_D1     ||
+    /**
+     * Full Option A Closing Output Port with 4 T4 exits & contract (`+1:STANDARD`).
+     */                                                                                                              // | || [O.4] CT_D1     ||
     Standard,                                                                                                        // | || [O.4] CT_V1     ||
-    /** Clean minimal / skeleton-mode Block 5 (`0:MINIMAL`). */                                                      // | || [O.4] CT_D2     ||
+    /**
+     * Clean minimal / skeleton-mode Block 5 (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] CT_D2     ||
     Minimal,                                                                                                         // | || [O.4] CT_V2     ||
-    /** Valid legacy Rev 5 or transitional `140`-col Block 5 (`-1:OUTDATED`). */                                     // | || [O.4] CT_D3     ||
+    /**
+     * Valid legacy Rev 5 or transitional `140`-col Block 5 (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] CT_D3     ||
     AlignedOutdated,                                                                                                 // | || [O.4] CT_V3     ||
-    /** Missing `BLOCK 5:`, leakage, or false `@closing_contract` (`NULL:ERROR`). */                                 // | || [O.4] CT_D4     ||
+    /**
+     * Missing `BLOCK 5:`, leakage, or false `@closing_contract` (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] CT_D4     ||
     Misaligned,                                                                                                      // | || [O.4] CT_V4     ||
 }                                                                                                                    // | || [O.4] CT_END    ||
 /**
  * Aggregated validation outcome collected across one or more audited targets.
+ *
+ * # Fields
+ * - `items_checked`: count of inspected files, directories, or fixture suites.
+ * - `metadata_*`, `opening_*`, `body_*`, `audit_*`, `closing_*`: per-block tier tallies.
+ * - `notes`, `traces`, `issues`: informational notices, `-v` traces, and localized diagnostics.
+ *
+ * # Invariants
+ * - [`CheckReport::verdict`] returns `T4Verdict::Proceed` iff `error_count() == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
  */                                                                                                                  // | || [O.4] DOC_CR    ||
 #[derive(Debug, Default)]                                                                                            // | || [O.4] CR_DRV    ||
 pub struct CheckReport {                                                                                             // | || [O.4] CR_DEF    ||
-    /** Count of files, Track directories, or fixture suites inspected. */                                           // | || [O.4] CR_D0     ||
+    /**
+     * Count of files, Track directories, or fixture suites inspected.
+     */                                                                                                              // | || [O.4] CR_D0     ||
     pub items_checked: usize,                                                                                        // | || [O.4] CR_IC     ||
-    /** Count of audited files achieving full `+1:STANDARD` Block 1 metadata. */                                     // | || [O.4] CR_D1     ||
+    /**
+     * Count of audited files achieving full `+1:STANDARD` Block 1 metadata.
+     */                                                                                                              // | || [O.4] CR_D1     ||
     pub metadata_standard: usize,                                                                                    // | || [O.4] CR_MS     ||
-    /** Count of audited files passing Block 1 in clean skeleton mode (`0:MINIMAL`). */                              // | || [O.4] CR_D2     ||
+    /**
+     * Count of audited files passing Block 1 in clean skeleton mode (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] CR_D2     ||
     pub metadata_minimal: usize,                                                                                     // | || [O.4] CR_MM     ||
-    /** Count of audited files passing Block 1 as legacy (`-1:OUTDATED`). */                                         // | || [O.4] CR_D3     ||
+    /**
+     * Count of audited files passing Block 1 as legacy (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] CR_D3     ||
     pub metadata_outdated: usize,                                                                                    // | || [O.4] CR_MO     ||
-    /** Count of audited files failing Block 1 (`NULL:ERROR`). */                                                    // | || [O.4] CR_D4     ||
+    /**
+     * Count of audited files failing Block 1 (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] CR_D4     ||
     pub metadata_misaligned: usize,                                                                                  // | || [O.4] CR_MX     ||
-    /** Count of audited files achieving full `+1:STANDARD` Block 2 opening. */                                      // | || [O.4] CR_D5     ||
+    /**
+     * Count of audited files achieving full `+1:STANDARD` Block 2 opening.
+     */                                                                                                              // | || [O.4] CR_D5     ||
     pub opening_standard: usize,                                                                                     // | || [O.4] CR_OS     ||
-    /** Count of audited files passing Block 2 in clean skeleton mode (`0:MINIMAL`). */                              // | || [O.4] CR_D6     ||
+    /**
+     * Count of audited files passing Block 2 in clean skeleton mode (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] CR_D6     ||
     pub opening_minimal: usize,                                                                                      // | || [O.4] CR_OM     ||
-    /** Count of audited files passing Block 2 as legacy (`-1:OUTDATED`). */                                         // | || [O.4] CR_D7     ||
+    /**
+     * Count of audited files passing Block 2 as legacy (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] CR_D7     ||
     pub opening_outdated: usize,                                                                                     // | || [O.4] CR_OO     ||
-    /** Count of audited files failing Block 2 (`NULL:ERROR`). */                                                    // | || [O.4] CR_D8     ||
+    /**
+     * Count of audited files failing Block 2 (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] CR_D8     ||
     pub opening_misaligned: usize,                                                                                   // | || [O.4] CR_OX     ||
-    /** Count of audited files achieving full `+1:STANDARD` Block 3 body. */                                         // | || [O.4] CR_D9     ||
+    /**
+     * Count of audited files achieving full `+1:STANDARD` Block 3 body.
+     */                                                                                                              // | || [O.4] CR_D9     ||
     pub body_standard: usize,                                                                                        // | || [O.4] CR_BS     ||
-    /** Count of audited files passing Block 3 in clean skeleton mode (`0:MINIMAL`). */                              // | || [O.4] CR_D10    ||
+    /**
+     * Count of audited files passing Block 3 in clean skeleton mode (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] CR_D10    ||
     pub body_minimal: usize,                                                                                         // | || [O.4] CR_BM     ||
-    /** Count of audited files passing Block 3 as legacy (`-1:OUTDATED`). */                                         // | || [O.4] CR_D11    ||
+    /**
+     * Count of audited files passing Block 3 as legacy (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] CR_D11    ||
     pub body_outdated: usize,                                                                                        // | || [O.4] CR_BO     ||
-    /** Count of audited files failing Block 3 (`NULL:ERROR`). */                                                    // | || [O.4] CR_D12    ||
+    /**
+     * Count of audited files failing Block 3 (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] CR_D12    ||
     pub body_misaligned: usize,                                                                                      // | || [O.4] CR_BX     ||
-    /** Count of audited files achieving full `+1:STANDARD` Block 4 audit. */                                        // | || [O.4] CR_D13    ||
+    /**
+     * Count of audited files achieving full `+1:STANDARD` Block 4 audit.
+     */                                                                                                              // | || [O.4] CR_D13    ||
     pub audit_standard: usize,                                                                                       // | || [O.4] CR_AS     ||
-    /** Count of audited files passing Block 4 in clean skeleton mode (`0:MINIMAL`). */                              // | || [O.4] CR_D14    ||
+    /**
+     * Count of audited files passing Block 4 in clean skeleton mode (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] CR_D14    ||
     pub audit_minimal: usize,                                                                                        // | || [O.4] CR_AM     ||
-    /** Count of audited files passing Block 4 as legacy (`-1:OUTDATED`). */                                         // | || [O.4] CR_D15    ||
+    /**
+     * Count of audited files passing Block 4 as legacy (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] CR_D15    ||
     pub audit_outdated: usize,                                                                                       // | || [O.4] CR_AO     ||
-    /** Count of audited files failing Block 4 (`NULL:ERROR`). */                                                    // | || [O.4] CR_D16    ||
+    /**
+     * Count of audited files failing Block 4 (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] CR_D16    ||
     pub audit_misaligned: usize,                                                                                     // | || [O.4] CR_AX     ||
-    /** Count of audited files achieving full `+1:STANDARD` Block 5 closing. */                                      // | || [O.4] CR_D17    ||
+    /**
+     * Count of audited files achieving full `+1:STANDARD` Block 5 closing.
+     */                                                                                                              // | || [O.4] CR_D17    ||
     pub closing_standard: usize,                                                                                     // | || [O.4] CR_CS     ||
-    /** Count of audited files passing Block 5 in clean skeleton mode (`0:MINIMAL`). */                              // | || [O.4] CR_D18    ||
+    /**
+     * Count of audited files passing Block 5 in clean skeleton mode (`0:MINIMAL`).
+     */                                                                                                              // | || [O.4] CR_D18    ||
     pub closing_minimal: usize,                                                                                      // | || [O.4] CR_CM     ||
-    /** Count of audited files passing Block 5 as legacy (`-1:OUTDATED`). */                                         // | || [O.4] CR_D19    ||
+    /**
+     * Count of audited files passing Block 5 as legacy (`-1:OUTDATED`).
+     */                                                                                                              // | || [O.4] CR_D19    ||
     pub closing_outdated: usize,                                                                                     // | || [O.4] CR_CO     ||
-    /** Count of audited files failing Block 5 (`NULL:ERROR`). */                                                    // | || [O.4] CR_D20    ||
+    /**
+     * Count of audited files failing Block 5 (`NULL:ERROR`).
+     */                                                                                                              // | || [O.4] CR_D20    ||
     pub closing_misaligned: usize,                                                                                   // | || [O.4] CR_CX     ||
-    /** Informational notes emitted during execution. */                                                             // | || [O.4] CR_D21    ||
+    /**
+     * Informational notes emitted during execution.
+     */                                                                                                              // | || [O.4] CR_D21    ||
     pub notes: Vec<String>,                                                                                          // | || [O.4] CR_NT     ||
-    /** Ordered provenance traces recording what each auditor read and verified. */                                  // | || [O.4] CR_D22    ||
+    /**
+     * Ordered provenance traces recording what each auditor read and verified.
+     */                                                                                                              // | || [O.4] CR_D22    ||
     pub traces: Vec<String>,                                                                                         // | || [O.4] CR_TR     ||
-    /** Ordered list of warnings and errors discovered across checked items. */                                      // | || [O.4] CR_D23    ||
+    /**
+     * Ordered list of warnings and errors discovered across checked items.
+     */                                                                                                              // | || [O.4] CR_D23    ||
     pub issues: Vec<CheckIssue>,                                                                                     // | || [O.4] CR_IS     ||
 }                                                                                                                    // | || [O.4] CR_END    ||
 /**
  * Shared schema identity and lifecycle seal metadata extracted from paired `.toml` / `.tablet`.
+ *
+ * # Fields
+ * - `id`, `name`: canonical dot-separated schema ID and machine-readable schema stem.
+ * - `pair_ref`, `t4_state`: companion twin filename and Block 5 closing lifecycle token.
+ *
+ * # Invariants
+ * - Both halves of a Track 0..7 data pair must match on `id`, `name`, and `t4_state`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: twin parity drift.
  */                                                                                                                  // | || [O.4] DOC_DPI   ||
 #[derive(Debug, Clone, PartialEq, Eq, Default)]                                                                      // | || [O.4] DPI_DRV   ||
 pub struct DataPairIdentity {                                                                                        // | || [O.4] DPI_DEF   ||
-    /** Canonical dot-separated schema identifier (`omnicode.trackN.data...`). */                                    // | || [O.4] DPI_F1    ||
+    /**
+     * Canonical dot-separated schema identifier (`omnicode.trackN.data...`).
+     */                                                                                                              // | || [O.4] DPI_F1    ||
     pub id: String,                                                                                                  // | || [O.4] DPI_ID    ||
-    /** Machine-readable schema name (`signed_tribble_register_bank`, etc.). */                                      // | || [O.4] DPI_F2    ||
+    /**
+     * Machine-readable schema name (`signed_tribble_register_bank`, etc.).
+     */                                                                                                              // | || [O.4] DPI_F2    ||
     pub name: String,                                                                                                // | || [O.4] DPI_NM    ||
-    /** Declared companion twin filename (`<stem>.tablet` or `<stem>.toml`). */                                      // | || [O.4] DPI_F3    ||
+    /**
+     * Declared companion twin filename (`<stem>.tablet` or `<stem>.toml`).
+     */                                                                                                              // | || [O.4] DPI_F3    ||
     pub pair_ref: String,                                                                                            // | || [O.4] DPI_PR    ||
-    /** Closing lifecycle verdict token (`+1:PROCEED`, `0:AWAIT`, etc.) when present. */                             // | || [O.4] DPI_F4    ||
+    /**
+     * Closing lifecycle verdict token (`+1:PROCEED`, `0:AWAIT`, etc.) when present.
+     */                                                                                                              // | || [O.4] DPI_F4    ||
     pub t4_state: String,                                                                                            // | || [O.4] DPI_T4    ||
 }                                                                                                                    // | || [O.4] DPI_END   ||
 // || | ---[ O.4.3: CoreStatus, 20B Flight Card, 16B Proof Sheet & Rung-3 DAR Codes ([STD]) ]-------------------------  | || [O.4.3] PODS    ||
 // || | - - [ Group O.4.3.a: CoreStatus, 20B CoreFlightCard, 16B CoreProofSheet & `DIAG_CORE_*` ] - - - - - - - - - -   | || [GRP] O.4.3.a   ||
 /**
  * Quad-state T4 outcome governing Rung-3 `core` preflight and Flight Card synthesis.
+ *
+ * # Variants
+ * - `Proceed (+1)`: Rung 1..2 seals and core hygiene kernel passed cleanly.
+ * - `Await (0)`: Zone 3 advisory or optional standby probe holding at rest.
+ * - `Rollback (-1)`: recoverable hygiene violation (`E-CORE-1001..1008`) detected cleanly.
+ * - `Halt (-2)`: Rung 1..2 seal or self-audit halt (`E-CORE-1009`) locked fail-closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Discriminants are pinned compile-time in Block 4 `A.1` static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]` (`Rollback`), `[E-CORE-1009 | Tryte5 243]` (`Halt`).
  */                                                                                                                  // | || [O.4] DOC_CS    ||
 #[repr(i8)]                                                                                                          // | || [O.4] CS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CS_DRV    ||
 pub enum CoreStatus {                                                                                                // | || [O.4] CS_DEF    ||
-    /** Nominal `+1:PROCEED`: Rung 1..2 seals and core hygiene kernel passed cleanly. */                             // | || [O.4] CS_D1     ||
+    /**
+     * Nominal `+1:PROCEED`: Rung 1..2 seals and core hygiene kernel passed cleanly.
+     */                                                                                                              // | || [O.4] CS_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Balanced `0:AWAIT`: Zone 3 advisory or optional standby probe holding at rest. */                            // | || [O.4] CS_D2     ||
+    /**
+     * Balanced `0:AWAIT`: Zone 3 advisory or optional standby probe holding at rest.
+     */                                                                                                              // | || [O.4] CS_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Recoverable `-1:ROLLBACK`: hygiene violation (`E-CORE-1001..1008`) detected cleanly. */                      // | || [O.4] CS_D3     ||
+    /**
+     * Recoverable `-1:ROLLBACK`: hygiene violation (`E-CORE-1001..1008`) detected cleanly.
+     */                                                                                                              // | || [O.4] CS_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Fail-closed `NULL:HALT` (`-2`): Rung 1..2 seal or self-audit halt (`E-CORE-1009`). */                        // | || [O.4] CS_D4     ||
+    /**
+     * Fail-closed `NULL:HALT` (`-2`): Rung 1..2 seal or self-audit halt (`E-CORE-1009`).
+     */                                                                                                              // | || [O.4] CS_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] CS_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Core Flight Card POD emitted in Block 5 `C.1`.
  *
- * # ABI Layout (`20` bytes, alignment `4`, zero hidden padding)
- * `rev (4B) + baton_mask (4B) + cumulative_mask (4B) + dar_code (2B) + tryte5_trunk (1B) +`
- * `macro_cpi (1B) + micro_si (1B) + blocks_expected (1B) + active_limit (1B) + reserved (1B)`.
+ * # Fields
+ * - `rev`, `baton_mask`, `cumulative_mask`: ABI rev (`5`), Rung-3 (`0x0008`), Rungs 0..3 mask.
+ * - `dar_code`, `tryte5_trunk`, `macro_cpi`, `micro_si`: fault subcode, trunk, dual-rail T4.
+ * - `blocks_expected`, `active_limit`, `reserved`: 5-Block pin (`5`), line limit (`100`), pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero hidden padding:
+ * `4 + 4 + 4 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 20` bytes (pinned compile-time in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask == CORE_BATON_RUNG3` and `cumulative_mask == 0x000F` iff preflight passed.
+ * - `reserved == 0` unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1009 | Tryte5 243..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
  */                                                                                                                  // | || [O.4] DOC_CFC   ||
 #[repr(C)]                                                                                                           // | || [O.4] CFC_REPR  ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CFC_DRV   ||
 pub struct CoreFlightCard {                                                                                          // | || [O.4] CFC_DEF   ||
-    /** Interface revision stamped by preflight (`CORE_INTERFACE_REV == 5`). */                                      // | || [O.4] CFC_F1    ||
+    /**
+     * Interface revision stamped by preflight (`CORE_INTERFACE_REV == 5`).
+     */                                                                                                              // | || [O.4] CFC_F1    ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-3 baton (`CORE_BATON_RUNG3 = 0x0008`) on `>= 0:AWAIT`, else `0`. */                              // | || [O.4] CFC_F2    ||
+    /**
+     * Earned Rung-3 baton (`CORE_BATON_RUNG3 = 0x0008`) on `>= 0:AWAIT`, else `0`.
+     */                                                                                                              // | || [O.4] CFC_F2    ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Cumulative foundation baton (`0x000F`) when Rungs `0..3` hold clear, else `0`. */                            // | || [O.4] CFC_F3    ||
+    /**
+     * Cumulative foundation baton (`0x000F`) when Rungs `0..3` hold clear, else `0`.
+     */                                                                                                              // | || [O.4] CFC_F3    ||
     pub cumulative_mask: u32,                                                                                        // | || [POD] CUMUL     ||
-    /** Zero when clean, else core DAR subcode (`1001..=1009`). */                                                   // | || [O.4] CFC_F4    ||
+    /**
+     * Zero when clean, else core DAR subcode (`1001..=1009`).
+     */                                                                                                              // | || [O.4] CFC_F4    ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Active Track 0 Tryte5 sentinel trunk byte (`243..=255`). */                                                  // | || [O.4] CFC_F5    ||
+    /**
+     * Active Track 0 Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] CFC_F5    ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** Macro `CPI-` rail ground clarity (`+1` self-audit clear, `-2` tripwire). */                                  // | || [O.4] CFC_F6    ||
+    /**
+     * Macro `CPI-` rail ground clarity (`+1` self-audit clear, `-2` tripwire).
+     */                                                                                                              // | || [O.4] CFC_F6    ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro `-SI` rail verdict (`+1/0/-1/-2` matching [`CoreStatus`]). */                                          // | || [O.4] CFC_F7    ||
+    /**
+     * Micro `-SI` rail verdict (`+1/0/-1/-2` matching [`CoreStatus`]).
+     */                                                                                                              // | || [O.4] CFC_F7    ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Required 5-Block spine count (`5`). */                                                                       // | || [O.4] CFC_F8    ||
+    /**
+     * Required 5-Block spine count (`5`).
+     */                                                                                                              // | || [O.4] CFC_F8    ||
     pub blocks_expected: u8,                                                                                         // | || [POD] BLKS      ||
-    /** Default active line column limit (`100`). */                                                                 // | || [O.4] CFC_F9    ||
+    /**
+     * Default active line column limit (`100`).
+     */                                                                                                              // | || [O.4] CFC_F9    ||
     pub active_limit: u8,                                                                                            // | || [POD] LIMIT     ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`). */                                    // | || [O.4] CFC_F10   ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] CFC_F10   ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
@@ -492,69 +1036,92 @@ pub struct CoreFlightCard {                                                     
  *
  * Interlocks downward on sealed Rung 1 (`ERROR_SEALED == 1`) and Rung 2 (`COMMON_SEALED == 1`)
  * in `O(1)` before evaluating Block 4 criteria once (`1x`) and releasing or withholding baton.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone lattice summary and zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding:
+ * `4 + 2 + 2 + 8*1 = 16` bytes (pinned compile-time in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds]` and `[E-CORE-1009 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_CPS   ||
 #[repr(C)]                                                                                                           // | || [O.4] CPS_REPR  ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CPS_DRV   ||
 pub struct CoreProofSheet {                                                                                          // | || [O.4] CPS_DEF   ||
-    /** Earned Rung-3 baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                              // | || [O.4] CPS_F1    ||
+    /**
+     * Earned Rung-3 baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] CPS_F1    ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] CPS_F2    ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] CPS_F2    ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else core DAR subcode (`1001..=1009`). */                                                   // | || [O.4] CPS_F3    ||
+    /**
+     * Zero when clean, else core DAR subcode (`1001..=1009`).
+     */                                                                                                              // | || [O.4] CPS_F3    ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers and Rung 1..2 seal verdict (`+1` or `-2`). */                                      // | || [O.4] CPS_F4    ||
+    /**
+     * Section 1 static calipers and Rung 1..2 seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] CPS_F4    ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 non-destructive self-audit verdict (`+1` or `-2`). */                                              // | || [O.4] CPS_F5    ||
+    /**
+     * Section 2 non-destructive self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] CPS_F5    ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live hygiene probe verdict (`+1`, `0`, `-1`, or `-2`). */                                          // | || [O.4] CPS_F6    ||
+    /**
+     * Section 3 live hygiene probe verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] CPS_F6    ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] CPS_F7    ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] CPS_F7    ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] CPS_F8    ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] CPS_F8    ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] CPS_F9    ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] CPS_F9    ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] CPS_F10   ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] CPS_F10   ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] CPS_F11   ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] CPS_F11   ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
-/** `[E-CORE-1001 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Non-ASCII byte `> 0x7F`. */                       // | || [O.4] DOC_1001  ||
-pub const DIAG_CORE_NON_ASCII: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] D1001_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1001, Tryte5Trunk::TrapParityCrc,                                            // | || [O.4] D1001_1   ||
-);                                                                                                                   // | || [O.4] D1001_E   ||
-/** `[E-CORE-1002 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Carriage return `0x0D` (CRLF). */                       // | || [O.4] DOC_1002  ||
-pub const DIAG_CORE_CRLF_LINE_ENDING: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] D1002_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1002, Tryte5Trunk::TrapBus,                                                  // | || [O.4] D1002_1   ||
-);                                                                                                                   // | || [O.4] D1002_E   ||
-/** `[E-CORE-1003 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Invalid UTF-8 payload decode error. */                  // | || [O.4] DOC_1003  ||
-pub const DIAG_CORE_INVALID_UTF8: OmniDiagCode = OmniDiagCode::with_trunk(                                           // | || [O.4] D1003_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1003, Tryte5Trunk::TrapBus,                                                  // | || [O.4] D1003_1   ||
-);                                                                                                                   // | || [O.4] D1003_E   ||
-/** `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Missing/dup/unordered block. */                   // | || [O.4] DOC_1004  ||
-pub const DIAG_CORE_FIVE_BLOCK_ORDER: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] D1004_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1004, Tryte5Trunk::TrapParityCrc,                                            // | || [O.4] D1004_1   ||
-);                                                                                                                   // | || [O.4] D1004_E   ||
-/** `[E-CORE-1005 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Divider banner exceeds limit. */                     // | || [O.4] DOC_1005  ||
-pub const DIAG_CORE_BANNER_OVERFLOW: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] D1005_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1005, Tryte5Trunk::TrapBounds,                                               // | || [O.4] D1005_1   ||
-);                                                                                                                   // | || [O.4] D1005_E   ||
-/** `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Zone 3 active code refactor advisory. */                      // | || [O.4] DOC_1006  ||
-pub const DIAG_CORE_ZONE3_REFACTOR: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] D1006_0   ||
-    DiagLevel::Warn, DiagDomain::Core, 1006, Tryte5Trunk::Await,                                                     // | || [O.4] D1006_1   ||
-);                                                                                                                   // | || [O.4] D1006_E   ||
-/** `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Zone 4 gutter cut or overflow. */                    // | || [O.4] DOC_1007  ||
-pub const DIAG_CORE_ZONE4_GUTTER_CUT: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] D1007_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1007, Tryte5Trunk::TrapBounds,                                               // | || [O.4] D1007_1   ||
-);                                                                                                                   // | || [O.4] D1007_E   ||
-/** `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Line exceeds `max_line_cols`. */                     // | || [O.4] DOC_1008  ||
-pub const DIAG_CORE_LINE_OVER_MAX: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] D1008_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1008, Tryte5Trunk::TrapBounds,                                               // | || [O.4] D1008_1   ||
-);                                                                                                                   // | || [O.4] D1008_E   ||
-/** `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung 1..2 seal or self-audit halt. */                        // | || [O.4] DOC_1009  ||
-pub const DIAG_CORE_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] D1009_0   ||
-    DiagLevel::Error, DiagDomain::Core, 1009, Tryte5Trunk::Halt,                                                     // | || [O.4] D1009_1   ||
-);                                                                                                                   // | || [O.4] D1009_E   ||
+/**
+ * Re-exports all 10 canonical Rung-3 `core` diagnostic codes from Rung 1 `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_CORE_NON_ASCII`: `[E-CORE-1001 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`
+ * - `DIAG_CORE_CRLF_LINE_ENDING`: `[E-CORE-1002 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ * - `DIAG_CORE_INVALID_UTF8`: `[E-CORE-1003 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ * - `DIAG_CORE_FIVE_BLOCK_ORDER`: `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc]`
+ * - `DIAG_CORE_BANNER_OVERFLOW`: `[E-CORE-1005 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_CORE_ZONE3_REFACTOR`: `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`
+ * - `DIAG_CORE_ZONE4_GUTTER_CUT`: `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_CORE_LINE_OVER_MAX`: `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_CORE_SELF_AUDIT_HALT`: `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`
+ * - `DIAG_CORE_BAD_SCOPE`: `[E-CORE-1010 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ */                                                                                                                  // | || [O.4] DOC_1001  ||
+pub use crate::error::{                                                                                              // | || [O.4] D1001_0   ||
+    DIAG_CORE_BAD_SCOPE, DIAG_CORE_BANNER_OVERFLOW, DIAG_CORE_CRLF_LINE_ENDING,                                      // | || [O.4] D1001_1   ||
+    DIAG_CORE_FIVE_BLOCK_ORDER, DIAG_CORE_INVALID_UTF8, DIAG_CORE_LINE_OVER_MAX,                                     // | || [O.4] D1001_2   ||
+    DIAG_CORE_NON_ASCII, DIAG_CORE_SELF_AUDIT_HALT, DIAG_CORE_ZONE3_REFACTOR,                                        // | || [O.4] D1001_3   ||
+    DIAG_CORE_ZONE4_GUTTER_CUT,                                                                                      // | || [O.4] D1001_4   ||
+};                                                                                                                 // ==| || [O.4] D1009_E   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Defines the four clear status lights (`+1/0/-1/NULL`), report clipboard, and exact     : || [O.5] HUMAN     ||
@@ -590,8 +1157,20 @@ impl ScopeMode {                                                                
     /**
      * Parses a CLI `--scope` selector token (`auto`, `whole`, or `block`).
      *
+     * # Arguments
+     * - `token` - Raw CLI string trimmed and matched case-insensitively.
+     *
+     * # Returns
+     * `Ok(ScopeMode)` matching `"auto"`, `"whole"`, or `"block"`.
+     *
      * # Errors
-     * Returns a concise diagnostic string when `token` is unrecognized.
+     * Returns `Err(String)` containing `"invalid --scope"` when `token` is unrecognized.
+     *
+     * # Panics & Invariants
+     * Never panics. Case-insensitive ASCII matching only.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1010 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: unrecognized `--scope` token.
      */                                                                                                              // | || [B.1] DOC_SMP   ||
     pub fn parse(token: &str) -> Result<Self, String> {                                                              // | || [B.1] FN_SMP    ||
         match token.trim().to_ascii_lowercase().as_str() {                                                           // | || [B.1] SMP_M     ||
@@ -601,7 +1180,21 @@ impl ScopeMode {                                                                
             other => Err(format!("invalid --scope '{other}' (expected auto, whole, or block)")),                     // | || [B.1] SMP_ERR   ||
         }                                                                                                            // | || [B.1] SMP_ME    ||
     }                                                                                                                // | || [B.1] FN_SMPE   ||
-    /** Returns the canonical ASCII CLI token (`"auto"`, `"whole"`, or `"block"`). */                                // | || [B.1] DOC_SMS   ||
+    /**
+     * Returns the canonical ASCII CLI token (`"auto"`, `"whole"`, or `"block"`).
+     *
+     * # Arguments
+     * - `self` - Audit granularity mode variant to render.
+     *
+     * # Returns
+     * Static lowercase ASCII string token matching [`ScopeMode::parse`].
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn` inverse of [`ScopeMode::parse`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1010 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: canonical CLI scope spelling.
+     */                                                                                                              // | || [B.1] DOC_SMS   ||
     #[must_use]                                                                                                      // | || [B.1] MU_SMS    ||
     pub const fn as_str(self) -> &'static str {                                                                      // | || [B.1] FN_SMS    ||
         match self {                                                                                                 // | || [B.1] SMS_M     ||
@@ -612,7 +1205,22 @@ impl ScopeMode {                                                                
     }                                                                                                                // | || [B.1] FN_SMSE   ||
 }                                                                                                                    // | || [B.1] IMPL_SME  ||
 impl AuditScope {                                                                                                    // | || [B.1] IMPL_AS   ||
-    /** Returns `true` when 1-based block `block_num` (`1..=5`) is active in this scope. */                          // | || [B.1] DOC_HB    ||
+    /**
+     * Returns `true` when 1-based block `block_num` (`1..=5`) is active in this scope.
+     *
+     * # Arguments
+     * - `self` - Resolved [`AuditScope`] governing whole-file vs block-unit grading.
+     * - `block_num` - 1-based OmniCode block number (`1..=5`).
+     *
+     * # Returns
+     * `true` when `block_num` lies in `1..=5` and is covered by `self`; otherwise `false`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn` rejecting out-of-range block indices (`0` or `> 5`).
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: block presence guard.
+     */                                                                                                              // | || [B.1] DOC_HB    ||
     #[must_use]                                                                                                      // | || [B.1] MU_HB     ||
     pub const fn has_block(self, block_num: usize) -> bool {                                                         // | || [B.1] FN_HB     ||
         if block_num < 1 || block_num > 5 {                                                                          // | || [B.1] HB_CHK    ||
@@ -623,17 +1231,59 @@ impl AuditScope {                                                               
             Self::BlockUnit { present_mask, .. } => (present_mask & (1u8 << (block_num - 1))) != 0,                  // | || [B.1] HB_B      ||
         }                                                                                                            // | || [B.1] HB_ME     ||
     }                                                                                                                // | || [B.1] FN_HBE    ||
-    /** Returns `true` when evaluating a single block or partial block slice. */                                     // | || [B.1] DOC_IBU   ||
+    /**
+     * Returns `true` when evaluating a single block or partial block slice.
+     *
+     * # Arguments
+     * - `self` - Resolved [`AuditScope`] value to inspect.
+     *
+     * # Returns
+     * `true` iff `self` is [`AuditScope::BlockUnit`].
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: block-unit scope guard.
+     */                                                                                                              // | || [B.1] DOC_IBU   ||
     #[must_use]                                                                                                      // | || [B.1] MU_IBU    ||
     pub const fn is_block_unit(self) -> bool {                                                                       // | || [B.1] FN_IBU    ||
         matches!(self, Self::BlockUnit { .. })                                                                       // | || [B.1] IBU_R     ||
     }                                                                                                                // | || [B.1] FN_IBUE   ||
-    /** Returns `true` when evaluating a living template schema blueprint. */                                        // | || [B.1] DOC_ITS   ||
+    /**
+     * Returns `true` when evaluating a living template schema blueprint.
+     *
+     * # Arguments
+     * - `self` - Resolved [`AuditScope`] value to inspect.
+     *
+     * # Returns
+     * `true` iff `self` is `AuditScope::BlockUnit { is_template_schema: true, .. }`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: template-schema routing.
+     */                                                                                                              // | || [B.1] DOC_ITS   ||
     #[must_use]                                                                                                      // | || [B.1] MU_ITS    ||
     pub const fn is_template_schema(self) -> bool {                                                                  // | || [B.1] FN_ITS    ||
         matches!(self, Self::BlockUnit { is_template_schema: true, .. })                                             // | || [B.1] ITS_R     ||
     }                                                                                                                // | || [B.1] FN_ITSE   ||
-    /** Returns the active 5-bit block mask (`0x1F` for `WholeFile`). */                                             // | || [B.1] DOC_PM    ||
+    /**
+     * Returns the active 5-bit block mask (`0x1F` for `WholeFile`).
+     *
+     * # Arguments
+     * - `self` - Resolved [`AuditScope`] value to inspect.
+     *
+     * # Returns
+     * 5-bit `u8` mask where bit `i` (`0..=4`) marks `BLOCK (i + 1):` active.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`; `WholeFile` always yields `0x1F`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: empty mask triggers error.
+     */                                                                                                              // | || [B.1] DOC_PM    ||
     #[must_use]                                                                                                      // | || [B.1] MU_PM     ||
     pub const fn present_mask(self) -> u8 {                                                                          // | || [B.1] FN_PM     ||
         match self {                                                                                                 // | || [B.1] PM_M      ||
@@ -643,7 +1293,21 @@ impl AuditScope {                                                               
     }                                                                                                                // | || [B.1] FN_PME    ||
 }                                                                                                                    // | || [B.1] IMPL_ASE  ||
 impl T4Verdict {                                                                                                     // | || [B.1] IMPL_T4   ||
-    /** Returns the canonical ASCII protocol token for CLI logs and CI hooks. */                                     // | || [B.1] DOC_T4T   ||
+    /**
+     * Returns the canonical ASCII protocol token for CLI logs and CI hooks.
+     *
+     * # Arguments
+     * - `self` - Quad-state [`T4Verdict`] variant to format.
+     *
+     * # Returns
+     * One of `"+1:PROCEED"`, `"0:AWAIT"`, `"-1:ROLLBACK"`, or `"NULL:HALT"`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn` verified in Block 4 `A.2` [`core_self_audit`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: token drift fails self-audit.
+     */                                                                                                              // | || [B.1] DOC_T4T   ||
     #[must_use]                                                                                                      // | || [B.1] MU_T4T    ||
     pub const fn as_token(self) -> &'static str {                                                                    // | || [B.1] FN_T4T    ||
         match self {                                                                                                 // | || [B.1] T4T_M     ||
@@ -655,6 +1319,18 @@ impl T4Verdict {                                                                
     }                                                                                                                // | || [B.1] FN_T4TE   ||
     /**
      * Maps this quad-state verdict onto its canonical Track 0 [`Tryte5Trunk`] (`243..=246`).
+     *
+     * # Arguments
+     * - `self` - Quad-state [`T4Verdict`] variant to project.
+     *
+     * # Returns
+     * Matching [`Tryte5Trunk`] (`Proceed`, `Await`, `Rollback`, or `Halt`).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`, 1:1 bijection onto `243..=246`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `T4Verdict::Halt` trunk mapping.
      */                                                                                                              // | || [B.1] DOC_T4K   ||
     #[must_use]                                                                                                      // | || [B.1] MU_T4K    ||
     pub const fn tryte5_trunk(self) -> Tryte5Trunk {                                                                 // | || [B.1] FN_T4K    ||
@@ -667,6 +1343,18 @@ impl T4Verdict {                                                                
     }                                                                                                                // | || [B.1] FN_T4KE   ||
     /**
      * Returns the signed Track 0 quad-state weight (`+1`, `0`, `-1`, or `-2`).
+     *
+     * # Arguments
+     * - `self` - Quad-state [`T4Verdict`] variant to score.
+     *
+     * # Returns
+     * Signed `i8` lattice weight (`+1` Proceed, `0` Await, `-1` Rollback, `-2` Halt).
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn` delegating to [`Tryte5Trunk::t4_weight`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `-2` fail-closed floor weight.
      */                                                                                                              // | || [B.1] DOC_T4W   ||
     #[must_use]                                                                                                      // | || [B.1] MU_T4W    ||
     pub const fn t4_weight(self) -> i8 {                                                                             // | || [B.1] FN_T4W    ||
@@ -674,7 +1362,22 @@ impl T4Verdict {                                                                
     }                                                                                                                // | || [B.1] FN_T4WE   ||
 }                                                                                                                    // | || [B.1] IMPL_T4E  ||
 impl MetadataTier {                                                                                                  // | || [B.1] IMPL_MT   ||
-    /** Returns canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`). */                        // | || [B.1] DOC_MTT   ||
+    /**
+     * Returns canonical Block 1 tier token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, or
+     * `NULL:ERROR`).
+     *
+     * # Arguments
+     * - `self` - [`MetadataTier`] classification to format.
+     *
+     * # Returns
+     * Static 7-bit ASCII tier badge string.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-META-0101..0108 | Tryte5 248..251]`: produce `"NULL:ERROR"`.
+     */                                                                                                              // | || [B.1] DOC_MTT   ||
     #[must_use]                                                                                                      // | || [B.1] MU_MTT    ||
     pub const fn as_token(self) -> &'static str {                                                                    // | || [B.1] FN_MTT    ||
         match self {                                                                                                 // | || [B.1] MTT_M     ||
@@ -684,12 +1387,41 @@ impl MetadataTier {                                                             
             Self::Misaligned => "NULL:ERROR",                                                                        // | || [B.1] MTT_X     ||
         }                                                                                                            // | || [B.1] MTT_ME    ||
     }                                                                                                                // | || [B.1] FN_MTTE   ||
-    /** Returns `true` when Block 1 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`). */                        // | || [B.1] DOC_MTP   ||
+    /**
+     * Returns `true` when Block 1 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+     *
+     * # Arguments
+     * - `self` - [`MetadataTier`] classification to test.
+     *
+     * # Returns
+     * `false` iff `self` is [`MetadataTier::Misaligned`]; otherwise `true`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-META-0101..0108 | Tryte5 248..251]`: cause `false`.
+     */                                                                                                              // | || [B.1] DOC_MTP   ||
     #[must_use]                                                                                                      // | || [B.1] MU_MTP    ||
     pub const fn is_passing(self) -> bool { !matches!(self, Self::Misaligned) }                                      // | || [B.1] FN_MTP    ||
 }                                                                                                                    // | || [B.1] IMPL_MTE  ||
 impl OpeningTier {                                                                                                   // | || [B.1] IMPL_OT   ||
-    /** Returns canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`). */                        // | || [B.1] DOC_OTT   ||
+    /**
+     * Returns canonical Block 2 tier token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, or
+     * `NULL:ERROR`).
+     *
+     * # Arguments
+     * - `self` - [`OpeningTier`] classification to format.
+     *
+     * # Returns
+     * Static 7-bit ASCII tier badge string.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-OPEN-0201..0206 | Tryte5 248..251]`: produce `"NULL:ERROR"`.
+     */                                                                                                              // | || [B.1] DOC_OTT   ||
     #[must_use]                                                                                                      // | || [B.1] MU_OTT    ||
     pub const fn as_token(self) -> &'static str {                                                                    // | || [B.1] FN_OTT    ||
         match self {                                                                                                 // | || [B.1] OTT_M     ||
@@ -699,12 +1431,41 @@ impl OpeningTier {                                                              
             Self::Misaligned => "NULL:ERROR",                                                                        // | || [B.1] OTT_X     ||
         }                                                                                                            // | || [B.1] OTT_ME    ||
     }                                                                                                                // | || [B.1] FN_OTTE   ||
-    /** Returns `true` when Block 2 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`). */                        // | || [B.1] DOC_OTP   ||
+    /**
+     * Returns `true` when Block 2 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+     *
+     * # Arguments
+     * - `self` - [`OpeningTier`] classification to test.
+     *
+     * # Returns
+     * `false` iff `self` is [`OpeningTier::Misaligned`]; otherwise `true`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-OPEN-0201..0206 | Tryte5 248..251]`: cause `false`.
+     */                                                                                                              // | || [B.1] DOC_OTP   ||
     #[must_use]                                                                                                      // | || [B.1] MU_OTP    ||
     pub const fn is_passing(self) -> bool { !matches!(self, Self::Misaligned) }                                      // | || [B.1] FN_OTP    ||
 }                                                                                                                    // | || [B.1] IMPL_OTE  ||
 impl BodyTier {                                                                                                      // | || [B.1] IMPL_BT   ||
-    /** Returns canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`). */                        // | || [B.1] DOC_BTT   ||
+    /**
+     * Returns canonical Block 3 tier token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, or
+     * `NULL:ERROR`).
+     *
+     * # Arguments
+     * - `self` - [`BodyTier`] classification to format.
+     *
+     * # Returns
+     * Static 7-bit ASCII tier badge string.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-BODY-0301..0306 | Tryte5 248..251]`: produce `"NULL:ERROR"`.
+     */                                                                                                              // | || [B.1] DOC_BTT   ||
     #[must_use]                                                                                                      // | || [B.1] MU_BTT    ||
     pub const fn as_token(self) -> &'static str {                                                                    // | || [B.1] FN_BTT    ||
         match self {                                                                                                 // | || [B.1] BTT_M     ||
@@ -714,12 +1475,41 @@ impl BodyTier {                                                                 
             Self::Misaligned => "NULL:ERROR",                                                                        // | || [B.1] BTT_X     ||
         }                                                                                                            // | || [B.1] BTT_ME    ||
     }                                                                                                                // | || [B.1] FN_BTTE   ||
-    /** Returns `true` when Block 3 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`). */                        // | || [B.1] DOC_BTP   ||
+    /**
+     * Returns `true` when Block 3 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+     *
+     * # Arguments
+     * - `self` - [`BodyTier`] classification to test.
+     *
+     * # Returns
+     * `false` iff `self` is [`BodyTier::Misaligned`]; otherwise `true`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-BODY-0301..0306 | Tryte5 248..251]`: cause `false`.
+     */                                                                                                              // | || [B.1] DOC_BTP   ||
     #[must_use]                                                                                                      // | || [B.1] MU_BTP    ||
     pub const fn is_passing(self) -> bool { !matches!(self, Self::Misaligned) }                                      // | || [B.1] FN_BTP    ||
 }                                                                                                                    // | || [B.1] IMPL_BTE  ||
 impl AuditTier {                                                                                                     // | || [B.1] IMPL_AT   ||
-    /** Returns canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`). */                        // | || [B.1] DOC_ATT   ||
+    /**
+     * Returns canonical Block 4 tier token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, or
+     * `NULL:ERROR`).
+     *
+     * # Arguments
+     * - `self` - [`AuditTier`] classification to format.
+     *
+     * # Returns
+     * Static 7-bit ASCII tier badge string.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-AUDT-0401..0406 | Tryte5 248..251]`: produce `"NULL:ERROR"`.
+     */                                                                                                              // | || [B.1] DOC_ATT   ||
     #[must_use]                                                                                                      // | || [B.1] MU_ATT    ||
     pub const fn as_token(self) -> &'static str {                                                                    // | || [B.1] FN_ATT    ||
         match self {                                                                                                 // | || [B.1] ATT_M     ||
@@ -729,12 +1519,41 @@ impl AuditTier {                                                                
             Self::Misaligned => "NULL:ERROR",                                                                        // | || [B.1] ATT_X     ||
         }                                                                                                            // | || [B.1] ATT_ME    ||
     }                                                                                                                // | || [B.1] FN_ATTE   ||
-    /** Returns `true` when Block 4 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`). */                        // | || [B.1] DOC_ATP   ||
+    /**
+     * Returns `true` when Block 4 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+     *
+     * # Arguments
+     * - `self` - [`AuditTier`] classification to test.
+     *
+     * # Returns
+     * `false` iff `self` is [`AuditTier::Misaligned`]; otherwise `true`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-AUDT-0401..0406 | Tryte5 248..251]`: cause `false`.
+     */                                                                                                              // | || [B.1] DOC_ATP   ||
     #[must_use]                                                                                                      // | || [B.1] MU_ATP    ||
     pub const fn is_passing(self) -> bool { !matches!(self, Self::Misaligned) }                                      // | || [B.1] FN_ATP    ||
 }                                                                                                                    // | || [B.1] IMPL_ATE  ||
 impl ClosingTier {                                                                                                   // | || [B.1] IMPL_CT   ||
-    /** Returns canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`). */                        // | || [B.1] DOC_CTT   ||
+    /**
+     * Returns canonical Block 5 tier token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, or
+     * `NULL:ERROR`).
+     *
+     * # Arguments
+     * - `self` - [`ClosingTier`] classification to format.
+     *
+     * # Returns
+     * Static 7-bit ASCII tier badge string.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CLOS-0501..0506 | Tryte5 248..251]`: produce `"NULL:ERROR"`.
+     */                                                                                                              // | || [B.1] DOC_CTT   ||
     #[must_use]                                                                                                      // | || [B.1] MU_CTT    ||
     pub const fn as_token(self) -> &'static str {                                                                    // | || [B.1] FN_CTT    ||
         match self {                                                                                                 // | || [B.1] CTT_M     ||
@@ -744,17 +1563,65 @@ impl ClosingTier {                                                              
             Self::Misaligned => "NULL:ERROR",                                                                        // | || [B.1] CTT_X     ||
         }                                                                                                            // | || [B.1] CTT_ME    ||
     }                                                                                                                // | || [B.1] FN_CTTE   ||
-    /** Returns `true` when Block 5 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`). */                        // | || [B.1] DOC_CTP   ||
+    /**
+     * Returns `true` when Block 5 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+     *
+     * # Arguments
+     * - `self` - [`ClosingTier`] classification to test.
+     *
+     * # Returns
+     * `false` iff `self` is [`ClosingTier::Misaligned`]; otherwise `true`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CLOS-0501..0506 | Tryte5 248..251]`: cause `false`.
+     */                                                                                                              // | || [B.1] DOC_CTP   ||
     #[must_use]                                                                                                      // | || [B.1] MU_CTP    ||
     pub const fn is_passing(self) -> bool { !matches!(self, Self::Misaligned) }                                      // | || [B.1] FN_CTP    ||
 }                                                                                                                    // | || [B.1] IMPL_CTE  ||
 // || | - - [ Group B.1.1.b: CheckReport Issue Recorders, DAR Queries & Zero-Heap Scaffold Checks ] - - - - - - - - -   | || [GRP] B.1.1.b   ||
 impl CheckReport {                                                                                                   // | || [B.1] IMPL_CR   ||
-    /** Records an observable read-provenance trace surfaced under `-v`/`--verbose`. */                              // | || [B.1] DOC_PT    ||
+    /**
+     * Records an observable read-provenance trace surfaced under `-v`/`--verbose`.
+     *
+     * # Arguments
+     * - `&mut self` - Report accumulating ordered provenance trace entries.
+     * - `tag` - Short auditor domain badge (e.g. `"rust"`, `"core"`, `"rules"`).
+     * - `file` - Inspected target file or directory path.
+     * - `detail` - Human-readable summary of counts, scope, and verified gates.
+     *
+     * # Returns
+     * `()`. Appends one formatted `[TRACE] [<tag>] <file>: <detail>` string to `self.traces`.
+     *
+     * # Panics & Invariants
+     * Never panics. Non-blocking; does not affect [`CheckReport::verdict`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: trace formatting checked in `A.2`.
+     */                                                                                                              // | || [B.1] DOC_PT    ||
     pub fn push_trace(&mut self, tag: &str, file: &Path, detail: impl Into<String>) {                                // | || [B.1] FN_PT     ||
         self.traces.push(format!("[TRACE] [{tag}] {}: {}", file.display(), detail.into()));                          // | || [B.1] PT_B      ||
     }                                                                                                                // | || [B.1] FN_PTE    ||
-    /** Records a blocking [`Severity::Error`] tied to `file` and optional `line`. */                                // | || [B.1] DOC_PE    ||
+    /**
+     * Records a blocking [`Severity::Error`] tied to `file` and optional `line`.
+     *
+     * # Arguments
+     * - `&mut self` - Report receiving the blocking error entry.
+     * - `file` - Target path where the defect occurred.
+     * - `line` - Optional 1-based source line number.
+     * - `msg` - Plain ASCII explanation of the violated rule.
+     *
+     * # Returns
+     * `()`. Pushes a [`CheckIssue`] with `severity: Severity::Error` and no DAR ticket.
+     *
+     * # Panics & Invariants
+     * Never panics. Forces [`CheckReport::verdict`] to [`T4Verdict::Rollback`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1008 | Tryte5 248..251]`: prefer [`Self::push_dar_issue`] when coded.
+     */                                                                                                              // | || [B.1] DOC_PE    ||
     pub fn push_error(&mut self, file: &Path, line: Option<usize>, msg: impl Into<String>) {                         // | || [B.1] FN_PE     ||
         self.issues.push(CheckIssue {                                                                                // | || [B.1] PE_LIT    ||
             file: file.to_path_buf(),                                                                                // | || [B.1] PE_F      ||
@@ -765,7 +1632,24 @@ impl CheckReport {                                                              
             dar_ticket: None,                                                                                        // | || [B.1] PE_D      ||
         });                                                                                                          // | || [B.1] PE_END    ||
     }                                                                                                                // | || [B.1] FN_PEE    ||
-    /** Records a non-blocking [`Severity::Warn`] tied to `file` and optional `line`. */                             // | || [B.1] DOC_PW    ||
+    /**
+     * Records a non-blocking [`Severity::Warn`] tied to `file` and optional `line`.
+     *
+     * # Arguments
+     * - `&mut self` - Report receiving the advisory warning entry.
+     * - `file` - Target path where the advisory surfaced.
+     * - `line` - Optional 1-based source line number.
+     * - `msg` - Plain ASCII advisory explanation.
+     *
+     * # Returns
+     * `()`. Pushes a [`CheckIssue`] with `severity: Severity::Warn`.
+     *
+     * # Panics & Invariants
+     * Never panics. Advisory only; leaves [`CheckReport::verdict`] unchanged.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: prefer coded warn when applicable.
+     */                                                                                                              // | || [B.1] DOC_PW    ||
     pub fn push_warn(&mut self, file: &Path, line: Option<usize>, msg: impl Into<String>) {                          // | || [B.1] FN_PW     ||
         self.issues.push(CheckIssue {                                                                                // | || [B.1] PW_LIT    ||
             file: file.to_path_buf(),                                                                                // | || [B.1] PW_F      ||
@@ -776,7 +1660,25 @@ impl CheckReport {                                                              
             dar_ticket: None,                                                                                        // | || [B.1] PW_D      ||
         });                                                                                                          // | || [B.1] PW_END    ||
     }                                                                                                                // | || [B.1] FN_PWE    ||
-    /** Records a blocking [`Severity::Error`] carrying a structured [`OmniDiagCode`]. */                            // | || [B.1] DOC_PCE   ||
+    /**
+     * Records a blocking [`Severity::Error`] carrying a structured [`OmniDiagCode`].
+     *
+     * # Arguments
+     * - `&mut self` - Report receiving the coded blocking error.
+     * - `file` - Target path where the defect occurred.
+     * - `line` - Optional 1-based source line number.
+     * - `code` - Rung-1 [`OmniDiagCode`] identifying domain, subcode, and Tryte5 trunk.
+     * - `msg` - Plain ASCII explanation of the defect.
+     *
+     * # Returns
+     * `()`. Appends one coded error [`CheckIssue`] to `self.issues`.
+     *
+     * # Panics & Invariants
+     * Never panics. Forces [`CheckReport::verdict`] to [`T4Verdict::Rollback`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1008 | Tryte5 248..251]`: queryable via [`Self::has_diag_code`].
+     */                                                                                                              // | || [B.1] DOC_PCE   ||
     pub fn push_coded_error(                                                                                         // | || [B.1] FN_PCE1   ||
         &mut self,                                                                                                   // | || [B.1] FN_PCE2   ||
         file: &Path,                                                                                                 // | || [B.1] FN_PCE3   ||
@@ -793,7 +1695,25 @@ impl CheckReport {                                                              
             dar_ticket: None,                                                                                        // | || [B.1] PCE_D     ||
         });                                                                                                          // | || [B.1] PCE_END   ||
     }                                                                                                                // | || [B.1] FN_PCEE   ||
-    /** Records an advisory [`Severity::Warn`] carrying a structured [`OmniDiagCode`]. */                            // | || [B.1] DOC_PCW   ||
+    /**
+     * Records an advisory [`Severity::Warn`] carrying a structured [`OmniDiagCode`].
+     *
+     * # Arguments
+     * - `&mut self` - Report receiving the coded advisory warning.
+     * - `file` - Target path where the advisory surfaced.
+     * - `line` - Optional 1-based source line number.
+     * - `code` - Rung-1 [`OmniDiagCode`] identifying the advisory warning.
+     * - `msg` - Plain ASCII advisory explanation.
+     *
+     * # Returns
+     * `()`. Appends one coded warning [`CheckIssue`] to `self.issues`.
+     *
+     * # Panics & Invariants
+     * Never panics. Non-blocking; does not flip [`CheckReport::verdict`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: queryable via [`Self::has_diag_code`].
+     */                                                                                                              // | || [B.1] DOC_PCW   ||
     pub fn push_coded_warn(                                                                                          // | || [B.1] FN_PCW1   ||
         &mut self,                                                                                                   // | || [B.1] FN_PCW2   ||
         file: &Path,                                                                                                 // | || [B.1] FN_PCW3   ||
@@ -810,7 +1730,26 @@ impl CheckReport {                                                              
             dar_ticket: None,                                                                                        // | || [B.1] PCW_D     ||
         });                                                                                                          // | || [B.1] PCW_END   ||
     }                                                                                                                // | || [B.1] FN_PCWE   ||
-    /** Records a structured issue carrying both [`OmniDiagCode`] and [`DarRepairTicket`]. */                        // | || [B.1] DOC_PDI   ||
+    /**
+     * Records a structured issue carrying both [`OmniDiagCode`] and [`DarRepairTicket`].
+     *
+     * # Arguments
+     * - `&mut self` - Report receiving the ticketed issue.
+     * - `file` - Target path where the finding surfaced.
+     * - `line` - Optional 1-based source line number.
+     * - `severity` - [`Severity::Warn`] vs blocking [`Severity::Error`].
+     * - `ticket` - [`DarRepairTicket`] whose `ticket.code` populates `diag_code`.
+     * - `msg` - Plain ASCII explanation of the violation or advisory.
+     *
+     * # Returns
+     * `()`. Appends one ticketed [`CheckIssue`] with `diag_code == Some(ticket.code)`.
+     *
+     * # Panics & Invariants
+     * Never panics. Preserves the 1:1 invariant between `diag_code` and `dar_ticket.code`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1008 | Tryte5 248..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
+     */                                                                                                              // | || [B.1] DOC_PDI   ||
     pub fn push_dar_issue(                                                                                           // | || [B.1] FN_PDI1   ||
         &mut self,                                                                                                   // | || [B.1] FN_PDI2   ||
         file: &Path,                                                                                                 // | || [B.1] FN_PDI3   ||
@@ -829,39 +1768,141 @@ impl CheckReport {                                                              
             dar_ticket: Some(ticket),                                                                                // | || [B.1] PDI_D     ||
         });                                                                                                          // | || [B.1] PDI_END   ||
     }                                                                                                                // | || [B.1] FN_PDIE   ||
-    /** Returns `true` when at least one recorded issue carries exact diagnostic `code`. */                          // | || [B.1] DOC_HDC   ||
+    /**
+     * Returns `true` when at least one recorded issue carries exact diagnostic `code`.
+     *
+     * # Arguments
+     * - `&self` - Report to scan.
+     * - `code` - Exact Rung-1 [`OmniDiagCode`] to match.
+     *
+     * # Returns
+     * `true` if any entry in `self.issues` has `diag_code == Some(code)`; else `false`.
+     *
+     * # Panics & Invariants
+     * Never panics. Linear `O(issues.len())` scan without allocations.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1009 | Tryte5 243..251]`: primary query helper for DAR assertions.
+     */                                                                                                              // | || [B.1] DOC_HDC   ||
     #[must_use]                                                                                                      // | || [B.1] MU_HDC    ||
     pub fn has_diag_code(&self, code: OmniDiagCode) -> bool {                                                        // | || [B.1] FN_HDC    ||
         self.issues.iter().any(|i| i.diag_code == Some(code))                                                        // | || [B.1] HDC_B     ||
     }                                                                                                                // | || [B.1] FN_HDCE   ||
-    /** Returns count of recorded issues carrying exact diagnostic `code`. */                                        // | || [B.1] DOC_CDC   ||
+    /**
+     * Returns count of recorded issues carrying exact diagnostic `code`.
+     *
+     * # Arguments
+     * - `&self` - Report to scan.
+     * - `code` - Exact Rung-1 [`OmniDiagCode`] to count.
+     *
+     * # Returns
+     * `usize` tally of matching entries in `self.issues`.
+     *
+     * # Panics & Invariants
+     * Never panics. Linear `O(issues.len())` scan without allocations.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1009 | Tryte5 243..251]`: counts exact occurrences of `code`.
+     */                                                                                                              // | || [B.1] DOC_CDC   ||
     #[must_use]                                                                                                      // | || [B.1] MU_CDC    ||
     pub fn count_diag_code(&self, code: OmniDiagCode) -> usize {                                                     // | || [B.1] FN_CDC    ||
         self.issues.iter().filter(|i| i.diag_code == Some(code)).count()                                             // | || [B.1] CDC_B     ||
     }                                                                                                                // | || [B.1] FN_CDCE   ||
-    /** Returns the first attached [`DarRepairTicket`] matching exact diagnostic `code`. */                          // | || [B.1] DOC_FDT   ||
+    /**
+     * Returns the first attached [`DarRepairTicket`] matching exact diagnostic `code`.
+     *
+     * # Arguments
+     * - `&self` - Report to search.
+     * - `code` - Exact Rung-1 [`OmniDiagCode`] whose first ticket is requested.
+     *
+     * # Returns
+     * `Some(&DarRepairTicket)` for the first matching ticketed issue, or `None`.
+     *
+     * # Panics & Invariants
+     * Never panics. Zero allocations; borrows directly from `self.issues`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1008 | Tryte5 248..251]`: locates actionable DAR repair ticket.
+     */                                                                                                              // | || [B.1] DOC_FDT   ||
     #[must_use]                                                                                                      // | || [B.1] MU_FDT    ||
     pub fn first_dar_ticket(&self, code: OmniDiagCode) -> Option<&DarRepairTicket> {                                 // | || [B.1] FN_FDT    ||
         self.issues.iter().find_map(|i| {                                                                            // | || [B.1] FDT_M1    ||
             i.dar_ticket.as_ref().filter(|t| t.code == code)                                                         // | || [B.1] FDT_M2    ||
         })                                                                                                           // | || [B.1] FDT_ME    ||
     }                                                                                                                // | || [B.1] FN_FDTE   ||
-    /** Returns total count of blocking errors recorded in this report. */                                           // | || [B.1] DOC_EC    ||
+    /**
+     * Returns total count of blocking errors recorded in this report.
+     *
+     * # Arguments
+     * - `&self` - Report to inspect.
+     *
+     * # Returns
+     * `usize` count of issues with `Severity::Error`.
+     *
+     * # Panics & Invariants
+     * Never panics. Warnings (`Severity::Warn`) are excluded from this count.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1008 | Tryte5 248..251]`: each recorded error increments this tally.
+     */                                                                                                              // | || [B.1] DOC_EC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_EC     ||
     pub fn error_count(&self) -> usize {                                                                             // | || [B.1] FN_EC     ||
         self.issues.iter().filter(|i| i.severity == Severity::Error).count()                                         // | || [B.1] EC_B      ||
     }                                                                                                                // | || [B.1] FN_ECE    ||
-    /** Returns total count of non-blocking advisory warnings recorded in this report. */                            // | || [B.1] DOC_WC    ||
+    /**
+     * Returns total count of non-blocking advisory warnings recorded in this report.
+     *
+     * # Arguments
+     * - `&self` - Report to inspect.
+     *
+     * # Returns
+     * `usize` count of issues with `Severity::Warn`.
+     *
+     * # Panics & Invariants
+     * Never panics. Blocking errors (`Severity::Error`) are excluded from this count.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: increments this advisory tally.
+     */                                                                                                              // | || [B.1] DOC_WC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_WC     ||
     pub fn warning_count(&self) -> usize {                                                                           // | || [B.1] FN_WC     ||
         self.issues.iter().filter(|i| i.severity == Severity::Warn).count()                                          // | || [B.1] WC_B      ||
     }                                                                                                                // | || [B.1] FN_WCE    ||
-    /** Computes overall [`T4Verdict`] (`Proceed` strictly when zero errors exist). */                               // | || [B.1] DOC_VRD   ||
+    /**
+     * Computes overall [`T4Verdict`] (`Proceed` strictly when zero errors exist).
+     *
+     * # Arguments
+     * - `&self` - Report whose blocking error count determines verdict.
+     *
+     * # Returns
+     * [`T4Verdict::Proceed`] when [`Self::error_count`] is `0`; else [`T4Verdict::Rollback`].
+     *
+     * # Panics & Invariants
+     * Never panics. Advisory warnings alone never trigger `Rollback`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001..1008 | Tryte5 248..251]`: any error flips verdict to `Rollback`.
+     */                                                                                                              // | || [B.1] DOC_VRD   ||
     #[must_use]                                                                                                      // | || [B.1] MU_VRD    ||
     pub fn verdict(&self) -> T4Verdict {                                                                             // | || [B.1] FN_VRD    ||
         if self.error_count() == 0 { T4Verdict::Proceed } else { T4Verdict::Rollback }                               // | || [B.1] VRD_B     ||
     }                                                                                                                // | || [B.1] FN_VRDE   ||
-    /** Increments Block 1 metadata counter corresponding to `tier`. */                                              // | || [B.1] DOC_RM    ||
+    /**
+     * Increments Block 1 metadata counter corresponding to `tier`.
+     *
+     * # Arguments
+     * - `&mut self` - Report accumulating Block 1 metadata conformance counts.
+     * - `tier` - Evaluated [`MetadataTier`] for the current file.
+     *
+     * # Returns
+     * `()`. Increments exactly one `metadata_*` field by `1`.
+     *
+     * # Panics & Invariants
+     * Never panics on valid file counts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-META-0101..0108 | Tryte5 248..251]`: tallied under `metadata_misaligned`.
+     */                                                                                                              // | || [B.1] DOC_RM    ||
     pub fn record_metadata_tier(&mut self, tier: MetadataTier) {                                                     // | || [B.1] FN_RM     ||
         match tier {                                                                                                 // | || [B.1] RM_M      ||
             MetadataTier::Standard => self.metadata_standard += 1,                                                   // | || [B.1] RM_S      ||
@@ -870,7 +1911,22 @@ impl CheckReport {                                                              
             MetadataTier::Misaligned => self.metadata_misaligned += 1,                                               // | || [B.1] RM_X      ||
         }                                                                                                            // | || [B.1] RM_ME     ||
     }                                                                                                                // | || [B.1] FN_RME    ||
-    /** Increments Block 2 opening counter corresponding to `tier`. */                                               // | || [B.1] DOC_RO    ||
+    /**
+     * Increments Block 2 opening counter corresponding to `tier`.
+     *
+     * # Arguments
+     * - `&mut self` - Report accumulating Block 2 opening conformance counts.
+     * - `tier` - Evaluated [`OpeningTier`] for the current file.
+     *
+     * # Returns
+     * `()`. Increments exactly one `opening_*` field by `1`.
+     *
+     * # Panics & Invariants
+     * Never panics on valid file counts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-OPEN-0201..0206 | Tryte5 248..251]`: tallied under `opening_misaligned`.
+     */                                                                                                              // | || [B.1] DOC_RO    ||
     pub fn record_opening_tier(&mut self, tier: OpeningTier) {                                                       // | || [B.1] FN_RO     ||
         match tier {                                                                                                 // | || [B.1] RO_M      ||
             OpeningTier::Standard => self.opening_standard += 1,                                                     // | || [B.1] RO_S      ||
@@ -879,7 +1935,22 @@ impl CheckReport {                                                              
             OpeningTier::Misaligned => self.opening_misaligned += 1,                                                 // | || [B.1] RO_X      ||
         }                                                                                                            // | || [B.1] RO_ME     ||
     }                                                                                                                // | || [B.1] FN_ROE    ||
-    /** Increments Block 3 body counter corresponding to `tier`. */                                                  // | || [B.1] DOC_RB    ||
+    /**
+     * Increments Block 3 body counter corresponding to `tier`.
+     *
+     * # Arguments
+     * - `&mut self` - Report accumulating Block 3 body conformance counts.
+     * - `tier` - Evaluated [`BodyTier`] for the current file.
+     *
+     * # Returns
+     * `()`. Increments exactly one `body_*` field by `1`.
+     *
+     * # Panics & Invariants
+     * Never panics on valid file counts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-BODY-0301..0306 | Tryte5 248..251]`: tallied under `body_misaligned`.
+     */                                                                                                              // | || [B.1] DOC_RB    ||
     pub fn record_body_tier(&mut self, tier: BodyTier) {                                                             // | || [B.1] FN_RB     ||
         match tier {                                                                                                 // | || [B.1] RB_M      ||
             BodyTier::Standard => self.body_standard += 1,                                                           // | || [B.1] RB_S      ||
@@ -888,7 +1959,22 @@ impl CheckReport {                                                              
             BodyTier::Misaligned => self.body_misaligned += 1,                                                       // | || [B.1] RB_X      ||
         }                                                                                                            // | || [B.1] RB_ME     ||
     }                                                                                                                // | || [B.1] FN_RBE    ||
-    /** Increments Block 4 audit counter corresponding to `tier`. */                                                 // | || [B.1] DOC_RA    ||
+    /**
+     * Increments Block 4 audit counter corresponding to `tier`.
+     *
+     * # Arguments
+     * - `&mut self` - Report accumulating Block 4 audit conformance counts.
+     * - `tier` - Evaluated [`AuditTier`] for the current file.
+     *
+     * # Returns
+     * `()`. Increments exactly one `audit_*` field by `1`.
+     *
+     * # Panics & Invariants
+     * Never panics on valid file counts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-AUDT-0401..0406 | Tryte5 248..251]`: tallied under `audit_misaligned`.
+     */                                                                                                              // | || [B.1] DOC_RA    ||
     pub fn record_audit_tier(&mut self, tier: AuditTier) {                                                           // | || [B.1] FN_RA     ||
         match tier {                                                                                                 // | || [B.1] RA_M      ||
             AuditTier::Standard => self.audit_standard += 1,                                                         // | || [B.1] RA_S      ||
@@ -897,7 +1983,22 @@ impl CheckReport {                                                              
             AuditTier::Misaligned => self.audit_misaligned += 1,                                                     // | || [B.1] RA_X      ||
         }                                                                                                            // | || [B.1] RA_ME     ||
     }                                                                                                                // | || [B.1] FN_RAE    ||
-    /** Increments Block 5 closing counter corresponding to `tier`. */                                               // | || [B.1] DOC_RC    ||
+    /**
+     * Increments Block 5 closing counter corresponding to `tier`.
+     *
+     * # Arguments
+     * - `&mut self` - Report accumulating Block 5 closing conformance counts.
+     * - `tier` - Evaluated [`ClosingTier`] for the current file.
+     *
+     * # Returns
+     * `()`. Increments exactly one `closing_*` field by `1`.
+     *
+     * # Panics & Invariants
+     * Never panics on valid file counts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CLOS-0501..0506 | Tryte5 248..251]`: tallied under `closing_misaligned`.
+     */                                                                                                              // | || [B.1] DOC_RC    ||
     pub fn record_closing_tier(&mut self, tier: ClosingTier) {                                                       // | || [B.1] FN_RC     ||
         match tier {                                                                                                 // | || [B.1] RC_M      ||
             ClosingTier::Standard => self.closing_standard += 1,                                                     // | || [B.1] RC_S      ||
@@ -909,6 +2010,19 @@ impl CheckReport {                                                              
 }                                                                                                                    // | || [B.1] IMPL_CRE  ||
 /**
  * Identifies leaked explicit scaffold headings using caller-supplied `heads` slice.
+ *
+ * # Arguments
+ * - `trimmed_heading_text` - Heading text stripped of Markdown `#` or AsciiDoc `=` markers.
+ * - `heads` - Caller-supplied forbidden scaffold token list (e.g. `PLAY`, `PROJECT`).
+ *
+ * # Returns
+ * `true` when the heading starts with `Block <digits>` or matches any entry in `heads`.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; compares only the leading whitespace-delimited token(s).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: explicit scaffold heading leak.
  */                                                                                                                  // | || [B.1] DOC_SHW   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SHW    ||
 pub fn is_scaffold_heading_with(trimmed_heading_text: &str, heads: &[String]) -> bool {                              // | || [B.1] FN_SHW    ||
@@ -927,6 +2041,18 @@ pub fn is_scaffold_heading_with(trimmed_heading_text: &str, heads: &[String]) ->
  * Identifies leaked explicit scaffold headings (`Block N`, `PLAY`, `PROJECT`, `RECORD`, `COMMIT`).
  *
  * Uses zero-heap [`DEFAULT_SCAFFOLD_HEADS`] directly without constructing `RuleSet`.
+ *
+ * # Arguments
+ * - `trimmed_heading_text` - Heading text stripped of Markdown `#` or AsciiDoc `=` markers.
+ *
+ * # Returns
+ * `true` when the leading word(s) expose explicit 5-Block scaffold headings in public prose.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; ignores parenthesized/backticked references inside titles.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: explicit scaffold heading leak.
  */                                                                                                                  // | || [B.1] DOC_SH    ||
 #[must_use]                                                                                                          // | || [B.1] MU_SH     ||
 pub fn is_scaffold_heading(trimmed_heading_text: &str) -> bool {                                                     // | || [B.1] FN_SH     ||
@@ -948,6 +2074,23 @@ pub fn is_scaffold_heading(trimmed_heading_text: &str) -> bool {                
 // || | DOC: HOW  - Uses `HygieneRulers` for `.adoc` ceilings and quote/fence-aware seam stack matching for `tag::[]`.  | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Sovereign Vault Card & Open-Border Span Scanners ([MIN/REQ]) ]------------------------------------- | || [B.2.1] SPAN_FN ||
 // || | - - [ Group B.2.1.a: Option A Framed Block Spans & `.adoc`/`.md` Open-Border Audits ] - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Detects whether `text` contains at least one Sovereign wide `+===...===+` vault hull border.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer scanned line by line.
+ * - `max_cols` - Plain-line width ceiling (typically `100`).
+ * - `vault_cols` - Sovereign Vault width ceiling (typically `143`).
+ *
+ * # Returns
+ * `true` when any line carries a `+===...+` hull border wider than `max_cols` up to `vault_cols`.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; strips leading vault comment prefixes before checking.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: gates Option A framed-line mode.
+ */                                                                                                                  // | || [B.2] DOC_HVH   ||
 fn has_sovereign_vault_hull(text: &str, max_cols: usize, vault_cols: usize) -> bool {                                // | || [B.2] FN_HVH    ||
     text.lines().any(|l| {                                                                                           // | || [B.2] HVH_1     ||
         let b = strip_vault_comment_prefix(l);                                                                       // | || [B.2] HVH_2     ||
@@ -955,6 +2098,25 @@ fn has_sovereign_vault_hull(text: &str, max_cols: usize, vault_cols: usize) -> b
             && b.ends_with('+') && b.len() > max_cols                                                                // | || [B.2] HVH_4     ||
     })                                                                                                               // | || [B.2] HVH_5     ||
 }                                                                                                                    // | || [B.2] FN_HVHE   ||
+/**
+ * Walks downward from `open_idx` to locate the closing wide cap of an Option A framed card.
+ *
+ * # Arguments
+ * - `lines` - Pre-split source lines of the audited buffer.
+ * - `open_idx` - 0-based line index of the opening `+===...+` Sovereign wide cap.
+ * - `max_scan` - Exclusive upper 0-based line bound (next block start or EOF).
+ * - `max_cols` - Maximum line width allowed inside open multi-line doc windows.
+ * - `vault_cols` - Active Sovereign Vault line width (`143` or `140`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` when a closing cap strictly follows `open_idx`; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Tracks Option A multi-line doc windows cleanly so doc interior rows stay in span.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: defines framed span boundaries.
+ */                                                                                                                  // | || [B.2] DOC_SCC   ||
 fn scan_sovereign_card_close(                                                                                        // | || [B.2] FN_SCC1   ||
     lines: &[&str],                                                                                                  // | || [B.2] FN_SCC2   ||
     open_idx: usize,                                                                                                 // | || [B.2] FN_SCC3   ||
@@ -994,6 +2156,25 @@ fn scan_sovereign_card_close(                                                   
     }                                                                                                                // | || [B.2] SCC_LPE   ||
     (close_idx > open_idx).then_some((open_idx + 1, close_idx + 1))                                                  // | || [B.2] SCC_RET   ||
 }                                                                                                                    // | || [B.2] FN_SCCE   ||
+/**
+ * Locates the 1-based `[start, end]` Option A framed card span enclosing `block_line`.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer.
+ * - `block_line` - 1-based line number of the target `BLOCK N:` banner (`usize::MAX` if absent).
+ * - `next_block_line` - 1-based line number of the subsequent block (or `total_lines + 1`).
+ * - `max_cols` - Plain-line width ceiling (`100`).
+ * - `vault_cols` - Active Sovereign Vault line width (`143` or `140`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` when a valid framed vault card surrounds `block_line`.
+ *
+ * # Panics & Invariants
+ * Never panics. Returns `None` if `block_line == usize::MAX` or `block_line >= next_block_line`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: anchors Block 2..5 vault zones.
+ */                                                                                                                  // | || [B.2] DOC_FSB   ||
 fn find_sovereign_block_span(                                                                                        // | || [B.2] FN_FSB1   ||
     text: &str,                                                                                                      // | || [B.2] FN_FSB2   ||
     block_line: usize,                                                                                               // | || [B.2] FN_FSB3   ||
@@ -1025,7 +2206,25 @@ fn find_sovereign_block_span(                                                   
     let max_scan = lines.len().min(next_block_line.saturating_sub(1));                                               // | || [B.2] FSB_MS    ||
     scan_sovereign_card_close(&lines, open_idx, max_scan, max_cols, vault_cols)                                      // | || [B.2] FSB_RET   ||
 }                                                                                                                    // | || [B.2] FN_FSBE   ||
-/** Locates optional 1-based `[start, end]` span of a wide Opening Card framing `BLOCK 2:`. */                       // | || [B.2] DOC_OVS   ||
+/**
+ * Locates optional 1-based `[start, end]` span of a wide Opening Card framing `BLOCK 2:`.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer.
+ * - `block2_line` - 1-based line index of `BLOCK 2:`.
+ * - `block3_line` - 1-based line index of `BLOCK 3:` (or upper bound).
+ * - `max_cols` - Plain-line width ceiling (`100`).
+ * - `vault_cols` - Active Sovereign Vault line width (`143` or `140`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` when Block 2 sits in a wide Option A card; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Thin facade over `find_sovereign_block_span`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-OPEN-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: frames Block 2 opening checks.
+ */                                                                                                                  // | || [B.2] DOC_OVS   ||
 #[must_use]                                                                                                          // | || [B.2] MU_OVS    ||
 pub fn find_opening_vestibule_span(                                                                                  // | || [B.2] FN_OVS1   ||
     text: &str,                                                                                                      // | || [B.2] FN_OVS2   ||
@@ -1036,7 +2235,25 @@ pub fn find_opening_vestibule_span(                                             
 ) -> Option<(usize, usize)> {                                                                                        // | || [B.2] FN_OVS7   ||
     find_sovereign_block_span(text, block2_line, block3_line, max_cols, vault_cols)                                  // | || [B.2] OVS_RET   ||
 }                                                                                                                    // | || [B.2] FN_OVSE   ||
-/** Locates optional 1-based `[start, end]` span of a wide Body Card framing `BLOCK 3:`. */                          // | || [B.2] DOC_BFS   ||
+/**
+ * Locates optional 1-based `[start, end]` span of a wide Body Card framing `BLOCK 3:`.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer.
+ * - `block3_line` - 1-based line index of `BLOCK 3:`.
+ * - `block4_line` - 1-based line index of `BLOCK 4:` (or upper bound).
+ * - `max_cols` - Plain-line width ceiling (`100`).
+ * - `vault_cols` - Active Sovereign Vault line width (`143` or `140`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` for the primary Block 3 card; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Thin facade over `find_sovereign_block_span`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-BODY-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: frames Block 3 body checks.
+ */                                                                                                                  // | || [B.2] DOC_BFS   ||
 #[must_use]                                                                                                          // | || [B.2] MU_BFS    ||
 pub fn find_body_frame_span(                                                                                         // | || [B.2] FN_BFS1   ||
     text: &str,                                                                                                      // | || [B.2] FN_BFS2   ||
@@ -1047,7 +2264,25 @@ pub fn find_body_frame_span(                                                    
 ) -> Option<(usize, usize)> {                                                                                        // | || [B.2] FN_BFS7   ||
     find_sovereign_block_span(text, block3_line, block4_line, max_cols, vault_cols)                                  // | || [B.2] BFS_RET   ||
 }                                                                                                                    // | || [B.2] FN_BFSE   ||
-/** Locates all 1-based `[start, end]` Option A framed card spans inside Block 3. */                                 // | || [B.2] DOC_BCS   ||
+/**
+ * Locates all 1-based `[start, end]` Option A framed card spans inside Block 3.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer.
+ * - `block3_line` - 1-based line index of `BLOCK 3:`.
+ * - `block4_line` - 1-based line index of `BLOCK 4:` (or upper bound).
+ * - `max_cols` - Plain-line width ceiling (`100`).
+ * - `vault_cols` - Active Sovereign Vault line width (`143` or `140`).
+ *
+ * # Returns
+ * Ordered `Vec<(usize, usize)>` of non-overlapping 1-based framed card spans inside Block 3.
+ *
+ * # Panics & Invariants
+ * Never panics. Advances cursor strictly forward so loop always terminates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-BODY-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: multi-card Body zone check.
+ */                                                                                                                  // | || [B.2] DOC_BCS   ||
 #[must_use]                                                                                                          // | || [B.2] MU_BCS    ||
 pub fn find_body_card_spans(                                                                                         // | || [B.2] FN_BCS1   ||
     text: &str,                                                                                                      // | || [B.2] FN_BCS2   ||
@@ -1079,7 +2314,25 @@ pub fn find_body_card_spans(                                                    
     }                                                                                                                // | || [B.2] BCS_WLE   ||
     spans                                                                                                            // | || [B.2] BCS_RET   ||
 }                                                                                                                    // | || [B.2] FN_BCSE   ||
-/** Locates optional 1-based `[start, end]` span of a wide Audit Frame framing `BLOCK 4:`. */                        // | || [B.2] DOC_AFS   ||
+/**
+ * Locates optional 1-based `[start, end]` span of a wide Audit Frame framing `BLOCK 4:`.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer.
+ * - `block4_line` - 1-based line index of `BLOCK 4:`.
+ * - `block5_line` - 1-based line index of `BLOCK 5:` (or upper bound).
+ * - `max_cols` - Plain-line width ceiling (`100`).
+ * - `vault_cols` - Active Sovereign Vault line width (`143` or `140`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` when Block 4 sits in a wide Option A card; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Thin facade over `find_sovereign_block_span`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0401 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: frames Block 4 audit checks.
+ */                                                                                                                  // | || [B.2] DOC_AFS   ||
 #[must_use]                                                                                                          // | || [B.2] MU_AFS    ||
 pub fn find_audit_frame_span(                                                                                        // | || [B.2] FN_AFS1   ||
     text: &str,                                                                                                      // | || [B.2] FN_AFS2   ||
@@ -1090,7 +2343,25 @@ pub fn find_audit_frame_span(                                                   
 ) -> Option<(usize, usize)> {                                                                                        // | || [B.2] FN_AFS7   ||
     find_sovereign_block_span(text, block4_line, block5_line, max_cols, vault_cols)                                  // | || [B.2] AFS_RET   ||
 }                                                                                                                    // | || [B.2] FN_AFSE   ||
-/** Locates optional 1-based `[start, end]` span of a wide Closing Frame framing `BLOCK 5:`. */                      // | || [B.2] DOC_CFS   ||
+/**
+ * Locates optional 1-based `[start, end]` span of a wide Closing Frame framing `BLOCK 5:`.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer.
+ * - `block5_line` - 1-based line index of `BLOCK 5:`.
+ * - `total_lines` - Total line count of `text`.
+ * - `max_cols` - Plain-line width ceiling (`100`).
+ * - `vault_cols` - Active Sovereign Vault line width (`143` or `140`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` when Block 5 sits in a wide Option A card; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Uses `total_lines.saturating_add(1)` as upper exclusive bound.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CLOS-0501 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: frames Block 5 closing checks.
+ */                                                                                                                  // | || [B.2] DOC_CFS   ||
 #[must_use]                                                                                                          // | || [B.2] MU_CFS    ||
 pub fn find_closing_frame_span(                                                                                      // | || [B.2] FN_CFS1   ||
     text: &str,                                                                                                      // | || [B.2] FN_CFS2   ||
@@ -1106,6 +2377,22 @@ pub fn find_closing_frame_span(                                                 
  * Computes effective `.adoc` line limit (`100` for modern tagged docs, `1024` for legacy).
  *
  * Parameterized over [`HygieneRulers`] so `core.rs` stays strictly decoupled from `rules/`.
+ *
+ * # Type Parameters
+ * - `R` - Any [`HygieneRulers`] implementor (unsized trait objects supported via `?Sized`).
+ *
+ * # Arguments
+ * - `text` - Full AsciiDoc document text checked for tagged open-border seams.
+ * - `rules` - Structural ruler set providing `.adoc` line ceiling and legacy toggle.
+ *
+ * # Returns
+ * `usize` effective line column ceiling (`100` for modern open-border, `>= 1024` for legacy).
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: governs `.adoc` width check.
  */                                                                                                                  // | || [B.2] DOC_EAM   ||
 #[must_use]                                                                                                          // | || [B.2] MU_EAM    ||
 pub fn effective_adoc_max_line_cols<R: HygieneRulers + ?Sized>(text: &str, rules: &R) -> usize {                     // | || [B.2] FN_EAM    ||
@@ -1115,7 +2402,24 @@ pub fn effective_adoc_max_line_cols<R: HygieneRulers + ?Sized>(text: &str, rules
         rules.adoc_max_line_cols()                                                                                   // | || [B.2] EAM_MD    ||
     }                                                                                                                // | || [B.2] EAM_CE    ||
 }                                                                                                                    // | || [B.2] FN_EAME   ||
-/** Locates `[start, end]` 1-based line span of an open-border `.adoc` block. */                                     // | || [B.2] DOC_OBA   ||
+/**
+ * Locates `[start, end]` 1-based line span of an open-border `.adoc` block.
+ *
+ * # Arguments
+ * - `lines` - Pre-split lines of the AsciiDoc file.
+ * - `block_line` - 1-based line index of the block opener.
+ * - `next_block_line` - 1-based line index of the next block (or `usize::MAX`).
+ * - `ceiling_cols` - Exact expected beam column width (typically `100`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` matching either tagged `tag::[]`/`end::[]` or plain beams.
+ *
+ * # Panics & Invariants
+ * Never panics. Returns `None` when no matching closing seam or beam is found.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing `.adoc` block close.
+ */                                                                                                                  // | || [B.2] DOC_OBA   ||
 #[must_use]                                                                                                          // | || [B.2] MU_OBA    ||
 pub fn find_open_border_adoc_span(                                                                                   // | || [B.2] FN_OBA1   ||
     lines: &[&str],                                                                                                  // | || [B.2] FN_OBA2   ||
@@ -1157,7 +2461,24 @@ pub fn find_open_border_adoc_span(                                              
     }                                                                                                                // | || [B.2] OBA_L3E   ||
     (close_idx > open_idx).then_some((open_idx + 1, close_idx + 1))                                                  // | || [B.2] OBA_RET   ||
 }                                                                                                                    // | || [B.2] FN_OBAE   ||
-/** Locates `[start, end]` 1-based line span of a tagged open-border `.md` HTML-comment block. */                    // | || [B.2] DOC_OBM   ||
+/**
+ * Locates `[start, end]` 1-based line span of a tagged open-border `.md` HTML-comment block.
+ *
+ * # Arguments
+ * - `lines` - Pre-split lines of the Markdown document.
+ * - `block_line` - 1-based line index of the tagged `<!-- ===[ ... tag::...[] -->` opener.
+ * - `next_block_line` - 1-based line index of the next block (or `usize::MAX`).
+ * - `ceiling_cols` - Exact expected HTML-comment beam width (typically `100`).
+ *
+ * # Returns
+ * `Some((start_1based, end_1based))` when a matching `end::<tag>[]` closer appears; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Returns `None` on zero or out-of-bounds `block_line`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing `.md` block closer.
+ */                                                                                                                  // | || [B.2] DOC_OBM   ||
 #[must_use]                                                                                                          // | || [B.2] MU_OBM    ||
 pub fn find_open_border_md_span(                                                                                     // | || [B.2] FN_OBM1   ||
     lines: &[&str],                                                                                                  // | || [B.2] FN_OBM2   ||
@@ -1182,7 +2503,24 @@ pub fn find_open_border_md_span(                                                
     }                                                                                                                // | || [B.2] OBM_LPE   ||
     None                                                                                                             // | || [B.2] OBM_NONE  ||
 }                                                                                                                    // | || [B.2] FN_OBME   ||
-/** Verifies `1:1` `tag::<name>[]` / `end::<name>[]` seam pairing across `.adoc` or `.md` lines. */                  // | || [B.2] DOC_AOB   ||
+/**
+ * Verifies `1:1` `tag::<name>[]` / `end::<name>[]` seam pairing across `.adoc` or `.md` lines.
+ *
+ * # Arguments
+ * - `lines` - Pre-split lines of the `.adoc` or `.md` document.
+ * - `is_md` - `true` for Markdown HTML-comment seams, `false` for AsciiDoc `//` seams.
+ * - `ceiling_cols` - Required exact beam width for every seam line (typically `100`).
+ *
+ * # Returns
+ * `Vec<(usize, String)>` of `(1-based line, defect message)`; empty when all seams balance `1:1`.
+ *
+ * # Panics & Invariants
+ * Never panics. Ignores seams inside fenced Markdown code blocks or AsciiDoc delimited blocks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: unmatched/duplicate tags.
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: seam column-ruler mismatch.
+ */                                                                                                                  // | || [B.2] DOC_AOB   ||
 #[must_use]                                                                                                          // | || [B.2] MU_AOB    ||
 pub fn audit_tagged_open_border_pairs(                                                                               // | || [B.2] FN_AOB1   ||
     lines: &[&str],                                                                                                  // | || [B.2] FN_AOB2   ||
@@ -1256,7 +2594,22 @@ pub fn audit_tagged_open_border_pairs(                                          
     }                                                                                                                // | || [B.2] AOB_RM2   ||
     errs                                                                                                             // | || [B.2] AOB_RET   ||
 }                                                                                                                    // | || [B.2] FN_AOBE   ||
-/** Validates optional `[PAGE NN: ...]` markers outside fenced blocks. */                                            // | || [B.2] DOC_APM   ||
+/**
+ * Validates optional `[PAGE NN: ...]` markers outside fenced blocks.
+ *
+ * # Arguments
+ * - `lines` - Pre-split lines of the `.adoc` or `.md` document.
+ * - `is_md` - `true` for Markdown `<!-- [PAGE ...` markers, `false` for AsciiDoc `// [PAGE ...`.
+ *
+ * # Returns
+ * `Vec<(usize, String)>` of `(1-based line, defect message)`; empty when all page marks hold.
+ *
+ * # Panics & Invariants
+ * Never panics. Requires `NN >= 01` and strictly monotonic numbering outside code fences.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: malformed/non-monotonic page.
+ */                                                                                                                  // | || [B.2] DOC_APM   ||
 #[must_use]                                                                                                          // | || [B.2] MU_APM    ||
 pub fn audit_optional_page_markers(lines: &[&str], is_md: bool) -> Vec<(usize, String)> {                            // | || [B.2] FN_APM    ||
     let mut errs = Vec::new();                                                                                       // | || [B.2] APM_E     ||
@@ -1317,6 +2670,24 @@ pub fn audit_optional_page_markers(lines: &[&str], is_md: bool) -> Vec<(usize, S
 // || | DOC: HOW  - `audit_common_hygiene` uses zero-heap `&DefaultHygieneRulers`; callers may pass `&RuleSet`.         | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Scope Resolver & Generic HygieneRulers Pass ([MIN/REQ]) ]------------------------------------------ | || [B.3.1] HYG_FNS ||
 // || | - - [ Group B.3.1.a: Block Presence Mask, AuditScope Detection & Coded Hygiene Engine ] - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+/**
+ * Constructs a localized [`DarRepairTicket`] for Rung-3 core hygiene findings.
+ *
+ * # Arguments
+ * - `code` - Rung-1 [`OmniDiagCode`] (`DIAG_CORE_*`) identifying the violated rule.
+ * - `tier` - Actionable [`DarRepairTier`] (`Tier1Mechanical` vs `Tier2Semantic`).
+ * - `line` - Optional 1-based source line converted via [`DiagCoord::at_line`].
+ * - `action_hint` - Concise static uppercase remediation tag for DAR dispatch.
+ *
+ * # Returns
+ * Populated [`DarRepairTicket`] with `verify_cmd: None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Always populates `coord` cleanly (`Default` when `line` is `None`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
+ */                                                                                                                  // | || [B.3] DOC_MKT   ||
 fn make_core_ticket(                                                                                                 // | || [B.3] FN_MKT1   ||
     code: OmniDiagCode,                                                                                              // | || [B.3] FN_MKT2   ||
     tier: DarRepairTier,                                                                                             // | || [B.3] FN_MKT3   ||
@@ -1331,7 +2702,21 @@ fn make_core_ticket(                                                            
         verify_cmd: None,                                                                                            // | || [B.3] MKT_VC    ||
     }                                                                                                                // | || [B.3] MKT_END   ||
 }                                                                                                                    // | || [B.3] FN_MKTE   ||
-/** Computes 5-bit presence mask (`bit 0` = `BLOCK 1:` .. `bit 4` = `BLOCK 5:`) across `text`. */                    // | || [B.3] DOC_PBM   ||
+/**
+ * Computes 5-bit presence mask (`bit 0` = `BLOCK 1:` .. `bit 4` = `BLOCK 5:`) across `text`.
+ *
+ * # Arguments
+ * - `text` - Full UTF-8 source buffer scanned for structural block banners.
+ *
+ * # Returns
+ * `u8` bitmask in `0x00..=0x1F` marking every present `REQUIRED_BLOCKS` banner.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; scans each banner via [`is_block_banner_line`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: drives 5-Block scope check.
+ */                                                                                                                  // | || [B.3] DOC_PBM   ||
 #[must_use]                                                                                                          // | || [B.3] MU_PBM    ||
 pub fn present_block_mask(text: &str) -> u8 {                                                                        // | || [B.3] FN_PBM    ||
     let mut mask = 0u8;                                                                                              // | || [B.3] PBM_0     ||
@@ -1340,7 +2725,24 @@ pub fn present_block_mask(text: &str) -> u8 {                                   
     }                                                                                                                // | || [B.3] PBM_LPE   ||
     mask                                                                                                             // | || [B.3] PBM_RET   ||
 }                                                                                                                    // | || [B.3] FN_PBME   ||
-/** Resolves effective [`AuditScope`] from `path`, `text`, and requested [`ScopeMode`]. */                           // | || [B.3] DOC_DAS   ||
+/**
+ * Resolves effective [`AuditScope`] from `path`, `text`, and requested [`ScopeMode`].
+ *
+ * # Arguments
+ * - `path` - Target file path inspected for `validator/templates/` schema classification.
+ * - `text` - Full UTF-8 text used to derive the 5-bit block presence mask.
+ * - `mode` - Caller-requested granularity (`Auto`, `Whole`, or `Block`).
+ *
+ * # Returns
+ * [`AuditScope::WholeFile`] or [`AuditScope::BlockUnit`] governing Block 1..5 grading.
+ *
+ * # Panics & Invariants
+ * Never panics. Under `ScopeMode::Auto`, returns `BlockUnit` solely for partial template schemas.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: scope drives block checks.
+ * - `[E-CORE-1010 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: invalid CLI `--scope` upstream.
+ */                                                                                                                  // | || [B.3] DOC_DAS   ||
 #[must_use]                                                                                                          // | || [B.3] MU_DAS    ||
 pub fn detect_audit_scope(path: &Path, text: &str, mode: ScopeMode) -> AuditScope {                                  // | || [B.3] FN_DAS    ||
     let present_mask = present_block_mask(text);                                                                     // | || [B.3] DAS_PM    ||
@@ -1360,15 +2762,33 @@ pub fn detect_audit_scope(path: &Path, text: &str, mode: ScopeMode) -> AuditScop
 /**
  * Enforces cross-language hygiene parameterized by [`HygieneRulers`] and [`AuditScope`].
  *
- * # Diagnostic & DAR Codes Emitted
- * - `E-CORE-1001` (`TrapParityCrc`, `Tier2Semantic`): Non-ASCII byte `> 0x7F`
- * - `E-CORE-1002` (`TrapBus`, `Tier1Mechanical`): Carriage return `0x0D` (CRLF)
- * - `E-CORE-1003` (`TrapBus`, `Tier2Semantic`): Invalid UTF-8 byte sequence
- * - `E-CORE-1004` (`TrapParityCrc`, `Tier2Semantic`): Missing, duplicate, or out-of-order block
- * - `E-CORE-1005` (`TrapBounds`, `Tier1Mechanical`): Structural divider banner > `banner_cols`
- * - `W-CORE-1006` (`Await`, `Tier2Semantic`): Zone 3 active code refactor advisory
- * - `E-CORE-1007` (`TrapBounds`, `Tier1Mechanical`): Zone 4 gutter cut or hull overflow
- * - `E-CORE-1008` (`TrapBounds`, `Tier1Mechanical`): Plain line exceeds `max_line_cols`
+ * # Type Parameters
+ * - `R` - Any [`HygieneRulers`] implementor (unsized trait objects supported via `?Sized`).
+ *
+ * # Arguments
+ * - `path` - Target file path attached to recorded diagnostics and `.adoc`/`.md` checks.
+ * - `raw` - Raw file bytes inspected for 7-bit ASCII, Unix LF, and UTF-8 integrity.
+ * - `enforce_line_limit` - Whether `max_line_cols` and Option A zone checks run.
+ * - `rules` - Structural ruler set governing ceilings and 5-Block spine rules.
+ * - `scope` - Resolved [`AuditScope`] (`WholeFile` vs `BlockUnit`).
+ * - `report` - Mutable [`CheckReport`] collecting coded [`DarRepairTicket`] issues.
+ *
+ * # Returns
+ * `Some(String)` containing the decoded UTF-8 text when ASCII/LF/UTF-8 pass; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Aborts early before UTF-8 decode on non-ASCII or CR bytes so line numbers stay
+ * exact; records every defect with both [`OmniDiagCode`] and [`DarRepairTicket`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Non-ASCII byte `> 0x7F`.
+ * - `[E-CORE-1002 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Carriage return `0x0D` (CRLF).
+ * - `[E-CORE-1003 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Invalid UTF-8 byte sequence.
+ * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Missing/dup/unordered block.
+ * - `[E-CORE-1005 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Divider banner `> banner_cols`.
+ * - `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Zone 3 active code refactor advisory.
+ * - `[E-CORE-1007 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Zone 4 gutter cut / overflow.
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Plain line `> max_line_cols`.
  */                                                                                                                  // | || [B.3] DOC_AHS   ||
 pub fn audit_common_hygiene_scoped<R: HygieneRulers + ?Sized>(                                                       // | || [B.3] FN_AHS1   ||
     path: &Path,                                                                                                     // | || [B.3] FN_AHS2   ||
@@ -1600,7 +3020,28 @@ pub fn audit_common_hygiene_scoped<R: HygieneRulers + ?Sized>(                  
     }                                                                                                                // | || [B.3] AHS_LPE   ||
     Some(text.to_string())                                                                                           // | || [B.3] AHS_RET   ||
 }                                                                                                                    // | || [B.3] FN_AHSE   ||
-/** Enforces cross-language hygiene parameterized by any [`HygieneRulers`] (`WholeFile` scope). */                   // | || [B.3] DOC_AWR   ||
+/**
+ * Enforces cross-language hygiene parameterized by any [`HygieneRulers`] (`WholeFile` scope).
+ *
+ * # Type Parameters
+ * - `R` - Any [`HygieneRulers`] implementor (unsized trait objects supported via `?Sized`).
+ *
+ * # Arguments
+ * - `path` - Target file path attached to recorded diagnostics.
+ * - `raw` - Raw file bytes inspected for ASCII, Unix LF, UTF-8, 5-Block spine, and widths.
+ * - `enforce_line_limit` - Whether `max_line_cols` and Option A zone checks run.
+ * - `rules` - Structural ruler set governing ceilings and 5-Block rules.
+ * - `report` - Mutable [`CheckReport`] collecting coded [`DarRepairTicket`] issues.
+ *
+ * # Returns
+ * `Some(String)` containing decoded UTF-8 text when byte hygiene passes; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Delegates directly to [`audit_common_hygiene_scoped`] with `WholeFile`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
+ */                                                                                                                  // | || [B.3] DOC_AWR   ||
 pub fn audit_common_hygiene_with_rules<R: HygieneRulers + ?Sized>(                                                   // | || [B.3] FN_AWR1   ||
     path: &Path,                                                                                                     // | || [B.3] FN_AWR2   ||
     raw: &[u8],                                                                                                      // | || [B.3] FN_AWR3   ||
@@ -1612,6 +3053,21 @@ pub fn audit_common_hygiene_with_rules<R: HygieneRulers + ?Sized>(              
 }                                                                                                                    // | || [B.3] FN_AWRE   ||
 /**
  * Enforces cross-language hygiene using zero-heap [`DefaultHygieneRulers`] (Rev 5 defaults).
+ *
+ * # Arguments
+ * - `path` - Target file path attached to recorded diagnostics.
+ * - `raw` - Raw file bytes inspected under Rev-5 defaults (`WholeFile` scope).
+ * - `enforce_line_limit` - Whether `100`-col and Option A zone checks run.
+ * - `report` - Mutable [`CheckReport`] collecting coded [`DarRepairTicket`] issues.
+ *
+ * # Returns
+ * `Some(String)` containing decoded UTF-8 text when byte hygiene passes; else `None`.
+ *
+ * # Panics & Invariants
+ * Never panics. Uses zero-size [`DefaultHygieneRulers`] without allocating `RuleSet`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
  */                                                                                                                  // | || [B.3] DOC_ACH   ||
 pub fn audit_common_hygiene(                                                                                         // | || [B.3] FN_ACH1   ||
     path: &Path,                                                                                                     // | || [B.3] FN_ACH2   ||
@@ -1665,7 +3121,23 @@ const _: () = assert!(                                                          
         && (CoreStatus::Rollback as i8) == -1 && (CoreStatus::Halt as i8) == -2                                      // | || [A.1] T4_NEG    ||
         && DIAG_CORE_NON_ASCII.subcode == 1001 && DIAG_CORE_SELF_AUDIT_HALT.subcode == 1009                          // | || [A.1] T4_DIAG   ||
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
-/** Compile-time static proof latch certifying Rung-3 calipers and Rung 1..2 seals (`true`). */                      // | || [A.1] DOC_SP    ||
+/**
+ * Compile-time static proof latch certifying Rung-3 calipers and Rung 1..2 seals (`true`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `CORE_INTERFACE_REV == 5`, `ERROR_SEALED == 1`, `COMMON_SEALED == 1`,
+ * `CORE_BATON_RUNG3 == 0x0008`, `CORE_CUMULATIVE_BATON == 0x000F`, and `20B`/`16B` POD sizes
+ * all hold.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` summarizing Block 4 `A.1` static assertions for `A.5` and `C.4`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips Block 4 `A.5` fail-closed.
+ */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn core_static_proof() -> bool {                                                                           // | || [A.1] FN_SP     ||
     CORE_INTERFACE_REV == 5                                                                                          // | || [A.1] SP_1      ||
@@ -1687,8 +3159,22 @@ pub const fn core_static_proof() -> bool {                                      
  * Executes O(1) in-memory preflight checks over core geometry, [`T4Verdict`] tokens, clean
  * hygiene flow, open-border spans, and coded `E-CORE-1001..1008` fault inversion.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when geometry, verdicts, URL decode, asymmetric zone math, clean/dirty hygiene,
+ * provenance traces, and open-border `.adoc`/`.md` probes all pass.
+ *
  * # Errors
- * Returns `Err("[E-CORE-1009] ...")` (`Tryte5 243/0xF3 Halt`) if any core invariant drifts.
+ * Returns `Err("[E-CORE-1009] ...")` when any core invariant drifts.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure in-memory probe with zero disk I/O and zero upward `rules/` imports.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: verified on dirty fixture.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: returned on any self-audit failure.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn core_self_audit() -> Result<(), &'static str> {                                                               // | || [A.2] SELF      ||
     let valid_geometry = core_static_proof()                                                                         // | || [A.2] SA_G0     ||
@@ -1787,9 +3273,19 @@ pub fn core_self_audit() -> Result<(), &'static str> {                          
 /**
  * Runs the live Signal Triad gate for Rung-3 `core` returning [`CoreStatus`].
  *
+ * # Arguments
+ * - `probe_ok` - Caller hygiene probe result (`true` -> `Proceed`, `false` -> `Rollback`).
+ *
+ * # Returns
+ * [`CoreStatus::Halt`] on caliper/self-audit failure, else [`CoreStatus::Proceed`] or
+ * [`CoreStatus::Rollback`].
+ *
+ * # Panics & Invariants
+ * Never panics. Fails closed on broken [`core_static_proof`] or [`core_self_audit`].
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `CoreStatus::Halt` (`[E-CORE-1009 | Tryte5 243/0xF3 Halt]`)
- * - `probe_ok == false` -> `CoreStatus::Rollback` (`[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds]`)
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `probe_ok == false`.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: static proof or self-audit trip.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn core_triad_gate(probe_ok: bool) -> CoreStatus {                                                               // | || [A.3] FN_TG     ||
@@ -1811,9 +3307,41 @@ pub fn core_triad_gate(probe_ok: bool) -> CoreStatus {                          
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Builds a synthetic 5-Block fixture embedding `extra` inside `BLOCK 3:` for `A.4` tests.
+     *
+     * # Arguments
+     * - `extra` - Line payload injected into `BLOCK 3:` of the synthetic test fixture.
+     *
+     * # Returns
+     * Owned `String` carrying monotonic `# BLOCK 1:`..`# BLOCK 5:` banners around `extra`.
+     *
+     * # Panics & Invariants
+     * Never panics. Pure in-memory fixture builder with Unix LF line endings.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: valid 5-Block baseline.
+     */                                                                                                              // | || [A.4] DOC_SB    ||
     fn sample_block(extra: &str) -> String {                                                                         // | || [A.4] HLP_SB    ||
         format!("# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n{extra}\n# BLOCK 4:\n# BLOCK 5:\n")                             // | || [A.4] HLP_SB2   ||
     }                                                                                                                // | || [A.4] HLP_SBE   ||
+    /**
+     * Section 1 (`Always Pass`) inline unit test for `O.3`/`B.1`/`B.3` nominal core hygiene.
+     *
+     * Verifies clean 80-col banners, 100-col lines, URL decoding, and [`T4Verdict`] weights.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on passing assertions.
+     *
+     * # Panics & Invariants
+     * Panics if nominal clean hygiene, `url_decode_ascii`, or `T4Verdict` Tryte5 mapping fails.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: zero blocking hygiene issues.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_core_sec1_always_pass() {                                                                                // | || [A.4] SEC1_PASS ||
         let mut report = CheckReport::default();                                                                     // | || [A.4] T1_R      ||
@@ -1829,6 +3357,25 @@ mod tests {                                                                     
         assert_eq!(T4Verdict::Rollback.t4_weight(), -1);                                                             // | || [A.4] T1_T4R    ||
         assert_eq!(T4Verdict::Halt.tryte5_trunk(), Tryte5Trunk::Halt);                                               // | || [A.4] T1_T4H    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline unit test for `B.3` hostile byte and block-order traps.
+     *
+     * Confirms non-ASCII, CRLF, and out-of-order 5-Block inputs emit exact `DIAG_CORE_*` codes.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on passing assertions.
+     *
+     * # Panics & Invariants
+     * Panics if any hostile byte or swapped-block fixture fails to record its exact DAR code.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1001 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: non-ASCII `0xFF` rejected.
+     * - `[E-CORE-1002 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: CRLF `0x0D` rejected.
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: swapped blocks rejected.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_core_sec2_never_fail() {                                                                                 // | || [A.4] SEC2_FAIL ||
         let mut r_na = CheckReport::default();                                                                       // | || [A.4] T2_RNA    ||
@@ -1843,6 +3390,24 @@ mod tests {                                                                     
         assert_eq!(r_sw.verdict(), T4Verdict::Rollback);                                                             // | || [A.4] T2_SWV    ||
         assert!(r_sw.has_diag_code(DIAG_CORE_FIVE_BLOCK_ORDER));                                                     // | || [A.4] T2_SWD    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline unit test for `B.1`/`B.3` line caps, scaffolds & scope.
+     *
+     * Verifies 101-col line overflow detection, scaffold heading filter, and template auto-scope.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on passing assertions.
+     *
+     * # Panics & Invariants
+     * Panics if line overflow, scaffold heading, or single-block template scope invariants drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: 101-col plain line flagged.
+     * - `[E-CORE-1004 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: scaffold & block scope.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_core_sec3_invariants_and_assertions() {                                                                  // | || [A.4] SEC3_INV  ||
         let mut r = CheckReport::default();                                                                          // | || [A.4] T3_R      ||
@@ -1860,6 +3425,24 @@ mod tests {                                                                     
         );                                                                                                           // | || [A.4] T3_AS3    ||
         assert!(out.is_some() && rt.verdict() == T4Verdict::Proceed);                                                // | || [A.4] T3_OK     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline unit test for `A.5`/`C.1..C.4` Proof Sheet and baton commit.
+     *
+     * Verifies `core_proof_sheet` pass/fail contrast, `core_flight_card`, projectors, and commit.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on passing assertions.
+     *
+     * # Panics & Invariants
+     * Panics if readiness, Proof Sheet baton withholding, projectors, or `commit_core_baton` fail.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: nominal card commits `0x0008`.
+     * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `false` withholds baton `0`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_core_sec4_emergence_readiness() {                                                                        // | || [A.4] SEC4_EMER ||
         let ps_ok = core_proof_sheet(true);                                                                          // | || [A.4] T4_PSO    ||
@@ -1891,8 +3474,22 @@ mod tests {                                                                     
  *
  * Interlocks downward on sealed Rung 1 (`ERROR_SEALED == 1`) and Rung 2 (`COMMON_SEALED == 1`)
  * in `O(1)`. Releases `earned_baton != 0` (upper 16 bits carrying `CORE_BATON_RUNG3 = 0x0008`)
- * strictly when `validity > 0` and `t4_verdict >= 0`; withholds `0` with `escalation_code`
- * (`1008` on `probe_ok == false`, `1009` on caliper/self-audit halt).
+ * strictly when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Arguments
+ * - `probe_ok` - Caller hygiene probe status (`true` -> `Proceed`, `false` -> `Rollback`).
+ *
+ * # Returns
+ * A 16-byte stack [`CoreProofSheet`] carrying `earned_baton`, 4-bit `criteria_mask`,
+ * `escalation_code`, individual section verdicts, and monotone `t4_verdict`.
+ *
+ * # Panics & Invariants
+ * Never panics. Runs preflight once (`1x`) and withholds `earned_baton = 0` on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `escalation_code == 0`, baton live.
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `probe_ok == false` (`1008`).
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: caliper or self-audit trip (`1009`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn core_proof_sheet(probe_ok: bool) -> CoreProofSheet {                                                          // | || [A.5] FN_PS     ||
@@ -1988,6 +3585,21 @@ pub fn core_proof_sheet(probe_ok: bool) -> CoreProofSheet {                     
 // || | - - [ Group C.1.1.a: Sandwich Preflight Card & Non-Panicking Status Port ] - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
  * Populates a 20-byte stack [`CoreFlightCard`] from Block 4 `A.5` [`core_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * A stack-allocated [`CoreFlightCard`] carrying earned Rung-3 baton `0x0008`, cumulative
+ * foundation baton `0x000F`, Tryte5 trunk byte, and Double-Rail Macro/Micro posture.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes [`core_proof_sheet`] once (`1x`) and zeroes batons on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: nominal green Flight Card.
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: hygiene probe rollback.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: downward seal or self-audit halt.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn core_flight_card() -> CoreFlightCard {                                                                        // | || [C.1] FN_FC     ||
@@ -2015,12 +3627,42 @@ pub fn core_flight_card() -> CoreFlightCard {                                   
         reserved: 0,                                                                                                 // | || [C.1] FC_PD     ||
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
-/** Returns `true` when `core` earns a non-zero baton via [`core_proof_sheet`]. */                                   // | || [C.1] DOC_RDY   ||
+/**
+ * Returns `true` when `core` earns a non-zero baton via [`core_proof_sheet`].
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when Block 4 `A.5` emits a non-zero `earned_baton`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes one `1x` preflight proof-sheet pass without filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `true` (Rung 3 ready).
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` (self-audit or seal trip).
+ */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_core_ready() -> bool {                                                                                     // | || [C.1] FN_RDY    ||
     core_proof_sheet(true).earned_baton != 0                                                                         // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
-/** Returns `"READY"` or `"UNAVAILABLE"` for lightweight core telemetry cards. */                                    // | || [C.1] DOC_STS   ||
+/**
+ * Returns `"READY"` or `"UNAVAILABLE"` for lightweight core telemetry cards.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_core_ready`] succeeds; otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Always returns a static 7-bit ASCII uppercase status token.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `"READY"` telemetry status.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `"UNAVAILABLE"` telemetry status.
+ */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn core_status() -> &'static str {                                                                               // | || [C.1] FN_STS    ||
     if is_core_ready() { "READY" } else { "UNAVAILABLE" }                                                            // | || [C.1] STS_B     ||
@@ -2037,7 +3679,24 @@ pub fn core_status() -> &'static str {                                          
 // || | - rollback : -1:ROLLBACK  ( Hygiene fault E-CORE-1001..1008 caught with DarRepairTicket -> Closing <-- Audit )  | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Broken Rung 1..2 seal or self-audit halt E-CORE-1009 locks core closed )            | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
-/** Projects a [`CoreFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label. */                    // | || [C.2] DOC_PRL   ||
+/**
+ * Projects a [`CoreFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`CoreFlightCard`] emitted by [`core_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` prioritizing `macro_cpi <= 0` fail-closed before micro checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `"CLEAR:PROCEED"` posture.
+ * - `[W-CORE-1006 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `"CLEAR:AWAIT"` posture.
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]`: `"THROW:ROLLBACK"` posture.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `"TRIP:HALT"` posture.
+ */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_core_rail_label(card: &CoreFlightCard) -> &'static str {                                        // | || [C.2] FN_PRL    ||
     if card.macro_cpi <= 0 || card.micro_si <= (CoreStatus::Halt as i8) {                                            // | || [C.2] PRL_H     ||
@@ -2050,7 +3709,23 @@ pub const fn project_core_rail_label(card: &CoreFlightCard) -> &'static str {   
         "CLEAR:PROCEED"                                                                                            // ==| || [C.2] PRL_PR    ||
     }                                                                                                                // | || [C.2] PRL_END   ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
-/** Projects a [`CoreFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`). */                 // | || [C.2] DOC_PT5   ||
+/**
+ * Projects a [`CoreFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card` - Reference to the [`CoreFlightCard`] to project.
+ *
+ * # Returns
+ * A byte guaranteed to lie in `243..=255` (`Tryte5Trunk::Halt` when `macro_cpi <= 0`,
+ * `card.tryte5_trunk` when `>= 243`, or `Tryte5Trunk::NullSentinel` otherwise).
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` clamping out-of-band values to `255` (`NullSentinel`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: forced when `card.macro_cpi <= 0`.
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]`: passed through from `card.tryte5_trunk`.
+ */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_core_tryte5(card: &CoreFlightCard) -> u8 {                                                      // | || [C.2] FN_PT5    ||
     if card.macro_cpi <= 0 {                                                                                         // | || [C.2] PT5_H     ||
@@ -2061,7 +3736,23 @@ pub const fn project_core_tryte5(card: &CoreFlightCard) -> u8 {                 
         Tryte5Trunk::NullSentinel.as_u8()                                                                            // | || [C.2] PT5_NL    ||
     }                                                                                                                // | || [C.2] PT5_END   ||
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
-/** Projects a [`CoreFlightCard`] onto its canonical Rung-3 diagnostic tag string. */                                // | || [C.2] DOC_PDT   ||
+/**
+ * Projects a [`CoreFlightCard`] onto its canonical Rung-3 diagnostic tag string.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`CoreFlightCard`] to map.
+ *
+ * # Returns
+ * Static tag `"E-CORE-1001"`..`"E-CORE-1009"`, `"W-CORE-1006"`, `"I-CORE-1000"`, or
+ * `"T-CORE-1000"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn`; `macro_cpi <= 0` always resolves to `"E-CORE-1009"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1001..1008 | Tryte5 248..251]` and `[W-CORE-1006 | Tryte5 245 Await]`.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit or seal trip tag.
+ */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_core_diag_tag(card: &CoreFlightCard) -> &'static str {                                          // | || [C.2] FN_PDT    ||
     if card.macro_cpi <= 0 || card.dar_code == 1009 {                                                                // | || [C.2] PDT_H     ||
@@ -2088,9 +3779,26 @@ pub const fn project_core_diag_tag(card: &CoreFlightCard) -> &'static str {     
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity constant for `core` matching Block 1 `@id`. */                           // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity constant for `core` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.core"`. Verified non-empty in [`can_commit_core`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: empty identity fails Rung-3 commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const CORE_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.core";                                         // | || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Block 1..5 closure for Rung-3 `core` (`1`). */                        // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Block 1..5 closure for Rung-3 `core` (`1`).
+ *
+ * # Value & Invariants
+ * `1u32`. Read downward by Rung-4 `rules/`, Rung-5 `scripture/`, and Rung-6 `framework/` in
+ * `const` assertions to confirm Rung-3 closure in `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: zero seal halts Rung 3 and upper rungs.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CORE_SEALED: u32 = 1;                                                                                    // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -2100,7 +3808,24 @@ pub const CORE_SEALED: u32 = 1;                                                 
 // || | DOC: HOW  - `can_commit_core` checks 20B POD pins; `commit_core_baton` returns `Ok(0x0008)`.                    | || [C.4] DOC_HOW   ||
 // || | ---[ C.4.1: Commit Law Predicate & Rung-3 Baton Release Gate ([STD]) ]----------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & `0x0008` Baton Emitter ] - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
-/** Pure `const` Commit Law predicate verifying whether `card` may release Rung-3 baton `0x0008`. */                 // | || [C.4] DOC_CAN   ||
+/**
+ * Pure `const` Commit Law predicate verifying whether `card` may release Rung-3 baton `0x0008`.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`CoreFlightCard`] checked under Commit Law pins.
+ *
+ * # Returns
+ * `true` only when `CORE_SEALED == 1`, [`core_static_proof`] holds, `rev == CORE_INTERFACE_REV`,
+ * `baton_mask == 0x0008`, `cumulative_mask == 0x000F`, `macro_cpi > 0`, `micro_si >= Await`,
+ * `dar_code == 0`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` rejecting `-1:ROLLBACK` and `NULL:HALT` cards unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: commit allowed (`true`).
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: refused when seal or macro fails.
+ */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_core(card: &CoreFlightCard) -> bool {                                                        // | || [C.4] FN_CAN    ||
     CORE_SEALED == 1                                                                                                 // | || [C.4] CAN_SLD   ||
@@ -2117,8 +3842,23 @@ pub const fn can_commit_core(card: &CoreFlightCard) -> bool {                   
 /**
  * Atomically verifies [`can_commit_core`] and releases crate-level Rung-3 baton (`0x0008`).
  *
+ * # Arguments
+ * - `card` - Reference to the [`CoreFlightCard`] proving Rung-3 clearance.
+ *
+ * # Returns
+ * `Ok(CORE_BATON_RUNG3)` (`0x0008`) when [`can_commit_core`] returns `true`.
+ *
  * # Errors
- * Returns `Err(CoreStatus::Halt)` (`E-CORE-1009`) or `Err(CoreStatus::Rollback)` (`E-CORE-1008`).
+ * Returns `Err(CoreStatus::Halt)` when `macro_cpi <= 0` or `micro_si <= Halt`, or
+ * `Err(CoreStatus::Rollback)` on any other Commit Law violation.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` gating upward handoff into Rung 4 `rules/`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-1000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: releases `0x0008`.
+ * - `[E-CORE-1008 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `Err(CoreStatus::Rollback)`.
+ * - `[E-CORE-1009 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(CoreStatus::Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_core_baton(card: &CoreFlightCard) -> Result<u32, CoreStatus> {                                   // | || [C.4] FN_CMT    ||
     if !can_commit_core(card) {                                                                                      // | || [C.4] CMT_CHK   ||

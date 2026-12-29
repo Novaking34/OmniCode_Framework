@@ -37,8 +37,21 @@ const _: () = assert!(                                                          
 /**
  * Executes non-destructive hub rollup self-audit across nominal and fault masks.
  *
+ * # Arguments
+ * Takes no arguments; probes live `hub_active_mask()` alongside partial, zero, and halt masks.
+ *
+ * # Returns
+ * `Ok(())` when live rollup yields `Proceed` and fault masks classify cleanly.
+ *
  * # Errors
- * Returns `Err("[E-T7-0002] ...")` (`Tryte5 243/0xF3 Halt`) if rollup or fault mapping drifts.
+ * Returns `Err(...)` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`) if rollup or fault mapping drifts.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation and strictly non-destructive.
+ *
+ * # Diagnostic & DAR Codes
+ * - Hub self-audit green -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Hub self-audit fault -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn hub_self_audit() -> Result<(), &'static str> {                                                                // | || [A.2] SELF      ||
     let active = hub_active_mask();                                                                                  // | || [A.2] ACT_MASK  ||
@@ -61,9 +74,20 @@ pub fn hub_self_audit() -> Result<(), &'static str> {                           
 /**
  * Runs the hub Signal Triad gate against `expected_mask` returning [`HubStatus`].
  *
+ * # Arguments
+ * - `expected_mask`: Required non-zero child baton bitmask (normally `HUB_FULL_MASK`).
+ *
+ * # Returns
+ * [`HubStatus::Halt`] on self-audit failure or zero mask, otherwise [`hub_eval_status`] over live
+ * [`hub_active_mask`].
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; fails closed on hub self-audit regression.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure or `expected_mask == 0` -> `HubStatus::Halt` (`[E-T7-0002 | Tryte5 243]`)
- * - Zero active leaves -> `HubStatus::Rollback` (`[E-T7-0001 | Tryte5 244]`)
+ * - Self-audit failure or `expected_mask == 0` -> `Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
+ * - Zero active leaves -> `Rollback` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - Partial mask -> `Await` (`245`) | full `HUB_FULL_MASK` -> `Proceed` (`246`).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn hub_triad_gate(expected_mask: u32) -> HubStatus {                                                             // | || [A.3] TRIAD_FN  ||
@@ -84,21 +108,87 @@ pub fn hub_triad_gate(expected_mask: u32) -> HubStatus {                        
 #[cfg(test)]                                                                                                         // | || [A.4] CFG_TEST  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`always_pass`): confirms [`hub_active_mask`] equals `HUB_FULL_MASK` and
+     * [`hub_triad_gate`] resolves to [`HubStatus::Proceed`].
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if full child baton aggregation regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies clean `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` full-hub path.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_hub_sec1_always_pass() {                                                                                 // | || [A.4] SEC1_PASS ||
         assert_eq!(hub_active_mask(), HUB_FULL_MASK);                                                                // | || [A.4] T1_MASK   ||
         assert_eq!(hub_triad_gate(HUB_FULL_MASK), HubStatus::Proceed);                                               // | || [A.4] T1_TRIAD  ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`never_fail`): verifies zero active mask routes to `Rollback` and zero expected mask
+     * trips `Halt` fail-closed.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if zero-active or zero-expected fault containment drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-T7-0001 | Tryte5 244/0xF4 Rollback]` and `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_hub_sec2_never_fail() {                                                                                  // | || [A.4] SEC2_FAIL ||
         assert_eq!(hub_eval_status(0, HUB_FULL_MASK), HubStatus::Rollback);                                          // | || [A.4] T2_RB     ||
         assert_eq!(hub_triad_gate(0), HubStatus::Halt);                                                              // | || [A.4] T2_HALT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`invariants`): certifies partial leaf bitmask yields `Await` and curated re-exports
+     * [`is_leaf_a_ready`] / [`is_leaf_b_ready`] report ready.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if partial-mask await or leaf re-exports drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[I-T7-0000 | Tryte5 245/0xF5 Await]` partial-rollout invariant.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_hub_sec3_invariants_and_assertions() {                                                                   // | || [A.4] SEC3_INV  ||
         assert_eq!(hub_eval_status(HUB_BIT_LEAF_A, HUB_FULL_MASK), HubStatus::Await);                                // | || [A.4] T3_PART   ||
         assert!(is_leaf_a_ready() && is_leaf_b_ready());                                                             // | || [A.4] T3_LEAVES ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`emerge`): proves [`hub_proof_sheet`], [`hub_flight_card`], rail labels, and
+     * [`commit_hub_baton`] synthesize and release `HUB_FULL_MASK` end-to-end.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if Proof Sheet baton, zero-mask refusal, or commit
+     * drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `1x` baton synthesis (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`) and zero-mask halt
+     * (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_hub_sec4_emergence_readiness() {                                                                         // | || [A.4] SEC4_EMER ||
         let ps_ok = hub_proof_sheet(HUB_FULL_MASK);                                                                  // | || [A.4] T4_PSOK   ||
@@ -129,8 +219,21 @@ mod tests {                                                                     
 /**
  * Evaluates Block 4 hub criteria once (`1x`) and synthesizes a 16-byte [`HubProofSheet`].
  *
- * Releases `earned_baton != 0` strictly when `validity > 0` and `t4_verdict >= 0`. Withholds `0`
- * and stamps `escalation_code` (`1` for `[E-T7-0001]`, `2` for `[E-T7-0002]`) on any fault.
+ * # Arguments
+ * - `expected_mask`: Required non-zero child baton bitmask evaluated in Section 3.
+ *
+ * # Returns
+ * A fixed 16-byte [`HubProofSheet`] carrying section verdicts, `criteria_mask`,
+ * `escalation_code` (`0`, `1`, or `2`), and `earned_baton` (`HUB_FULL_MASK << 16` when clear).
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; runs `hub_self_audit()` strictly once (`1x`) with
+ * `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Clean pass/await -> `escalation_code = 0` (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `245`).
+ * - Zero active leaves -> `escalation_code = 1` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - Zero mask or self-audit halt -> `escalation_code = 2` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn hub_proof_sheet(expected_mask: u32) -> HubProofSheet {                                                        // | || [A.5] FN_PS     ||

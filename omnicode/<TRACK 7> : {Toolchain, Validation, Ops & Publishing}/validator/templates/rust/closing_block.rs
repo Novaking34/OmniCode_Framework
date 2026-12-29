@@ -18,8 +18,22 @@
 /**
  * Populates a 20-byte stack [`TemplateFlightCard`] from Block 4 `A.5` [`template_proof_sheet`].
  *
- * Evaluates Block 4 criteria once (`1x`) without re-running `template_self_audit()`. Sets
- * `baton_mask = 0x01` strictly when `ps.earned_baton != 0`.
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] normalized and evaluated once via
+ *   [`template_proof_sheet`].
+ *
+ * # Returns
+ * A fixed 20-byte [`TemplateFlightCard`] packing `resolved` (zeroed when unready), `baton_mask`
+ * (`0x01` or `0x00`), `dar_code`, `macro_cpi`, `micro_si`, `provenance`, and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; evaluates Block 4 criteria strictly once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - Ready -> `baton_mask = 0x01`, `dar_code = 0` (`[T-T0-0000 | Tryte5 246/0xF6 Proceed]` or
+ *   `[I-T0-0000 | Tryte5 245/0xF5 Await]`).
+ * - Bounds/rev fault -> `dar_code = 1` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`).
+ * - Self-audit halt -> `dar_code = 2` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn template_flight_card(cfg: Option<&TemplateCfg>) -> TemplateFlightCard {                                       // | || [C.1] FN_FC     ||
@@ -39,8 +53,23 @@ pub fn template_flight_card(cfg: Option<&TemplateCfg>) -> TemplateFlightCard {  
 /**
  * Runs Block 4 `A.5` [`template_proof_sheet`] and returns normalized Block 3 [`TemplateCfg`].
  *
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] audited prior to returning normalized values.
+ *
+ * # Returns
+ * `Ok(TemplateCfg)` strictly when Block 4 `A.5` releases a non-zero `earned_baton`.
+ *
  * # Errors
- * Returns `Err(TemplateStatus::Rollback)` (`E-T0-0001`) or `Err(TemplateStatus::Halt)` (`0002`).
+ * Returns `Err(TemplateStatus::Rollback)` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`) or
+ * `Err(TemplateStatus::Halt)` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; enforces Sandwich Effect audit-before-execution gating.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` or `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ * - `Err(Rollback)` -> `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `Err(Halt)` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 #[must_use]                                                                                                          // | || [C.1] MU_EX     ||
 pub fn execute_template_procedure(                                                                                   // | || [C.1] FN_EX1    ||
@@ -57,6 +86,19 @@ pub fn execute_template_procedure(                                              
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when this module earns a non-zero baton via [`template_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * Takes no arguments; evaluates [`template_proof_sheet`] over standby `None` config once.
+ *
+ * # Returns
+ * `true` when `earned_baton != 0`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` or `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ * - `false` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_template_ready() -> bool {                                                                                 // | || [C.1] FN_RDY    ||
@@ -64,6 +106,19 @@ pub fn is_template_ready() -> bool {                                            
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight startup health checks.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_template_ready`].
+ *
+ * # Returns
+ * Static ASCII readiness label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn template_status() -> &'static str {                                                                           // | || [C.1] FN_STS    ||
@@ -84,10 +139,21 @@ pub fn template_status() -> &'static str {                                      
 /**
  * Projects a [`TemplateFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture string.
  *
- * # Diagnostic & DAR Mapping
- * - `macro_cpi <= 0` or `micro_si <= -2` -> `"TRIP:HALT"` (`E-T0-0002`)
- * - `micro_si == -1` -> `"THROW:ROLLBACK"` (`E-T0-0001`)
- * - `micro_si == 0` -> `"CLEAR:AWAIT"` | `micro_si > 0` -> `"CLEAR:PROCEED"`
+ * # Arguments
+ * - `card`: Reference to a synthesized [`TemplateFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); evaluates safe-stop Halt precedence first.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` -> `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `"CLEAR:AWAIT"` -> `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ * - `"CLEAR:PROCEED"` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_template_rail_label(card: &TemplateFlightCard) -> &'static str {                                // | || [C.2] FN_PRL    ||
@@ -103,6 +169,22 @@ pub const fn project_template_rail_label(card: &TemplateFlightCard) -> &'static 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`TemplateFlightCard`] onto its Track 0 aligned Tryte5 sentinel octet (`243..=249`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`TemplateFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `249` (`TrapBounds`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); mirrors `project_template_rail_label` precedence.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `245` -> `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ * - `249` -> `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `243` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_template_tryte5(card: &TemplateFlightCard) -> u8 {                                              // | || [C.2] FN_PT5    ||
@@ -123,9 +205,25 @@ pub const fn project_template_tryte5(card: &TemplateFlightCard) -> u8 {         
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity constant matching Block 1 `@id`. */                                      // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Guaranteed non-empty ASCII module identifier verified by [`can_commit_template`].
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const TEMPLATE_MODULE_ID: &str = "omnicode.trackN.layer.template";                                               // | || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Block 1..5 closure cleanly (`1`). */                                  // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Block 1..5 closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1` for O(1) compile-time checks by higher-rung modules.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const TEMPLATE_SEALED: u32 = 1;                                                                                // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -138,8 +236,20 @@ pub const TEMPLATE_SEALED: u32 = 1;                                             
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit its resolved config.
  *
- * Returns `true` strictly when `TEMPLATE_SEALED == 1`, `card.baton_mask != 0`,
- * `card.dar_code == 0`, `card.macro_cpi > 0`, `card.micro_si >= 0`, and `card.reserved == 0`.
+ * # Arguments
+ * - `card`: Reference to a synthesized [`TemplateFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `TEMPLATE_SEALED == 1`, `card.baton_mask != 0`, `card.dar_code == 0`,
+ * `card.macro_cpi > 0`, `card.micro_si >= Await`, and `card.reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); refuses `-1:ROLLBACK` and `NULL:HALT` cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> commit eligible under `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`.
+ * - `false` -> refused under `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]` or
+ *   `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_template(card: &TemplateFlightCard) -> bool {                                                // | || [C.4] FN_CAN    ||
@@ -154,8 +264,23 @@ pub const fn can_commit_template(card: &TemplateFlightCard) -> bool {           
 /**
  * Atomically verifies [`can_commit_template`] before returning the resolved [`TemplateCfg`].
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`TemplateFlightCard`].
+ *
+ * # Returns
+ * `Ok(card.resolved)` strictly when [`can_commit_template`] returns `true`.
+ *
  * # Errors
- * Returns `Err(TemplateStatus::Rollback)` (`E-T0-0001`) or `Err(TemplateStatus::Halt)` (`0002`).
+ * Returns `Err(TemplateStatus::Halt)` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`) or
+ * `Err(TemplateStatus::Rollback)` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject commit boundary.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` or `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ * - `Err(Rollback)` -> `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `Err(Halt)` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_template_cfg(card: &TemplateFlightCard) -> Result<TemplateCfg, TemplateStatus> {                 // | || [C.4] FN_CMT    ||
     if !can_commit_template(card) {                                                                                  // | || [C.4] CMT_CHK   ||

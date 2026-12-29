@@ -17,13 +17,38 @@
 // || | - - [ Group B.1.1.a: Nominal Ideal & Corridor Edge Builders ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Constructs a nominal [`SuiteInput`] seeded with `SUITE_INTERFACE_REV` and `SUITE_IDEAL_CAP`.
+ *
+ * # Arguments
+ * Takes no arguments; uses immutable Block 2 `O.3` nominal vector constants.
+ *
+ * # Returns
+ * Nominal stack-only [`SuiteInput`] (`rev = 5`, `cap = 64`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap).
+ *
+ * # Diagnostic & DAR Codes
+ * Evaluates cleanly to `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` under [`oracle_eval`].
  */                                                                                                                  // | || [B.1] DOC_NOM   ||
 #[must_use]                                                                                                          // | || [B.1] MU_NOM    ||
 pub const fn fixture_nominal() -> SuiteInput {                                                                       // | || [B.1] FN_NOM    ||
     SuiteInput { rev: SUITE_INTERFACE_REV, cap: SUITE_IDEAL_CAP }                                                    // | || [B.1] NOM_RET   ||
 }                                                                                                                    // | || [B.1] FN_NOME   ||
 /**
- * Constructs a [`SuiteInput`] at an explicit capacity boundary (`min` or `max`).
+ * Constructs a [`SuiteInput`] at an explicit capacity boundary (`min`, `max`, or `0`).
+ *
+ * # Arguments
+ * - `cap`: Explicit capacity value to embed with `SUITE_INTERFACE_REV`.
+ *
+ * # Returns
+ * Stack-only [`SuiteInput`] (`rev = SUITE_INTERFACE_REV`, `cap`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap).
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds boundary tests verifying `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`,
+ * `[I-T7-0000 | Tryte5 245/0xF5 Await]` (`cap == 0`), and `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [B.1] DOC_BND   ||
 #[must_use]                                                                                                          // | || [B.1] MU_BND    ||
 pub const fn fixture_with_cap(cap: u32) -> SuiteInput {                                                              // | || [B.1] FN_BND    ||
@@ -37,14 +62,38 @@ pub const fn fixture_with_cap(cap: u32) -> SuiteInput {                         
 // || | ---[ B.2.1: Stale-Revision & Ceiling-Overflow Builders ([MIN/REQ]) ]------------------------------------------- | || [B.2.1] FAULT_FN||
 // || | - - [ Group B.2.1.a: Repeatable Negative Test Inputs ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 /**
- * Constructs an adversarial [`SuiteInput`] with stale revision `0` (`[E-T7-0001]`).
+ * Constructs an adversarial [`SuiteInput`] with stale revision `0`.
+ *
+ * # Arguments
+ * Takes no arguments; synthesizes deterministic bad-revision negative fixture.
+ *
+ * # Returns
+ * Stack-only [`SuiteInput`] (`rev = 0`, `cap = SUITE_MIN_CAP`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap).
+ *
+ * # Diagnostic & DAR Codes
+ * Must deterministically reject with `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [B.2] DOC_REVF  ||
 #[must_use]                                                                                                          // | || [B.2] MU_REVF   ||
 pub const fn fixture_bad_rev() -> SuiteInput {                                                                       // | || [B.2] FN_REVF   ||
     SuiteInput { rev: 0, cap: SUITE_MIN_CAP }                                                                        // | || [B.2] REVF_RET  ||
 }                                                                                                                    // | || [B.2] FN_REVFE  ||
 /**
- * Constructs an adversarial [`SuiteInput`] exceeding `SUITE_MAX_CAP` (`[E-T7-0001]`).
+ * Constructs an adversarial [`SuiteInput`] exceeding `SUITE_MAX_CAP`.
+ *
+ * # Arguments
+ * Takes no arguments; synthesizes deterministic ceiling-overflow negative fixture.
+ *
+ * # Returns
+ * Stack-only [`SuiteInput`] (`rev = SUITE_INTERFACE_REV`, `cap = SUITE_FAULT_OVER_CAP`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap).
+ *
+ * # Diagnostic & DAR Codes
+ * Must deterministically reject with `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [B.2] DOC_CAPF  ||
 #[must_use]                                                                                                          // | || [B.2] MU_CAPF   ||
 pub const fn fixture_over_cap() -> SuiteInput {                                                                      // | || [B.2] FN_CAPF   ||
@@ -60,9 +109,20 @@ pub const fn fixture_over_cap() -> SuiteInput {                                 
 /**
  * Evaluates `input` against Rev 5 and corridor bounds returning [`SuiteStatus`].
  *
+ * # Arguments
+ * - `input`: Stack-only [`SuiteInput`] fixture record to grade.
+ *
+ * # Returns
+ * [`SuiteStatus::Proceed`], [`SuiteStatus::Await`], or [`SuiteStatus::Rollback`].
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks revision equality before `cap == 0` and corridor
+ * bounds `[SUITE_MIN_CAP ..= SUITE_MAX_CAP]`.
+ *
  * # Diagnostic & DAR Codes
- * - Bad rev or out-of-corridor cap -> `SuiteStatus::Rollback` (`[E-T7-0001 | Tryte5 244]`)
- * - Zero cap -> `SuiteStatus::Await` (`[I-T7-0000 | Tryte5 245]`); valid -> `Proceed` (`246`)
+ * - Bad rev or out-of-corridor cap -> `Rollback` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - Zero cap -> `Await` (`[I-T7-0000 | Tryte5 245/0xF5 Await]`).
+ * - Valid rev + bounded cap -> `Proceed` (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`).
  */                                                                                                                  // | || [B.3] DOC_OR    ||
 #[must_use]                                                                                                          // | || [B.3] MU_OR     ||
 pub const fn oracle_eval(input: SuiteInput) -> SuiteStatus {                                                         // | || [B.3] FN_OR     ||

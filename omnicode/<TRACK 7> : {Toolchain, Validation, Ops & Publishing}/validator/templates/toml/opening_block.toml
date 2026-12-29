@@ -81,7 +81,7 @@ fallback_tier = "min"                                                           
 # ||   : For Intermediate Developers: Separates [MIN/REQ] identity/pins from [OPT/EXT] native TOML features (literal    : || [O.5] INTERMED  ||
 # ||   :   `'...'` strings, `0x`/`0b`/`_` numbers, inline `{ ... }` records) so schemas expand cleanly without bloat.   : || [O.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Confines `[schema]`, W^X walls, pins & elastic bounds inside Static      : || [O.5] ENGINE    ||
-# ||   :   Hemisphere X (`O.0..O.4`); dotted `toml_opening.<subcls>` pins exact semantics for `omnicheck::opening`.     : || [O.5] ENGINE+   ||
+# ||   :   Hemisphere X (`O.0..O.4`); `toml_opening.<subcls>` pins `languages/traditional/toml` (`[E-LANG-0401..0404]`).: || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
 # ||   : @intake_posture class=toml_opening.data | wx_safe=true | zero_deps=true | python=false | egress=false          : || [O.6] PROMISE   ||

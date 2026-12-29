@@ -140,23 +140,55 @@ pub use crate::error::{                                                         
 // || | - - [ Group O.3.1.a: Audit Types Identity, Rev 5, Baton `0x01` & Code Count ] - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Canonical module identifier registered inside `ACTIVE_AUDITORS` for Block 4 Audit.
+ *
+ * # Value & Invariants
+ * Fixed non-empty dot-separated identifier pinned by Block 4 `audit_types_static_proof`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identity fails Block 4 static proof with `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_AID   ||
 pub const AUDIT_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.audit";                           // ==| || [PIN] AUD_ID    ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Non-empty static string pinned by `can_commit_audit_types` and re-exported as
+ * `AUDIT_TYPES_CLOSING_ID`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier blocks leaf commit with `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_MOD   ||
 pub const AUDIT_TYPES_MODULE_ID: &str =                                                                              // | || [O.3] MOD_0     ||
     "omnicode.track7.validator.omnicheck.auditors.framework.audit.types";                                          // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `audit::types` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` matching Block 1 `@interface_rev Rev 5`; verified statically in Block 4.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift triggers `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const AUDIT_TYPES_REV: u32 = 5;                                                                                // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `audit::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Bit `0` (`0x01`) of `AUDIT_FULL_MASK` (`0x07`); released strictly by
+ * [`commit_audit_types_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Missing baton bit surfaces as `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` inside `audit::mod`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const AUDIT_TYPES_BATON_BIT: u32 = 0x01;                                                                       // ==| || [PIN] BIT=0x01  ||
 /**
  * Count of canonical `DIAG_AUDT_0401..0406` diagnostic presets registered in `crate::error`.
+ *
+ * # Value & Invariants
+ * Fixed at `6`; pinned by Block 4 `A.1` assertions and Block 5 `can_commit_audit_types`.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatch with `6` trips `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_CNT   ||
 pub const AUDIT_DIAG_CODE_COUNT: u8 = 6;                                                                           // ==| || [PIN] DIAGS=6   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -169,238 +201,468 @@ pub const AUDIT_DIAG_CODE_COUNT: u8 = 6;                                        
 /**
  * Deterministic Block 4 QA vector extracted from `A.0..A.N` rooms, Shell/JSON/JSONC audit
  * benches, and active verification/validation definitions for `@audit_contract` honesty checks.
+ *
+ * # Fields
+ * Captures `@audit_contract` promises, `A.0..A.N` chambers and 4-level coordinates, V&V
+ * counters, destructive-op/leakage traps, and 4-grain JSON/JSONC/Shell bench flags.
+ *
+ * # Invariants
+ * Default instance (`AuditContractProfile::default()`) has zero faults, zero destructive ops,
+ * and zero leakage (`has_hard_scan_faults() == false`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `frame_geometry_errors` maps to `[E-AUDT-0402 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `contradictions` maps to `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `has_destructive_ops` / `has_block_leakage` maps to `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ACP   ||
 #[derive(Debug, Clone, Default, PartialEq, Eq)]                                                                      // | || [O.4] ACP_DRV   ||
 pub struct AuditContractProfile {                                                                                    // | || [O.4] ACP_DEF   ||
-    /** Declared `@audit_contract` or JSON `"audit_contract"` key-value promises (lowercased). */                    // | || [O.4] ACP_D01   ||
+    /**
+     * Declared `@audit_contract` or JSON `"audit_contract"` key-value promises (lowercased).
+     */                                                                                                              // | || [O.4] ACP_D01   ||
     pub declared_contract: BTreeMap<String, String>,                                                                 // | || [O.4] ACP_F01   ||
-    /** Ordered `(room_idx, class_tag)` pairs declared inside `A.0` QA Index. */                                     // | || [O.4] ACP_D02   ||
+    /**
+     * Ordered `(room_idx, class_tag)` pairs declared inside `A.0` QA Index.
+     */                                                                                                              // | || [O.4] ACP_D02   ||
     pub qa_index_rooms: Vec<(usize, Option<String>)>,                                                                // | || [O.4] ACP_F02   ||
-    /** Ordered `A.1..A.N` chamber indices detected below `A.0`. */                                                  // | || [O.4] ACP_D03   ||
+    /**
+     * Ordered `A.1..A.N` chamber indices detected below `A.0`.
+     */                                                                                                              // | || [O.4] ACP_D03   ||
     pub room_numbers: Vec<usize>,                                                                                    // | || [O.4] ACP_F03   ||
     /**
      * Observed room tags (`VERIFY`, `VALIDATE`, `ASSERT`, `TRIAD`, `EMERGE`, `PROOF`, `WHY`).
      */                                                                                                              // | || [O.4] ACP_D04   ||
     pub room_classes: BTreeMap<usize, Option<String>>,                                                               // | || [O.4] ACP_F04   ||
-    /** Detected `A.1..A.N` or `P.1..P.N` QA room declarations inside Block 4. */                                    // | || [O.4] ACP_D05   ||
+    /**
+     * Detected `A.1..A.N` or `P.1..P.N` QA room declarations inside Block 4.
+     */                                                                                                              // | || [O.4] ACP_D05   ||
     pub rooms_found: Vec<String>,                                                                                    // | || [O.4] ACP_F05   ||
-    /** Detected `Z=+1`, `Z=0`, `Z=-1` structural relief markers inside Block 4. */                                  // | || [O.4] ACP_D06   ||
+    /**
+     * Detected `Z=+1`, `Z=0`, `Z=-1` structural relief markers inside Block 4.
+     */                                                                                                              // | || [O.4] ACP_D06   ||
     pub z_markers_found: Vec<String>,                                                                                // | || [O.4] ACP_F06   ||
-    /** True when a `BLOCK 4:` banner line or JSON `"block_4_audit"` key exists. */                                  // | || [O.4] ACP_D07   ||
+    /**
+     * True when a `BLOCK 4:` banner line or JSON `"block_4_audit"` key exists.
+     */                                                                                                              // | || [O.4] ACP_D07   ||
     pub has_block4_banner: bool,                                                                                     // | || [O.4] ACP_F07   ||
     /**
      * True when Block 4 opens a Sovereign Audit Frame (`143`/`140`) or Open-Border span (`100`).
      */                                                                                                              // | || [O.4] ACP_D08   ||
     pub has_140_frame: bool,                                                                                         // | || [O.4] ACP_F08   ||
-    /** Detected width of the Block 4 Audit Frame (`143`, `140`, `100`, or `0`). */                                  // | || [O.4] ACP_D09   ||
+    /**
+     * Detected width of the Block 4 Audit Frame (`143`, `140`, `100`, or `0`).
+     */                                                                                                              // | || [O.4] ACP_D09   ||
     pub detected_vault_cols: usize,                                                                                  // | || [O.4] ACP_F09   ||
-    /** True when Block 4 declares `A.0` (`QA Index`), `P.0`, or JSON `"a0_qa_index"`. */                            // | || [O.4] ACP_D10   ||
+    /**
+     * True when Block 4 declares `A.0` (`QA Index`), `P.0`, or JSON `"a0_qa_index"`.
+     */                                                                                                              // | || [O.4] ACP_D10   ||
     pub has_qa_map: bool,                                                                                            // | || [O.4] ACP_F10   ||
-    /** True when `A.0` entries carry explicit class tags (`[VERIFY]`..`[EMERGE]`). */                               // | || [O.4] ACP_D11   ||
+    /**
+     * True when `A.0` entries carry explicit class tags (`[VERIFY]`..`[EMERGE]`).
+     */                                                                                                              // | || [O.4] ACP_D11   ||
     pub has_qa_class_tags: bool,                                                                                     // | || [O.4] ACP_F11   ||
-    /** True when legacy split directives (`@audit_layers` / `@audit_guarantees`) appear. */                         // | || [O.4] ACP_D12   ||
+    /**
+     * True when legacy split directives (`@audit_layers` / `@audit_guarantees`) appear.
+     */                                                                                                              // | || [O.4] ACP_D12   ||
     pub has_legacy_split_directives: bool,                                                                           // | || [O.4] ACP_F12   ||
-    /** True when minimal/skeleton marker (`@archetype skeleton` / `@audit_skeleton`) appears. */                    // | || [O.4] ACP_D13   ||
+    /**
+     * True when minimal/skeleton marker (`@archetype skeleton` / `@audit_skeleton`) appears.
+     */                                                                                                              // | || [O.4] ACP_D13   ||
     pub has_skeleton_marker: bool,                                                                                   // | || [O.4] ACP_F13   ||
-    /** True when unframed Block 4 carries active legacy code/tables or `Sub-Assembly 4.x`. */                       // | || [O.4] ACP_D14   ||
+    /**
+     * True when unframed Block 4 carries active legacy code/tables or `Sub-Assembly 4.x`.
+     */                                                                                                              // | || [O.4] ACP_D14   ||
     pub has_legacy_active_code: bool,                                                                                // | || [O.4] ACP_F14   ||
-    /** True when Block 4 contains non-empty QA rooms or active test code. */                                        // | || [O.4] ACP_D15   ||
+    /**
+     * True when Block 4 contains non-empty QA rooms or active test code.
+     */                                                                                                              // | || [O.4] ACP_D15   ||
     pub has_content: bool,                                                                                           // | || [O.4] ACP_F15   ||
-    /** True when Block 4 flow-handoff markers (`AUDIT`, `CLOSING`, `T4`, `-->`) appear. */                          // | || [O.4] ACP_D16   ||
+    /**
+     * True when Block 4 flow-handoff markers (`AUDIT`, `CLOSING`, `T4`, `-->`) appear.
+     */                                                                                                              // | || [O.4] ACP_D16   ||
     pub has_flow_gate: bool,                                                                                         // | || [O.4] ACP_F16   ||
-    /** True when dual-audience Block 4 WHY rationale appears (`Everyday` + `Systems`). */                           // | || [O.4] ACP_D17   ||
+    /**
+     * True when dual-audience Block 4 WHY rationale appears (`Everyday` + `Systems`).
+     */                                                                                                              // | || [O.4] ACP_D17   ||
     pub has_dual_audience: bool,                                                                                     // | || [O.4] ACP_F17   ||
-    /** True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears. */                   // | || [O.4] ACP_D18   ||
+    /**
+     * True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears.
+     */                                                                                                              // | || [O.4] ACP_D18   ||
     pub has_tri_audience: bool,                                                                                      // | || [O.4] ACP_F18   ||
-    /** True when Block 2, Block 3, or Block 5 sections leaked into Block 4. */                                      // | || [O.4] ACP_D19   ||
+    /**
+     * True when Block 2, Block 3, or Block 5 sections leaked into Block 4.
+     */                                                                                                              // | || [O.4] ACP_D19   ||
     pub has_block_leakage: bool,                                                                                     // | || [O.4] ACP_F19   ||
-    /** True when active destructive cleanup commands (`rm -rf`, `file(REMOVE`) appear. */                           // | || [O.4] ACP_D20   ||
+    /**
+     * True when active destructive cleanup commands (`rm -rf`, `file(REMOVE`) appear.
+     */                                                                                                              // | || [O.4] ACP_D20   ||
     pub has_destructive_ops: bool,                                                                                   // | || [O.4] ACP_F20   ||
-    /** True when `[dev-dependencies]` / `[[dev-dependencies]]` appears in Block 4. */                               // | || [O.4] ACP_D21   ||
+    /**
+     * True when `[dev-dependencies]` / `[[dev-dependencies]]` appears in Block 4.
+     */                                                                                                              // | || [O.4] ACP_D21   ||
     pub dev_deps_declared: bool,                                                                                     // | || [O.4] ACP_F21   ||
-    /** True when `[dev-dependencies]` contains zero dependency entries. */                                          // | || [O.4] ACP_D22   ||
+    /**
+     * True when `[dev-dependencies]` contains zero dependency entries.
+     */                                                                                                              // | || [O.4] ACP_D22   ||
     pub dev_deps_empty: bool,                                                                                        // | || [O.4] ACP_F22   ||
-    /** True when `[package.metadata.audit*]` appears in Block 4. */                                                 // | || [O.4] ACP_D23   ||
+    /**
+     * True when `[package.metadata.audit*]` appears in Block 4.
+     */                                                                                                              // | || [O.4] ACP_D23   ||
     pub has_pkg_audit_table: bool,                                                                                   // | || [O.4] ACP_F23   ||
-    /** Active TOML table headers `(line_no, section)` found inside Block 4. */                                      // | || [O.4] ACP_D24   ||
+    /**
+     * Active TOML table headers `(line_no, section)` found inside Block 4.
+     */                                                                                                              // | || [O.4] ACP_D24   ||
     pub observed_active_toml_tables: Vec<(usize, String)>,                                                           // | || [O.4] ACP_F24   ||
-    /** Observed count of CTest targets computed from loops/rosters when present. */                                 // | || [O.4] ACP_D25   ||
+    /**
+     * Observed count of CTest targets computed from loops/rosters when present.
+     */                                                                                                              // | || [O.4] ACP_D25   ||
     pub observed_ctest_targets: Option<usize>,                                                                       // | || [O.4] ACP_F25   ||
-    /** Expected CTest total from `if(NOT ... EQUAL N)` parity guard when present. */                                // | || [O.4] ACP_D26   ||
+    /**
+     * Expected CTest total from `if(NOT ... EQUAL N)` parity guard when present.
+     */                                                                                                              // | || [O.4] ACP_D26   ||
     pub cmake_expected_total: Option<usize>,                                                                         // | || [O.4] ACP_F26   ||
-    /** True when Block 4 delegates probe registration via `include(*probe*|*matrix*)`. */                           // | || [O.4] ACP_D27   ||
+    /**
+     * True when Block 4 delegates probe registration via `include(*probe*|*matrix*)`.
+     */                                                                                                              // | || [O.4] ACP_D27   ||
     pub cmake_delegates_probe_include: bool,                                                                         // | || [O.4] ACP_F27   ||
-    /** True when `T4` tripwire grammar (`+1`, `0`, `-1`, `NULL` / `t4_halt_conditions`) appears. */                 // | || [O.4] ACP_D28   ||
+    /**
+     * True when `T4` tripwire grammar (`+1`, `0`, `-1`, `NULL` / `t4_halt_conditions`) appears.
+     */                                                                                                              // | || [O.4] ACP_D28   ||
     pub has_t4_tripwires: bool,                                                                                      // | || [O.4] ACP_F28   ||
-    /** True when both Verification (`verify`) and Validation (`validate`) signals appear. */                        // | || [O.4] ACP_D29   ||
+    /**
+     * True when both Verification (`verify`) and Validation (`validate`) signals appear.
+     */                                                                                                              // | || [O.4] ACP_D29   ||
     pub has_v_and_v_separation: bool,                                                                                // | || [O.4] ACP_F29   ||
-    /** True when explicit min/max/parity/static_assert bounds appear in Block 4. */                                 // | || [O.4] ACP_D30   ||
+    /**
+     * True when explicit min/max/parity/static_assert bounds appear in Block 4.
+     */                                                                                                              // | || [O.4] ACP_D30   ||
     pub observed_bounds_checked: bool,                                                                               // | || [O.4] ACP_F30   ||
-    /** Count of compile-time `OMNI_STATIC_ASSERT` / `static_assert` pins in C Block 4. */                           // | || [O.4] ACP_D31   ||
+    /**
+     * Count of compile-time `OMNI_STATIC_ASSERT` / `static_assert` pins in C Block 4.
+     */                                                                                                              // | || [O.4] ACP_D31   ||
     pub observed_c_static_asserts: usize,                                                                            // | || [O.4] ACP_F31   ||
-    /** True when active C Block 4 defines a `_self_audit` fn or `PREFLIGHT_OK` probe. */                            // | || [O.4] ACP_D32   ||
+    /**
+     * True when active C Block 4 defines a `_self_audit` fn or `PREFLIGHT_OK` probe.
+     */                                                                                                              // | || [O.4] ACP_D32   ||
     pub observed_c_self_audit: bool,                                                                                 // | || [O.4] ACP_F32   ||
-    /** True when Block 4 labels distinguish Catch, Throw, and Tripwire signal tiers. */                             // | || [O.4] ACP_D33   ||
+    /**
+     * True when Block 4 labels distinguish Catch, Throw, and Tripwire signal tiers.
+     */                                                                                                              // | || [O.4] ACP_D33   ||
     pub observed_signal_triad: bool,                                                                                 // | || [O.4] ACP_F33   ||
-    /** True when active C Block 4 executes `OMNI_CATCH_OR`/`OMNI_THROW_IF`/`OMNI_TRIPWIRE`. */                      // | || [O.4] ACP_D34   ||
+    /**
+     * True when active C Block 4 executes `OMNI_CATCH_OR`/`OMNI_THROW_IF`/`OMNI_TRIPWIRE`.
+     */                                                                                                              // | || [O.4] ACP_D34   ||
     pub observed_c_triad_code: bool,                                                                                 // | || [O.4] ACP_F34   ||
-    /** True when Block 4 labels distinguish all 4 Quad states (Clear/Catch/Throw/Tripwire). */                      // | || [O.4] ACP_D35   ||
+    /**
+     * True when Block 4 labels distinguish all 4 Quad states (Clear/Catch/Throw/Tripwire).
+     */                                                                                                              // | || [O.4] ACP_D35   ||
     pub observed_signal_quad: bool,                                                                                  // | || [O.4] ACP_F35   ||
-    /** True when active C Block 4 executes Clear + Catch + Throw + Tripwire macros. */                              // | || [O.4] ACP_D36   ||
+    /**
+     * True when active C Block 4 executes Clear + Catch + Throw + Tripwire macros.
+     */                                                                                                              // | || [O.4] ACP_D36   ||
     pub observed_c_quad_code: bool,                                                                                  // | || [O.4] ACP_F36   ||
-    /** True when forbidden heap allocator calls appear in active Block 4 C/Rust code. */                            // | || [O.4] ACP_D37   ||
+    /**
+     * True when forbidden heap allocator calls appear in active Block 4 C/Rust code.
+     */                                                                                                              // | || [O.4] ACP_D37   ||
     pub observed_has_heap_alloc: bool,                                                                               // | || [O.4] ACP_F37   ||
-    /** True when active Block 4 C code uses raw `NULL` instead of `OMNI_NULL`. */                                   // | || [O.4] ACP_D38   ||
+    /**
+     * True when active Block 4 C code uses raw `NULL` instead of `OMNI_NULL`.
+     */                                                                                                              // | || [O.4] ACP_D38   ||
     pub observed_c_raw_null: bool,                                                                                   // | || [O.4] ACP_F38   ||
-    /** Count of compile-time `const _: () = assert!` pins in Rust Block 4. */                                       // | || [O.4] ACP_D39   ||
+    /**
+     * Count of compile-time `const _: () = assert!` pins in Rust Block 4.
+     */                                                                                                              // | || [O.4] ACP_D39   ||
     pub observed_rust_const_asserts: usize,                                                                          // | || [O.4] ACP_F39   ||
-    /** True when active Rust Block 4 defines a `_self_audit(` fn. */                                                // | || [O.4] ACP_D40   ||
+    /**
+     * True when active Rust Block 4 defines a `_self_audit(` fn.
+     */                                                                                                              // | || [O.4] ACP_D40   ||
     pub observed_rust_self_audit: bool,                                                                              // | || [O.4] ACP_F40   ||
-    /** Count of `#[test]` items inside Rust Block 4. */                                                             // | || [O.4] ACP_D41   ||
+    /**
+     * Count of `#[test]` items inside Rust Block 4.
+     */                                                                                                              // | || [O.4] ACP_D41   ||
     pub observed_rust_unit_tests: usize,                                                                             // | || [O.4] ACP_F41   ||
-    /** True when Block 4 declares Sections 1..4 (Always Pass..Emergence). */                                        // | || [O.4] ACP_D42   ||
+    /**
+     * True when Block 4 declares Sections 1..4 (Always Pass..Emergence).
+     */                                                                                                              // | || [O.4] ACP_D42   ||
     pub observed_rust_four_sections: bool,                                                                           // | || [O.4] ACP_F42   ||
-    /** True when active Go Block 4 defines a `Preflight*` or `*SelfAudit(` probe. */                                // | || [O.4] ACP_D43   ||
+    /**
+     * True when active Go Block 4 defines a `Preflight*` or `*SelfAudit(` probe.
+     */                                                                                                              // | || [O.4] ACP_D43   ||
     pub observed_go_self_audit: bool,                                                                                // | || [O.4] ACP_F43   ||
-    /** Count of `func Test*` / `func Benchmark*` items inside Go Block 4. */                                        // | || [O.4] ACP_D44   ||
+    /**
+     * Count of `func Test*` / `func Benchmark*` items inside Go Block 4.
+     */                                                                                                              // | || [O.4] ACP_D44   ||
     pub observed_go_unit_tests: usize,                                                                               // | || [O.4] ACP_F44   ||
-    /** True when Block 4 covers all 4 epistemic proof sections (Always Pass..Emergence). */                         // | || [O.4] ACP_D45   ||
+    /**
+     * True when Block 4 covers all 4 epistemic proof sections (Always Pass..Emergence).
+     */                                                                                                              // | || [O.4] ACP_D45   ||
     pub observed_four_proof_sections: bool,                                                                          // | || [O.4] ACP_F45   ||
-    /** True when Block 4 contains a live relational assertions section/table. */                                    // | || [O.4] ACP_D46   ||
+    /**
+     * True when Block 4 contains a live relational assertions section/table.
+     */                                                                                                              // | || [O.4] ACP_D46   ||
     pub observed_live_assertions: bool,                                                                              // | || [O.4] ACP_F46   ||
-    /** True when Block 4 declares a `[audit.dar]` / `DAR_MAP` / JSON `"dar_map"` table. */                          // | || [O.4] ACP_D47   ||
+    /**
+     * True when Block 4 declares a `[audit.dar]` / `DAR_MAP` / JSON `"dar_map"` table.
+     */                                                                                                              // | || [O.4] ACP_D47   ||
     pub observed_dar_table: bool,                                                                                    // | || [O.4] ACP_F47   ||
-    /** True when Block 4 declares a `[audit.proof_sheet]` / `[PROOF]` / `"a5_proof_sheet"`. */                      // | || [O.4] ACP_D48   ||
+    /**
+     * True when Block 4 declares a `[audit.proof_sheet]` / `[PROOF]` / `"a5_proof_sheet"`.
+     */                                                                                                              // | || [O.4] ACP_D48   ||
     pub observed_proof_sheet: bool,                                                                                  // | || [O.4] ACP_F48   ||
-    /** Ordered `(room, subsection)` tags (`A.1.1`, `A.4.3`) inside Block 4 rooms. */                                // | || [O.4] ACP_D49   ||
+    /**
+     * Ordered `(room, subsection)` tags (`A.1.1`, `A.4.3`) inside Block 4 rooms.
+     */                                                                                                              // | || [O.4] ACP_D49   ||
     pub subsections_found: Vec<(usize, usize)>,                                                                      // | || [O.4] ACP_F49   ||
-    /** Extracted 3-level `Subsection` coordinates (`---[ A.y.z: ... ]---`) inside Block 4. */                       // | || [O.4] ACP_D50   ||
+    /**
+     * Extracted 3-level `Subsection` coordinates (`---[ A.y.z: ... ]---`) inside Block 4.
+     */                                                                                                              // | || [O.4] ACP_D50   ||
     pub hierarchy_subsections_found: Vec<SubsectionCoord>,                                                           // | || [O.4] ACP_F50   ||
     /**
      * Extracted 4-level `Group` coordinates (`- - [ Group A.y.z.<g>: ... ] - -`) inside Block 4.
      */                                                                                                              // | || [O.4] ACP_D51   ||
     pub groups_found: Vec<GroupCoord>,                                                                               // | || [O.4] ACP_F51   ||
-    /** Working rooms `A.1..A.5` (excluding `A.0` and `[WHY]`) missing `DOC: WHAT/WHY/HOW`. */                       // | || [O.4] ACP_D52   ||
+    /**
+     * Working rooms `A.1..A.5` (excluding `A.0` and `[WHY]`) missing `DOC: WHAT/WHY/HOW`.
+     */                                                                                                              // | || [O.4] ACP_D52   ||
     pub working_rooms_missing_doc: Vec<usize>,                                                                       // | || [O.4] ACP_F52   ||
     /**
      * True when a working room carries a detached `+ - [ DOC:` sub-box instead of welded `DOC:`.
      */                                                                                                              // | || [O.4] ACP_D53   ||
     pub has_detached_doc_subbox: bool,                                                                               // | || [O.4] ACP_F53   ||
-    /** Proof rooms `A.1..A.4` missing any `A.x.y:` subsection divider. */                                           // | || [O.4] ACP_D54   ||
+    /**
+     * Proof rooms `A.1..A.4` missing any `A.x.y:` subsection divider.
+     */                                                                                                              // | || [O.4] ACP_D54   ||
     pub working_rooms_missing_subsections: Vec<usize>,                                                               // | || [O.4] ACP_F54   ||
-    /** Block 4 lines carrying empty `||                 ||` right gutters. */                                       // | || [O.4] ACP_D55   ||
+    /**
+     * Block 4 lines carrying empty double-bar right gutters.
+     */                                                                                                              // | || [O.4] ACP_D55   ||
     pub blank_gutter_lines: Vec<usize>,                                                                              // | || [O.4] ACP_F55   ||
-    /** Uncommented root `[audit.*]` tables found inside a Cargo-strict manifest. */                                 // | || [O.4] ACP_D56   ||
+    /**
+     * Uncommented root `[audit.*]` tables found inside a Cargo-strict manifest.
+     */                                                                                                              // | || [O.4] ACP_D56   ||
     pub cargo_audit_forbidden_tables: Vec<(usize, String)>,                                                          // | || [O.4] ACP_F56   ||
-    /** C++ `-fno-exceptions` or `-fno-rtti` violations detected in active Block 4 code. */                          // | || [O.4] ACP_D57   ||
+    /**
+     * C++ `-fno-exceptions` or `-fno-rtti` violations detected in active Block 4 code.
+     */                                                                                                              // | || [O.4] ACP_D57   ||
     pub cpp_forbidden_errors: Vec<(usize, String)>,                                                                  // | || [O.4] ACP_F57   ||
-    /** Hard geometry or monotonic/class errors observed inside Block 4. */                                          // | || [O.4] ACP_D58   ||
+    /**
+     * Hard geometry or monotonic/class errors observed inside Block 4.
+     */                                                                                                              // | || [O.4] ACP_D58   ||
     pub frame_geometry_errors: Vec<(usize, String)>,                                                                 // | || [O.4] ACP_F58   ||
-    /** Direct contradictions between declared `@audit_contract` and live Block 4 QA. */                             // | || [O.4] ACP_D59   ||
+    /**
+     * Direct contradictions between declared `@audit_contract` and live Block 4 QA.
+     */                                                                                                              // | || [O.4] ACP_D59   ||
     pub contradictions: Vec<String>,                                                                                 // | || [O.4] ACP_F59   ||
-    /** True when Block 4 uses modern `100`-col tagged open-border ceilings/floors. */                               // | || [O.4] ACP_D60   ||
+    /**
+     * True when Block 4 uses modern `100`-col tagged open-border ceilings/floors.
+     */                                                                                                              // | || [O.4] ACP_D60   ||
     pub is_open_border_doc: bool,                                                                                    // | || [O.4] ACP_F60   ||
-    /** Optional `domain:<tag>` extracted from Block 1 `@tags` when present. */                                      // | || [O.4] ACP_D61   ||
+    /**
+     * Optional `domain:<tag>` extracted from Block 1 `@tags` when present.
+     */                                                                                                              // | || [O.4] ACP_D61   ||
     pub observed_block1_domain: Option<String>,                                                                      // | || [O.4] ACP_F61   ||
-    /** Optional `subsystems=<N>` extracted from Block 3 `@body_contract` when present. */                           // | || [O.4] ACP_D62   ||
+    /**
+     * Optional `subsystems=<N>` extracted from Block 3 `@body_contract` when present.
+     */                                                                                                              // | || [O.4] ACP_D62   ||
     pub observed_body_subsystems: Option<usize>,                                                                     // | || [O.4] ACP_F62   ||
-    /** Proof rooms (`1..=4`) carrying complete 4-state `T4_COND` discernment rules. */                              // | || [O.4] ACP_D63   ||
+    /**
+     * Proof rooms (`1..=4`) carrying complete 4-state `T4_COND` discernment rules.
+     */                                                                                                              // | || [O.4] ACP_D63   ||
     pub rooms_with_t4_conditions: Vec<usize>,                                                                        // | || [O.4] ACP_F63   ||
-    /** True when Block 4 was extracted from a pure RFC-8259 `"block_4_audit"` JSON object. */                       // | || [O.4] ACP_D64   ||
+    /**
+     * True when Block 4 was extracted from a pure RFC-8259 `"block_4_audit"` JSON object.
+     */                                                                                                              // | || [O.4] ACP_D64   ||
     pub is_structured_json: bool,                                                                                    // | || [O.4] ACP_F64   ||
-    /** True when Block 4 uses inside-root `100`-col `//` open-border JSONC beams. */                                // | || [O.4] ACP_D65   ||
+    /**
+     * True when Block 4 uses inside-root `100`-col `//` open-border JSONC beams.
+     */                                                                                                              // | || [O.4] ACP_D65   ||
     pub observed_jsonc_open_border: bool,                                                                            // | || [O.4] ACP_F65   ||
-    /** True when active Shell Block 4 defines a `*_self_audit()` function. */                                       // | || [O.4] ACP_D66   ||
+    /**
+     * True when active Shell Block 4 defines a `*_self_audit()` function.
+     */                                                                                                              // | || [O.4] ACP_D66   ||
     pub observed_shell_self_audit: bool,                                                                             // | || [O.4] ACP_F66   ||
-    /** True when active Shell Block 4 defines a `*_proof_sheet()` function. */                                      // | || [O.4] ACP_D67   ||
+    /**
+     * True when active Shell Block 4 defines a `*_proof_sheet()` function.
+     */                                                                                                              // | || [O.4] ACP_D67   ||
     pub observed_shell_proof_sheet: bool,                                                                            // | || [O.4] ACP_F67   ||
 }                                                                                                                    // | || [O.4] ACP_END   ||
 /**
  * Complete quad-state Block 4 Audit assessment outcome for a single audited file.
+ *
+ * # Fields
+ * `tier`, `profile`, and `gaps`.
+ *
+ * # Invariants
+ * When `tier == AuditTier::Standard`, `gaps` is empty and `profile.has_hard_scan_faults()` is
+ * `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * `AuditTier::Misaligned` correlates with one or more `[E-AUDT-0401..0405]` DAR tickets.
  */                                                                                                                  // | || [O.4] DOC_AA    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] AA_DRV    ||
 pub struct AuditAssessment {                                                                                         // | || [O.4] AA_DEF    ||
-    /** Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`). */                 // | || [O.4] AA_D1     ||
+    /**
+     * Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
+     */                                                                                                              // | || [O.4] AA_D1     ||
     pub tier: AuditTier,                                                                                             // | || [O.4] AA_F1     ||
-    /** Extracted Block 4 QA rooms, V&V counters, and contract honesty profile. */                                   // | || [O.4] AA_D2     ||
+    /**
+     * Extracted Block 4 QA rooms, V&V counters, and contract honesty profile.
+     */                                                                                                              // | || [O.4] AA_D2     ||
     pub profile: AuditContractProfile,                                                                               // | || [O.4] AA_F2     ||
-    /** Itemized upgrade debt gaps when `tier != Standard`. */                                                       // | || [O.4] AA_D3     ||
+    /**
+     * Itemized upgrade debt gaps when `tier != Standard`.
+     */                                                                                                              // | || [O.4] AA_D3     ||
     pub gaps: Vec<String>,                                                                                           // | || [O.4] AA_F3     ||
 }                                                                                                                    // | || [O.4] AA_END    ||
 /**
  * Quad-state T4 outcome for `audit::types` taxonomy evaluation (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: dedicated Block 4 format kind maps deterministically.
- * - `Await (0)`: `Generic` fallback or standby `None` probe resting cleanly.
- * - `Rollback (-1)`: Block 4 contract or class taxonomy anomaly (`E-AUDT-0403`).
- * - `Halt (-2)`: Rung-3/6C interlock or self-audit trip (`E-AUDT-0406`).
+ * # Variants
+ * - `Proceed = 1`: dedicated Block 4 format kind maps deterministically.
+ * - `Await = 0`: `Generic` fallback or standby `None` probe resting cleanly.
+ * - `Rollback = -1`: Block 4 contract or class taxonomy anomaly.
+ * - `Halt = -2`: Rung-3/6C interlock or self-audit trip.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant carried directly inside `AuditTypesFlightCard`.
+ *
+ * # Invariants
+ * Discriminants map strictly to Track 0 quad-state signs (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback (-1)`: `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Halt (-2)`: `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum AuditTypesStatus {                                                                                          // | || [O.4] ST_DEF    ||
-    /** Block 4 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`). */                                  // | || [O.4] ST_D1     ||
+    /**
+     * Block 4 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Generic fallback or standby probe resting cleanly (`0:AWAIT`). */                                            // | || [O.4] ST_D2     ||
+    /**
+     * Generic fallback or standby probe resting cleanly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Block 4 contract or taxonomy anomaly caught (`-1:ROLLBACK`). */                                              // | || [O.4] ST_D3     ||
+    /**
+     * Block 4 contract or taxonomy anomaly caught (`[E-AUDT-0403 | Tryte5 251/0xFB]`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-rung interlock or self-audit failure stops closed (`NULL:HALT`). */                                    // | || [O.4] ST_D4     ||
+    /**
+     * Lower-rung interlock or self-audit failure (`[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `audit::types` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `diag_count (4B) + section_count (4B) + macro_cpi (1B) + micro_si (1B) + rev_pin (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * `diag_count`, `section_count`, `macro_cpi`, `micro_si`, `rev_pin`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u32 (4B) + i8 (1B) + i8 (1B) + u8 (1B) + u8 (1B) = 12B`.
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`audit_types_proof_sheet`]; `reserved` must remain `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via [`project_audit_types_diag_tag`] onto `"CLEAR"`,
+ * `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`, or `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct AuditTypesFlightCard {                                                                                    // | || [O.4] FC_DEF    ||
-    /** Active `DIAG_AUDT_*` preset count (`6`). */                                                                  // | || [O.4] FC_D1     ||
+    /**
+     * Active `DIAG_AUDT_*` preset count (`6`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub diag_count: u32,                                                                                             // | || [POD] DIAGS     ||
-    /** Canonical epistemic proof section count (`4`: Always Pass..Emergence). */                                    // | || [O.4] FC_D2     ||
+    /**
+     * Canonical epistemic proof section count (`4`: Always Pass..Emergence).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub section_count: u32,                                                                                          // | || [POD] SECS      ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Pinned interface revision (`5`). */                                                                          // | || [O.4] FC_D5     ||
+    /**
+     * Pinned interface revision (`5`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub rev_pin: u8,                                                                                                 // | || [POD] REV       ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `audit::types` Proof Sheet POD synthesized in `A.5`.
  *
+ * # Fields
+ * `earned_baton`, `criteria_mask`, `escalation_code`, `sec1_verify..sec4_emerge`, `validity`,
+ * `soundness`, `t4_verdict`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u16 (2B) + u16 (2B) + 7 * i8 (7B) + u8 (1B) = 16B`.
+ *
+ * # Invariants
  * Interlocks downward on `CORE_SEALED`, `METADATA_SEALED`, `OPENING_SEALED`, and `BODY_SEALED`,
  * locking `earned_baton` non-zero (`0x01` in high 16 bits) strictly when valid and sound.
+ *
+ * # Diagnostic & DAR Codes
+ * Encodes `escalation_code = 406` (`[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`) on halt or `403`
+ * (`[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct AuditTypesProofSheet {                                                                                    // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`AUDIT_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`). */                             // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`AUDIT_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `403` rollback, `406` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `403` rollback, `406` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -438,10 +700,21 @@ impl AuditContractProfile {                                                     
      * Returns `true` when extraction recorded any Block 4 geometry fault, destructive op,
      * block leakage, Cargo/C++ forbidden fault, or `@audit_contract` contradiction.
      *
+     * # Arguments
+     * - `&self`: Extracted [`AuditContractProfile`] under inspection.
+     *
+     * # Returns
+     * `true` if any hard Block 4 geometry, forbidden table/C++, destructive-op, leakage, or
+     * contradiction indicator is set, otherwise `false`.
+     *
+     * # Panics & Invariants
+     * Pure non-mutating inspection with zero heap allocation; never panics.
+     *
      * # Diagnostic & DAR Codes
-     * - `frame_geometry_errors` maps to `[E-AUDT-0402 | Tryte5 249/0xF9 TrapBounds]`
-     * - `contradictions` maps to `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`
-     * - `has_destructive_ops` / `has_block_leakage` maps to `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`
+     * - `frame_geometry_errors` maps to `[E-AUDT-0402 | Tryte5 249/0xF9 TrapBounds]`.
+     * - `contradictions` maps to `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`.
+     * - `has_destructive_ops` / `has_block_leakage` maps to
+     *   `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`.
      */                                                                                                              // | || [B.1] DOC_HF    ||
     #[must_use]                                                                                                      // | || [B.1] MU_HF     ||
     pub fn has_hard_scan_faults(&self) -> bool {                                                                     // | || [B.1] FN_HF     ||
@@ -455,6 +728,20 @@ impl AuditContractProfile {                                                     
     /**
      * Returns `true` when Block 4 declared a non-empty `@audit_contract` or JSON
      * `"audit_contract"` map with zero contradictions, zero leaks, and zero destructive ops.
+     *
+     * # Arguments
+     * - `&self`: Extracted [`AuditContractProfile`] under inspection.
+     *
+     * # Returns
+     * `true` when `declared_contract` is non-empty and all contradiction, destructive-op, and
+     * leakage guards are clear, otherwise `false`.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate with zero allocation; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` whenever `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]` or
+     * `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]` faults exist.
      */                                                                                                              // | || [B.1] DOC_CC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_CC     ||
     pub fn has_complete_contract(&self) -> bool {                                                                    // | || [B.1] FN_CC     ||
@@ -466,6 +753,19 @@ impl AuditContractProfile {                                                     
     /**
      * Returns the lowercased `class` token declared inside `@audit_contract` or JSON
      * `"audit_contract"`, if present (e.g., `"rust_audit.lib"`, `"shell_audit.script"`).
+     *
+     * # Arguments
+     * - `&self`: Extracted [`AuditContractProfile`] under inspection.
+     *
+     * # Returns
+     * `Some(&str)` containing the declared class identifier, or `None` when absent.
+     *
+     * # Panics & Invariants
+     * Pure borrowed lookup into `declared_contract`; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Invalid or conflicting classes feed `[E-AUDT-0405 | Tryte5 244/0xF4 Rollback]` in
+     * `audit::verify`.
      */                                                                                                              // | || [B.1] DOC_DC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_DC     ||
     pub fn declared_class(&self) -> Option<&str> {                                                                   // | || [B.1] FN_DC     ||
@@ -483,6 +783,18 @@ impl AuditAssessment {                                                          
     /**
      * Returns `true` when this Block 4 assessment cleared with zero hard errors
      * (`Standard`, `Minimal`, or `AlignedOutdated`).
+     *
+     * # Arguments
+     * - `&self`: Graded [`AuditAssessment`] under inspection.
+     *
+     * # Returns
+     * `true` for every [`AuditTier`] except `AuditTier::Misaligned`.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` matcher; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` strictly when `AuditTier::Misaligned` emitted `[E-AUDT-0401..0405]`.
      */                                                                                                              // | || [B.2] DOC_PT    ||
     #[must_use]                                                                                                      // | || [B.2] MU_PT     ||
     pub const fn is_passing_tier(&self) -> bool {                                                                    // | || [B.2] FN_PT     ||
@@ -491,6 +803,18 @@ impl AuditAssessment {                                                          
     /**
      * Returns `true` strictly when this file achieved full `+1:STANDARD` Block 4 compliance
      * with zero upgrade debt gaps.
+     *
+     * # Arguments
+     * - `&self`: Graded [`AuditAssessment`] under inspection.
+     *
+     * # Returns
+     * `true` when `self.tier == AuditTier::Standard` and `self.gaps.is_empty()`, else `false`.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms `+1:STANDARD` closure with zero `[E-AUDT-0401..0405]` faults and zero gaps.
      */                                                                                                              // | || [B.2] DOC_ST    ||
     #[must_use]                                                                                                      // | || [B.2] MU_ST     ||
     pub fn is_standard(&self) -> bool {                                                                              // | || [B.2] FN_ST     ||
@@ -507,9 +831,19 @@ impl AuditAssessment {                                                          
 /**
  * Evaluates an optional [`MetadataFileKind`] into its quad-state [`AuditTypesStatus`].
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] under Block 4 taxonomy routing.
+ *
+ * # Returns
+ * `AuditTypesStatus::Proceed` for dedicated format kinds, or `AuditTypesStatus::Await` for
+ * `None` and `MetadataFileKind::Generic`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap total matcher; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kinds (`Adoc..Jsonc`) -> `AuditTypesStatus::Proceed` (`+1:PROCEED`)
- * - `None` or [`MetadataFileKind::Generic`] -> `AuditTypesStatus::Await` (`0:AWAIT`)
+ * - Dedicated format kinds (`Adoc..Jsonc`) -> `AuditTypesStatus::Proceed` (`+1:PROCEED`).
+ * - `None` or [`MetadataFileKind::Generic`] -> `AuditTypesStatus::Await` (`0:AWAIT`).
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub const fn eval_audit_types_status(kind: Option<MetadataFileKind>) -> AuditTypesStatus {                           // | || [B.3] FN_EV     ||
@@ -571,6 +905,19 @@ const _: () = assert!(                                                          
 /**
  * Compile-time `const` proof certifying Rung-6D (`0x01`) `audit::types` ABI sizes, downward
  * seals (`CORE_SEALED..BODY_SEALED`), and all 6 `DIAG_AUDT_0401..0406` presets.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `AuditTypesFlightCard` (`12` B), `AuditTypesProofSheet` (`16` B), Rev `5`,
+ * baton `0x01`, downward seals, non-empty `AUDIT_AUDITOR_ID`, and `6` DAR codes all hold.
+ *
+ * # Panics & Invariants
+ * Never panics; pure `const fn` backed by compile-time `const _: () = assert!(...)` pins.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` return trips `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` inside `audit_types_self_audit`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn audit_types_static_proof() -> bool {                                                                    // | || [A.1] FN_SP     ||
@@ -596,8 +943,21 @@ pub const fn audit_types_static_proof() -> bool {                               
  * Runs a zero-I/O self-audit over `audit::types` ABI calipers, `DIAG_AUDT_0401..0406` codes,
  * and [`eval_audit_types_status`] routing across dedicated and generic file kinds.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, empty-profile invariants, and kind routing all hold.
+ *
  * # Errors
- * Returns `"E-AUDT-0406"` if any ABI invariant, seal, or taxonomy probe fails.
+ * Returns `Err("E-AUDT-0406")` if any ABI invariant, seal, or taxonomy probe fails.
+ *
+ * # Panics & Invariants
+ * Never panics; executes strictly in memory over stack values with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`: broken caliper or taxonomy self-audit failure.
+ * - Pins `[E-AUDT-0401..0406]` subcode integrity before `audit::scan` and `audit::verify`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn audit_types_self_audit() -> Result<(), &'static str> {                                                        // | || [A.2] FN_SA     ||
     if !audit_types_static_proof() { return Err("E-AUDT-0406"); }                                                    // | || [A.2] SA_SP     ||
@@ -631,6 +991,22 @@ pub fn audit_types_self_audit() -> Result<(), &'static str> {                   
 /**
  * Stack-only `const` triad gate pairing [`audit_types_static_proof`] with
  * [`eval_audit_types_status`].
+ *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] to classify (`None` for standby).
+ *
+ * # Returns
+ * [`AuditTypesStatus::Halt`] when static calipers fail; otherwise the
+ * [`eval_audit_types_status`] verdict (`Proceed` for dedicated kinds, `Await` for standby).
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)`: `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)`: `[Tryte5 245/0xF5 Await]` (`CLEAR`, standby `None`/`Generic`).
+ * - `Rollback (-1)`: `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]` (contract anomaly).
+ * - `Halt (-2)`: `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` (broken caliper/seal).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub const fn audit_types_triad_gate(kind: Option<MetadataFileKind>) -> AuditTypesStatus {                            // | || [A.3] FN_TG     ||
@@ -648,6 +1024,21 @@ pub const fn audit_types_triad_gate(kind: Option<MetadataFileKind>) -> AuditType
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (Always Pass) inline unit test checking clean profile and `Standard` helpers.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `declared_class`, `has_complete_contract`, and `AuditAssessment` pass cleanly.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if clean taxonomy predicates drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Proves clean profile yields zero `[E-AUDT-0401..0406]` faults (`Tryte5 246/0xF6`).
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_audit_types_sec1_always_pass_profile_and_assessment() {                                                  // | || [A.4] SEC1_PASS ||
         let mut p = AuditContractProfile::default();                                                                 // | || [A.4] T1_P      ||
@@ -657,6 +1048,21 @@ mod tests {                                                                     
         let a = AuditAssessment { tier: AuditTier::Standard, profile: p, gaps: Vec::new() };                         // | || [A.4] T1_A      ||
         assert!(a.is_passing_tier() && a.is_standard());                                                             // | || [A.4] T1_OK     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (Never Fail) inline unit test verifying destructive-op hazard & `Misaligned`.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `has_destructive_ops` flags hard faults and `Misaligned` fails tier helpers.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if destructive-op or `Misaligned` checks fail to trip.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]` hazard classification on profiles.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_audit_types_sec2_never_fail_hazard_and_misaligned() {                                                    // | || [A.4] SEC2_FAIL ||
         let p = AuditContractProfile { has_destructive_ops: true, ..Default::default() };                            // | || [A.4] T2_P      ||
@@ -664,6 +1070,22 @@ mod tests {                                                                     
         let a = AuditAssessment { tier: AuditTier::Misaligned, profile: p, gaps: vec!["g".into()] };                 // | || [A.4] T2_A      ||
         assert!(!a.is_passing_tier() && !a.is_standard());                                                           // | || [A.4] T2_BAD    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (Invariants) inline unit test verifying triad routing and `DIAG_AUDT_*` pins.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `Json`/`Jsonc` route to `Proceed`, `Generic` to `Await`, and subcodes match.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if triad routing or subcodes `401`/`406` shift.
+     *
+     * # Diagnostic & DAR Codes
+     * Pins `[E-AUDT-0401 | Tryte5 244/0xF4 Rollback]` and
+     * `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` subcode invariants.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_audit_types_sec3_invariants_triad_and_diag_codes() {                                                     // | || [A.4] SEC3_INV  ||
         assert_eq!(audit_types_triad_gate(Some(MetadataFileKind::Json)), AuditTypesStatus::Proceed);                 // | || [A.4] T3_JS     ||
@@ -678,6 +1100,21 @@ mod tests {                                                                     
         assert_eq!(DIAG_AUDT_BANNER_MISSING.subcode, 401);                                                           // | || [A.4] T3_D1     ||
         assert_eq!(DIAG_AUDT_SELF_AUDIT_HALT.subcode, 406);                                                          // | || [A.4] T3_D6     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (Emergence) inline unit test verifying 16B ProofSheet, FlightCard, and commit.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when self-audit passes, ProofSheet is valid/sound, and baton `0x01` commits cleanly.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if ProofSheet synthesis or Commit Law regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Certifies zero `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` failures on leaf baton `0x01`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_audit_types_sec4_emergence_proof_sheet_and_commit() {                                                    // | || [A.4] SEC4_EMER ||
         let ps = audit_types_proof_sheet(Some(MetadataFileKind::Shell));                                             // | || [A.4] T4_PS     ||
@@ -701,6 +1138,21 @@ mod tests {                                                                     
 /**
  * Evaluates Rung-6D (`0x01`) `audit::types` calipers and self-audit once (`1x`), returning a
  * fixed 16-byte [`AuditTypesProofSheet`] packing `AUDIT_TYPES_BATON_BIT` (`0x01`).
+ *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] passed into Section 3 [`audit_types_triad_gate`].
+ *
+ * # Returns
+ * A 16-byte `#[repr(C)]` [`AuditTypesProofSheet`] with monotone meet `t4_verdict`, validity,
+ * soundness, escalation subcode, and `earned_baton` (`0x01 << 16` when valid and `t4 >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; deterministic single-pass (`1x`) synthesizer consumed by Block 5 FlightCard.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 0`: clean (`[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`).
+ * - `escalation_code == 403`: rollback (`[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - `escalation_code == 406`: halt (`[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn audit_types_proof_sheet(kind: Option<MetadataFileKind>) -> AuditTypesProofSheet {                             // | || [A.5] FN_PS     ||
@@ -762,10 +1214,21 @@ pub fn audit_types_proof_sheet(kind: Option<MetadataFileKind>) -> AuditTypesProo
 /**
  * Synthesizes a 12-byte [`AuditTypesFlightCard`] from [`audit_types_proof_sheet`] once (`1x`).
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] passed once into [`audit_types_proof_sheet`].
+ *
+ * # Returns
+ * A 12-byte `#[repr(C)]` [`AuditTypesFlightCard`] carrying diagnostic count (`6`), section
+ * count (`4`), revision pin (`5`), and T4 double-rail coordinates.
+ *
+ * # Panics & Invariants
+ * Never panics; evaluates [`audit_types_proof_sheet`] exactly once (`1x`).
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kind -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Standby `None` or `Generic` -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Broken ABI caliper or self-audit -> `macro_cpi = -2`, `micro_si = -2` (`E-AUDT-0406`)
+ * - Dedicated format kind -> `macro_cpi = +1`, `micro_si = +1` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Standby `None` or `Generic` -> `micro_si = 0` (`[Tryte5 245/0xF5 Await]`).
+ * - Broken ABI caliper or self-audit -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn audit_types_flight_card(kind: Option<MetadataFileKind>) -> AuditTypesFlightCard {                             // | || [C.1] FN_FC     ||
@@ -781,11 +1244,35 @@ pub fn audit_types_flight_card(kind: Option<MetadataFileKind>) -> AuditTypesFlig
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `audit::types` passes its ABI caliper and taxonomy self-audit cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if [`audit_types_self_audit`] returns `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-I/O readiness predicate consumed by `audit::audit_active_mask`.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` when `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` trips during self-audit.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_audit_types_ready() -> bool { audit_types_self_audit().is_ok() }                                         // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6D `audit::types` leaf readiness telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_audit_types_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; returns a static ASCII status string.
+ *
+ * # Diagnostic & DAR Codes
+ * `"UNAVAILABLE"` signals `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` on leaf `0x01`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn audit_types_status() -> &'static str {                                                                        // | || [C.1] FN_STS    ||
@@ -805,6 +1292,20 @@ pub fn audit_types_status() -> &'static str {                                   
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`AuditTypesFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditTypesFlightCard`] synthesized in `C.1`.
+ *
+ * # Returns
+ * Static rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` -> `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` -> `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"CLEAR:AWAIT"` / `"CLEAR:PROCEED"` -> `[Tryte5 245/0xF5]` / `[Tryte5 246/0xF6]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_audit_types_rail(card: &AuditTypesFlightCard) -> &'static str {                                 // | || [C.2] FN_PRL    ||
@@ -815,6 +1316,20 @@ pub const fn project_audit_types_rail(card: &AuditTypesFlightCard) -> &'static s
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`AuditTypesFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditTypesFlightCard`] to classify.
+ *
+ * # Returns
+ * `"E-AUDT-0406"`, `"E-AUDT-0403"`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` checking halt and `diag_count != 6` before rollback.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"E-AUDT-0406"` -> `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
+ * - `"E-AUDT-0403"` -> `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"CLEAR"` -> `[Tryte5 246/0xF6 Proceed]` / `[Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_audit_types_diag_tag(card: &AuditTypesFlightCard) -> &'static str {                             // | || [C.2] FN_TAG    ||
@@ -824,6 +1339,18 @@ pub const fn project_audit_types_diag_tag(card: &AuditTypesFlightCard) -> &'stat
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`AuditTypesFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditTypesFlightCard`] to map.
+ *
+ * # Returns
+ * `243` (`0xF3 Halt`), `244` (`0xF4 Rollback`), `245` (`0xF5 Await`), or `246` (`0xF6 Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` mapping strictly onto `Tryte5Trunk` control bytes.
+ *
+ * # Diagnostic & DAR Codes
+ * Aligns 1:1 with [`project_audit_types_rail`] across `[Tryte5 243/0xF3..246/0xF6]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_audit_types_tryte5(card: &AuditTypesFlightCard) -> u8 {                                         // | || [C.2] FN_PT5    ||
@@ -841,10 +1368,22 @@ pub const fn project_audit_types_tryte5(card: &AuditTypesFlightCard) -> u8 {    
 // || | - - [ Group C.3.1.a: `AUDIT_TYPES_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6D leaf 1 (`audit::types`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Constant scalar `1` verified at compile time by `audit::scan`, `audit::verify`, and `audit`.
+ *
+ * # Diagnostic & DAR Codes
+ * Unsealing (`!= 1`) blocks `can_commit_audit_types` under `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const AUDIT_TYPES_SEALED: u32 = 1;                                                                             // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `AUDIT_TYPES_MODULE_ID` for `@closing_contract` `module_id=true`.
+ *
+ * # Value & Invariants
+ * Identical to `AUDIT_TYPES_MODULE_ID` and Block 1 `@id` (non-empty 7-bit ASCII).
+ *
+ * # Diagnostic & DAR Codes
+ * Verified by Block 5 `C.3` identity audits; missing ID triggers `[E-CLOS-0503]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const AUDIT_TYPES_CLOSING_ID: &str = AUDIT_TYPES_MODULE_ID;                                                    // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -857,6 +1396,19 @@ pub const AUDIT_TYPES_CLOSING_ID: &str = AUDIT_TYPES_MODULE_ID;                 
 // || | - - [ Group C.4.1.a: `can_commit_audit_types` & `commit_audit_types_baton` ] - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x01`.
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditTypesFlightCard`] under commit evaluation.
+ *
+ * # Returns
+ * `true` strictly when sealed, `diag_count == 6`, `section_count == 4`, `macro_cpi > 0`,
+ * `micro_si >= 0`, `rev_pin == 5`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` enforcing fail-closed Commit Law.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` predicate routes [`commit_audit_types_baton`] into `[E-AUDT-0403]` / `[E-AUDT-0406]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_audit_types(card: &AuditTypesFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
@@ -872,8 +1424,21 @@ pub const fn can_commit_audit_types(card: &AuditTypesFlightCard) -> bool {      
 /**
  * Atomically verifies [`can_commit_audit_types`] before releasing leaf baton `0x01`.
  *
+ * # Arguments
+ * - `card`: Reference to an [`AuditTypesFlightCard`] seeking baton release.
+ *
+ * # Returns
+ * `Ok(AUDIT_TYPES_BATON_BIT)` (`0x01`) when [`can_commit_audit_types`] holds.
+ *
  * # Errors
- * Returns `"E-AUDT-0406"` or `"E-AUDT-0403"` whenever Commit Law refuses release.
+ * Returns `Err("E-AUDT-0406")` or `Err("E-AUDT-0403")` whenever Commit Law refuses release.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`: halted card, bad count/rev, or unsealed leaf.
+ * - `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`: rollback contract anomaly.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_audit_types_baton(card: &AuditTypesFlightCard) -> Result<u32, &'static str> {                    // | || [C.4] FN_CMT    ||
     if !can_commit_audit_types(card) { return Err(project_audit_types_diag_tag(card)); }                             // | || [C.4] CMT_CHK   ||

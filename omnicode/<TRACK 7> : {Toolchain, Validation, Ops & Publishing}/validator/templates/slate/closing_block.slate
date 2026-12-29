@@ -76,8 +76,8 @@
 # ||   :   1:1 `Cargo.toml` closing parity under `slate_closing.cargo_manifest` and ALGO-02 V2 witness sealing.         : || [C.5] ENGINE+   ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; committing baton forward cleanly to consumers.   : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Slate sits calmly at rest without drift until next crate milestone opens.   : || [C.5] WIT_0     ||
-# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints broken profile, target count, or parity drift.       : || [C.5] WIT_N1    ||
-# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, dep leak, or Double HALT locks downstream promotion.   : || [C.5] WIT_NULL  ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags `[E-OMNI-0601..0602]` bracket/target/twin parity drift.  : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : `[E-OMNI-0603..0604]` W^X/seal breach or Double HALT locks promotion.       : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
 # ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||

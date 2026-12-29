@@ -122,7 +122,7 @@
 // || | DOC: HOW  - Named imports confined cleanly inside `O.2.1` with zero upward or external crate dependencies.      | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Rung-1 Error & Sealed Interlock Imports ([MIN/REQ]) ]---------------------------------------------- | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: Structured DAR Code & Tryte5 Trunk Bindings ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable FIPS 180-4 Tables, Seal Token Lengths & DAR Code Pins | Z=0 PINS ]---------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x01`, FIPS 180-4 SHA-256 constants, seal prefixes/lengths & `E-SEAL-0101..5`.  | || [O.3] DOC_WHAT  ||
@@ -130,51 +130,140 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | DOC: HOW  - Verified compile-time in Block 4 `A.1` const calipers before any Block 3 hash or parser runs.       | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Interface Pin, Seal Syntax Constants, FIPS Tables & DAR Presets ([MIN/REQ]) ]---------------------- | || [O.3.1] ABI_PIN ||
 // || | - - [ Group O.3.1.a: Rev 5, Baton Bit, Prefix/Length Pins & E-SEAL-0101..0105 ] - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
-/** Interface ABI revision pin for Rung-5A `scripture::crypto` (`Rev 5`). */                                         // | || [O.3] DOC_REV   ||
+/**
+ * Interface ABI revision pin for Rung-5A `scripture::crypto` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]` and stamped into [`CryptoFlightCard`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5A commit gates closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CRYPTO_INTERFACE_REV: u32 = 5;                                                                           // ==| || [PIN] REV=5     ||
-/** Earned intra-folder baton bit assigned to Rung-5A `crypto` (`0x01`). */                                          // | || [O.3] DOC_BTN   ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5A `crypto` (`0x01`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x01u32` inside Rung-5 `SCRIPTURE_FULL_MASK` (`0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`: Withheld (`0`) whenever Proof Sheet checks fail.
+ */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CRYPTO_BATON_BIT: u32 = 0x01;                                                                            // ==| || [PIN] BATON=01  ||
-/** Raw byte width of a FIPS 180-4 SHA-256 digest (`32`). */                                                         // | || [O.3] DOC_DB    ||
+/**
+ * Raw byte width of a FIPS 180-4 SHA-256 digest (`32`).
+ *
+ * # Value & Invariants
+ * Fixed to `32usize` (`256 / 8` bytes); matches `[u8; 32]` returned by `sha256_bytes`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`: Locked compile-time against digest drift.
+ */                                                                                                                  // | || [O.3] DOC_DB    ||
 pub const SHA256_DIGEST_BYTES: usize = 32;                                                                           // | || [PIN] DIG=32    ||
-/** Lowercase hexadecimal ASCII character width of a SHA-256 digest (`64`). */                                       // | || [O.3] DOC_DH    ||
+/**
+ * Lowercase hexadecimal ASCII character width of a SHA-256 digest (`64`).
+ *
+ * # Value & Invariants
+ * Fixed to `64usize` (`2 * SHA256_DIGEST_BYTES`); returned length of `sha256_hex`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0101 | Tryte5 251/0xFB TrapParityCrc]`: Odd-length hex strings fail decode cleanly.
+ */                                                                                                                  // | || [O.3] DOC_DH    ||
 pub const SHA256_HEX_LEN: usize = 64;                                                                                // | || [PIN] HEX=64    ||
-/** Canonical public token prefix for ALGO-02 V2 dual-witness seals (with trailing colon). */                        // | || [O.3] DOC_PUB   ||
+/**
+ * Canonical public token prefix for ALGO-02 V2 dual-witness seals (with trailing colon).
+ *
+ * # Value & Invariants
+ * Fixed to `"OMNI-SEAL-V2:"`; used by metadata scanners and V2 token parsers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: Tokens lacking valid prefix are rejected.
+ */                                                                                                                  // | || [O.3] DOC_PUB   ||
 pub const PUBLIC_SEAL_V2_PREFIX: &str = "OMNI-SEAL-V2:";                                                             // | || [PIN] PUB_V2    ||
-/** Canonical legacy prefix for V1 metadata seals (`OMNI-SEAL-V1:<16hex>:<48hex>`). */                               // | || [O.3] DOC_PV1   ||
+/**
+ * Canonical legacy prefix for V1 metadata seals (`OMNI-SEAL-V1:<16hex>:<48hex>`).
+ *
+ * # Value & Invariants
+ * Fixed to `"OMNI-SEAL-V1"`; recognized strictly for honest `-1:OUTDATED` V1 audit grading.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: Malformed V1 prefix rejected cleanly.
+ */                                                                                                                  // | || [O.3] DOC_PV1   ||
 pub const SEAL_PREFIX_V1: &str = "OMNI-SEAL-V1";                                                                     // | || [PIN] PFX_V1    ||
-/** Canonical triadic prefix for V2 metadata seals (`OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>`). */                      // | || [O.3] DOC_PV2   ||
+/**
+ * Canonical triadic prefix for V2 metadata seals (`OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>`).
+ *
+ * # Value & Invariants
+ * Fixed to `"OMNI-SEAL-V2"`; active generation prefix required on `+1:STANDARD` vaulted files.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: Malformed V2 prefix rejected cleanly.
+ */                                                                                                                  // | || [O.3] DOC_PV2   ||
 pub const SEAL_PREFIX_V2: &str = "OMNI-SEAL-V2";                                                                     // | || [PIN] PFX_V2    ||
-/** Active default seal prefix expected on `+1:STANDARD` vaulted files. */                                           // | || [O.3] DOC_PFX   ||
+/**
+ * Active default seal prefix expected on `+1:STANDARD` vaulted files.
+ *
+ * # Value & Invariants
+ * Aliased to [`SEAL_PREFIX_V2`] (`"OMNI-SEAL-V2"`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: Checked during V2 seal syntax validation.
+ */                                                                                                                  // | || [O.3] DOC_PFX   ||
 pub const SEAL_PREFIX: &str = SEAL_PREFIX_V2;                                                                        // | || [PIN] PFX_DEF   ||
-/** Expected character length of a legacy V1 `OMNI-SEAL-V1:<16hex>:<48hex>` token (`78`). */                         // | || [O.3] DOC_LV1   ||
+/**
+ * Expected character length of a legacy V1 `OMNI-SEAL-V1:<16hex>:<48hex>` token (`78`).
+ *
+ * # Value & Invariants
+ * Fixed to `78usize` (`12 + 1 + 16 + 1 + 48` ASCII bytes).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: V1 tokens with length != `78` fail syntax.
+ */                                                                                                                  // | || [O.3] DOC_LV1   ||
 pub const SEAL_TOKEN_LEN_V1: usize = 78;                                                                             // | || [PIN] LEN_V1    ||
-/** Expected character length of a V2 `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` token (`88`). */                        // | || [O.3] DOC_LV2   ||
+/**
+ * Expected character length of a V2 `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` token (`88`).
+ *
+ * # Value & Invariants
+ * Fixed to `88usize` (`12 + 1 + 1 + 1 + 24 + 1 + 48` ASCII bytes).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: V2 tokens with length != `88` fail syntax.
+ */                                                                                                                  // | || [O.3] DOC_LV2   ||
 pub const SEAL_TOKEN_LEN_V2: usize = 88;                                                                             // | || [PIN] LEN_V2    ||
-/** Canonical length of the active `OMNI-SEAL-V2` token (`88`). */                                                   // | || [O.3] DOC_LEN   ||
+/**
+ * Canonical length of the active `OMNI-SEAL-V2` token (`88`).
+ *
+ * # Value & Invariants
+ * Aliased to [`SEAL_TOKEN_LEN_V2`] (`88usize`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: Checked by V2 token syntax validators.
+ */                                                                                                                  // | || [O.3] DOC_LEN   ||
 pub const SEAL_TOKEN_LEN: usize = SEAL_TOKEN_LEN_V2;                                                                 // | || [PIN] LEN_DEF   ||
-/** Lifecycle maturity label for the hardened V2 triadic HMAC-96 cipher. */                                          // | || [O.3] DOC_MAT   ||
+/**
+ * Lifecycle maturity label for the hardened V2 triadic HMAC-96 cipher.
+ *
+ * # Value & Invariants
+ * Fixed to `"V2-TRIADIC-HMAC96"`; non-empty 7-bit ASCII maturity identifier.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`: Surfaced in ALGO-02 diagnostic banners.
+ */                                                                                                                  // | || [O.3] DOC_MAT   ||
 pub const SEAL_MATURITY: &str = "V2-TRIADIC-HMAC96";                                                                 // | || [PIN] MATURITY  ||
-/** `[E-SEAL-0101 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Odd-length hex payload. */                        // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_CRYPTO_ODD_HEX: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.3] D1_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 101, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D1_ARG    ||
-);                                                                                                                   // | || [PIN] E_0101    ||
-/** `[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Invalid ASCII hex nibble. */                      // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_CRYPTO_BAD_HEX: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.3] D2_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 102, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D2_ARG    ||
-);                                                                                                                   // | || [PIN] E_0102    ||
-/** `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unrecognized ALGO-02 mode. */                     // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_CRYPTO_BAD_MODE: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.3] D3_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 103, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D3_ARG    ||
-);                                                                                                                   // | || [PIN] E_0103    ||
-/** `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed V1/V2 seal token. */                    // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_CRYPTO_BAD_TOKEN: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.3] D4_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 104, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D4_ARG    ||
-);                                                                                                                   // | || [PIN] E_0104    ||
-/** `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-5A self-audit or caliper tripwire. */                   // | || [O.3] DOC_D5    ||
-pub const DIAG_SEAL_CRYPTO_HALT: OmniDiagCode =                                                                      // | || [O.3] D5_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 105, Tryte5Trunk::Halt);                     // ==| || [PIN] E_0105    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SEAL_CRYPTO_BAD_HEX, DIAG_SEAL_CRYPTO_BAD_MODE, DIAG_SEAL_CRYPTO_BAD_TOKEN,                                 // | || [O.3] REX_D1    ||
+    DIAG_SEAL_CRYPTO_HALT, DIAG_SEAL_CRYPTO_ODD_HEX,                                                                 // | || [O.3] REX_D2    ||
+};                                                                                                                 // ==| || [PIN] E_0105    ||
 // || | - - [ Group O.3.1.b: Standard Public FIPS 180-4 SHA-256 Round Constants & Initial State ] - - - - - - - - - -   | || [GRP] O.3.1.b   ||
-/** Standard FIPS 180-4 SHA-256 64-round cube-root prime constants (`K[0..64]`). */                                  // | || [O.3] DOC_SK    ||
+/**
+ * Standard FIPS 180-4 SHA-256 64-round cube-root prime constants (`K[0..64]`).
+ *
+ * # Value & Invariants
+ * Exact first 32 bits of the fractional parts of the cube roots of the first 64 primes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`: Verified indirectly via NIST SHA-256 self-audit.
+ */                                                                                                                  // | || [O.3] DOC_SK    ||
 const SHA256_K: [u32; 64] = [                                                                                        // | || [O.3] SK_0      ||
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,                  // | || [O.3] SK_1      ||
     0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,                  // | || [O.3] SK_2      ||
@@ -185,7 +274,15 @@ const SHA256_K: [u32; 64] = [                                                   
     0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,                  // | || [O.3] SK_7      ||
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,                  // | || [O.3] SK_8      ||
 ];                                                                                                                   // | || [O.3] SK_E      ||
-/** Standard FIPS 180-4 SHA-256 initial 8-word hash vector (`H0[0..8]`). */                                          // | || [O.3] DOC_H0    ||
+/**
+ * Standard FIPS 180-4 SHA-256 initial 8-word hash vector (`H0[0..8]`).
+ *
+ * # Value & Invariants
+ * Exact first 32 bits of the fractional parts of the square roots of the first 8 primes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`: Verified indirectly via NIST SHA-256 self-audit.
+ */                                                                                                                  // | || [O.3] DOC_H0    ||
 const SHA256_H0: [u32; 8] = [                                                                                        // | || [O.3] H0_0      ||
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,                  // | || [O.3] H0_1      ||
 ];                                                                                                                 // ==| || [O.3] H0_E      ||
@@ -196,112 +293,296 @@ const SHA256_H0: [u32; 8] = [                                                   
 // || | DOC: HOW  - `#[repr(C)]` FlightCard (`20B`) and ProofSheet (`16B`) are verified compile-time in Block 4 `A.1`.  | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Seal Generation Types & Zero-Padding Proof PODs ([STD]) ]------------------------------------------ | || [O.4.1] PODS    ||
 // || | - - [ Group O.4.1.a: SealVersion, SealMode, SealedToken, CryptoStatus & 20B/16B PODs ] - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
-/** Cryptographic generation version detected on `@scripture_seal`. */                                               // | || [O.4] DOC_SV    ||
+/**
+ * Cryptographic generation version detected on `@scripture_seal`.
+ *
+ * # Variants
+ * - `V1Legacy`: Legacy `OMNI-SEAL-V1:<16hex>:<48hex>` seal, graded `-1:OUTDATED`.
+ * - `V2Triadic`: Hardened `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` triadic HMAC-96 seal.
+ *
+ * # Invariants
+ * Every syntactically valid seal token resolves unambiguously to `V1Legacy` or `V2Triadic`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: Unrecognized tokens return `None`.
+ */                                                                                                                  // | || [O.4] DOC_SV    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] SV_DRV    ||
 pub enum SealVersion {                                                                                               // | || [O.4] SV_DEF    ||
-    /** Legacy V1 dual-witness seal (`OMNI-SEAL-V1:<16hex>:<48hex>`), graded `-1:OUTDATED`. */                       // | || [O.4] SV_D1     ||
+    /**
+     * Legacy V1 dual-witness seal (`OMNI-SEAL-V1:<16hex>:<48hex>`), graded `-1:OUTDATED`.
+     */                                                                                                              // | || [O.4] SV_D1     ||
     V1Legacy,                                                                                                        // | || [O.4] SV_V1     ||
-    /** Hardened V2 triadic HMAC-96 seal (`OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>`). */                                // | || [O.4] SV_D2     ||
+    /**
+     * Hardened V2 triadic HMAC-96 seal (`OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>`).
+     */                                                                                                              // | || [O.4] SV_D2     ||
     V2Triadic,                                                                                                       // | || [O.4] SV_V2     ||
 }                                                                                                                    // | || [O.4] SV_END    ||
-/** Minting posture determining which plane receives the deterministic 3rd combined key. */                          // | || [O.4] DOC_SM    ||
+/**
+ * Minting posture determining which plane receives the deterministic 3rd combined key.
+ *
+ * # Variants
+ * - `Open`: Split 2 open lock (`O`) resolving 3rd key onto canonical WEB (`31,102`, barring 13).
+ * - `Close`: Split 1 closed lock (`C`) resolving 3rd key onto canonical KJV (`31,102`).
+ * - `CrossLock`: Split 3 sentinel lock (`X`) resolving 3rd key onto barred `243..=255` WEB.
+ *
+ * # Invariants
+ * Defaults to `SealMode::Open`; maps 1:1 to single-letter codes `O`, `C`, and `X`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc]`: Unrecognized mode tokens fail parsing.
+ */                                                                                                                  // | || [O.4] DOC_SM    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]                                                                // | || [O.4] SM_DRV    ||
 pub enum SealMode {                                                                                                  // | || [O.4] SM_DEF    ||
-    /** Split 2 Decrypted/Open lock: 3rd key resolves onto canonical WEB (`31,102`, barring 13). */                  // | || [O.4] SM_D1     ||
+    /**
+     * Split 2 Decrypted/Open lock: 3rd key resolves onto canonical WEB (`31,102`, barring 13).
+     */                                                                                                              // | || [O.4] SM_D1     ||
     #[default]                                                                                                       // | || [O.4] SM_DF     ||
     Open,                                                                                                            // | || [O.4] SM_V1     ||
-    /** Split 1 Encrypted/Closed lock: 3rd key resolves onto canonical KJV (`31,102`). */                            // | || [O.4] SM_D2     ||
+    /**
+     * Split 1 Encrypted/Closed lock: 3rd key resolves onto canonical KJV (`31,102`).
+     */                                                                                                              // | || [O.4] SM_D2     ||
     Close,                                                                                                           // | || [O.4] SM_V2     ||
-    /** Split 3 Sentinel Cross-Lock: 3rd key resolves exclusively onto barred `243..=255` WEB. */                    // | || [O.4] SM_D3     ||
+    /**
+     * Split 3 Sentinel Cross-Lock: 3rd key resolves exclusively onto barred `243..=255` WEB.
+     */                                                                                                              // | || [O.4] SM_D3     ||
     CrossLock,                                                                                                       // | || [O.4] SM_V3     ||
 }                                                                                                                    // | || [O.4] SM_END    ||
-/** Complete seal output returned by ALGO-02 sealing functions (1:1 `cipher.rs` ABI). */                             // | || [O.4] DOC_ST    ||
+/**
+ * Complete seal output returned by ALGO-02 sealing functions (1:1 `cipher.rs` ABI).
+ *
+ * # Fields
+ * - `token`: Authenticated ASCII seal token (`OMNI-SEAL-V2:...` or legacy `OMNI-SEAL-V1:...`).
+ * - `pair_hash`: 64-hex SHA-256 pair commitment digest (`H_pair`).
+ * - `kjv_coord`: Resolved KJV hypercube label (`C<high>.<low>...`).
+ * - `web_coord`: Resolved WEB hypercube label (`C<high>.<low>...`).
+ * - `seal_mode`: Mode string (`"open"`, `"close"`, or `"cross"`) for V2 seals.
+ * - `third_ref`: Resolved 3rd combined key citation on WEB (`--open`) or KJV (`--close`).
+ * - `third_coord`: Resolved 3rd combined key hypercube coordinate label.
+ * - `shape_digest`: Short 16-hex structural shape commitment digest.
+ *
+ * # Invariants
+ * Preserves exact 8-field public ABI shared across Mode A `cipher.rs` and Mode B `cipher_seam`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`: Emitted `token` obeys `is_valid_seal_syntax`.
+ */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] ST_DRV    ||
 pub struct SealedToken {                                                                                             // | || [O.4] ST_DEF    ||
-    /** Authenticated ASCII seal token (`OMNI-SEAL-V2:...` or legacy `OMNI-SEAL-V1:...`). */                         // | || [O.4] ST_F1     ||
+    /**
+     * Authenticated ASCII seal token (`OMNI-SEAL-V2:...` or legacy `OMNI-SEAL-V1:...`).
+     */                                                                                                              // | || [O.4] ST_F1     ||
     pub token: String,                                                                                               // | || [O.4] ST_TK     ||
-    /** 64-hex SHA-256 pair commitment digest (`H_pair`). */                                                         // | || [O.4] ST_F2     ||
+    /**
+     * 64-hex SHA-256 pair commitment digest (`H_pair`).
+     */                                                                                                              // | || [O.4] ST_F2     ||
     pub pair_hash: String,                                                                                           // | || [O.4] ST_PH     ||
-    /** Resolved KJV hypercube label (`C<high>.<low>...`). */                                                        // | || [O.4] ST_F3     ||
+    /**
+     * Resolved KJV hypercube label (`C<high>.<low>...`).
+     */                                                                                                              // | || [O.4] ST_F3     ||
     pub kjv_coord: String,                                                                                           // | || [O.4] ST_KC     ||
-    /** Resolved WEB hypercube label (`C<high>.<low>...`). */                                                        // | || [O.4] ST_F4     ||
+    /**
+     * Resolved WEB hypercube label (`C<high>.<low>...`).
+     */                                                                                                              // | || [O.4] ST_F4     ||
     pub web_coord: String,                                                                                           // | || [O.4] ST_WC     ||
-    /** Mode string (`"open"`, `"close"`, or `"cross"`) when sealed with V2 triadic posture. */                      // | || [O.4] ST_F5     ||
+    /**
+     * Mode string (`"open"`, `"close"`, or `"cross"`) when sealed with V2 triadic posture.
+     */                                                                                                              // | || [O.4] ST_F5     ||
     pub seal_mode: String,                                                                                           // | || [O.4] ST_MD     ||
-    /** Resolved 3rd combined key citation on WEB (`--open`) or KJV (`--close`). */                                  // | || [O.4] ST_F6     ||
+    /**
+     * Resolved 3rd combined key citation on WEB (`--open`) or KJV (`--close`).
+     */                                                                                                              // | || [O.4] ST_F6     ||
     pub third_ref: String,                                                                                           // | || [O.4] ST_TR     ||
-    /** Resolved 3rd combined key hypercube coordinate label. */                                                     // | || [O.4] ST_F7     ||
+    /**
+     * Resolved 3rd combined key hypercube coordinate label.
+     */                                                                                                              // | || [O.4] ST_F7     ||
     pub third_coord: String,                                                                                         // | || [O.4] ST_TC     ||
-    /** Short 16-hex structural shape commitment digest. */                                                          // | || [O.4] ST_F8     ||
+    /**
+     * Short 16-hex structural shape commitment digest.
+     */                                                                                                              // | || [O.4] ST_F8     ||
     pub shape_digest: String,                                                                                        // | || [O.4] ST_SD     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
-/** Quad-state T4 outcome for Rung-5A `scripture::crypto` validation (`+1/0/-1/-2`). */                              // | || [O.4] DOC_CS    ||
+/**
+ * Quad-state T4 outcome for Rung-5A `scripture::crypto` validation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: Valid `OMNI-SEAL-V2` token syntax and FIPS vectors verified.
+ * - `Await (0)`: Valid legacy `OMNI-SEAL-V1` token or optional standby slot.
+ * - `Rollback (-1)`: Malformed hex, mode, or token syntax rejected.
+ * - `Halt (-2)`: Static caliper or FIPS self-audit tripwire failed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Ordered for monotone meet (`min`) across Proof Sheet sections (`-2 < -1 < 0 < +1`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0101..0104 | Tryte5 251/0xFB TrapParityCrc]`: Mapped to `Rollback`.
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`: Mapped to `Halt`.
+ */                                                                                                                  // | || [O.4] DOC_CS    ||
 #[repr(i8)]                                                                                                          // | || [O.4] CS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CS_DRV    ||
 pub enum CryptoStatus {                                                                                              // | || [O.4] CS_DEF    ||
-    /** Valid `OMNI-SEAL-V2` token syntax and FIPS vectors verified (`+1:PROCEED`). */                               // | || [O.4] CS_D1     ||
+    /**
+     * Valid `OMNI-SEAL-V2` token syntax and FIPS vectors verified (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] CS_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Valid legacy `OMNI-SEAL-V1` token or optional standby slot (`0:AWAIT`). */                                   // | || [O.4] CS_D2     ||
+    /**
+     * Valid legacy `OMNI-SEAL-V1` token or optional standby slot (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] CS_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Malformed hex, mode, or token syntax rejected (`-1:ROLLBACK`). */                                            // | || [O.4] CS_D3     ||
+    /**
+     * Malformed hex, mode, or token syntax rejected (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] CS_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Static caliper or FIPS self-audit tripwire failed (`NULL:HALT`). */                                          // | || [O.4] CS_D4     ||
+    /**
+     * Static caliper or FIPS self-audit tripwire failed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] CS_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] CS_END    ||
-/** Fixed 20-byte `#[repr(C)]` zero-padding Crypto Flight Card POD emitted in Block 5 `C.1`. */                      // | || [O.4] DOC_FC    ||
+/**
+ * Fixed 20-byte `#[repr(C)]` zero-padding Crypto Flight Card POD emitted in Block 5 `[C.1]`.
+ *
+ * # Fields
+ * - `rev`: Interface revision pin (`CRYPTO_INTERFACE_REV == 5`).
+ * - `baton_mask`: Earned Rung-5A baton bit (`0x01`, else `0`).
+ * - `token_len`: Inspected token byte length (`88` V2, `78` V1, or `0`).
+ * - `dar_code`: Zero when clean, else DAR subcode (`101..=105`).
+ * - `tryte5_trunk`: Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+ * - `macro_cpi`: Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+ * - `micro_si`: Micro -SI rail verdict (`+1/0/-1/-2`).
+ * - `mode_byte`: Detected V2 mode ASCII byte (`b'O'`, `b'C'`, `b'X'`, or `0`).
+ * - `digest_bytes`: Raw SHA-256 digest width pin (`32`).
+ * - `version_tag`: Detected seal generation (`2` V2, `1` V1, or `0` none/fault).
+ * - `reserved0`, `reserved`: Explicit zero padding bytes locking `20`-byte size.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes (`4 + 4 + 2 + 2 + 8 * 1`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `reserved0 == 0` and `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0101..0105 | Tryte5 243/251]`: Encoded in `dar_code` and `tryte5_trunk`.
+ */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct CryptoFlightCard {                                                                                        // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`CRYPTO_INTERFACE_REV == 5`). */                                                     // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`CRYPTO_INTERFACE_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-5A baton bit (`CRYPTO_BATON_BIT = 0x01`, else `0`). */                                           // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-5A baton bit (`CRYPTO_BATON_BIT = 0x01`, else `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Inspected token byte length (`88` V2, `78` V1, or `0` on `None`). */                                         // | || [O.4] FC_F3     ||
+    /**
+     * Inspected token byte length (`88` V2, `78` V1, or `0` on `None`).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub token_len: u16,                                                                                              // | || [POD] TLEN      ||
-    /** Zero when clean, else DAR subcode (`101..=105`). */                                                          // | || [O.4] FC_F4     ||
+    /**
+     * Zero when clean, else DAR subcode (`101..=105`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR       ||
-    /** Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`). */                                                 // | || [O.4] FC_F5     ||
+    /**
+     * Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_F6     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_F7     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Detected V2 mode ASCII byte (`b'O'`, `b'C'`, `b'X'`, or `0`). */                                             // | || [O.4] FC_F8     ||
+    /**
+     * Detected V2 mode ASCII byte (`b'O'`, `b'C'`, `b'X'`, or `0`).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub mode_byte: u8,                                                                                               // | || [POD] MODE      ||
-    /** Raw SHA-256 digest width pin (`32`). */                                                                      // | || [O.4] FC_F9     ||
+    /**
+     * Raw SHA-256 digest width pin (`32`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub digest_bytes: u8,                                                                                            // | || [POD] DIG       ||
-    /** Detected seal generation (`2` V2, `1` V1, or `0` none/fault). */                                             // | || [O.4] FC_F10    ||
+    /**
+     * Detected seal generation (`2` V2, `1` V1, or `0` none/fault).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub version_tag: u8,                                                                                             // | || [POD] VER       ||
-    /** Explicit zero pad byte `0` locking exact 20-byte ABI size. */                                                // | || [O.4] FC_F11    ||
+    /**
+     * Explicit zero pad byte `0` locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F11    ||
     pub reserved0: u8,                                                                                               // | || [POD] PAD0      ||
-    /** Explicit zero pad byte `1` locking exact 20-byte ABI size. */                                                // | || [O.4] FC_F12    ||
+    /**
+     * Explicit zero pad byte `1` locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F12    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
-/** Fixed 16-byte `#[repr(C)]` zero-padding Crypto Proof Sheet POD synthesized in Block 4 `A.5`. */                  // | || [O.4] DOC_PS    ||
+/**
+ * Fixed 16-byte `#[repr(C)]` zero-padding Crypto Proof Sheet POD synthesized in Block 4 `[A.5]`.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5A baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero when clean, else DAR subcode (`101..=105`).
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any failure.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0101..0105 | Tryte5 243/251]`: Encoded in `escalation_code` on fault.
+ */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct CryptoProofSheet {                                                                                        // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5A baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5A baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`101..=105`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`101..=105`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & `ERROR_SEALED` verdict (`+1` or `-2`). */                                        // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers and `ERROR_SEALED` verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 NIST/RFC self-audit verdict (`+1` or `-2`). */                                                     // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 NIST/RFC self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live token syntax probe verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live token syntax probe verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -336,6 +617,18 @@ pub struct CryptoProofSheet {                                                   
 // || | - - [ Group B.1.1.a: `sha256_bytes`, `sha256_hex`, `hmac_sha256` & `compress_block` ] - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Computes the raw 32-byte FIPS 180-4 SHA-256 digest of `input`.
+ *
+ * # Arguments
+ * - `input`: Arbitrary byte slice to hash in deterministic 64-byte message blocks.
+ *
+ * # Returns
+ * - `[u8; 32]` big-endian SHA-256 digest matching FIPS 180-4 test vectors.
+ *
+ * # Panics & Invariants
+ * - Never panics; uses stack-only state with wrapping 64-bit bit-length padding and zero heap.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit halts if NIST vector drifts.
  */                                                                                                                  // | || [B.1] DOC_SHB   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SHB    ||
 pub fn sha256_bytes(input: &[u8]) -> [u8; 32] {                                                                      // | || [B.1] FN_SHB    ||
@@ -365,6 +658,18 @@ pub fn sha256_bytes(input: &[u8]) -> [u8; 32] {                                 
 }                                                                                                                    // | || [B.1] FN_SHBE   ||
 /**
  * Computes the lowercase 64-character hexadecimal SHA-256 digest of `input`.
+ *
+ * # Arguments
+ * - `input`: Arbitrary byte slice to digest and hex-encode.
+ *
+ * # Returns
+ * - Owned `String` of exactly `SHA256_HEX_LEN` (`64`) lowercase ASCII hex characters.
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates strictly to `sha256_bytes` and `encode_hex`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit pins NIST `"abc"` digest.
  */                                                                                                                  // | || [B.1] DOC_SHX   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SHX    ||
 pub fn sha256_hex(input: &[u8]) -> String {                                                                          // | || [B.1] FN_SHX    ||
@@ -372,6 +677,19 @@ pub fn sha256_hex(input: &[u8]) -> String {                                     
 }                                                                                                                    // | || [B.1] FN_SHXE   ||
 /**
  * Computes zero-dependency RFC 2104 HMAC-SHA256 authentication digest.
+ *
+ * # Arguments
+ * - `key`: Secret or public MAC key bytes (hashed first when longer than 64 bytes).
+ * - `msg`: Message byte slice authenticated under `key`.
+ *
+ * # Returns
+ * - `[u8; 32]` RFC 2104 HMAC-SHA256 tag over `ipad`/`opad` padded key blocks.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero external crates and exact RFC 4231 test-vector compliance.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit checks RFC 4231 Case 1/2.
  */                                                                                                                  // | || [B.1] DOC_HM    ||
 #[must_use]                                                                                                          // | || [B.1] MU_HM     ||
 pub fn hmac_sha256(key: &[u8], msg: &[u8]) -> [u8; 32] {                                                             // | || [B.1] FN_HM     ||
@@ -397,7 +715,22 @@ pub fn hmac_sha256(key: &[u8], msg: &[u8]) -> [u8; 32] {                        
     outer[64..96].copy_from_slice(&inner_digest);                                                                    // | || [B.1] HM_OD     ||
     sha256_bytes(&outer)                                                                                           // ==| || [B.1] HM_RET    ||
 }                                                                                                                    // | || [B.1] FN_HME    ||
-/** Single 64-byte FIPS 180-4 SHA-256 message-schedule compression step. */                                          // | || [B.1] DOC_CB    ||
+/**
+ * Executes one 64-byte FIPS 180-4 SHA-256 message-schedule compression round over `state`.
+ *
+ * # Arguments
+ * - `state`: Mutable 8-word (`[u32; 8]`) running SHA-256 hash register block.
+ * - `block`: Exact 64-byte slice supplying the 16 initial big-endian message words.
+ *
+ * # Returns
+ * - `()` after folding all 64 compression rounds into `state` with wrapping additions.
+ *
+ * # Panics & Invariants
+ * - Caller must pass `block.len() >= 64`; guaranteed by `sha256_bytes` full/tail chunking.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Verified via Block 4 NIST vectors.
+ */                                                                                                                  // | || [B.1] DOC_CB    ||
 fn compress_block(state: &mut [u32; 8], block: &[u8]) {                                                              // | || [B.1] FN_CB     ||
     let mut w = [0u32; 64];                                                                                          // | || [B.1] CB_W      ||
     for (i, word) in w.iter_mut().take(16).enumerate() {                                                             // | || [B.1] CB_L1     ||
@@ -449,7 +782,18 @@ fn compress_block(state: &mut [u32; 8], block: &[u8]) {                         
 /**
  * Writes lowercase hex ASCII for `bytes` into caller buffer `out` with zero heap allocation.
  *
- * Returns `Some(bytes.len() * 2)` on success or `None` if `out.len() < bytes.len() * 2`.
+ * # Arguments
+ * - `bytes`: Source byte slice to encode as lowercase ASCII hex pairs.
+ * - `out`: Caller-owned destination buffer requiring at least `bytes.len() * 2` bytes.
+ *
+ * # Returns
+ * - `Some(bytes.len() * 2)` on success, or `None` if `out` is too small or length overflows.
+ *
+ * # Panics & Invariants
+ * - Never panics; performs checked multiplication and explicit capacity guard before writing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Round-trips with `decode_hex`.
  */                                                                                                                  // | || [B.2] DOC_WHL   ||
 #[must_use]                                                                                                          // | || [B.2] MU_WHL    ||
 pub fn write_hex_lower(bytes: &[u8], out: &mut [u8]) -> Option<usize> {                                              // | || [B.2] FN_WHL    ||
@@ -464,7 +808,21 @@ pub fn write_hex_lower(bytes: &[u8], out: &mut [u8]) -> Option<usize> {         
     }                                                                                                                // | || [B.2] WHL_LE    ||
     Some(need)                                                                                                     // ==| || [B.2] WHL_RET   ||
 }                                                                                                                    // | || [B.2] FN_WHLE   ||
-/** Encodes `bytes` as a lowercase hexadecimal ASCII `String`. */                                                    // | || [B.2] DOC_EH    ||
+/**
+ * Encodes `bytes` as a lowercase hexadecimal ASCII `String`.
+ *
+ * # Arguments
+ * - `bytes`: Source byte slice to format as lowercase ASCII hex.
+ *
+ * # Returns
+ * - `String` of length `bytes.len() * 2` containing only `0..=9` and `a..=f`.
+ *
+ * # Panics & Invariants
+ * - Never panics for practical slice lengths; allocates exact `bytes.len() * 2` capacity.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Inverse of `decode_hex`.
+ */                                                                                                                  // | || [B.2] DOC_EH    ||
 #[must_use]                                                                                                          // | || [B.2] MU_EH     ||
 pub fn encode_hex(bytes: &[u8]) -> String {                                                                          // | || [B.2] FN_EH     ||
     const LUT: &[u8; 16] = b"0123456789abcdef";                                                                      // | || [B.2] EH_LUT    ||
@@ -478,8 +836,22 @@ pub fn encode_hex(bytes: &[u8]) -> String {                                     
 /**
  * Decodes an even-length ASCII hex string into a byte vector.
  *
+ * # Arguments
+ * - `hex`: Even-length ASCII hexadecimal slice (`0..9`, `a..f`, `A..F`).
+ *
+ * # Returns
+ * - `Ok(Vec<u8>)` with `hex.len() / 2` decoded bytes, or `Err(String)` on syntax errors.
+ *
  * # Errors
- * Returns a descriptive error on odd length (`[E-SEAL-0101]`) or non-hex byte (`[E-SEAL-0102]`).
+ * - Odd character count (`[E-SEAL-0101 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`).
+ * - Non-hex ASCII byte (`[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; checks parity before pairing bytes via `as_chunks::<2>()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0101 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Odd hex payload length.
+ * - `[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Invalid hex character.
  */                                                                                                                  // | || [B.2] DOC_DH    ||
 pub fn decode_hex(hex: &str) -> Result<Vec<u8>, String> {                                                            // | || [B.2] FN_DH     ||
     let bytes = hex.as_bytes();                                                                                      // | || [B.2] DH_B      ||
@@ -494,7 +866,24 @@ pub fn decode_hex(hex: &str) -> Result<Vec<u8>, String> {                       
     }                                                                                                                // | || [B.2] DH_LE     ||
     Ok(out)                                                                                                        // ==| || [B.2] DH_RET    ||
 }                                                                                                                    // | || [B.2] FN_DHE    ||
-/** Decodes one ASCII hex digit byte (`0..9`, `a..f`, `A..F`) into `0..=15`. */                                      // | || [B.2] DOC_HN    ||
+/**
+ * Decodes one ASCII hex digit byte (`0..9`, `a..f`, `A..F`) into a 4-bit nibble (`0..=15`).
+ *
+ * # Arguments
+ * - `b`: Raw ASCII byte expected to represent a single hexadecimal digit.
+ *
+ * # Returns
+ * - `Ok(u8)` nibble in `0..=15`, or `Err(String)` naming the offending hex byte value.
+ *
+ * # Errors
+ * - Non-hex byte (`[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; pure branchless ASCII range decode.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Non-hex byte rejected.
+ */                                                                                                                  // | || [B.2] DOC_HN    ||
 fn hex_nibble(b: u8) -> Result<u8, String> {                                                                         // | || [B.2] FN_HN     ||
     match b {                                                                                                        // | || [B.2] HN_M      ||
         b'0'..=b'9' => Ok(b - b'0'),                                                                                 // | || [B.2] HN_09     ||
@@ -503,7 +892,22 @@ fn hex_nibble(b: u8) -> Result<u8, String> {                                    
         _ => Err(format!("Invalid hex character 0x{b:02X}")),                                                        // | || [B.2] HN_ERR    ||
     }                                                                                                                // | || [B.2] HN_ME     ||
 }                                                                                                                    // | || [B.2] FN_HNE    ||
-/** Constant-time equal-length slice equality check preventing timing leakage. */                                    // | || [B.2] DOC_CT    ||
+/**
+ * Constant-time equal-length slice equality check preventing MAC timing leakage.
+ *
+ * # Arguments
+ * - `a`: First byte slice to compare.
+ * - `b`: Second byte slice to compare.
+ *
+ * # Returns
+ * - `true` iff `a.len() == b.len()` and every byte XOR accumulates to `0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; accumulates XOR differences across all bytes without early return.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Verified by Block 4 self-audit.
+ */                                                                                                                  // | || [B.2] DOC_CT    ||
 #[must_use]                                                                                                          // | || [B.2] MU_CT     ||
 pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {                                                                // | || [B.2] FN_CT     ||
     if a.len() != b.len() {                                                                                          // | || [B.2] CT_LEN    ||
@@ -516,7 +920,21 @@ pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {                           
     diff == 0                                                                                                      // ==| || [B.2] CT_RET    ||
 }                                                                                                                    // | || [B.2] FN_CTE    ||
 impl SealMode {                                                                                                      // | || [B.2] IMPL_SM   ||
-    /** Returns canonical lowercase mode label (`"open"`, `"close"`, or `"cross"`). */                               // | || [B.2] DOC_AS    ||
+    /**
+     * Returns canonical lowercase mode label (`"open"`, `"close"`, or `"cross"`).
+     *
+     * # Arguments
+     * - `self`: `SealMode` variant to serialize.
+     *
+     * # Returns
+     * - Static lowercase ASCII label accepted by `SealMode::parse`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn` exhaustive match.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Round-trips with `parse`.
+     */                                                                                                              // | || [B.2] DOC_AS    ||
     #[must_use]                                                                                                      // | || [B.2] MU_AS     ||
     pub const fn as_str(self) -> &'static str {                                                                      // | || [B.2] FN_AS     ||
         match self {                                                                                                 // | || [B.2] AS_M      ||
@@ -525,7 +943,21 @@ impl SealMode {                                                                 
             Self::CrossLock => "cross",                                                                              // | || [B.2] AS_X      ||
         }                                                                                                            // | || [B.2] AS_ME     ||
     }                                                                                                                // | || [B.2] FN_ASE    ||
-    /** Returns target Bible plane (`"WEB"` for `--open`/`--cross-lock`, `"KJV"` for `--close`). */                  // | || [B.2] DOC_PL    ||
+    /**
+     * Returns target Bible plane (`"WEB"` for Open/CrossLock, `"KJV"` for Close).
+     *
+     * # Arguments
+     * - `self`: `SealMode` variant selecting the 3rd combined key witness plane.
+     *
+     * # Returns
+     * - `"WEB"` or `"KJV"` static ASCII plane tag matching Track 3 store selectors.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn` exhaustive match.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Governs mode plane.
+     */                                                                                                              // | || [B.2] DOC_PL    ||
     #[must_use]                                                                                                      // | || [B.2] MU_PL     ||
     pub const fn plane(self) -> &'static str {                                                                       // | || [B.2] FN_PL     ||
         match self {                                                                                                 // | || [B.2] PL_M      ||
@@ -533,7 +965,21 @@ impl SealMode {                                                                 
             Self::Close => "KJV",                                                                                    // | || [B.2] PL_K      ||
         }                                                                                                            // | || [B.2] PL_ME     ||
     }                                                                                                                // | || [B.2] FN_PLE    ||
-    /** Returns fixed 1-byte token mode discriminant (`'O'`, `'C'`, or `'X'`). */                                    // | || [B.2] DOC_TC    ||
+    /**
+     * Returns fixed 1-byte token mode discriminant (`'O'`, `'C'`, or `'X'`).
+     *
+     * # Arguments
+     * - `self`: `SealMode` variant to encode inside `OMNI-SEAL-V2:<M>:...`.
+     *
+     * # Returns
+     * - `'O'`, `'C'`, or `'X'` ASCII character embedded in V2 seal tokens.
+     *
+     * # Panics & Invariants
+     * - Never panics; matches `parse_v2_seal_parts` mode decoding 1:1.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Matches V2 token grammar.
+     */                                                                                                              // | || [B.2] DOC_TC    ||
     #[must_use]                                                                                                      // | || [B.2] MU_TC     ||
     pub const fn token_char(self) -> char {                                                                          // | || [B.2] FN_TC     ||
         match self {                                                                                                 // | || [B.2] TC_M      ||
@@ -543,10 +989,22 @@ impl SealMode {                                                                 
         }                                                                                                            // | || [B.2] TC_ME     ||
     }                                                                                                                // | || [B.2] FN_TCE    ||
     /**
-     * Parses `"open"`, `"close"`, or `"cross"` case-insensitively.
+     * Parses `"open"`, `"close"`, or `"cross"` (and short aliases) case-insensitively.
+     *
+     * # Arguments
+     * - `s`: Mode token string (`open`/`o`, `close`/`closed`/`c`, `cross`/`cross-lock`/`x`).
+     *
+     * # Returns
+     * - `Ok(SealMode)` on valid mode token, or `Err(String)` naming the invalid input.
      *
      * # Errors
-     * Returns an error string on unrecognized tokens (`[E-SEAL-0103 | Tryte5 251]`).
+     * - Unrecognized mode label (`[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; trims outer whitespace and ASCII-lowercases before matching.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Invalid seal mode token.
      */                                                                                                              // | || [B.2] DOC_PR    ||
     pub fn parse(s: &str) -> Result<Self, String> {                                                                  // | || [B.2] FN_PR     ||
         match s.trim().to_ascii_lowercase().as_str() {                                                               // | || [B.2] PR_M      ||
@@ -566,7 +1024,21 @@ impl SealMode {                                                                 
 // || | DOC: HOW  - Zero-heap slice parsing returning `OmniDiagCode` (`E-SEAL-0103`/`0104`) on malformed seal tokens.   | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Token Version Detection, Strict Syntax Checks & Status Evaluator ([STD]) ]------------------------- | || [B.3.1] TOK_FNS ||
 // || | - - [ Group B.3.1.a: `detect_seal_version`, V1/V2 Validators, `parse_v2_seal_parts` & Evaluator ] - - - - - -   | || [GRP] B.3.1.a   ||
-/** Detects whether `token` carries a V1 legacy or V2 triadic seal prefix. */                                        // | || [B.3] DOC_DV    ||
+/**
+ * Detects whether `token` carries a V1 legacy or V2 triadic seal prefix.
+ *
+ * # Arguments
+ * - `token`: Candidate seal token string (outer whitespace is trimmed).
+ *
+ * # Returns
+ * - `Some(SealVersion::V2Triadic)`, `Some(SealVersion::V1Legacy)`, or `None` if unrecognized.
+ *
+ * # Panics & Invariants
+ * - Never panics; inspects prefix only without validating hex payload length or digits.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `None` signals bad token.
+ */                                                                                                                  // | || [B.3] DOC_DV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_DV     ||
 pub fn detect_seal_version(token: &str) -> Option<SealVersion> {                                                     // | || [B.3] FN_DV     ||
     let t = token.trim();                                                                                            // | || [B.3] DV_TR     ||
@@ -578,7 +1050,21 @@ pub fn detect_seal_version(token: &str) -> Option<SealVersion> {                
         None                                                                                                         // | || [B.3] DV_RN     ||
     }                                                                                                                // | || [B.3] DV_END    ||
 }                                                                                                                    // | || [B.3] FN_DVE    ||
-/** Checks exact legacy V1 token shape `OMNI-SEAL-V1:<16hex>:<48hex>` (`78` chars). */                               // | || [B.3] DOC_V1    ||
+/**
+ * Checks exact legacy V1 token shape `OMNI-SEAL-V1:<16hex>:<48hex>` (`78` chars).
+ *
+ * # Arguments
+ * - `token`: Candidate V1 seal token string (outer whitespace is trimmed).
+ *
+ * # Returns
+ * - `true` iff `token` has exact length `78`, prefix `OMNI-SEAL-V1`, and valid hex fields.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation over `str::split(':')`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `false` on malformed V1.
+ */                                                                                                                  // | || [B.3] DOC_V1    ||
 #[must_use]                                                                                                          // | || [B.3] MU_V1     ||
 pub fn is_valid_seal_v1_syntax(token: &str) -> bool {                                                                // | || [B.3] FN_V1     ||
     let t = token.trim();                                                                                            // | || [B.3] V1_TR     ||
@@ -600,9 +1086,22 @@ pub fn is_valid_seal_v1_syntax(token: &str) -> bool {                           
 /**
  * Parses a V2 token `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` into `(mode, mac_hex, cap_hex)`.
  *
+ * # Arguments
+ * - `token`: Candidate hardened V2 seal token string (outer whitespace is trimmed).
+ *
+ * # Returns
+ * - `Ok((SealMode, &str, &str))` borrowing the 24-hex MAC and 48-hex capsule slices.
+ *
  * # Errors
- * - `DIAG_SEAL_CRYPTO_BAD_MODE` (`[E-SEAL-0103]`): mode field is not `O`, `C`, or `X`.
- * - `DIAG_SEAL_CRYPTO_BAD_TOKEN` (`[E-SEAL-0104]`): bad length, prefix, or non-hex payload.
+ * - `DIAG_SEAL_CRYPTO_BAD_MODE` (`[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc]`): bad mode.
+ * - `DIAG_SEAL_CRYPTO_BAD_TOKEN` (`[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc]`): bad shape.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation and exact `SEAL_TOKEN_LEN_V2` (`88`) length guard.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Mode is not `O`/`C`/`X`.
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad prefix/length/hex.
  */                                                                                                                  // | || [B.3] DOC_P2    ||
 pub fn parse_v2_seal_parts(token: &str) -> Result<(SealMode, &str, &str), OmniDiagCode> {                            // | || [B.3] FN_P2     ||
     let t = token.trim();                                                                                            // | || [B.3] P2_TR     ||
@@ -633,25 +1132,78 @@ pub fn parse_v2_seal_parts(token: &str) -> Result<(SealMode, &str, &str), OmniDi
     }                                                                                                                // | || [B.3] P2_HEND   ||
     Ok((mode, p2, p3))                                                                                             // ==| || [B.3] P2_RET    ||
 }                                                                                                                    // | || [B.3] FN_P2E    ||
-/** Checks exact hardened V2 token shape `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` (`88` chars). */                     // | || [B.3] DOC_V2    ||
+/**
+ * Checks exact hardened V2 token shape `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` (`88` chars).
+ *
+ * # Arguments
+ * - `token`: Candidate V2 seal token string.
+ *
+ * # Returns
+ * - `true` iff `parse_v2_seal_parts(token)` returns `Ok(_)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero-heap wrapper around `parse_v2_seal_parts`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad V2 mode returns `false`.
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad V2 shape returns `false`.
+ */                                                                                                                  // | || [B.3] DOC_V2    ||
 #[must_use]                                                                                                          // | || [B.3] MU_V2     ||
 pub fn is_valid_seal_v2_syntax(token: &str) -> bool {                                                                // | || [B.3] FN_V2     ||
     parse_v2_seal_parts(token).is_ok()                                                                             // ==| || [B.3] V2_RET    ||
 }                                                                                                                    // | || [B.3] FN_V2E    ||
-/** Alias for [`is_valid_seal_v2_syntax`] matching legacy external callers. */                                       // | || [B.3] DOC_V2A   ||
+/**
+ * Alias for `is_valid_seal_v2_syntax` matching legacy external callers.
+ *
+ * # Arguments
+ * - `token`: Candidate V2 seal token string.
+ *
+ * # Returns
+ * - `true` iff `token` satisfies strict `OMNI-SEAL-V2` grammar (`88` ASCII chars).
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates directly to `is_valid_seal_v2_syntax`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed token is `false`.
+ */                                                                                                                  // | || [B.3] DOC_V2A   ||
 #[must_use]                                                                                                          // | || [B.3] MU_V2A    ||
 pub fn is_valid_v2_seal_syntax(token: &str) -> bool {                                                                // | || [B.3] FN_V2A    ||
     is_valid_seal_v2_syntax(token)                                                                                 // ==| || [B.3] V2A_RET   ||
 }                                                                                                                    // | || [B.3] FN_V2AE   ||
-/** Returns `true` when `token` matches either V2 (`OMNI-SEAL-V2`) or legacy V1 syntax. */                           // | || [B.3] DOC_VS    ||
+/**
+ * Returns `true` when `token` matches either V2 (`OMNI-SEAL-V2`) or legacy V1 syntax.
+ *
+ * # Arguments
+ * - `token`: Candidate seal token string.
+ *
+ * # Returns
+ * - `true` if `is_valid_seal_v2_syntax(token)` or `is_valid_seal_v1_syntax(token)` holds.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure syntactic grammar check requiring zero private key material.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Rejects malformed tokens.
+ */                                                                                                                  // | || [B.3] DOC_VS    ||
 #[must_use]                                                                                                          // | || [B.3] MU_VS     ||
 pub fn is_valid_seal_syntax(token: &str) -> bool {                                                                   // | || [B.3] FN_VS     ||
     is_valid_seal_v2_syntax(token) || is_valid_seal_v1_syntax(token)                                               // ==| || [B.3] VS_RET    ||
 }                                                                                                                    // | || [B.3] FN_VSE    ||
 /**
- * Classifies an optional seal token string into quad-state [`CryptoStatus`].
+ * Classifies an optional seal token string into quad-state `CryptoStatus`.
  *
- * - `None` -> `Await`; valid V2 -> `Proceed`; valid V1 -> `Await`; malformed -> `Rollback`.
+ * # Arguments
+ * - `token`: Optional seal token (`None` when absent, `Some(s)` when present on disk).
+ *
+ * # Returns
+ * - `Proceed` for valid V2, `Await` for `None` or legacy V1, `Rollback` for malformed text.
+ *
+ * # Panics & Invariants
+ * - Never panics; deterministic pure classification without I/O or secret keys.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed token -> Rollback.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_crypto_token_status(token: Option<&str>) -> CryptoStatus {                                               // | || [B.3] FN_EV     ||
@@ -708,7 +1260,21 @@ const _: () = assert!(                                                          
         && (CryptoStatus::Rollback as i8) == -1 && (CryptoStatus::Halt as i8) == -2                                  // | || [A.1] T4_NEG    ||
         && DIAG_SEAL_CRYPTO_ODD_HEX.subcode == 101 && DIAG_SEAL_CRYPTO_HALT.subcode == 105                           // | || [A.1] T4_DIAG   ||
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
-/** Static proof latch certifying Rung-5A crypto calipers and `ERROR_SEALED` (`true`). */                            // | || [A.1] DOC_SP    ||
+/**
+ * Static proof latch certifying Rung-5A crypto calipers and `ERROR_SEALED` (`true`).
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `true` iff Rev 5, baton `0x01`, `ERROR_SEALED == 1`, digest/token lengths, and POD sizes hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn` summarizing the six static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `crypto_self_audit`.
+ */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn crypto_static_proof() -> bool {                                                                         // | || [A.1] FN_SP     ||
     CRYPTO_INTERFACE_REV == 5                                                                                        // | || [A.1] SP_1      ||
@@ -730,8 +1296,20 @@ pub const fn crypto_static_proof() -> bool {                                    
  * Executes O(1) in-memory preflight checks over FIPS 180-4 SHA-256, RFC 2104 HMAC-SHA256 Test
  * Case 1, stack/heap hex codecs, constant-time equality, `SealMode`, and V1/V2 token grammar.
  *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `Ok(())` when every NIST/RFC vector, hex round-trip, and seal grammar check passes.
+ *
  * # Errors
- * Returns `Err("[E-SEAL-0105] ...")` (`Tryte5 243/0xF3 Halt`) if any vector drifts.
+ * - Static `&'static str` tagged `[E-SEAL-0105 | Tryte5 243/0xF3 Halt]` on any vector drift.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, zero disk I/O, and zero private key material.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Returned on any self-audit failure.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn crypto_self_audit() -> Result<(), &'static str> {                                                             // | || [A.2] SELF      ||
     if !crypto_static_proof() {                                                                                      // | || [A.2] SA_SP     ||
@@ -789,11 +1367,21 @@ pub fn crypto_self_audit() -> Result<(), &'static str> {                        
 // || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
- * Runs the live Signal Triad gate for Rung-5A `scripture::crypto` returning [`CryptoStatus`].
+ * Runs the live Signal Triad gate for Rung-5A `scripture::crypto` returning `CryptoStatus`.
+ *
+ * # Arguments
+ * - `token`: Optional seal token string to classify after self-audit clears.
+ *
+ * # Returns
+ * - `Halt` if static calipers or self-audit fail; else `eval_crypto_token_status(token)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed before classifying untrusted caller tokens.
  *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `CryptoStatus::Halt` (`[E-SEAL-0105 | Tryte5 243/0xF3 Halt]`)
- * - Malformed token -> `CryptoStatus::Rollback` (`[E-SEAL-0103]` / `[E-SEAL-0104]`)
+ * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad V2 mode -> Rollback.
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad token -> Rollback.
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failure -> Halt.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn crypto_triad_gate(token: Option<&str>) -> CryptoStatus {                                                      // | || [A.3] FN_TG     ||
@@ -815,9 +1403,39 @@ pub fn crypto_triad_gate(token: Option<&str>) -> CryptoStatus {                 
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Synthesizes a syntactically valid 88-char `OMNI-SEAL-V2:O:...` test fixture token.
+     *
+     * # Arguments
+     * - None.
+     *
+     * # Returns
+     * - Owned 88-character ASCII `OMNI-SEAL-V2` test token string.
+     *
+     * # Panics & Invariants
+     * - Never panics; uses non-secret synthetic hex filler for grammar tests only.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Positive grammar fixture.
+     */                                                                                                              // | || [A.4] DOC_HV2   ||
     fn valid_v2() -> String {                                                                                        // | || [A.4] HLP_V2    ||
         format!("OMNI-SEAL-V2:O:{}:{}", "a".repeat(24), "b".repeat(48))                                              // | || [A.4] HLP_V2B   ||
     }                                                                                                                // | || [A.4] HLP_V2E   ||
+    /**
+     * Sec 1 Always Pass: verifies multi-block SHA-256, RFC 4231 Case 2 HMAC & V2 token parsing.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when NIST 2-block SHA-256, RFC 4231 HMAC, and `parse_v2_seal_parts` all match.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if FIPS 180-4, RFC 2104, or V2 grammar outputs deviate.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Guards core crypto correctness.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_crypto_sec1_always_pass() {                                                                              // | || [A.4] SEC1_PASS ||
         assert_eq!(                                                                                                  // | || [A.4] T1_S0     ||
@@ -834,6 +1452,24 @@ mod tests {                                                                     
         assert_eq!(parsed.1.len(), 24);                                                                              // | || [A.4] T1_P1     ||
         assert_eq!(parsed.2.len(), 48);                                                                              // | || [A.4] T1_P2     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail: verifies odd/non-hex rejection, bad mode/token codes & buffer guards.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when every hostile hex, seal token, unequal-length eq, and short-buffer check holds.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if any invalid input is accepted or returns the wrong diag code.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0101 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Odd hex length rejected.
+     * - `[E-SEAL-0102 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Non-hex byte rejected.
+     * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad V2 mode rejected.
+     * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad V2 shape rejected.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_crypto_sec2_never_fail() {                                                                               // | || [A.4] SEC2_FAIL ||
         assert!(decode_hex("abc").is_err());                                                                         // | || [A.4] T2_ODD    ||
@@ -848,6 +1484,22 @@ mod tests {                                                                     
         let mut tiny = [0u8; 1];                                                                                     // | || [A.4] T2_TY     ||
         assert_eq!(write_hex_lower(&[0xaa], &mut tiny), None);                                                       // | || [A.4] T2_WH     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants: verifies RFC 4231 long-key HMAC (>64B), `SealMode` planes & Await state.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when RFC 4231 Case 6 long-key hashing, mode plane accessors, and standby state hold.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if long-key pre-hashing or `SealMode` invariants drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Pins `SealMode` invariants.
+     * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Verifies RFC 4231 Case 6 vector.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_crypto_sec3_invariants_and_assertions() {                                                                // | || [A.4] SEC3_INV  ||
         let long_key = [0xAAu8; 131];                                                                                // | || [A.4] T3_LK     ||
@@ -861,6 +1513,22 @@ mod tests {                                                                     
         assert_eq!(SealMode::CrossLock.token_char(), 'X');                                                           // | || [A.4] T3_PX     ||
         assert_eq!(eval_crypto_token_status(None), CryptoStatus::Await);                                             // | || [A.4] T3_AW     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence: verifies proof sheet synthesis, baton `0x01` commit & Block 5 projectors.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when healthy tokens commit `0x01`, bad tokens escalate `104`, and labels match.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if Proof Sheet, Flight Card, Tryte5, or baton contracts drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates bad token `104`.
+     * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Confirms self-audit and readiness.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_crypto_sec4_emergence_readiness() {                                                                      // | || [A.4] SEC4_EMER ||
         let tok = valid_v2();                                                                                        // | || [A.4] T4_TK     ||
@@ -890,11 +1558,21 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`CryptoProofSheet`].
+ * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte `CryptoProofSheet`.
  *
- * Interlocks downward on sealed Rung 1 (`ERROR_SEALED == 1`) in `O(1)`. Releases `earned_baton`
- * (upper 16 bits carrying `CRYPTO_BATON_BIT = 0x01`) whenever `validity > 0` and `t4_verdict >= 0`;
- * withholds `0` with exact `escalation_code` (`103`/`104` on bad token, `105` on vector halt).
+ * # Arguments
+ * - `token`: Optional seal token string evaluated in Sec 3 (`None` yields valid `0:AWAIT`).
+ *
+ * # Returns
+ * - 16-byte `CryptoProofSheet` carrying `earned_baton` (`0x01 << 16 | ...`) or `0` on failure.
+ *
+ * # Panics & Invariants
+ * - Never panics; interlocks on `ERROR_SEALED == 1` and zeroes `earned_baton` on any error.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0103 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `103` on bad mode.
+ * - `[E-SEAL-0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `104` on bad tok.
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `105` on self-audit halt.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn crypto_proof_sheet(token: Option<&str>) -> CryptoProofSheet {                                                 // | || [A.5] FN_PS     ||
@@ -994,7 +1672,23 @@ pub fn crypto_proof_sheet(token: Option<&str>) -> CryptoProofSheet {            
 // || | ---[ C.1.1: Live Crypto Flight Card & Readiness Handshake ([MIN/REQ]) ]---------------------------------------- | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich Preflight Card & Non-Panicking Status Port ] - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
- * Populates a 20-byte stack [`CryptoFlightCard`] from Block 4 `A.5` [`crypto_proof_sheet`] (`1x`).
+ * Populates a 20-byte stack [`CryptoFlightCard`] from Block 4 [`crypto_proof_sheet`] once (`1x`).
+ *
+ * # Arguments
+ * - `token`: Optional seal token string probed alongside FIPS SHA-256 and RFC 2104 HMAC checks.
+ *
+ * # Returns
+ * A 20-byte [`CryptoFlightCard`] encoding revision, baton bit `0x01`, token telemetry, DAR code,
+ * and Tryte5 sentinel trunk byte (`243..=255`).
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`crypto_proof_sheet`] once and clamps `token_len` at `u16::MAX`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: FIPS vectors and V2 token valid.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby `None` or legacy V1 syntax.
+ * - `[E-SEAL-0101..0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed hex/mode/token.
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: FIPS self-audit or caliper failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn crypto_flight_card(token: Option<&str>) -> CryptoFlightCard {                                                 // | || [C.1] FN_FC     ||
@@ -1038,12 +1732,42 @@ pub fn crypto_flight_card(token: Option<&str>) -> CryptoFlightCard {            
         reserved: 0,                                                                                                 // | || [C.1] FC_PD     ||
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
-/** Returns `true` when `scripture::crypto` earns a non-zero baton via [`crypto_proof_sheet`]. */                    // | || [C.1] DOC_RDY   ||
+/**
+ * Returns `true` when `scripture::crypto` earns a non-zero baton via [`crypto_proof_sheet`].
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if `crypto_proof_sheet(None).earned_baton != 0`; `false` on self-audit halt.
+ *
+ * # Panics & Invariants
+ * Never panics; performs pure in-memory FIPS SHA-256 and HMAC readiness verification.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5A crypto leaf stands ready.
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
+ */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_crypto_ready() -> bool {                                                                                   // | || [C.1] FN_RDY    ||
     crypto_proof_sheet(None).earned_baton != 0                                                                       // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
-/** Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-5A telemetry cards. */                                 // | || [C.1] DOC_STS   ||
+/**
+ * Returns a lightweight static readiness string (`"READY"` or `"UNAVAILABLE"`) for Rung-5A.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_crypto_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates; delegates directly to [`is_crypto_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
+ */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn crypto_status() -> &'static str {                                                                             // | || [C.1] FN_STS    ||
     if is_crypto_ready() { "READY" } else { "UNAVAILABLE" }                                                          // | || [C.1] STS_B     ||
@@ -1060,7 +1784,24 @@ pub fn crypto_status() -> &'static str {                                        
 // || | - rollback : -1:ROLLBACK  ( Malformed hex, mode, or token caught with E-SEAL-0101..0104 -> Closing <-- Audit )  | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Broken FIPS vector or caliper halt E-SEAL-0105 locks crypto closed )                | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
-/** Projects a [`CryptoFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label. */                  // | || [C.2] DOC_PRL   ||
+/**
+ * Projects a [`CryptoFlightCard`] onto its CPI-SI Double-Rail `Macro CPI- : Micro -SI` label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CryptoFlightCard`] produced by [`crypto_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics, never allocates, and fails closed to `"TRIP:HALT"` on `<= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0101..0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `"THROW:ROLLBACK"`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
+ */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_crypto_rail_label(card: &CryptoFlightCard) -> &'static str {                                    // | || [C.2] FN_PRL    ||
     if card.macro_cpi <= 0 || card.micro_si <= (CryptoStatus::Halt as i8) {                                          // | || [C.2] PRL_H     ||
@@ -1073,7 +1814,22 @@ pub const fn project_crypto_rail_label(card: &CryptoFlightCard) -> &'static str 
         "CLEAR:PROCEED"                                                                                            // ==| || [C.2] PRL_PR    ||
     }                                                                                                                // | || [C.2] PRL_END   ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
-/** Projects a [`CryptoFlightCard`] onto its in-band Tryte5 sentinel byte (`243..=255`). */                          // | || [C.2] DOC_PT5   ||
+/**
+ * Projects a [`CryptoFlightCard`] onto its in-band Track 0 Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CryptoFlightCard`] produced by [`crypto_flight_card`].
+ *
+ * # Returns
+ * In-band Tryte5 sentinel byte (`243..=255`), defaulting to `243` on halt or `255` if out of band.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and guarantees the returned byte lies inside `243..=255`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Forced when `card.macro_cpi <= 0`.
+ * - `[I-SEAL-0000 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: Guard for out-of-band trunk.
+ */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_crypto_tryte5(card: &CryptoFlightCard) -> u8 {                                                  // | || [C.2] FN_PT5    ||
     if card.macro_cpi <= 0 {                                                                                         // | || [C.2] PT5_H     ||
@@ -1091,9 +1847,27 @@ pub const fn project_crypto_tryte5(card: &CryptoFlightCard) -> u8 {             
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::crypto` matching Block 1 `@id`. */                       // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::crypto` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.crypto"` and checked non-empty inside
+ * [`can_commit_crypto`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5A commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const CRYPTO_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.crypto";                           // | || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Block 1..5 closure for Rung-5A `crypto` (`1`). */                     // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Block 1..5 closure for Rung-5A `crypto` (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once static calipers, self-audit, unit suite, and closing ports align; verified at
+ * compile time by sibling Rung-5 leaves (`canon`..`cipher_seam`) and `scripture/mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CRYPTO_SEALED: u32 = 1;                                                                                  // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1103,7 +1877,23 @@ pub const CRYPTO_SEALED: u32 = 1;                                               
 // || | DOC: HOW  - `can_commit_crypto` checks 20B POD pins; `commit_crypto_baton` returns `Ok(0x01)`.                  | || [C.4] DOC_HOW   ||
 // || | ---[ C.4.1: Commit Law Predicate & Rung-5A Baton Release Gate ([STD]) ]---------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & `0x01` Baton Emitter ] - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
-/** Pure `const` Commit Law predicate verifying whether `card` may release Rung-5A baton `0x01`. */                  // | || [C.4] DOC_CAN   ||
+/**
+ * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5A baton `0x01`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CryptoFlightCard`] evaluated by [`crypto_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, static calipers hold, revision/baton/padding pins match, `dar_code == 0`,
+ * and `micro_si >= 0:AWAIT`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed on any non-zero reserved byte or DAR fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `true` for clear cards.
+ * - `[E-SEAL-0101..0105 | Tryte5 251/0xFB..243/0xF3 | -1/NULL]`: Returns `false` on fault cards.
+ */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_crypto(card: &CryptoFlightCard) -> bool {                                                    // | || [C.4] FN_CAN    ||
     CRYPTO_SEALED == 1                                                                                               // | || [C.4] CAN_SLD   ||
@@ -1120,8 +1910,23 @@ pub const fn can_commit_crypto(card: &CryptoFlightCard) -> bool {               
 /**
  * Atomically verifies [`can_commit_crypto`] and releases Rung-5A baton (`0x01`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CryptoFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(CRYPTO_BATON_BIT)` (`0x01`) when [`can_commit_crypto`] holds.
+ *
  * # Errors
- * Returns `Err(CryptoStatus::Halt)` (`0105`) or `Err(CryptoStatus::Rollback)` (`0103..0104`).
+ * - `Err(CryptoStatus::Halt)`: Returned when `macro_cpi <= 0` or `micro_si <= Halt` (`0105`).
+ * - `Err(CryptoStatus::Rollback)`: Returned when `card` carries a recoverable fault (`0101..0104`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x01` when `can_commit_crypto(card)` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Commits `Ok(0x01)`.
+ * - `[E-SEAL-0101..0104 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0105 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_crypto_baton(card: &CryptoFlightCard) -> Result<u32, CryptoStatus> {                             // | || [C.4] FN_CMT    ||
     if !can_commit_crypto(card) {                                                                                    // | || [C.4] CMT_CHK   ||

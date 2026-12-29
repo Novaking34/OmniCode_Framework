@@ -569,6 +569,10 @@ fn test_unit_error_sec3_invariants_tryte5_and_id() {                            
     assert_eq!(DIAG_BUILD_PATH_TRAVERSAL.tryte5_trunk, 255);                                                         // | || [A.4] T3_B5T    ||
     assert_eq!(DIAG_BUILD_PREFLIGHT_HALT.format_tag(), "E-CLI-0006");                                                // | || [A.4] T3_B6     ||
     assert_eq!(DIAG_BUILD_PREFLIGHT_HALT.tryte5_trunk, 243);                                                         // | || [A.4] T3_B6T    ||
+    assert_eq!(omnicheck::error::ALL_RUNG8_TRACK_DIAG_CODES.len(), 28);                                              // | || [A.4] T3_R8N    ||
+    assert_eq!(omnicheck::error::ALL_RUNG7A_FMT_DIAG_CODES.len(), 28);                                               // | || [A.4] T3_F7N    ||
+    assert_eq!(omnicheck::error::DIAG_TRCK_TYPES_POLICY_DRIFT.format_tag(), "E-TRCK-0101");                          // | || [A.4] T3_TR1    ||
+    assert_eq!(omnicheck::error::DIAG_FMT_ENGINE_TIER3_LOCKED.format_tag(), "E-FMT-0601");                           // | || [A.4] T3_FM6    ||
     assert_eq!(UNIT_ERROR_MODULE_ID, "omnicode.track7.validator.omnicheck.tests.unit.error");                        // | || [A.4] T3_UID    ||
 }                                                                                                                    // | || [A.4] T3_END    ||
 #[test]                                                                                                              // | || [A.4] T4_ATTR   ||

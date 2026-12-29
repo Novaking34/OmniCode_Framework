@@ -35,6 +35,9 @@ set(OMNI_TEMPLATE_MOD_ALLOW_FETCH FALSE)                                        
 # || | DOC: HOW  - Standalone/Floor 0 sets `OMNI_BASE_STRICT_FLAGS` + `OMNI_T4_*`; Floors 1..3 reuse Floor 0 via `O.1`. | || [O.3] DOC_HOW   ||
 # || | ---[ O.3.1: Strict Compiler Warning Flags & T4 Tokens ]--------------------------------------------------------- | || [O.3.1] PINS    ||
 # || | - - [ Group O.3.1.a: Strict Warning Wall (MSVC / GCC / Clang) ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+# DOC: Strict compiler warning wall (-Wall -Wextra -Wpedantic -Werror / /W4 /WX).                                     # | || [O.3] DOC_WX1   ||
+#   Invariants: Floor 0 owns baseline flags once; higher floors inherit cleanly via NOT DEFINED.                      # | || [O.3] DOC_WX2   ||
+#   DAR: [E-LANG-0501 | Rollback] on missing guard/project leak; [E-LANG-0502] on unset wall.                         # | || [O.3] DOC_WX3   ||
 if(NOT DEFINED OMNI_BASE_STRICT_FLAGS)                                                                                # | || [O.3] IF_FLAGS  ||
     if(MSVC)                                                                                                          # | || [O.3] IF_MSVC   ||
         set(OMNI_BASE_STRICT_FLAGS /W4 /WX)                                                                           # | || [O.3] MSVC_WX   ||

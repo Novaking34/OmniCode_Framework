@@ -136,7 +136,7 @@ use super::canon::{                                                             
 };                                                                                                                   // | || [O.2] USE_CNE   ||
 use super::crypto::{CRYPTO_SEALED, SealMode, sha256_bytes};                                                          // | || [O.2] USE_CRY   ||
 use super::cube::{CUBE_SEALED, CubeCoord, ThirdKeyWitness, coord_from_ordinal};                                      // | || [O.2] USE_CUB   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Corpus Totals, 13 Barred Sentinels & DAR Code Pins | Z=0 PINS ]------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, `66` books, `31,102`/`31,115`, `BARRED_VARIANT_REFS`, radius cap & `E-SEAL-0401..6`.   | || [O.3] DOC_WHAT  ||
@@ -144,21 +144,86 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | DOC: HOW  - Checked statically in Block 4 `A.1` const assertions against Track 0 `sentinels.toml` (`13` slots). | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Interface Pin, Canon Counts, Barred Sentinels & E-SEAL-0401..0406 ([MIN/REQ]) ]-------------------- | || [O.3.1] ABI_PIN ||
 // || | - - [ Group O.3.1.a: Store Bounds, 13 Barred WEB Refs & Diagnostic Presets ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** Interface ABI revision pin for Rung-5D `scripture::store` (`Rev 5`). */                                          // | || [O.3] DOC_REV   ||
+/**
+ * Interface ABI revision pin for Rung-5D `scripture::store` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]` and stamped into [`StoreFlightCard`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5D commit gates closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const STORE_INTERFACE_REV: u32 = 5;                                                                            // ==| || [PIN] REV=5     ||
-/** Earned intra-folder baton bit assigned to Rung-5D `store` (`0x08`). */                                           // | || [O.3] DOC_BTN   ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5D `store` (`0x08`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x08u32` inside Rung-5 `SCRIPTURE_FULL_MASK` (`0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt]`: Withheld (`0`) whenever Proof Sheet checks fail.
+ */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const STORE_BATON_BIT: u32 = 0x08;                                                                             // ==| || [PIN] BATON=08  ||
-/** Canonical count of Protestant Bible books indexed by Track 3 (`66`). */                                          // | || [O.3] DOC_CB    ||
+/**
+ * Canonical count of Protestant Bible books indexed by Track 3 (`66`).
+ *
+ * # Value & Invariants
+ * Aliased directly to `CANON_TOTAL_BOOKS` (`66usize`) from Rung-5B `scripture::canon`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds]`: Citations outside the 66 books are rejected.
+ */                                                                                                                  // | || [O.3] DOC_CB    ||
 pub const CANONICAL_BOOK_COUNT: usize = CANON_TOTAL_BOOKS;                                                           // | || [PIN] BKS=66    ||
-/** Canonical KJV verse span (`31,102`). */                                                                          // | || [O.3] DOC_KJV   ||
+/**
+ * Canonical KJV verse span (`31,102`).
+ *
+ * # Value & Invariants
+ * Fixed to `31_102usize`; exact count of canonical KJV verses across all 66 books.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt]`: Locked compile-time against corpus truncation.
+ */                                                                                                                  // | || [O.3] DOC_KJV   ||
 pub const KJV_CANON_COUNT: usize = 31_102;                                                                           // | || [PIN] KJV=31102 ||
-/** Canonical WEB verse count (`31,102` canonical + `13` variant sentinels `243..=255`). */                          // | || [O.3] DOC_WEB   ||
+/**
+ * Canonical WEB verse count (`31,102` canonical + `13` variant sentinels `243..=255`).
+ *
+ * # Value & Invariants
+ * Fixed to `31_115usize` (`KJV_CANON_COUNT + PRELOCK_SENTINEL_COUNT`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt]`: Locked compile-time in Block 4 `[A.1]`.
+ */                                                                                                                  // | || [O.3] DOC_WEB   ||
 pub const WEB_CANON_COUNT: usize = 31_115;                                                                           // | || [PIN] WEB=31115 ||
-/** Number of WEB-only invariant sentinel verses barred to Split 3 Cross-Lock (`13`). */                             // | || [O.3] DOC_SC    ||
+/**
+ * Number of WEB-only invariant sentinel verses barred to Split 3 Cross-Lock (`13`).
+ *
+ * # Value & Invariants
+ * Fixed to `13usize` matching `BARRED_VARIANT_REFS.len()` and Track 0 `243..=255` trytes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt]`: Locked compile-time against Track 0 sentinel count.
+ */                                                                                                                  // | || [O.3] DOC_SC    ||
 pub const PRELOCK_SENTINEL_COUNT: usize = 13;                                                                        // | || [PIN] SNT=13    ||
-/** Maximum verse radius permitted by [`load_passage_window`] (`25` verses on each side). */                         // | || [O.3] DOC_MR    ||
+/**
+ * Maximum verse radius permitted by [`load_passage_window`] (`25` verses on each side).
+ *
+ * # Value & Invariants
+ * Fixed to `25usize`; caps context windows to bounded chapter slices (`<= 51` verses).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds]`: Larger radii clamp cleanly to `25`.
+ */                                                                                                                  // | || [O.3] DOC_MR    ||
 pub const MAX_PASSAGE_WINDOW_RADIUS: usize = 25;                                                                     // | || [PIN] RAD=25    ||
-/** Exact 13 barred WEB invariant references (`243..=255`) from `web-variant-index.csv`. */                          // | || [O.3] DOC_BAR   ||
+/**
+ * Exact 13 barred WEB invariant references (`243..=255`) from `web-variant-index.csv`.
+ *
+ * # Value & Invariants
+ * Strictly ascending `(trite, citation)` pairs from `243` through `255` reserved exclusively for
+ * Split 3 Cross-Lock and pre-lock Track 0 sentinel signaling.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback]`: Claiming these in normal KJV/WEB slots fails.
+ */                                                                                                                  // | || [O.3] DOC_BAR   ||
 pub const BARRED_VARIANT_REFS: [(u8, &str); 13] = [                                                                  // | || [O.3] BAR_0     ||
     (243, "1 Corinthians 16:27"),                                                                                    // | || [O.3] BAR_243   ||
     (244, "1 Peter 5:20"),                                                                                           // | || [O.3] BAR_244   ||
@@ -174,27 +239,10 @@ pub const BARRED_VARIANT_REFS: [(u8, &str); 13] = [                             
     (254, "Revelation 1:25"),                                                                                        // | || [O.3] BAR_254   ||
     (255, "Zechariah 2:23"),                                                                                         // | || [O.3] BAR_255   ||
 ];                                                                                                                   // | || [O.3] BAR_E     ||
-/** `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed citation syntax. */                     // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_STORE_BAD_REF: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.3] D1_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 401, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D1_ARG    ||
-);                                                                                                                   // | || [PIN] E_0401    ||
-/** `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing offline verse or index. */                      // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_STORE_MISSING_VERSE: OmniDiagCode =                                                              // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 402, Tryte5Trunk::TrapBus);                    // | || [PIN] E_0402    ||
-/** `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: KJV/WEB same-verse clash. */                      // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_STORE_SAME_WITNESS: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.3] D3_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 403, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D3_ARG    ||
-);                                                                                                                   // | || [PIN] E_0403    ||
-/** `[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unsupported plane string. */                      // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_STORE_BAD_PLANE: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.3] D4_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 404, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D4_ARG    ||
-);                                                                                                                   // | || [PIN] E_0404    ||
-/** `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Citation outside 66-book canon. */                   // | || [O.3] DOC_D5    ||
-pub const DIAG_SEAL_STORE_OUT_OF_CANON: OmniDiagCode =                                                               // | || [O.3] D5_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 405, Tryte5Trunk::TrapBounds);                 // | || [PIN] E_0405    ||
-/** `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-5D store self-audit tripwire. */                        // | || [O.3] DOC_D6    ||
-pub const DIAG_SEAL_STORE_HALT: OmniDiagCode =                                                                       // | || [O.3] D6_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 406, Tryte5Trunk::Halt);                     // ==| || [PIN] E_0406    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SEAL_STORE_BAD_PLANE, DIAG_SEAL_STORE_BAD_REF, DIAG_SEAL_STORE_HALT,                                        // | || [O.3] REX_D1    ||
+    DIAG_SEAL_STORE_MISSING_VERSE, DIAG_SEAL_STORE_OUT_OF_CANON, DIAG_SEAL_STORE_SAME_WITNESS,                       // | || [O.3] REX_D2    ||
+};                                                                                                                 // ==| || [PIN] E_0406    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Witness, Sentinel, Passage Context, Cache & C-ABI Proof PODs | Z=0 ONTOLOGY ]--------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `LoadedWitness`, `PrelockSentinelSignal`, `VariantVerse`, `PassageWindow`, cache & PODs.    | || [O.4] DOC_WHAT  ||
@@ -202,168 +250,453 @@ pub const DIAG_SEAL_STORE_HALT: OmniDiagCode =                                  
 // || | DOC: HOW  - `O.4.1` defines public & cache types; `O.4.2` defines `StoreStatus`, 20B Card & 16B ProofSheet.     | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Witness, Sentinel, Passage Context & Internal Cache Types ([MIN/REQ]) ]---------------------------- | || [O.4.1] TYPES   ||
 // || | - - [ Group O.4.1.a: LoadedWitness, PrelockSentinelSignal, VariantVerse, PassageWindow & Cache ] - - - - - - -  | || [GRP] O.4.1.a   ||
-/** Loaded offline verse (or multi-verse chord) containing ASCII text and hypercube coords. */                       // | || [O.4] DOC_LW    ||
+/**
+ * Loaded offline verse (or multi-verse chord) containing ASCII text and hypercube coords.
+ *
+ * # Fields
+ * - `reference`: Canonical citation string (`Book C:V` or `+`-joined chord).
+ * - `text`: Normalized pure 7-bit ASCII verse text (BOM/CRLF/footnote cleaned).
+ * - `coord`: Resolved [`CubeCoord`] hypercube coordinate tag (`C<high>.<low>...`).
+ *
+ * # Invariants
+ * `text` is guaranteed pure 7-bit ASCII with collapsed whitespace and zero BOM/CR bytes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc]`: Malformed citation fails witness loading.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`: Missing offline verse file fails loading.
+ */                                                                                                                  // | || [O.4] DOC_LW    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] LW_DRV    ||
 pub struct LoadedWitness {                                                                                           // | || [O.4] LW_DEF    ||
-    /** Canonical citation string (`Book C:V` or `+`-joined chord). */                                               // | || [O.4] LW_F1     ||
+    /**
+     * Canonical citation string (`Book C:V` or `+`-joined chord).
+     */                                                                                                              // | || [O.4] LW_F1     ||
     pub reference: String,                                                                                           // | || [O.4] LW_REF    ||
-    /** Normalized pure 7-bit ASCII verse text (BOM/CRLF/footnote cleaned). */                                       // | || [O.4] LW_F2     ||
+    /**
+     * Normalized pure 7-bit ASCII verse text (BOM/CRLF/footnote cleaned).
+     */                                                                                                              // | || [O.4] LW_F2     ||
     pub text: String,                                                                                                // | || [O.4] LW_TXT    ||
-    /** Resolved hypercube coordinate tag (`C<high>.<low>...`). */                                                   // | || [O.4] LW_F3     ||
+    /**
+     * Resolved hypercube coordinate tag (`C<high>.<low>...`).
+     */                                                                                                              // | || [O.4] LW_F3     ||
     pub coord: CubeCoord,                                                                                            // | || [O.4] LW_CRD    ||
 }                                                                                                                    // | || [O.4] LW_END    ||
-/** Diagnostic pre-lock sentinel signal (`243..=255`) aligned 1:1 with Track 0 `sentinels.toml`. */                  // | || [O.4] DOC_PSN   ||
+/**
+ * Diagnostic pre-lock sentinel signal (`243..=255`) aligned 1:1 with Track 0 `sentinels.toml`.
+ *
+ * # Fields
+ * - `trite`: Out-of-band Tryte5 octet value (`243..=255` / `0xF3..=0xFF`).
+ * - `symbol`: Track 0 ABI sentinel symbol (e.g., `SENTINEL_PROCEED`, `TRAP_PARITY_CRC`).
+ * - `band`: Track 0 sentinel band (`quad_control`, `escape_frame`, `hardware_trap`,
+ *   `void_ceiling`).
+ * - `t4_state`: Quad-State T4 posture (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`).
+ * - `recoverable`: Whether this sentinel band is deterministically recoverable.
+ * - `reference`: Canonical WEB variant citation bound to this trite slot.
+ * - `meaning`: Plain-English Track 0 diagnostic meaning before locking.
+ *
+ * # Invariants
+ * `trite` lies strictly in `243..=255` matching [`BARRED_VARIANT_REFS`] 1:1.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback]`: Guards barred slots against non-CrossLock claims.
+ */                                                                                                                  // | || [O.4] DOC_PSN   ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] PSN_DRV   ||
 pub struct PrelockSentinelSignal {                                                                                   // | || [O.4] PSN_DEF   ||
-    /** Out-of-band Tryte5 octet value (`243..=255` / `0xF3..=0xFF`). */                                             // | || [O.4] PSN_F1    ||
+    /**
+     * Out-of-band Tryte5 octet value (`243..=255` / `0xF3..=0xFF`).
+     */                                                                                                              // | || [O.4] PSN_F1    ||
     pub trite: u8,                                                                                                   // | || [O.4] PSN_TR    ||
-    /** Track 0 ABI sentinel symbol (e.g., `SENTINEL_PROCEED`, `TRAP_PARITY_CRC`). */                                // | || [O.4] PSN_F2    ||
+    /**
+     * Track 0 ABI sentinel symbol (e.g., `SENTINEL_PROCEED`, `TRAP_PARITY_CRC`).
+     */                                                                                                              // | || [O.4] PSN_F2    ||
     pub symbol: &'static str,                                                                                        // | || [O.4] PSN_SYM   ||
-    /** Track 0 sentinel band (`quad_control`, `escape_frame`, `hardware_trap`, `void_ceiling`). */                  // | || [O.4] PSN_F3    ||
+    /**
+     * Track 0 sentinel band (`quad_control`, `escape_frame`, `hardware_trap`, `void_ceiling`).
+     */                                                                                                              // | || [O.4] PSN_F3    ||
     pub band: &'static str,                                                                                          // | || [O.4] PSN_BND   ||
-    /** Quad-State T4 posture (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`). */                              // | || [O.4] PSN_F4    ||
+    /**
+     * Quad-State T4 posture (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`).
+     */                                                                                                              // | || [O.4] PSN_F4    ||
     pub t4_state: &'static str,                                                                                      // | || [O.4] PSN_T4    ||
-    /** Whether this sentinel band is deterministically recoverable. */                                              // | || [O.4] PSN_F5    ||
+    /**
+     * Whether this sentinel band is deterministically recoverable.
+     */                                                                                                              // | || [O.4] PSN_F5    ||
     pub recoverable: bool,                                                                                           // | || [O.4] PSN_REC   ||
-    /** Canonical WEB variant citation bound to this trite slot. */                                                  // | || [O.4] PSN_F6    ||
+    /**
+     * Canonical WEB variant citation bound to this trite slot.
+     */                                                                                                              // | || [O.4] PSN_F6    ||
     pub reference: String,                                                                                           // | || [O.4] PSN_REF   ||
-    /** Plain-English Track 0 diagnostic meaning before locking. */                                                  // | || [O.4] PSN_F7    ||
+    /**
+     * Plain-English Track 0 diagnostic meaning before locking.
+     */                                                                                                              // | || [O.4] PSN_F7    ||
     pub meaning: &'static str,                                                                                       // | || [O.4] PSN_MNG   ||
 }                                                                                                                    // | || [O.4] PSN_END   ||
-/** Single WEB-only variant entry (`243..=255`) loaded from `web-variant-index.csv`. */                              // | || [O.4] DOC_VV    ||
+/**
+ * Single WEB-only variant entry (`243..=255`) loaded from `web-variant-index.csv`.
+ *
+ * # Fields
+ * - `trite`: Spare tryte slot (`243..=255` / `0xF3..=0xFF`).
+ * - `book`: Canonical book name.
+ * - `chapter`: 1-based chapter number.
+ * - `verse`: 1-based verse number.
+ * - `summary`: Manuscript/variant summary from Track 3 index.
+ *
+ * # Invariants
+ * Exactly 13 variant entries exist in canonical Track 3 WEB indexes (`243..=255`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`: Empty vector returned if variant CSV is absent.
+ */                                                                                                                  // | || [O.4] DOC_VV    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] VV_DRV    ||
 pub struct VariantVerse {                                                                                            // | || [O.4] VV_DEF    ||
-    /** Spare tryte slot (`243..=255` / `0xF3..=0xFF`). */                                                           // | || [O.4] VV_F1     ||
+    /**
+     * Spare tryte slot (`243..=255` / `0xF3..=0xFF`).
+     */                                                                                                              // | || [O.4] VV_F1     ||
     pub trite: u8,                                                                                                   // | || [O.4] VV_TR     ||
-    /** Canonical book name. */                                                                                      // | || [O.4] VV_F2     ||
+    /**
+     * Canonical book name.
+     */                                                                                                              // | || [O.4] VV_F2     ||
     pub book: String,                                                                                                // | || [O.4] VV_BK     ||
-    /** 1-based chapter number. */                                                                                   // | || [O.4] VV_F3     ||
+    /**
+     * 1-based chapter number.
+     */                                                                                                              // | || [O.4] VV_F3     ||
     pub chapter: usize,                                                                                              // | || [O.4] VV_CH     ||
-    /** 1-based verse number. */                                                                                     // | || [O.4] VV_F4     ||
+    /**
+     * 1-based verse number.
+     */                                                                                                              // | || [O.4] VV_F4     ||
     pub verse: usize,                                                                                                // | || [O.4] VV_VS     ||
-    /** Manuscript/variant summary from Track 3 index. */                                                            // | || [O.4] VV_F5     ||
+    /**
+     * Manuscript/variant summary from Track 3 index.
+     */                                                                                                              // | || [O.4] VV_F5     ||
     pub summary: String,                                                                                             // | || [O.4] VV_SUM    ||
 }                                                                                                                    // | || [O.4] VV_END    ||
-/** Single verse entry inside a [`PassageWindow`] loaded for contextual Bible reading. */                            // | || [O.4] DOC_PV    ||
+/**
+ * Single verse entry inside a [`PassageWindow`] loaded for contextual Bible reading.
+ *
+ * # Fields
+ * - `verse`: 1-based verse number within the chapter.
+ * - `reference`: Canonical reference (`"John 6:35"`).
+ * - `text`: Normalized pure 7-bit ASCII verse text.
+ * - `coord`: Resolved [`CubeCoord`] hypercube coordinate address.
+ *
+ * # Invariants
+ * Ordered strictly ascending by `verse` inside [`PassageWindow::verses`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`: Unreadable verse files fail passage loading.
+ */                                                                                                                  // | || [O.4] DOC_PV    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] PV_DRV    ||
 pub struct PassageVerse {                                                                                            // | || [O.4] PV_DEF    ||
-    /** 1-based verse number within the chapter. */                                                                  // | || [O.4] PV_F1     ||
+    /**
+     * 1-based verse number within the chapter.
+     */                                                                                                              // | || [O.4] PV_F1     ||
     pub verse: usize,                                                                                                // | || [O.4] PV_NUM    ||
-    /** Canonical reference (`"John 6:35"`). */                                                                      // | || [O.4] PV_F2     ||
+    /**
+     * Canonical reference (`"John 6:35"`).
+     */                                                                                                              // | || [O.4] PV_F2     ||
     pub reference: String,                                                                                           // | || [O.4] PV_REF    ||
-    /** Normalized pure 7-bit ASCII verse text. */                                                                   // | || [O.4] PV_F3     ||
+    /**
+     * Normalized pure 7-bit ASCII verse text.
+     */                                                                                                              // | || [O.4] PV_F3     ||
     pub text: String,                                                                                                // | || [O.4] PV_TXT    ||
-    /** Resolved hypercube coordinate address. */                                                                    // | || [O.4] PV_F4     ||
+    /**
+     * Resolved hypercube coordinate address.
+     */                                                                                                              // | || [O.4] PV_F4     ||
     pub coord: CubeCoord,                                                                                            // | || [O.4] PV_CRD    ||
 }                                                                                                                    // | || [O.4] PV_END    ||
-/** Contiguous chapter passage window loaded offline for Word-First contextual Scripture reading. */                 // | || [O.4] DOC_PW    ||
+/**
+ * Contiguous chapter passage window loaded offline for Word-First contextual Scripture reading.
+ *
+ * # Fields
+ * - `translation`: Active translation plane (`"KJV"` or `"WEB"`).
+ * - `book`: Canonical book name (`"John"`, `"Psalms"`, etc.).
+ * - `chapter`: 1-based chapter number.
+ * - `center_verse`: Focal verse number around which the window was centered.
+ * - `start_verse`, `end_verse`: Inclusive first and last verse numbers in `verses`.
+ * - `verses`: Ordered contiguous [`PassageVerse`] entries present on disk.
+ *
+ * # Invariants
+ * `start_verse <= center_verse <= end_verse` and window radius never exceeds `25`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc]`: Unsupported translation rejected cleanly.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds]`: Out-of-canon book/chapter rejected cleanly.
+ */                                                                                                                  // | || [O.4] DOC_PW    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] PW_DRV    ||
 pub struct PassageWindow {                                                                                           // | || [O.4] PW_DEF    ||
-    /** Active translation plane (`"KJV"` or `"WEB"`). */                                                            // | || [O.4] PW_F1     ||
+    /**
+     * Active translation plane (`"KJV"` or `"WEB"`).
+     */                                                                                                              // | || [O.4] PW_F1     ||
     pub translation: String,                                                                                         // | || [O.4] PW_TR     ||
-    /** Canonical book name (`"John"`, `"Psalms"`, etc.). */                                                         // | || [O.4] PW_F2     ||
+    /**
+     * Canonical book name (`"John"`, `"Psalms"`, etc.).
+     */                                                                                                              // | || [O.4] PW_F2     ||
     pub book: String,                                                                                                // | || [O.4] PW_BK     ||
-    /** 1-based chapter number. */                                                                                   // | || [O.4] PW_F3     ||
+    /**
+     * 1-based chapter number.
+     */                                                                                                              // | || [O.4] PW_F3     ||
     pub chapter: usize,                                                                                              // | || [O.4] PW_CH     ||
-    /** Focal verse number around which the window was centered (`1` for whole-chapter reads). */                    // | || [O.4] PW_F4     ||
+    /**
+     * Focal verse number around which the window was centered (`1` for whole-chapter reads).
+     */                                                                                                              // | || [O.4] PW_F4     ||
     pub center_verse: usize,                                                                                         // | || [O.4] PW_CTR    ||
-    /** First verse number included in `verses`. */                                                                  // | || [O.4] PW_F5     ||
+    /**
+     * First verse number included in `verses`.
+     */                                                                                                              // | || [O.4] PW_F5     ||
     pub start_verse: usize,                                                                                          // | || [O.4] PW_ST     ||
-    /** Last verse number included in `verses`. */                                                                   // | || [O.4] PW_F6     ||
+    /**
+     * Last verse number included in `verses`.
+     */                                                                                                              // | || [O.4] PW_F6     ||
     pub end_verse: usize,                                                                                            // | || [O.4] PW_EN     ||
-    /** Ordered contiguous verses present on disk within `start_verse..=end_verse`. */                               // | || [O.4] PW_F7     ||
+    /**
+     * Ordered contiguous verses present on disk within `start_verse..=end_verse`.
+     */                                                                                                              // | || [O.4] PW_F7     ||
     pub verses: Vec<PassageVerse>,                                                                                   // | || [O.4] PW_VS     ||
 }                                                                                                                    // | || [O.4] PW_END    ||
-/** Canonical `(book, chapter, verse)` lookup key shared with sibling `scripture::cipher`. */                        // | || [O.4] DOC_OK    ||
+/**
+ * Canonical `(book, chapter, verse)` lookup key shared with sibling `scripture::cipher`.
+ */                                                                                                                  // | || [O.4] DOC_OK    ||
 pub(super) type OrdinalKey = (String, usize, usize);                                                                 // | || [O.4] TY_OK     ||
-/** Native `(ordinal, book, chapter, verse)` row shared with sibling `scripture::cipher`. */                         // | || [O.4] DOC_OR    ||
+/**
+ * Native `(ordinal, book, chapter, verse)` row shared with sibling `scripture::cipher`.
+ */                                                                                                                  // | || [O.4] DOC_OR    ||
 pub(super) type OrdinalRow = (usize, String, usize, usize);                                                          // | || [O.4] TY_OR     ||
 type StoreStamp = (u64, Option<SystemTime>);                                                                         // | || [O.4] TY_ST     ||
 type StoreCacheSig = (StoreStamp, StoreStamp, StoreStamp, StoreStamp);                                               // | || [O.4] TY_SIG    ||
 type StoreCacheEntry = (StoreCacheSig, Arc<ScriptureStoreCache>);                                                    // | || [O.4] TY_ENT    ||
 type StoreCacheMap = BTreeMap<PathBuf, StoreCacheEntry>;                                                             // | || [O.4] TY_MAP    ||
 type VerseTextCache = BTreeMap<PathBuf, (StoreStamp, String)>;                                                       // | || [O.4] TY_VTC    ||
-/** Mtime-keyed process cache for Track 3 KJV/WEB CSV indexes and normalized verse texts. */                         // | || [O.4] DOC_SC    ||
+/**
+ * Mtime-keyed process cache for Track 3 KJV/WEB CSV indexes and normalized verse texts.
+ *
+ * # Fields
+ * - `root`: Canonical Track 3 Scripture root directory path.
+ * - `kjv_lookup`, `web_lookup`: Lazily initialized citation-to-ordinal maps.
+ * - `kjv_rows`, `web_rows`, `canon_web_rows`: Lazily parsed ordinal tables.
+ * - `variants`: Lazily loaded 13-entry WEB variant sentinel list.
+ * - `verse_texts`: Mutex-guarded per-file mtime-stamped normalized ASCII verse cache.
+ *
+ * # Invariants
+ * Invalidates automatically whenever any of the 4 CSV index file sizes or mtimes change.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`: Cached `Err(String)` surfaces missing CSV files.
+ */                                                                                                                  // | || [O.4] DOC_SC    ||
 pub(super) struct ScriptureStoreCache {                                                                              // | || [O.4] SC_DEF    ||
+    /**
+     * Canonical Track 3 Scripture store root directory.
+     */                                                                                                              // | || [O.4] SC_DRT    ||
     root: PathBuf,                                                                                                   // | || [O.4] SC_RT     ||
+    /**
+     * Lazily loaded KJV `(book, chapter, verse) -> ordinal` index.
+     */                                                                                                              // | || [O.4] SC_DKL    ||
     kjv_lookup: OnceLock<Result<BTreeMap<OrdinalKey, usize>, String>>,                                               // | || [O.4] SC_KL     ||
+    /**
+     * Lazily loaded WEB `(book, chapter, verse) -> ordinal` index.
+     */                                                                                                              // | || [O.4] SC_DWL    ||
     web_lookup: OnceLock<Result<BTreeMap<OrdinalKey, usize>, String>>,                                               // | || [O.4] SC_WL     ||
+    /**
+     * Lazily loaded native KJV ordinal rows (`1..=31102`).
+     */                                                                                                              // | || [O.4] SC_DKR    ||
     kjv_rows: OnceLock<Result<Vec<OrdinalRow>, String>>,                                                             // | || [O.4] SC_KR     ||
+    /**
+     * Lazily loaded native WEB ordinal rows (`1..=31115`).
+     */                                                                                                              // | || [O.4] SC_DWR    ||
     web_rows: OnceLock<Result<Vec<OrdinalRow>, String>>,                                                             // | || [O.4] SC_WR     ||
+    /**
+     * Lazily loaded canonical WEB ordinal rows excluding the 13 barred variants.
+     */                                                                                                              // | || [O.4] SC_DCW    ||
     canon_web_rows: OnceLock<Result<Vec<OrdinalRow>, String>>,                                                       // | || [O.4] SC_CW     ||
+    /**
+     * Lazily loaded Track 3 `web-variant-index.csv` sentinel table.
+     */                                                                                                              // | || [O.4] SC_DVR    ||
     variants: OnceLock<Vec<VariantVerse>>,                                                                           // | || [O.4] SC_VR     ||
+    /**
+     * Mtime-guarded cache of normalized pure 7-bit ASCII verse files.
+     */                                                                                                              // | || [O.4] SC_DVT    ||
     verse_texts: Mutex<VerseTextCache>,                                                                              // | || [O.4] SC_VT     ||
 }                                                                                                                    // | || [O.4] SC_END    ||
 static SCRIPTURE_STORE_CACHE: OnceLock<Mutex<StoreCacheMap>> = OnceLock::new();                                      // | || [O.4] SC_STAT   ||
 // || | ---[ O.4.2: StoreStatus, 20B Flight Card & 16B Proof Sheet PODs ([STD]) ]-------------------------------------- | || [O.4.2] PODS    ||
 // || | - - [ Group O.4.2.a: StoreStatus, 20B StoreFlightCard & 16B StoreProofSheet ] - - - - - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
-/** Quad-state T4 outcome for Rung-5D `scripture::store` validation (`+1/0/-1/-2`). */                               // | || [O.4] DOC_SS    ||
+/**
+ * Quad-state T4 outcome for Rung-5D `scripture::store` validation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: Citation syntax, canon bounds, and witness distinctness verified.
+ * - `Await (0)`: Optional store probe resting cleanly at standby.
+ * - `Rollback (-1)`: Malformed citation, out-of-canon chapter, or same-verse clash.
+ * - `Halt (-2)`: Static caliper or store self-audit tripwire failed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Monotone T4 ordering (`-2 < -1 < 0 < +1`) for Proof Sheet aggregation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401..0405 | Tryte5 248/249/251]`: Mapped to `Rollback`.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt]`: Mapped to `Halt`.
+ */                                                                                                                  // | || [O.4] DOC_SS    ||
 #[repr(i8)]                                                                                                          // | || [O.4] SS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] SS_DRV    ||
 pub enum StoreStatus {                                                                                               // | || [O.4] SS_DEF    ||
-    /** Citation syntax, canon bounds, and witness distinctness verified (`+1:PROCEED`). */                          // | || [O.4] SS_D1     ||
+    /**
+     * Citation syntax, canon bounds, and witness distinctness verified (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] SS_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Optional store probe resting cleanly at standby (`0:AWAIT`). */                                              // | || [O.4] SS_D2     ||
+    /**
+     * Optional store probe resting cleanly at standby (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] SS_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Malformed citation, out-of-canon chapter, or same-verse clash (`-1:ROLLBACK`). */                            // | || [O.4] SS_D3     ||
+    /**
+     * Malformed citation, out-of-canon chapter, or same-verse clash (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] SS_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Static caliper or store self-audit tripwire failed (`NULL:HALT`). */                                         // | || [O.4] SS_D4     ||
+    /**
+     * Static caliper or store self-audit tripwire failed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] SS_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] SS_END    ||
-/** Fixed 20-byte `#[repr(C)]` zero-padding Store Flight Card POD emitted in Block 5 `C.1`. */                       // | || [O.4] DOC_FC    ||
+/**
+ * Fixed 20-byte `#[repr(C)]` zero-padding Store Flight Card POD emitted in Block 5 `[C.1]`.
+ *
+ * # Fields
+ * - `rev`: Interface revision pin (`STORE_INTERFACE_REV == 5`).
+ * - `baton_mask`: Earned Rung-5D baton bit (`0x08`, else `0`).
+ * - `kjv_count`: Canonical KJV verse span (`31,102`).
+ * - `dar_code`: Zero when clean, else DAR subcode (`401..=406`).
+ * - `book_count`, `sentinel_count`, `max_radius`: Store ceilings (`66`, `13`, `25`).
+ * - `tryte5_trunk`: Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+ * - `macro_cpi`, `micro_si`: Macro CPI- and Micro -SI rails.
+ * - `reserved0`, `reserved`: Explicit zero padding bytes locking `20`-byte size.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes (`4 + 4 + 2 + 2 + 8 * 1`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `reserved0 == 0` and `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401..0406 | Tryte5 243/248/249/251]`: Encoded in `dar_code` and `tryte5_trunk`.
+ */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct StoreFlightCard {                                                                                         // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`STORE_INTERFACE_REV == 5`). */                                                      // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`STORE_INTERFACE_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-5D baton bit (`STORE_BATON_BIT = 0x08`, else `0`). */                                            // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-5D baton bit (`STORE_BATON_BIT = 0x08`, else `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Canonical KJV verse span (`KJV_CANON_COUNT as u16 == 31102`). */                                             // | || [O.4] FC_F3     ||
+    /**
+     * Canonical KJV verse span (`KJV_CANON_COUNT as u16 == 31102`).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub kjv_count: u16,                                                                                              // | || [POD] KJV       ||
-    /** Zero when clean, else DAR subcode (`401..=406`). */                                                          // | || [O.4] FC_F4     ||
+    /**
+     * Zero when clean, else DAR subcode (`401..=406`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR       ||
-    /** Canonical book count (`66`). */                                                                              // | || [O.4] FC_F5     ||
+    /**
+     * Canonical book count (`66`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub book_count: u8,                                                                                              // | || [POD] BOOKS     ||
-    /** Track 0 barred WEB variant sentinel count (`13`). */                                                         // | || [O.4] FC_F6     ||
+    /**
+     * Track 0 barred WEB variant sentinel count (`13`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub sentinel_count: u8,                                                                                          // | || [POD] SNT       ||
-    /** Maximum passage context window radius (`25`). */                                                             // | || [O.4] FC_F7     ||
+    /**
+     * Maximum passage context window radius (`25`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub max_radius: u8,                                                                                              // | || [POD] RAD       ||
-    /** Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`). */                                                 // | || [O.4] FC_F8     ||
+    /**
+     * Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_F9     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_F10    ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Explicit zero alignment pad `0` locking exact 20-byte ABI size. */                                           // | || [O.4] FC_F11    ||
+    /**
+     * Explicit zero alignment pad `0` locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F11    ||
     pub reserved0: u8,                                                                                               // | || [POD] PAD0      ||
-    /** Explicit zero alignment pad `1` locking exact 20-byte ABI size. */                                           // | || [O.4] FC_F12    ||
+    /**
+     * Explicit zero alignment pad `1` locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F12    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
-/** Fixed 16-byte `#[repr(C)]` zero-padding Store Proof Sheet POD synthesized in Block 4 `A.5`. */                   // | || [O.4] DOC_PS    ||
+/**
+ * Fixed 16-byte `#[repr(C)]` zero-padding Store Proof Sheet POD synthesized in Block 4 `[A.5]`.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5D baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero when clean, else DAR subcode (`401..=406`).
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any failure.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401..0406 | Tryte5 243/248/249/251]`: Encoded in `escalation_code` on fault.
+ */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct StoreProofSheet {                                                                                         // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5D baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5D baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`401..=406`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`401..=406`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seals verdict (`+1` or `-2`). */                                        // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers and downward seals verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 store & Tryte5 sentinel self-audit verdict (`+1` or `-2`). */                                      // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 store and Tryte5 sentinel self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live witness/citation probe verdict (`+1`, `0`, `-1`, or `-2`). */                                 // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live witness/citation probe verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -398,7 +731,24 @@ pub struct StoreProofSheet {                                                    
 // || | ---[ B.1.1: Sentinels, Path Discovery, Text Cleaning & Citation Parsers ([MIN/REQ]) ]-------------------------- | || [B.1.1] SNT_FNS ||
 // || | - - [ Group B.1.1.a: `LoadedWitness`, Tryte5 Sentinels, Discovery & Normalization ] - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 impl LoadedWitness {                                                                                                 // | || [B.1] IMPL_LW   ||
-    /** Resolves direct `.txt` verse file path(s) under `scripture_root/<translation>/`. */                          // | || [B.1] DOC_TP    ||
+    /**
+     * Resolves direct `.txt` verse file path(s) under `scripture_root/<translation>/`.
+     *
+     * # Arguments
+     * - `self`: `LoadedWitness` carrying a single or `+`-joined chord `reference`.
+     * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+     * - `translation`: Translation plane folder (`"KJV"` or `"WEB"`).
+     *
+     * # Returns
+     * - `Vec<PathBuf>` containing one resolved `Verse_<V>.txt` path per parseable chord member.
+     *
+     * # Panics & Invariants
+     * - Never panics; skips malformed segments without mutating `self`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unparseable refs skipped.
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Resolved paths checked on read.
+     */                                                                                                              // | || [B.1] DOC_TP    ||
     #[must_use]                                                                                                      // | || [B.1] MU_TP     ||
     pub fn txt_paths(&self, scripture_root: &Path, translation: &str) -> Vec<PathBuf> {                              // | || [B.1] FN_TP     ||
         let mut out = Vec::new();                                                                                    // | || [B.1] TP_OUT    ||
@@ -410,14 +760,40 @@ impl LoadedWitness {                                                            
         out                                                                                                        // ==| || [B.1] TP_RET    ||
     }                                                                                                                // | || [B.1] FN_TPE    ||
 }                                                                                                                    // | || [B.1] IMPL_LWE  ||
-/** Returns `true` when `book_num` lies inside the canonical `1..=66` Bible book index. */                           // | || [B.1] DOC_CBN   ||
+/**
+ * Returns `true` when `book_num` lies inside the canonical `1..=66` Bible book index.
+ *
+ * # Arguments
+ * - `book_num`: 1-based canonical book ordinal to check.
+ *
+ * # Returns
+ * - `true` iff `1 <= book_num <= CANONICAL_BOOK_COUNT` (`66`).
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-canon book bounds.
+ */                                                                                                                  // | || [B.1] DOC_CBN   ||
 #[must_use]                                                                                                          // | || [B.1] MU_CBN    ||
 pub const fn is_canonical_book_number(book_num: usize) -> bool {                                                     // | || [B.1] FN_CBN    ||
     book_num >= 1 && book_num <= CANONICAL_BOOK_COUNT                                                              // ==| || [B.1] CBN_RET   ||
 }                                                                                                                    // | || [B.1] FN_CBNE   ||
 /**
  * Maps a Tryte5 out-of-band sentinel byte (`243..=255`) to Track 0 `sentinels.toml` semantics,
- * deriving `symbol`, `t4_state`, and `recoverable` directly from Rung-1 [`Tryte5Trunk`].
+ * deriving `symbol`, `t4_state`, and `recoverable` directly from Rung-1 `Tryte5Trunk`.
+ *
+ * # Arguments
+ * - `trite`: Raw Tryte5 sentinel byte expected in `243..=255`.
+ *
+ * # Returns
+ * - `Some(PrelockSentinelSignal)` for `243..=255`, or `None` for normal cube slots `0..243`.
+ *
+ * # Panics & Invariants
+ * - Never panics; table indices align 1:1 with `BARRED_VARIANT_REFS` (`13` sentinels).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Sentinel parity checked in Block 4.
  */                                                                                                                  // | || [B.1] DOC_PS    ||
 #[must_use]                                                                                                          // | || [B.1] MU_PS     ||
 pub fn prelock_sentinel_for_trite(trite: u8) -> Option<PrelockSentinelSignal> {                                      // | || [B.1] FN_PS     ||
@@ -451,8 +827,20 @@ pub fn prelock_sentinel_for_trite(trite: u8) -> Option<PrelockSentinelSignal> { 
     })                                                                                                             // ==| || [B.1] PS_RET    ||
 }                                                                                                                    // | || [B.1] FN_PSE    ||
 /**
- * Returns [`PrelockSentinelSignal`] when `citation` (or any chord member) matches one of the
+ * Returns `PrelockSentinelSignal` when `citation` (or any chord member) matches one of the
  * 13 barred `243..=255` WEB invariant references.
+ *
+ * # Arguments
+ * - `citation`: Single or `+`-joined Scripture reference string to inspect.
+ *
+ * # Returns
+ * - `Some(PrelockSentinelSignal)` when a barred Tryte5 sentinel verse is cited, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; normalizes citations case-insensitively before subset matching.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Guards Split 3 barred slots.
  */                                                                                                                  // | || [B.1] DOC_BV    ||
 #[must_use]                                                                                                          // | || [B.1] MU_BV     ||
 pub fn barred_variant_signal_for_ref(citation: &str) -> Option<PrelockSentinelSignal> {                              // | || [B.1] FN_BV     ||
@@ -465,7 +853,21 @@ pub fn barred_variant_signal_for_ref(citation: &str) -> Option<PrelockSentinelSi
     }                                                                                                                // | || [B.1] BV_LE     ||
     None                                                                                                           // ==| || [B.1] BV_RET    ||
 }                                                                                                                    // | || [B.1] FN_BVE    ||
-/** Discovers the offline Track 3 (or legacy Track 4) Scripture store on disk. */                                    // | || [B.1] DOC_DR    ||
+/**
+ * Discovers the offline Track 3 (or legacy Track 4) Scripture store on disk.
+ *
+ * # Arguments
+ * - None (reads `OMNICODE_SCRIPTURE_DIR`, `current_dir()`, and `CARGO_MANIFEST_DIR` ancestors).
+ *
+ * # Returns
+ * - `Some(PathBuf)` pointing to a directory containing both `KJV/` and `WEB/`, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly read-only ancestor walk with zero network calls.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `None` when Track 3 store absent.
+ */                                                                                                                  // | || [B.1] DOC_DR    ||
 #[must_use]                                                                                                          // | || [B.1] MU_DR     ||
 pub fn discover_scripture_root() -> Option<PathBuf> {                                                                // | || [B.1] FN_DR     ||
     if let Ok(explicit) = env::var("OMNICODE_SCRIPTURE_DIR") {                                                       // | || [B.1] DR_ENV    ||
@@ -488,7 +890,21 @@ pub fn discover_scripture_root() -> Option<PathBuf> {                           
     }                                                                                                                // | || [B.1] DR_L1E    ||
     None                                                                                                           // ==| || [B.1] DR_RET    ||
 }                                                                                                                    // | || [B.1] FN_DRE    ||
-/** Discovers default Track 7 ledger path `validator/ledger/scripture_hash_ledger.toml`. */                          // | || [B.1] DOC_DL    ||
+/**
+ * Discovers default Track 7 ledger path `validator/ledger/scripture_hash_ledger.toml`.
+ *
+ * # Arguments
+ * - None (walks ancestors of `current_dir()` and `CARGO_MANIFEST_DIR`).
+ *
+ * # Returns
+ * - `Some(PathBuf)` when the active ledger file is found on disk, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly read-only filesystem probe.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `None` when ledger path missing.
+ */                                                                                                                  // | || [B.1] DOC_DL    ||
 #[must_use]                                                                                                          // | || [B.1] MU_DL     ||
 pub fn discover_default_ledger_path() -> Option<PathBuf> {                                                           // | || [B.1] FN_DL     ||
     let rel = "validator/ledger/scripture_hash_ledger.toml";                                                         // | || [B.1] DL_RL     ||
@@ -509,7 +925,21 @@ pub fn discover_default_ledger_path() -> Option<PathBuf> {                      
     }                                                                                                                // | || [B.1] DL_L1E    ||
     None                                                                                                           // ==| || [B.1] DL_RET    ||
 }                                                                                                                    // | || [B.1] FN_DLE    ||
-/** Strips BOM, CR/LF, `{...}` WEB notes, smart quotes & multi-spaces into pure 7-bit ASCII. */                      // | || [B.1] DOC_NV    ||
+/**
+ * Strips BOM, CR/LF, `{...}` WEB notes, smart quotes, and multi-spaces into pure 7-bit ASCII.
+ *
+ * # Arguments
+ * - `raw`: Raw verse text read from Track 3 `.txt` files or parallel CSV rows.
+ *
+ * # Returns
+ * - Trimmed single-spaced 7-bit ASCII `String` suitable for deterministic ALGO-02 hashing.
+ *
+ * # Panics & Invariants
+ * - Never panics; nested `{...}` footnotes saturate cleanly at depth `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Normalization verified in Block 4.
+ */                                                                                                                  // | || [B.1] DOC_NV    ||
 #[must_use]                                                                                                          // | || [B.1] MU_NV     ||
 pub fn normalize_verse_text(raw: &str) -> String {                                                                   // | || [B.1] FN_NV     ||
     let cleaned = raw                                                                                                // | || [B.1] NV_CL0    ||
@@ -551,8 +981,20 @@ pub fn normalize_verse_text(raw: &str) -> String {                              
 /**
  * Parses one citation (`"Proverbs 22:28"`, `"1 Thessalonians 5:21"`) into `(book, chapter, verse)`.
  *
+ * # Arguments
+ * - `citation`: Single Scripture reference string formatted as `<Book> <Chapter>:<Verse>`.
+ *
+ * # Returns
+ * - `Ok((canonical_book, chapter, verse))` on valid syntax, or `Err(String)` on parse errors.
+ *
  * # Errors
- * Returns a descriptive error on malformed `Book C:V` syntax (`[E-SEAL-0401]`).
+ * - Missing space, `:`, or non-numeric chapter/verse (`[E-SEAL-0401 | Tryte5 251/0xFB]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; canonicalizes known books via `canon::lookup_canonical_book`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed citation syntax.
  */                                                                                                                  // | || [B.1] DOC_PC    ||
 pub fn parse_single_citation(citation: &str) -> Result<(String, usize, usize), String> {                             // | || [B.1] FN_PC     ||
     let trimmed = citation.trim();                                                                                   // | || [B.1] PC_TR     ||
@@ -576,9 +1018,22 @@ pub fn parse_single_citation(citation: &str) -> Result<(String, usize, usize), S
 /**
  * Parses and validates a single citation against the 66-book Protestant Canon (`canon.rs`).
  *
+ * # Arguments
+ * - `citation`: Single Scripture reference string (`"Book C:V"`).
+ *
+ * # Returns
+ * - `Ok((CanonicalBookSpec, chapter, verse))` when both syntax and canonical bounds hold.
+ *
  * # Errors
- * - `DIAG_SEAL_STORE_BAD_REF` (`[E-SEAL-0401]`): malformed `Book C:V` string.
- * - `DIAG_SEAL_STORE_OUT_OF_CANON` (`[E-SEAL-0405]`): unknown book, bad chapter, or verse 0.
+ * - `DIAG_SEAL_STORE_BAD_REF` (`[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc]`): bad syntax.
+ * - `DIAG_SEAL_STORE_OUT_OF_CANON` (`[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds]`): out of canon.
+ *
+ * # Panics & Invariants
+ * - Never panics; dogfoods Rung-5B `validate_canonical_citation` before disk access.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed `Book C:V`.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Unknown book/chapter/verse 0.
  */                                                                                                                  // | || [B.1] DOC_VSC   ||
 pub fn validate_store_citation(                                                                                      // | || [B.1] FN_VSC0   ||
     citation: &str,                                                                                                  // | || [B.1] FN_VSC1   ||
@@ -588,7 +1043,21 @@ pub fn validate_store_citation(                                                 
         .map_err(|_| DIAG_SEAL_STORE_OUT_OF_CANON)?;                                                                 // | || [B.1] VSC_CN    ||
     Ok((spec, chap, verse))                                                                                        // ==| || [B.1] VSC_RET   ||
 }                                                                                                                    // | || [B.1] FN_VSCE   ||
-/** Canonicalizes book names via Rung-5B `lookup_canonical_book`, preserving unknown text safely. */                 // | || [B.1] DOC_CB    ||
+/**
+ * Canonicalizes book names via Rung-5B `lookup_canonical_book`, preserving unknown text safely.
+ *
+ * # Arguments
+ * - `raw`: Raw book name, Track 3 underscore directory slug, or abbreviation.
+ *
+ * # Returns
+ * - Canonical display book name (`"Psalms"`, `"Song of Solomon"`, etc.) or normalized fallback.
+ *
+ * # Panics & Invariants
+ * - Never panics; maps legacy `"Psalm"` to `"Psalms"` even if fallback path runs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Aligns store keys with canon.
+ */                                                                                                                  // | || [B.1] DOC_CB    ||
 pub(super) fn canonicalize_book_name(raw: &str) -> String {                                                          // | || [B.1] FN_CB     ||
     if let Some(spec) = lookup_canonical_book(raw) {                                                                 // | || [B.1] CB_HIT    ||
         return spec.name.to_string();                                                                                // | || [B.1] CB_OK     ||
@@ -596,19 +1065,68 @@ pub(super) fn canonicalize_book_name(raw: &str) -> String {                     
     let norm = raw.trim().replace('_', " ");                                                                         // | || [B.1] CB_NM     ||
     if norm == "Psalm" { "Psalms".to_string() } else { norm }                                                      // ==| || [B.1] CB_RET    ||
 }                                                                                                                    // | || [B.1] FN_CBE    ||
-/** Generates Track 3 directory candidates (`Psalms` + legacy `Psalm`) for a canonical book name. */                 // | || [B.1] DOC_BD    ||
+/**
+ * Generates Track 3 directory candidates (`Psalms` + legacy `Psalm`) for a canonical book name.
+ *
+ * # Arguments
+ * - `canonical_book`: Canonical space-separated book name (for example `"Song of Solomon"`).
+ *
+ * # Returns
+ * - `Vec<String>` of underscore-encoded directory slugs to probe in priority order.
+ *
+ * # Panics & Invariants
+ * - Never panics; always returns at least one directory candidate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Guides disk path resolution.
+ */                                                                                                                  // | || [B.1] DOC_BD    ||
 fn book_to_dir_candidates(canonical_book: &str) -> Vec<String> {                                                     // | || [B.1] FN_BD     ||
     let mut out = vec![canonical_book.replace(' ', "_")];                                                            // | || [B.1] BD_OUT    ||
     if canonical_book == "Psalms" { out.push("Psalm".to_string()); }                                                 // | || [B.1] BD_PS     ||
     out                                                                                                            // ==| || [B.1] BD_RET    ||
 }                                                                                                                    // | || [B.1] FN_BDE    ||
-/** Returns canonical relative path (`<translation>/<Book_Dir>/Chapter_<C>/Verse_<V>.txt`). */                       // | || [B.1] DOC_VR    ||
+/**
+ * Returns canonical relative path (`<translation>/<Book_Dir>/Chapter_<C>/Verse_<V>.txt`).
+ *
+ * # Arguments
+ * - `translation`: Translation plane folder (`"KJV"` or `"WEB"`).
+ * - `book`: Book name or alias canonicalized via `canonicalize_book_name`.
+ * - `chap`: 1-based canonical chapter number.
+ * - `verse`: 1-based canonical verse number.
+ *
+ * # Returns
+ * - Slash-normalized relative Track 3 verse `.txt` path `String`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure string formatting with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Identifies Track 3 verse file.
+ */                                                                                                                  // | || [B.1] DOC_VR    ||
 #[must_use]                                                                                                          // | || [B.1] MU_VR     ||
 pub fn verse_txt_rel_path(translation: &str, book: &str, chap: usize, verse: usize) -> String {                      // | || [B.1] FN_VR     ||
     let dir_name = canonicalize_book_name(book).replace(' ', "_");                                                   // | || [B.1] VR_DN     ||
     format!("{translation}/{dir_name}/Chapter_{chap}/Verse_{verse}.txt")                                           // ==| || [B.1] VR_RET    ||
 }                                                                                                                    // | || [B.1] FN_VRE    ||
-/** Resolves direct `.txt` file path under `scripture_root`, preferring an existing disk match. */                   // | || [B.1] DOC_RP    ||
+/**
+ * Resolves direct `.txt` file path under `scripture_root`, preferring an existing disk match.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Translation plane folder (`"KJV"` or `"WEB"`).
+ * - `book`: Book name, directory slug, or alias.
+ * - `chap`: 1-based canonical chapter number.
+ * - `verse`: 1-based canonical verse number.
+ *
+ * # Returns
+ * - `PathBuf` of the first existing candidate on disk, or the primary canonical path fallback.
+ *
+ * # Panics & Invariants
+ * - Never panics; `book_to_dir_candidates` always yields at least one element.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing file fails on later read.
+ */                                                                                                                  // | || [B.1] DOC_RP    ||
 #[must_use]                                                                                                          // | || [B.1] MU_RP     ||
 pub fn resolve_verse_txt_path(                                                                                       // | || [B.1] FN_RP1    ||
     scripture_root: &Path,                                                                                           // | || [B.1] FN_RP2    ||
@@ -632,7 +1150,22 @@ pub fn resolve_verse_txt_path(                                                  
         .join(format!("Chapter_{chap}"))                                                                             // | || [B.1] RP_R2     ||
         .join(format!("Verse_{verse}.txt"))                                                                        // ==| || [B.1] RP_RET    ||
 }                                                                                                                    // | || [B.1] FN_RPE    ||
-/** Reads packed `(low, high)` coords for 1-based `ordinal` from `parallel-ordinal-index.bin`. */                    // | || [B.1] DOC_VB    ||
+/**
+ * Reads packed `(low, high)` coords for 1-based `ordinal` from `parallel-ordinal-index.bin`.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture containing `indexes/parallel/`.
+ * - `ordinal`: 1-based sequential verse ordinal (`>= 1`).
+ *
+ * # Returns
+ * - `Some((low, high))` when the `VX01`/`VX02` binary index exists and contains `ordinal`.
+ *
+ * # Panics & Invariants
+ * - Never panics; verifies magic header (`VX01`/`VX02`) and explicit byte bounds before indexing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing/truncated bin -> `None`.
+ */                                                                                                                  // | || [B.1] DOC_VB    ||
 #[must_use]                                                                                                          // | || [B.1] MU_VB     ||
 pub fn verify_ordinal_bin_entry(scripture_root: &Path, ordinal: usize) -> Option<(u8, u8)> {                         // | || [B.1] FN_VB     ||
     if ordinal == 0 { return None; }                                                                                 // | || [B.1] VB_Z      ||
@@ -651,9 +1184,39 @@ pub fn verify_ordinal_bin_entry(scripture_root: &Path, ordinal: usize) -> Option
 // || | DOC: HOW  - Keyed by `(len, mtime)` across the 4 Track 3 CSV index files so disk updates invalidate cleanly.    | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Process Store Cache, CSV Parsers & Witness Loaders ([MIN/REQ]) ]----------------------------------- | || [B.2.1] CAC_FNS ||
 // || | - - [ Group B.2.1.a: `ScriptureStoreCache`, Native/Canon Tables, Distinct Guard & 3rd-Key Loader ] - - - - - -  | || [GRP] B.2.1.a   ||
+/**
+ * Captures `(file_len, modified_time)` cache invalidation stamp for one Track 3 index file.
+ *
+ * # Arguments
+ * - `path`: Path to a Track 3 CSV index or verse file.
+ *
+ * # Returns
+ * - `(len, Option<SystemTime>)` from `fs::metadata`, or `(0, None)` if unreadable.
+ *
+ * # Panics & Invariants
+ * - Never panics; degrades cleanly to `(0, None)` on missing files.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Tracks disk index availability.
+ */                                                                                                                  // | || [B.2] DOC_FS    ||
 fn file_stamp(path: &Path) -> StoreStamp {                                                                           // | || [B.2] FN_FS     ||
     match fs::metadata(path) { Ok(m) => (m.len(), m.modified().ok()), Err(_) => (0, None) }                          // | || [B.2] FS_RET    ||
 }                                                                                                                    // | || [B.2] FN_FSE    ||
+/**
+ * Builds the 4-file cache invalidation signature across KJV, WEB, variant, and parallel CSVs.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ *
+ * # Returns
+ * - `StoreCacheSig` tuple of four `StoreStamp` entries detecting any on-disk index edit.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure metadata read across the four Track 3 index paths.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Detects index updates cleanly.
+ */                                                                                                                  // | || [B.2] DOC_SG    ||
 fn store_cache_sig(scripture_root: &Path) -> StoreCacheSig {                                                         // | || [B.2] FN_SG     ||
     let idx = scripture_root.join("indexes");                                                                        // | || [B.2] SG_IX     ||
     let kjv = file_stamp(&idx.join("kjv/ordinal/kjv-ordinal-index.csv"));                                            // | || [B.2] SG_K      ||
@@ -662,6 +1225,21 @@ fn store_cache_sig(scripture_root: &Path) -> StoreCacheSig {                    
     let par = file_stamp(&idx.join("parallel/ordinal/parallel-ordinal-index.csv"));                                  // | || [B.2] SG_P      ||
     (kjv, web, var, par)                                                                                             // | || [B.2] SG_RET    ||
 }                                                                                                                    // | || [B.2] FN_SGE    ||
+/**
+ * Allocates an empty lazily-populated `ScriptureStoreCache` bound to `scripture_root`.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ *
+ * # Returns
+ * - `Arc<ScriptureStoreCache>` with empty `OnceLock` cells and verse text cache.
+ *
+ * # Panics & Invariants
+ * - Never panics; performs zero disk I/O until individual lookup tables are requested.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Defer I/O errors to first load.
+ */                                                                                                                  // | || [B.2] DOC_NC    ||
 fn new_store_cache(scripture_root: &Path) -> Arc<ScriptureStoreCache> {                                              // | || [B.2] FN_NC     ||
     Arc::new(ScriptureStoreCache {                                                                                   // | || [B.2] NC_LIT    ||
         root: scripture_root.to_path_buf(),                                                                          // | || [B.2] NC_0      ||
@@ -674,7 +1252,21 @@ fn new_store_cache(scripture_root: &Path) -> Arc<ScriptureStoreCache> {         
         verse_texts: Mutex::new(BTreeMap::new()),                                                                    // | || [B.2] NC_7      ||
     })                                                                                                               // | || [B.2] NC_END    ||
 }                                                                                                                    // | || [B.2] FN_NCE    ||
-/** Returns the mtime-validated process-wide [`ScriptureStoreCache`] for `scripture_root`. */                        // | || [B.2] DOC_GC    ||
+/**
+ * Returns the mtime-validated process-wide `ScriptureStoreCache` for `scripture_root`.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ *
+ * # Returns
+ * - `Arc<ScriptureStoreCache>` reused while all 4 CSV stamps match, else freshly constructed.
+ *
+ * # Panics & Invariants
+ * - Never panics; falls back to an uncached instance if the global mutex is poisoned.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Invalidates on index mutations.
+ */                                                                                                                  // | || [B.2] DOC_GC    ||
 pub(super) fn get_scripture_store_cache(scripture_root: &Path) -> Arc<ScriptureStoreCache> {                         // | || [B.2] FN_GC     ||
     let sig = store_cache_sig(scripture_root);                                                                       // | || [B.2] GC_SG     ||
     let lock = SCRIPTURE_STORE_CACHE.get_or_init(|| Mutex::new(BTreeMap::new()));                                    // | || [B.2] GC_LK     ||
@@ -689,36 +1281,148 @@ pub(super) fn get_scripture_store_cache(scripture_root: &Path) -> Arc<ScriptureS
     new_store_cache(scripture_root)                                                                                // ==| || [B.2] GC_FL     ||
 }                                                                                                                    // | || [B.2] FN_GCE    ||
 impl ScriptureStoreCache {                                                                                           // | || [B.2] IMPL_SC   ||
+    /**
+     * Returns lazily cached `(Book, Chapter, Verse) -> KJV ordinal` lookup table.
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     *
+     * # Returns
+     * - `Ok(&BTreeMap<OrdinalKey, usize>)` on successful CSV load, or `Err(String)`.
+     *
+     * # Errors
+     * - Unreadable KJV or parallel CSV index (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; parses the KJV index at most once per cache generation.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing KJV CSV index.
+     */                                                                                                              // | || [B.2] DOC_KL    ||
     pub(super) fn kjv_lookup(&self) -> Result<&BTreeMap<OrdinalKey, usize>, String> {                                // | || [B.2] SC_KL     ||
         self.kjv_lookup                                                                                              // | || [B.2] SC_KL0    ||
             .get_or_init(|| parse_light_ordinal_lookup(&self.root, "KJV"))                                           // | || [B.2] SC_KL1    ||
             .as_ref()                                                                                                // | || [B.2] SC_KL2    ||
             .map_err(Clone::clone)                                                                                   // | || [B.2] SC_KLB    ||
     }                                                                                                                // | || [B.2] SC_KLE    ||
+    /**
+     * Returns lazily cached `(Book, Chapter, Verse) -> WEB ordinal` lookup table.
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     *
+     * # Returns
+     * - `Ok(&BTreeMap<OrdinalKey, usize>)` on successful CSV load, or `Err(String)`.
+     *
+     * # Errors
+     * - Unreadable WEB or parallel CSV index (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; parses the WEB index at most once per cache generation.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing WEB CSV index.
+     */                                                                                                              // | || [B.2] DOC_WL    ||
     pub(super) fn web_lookup(&self) -> Result<&BTreeMap<OrdinalKey, usize>, String> {                                // | || [B.2] SC_WL     ||
         self.web_lookup                                                                                              // | || [B.2] SC_WL0    ||
             .get_or_init(|| parse_light_ordinal_lookup(&self.root, "WEB"))                                           // | || [B.2] SC_WL1    ||
             .as_ref()                                                                                                // | || [B.2] SC_WL2    ||
             .map_err(Clone::clone)                                                                                   // | || [B.2] SC_WLB    ||
     }                                                                                                                // | || [B.2] SC_WLE    ||
+    /**
+     * Dispatches to `web_lookup` for `"WEB"` (case-insensitive) or `kjv_lookup` otherwise.
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     * - `plane`: Translation plane selector (`"WEB"` or `"KJV"`).
+     *
+     * # Returns
+     * - `Ok(&BTreeMap<OrdinalKey, usize>)` for the selected plane, or `Err(String)`.
+     *
+     * # Errors
+     * - Propagates CSV load errors (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; defaults non-`"WEB"` selectors safely to KJV lookup.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing ordinal index.
+     */                                                                                                              // | || [B.2] DOC_LF    ||
     pub(super) fn lookup_for(&self, plane: &str) -> Result<&BTreeMap<OrdinalKey, usize>, String> {                   // | || [B.2] SC_LF     ||
         match plane.trim().to_ascii_uppercase().as_str() {                                                           // | || [B.2] SC_LF0    ||
             "WEB" => self.web_lookup(),                                                                              // | || [B.2] SC_LF1    ||
             _ => self.kjv_lookup(),                                                                                  // | || [B.2] SC_LF2    ||
         }                                                                                                            // | || [B.2] SC_LFB    ||
     }                                                                                                                // | || [B.2] SC_LFE    ||
+    /**
+     * Returns lazily cached native sequential KJV ordinal rows (`31,102` entries).
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     *
+     * # Returns
+     * - `Ok(&[OrdinalRow])` sequential KJV rows, or `Err(String)` if CSV is unreadable.
+     *
+     * # Errors
+     * - Missing or unreadable KJV ordinal CSV (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; backed by `OnceLock` with zero redundant re-parses.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Unreadable KJV CSV.
+     */                                                                                                              // | || [B.2] DOC_KR    ||
     pub(super) fn kjv_rows(&self) -> Result<&[OrdinalRow], String> {                                                 // | || [B.2] SC_KR     ||
         self.kjv_rows                                                                                                // | || [B.2] SC_KR0    ||
             .get_or_init(|| parse_native_ordinal_table(&self.root, "KJV"))                                           // | || [B.2] SC_KR1    ||
             .as_deref()                                                                                              // | || [B.2] SC_KR2    ||
             .map_err(Clone::clone)                                                                                   // | || [B.2] SC_KRB    ||
     }                                                                                                                // | || [B.2] SC_KRE    ||
+    /**
+     * Returns lazily cached native sequential WEB ordinal rows (`31,115` entries).
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     *
+     * # Returns
+     * - `Ok(&[OrdinalRow])` sequential WEB rows, or `Err(String)` if CSV is unreadable.
+     *
+     * # Errors
+     * - Missing or unreadable WEB ordinal CSV (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; backed by `OnceLock` with zero redundant re-parses.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Unreadable WEB CSV.
+     */                                                                                                              // | || [B.2] DOC_WR    ||
     pub(super) fn web_rows(&self) -> Result<&[OrdinalRow], String> {                                                 // | || [B.2] SC_WR     ||
         self.web_rows                                                                                                // | || [B.2] SC_WR0    ||
             .get_or_init(|| parse_native_ordinal_table(&self.root, "WEB"))                                           // | || [B.2] SC_WR1    ||
             .as_deref()                                                                                              // | || [B.2] SC_WR2    ||
             .map_err(Clone::clone)                                                                                   // | || [B.2] SC_WRB    ||
     }                                                                                                                // | || [B.2] SC_WRE    ||
+    /**
+     * Returns native sequential ordinal rows for `"KJV"` or `"WEB"` (case-insensitive).
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     * - `translation`: Requested native plane (`"KJV"` or `"WEB"`).
+     *
+     * # Returns
+     * - `Ok(&[OrdinalRow])` for `"KJV"` or `"WEB"`, or `Err(String)` on unsupported planes.
+     *
+     * # Errors
+     * - Unsupported plane label (`[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc]`).
+     * - Missing or unreadable CSV (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; validates plane label strictly before delegating.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unsupported plane.
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing ordinal CSV.
+     */                                                                                                              // | || [B.2] DOC_NR    ||
     pub(super) fn native_rows(&self, translation: &str) -> Result<&[OrdinalRow], String> {                           // | || [B.2] SC_NR     ||
         match translation.trim().to_ascii_uppercase().as_str() {                                                     // | || [B.2] SC_NRM    ||
             "KJV" => self.kjv_rows(),                                                                                // | || [B.2] SC_NRK    ||
@@ -726,6 +1430,24 @@ impl ScriptureStoreCache {                                                      
             other => Err(format!("Unsupported native plane '{other}' (expected KJV or WEB)")),                       // | || [B.2] SC_NRE    ||
         }                                                                                                            // | || [B.2] SC_NRME   ||
     }                                                                                                                // | || [B.2] SC_NREND  ||
+    /**
+     * Returns cached `31,102`-verse canonical WEB rows excluding the 13 barred `243..=255` slots.
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     *
+     * # Returns
+     * - `Ok(&[OrdinalRow])` filtered canonical WEB table, or `Err(String)` on CSV failure.
+     *
+     * # Errors
+     * - Unreadable WEB ordinal CSV (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; excludes every verse present in `self.variants()`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing WEB ordinal CSV.
+     */                                                                                                              // | || [B.2] DOC_CWR   ||
     pub(super) fn canon_web_rows(&self) -> Result<&[OrdinalRow], String> {                                           // | || [B.2] SC_CW     ||
         self.canon_web_rows                                                                                          // | || [B.2] SC_CW0    ||
             .get_or_init(|| {                                                                                        // | || [B.2] SC_CW1    ||
@@ -743,9 +1465,43 @@ impl ScriptureStoreCache {                                                      
             .as_deref()                                                                                              // | || [B.2] SC_CWD    ||
             .map_err(Clone::clone)                                                                                   // | || [B.2] SC_CWE    ||
     }                                                                                                                // | || [B.2] SC_CWEND  ||
+    /**
+     * Returns cached 13 WEB-only textual variant sentinel records (`243..=255`).
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     *
+     * # Returns
+     * - `&[VariantVerse]` parsed from `web-variant-index.csv` (empty slice if file absent).
+     *
+     * # Panics & Invariants
+     * - Never panics; lazily initialized once per cache generation.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Absent CSV yields empty slice.
+     */                                                                                                              // | || [B.2] DOC_VR    ||
     pub(super) fn variants(&self) -> &[VariantVerse] {                                                               // | || [B.2] SC_VR     ||
         self.variants.get_or_init(|| parse_web_variants(&self.root)).as_slice()                                      // | || [B.2] SC_VRB    ||
     }                                                                                                                // | || [B.2] SC_VRE    ||
+    /**
+     * Reads and normalizes one Track 3 verse `.txt` file with per-file mtime caching.
+     *
+     * # Arguments
+     * - `self`: Shared `ScriptureStoreCache` instance.
+     * - `path`: Direct filesystem path to a `Verse_<V>.txt` file.
+     *
+     * # Returns
+     * - `Ok(String)` normalized 7-bit ASCII verse text, or `Err(std::io::Error)` on I/O error.
+     *
+     * # Errors
+     * - Filesystem metadata or read error (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; degrades gracefully if mutex lock is poisoned without losing disk read.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing or unreadable `.txt`.
+     */                                                                                                              // | || [B.2] DOC_VT    ||
     pub(super) fn read_verse_text(&self, path: &Path) -> Result<String, std::io::Error> {                            // | || [B.2] SC_VT     ||
         let meta = fs::metadata(path)?;                                                                              // | || [B.2] SC_VM     ||
         let stamp = (meta.len(), meta.modified().ok());                                                              // | || [B.2] SC_VS     ||
@@ -763,11 +1519,40 @@ impl ScriptureStoreCache {                                                      
         Ok(norm)                                                                                                   // ==| || [B.2] SC_RET    ||
     }                                                                                                                // | || [B.2] SC_VTEND  ||
 }                                                                                                                    // | || [B.2] IMPL_SCE  ||
-/** Loads the 13 WEB-only textual variants (`243..=255`) from `web-variant-index.csv`. */                            // | || [B.2] DOC_LV    ||
+/**
+ * Loads the 13 WEB-only textual variants (`243..=255`) from `web-variant-index.csv`.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ *
+ * # Returns
+ * - Owned `Vec<VariantVerse>` cloned from the mtime-cached store (empty if CSV missing).
+ *
+ * # Panics & Invariants
+ * - Never panics; relies on process-wide `ScriptureStoreCache`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing CSV yields empty `Vec`.
+ */                                                                                                                  // | || [B.2] DOC_LV    ||
 #[must_use]                                                                                                          // | || [B.2] MU_LV     ||
 pub fn load_web_variants(scripture_root: &Path) -> Vec<VariantVerse> {                                               // | || [B.2] FN_LV     ||
     get_scripture_store_cache(scripture_root).variants().to_vec()                                                  // ==| || [B.2] LV_RET    ||
 }                                                                                                                    // | || [B.2] FN_LVE    ||
+/**
+ * Parses `indexes/web/variant/web-variant-index.csv` into `VariantVerse` records.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ *
+ * # Returns
+ * - `Vec<VariantVerse>` containing all valid rows (empty vector if the CSV cannot be read).
+ *
+ * # Panics & Invariants
+ * - Never panics; skips header or malformed CSV rows gracefully.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing CSV returns empty vector.
+ */                                                                                                                  // | || [B.2] DOC_PV    ||
 fn parse_web_variants(scripture_root: &Path) -> Vec<VariantVerse> {                                                  // | || [B.2] FN_PV     ||
     let var_path = scripture_root                                                                                    // | || [B.2] PV_P0     ||
         .join("indexes").join("web").join("variant").join("web-variant-index.csv");                                  // | || [B.2] PV_P      ||
@@ -788,11 +1573,27 @@ fn parse_web_variants(scripture_root: &Path) -> Vec<VariantVerse> {             
     out                                                                                                            // ==| || [B.2] PV_RET    ||
 }                                                                                                                    // | || [B.2] FN_PVE    ||
 /**
- * Resolves exact verse text + hypercube coordinate for single or `+`-joined chord citation
+ * Resolves exact verse text and hypercube coordinate for single or `+`-joined chord citation
  * (`"KJV"` or `"WEB"`) from `scripture_root` on its native ordinal plane.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Target translation plane (`"KJV"` or `"WEB"`).
+ * - `citation`: Single or `+`-joined chord reference (`"Book C:V"`).
+ *
+ * # Returns
+ * - `Ok(LoadedWitness)` carrying canonical reference, normalized text, and 5D `CubeCoord`.
+ *
  * # Errors
- * Returns a diagnostic error if the citation is invalid (`E-SEAL-0401`) or missing (`E-SEAL-0402`).
+ * - Malformed citation (`[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Missing verse file on disk (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates to `load_witness_with_plane` on the native plane.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed citation.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Verse file missing on disk.
  */                                                                                                                  // | || [B.2] DOC_LW    ||
 pub fn load_witness_from_store(                                                                                      // | || [B.2] FN_LW1    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_LW2    ||
@@ -804,8 +1605,24 @@ pub fn load_witness_from_store(                                                 
 /**
  * Resolves a witness mapping coordinates onto the legacy KJV `31,102` plane for V1 verification.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Translation directory supplying verse text (`"KJV"` or `"WEB"`).
+ * - `citation`: Single or `+`-joined chord reference (`"Book C:V"`).
+ *
+ * # Returns
+ * - `Ok(LoadedWitness)` with verse text from `translation` and V1-compatible KJV coordinates.
+ *
  * # Errors
- * Returns a diagnostic error if the citation is invalid or missing on disk.
+ * - Malformed citation (`[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Missing verse file on disk (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves backward verification for legacy `OMNI-SEAL-V1` files.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed citation.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Verse file missing on disk.
  */                                                                                                                  // | || [B.2] DOC_V1    ||
 pub fn load_witness_v1_compat(                                                                                       // | || [B.2] FN_V1_1   ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_V1_2   ||
@@ -814,6 +1631,29 @@ pub fn load_witness_v1_compat(                                                  
 ) -> Result<LoadedWitness, String> {                                                                                 // | || [B.2] FN_V1_5   ||
     load_witness_with_plane(scripture_root, translation, "KJV", citation)                                          // ==| || [B.2] V1_RET    ||
 }                                                                                                                    // | || [B.2] FN_V1E    ||
+/**
+ * Internal witness loader resolving verse text from `translation` and ordinals from `index_plane`.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Translation folder holding `Verse_<V>.txt` (`"KJV"` or `"WEB"`).
+ * - `index_plane`: Ordinal table plane (`"KJV"` or `"WEB"`) for `CubeCoord` computation.
+ * - `citation`: Single or `+`-joined chord Scripture reference.
+ *
+ * # Returns
+ * - `Ok(LoadedWitness)` with normalized text, canonical ref string, and 5D cube coordinate.
+ *
+ * # Errors
+ * - Empty or malformed citation (`[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Missing verse file in Track 3 store (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; falls back to deterministic SHA-256 pseudo-ordinal if CSV index is absent.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Empty or invalid citation.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Verse missing on disk.
+ */                                                                                                                  // | || [B.2] DOC_WP    ||
 fn load_witness_with_plane(                                                                                          // | || [B.2] FN_WP1    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_WP2    ||
     translation: &str,                                                                                               // | || [B.2] FN_WP3    ||
@@ -867,6 +1707,25 @@ fn load_witness_with_plane(                                                     
     };                                                                                                               // | || [B.2] WP_CE     ||
     Ok(LoadedWitness { reference: canon_refs.join(" + "), text: texts.join(" + "), coord })                        // ==| || [B.2] WP_RET    ||
 }                                                                                                                    // | || [B.2] FN_WPE    ||
+/**
+ * Parses a lightweight `(Book, Chapter, Verse) -> ordinal` map from Track 3 ordinal CSVs.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `plane`: Target ordinal plane (`"WEB"` or `"KJV"`), falling back to parallel CSV.
+ *
+ * # Returns
+ * - `Ok(BTreeMap<OrdinalKey, usize>)` excluding out-of-cube sentinel slots (`low >= 243`).
+ *
+ * # Errors
+ * - Unreadable ordinal CSV file (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; skips header and malformed rows while canonicalizing book keys.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Unreadable CSV index.
+ */                                                                                                                  // | || [B.2] DOC_PLK   ||
 fn parse_light_ordinal_lookup(                                                                                       // | || [B.2] FN_PL0    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_PL1    ||
     plane: &str,                                                                                                     // | || [B.2] FN_PL2    ||
@@ -901,8 +1760,23 @@ fn parse_light_ordinal_lookup(                                                  
 /**
  * Loads the native KJV (`31,102`) or WEB (`31,115`) sequential verse table from Track 3 CSV.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Native plane selector (`"KJV"` or `"WEB"`).
+ *
+ * # Returns
+ * - `Ok(Vec<(usize, String, usize, usize)>)` cloning cached native `(ord, book, ch, v)` rows.
+ *
  * # Errors
- * Returns an error on bad plane (`E-SEAL-0404`) or missing CSV (`E-SEAL-0402`).
+ * - Unsupported plane (`[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Unreadable native CSV (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates to mtime-validated `ScriptureStoreCache::native_rows`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unsupported plane.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing CSV index.
  */                                                                                                                  // | || [B.2] DOC_NT    ||
 pub fn load_native_ordinal_table(                                                                                    // | || [B.2] FN_NT1    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_NT2    ||
@@ -913,14 +1787,47 @@ pub fn load_native_ordinal_table(                                               
 /**
  * Loads the `31,102`-verse canonical WEB ordinal table excluding the 13 barred `243..=255` rows.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ *
+ * # Returns
+ * - `Ok(Vec<(usize, String, usize, usize)>)` cloning cached canonical WEB rows.
+ *
  * # Errors
- * Returns an error if the WEB CSV index cannot be read (`E-SEAL-0402`).
+ * - Unreadable WEB CSV index (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; excludes all 13 `web-variant-index.csv` barred sentinel rows.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Unreadable WEB CSV.
  */                                                                                                                  // | || [B.2] DOC_CW    ||
 pub fn load_canonical_web_table(                                                                                     // | || [B.2] FN_CW1    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_CW2    ||
 ) -> Result<Vec<(usize, String, usize, usize)>, String> {                                                            // | || [B.2] FN_CW3    ||
     get_scripture_store_cache(scripture_root).canon_web_rows().map(<[OrdinalRow]>::to_vec)                         // ==| || [B.2] CW_RET    ||
 }                                                                                                                    // | || [B.2] FN_CWE    ||
+/**
+ * Parses sequential `(ordinal, book, chapter, verse)` rows from native KJV or WEB CSV index.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Native plane label (`"KJV"` or `"WEB"`).
+ *
+ * # Returns
+ * - `Ok(Vec<(usize, String, usize, usize)>)` filtered to valid `ord > 0` and `low < 243` rows.
+ *
+ * # Errors
+ * - Unsupported plane (`[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Unreadable CSV file (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; canonicalizes book names during CSV parsing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Invalid native plane.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing CSV file.
+ */                                                                                                                  // | || [B.2] DOC_PN    ||
 fn parse_native_ordinal_table(                                                                                       // | || [B.2] FN_PN1    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_PN2    ||
     translation: &str,                                                                                               // | || [B.2] FN_PN3    ||
@@ -948,6 +1855,24 @@ fn parse_native_ordinal_table(                                                  
     }                                                                                                                // | || [B.2] PN_LE     ||
     Ok(rows)                                                                                                       // ==| || [B.2] PN_RET    ||
 }                                                                                                                    // | || [B.2] FN_PNE    ||
+/**
+ * Looks up 1-based ordinal for `(book, chap, verse)` in `rows`, handling `Psalms`/`Psalm` alias.
+ *
+ * # Arguments
+ * - `rows`: Cached `(Book, Chapter, Verse) -> ordinal` map.
+ * - `book`: Book name or alias canonicalized before lookup.
+ * - `chap`: 1-based canonical chapter number.
+ * - `verse`: 1-based canonical verse number.
+ *
+ * # Returns
+ * - `Some(ordinal)` when found under canonical book name or legacy `"Psalm"`, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `BTreeMap` lookup with single fallback for `"Psalms"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Miss triggers sentinel/hash path.
+ */                                                                                                                  // | || [B.2] DOC_LO    ||
 pub(super) fn lookup_ordinal_for(                                                                                    // | || [B.2] FN_LO1    ||
     rows: &BTreeMap<OrdinalKey, usize>,                                                                              // | || [B.2] FN_LO2    ||
     book: &str,                                                                                                      // | || [B.2] FN_LO3    ||
@@ -963,7 +1888,21 @@ pub(super) fn lookup_ordinal_for(                                               
         }                                                                                                            // | || [B.2] LO_G2     ||
     })                                                                                                             // ==| || [B.2] LO_RET    ||
 }                                                                                                                    // | || [B.2] FN_LOE    ||
-/** Parses CSV row fields handling doubled `""` quotes inside quoted columns. */                                     // | || [B.2] DOC_CR    ||
+/**
+ * Parses CSV row fields handling doubled `""` quotes inside quoted columns.
+ *
+ * # Arguments
+ * - `line`: Single raw CSV record line (with or without trailing `\r`).
+ *
+ * # Returns
+ * - `Vec<String>` of unquoted field values preserving commas inside quoted strings.
+ *
+ * # Panics & Invariants
+ * - Never panics; strips `\r` outside quotes and always emits at least one field.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: CSV parsing verified in Block 4.
+ */                                                                                                                  // | || [B.2] DOC_CR    ||
 #[must_use]                                                                                                          // | || [B.2] MU_CR     ||
 pub fn parse_csv_row(line: &str) -> Vec<String> {                                                                    // | || [B.2] FN_CR     ||
     let mut out = Vec::new();                                                                                        // | || [B.2] CR_OT     ||
@@ -992,6 +1931,22 @@ pub fn parse_csv_row(line: &str) -> Vec<String> {                               
     out.push(cur);                                                                                                   // | || [B.2] CR_FL     ||
     out                                                                                                            // ==| || [B.2] CR_RET    ||
 }                                                                                                                    // | || [B.2] FN_CRE    ||
+/**
+ * Fast prefix CSV splitter extracting up to `max_cols` unquoted leading columns from `line`.
+ *
+ * # Arguments
+ * - `line`: Single Track 3 ordinal CSV line whose leading columns contain no embedded commas.
+ * - `max_cols`: Maximum number of comma-delimited columns to collect before stopping.
+ *
+ * # Returns
+ * - `Vec<String>` containing at most `max_cols` parsed prefix fields.
+ *
+ * # Panics & Invariants
+ * - Never panics; strips `"` and `\r` bytes and stops scanning immediately at `max_cols`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Accelerates CSV ordinal loads.
+ */                                                                                                                  // | || [B.2] DOC_CPX   ||
 fn parse_csv_prefix(line: &str, max_cols: usize) -> Vec<String> {                                                    // | || [B.2] FN_CP     ||
     let mut out = Vec::with_capacity(max_cols);                                                                      // | || [B.2] CP_OT     ||
     let mut cur = String::new();                                                                                     // | || [B.2] CP_CU     ||
@@ -1006,6 +1961,21 @@ fn parse_csv_prefix(line: &str, max_cols: usize) -> Vec<String> {               
     if out.len() < max_cols { out.push(cur); }                                                                       // | || [B.2] CP_FL     ||
     out                                                                                                            // ==| || [B.2] CP_RET    ||
 }                                                                                                                    // | || [B.2] FN_CPE    ||
+/**
+ * Normalizes a single or `+`-joined citation chord into a lowercase canonical `BTreeSet`.
+ *
+ * # Arguments
+ * - `citation`: Raw citation or `+`-joined chord reference string.
+ *
+ * # Returns
+ * - `BTreeSet<String>` of canonical lowercase `"book c:v"` keys for set-based comparisons.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves unparseable segments lowercased so equality checks stay sound.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Drives distinct-ref guard.
+ */                                                                                                                  // | || [B.2] DOC_NS    ||
 pub(super) fn normalize_citation_set(citation: &str) -> BTreeSet<String> {                                           // | || [B.2] FN_NS     ||
     let mut set = BTreeSet::new();                                                                                   // | || [B.2] NS_ST     ||
     for part in citation.split('+').map(str::trim).filter(|s| !s.is_empty()) {                                       // | || [B.2] NS_LP     ||
@@ -1021,8 +1991,21 @@ pub(super) fn normalize_citation_set(citation: &str) -> BTreeSet<String> {      
  * Enforces `Numbers 35:30` / `Deuteronomy 19:15`: KJV (`0`) and WEB (`+1`) must be two strictly
  * distinct witnesses (`kjv_ref != web_ref`) to avoid an ALGO-02 hash break.
  *
+ * # Arguments
+ * - `kjv_ref`: KJV Anchor (`0`) citation or chord string.
+ * - `web_ref`: WEB Light (`+1`) citation or chord string.
+ *
+ * # Returns
+ * - `Ok(())` when both sets are non-empty and distinct, or `Err(String)` on collision/empty.
+ *
  * # Errors
- * Returns an error if either reference is empty or both match the same verse (`E-SEAL-0403`).
+ * - Empty or identical normalized sets (`[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; normalizes aliases (`Psalm`/`Psalms`) before comparing citation sets.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Same-witness ALGO-02 break.
  */                                                                                                                  // | || [B.2] DOC_VD    ||
 pub fn validate_distinct_witness_refs(kjv_ref: &str, web_ref: &str) -> Result<(), String> {                          // | || [B.2] FN_VD     ||
     let kjv_set = normalize_citation_set(kjv_ref);                                                                   // | || [B.2] VD_K      ||
@@ -1039,7 +2022,28 @@ pub fn validate_distinct_witness_refs(kjv_ref: &str, web_ref: &str) -> Result<()
     }                                                                                                                // | || [B.2] VD_CE     ||
     Ok(())                                                                                                         // ==| || [B.2] VD_RET    ||
 }                                                                                                                    // | || [B.2] FN_VDE    ||
-/** Resolves an explicitly declared Block 5 third-key witness reference on `mode.plane()`. */                        // | || [B.2] DOC_TK    ||
+/**
+ * Resolves an explicitly declared Block 5 third-key witness reference on `mode.plane()`.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `mode`: Active `SealMode` selecting `"WEB"` (`Open`/`CrossLock`) or `"KJV"` (`Close`).
+ * - `reference`: Declared Block 5 third-key citation (`"Book C:V"`).
+ *
+ * # Returns
+ * - `Ok(ThirdKeyWitness)` carrying ordinal, `[VAR:0xNN]`-aware cube coord, and `.txt` path.
+ *
+ * # Errors
+ * - Malformed citation (`[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Missing verse or ordinal index (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; binds Tryte5 `prelock_signal` whenever the verse is a barred WEB variant.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed reference.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Reference absent on target plane.
+ */                                                                                                                  // | || [B.2] DOC_TK    ||
 #[cfg_attr(not(omni_has_local_cipher), allow(dead_code))]                                                            // | || [B.2] ATTR_TK   ||
 pub(super) fn load_third_key_by_ref(                                                                                 // | || [B.2] FN_TK1    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_TK2    ||
@@ -1081,8 +2085,21 @@ pub(super) fn load_third_key_by_ref(                                            
 /**
  * Loads normalized pure 7-bit ASCII verse text for `third` from Track 3 disk.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `third`: Resolved `ThirdKeyWitness` carrying optional cached `.txt` path and reference.
+ *
+ * # Returns
+ * - `Ok(String)` normalized 7-bit ASCII text for the 3rd combined witness.
+ *
  * # Errors
- * Returns an error if the target `.txt` file cannot be read (`E-SEAL-0402`).
+ * - Unreadable `.txt` file or missing witness (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; reads direct `txt_path` first and falls back to `load_witness_from_store`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing/unreadable 3rd-key text.
  */                                                                                                                  // | || [B.2] DOC_LT    ||
 pub fn load_third_key_text(                                                                                          // | || [B.2] FN_LT0    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_LT1    ||
@@ -1107,11 +2124,28 @@ pub fn load_third_key_text(                                                     
 /**
  * Loads a surrounding passage window (`max(1, V - r) ..= V + r`) around `citation` (`Book C:V`).
  *
- * Clamps `radius` to `MAX_PASSAGE_WINDOW_RADIUS` (`25`), checks canonical bounds via `canon.rs`,
- * and requires `center_verse` to exist on disk under `scripture_root/<translation>`.
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Target plane (`"KJV"` or `"WEB"`, case-insensitive).
+ * - `citation`: Canonical center citation (`"Book C:V"`).
+ * - `radius`: Symmetric verse radius (clamped to `MAX_PASSAGE_WINDOW_RADIUS = 25`).
+ *
+ * # Returns
+ * - `Ok(PassageWindow)` containing sequential surrounding verses with cube coordinates.
  *
  * # Errors
- * Returns an error on malformed citation, out-of-canon chapter, bad plane, or missing focal verse.
+ * - Unsupported plane (`[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Malformed or out-of-canon ref (`[E-SEAL-0401 | Tryte5 251]` / `[E-SEAL-0405 | Tryte5 249]`).
+ * - Focal verse missing on disk (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; stops immediately past chapter end after `center` and verifies focal presence.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad citation syntax.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Focal verse missing on disk.
+ * - `[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unsupported plane.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-canon chapter/verse.
  */                                                                                                                  // | || [B.3] DOC_PW    ||
 pub fn load_passage_window(                                                                                          // | || [B.3] FN_PW1    ||
     scripture_root: &Path,                                                                                           // | || [B.3] FN_PW2    ||
@@ -1166,8 +2200,27 @@ pub fn load_passage_window(                                                     
 /**
  * Loads every sequential verse (`1..=N`) present in `Chapter_<chapter>` for contextual study.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `translation`: Target plane (`"KJV"` or `"WEB"`, case-insensitive).
+ * - `book`: Canonical book name, directory slug, or alias.
+ * - `chapter`: 1-based canonical chapter number.
+ *
+ * # Returns
+ * - `Ok(PassageWindow)` spanning verses `1..=end_v` (bounded at `<= 200`, covering Psalm 119).
+ *
  * # Errors
- * Returns an error on bad book/chapter (`E-SEAL-0405`), plane (`E-SEAL-0404`), or missing files.
+ * - Unsupported plane (`[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Out-of-canon book/chapter (`[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds]`).
+ * - Chapter directory or verse files missing (`[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; verifies book/chapter against `canon` before touching disk.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing chapter on disk.
+ * - `[E-SEAL-0404 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unsupported plane.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-canon book/chapter.
  */                                                                                                                  // | || [B.3] DOC_CP    ||
 pub fn load_chapter_passage(                                                                                         // | || [B.3] FN_CP1    ||
     scripture_root: &Path,                                                                                           // | || [B.3] FN_CP2    ||
@@ -1210,7 +2263,23 @@ pub fn load_chapter_passage(                                                    
         verses,                                                                                                      // | || [B.3] CP_L6     ||
     })                                                                                                             // ==| || [B.3] CP_RET    ||
 }                                                                                                                    // | || [B.3] FN_CPE    ||
-/** Evaluates an optional `(kjv_ref, web_ref)` pair against canon & distinctness (`StoreStatus`). */                 // | || [B.3] DOC_EV    ||
+/**
+ * Evaluates an optional `(kjv_ref, web_ref)` pair against canon & distinctness (`StoreStatus`).
+ *
+ * # Arguments
+ * - `pair`: Optional witness citation tuple (`None` yields `StoreStatus::Await`).
+ *
+ * # Returns
+ * - `Proceed` when both citations are canonical and distinct, `Await` on `None`, else `Rollback`.
+ *
+ * # Panics & Invariants
+ * - Never panics; requires zero disk I/O by combining `validate_store_citation` and distinctness.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad citation -> Rollback.
+ * - `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Same witness -> Rollback.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out of canon -> Rollback.
+ */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_store_pair_status(pair: Option<(&str, &str)>) -> StoreStatus {                                           // | || [B.3] FN_EV     ||
     let Some((k, w)) = pair else { return StoreStatus::Await; };                                                     // | || [B.3] EV_N      ||
@@ -1272,7 +2341,23 @@ const _: () = assert!(                                                          
         && (StoreStatus::Rollback as i8) == -1 && (StoreStatus::Halt as i8) == -2                                    // | || [A.1] T4_NEG    ||
         && DIAG_SEAL_STORE_BAD_REF.subcode == 401 && DIAG_SEAL_STORE_HALT.subcode == 406                             // | || [A.1] T4_DIAG   ||
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
-/** Static proof latch certifying Rung-5D store calipers and downward seals (`true`). */                             // | || [A.1] DOC_SP    ||
+/**
+ * Static proof latch certifying Rung-5D store calipers and downward seals (`true`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when revision `5`, baton `0x08`, lower seals (`error`, `crypto`, `canon`, `cube`), and
+ * 20-byte / 16-byte POD sizes all verify cleanly.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and mirrors compile-time assertions for Block 4 Proof Sheets.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: All Rung-5D calipers hold.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Caliper drift blocks store commit.
+ */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn store_static_proof() -> bool {                                                                          // | || [A.1] FN_SP     ||
     STORE_INTERFACE_REV == 5                                                                                         // | || [A.1] SP_1      ||
@@ -1296,8 +2381,23 @@ pub const fn store_static_proof() -> bool {                                     
  * (`243..=255`), book canonicalization, citation boundary validation, `Deuteronomy 19:15` witness
  * distinctness, ASCII text normalization, and quoted CSV parsing (zero filesystem dependency).
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when all 13 Tryte5 sentinel rows, canonical aliases, citation guards, distinctness
+ * checks, text normalizer, and CSV parser pass cleanly in memory.
+ *
  * # Errors
- * Returns `Err("[E-SEAL-0406] ...")` (`Tryte5 243/0xF3 Halt`) if any store invariant drifts.
+ * Returns `Err("[E-SEAL-0406] ...")` if any static caliper, Tryte5 parity slot, citation rule,
+ * normalizer check, or CSV guard drifts.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O so Mode B builds audit identically offline.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Store self-audit passed clean.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Store self-audit tripwire triggered.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn store_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] SELF      ||
     if !store_static_proof() {                                                                                       // | || [A.2] SA_SP     ||
@@ -1345,9 +2445,24 @@ pub fn store_self_audit() -> Result<(), &'static str> {                         
 /**
  * Runs the live Signal Triad gate for Rung-5D `scripture::store` returning [`StoreStatus`].
  *
+ * # Arguments
+ * - `pair`: Optional `(kjv_ref, web_ref)` witness reference pair screened after self-audit.
+ *
+ * # Returns
+ * [`StoreStatus::Proceed`] for a valid distinct pair, [`StoreStatus::Await`] when `pair` is
+ * `None`, [`StoreStatus::Rollback`] on citation/same-verse faults, or [`StoreStatus::Halt`] if
+ * [`store_self_audit`] fails.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; fails closed to `Halt` when self-audit breaks.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `StoreStatus::Halt` (`[E-SEAL-0406 | Tryte5 243/0xF3 Halt]`)
- * - Bad/out-of-canon/duplicate pair -> `StoreStatus::Rollback` (`[E-SEAL-0401/0403/0405]`)
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid distinct witness pair.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby `None` pair probe.
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed citation syntax.
+ * - `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Duplicate KJV/WEB witness.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-canon chapter/verse.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Store self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn store_triad_gate(pair: Option<(&str, &str)>) -> StoreStatus {                                                 // | || [A.3] FN_TG     ||
@@ -1369,6 +2484,21 @@ pub fn store_triad_gate(pair: Option<(&str, &str)>) -> StoreStatus {            
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always-Pass unit test covering book bounds, citations, aliases, and verse cleaning.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if canonical book bounds, citation parsing, or text folding drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid store inputs pass clean.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_store_sec1_always_pass() {                                                                               // | || [A.4] SEC1_PASS ||
         assert!(is_canonical_book_number(1) && is_canonical_book_number(66));                                        // | || [A.4] T1_BN     ||
@@ -1378,6 +2508,24 @@ mod tests {                                                                     
         let norm = normalize_verse_text("  He said, \u{201c}Amen\u{201d} {2} \u{2014} truly  ");                     // | || [A.4] T1_NM     ||
         assert_eq!(norm, "He said, \"Amen\" - truly");                                                               // | || [A.4] T1_NME    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never-Fail unit test verifying rejection of invalid books, citations, and duplicates.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if malformed refs, out-of-canon chapters, same-verse aliases, or
+     * in-band trytes (`0`, `242`) bypass store guards.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed ref caught.
+     * - `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Duplicate pair caught.
+     * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-canon ref caught.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_store_sec2_never_fail() {                                                                                // | || [A.4] SEC2_FAIL ||
         assert!(!is_canonical_book_number(0) && !is_canonical_book_number(67));                                      // | || [A.4] T2_BN     ||
@@ -1387,6 +2535,23 @@ mod tests {                                                                     
         assert_eq!(prelock_sentinel_for_trite(0), None);                                                             // | || [A.4] T2_S0     ||
         assert_eq!(prelock_sentinel_for_trite(242), None);                                                           // | || [A.4] T2_S2     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariant unit test verifying Tryte5 sentinel slots and live passage window loading.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass (live corpus checks skip cleanly if Track 3 root is absent).
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if Tryte5 sentinel states (`248`, `252`, `254`), `Await` standby, or
+     * `John 6:35` / `Psalms 117` passage windows drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby `None` probe and `254` slot.
+     * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Slot `248` TRAP_BUS parity.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_store_sec3_invariants_and_assertions() {                                                                 // | || [A.4] SEC3_INV  ||
         let s248 = prelock_sentinel_for_trite(248).expect("TRAP_BUS");                                               // | || [A.4] T3_S8     ||
@@ -1405,6 +2570,23 @@ mod tests {                                                                     
             assert_eq!(ch.verses.len(), 2);                                                                          // | || [A.4] T3_CL     ||
         }                                                                                                            // | || [A.4] T3_RE     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence unit test verifying Proof Sheet, Flight Card, rails, and `0x08` baton gate.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if valid/same-verse Proof Sheets, Double-Rail labels, Tryte5 byte,
+     * `STORE_MODULE_ID`, or `commit_store_baton` drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid witness pair commits `0x08`.
+     * - `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Same-verse escalates `403`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_store_sec4_emergence_readiness() {                                                                       // | || [A.4] SEC4_EMER ||
         let ps_ok = store_proof_sheet(Some(("2 Chronicles 17:12", "Leviticus 26:10")));                              // | || [A.4] T4_PO     ||
@@ -1435,9 +2617,25 @@ mod tests {                                                                     
 /**
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`StoreProofSheet`].
  *
- * Interlocks downward on sealed `ERROR_SEALED`, `CRYPTO_SEALED`, `CANON_SEALED`, and `CUBE_SEALED`.
- * Releases `earned_baton != 0` (upper 16 bits carrying `STORE_BATON_BIT = 0x08`) whenever
- * `validity > 0` and `t4_verdict >= 0`; withholds `0` with exact `escalation_code` (`401..=406`).
+ * # Arguments
+ * - `pair`: Optional `(kjv_ref, web_ref)` witness pair evaluated for citation and distinctness
+ *   soundness alongside static calipers and self-audit.
+ *
+ * # Returns
+ * A 16-byte [`StoreProofSheet`] packing `earned_baton` (`STORE_BATON_BIT << 16` when valid),
+ * `criteria_mask`, exact `escalation_code` (`0` or `401..=406`), section verdicts, and T4 state.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; interlocks downward on sealed `error`, `crypto`,
+ * `canon`, and `cube` leaves.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Releases baton `0x08`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby `None` releases baton at `0`.
+ * - `[E-SEAL-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `401` on bad ref.
+ * - `[E-SEAL-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `403` on clash.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Escalates `405` out of canon.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `406` on self-audit halt.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn store_proof_sheet(pair: Option<(&str, &str)>) -> StoreProofSheet {                                            // | || [A.5] FN_PS     ||
@@ -1542,7 +2740,25 @@ pub fn store_proof_sheet(pair: Option<(&str, &str)>) -> StoreProofSheet {       
 // || | ---[ C.1.1: Live Store Flight Card & Readiness Handshake ([MIN/REQ]) ]----------------------------------------- | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich Preflight Card & Non-Panicking Status Port ] - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
- * Populates a 20-byte stack [`StoreFlightCard`] from Block 4 `A.5` [`store_proof_sheet`] (`1x`).
+ * Populates a 20-byte stack [`StoreFlightCard`] from Block 4 [`store_proof_sheet`] once (`1x`).
+ *
+ * # Arguments
+ * - `pair`: Optional `(kjv_ref, web_ref)` witness pair evaluated alongside Track 3 store guards.
+ *
+ * # Returns
+ * A 20-byte [`StoreFlightCard`] carrying revision, baton bit `0x08`, `31,102` KJV count, `66`
+ * books, `13` Tryte5 sentinels, max passage radius (`25`), DAR subcode, and Tryte5 trunk byte.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; invokes [`store_proof_sheet`] exactly once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Sentinels and distinct pair clear.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby `None` probe held calmly.
+ * - `[E-SEAL-0401/0403/0404 | Tryte5 251/0xFB TrapParityCrc]`: Bad ref, clash, or bad plane.
+ * - `[E-SEAL-0402 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing Track 3 verse file.
+ * - `[E-SEAL-0405 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-canon chapter/verse.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Store self-audit or caliper failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn store_flight_card(pair: Option<(&str, &str)>) -> StoreFlightCard {                                            // | || [C.1] FN_FC     ||
@@ -1578,12 +2794,42 @@ pub fn store_flight_card(pair: Option<(&str, &str)>) -> StoreFlightCard {       
         reserved: 0,                                                                                                 // | || [C.1] FC_PD     ||
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
-/** Returns `true` when `scripture::store` earns a non-zero baton via [`store_proof_sheet`]. */                      // | || [C.1] DOC_RDY   ||
+/**
+ * Returns `true` when `scripture::store` earns a non-zero baton via [`store_proof_sheet`].
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if `store_proof_sheet(None).earned_baton != 0`; `false` on store self-audit halt.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; checks all 13 Tryte5 sentinels in memory.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5D store leaf stands ready.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
+ */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_store_ready() -> bool {                                                                                    // | || [C.1] FN_RDY    ||
     store_proof_sheet(None).earned_baton != 0                                                                        // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
-/** Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-5D telemetry cards. */                                 // | || [C.1] DOC_STS   ||
+/**
+ * Returns a lightweight static readiness string (`"READY"` or `"UNAVAILABLE"`) for Rung-5D.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_store_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates; delegates directly to [`is_store_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
+ */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn store_status() -> &'static str {                                                                              // | || [C.1] FN_STS    ||
     if is_store_ready() { "READY" } else { "UNAVAILABLE" }                                                           // | || [C.1] STS_B     ||
@@ -1600,7 +2846,24 @@ pub fn store_status() -> &'static str {                                         
 // || | - rollback : -1:ROLLBACK  ( Bad syntax, out-of-canon ref, or same-verse clash caught via E-SEAL-0401..0405 )    | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Broken Tryte5 parity or caliper halt E-SEAL-0406 locks store leaf closed )          | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
-/** Projects a [`StoreFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label. */                   // | || [C.2] DOC_PRL   ||
+/**
+ * Projects a [`StoreFlightCard`] onto its CPI-SI Double-Rail `Macro CPI- : Micro -SI` label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StoreFlightCard`] produced by [`store_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed to `"TRIP:HALT"` when `macro_cpi <= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0401..0405 | Tryte5 251/249/248 | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
+ */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_store_rail_label(card: &StoreFlightCard) -> &'static str {                                      // | || [C.2] FN_PRL    ||
     if card.macro_cpi <= 0 || card.micro_si <= (StoreStatus::Halt as i8) {                                           // | || [C.2] PRL_H     ||
@@ -1613,7 +2876,22 @@ pub const fn project_store_rail_label(card: &StoreFlightCard) -> &'static str { 
         "CLEAR:PROCEED"                                                                                            // ==| || [C.2] PRL_PR    ||
     }                                                                                                                // | || [C.2] PRL_END   ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
-/** Projects a [`StoreFlightCard`] onto its in-band Tryte5 sentinel byte (`243..=255`). */                           // | || [C.2] DOC_PT5   ||
+/**
+ * Projects a [`StoreFlightCard`] onto its in-band Track 0 Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StoreFlightCard`] produced by [`store_flight_card`].
+ *
+ * # Returns
+ * In-band Tryte5 sentinel byte (`243..=255`), defaulting to `243` on halt or `255` if out of band.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and guarantees the returned byte lies inside `243..=255`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Forced when `card.macro_cpi <= 0`.
+ * - `[I-SEAL-0000 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: Guard for out-of-band trunk.
+ */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_store_tryte5(card: &StoreFlightCard) -> u8 {                                                    // | || [C.2] FN_PT5    ||
     if card.macro_cpi <= 0 {                                                                                         // | || [C.2] PT5_H     ||
@@ -1631,9 +2909,27 @@ pub const fn project_store_tryte5(card: &StoreFlightCard) -> u8 {               
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::store` matching Block 1 `@id`. */                        // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::store` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.store"` and checked non-empty inside
+ * [`can_commit_store`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5D commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const STORE_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.store";                             // | || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Block 1..5 closure for Rung-5D `store` (`1`). */                      // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Block 1..5 closure for Rung-5D `store` (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once Tryte5 sentinel parity, witness distinctness, passage loaders, and closing
+ * ports verify cleanly; checked by `ledger_toml`, `ledger`, `study`, `cipher`, and `mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const STORE_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1643,7 +2939,23 @@ pub const STORE_SEALED: u32 = 1;                                                
 // || | DOC: HOW  - `can_commit_store` checks 20B POD pins; `commit_store_baton` returns `Ok(0x08)`.                    | || [C.4] DOC_HOW   ||
 // || | ---[ C.4.1: Commit Law Predicate & Rung-5D Baton Release Gate ([STD]) ]---------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & `0x08` Baton Emitter ] - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
-/** Pure `const` Commit Law predicate verifying whether `card` may release Rung-5D baton `0x08`. */                  // | || [C.4] DOC_CAN   ||
+/**
+ * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5D baton `0x08`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StoreFlightCard`] evaluated by [`store_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, static calipers hold, `book_count == 66`, `sentinel_count == 13`, padding is
+ * zero, `dar_code == 0`, and `micro_si >= 0:AWAIT`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed on non-zero padding or any DAR fault code.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `true` for clear cards.
+ * - `[E-SEAL-0401..0406 | Tryte5 251/249/248/243 | -1/NULL]`: Returns `false` on fault cards.
+ */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_store(card: &StoreFlightCard) -> bool {                                                      // | || [C.4] FN_CAN    ||
     STORE_SEALED == 1                                                                                                // | || [C.4] CAN_SLD   ||
@@ -1662,8 +2974,23 @@ pub const fn can_commit_store(card: &StoreFlightCard) -> bool {                 
 /**
  * Atomically verifies [`can_commit_store`] and releases Rung-5D baton (`0x08`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StoreFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(STORE_BATON_BIT)` (`0x08`) when [`can_commit_store`] holds.
+ *
  * # Errors
- * Returns `Err(StoreStatus::Halt)` (`0406`) or `Err(StoreStatus::Rollback)` (`0401..0405`).
+ * - `Err(StoreStatus::Halt)`: Returned when `macro_cpi <= 0` or `micro_si <= Halt` (`0406`).
+ * - `Err(StoreStatus::Rollback)`: Returned on recoverable citation/pair faults (`0401..0405`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x08` when `can_commit_store(card)` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Commits `Ok(0x08)`.
+ * - `[E-SEAL-0401..0405 | Tryte5 251/249/248 | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0406 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_store_baton(card: &StoreFlightCard) -> Result<u32, StoreStatus> {                                // | || [C.4] FN_CMT    ||
     if !can_commit_store(card) {                                                                                     // | || [C.4] CMT_CHK   ||

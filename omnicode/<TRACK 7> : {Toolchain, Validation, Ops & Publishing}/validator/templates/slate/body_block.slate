@@ -13,7 +13,7 @@
 # || +---[ B.1: [MIN/REQ] [Square] <CUBE> Core Library Bay ([ [lib] ]) | Z=0 LIBRARY BAY ]------------------------------+ || [MIN/REQ] B.1   ||
 # || | DOC: WHAT - Anchors the crate's single core library entry point (`name`, `path`) in a `<RECTANGLE>` cell strip.  | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Separating core library entry from tests & binaries enforces clean downward dependency layering.     | || [B.1] DOC_WHY   ||
-# || | DOC: HOW  - Counted directly by `body.rs` (`lib=1`) and mirrored 1:1 against `Cargo.toml` `[lib]`.               | || [B.1] DOC_HOW   ||
+# || | DOC: HOW  - Counted directly by `body.rs` (`lib=1`), mirrored 1:1 with `Cargo.toml` (`[E-OMNI-0602]`).           | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Freestanding Core Library Entry ([ [lib] ]) ]------------------------------------------------------- | || [B.1.1] LIB_BAY ||
 # || | - - [ Group B.1.1.a: Core Library Entrypoint ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 [ [lib] ]                                                                                                             # | || [B.1.1] LIB_SEC ||
@@ -57,7 +57,7 @@
 # ||   : For Intermediate Developers: Demonstrates `<CUBE>` bays, `<RECTANGLE>` strips, `<BATON>` `-->` lanes &         : || [B.5] INTERMED  ||
 # ||   :   `<RATCHET>` lint locks parsed 1:1 with `Cargo.toml` without emitting any bare TOML `=` assignments.          : || [B.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Implements `slate_body.cargo_manifest` `[PROTO] SYNTYNE` (`lib=1`,       : || [B.5] ENGINE    ||
-# ||   :   `tests=4`, `bins=1`, `strict_lints=true`) with co-located `DOC:` triads and zero Block 2/4/5 leaks.          : || [B.5] ENGINE+   ||
+# ||   :   `tests=4`, `bins=1`, `strict_lints=true`) with `DOC:` triads & DAR `[E-OMNI-0601..0604]` (zero leaks).       : || [B.5] ENGINE+   ||
 # ||   : @body_contract class=slate_body.cargo_manifest | archetype=operational | lib=1 | tests=4 | bins=1              : || [B.5] CONTRACT  ||
 # ||   : @body_contract+ strict_lints=true | no_leak=true | audience=tri | schema_tier=template_schema                  : || [B.5] CONTRACT+ ||
 # ||   : @body_contract+ subsections=4 | groups=4                                                                       : || [B.5] CONTR_3   ||

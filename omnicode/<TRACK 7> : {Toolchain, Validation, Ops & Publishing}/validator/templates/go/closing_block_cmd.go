@@ -16,7 +16,10 @@
 // || | ---[ C.1.1: Live CLI Flight Card, Runner & OS Entrypoint ([MIN/REQ]) ]----------------------------------------- | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich CLI Dispatch, Readiness & `func main()` ] - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 // BuildCmdFlightCard populates a CmdFlightCard once (1x) from Block 4 A.5 BuildCmdProofSheet.                       // | || [C.1] DOC_FC    ||
-// Maps T4 verdicts to deterministic POSIX exit codes (0/0/1/2) without re-running PreflightCmd.                     // | || [C.1] DOC_FC2   ||
+//   Parameters: cfg - parsed CmdFlags record.                                                                       // | || [C.1] DOC_FC2   ||
+//   Returns: CmdFlightCard with deterministic POSIX ExitCode (0/0/1/2) & CPI-/SI rails.                             // | || [C.1] DOC_FC3   ||
+//   Invariants: Evaluates BuildCmdProofSheet once (1x); zero duplicate preflight checks.                            // | || [C.1] DOC_FC4   ||
+//   DAR: Maps [E-LANG-0302 | Rollback] -> exit 1; [E-LANG-0304 | Halt] -> exit 2.                                   // | || [C.1] DOC_FC5   ||
 func BuildCmdFlightCard(cfg CmdFlags) CmdFlightCard {                                                                // | || [C.1] FN_FC     ||
     norm := NormalizeCmdFlags(cfg)                                                                                   // | || [C.1] FC_NORM   ||
     ps := BuildCmdProofSheet(norm)                                                                                   // | || [C.1] FC_GATE   ||
@@ -33,6 +36,10 @@ func BuildCmdFlightCard(cfg CmdFlags) CmdFlightCard {                           
     }                                                                                                                // | || [C.1] FC_REND   ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 // ExecuteCmd parses args, gates once (1x) via BuildCmdFlightCard, runs Block 3 & returns exit.                      // | || [C.1] DOC_EX    ||
+//   Parameters: args - raw CLI flags; out - io.Writer sink for command output.                                      // | || [C.1] DOC_EX2   ||
+//   Returns: POSIX exit code 0 (Proceed/Await), 1 (Rollback), or 2 (Halt).                                          // | || [C.1] DOC_EX3   ||
+//   Invariants: 100% testable in-process with zero os.Exit calls inside ExecuteCmd.                                 // | || [C.1] DOC_EX4   ||
+//   DAR: [E-LANG-0302] -> exit 1; [E-LANG-0304] -> exit 2.                                                          // | || [C.1] DOC_EX5   ||
 func ExecuteCmd(args []string, out io.Writer) int {                                                                  // | || [C.1] FN_EX     ||
     cfg, err := ParseCmdFlags(args)                                                                                  // | || [C.1] EX_PARSE  ||
     if err != nil {                                                                                                  // | || [C.1] EX_PCHK   ||
@@ -48,10 +55,18 @@ func ExecuteCmd(args []string, out io.Writer) int {                             
     return card.ExitCode                                                                                             // | || [C.1] EX_OK     ||
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 // IsCmdReady returns true when BuildCmdProofSheet earns a non-zero baton (1x).                                      // | || [C.1] DOC_RDY   ||
+//   Parameters: none (probes default CLI flags once).                                                               // | || [C.1] DOC_RDY2  ||
+//   Returns: true when EarnedBaton != 0, else false.                                                                // | || [C.1] DOC_RDY3  ||
+//   Invariants: Non-panicking, read-only O(1) readiness probe.                                                      // | || [C.1] DOC_RDY4  ||
+//   DAR: Returns false on [E-LANG-0304 | Tryte5 243/0xF3 Halt] preflight failure.                                   // | || [C.1] DOC_RDY5  ||
 func IsCmdReady() bool {                                                                                             // | || [C.1] FN_RDY    ||
     return BuildCmdProofSheet(CmdFlags{Limit: CmdDefaultLimit}).EarnedBaton != 0                                     // | || [C.1] RDY_RET   ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 // CmdStatusLabel returns "READY" or "UNAVAILABLE" for lightweight startup diagnostics.                              // | || [C.1] DOC_STS   ||
+//   Parameters: none (delegates directly to IsCmdReady).                                                            // | || [C.1] DOC_STS2  ||
+//   Returns: "READY" on earned baton, else "UNAVAILABLE".                                                           // | || [C.1] DOC_STS3  ||
+//   Invariants: Pure status formatter with zero side effects.                                                       // | || [C.1] DOC_STS4  ||
+//   DAR: Emits "UNAVAILABLE" whenever [E-LANG-0304 | Halt] trips.                                                   // | || [C.1] DOC_STS5  ||
 func CmdStatusLabel() string {                                                                                       // | || [C.1] FN_STS    ||
     if IsCmdReady() {                                                                                                // | || [C.1] STS_CHK   ||
         return "READY"                                                                                               // | || [C.1] STS_OK    ||
@@ -59,6 +74,10 @@ func CmdStatusLabel() string {                                                  
     return "UNAVAILABLE"                                                                                             // | || [C.1] STS_BAD   ||
 }                                                                                                                    // | || [C.1] FN_STSE   ||
 // main delegates directly to ExecuteCmd so OS process exit codes mirror T4 verdicts 1:1.                            // | || [C.1] DOC_MAIN  ||
+//   Parameters: reads os.Args[1:] and writes to os.Stdout.                                                          // | || [C.1] DOC_MN2   ||
+//   Returns: terminates process cleanly via os.Exit(0|1|2).                                                         // | || [C.1] DOC_MN3   ||
+//   Invariants: Single-line OS wrapper; all logic lives in testable ExecuteCmd.                                     // | || [C.1] DOC_MN4   ||
+//   DAR: Exit 1 -> [E-LANG-0302 | Rollback]; Exit 2 -> [E-LANG-0304 | Halt].                                        // | || [C.1] DOC_MN5   ||
 func main() {                                                                                                        // | || [C.1] FN_MAIN   ||
     os.Exit(ExecuteCmd(os.Args[1:], os.Stdout))                                                                    // ==| || [C.1] MAIN_EXIT ||
 }                                                                                                                    // | || [C.1] FN_MAINE  ||
@@ -75,7 +94,10 @@ func main() {                                                                   
 // || | - halt     : NULL:HALT    ( Exit 2: broken static caliper or failed PreflightCmd locks binary fail-closed )     | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 // ProjectCmdRailLabel projects a CmdFlightCard onto its Double-Rail posture label string.                           // | || [C.2] DOC_PRL   ||
-// Maps MacroCPI <= 0 or MicroSI <= -2 -> "TRIP:HALT" [E-T7-0002], -1 -> "THROW:ROLLBACK" [0001].                    // | || [C.2] DOC_PRL2  ||
+//   Parameters: card - value copy of CmdFlightCard from BuildCmdFlightCard.                                         // | || [C.2] DOC_PRL2  ||
+//   Returns: "CLEAR:PROCEED", "CLEAR:AWAIT", "THROW:ROLLBACK", or "TRIP:HALT".                                      // | || [C.2] DOC_PRL3  ||
+//   Invariants: Pure total function over (MacroCPI, MicroSI); never panics.                                         // | || [C.2] DOC_PRL4  ||
+//   DAR: Maps [E-LANG-0304 | Halt] -> "TRIP:HALT", [E-LANG-0302 | Rollback] -> "THROW:ROLLBACK".                    // | || [C.2] DOC_PRL5  ||
 func ProjectCmdRailLabel(card CmdFlightCard) string {                                                                // | || [C.2] FN_PRL    ||
     if card.MacroCPI <= 0 || card.MicroSI <= int8(CmdHalt) {                                                         // | || [C.2] PRL_H     ||
         return "TRIP:HALT"                                                                                           // | || [C.2] PRL_HR    ||
@@ -89,6 +111,10 @@ func ProjectCmdRailLabel(card CmdFlightCard) string {                           
     return "CLEAR:PROCEED"                                                                                         // ==| || [C.2] PRL_PR    ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 // ProjectCmdTryte5 projects a CmdFlightCard onto its Track 0 Tryte5 sentinel octet (243..249).                      // | || [C.2] DOC_PT5   ||
+//   Parameters: card - value copy of CmdFlightCard to project onto Tryte5.                                          // | || [C.2] DOC_PT52  ||
+//   Returns: 246 (PROCEED), 245 (AWAIT), 249 (ROLLBACK), or 243 (HALT).                                             // | || [C.2] DOC_PT53  ||
+//   Invariants: Pure total mapping aligned to Track 0 Tryte5 sentinel table.                                        // | || [C.2] DOC_PT54  ||
+//   DAR: Maps [E-LANG-0304] -> 243, [E-LANG-0302] -> 249, [W-LANG-0303] -> 245.                                     // | || [C.2] DOC_PT55  ||
 func ProjectCmdTryte5(card CmdFlightCard) uint8 {                                                                    // | || [C.2] FN_PT5    ||
     if card.MacroCPI <= 0 || card.MicroSI <= int8(CmdHalt) {                                                         // | || [C.2] PT5_H     ||
         return 243                                                                                                   // | || [C.2] PT5_HR    ||
@@ -121,13 +147,19 @@ const CmdSealed uint32 = 1                                                      
 // || | ---[ C.4.1: Commit Law Predicate & Atomic POSIX Exit Emitter ([STD]) ]----------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic CLI Commit Gate ] - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 // CanCommitCmd returns true strictly when card satisfies CLI Commit Law invariants cleanly.                         // | || [C.4] DOC_CAN   ||
-// Requires CmdSealed == 1, CmdModuleID non-empty, MacroCPI > 0, MicroSI >= 0 & ExitCode == 0.                       // | || [C.4] DOC_CAN2  ||
+//   Parameters: card - value copy of CmdFlightCard seeking CLI commit clearance.                                    // | || [C.4] DOC_CAN2  ||
+//   Returns: true iff CmdSealed==1, CmdModuleID!="", MacroCPI>0, MicroSI>=0 & ExitCode==0.                          // | || [C.4] DOC_CAN3  ||
+//   Invariants: Pure O(1) Commit Law predicate; never mutates state.                                                // | || [C.4] DOC_CAN4  ||
+//   DAR: Refusal triggers [E-LANG-0302 | Rollback] or [E-LANG-0304 | Halt] in CommitCmdExit.                        // | || [C.4] DOC_CAN5  ||
 func CanCommitCmd(card CmdFlightCard) bool {                                                                         // | || [C.4] FN_CAN    ||
     return CmdSealed == 1 && CmdModuleID != "" &&                                                                    // | || [C.4] CAN_SLD   ||
         card.MacroCPI > 0 && card.MicroSI >= int8(CmdAwait) && card.ExitCode == CmdExitProceed                     // ==| || [C.4] CAN_PAD   ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 // CommitCmdExit verifies CanCommitCmd before returning the deterministic POSIX exit code.                           // | || [C.4] DOC_CMT   ||
-// Returns (card.ExitCode, ErrCmdFault) [E-T7-0001..0002] whenever Commit Law refuses execution.                     // | || [C.4] DOC_CMT2  ||
+//   Parameters: card - value copy of CmdFlightCard from BuildCmdFlightCard.                                         // | || [C.4] DOC_CMT2  ||
+//   Returns: (card.ExitCode, nil) on pass_on/rest, or (card.ExitCode, ErrCmdFault) on refusal.                      // | || [C.4] DOC_CMT3  ||
+//   Invariants: Atomic CLI Commit Law gate blocking unverified exit promotion.                                      // | || [C.4] DOC_CMT4  ||
+//   DAR: [E-LANG-0302 | Rollback] / [E-LANG-0304 | Halt] on Commit Law refusal.                                     // | || [C.4] DOC_CMT5  ||
 func CommitCmdExit(card CmdFlightCard) (int, error) {                                                                // | || [C.4] FN_CMT    ||
     if !CanCommitCmd(card) {                                                                                         // | || [C.4] CMT_CHK   ||
         return card.ExitCode, ErrCmdFault                                                                            // | || [C.4] CMT_ERR   ||

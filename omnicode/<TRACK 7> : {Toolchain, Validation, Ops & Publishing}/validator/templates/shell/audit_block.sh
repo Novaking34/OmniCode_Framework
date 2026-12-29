@@ -17,6 +17,11 @@
 # || | DOC: HOW  - Pure read-only predicate returning `0` on clear or `T4_EXIT_HALT` (`2`) on invariant drift.          | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Static Pin & Script Directory Guard (`shell_verify_pins`) ]----------------------------------------- | || [A.1.1] PINS    ||
 # || | - - [ Group A.1.1.a: `shell_verify_pins` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+# DOC: shell_verify_pins validates immutable Block 2 revision, Python lock & script dir.                              # | || [A.1] DOC_VP1   ||
+#   Parameters: none (inspects Block 2 readonly pins).                                                                # | || [A.1] DOC_VP2   ||
+#   Returns / Exit Codes: 0 on match, or $T4_EXIT_HALT (2) on invariant drift.                                        # | || [A.1] DOC_VP3   ||
+#   Invariants: Non-mutating static guard executed before any host probe.                                             # | || [A.1] DOC_VP4   ||
+#   DAR: [E-LANG-0904 | Tryte5 243/0xF3 Halt] on pin or script-root corruption.                                       # | || [A.1] DOC_VP5   ||
 shell_verify_pins() {                                                                                                 # | || [A.1] FN_VP     ||
     [ "$SHELL_INTERFACE_REV" -eq 5 ] || return "$T4_EXIT_HALT"                                                        # | || [A.1] VP_REV    ||
     [ "$SHELL_PYTHON_ALLOWED" = "false" ] || return "$T4_EXIT_HALT"                                                   # | || [A.1] VP_PY     ||
@@ -30,6 +35,11 @@ shell_verify_pins() {                                                           
 # || | DOC: HOW  - Iterates `SHELL_REQUIRED_BINS` via `shell_has_cmd` and returns `T4_EXIT_ROLLBACK` (`1`) if missing.  | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Missing-Tool Self-Audit (`shell_self_audit`) ]------------------------------------------ | || [A.2.1] AUDIT   ||
 # || | - - [ Group A.2.1.a: `shell_self_audit` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+# DOC: shell_self_audit verifies pins and confirms every required POSIX binary exists.                                # | || [A.2] DOC_SA1   ||
+#   Parameters: none (iterates $SHELL_REQUIRED_BINS).                                                                 # | || [A.2] DOC_SA2   ||
+#   Returns / Exit Codes: 0 on clear, 1 on missing binary, 2 on pin drift.                                            # | || [A.2] DOC_SA3   ||
+#   Invariants: Strictly non-mutating; writes diagnostics only to stderr.                                             # | || [A.2] DOC_SA4   ||
+#   DAR: [E-LANG-0902 | Rollback] on missing tool; [E-LANG-0904 | Halt] on pin drift.                                 # | || [A.2] DOC_SA5   ||
 shell_self_audit() {                                                                                                  # | || [A.2] FN_SA     ||
     shell_verify_pins || return "$T4_EXIT_HALT"                                                                       # | || [A.2] SA_VP     ||
     local tool                                                                                                        # | || [A.2] SA_LOC    ||
@@ -49,10 +59,10 @@ shell_self_audit() {                                                            
 # || | ---[ A.3.1: Four-Signal Quad & O(1) Shell DAR_MAP Table ]------------------------------------------------------- | || [A.3.1] DAR_MAP ||
 # || | - - [ Group A.3.1.a: Signal Semantics & Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
 # || | SIGNALS  : +1:CLEAR (exit 0) | 0:CATCH (standby exit 0) | -1:THROW (exit 1) | NULL:TRIPWIRE (exit 2)             | || [A.3] SIG_QUAD  ||
-# || | DAR_MAP 1: sec=A.1 | target=pin_or_dir_drift  | res=R20 | restore=check O.3 SHELL_INTERFACE_REV & dir | halt=2   | || [A.3] DAR_1     ||
-# || | DAR_MAP 2: sec=A.2 | target=missing_posix_bin | res=R10 | restore=install missing POSIX utility       | halt=1   | || [A.3] DAR_2     ||
-# || | DAR_MAP 3: sec=A.3 | target=unknown_cli_mode  | res=R15 | restore=pass --status or --self-audit       | halt=1   | || [A.3] DAR_3     ||
-# || | DAR_MAP 4: sec=A.4 | target=summary_emerge    | res=R5  | restore=verify uname & stdout pipe health   | halt=1   | || [A.3] DAR_4     ||
+# || | DAR_MAP 1: sec=A.1 | code=E-LANG-0904 | target=pin_or_dir_drift  | res=R20 | restore=check O.3 rev/dir | halt=2  | || [A.3] DAR_1     ||
+# || | DAR_MAP 2: sec=A.2 | code=E-LANG-0902 | target=missing_posix_bin | res=R10 | restore=install POSIX bin | halt=1  | || [A.3] DAR_2     ||
+# || | DAR_MAP 3: sec=A.3 | code=E-LANG-0901 | target=shebang_strict    | res=R15 | restore=fix shebang/set -e| halt=1  | || [A.3] DAR_3     ||
+# || | DAR_MAP 4: sec=A.4 | code=W-LANG-0903 | target=summary_emerge    | res=R5  | restore=verify uname/pipe | halt=1  | || [A.3] DAR_4     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [STD] [EMERGE] Section 4 - Non-Mutating Emergence Probe | Z=0 EMERGENCE ]-------------------------------+ || [STD] A.4 EMRG  ||
 # || | DOC: WHAT - Executes `shell_probe_host_summary` into a local capture verifying non-empty read-only output.       | || [A.4] DOC_WHAT  ||
@@ -60,6 +70,11 @@ shell_self_audit() {                                                            
 # || | DOC: HOW  - Runs `shell_emerge_check()` with zero filesystem writes and returns `0` or `T4_EXIT_ROLLBACK`.       | || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Read-Only Emergence Check (`shell_emerge_check`) ]------------------------------------- | || [A.4.1] EMERGE  ||
 # || | - - [ Group A.4.1.a: `shell_emerge_check` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+# DOC: shell_emerge_check verifies non-empty host summary output without disk writes.                                 # | || [A.4] DOC_EM1   ||
+#   Parameters: none.                                                                                                 # | || [A.4] DOC_EM2   ||
+#   Returns / Exit Codes: 0 on non-empty summary, else $T4_EXIT_ROLLBACK (1).                                         # | || [A.4] DOC_EM3   ||
+#   Invariants: Zero filesystem writes; tests Block 2 + Block 3 composition live.                                     # | || [A.4] DOC_EM4   ||
+#   DAR: [E-LANG-0904 | Tryte5 243/0xF3 Halt] on failed emergence proof.                                              # | || [A.4] DOC_EM5   ||
 shell_emerge_check() {                                                                                                # | || [A.4] FN_EM     ||
     local summary                                                                                                     # | || [A.4] EM_LOC    ||
     summary="$(shell_probe_host_summary)"                                                                             # | || [A.4] EM_RUN    ||
@@ -73,10 +88,15 @@ shell_emerge_check() {                                                          
 # || | DOC: HOW  - Emits `PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED` and returns `0`.       | || [A.5] DOC_HOW   ||
 # || | ---[ A.5.1: Valid & Sound Proof Sheet Emitter (`shell_proof_sheet`) ]------------------------------------------- | || [A.5.1] PROOF   ||
 # || | - - [ Group A.5.1.a: `shell_proof_sheet` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.5.1.a   ||
+# DOC: shell_proof_sheet runs self-audit and emergence once (1x) and prints T4 receipt.                               # | || [A.5] DOC_PS1   ||
+#   Parameters: none.                                                                                                 # | || [A.5] DOC_PS2   ||
+#   Returns / Exit Codes: 0 on VALID+SOUND proof, else propagates audit/emerge code.                                  # | || [A.5] DOC_PS3   ||
+#   Invariants: Single-pass read-only proof emitted ahead of Block 5 dispatch.                                        # | || [A.5] DOC_PS4   ||
+#   DAR: [E-LANG-0902 | Rollback] / [E-LANG-0904 | Halt] on failed proof checks.                                      # | || [A.5] DOC_PS5   ||
 shell_proof_sheet() {                                                                                                 # | || [A.5] FN_PS     ||
     shell_self_audit || return $?                                                                                     # | || [A.5] PS_SA     ||
     shell_emerge_check || return $?                                                                                   # | || [A.5] PS_EM     ||
-    printf 'PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED\n'               # | || [A.5] PS_OUT    ||
+    printf 'PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED\n'                                  # | || [A.5] PS_OUT    ||
     return "$T4_EXIT_PROCEED"                                                                                         # | || [A.5] PS_OK     ||
 }                                                                                                                     # | || [A.5] FN_PSE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||

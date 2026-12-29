@@ -36,8 +36,21 @@ const _: () = assert!(                                                          
 /**
  * Executes non-destructive CLI binary preflight self-audit across nominal and fault vectors.
  *
+ * # Arguments
+ * Takes no arguments; verifies exit-code mapping and `--help`/`""`/`--fail-probe` guards.
+ *
+ * # Returns
+ * `Ok(())` when all POSIX exit mappings and argument pre-classifications hold.
+ *
  * # Errors
- * Returns `Err("[E-T7-0002] ...")` (`Tryte5 243/0xF3 Halt`) if exit maps or arg guards drift.
+ * Returns `Err(...)` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`) if exit maps or arg guards drift.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation, zero subprocesses, and strictly non-destructive.
+ *
+ * # Diagnostic & DAR Codes
+ * - Preflight green -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Preflight fault -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]` (`exit 2`).
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn bin_self_audit() -> Result<(), &'static str> {                                                                // | || [A.2] SELF      ||
     if map_exit_u8(BinStatus::Proceed) != BIN_EXIT_OK                                                                // | || [A.2] SA_OK1    ||
@@ -62,8 +75,18 @@ pub fn bin_self_audit() -> Result<(), &'static str> {                           
 /**
  * Runs the live Signal Triad gate returning `Proceed`, `Await`, `Rollback`, or `Halt`.
  *
+ * # Arguments
+ * - `args`: Borrowed CLI argument slice evaluated after `bin_self_audit()` clears.
+ *
+ * # Returns
+ * [`BinStatus::Halt`] on self-audit failure, otherwise [`dispatch_thin`] outcome over `args`.
+ *
+ * # Panics & Invariants
+ * Never panics; fails closed to `Halt` (`exit 2`) whenever preflight self-audit fails.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `BinStatus::Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`)
+ * - Self-audit failure -> `Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`, `exit 2`).
+ * - Dispatch outcomes -> `[T-T7-0000]`, `[I-T7-0000]`, `[E-T7-0001]`, or `[E-T7-0002]`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn bin_triad_gate(args: &[&str]) -> BinStatus {                                                                  // | || [A.3] TRIAD_FN  ||
@@ -84,16 +107,64 @@ pub fn bin_triad_gate(args: &[&str]) -> BinStatus {                             
 #[cfg(test)]                                                                                                         // | || [A.4] CFG_TEST  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`always_pass`): confirms nominal `"check"` command clears [`bin_triad_gate`] and maps
+     * to `BIN_EXIT_OK` (`0`).
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if nominal CLI dispatch or exit `0` mapping regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies clean `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` (`exit 0`) path.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_bin_sec1_always_pass() {                                                                                 // | || [A.4] SEC1_PASS ||
         assert_eq!(bin_triad_gate(&["check"]), BinStatus::Proceed);                                                  // | || [A.4] T1_CHK    ||
         assert_eq!(map_exit_u8(BinStatus::Proceed), BIN_EXIT_OK);                                                    // | || [A.4] T1_EXIT   ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`never_fail`): verifies `"--fail-probe"` rejects to `Rollback` and blank `""` halts
+     * fail-closed under [`bin_triad_gate`].
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if fault probes fail to classify as `Rollback` or `Halt`.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-T7-0001 | Tryte5 244/0xF4 Rollback]` and `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_bin_sec2_never_fail() {                                                                                  // | || [A.4] SEC2_FAIL ||
         assert_eq!(bin_triad_gate(&["--fail-probe"]), BinStatus::Rollback);                                          // | || [A.4] T2_RB     ||
         assert_eq!(bin_triad_gate(&[""]), BinStatus::Halt);                                                          // | || [A.4] T2_HALT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`invariants`): certifies `"--help"` routes to `Await` and all four [`BinStatus`]
+     * variants map to exact POSIX codes (`0`, `0`, `1`, `2`).
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if `--help` await semantics or POSIX exit mappings drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[I-T7-0000 | Tryte5 245/0xF5 Await]` (`0`), `244` (`1`), and `243` (`2`).
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_bin_sec3_invariants_and_assertions() {                                                                   // | || [A.4] SEC3_INV  ||
         assert_eq!(bin_triad_gate(&["--help"]), BinStatus::Await);                                                   // | || [A.4] T3_HELP   ||
@@ -101,6 +172,23 @@ mod tests {                                                                     
         assert_eq!(map_exit_u8(BinStatus::Rollback), BIN_EXIT_ROLLBACK);                                             // | || [A.4] T3_EX1    ||
         assert_eq!(map_exit_u8(BinStatus::Halt), BIN_EXIT_HALT);                                                     // | || [A.4] T3_EX2    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`emerge`): proves [`bin_proof_sheet`], [`bin_flight_card`], rail labels, and
+     * [`commit_bin_exit_u8`] synthesize and gate POSIX exit `0` cleanly end-to-end.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if Proof Sheet baton, rail, or exit commit drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `1x` CLI baton synthesis (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`) and blank-token
+     * refusal (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_bin_sec4_emergence_readiness() {                                                                         // | || [A.4] SEC4_EMER ||
         let ps_ok = bin_proof_sheet(&["check"]);                                                                     // | || [A.4] T4_PSOK   ||
@@ -132,8 +220,21 @@ mod tests {                                                                     
 /**
  * Evaluates Block 4 CLI criteria once (`1x`) and synthesizes a 16-byte [`BinProofSheet`].
  *
- * Releases `earned_baton != 0` strictly when `validity > 0` and `t4_verdict >= 0`. Withholds `0`
- * and stamps `escalation_code` (`1` for `[E-T7-0001]`, `2` for `[E-T7-0002]`) on any fault.
+ * # Arguments
+ * - `args`: Borrowed CLI argument slice evaluated inside Section 3 dispatch checks.
+ *
+ * # Returns
+ * A fixed 16-byte [`BinProofSheet`] carrying section verdicts, `criteria_mask`,
+ * `escalation_code` (`0`, `1`, or `2`), and `earned_baton` (non-zero iff valid and `t4 >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; runs `bin_self_audit()` strictly once (`1x`) with
+ * `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Clean pass/await -> `escalation_code = 0` (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `245`).
+ * - Validation fault -> `escalation_code = 1` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - Preflight/usage halt -> `escalation_code = 2` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn bin_proof_sheet(args: &[&str]) -> BinProofSheet {                                                             // | || [A.5] FN_PS     ||

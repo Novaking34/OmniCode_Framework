@@ -81,7 +81,12 @@
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 // || | ---[ C.1.2: External Paired Translation-Unit Execution Prototypes ([OPT/EXT: paired_tu]) ]--------------------- | || [C.1.2] TU_EXEC ||
 // || | - - [ Group C.1.2.a: Optional Paired .cpp Unit Execution Declarations ] - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.2.a   ||
-/** @brief Return true when paired .cpp TU self-audit and edge probe pass. @return Ready flag. */                    // | || [C.1.2] DOC_URD ||
+/**
+ * @brief Return true when paired `.cpp` TU self-audit and edge probe pass cleanly.
+ * @return `true` iff the paired `.cpp` unit clears Block 4 preflight; `false` otherwise.
+ * @note Invariant: Zero-exception (`noexcept`), zero-RTTI, zero-heap readiness declaration.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` triggers `false` on TU preflight fault.
+ */                                                                                                                  // | || [C.1.2] DOC_URD ||
 [[nodiscard]] bool unit_is_ready() noexcept;                                                                         // | || [C.1.2] FN_URD  ||
 /**
  * @brief Execute audited paired .cpp batch clamping through TU triad gate into caller reference.
@@ -154,9 +159,17 @@
 // || | ---[ C.3.1: Closing Proof Card & Canonical Constexpr Header Seal Constants ([MIN/REQ]) ]----------------------- | || [C.3.1] CARD_HD ||
 // || | - - [ Group C.3.1.a: Proof Binding & Compile-Time Seal Constants ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 // || | PROOF_CARD: BODY_REF=B.1..B.3 | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND) | T4_STATE=+1:PROCEED                 | || [C.3.1] PROOF   ||
-/** @brief Canonical stable module identifier sealing this Track N C++17..C++23 header. */                           // | || [C.3.1] DOC_ID  ||
+/**
+ * @brief Canonical stable module identifier sealing this Track N C++17..C++23 header.
+ * @note Value: Exact ASCII mirror of Block 1 `@id` exposed as `inline constexpr const char*`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on empty or drifted module identity.
+ */                                                                                                                  // | || [C.3.1] DOC_ID  ||
 inline constexpr const char* kModuleId = "omnicode.trackN.layer.module.hpp";                                         // | || [C.3.1] MOD_ID  ||
-/** @brief Compile-time marker confirming all 5 Blocks of this C++ header reached Block 5 seal. */                   // | || [C.3.1] DOC_SL  ||
+/**
+ * @brief Compile-time marker confirming all 5 Blocks of this C++ header reached Block 5 seal.
+ * @note Value: Fixed `true`; checked by `C.4` Commit Law prior to baton release.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` blocks commit whenever `false`.
+ */                                                                                                                  // | || [C.3.1] DOC_SL  ||
 inline constexpr bool kModuleSealed = true;                                                                        // ==| || [C.3.1] SEALED  ||
 // || | ---[ C.3.2: Scoped Namespace Closure (Opened in O.2) ([MIN/REQ]) ]--------------------------------------------- | || [C.3.2] NS_HDR  ||
 // || | - - [ Group C.3.2.a: Balanced Module Namespace Pop ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.2.a   ||

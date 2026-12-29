@@ -100,14 +100,14 @@
  * Rung-6A (`0x01`) Block 1 Metadata file kinds, 4 structural grains, summaries, and DAR codes.
  *
  * # Diagnostic & DAR Codes
- * - `[E-META-0101 | Tryte5 244/0xF4 Rollback   | -1:ROLLBACK]`: Missing Block 1/5 banner or key.
- * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Vault 143-col or 100-col drift.
- * - `[E-META-0103 | Tryte5 244/0xF4 Rollback   | -1:ROLLBACK]`: Empty `@tag` or JSON field.
- * - `[E-META-0104 | Tryte5 243/0xF3 Halt       | NULL:HALT  ]`: W^X shebang or executable leak.
- * - `[E-META-0105 | Tryte5 244/0xF4 Rollback   | -1:ROLLBACK]`: Misaligned metadata or seal err.
- * - `[I-META-0106 | Tryte5 245/0xF5 Await      | 0:AWAIT    ]`: Valid `0:MINIMAL` baseline.
- * - `[W-META-0107 | Tryte5 245/0xF5 Await      | 0:AWAIT    ]`: Prior `-1:OUTDATED` notice.
- * - `[E-META-0108 | Tryte5 243/0xF3 Halt       | NULL:HALT  ]`: Metadata self-audit tripped.
+ * - `[E-META-0101 | Tryte5 244/0xF4 Rollback      | -1:ROLLBACK]`: Missing Block 1/5 banner.
+ * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds    | -1:ROLLBACK]`: Vault 143/100-col drift.
+ * - `[E-META-0103 | Tryte5 244/0xF4 Rollback      | -1:ROLLBACK]`: Empty `@tag` or JSON key.
+ * - `[E-META-0104 | Tryte5 243/0xF3 Halt          | NULL:HALT  ]`: W^X shebang breach.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Misaligned meta/seal err.
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await         | 0:AWAIT    ]`: Valid `0:MINIMAL` notice.
+ * - `[W-META-0107 | Tryte5 245/0xF5 Await         | 0:AWAIT    ]`: Prior `-1:OUTDATED` note.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt          | NULL:HALT  ]`: Self-audit tripwire.
  *
  * # For Everyday Builders & Non-Programmers
  * Recognizes every file format (Rust, C, Go, Shell, JSON, JSONC, docs, and non-templated text
@@ -142,26 +142,62 @@ pub use crate::error::{                                                         
 // || | - - [ Group O.3.1.a: Rung-6A Identity, Baton & File-Kind/Grain Pins ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin locked by Rung-6A `metadata::types` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Revision drift halts types commit.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const METADATA_TYPES_REV: u32 = 5;                                                                             // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `metadata::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x01` OR-ed with `scan` (`0x02`) and `verify` (`0x04`) into `0x07`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Emitted in `earned_baton` on valid run.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const METADATA_TYPES_BATON_BIT: u32 = 0x01;                                                                    // ==| || [PIN] BIT=0x01  ||
 /**
  * Total supported [`MetadataFileKind`] variants (`16`, routing unknown text to `Generic`).
+ *
+ * # Value & Invariants
+ * Fixed to `16u8`; stamped into [`MetadataTypesFlightCard`] and verified in Block 4 calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Kind count drift halts types commit.
  */                                                                                                                  // | || [O.3] DOC_KC    ||
 pub const METADATA_FILE_KIND_COUNT: u8 = 16;                                                                       // ==| || [PIN] KINDS=16  ||
 /**
  * Total supported [`FrameworkGrain`] physical framing categories (`4`).
+ *
+ * # Value & Invariants
+ * Fixed to `4u8`; covers Closed Vault, Open-Border, Pure JSON, and Generic 5-Block banners.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Grain count drift halts types commit.
  */                                                                                                                  // | || [O.3] DOC_GC    ||
 pub const FRAMEWORK_GRAIN_COUNT: u8 = 4;                                                                           // ==| || [PIN] GRAINS=4  ||
 /**
  * Canonical module identifier registered inside `ACTIVE_AUDITORS`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.auditors.metadata"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identifier blocks hub commit.
  */                                                                                                                  // | || [O.3] DOC_AID   ||
 pub const METADATA_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.metadata";                     // ==| || [PIN] AUD_ID    ||
 /**
- * Canonical dot-separated Rung-6A types leaf module identifier.
+ * Canonical dot-separated Rung-6A types leaf module identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.auditors.framework.metadata.types"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identifier blocks types commit.
  */                                                                                                                  // | || [O.3] DOC_MID   ||
 pub const METADATA_TYPES_MODULE_ID: &str =                                                                           // | || [O.3] MID_0     ||
     "omnicode.track7.validator.omnicheck.auditors.framework.metadata.types";                                       // ==| || [PIN] MOD_ID    ||
@@ -175,215 +211,444 @@ pub const METADATA_TYPES_MODULE_ID: &str =                                      
 /**
  * Four structural framing grains recognized universally across Rung-6 `auditors::framework`.
  *
- * Separates a file's physical medium (closed 143-col Vault, 100-col Open-Border, pure commentless
- * RFC-8259 JSON, or universal Generic 5-Block banners) from its ontological maturity tier.
+ * # Variants
+ * - `ClosedOptionAVault (0)`: Closed Option A `143+1` framed code, data, or shell files.
+ * - `OpenTaggedBorder (1)`: `100`-col tagged open-border `.adoc`, `.md`, and `.jsonc`.
+ * - `StructuredJsonObject (2)`: Pure commentless RFC-8259 `.json` objects.
+ * - `GenericFiveBlockBanner (3)`: Universal 5-Block comment banners for non-templated text.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(u8)]` single-byte unsigned discriminant (`0..=3`) embedded in stack Flight Cards.
+ *
+ * # Invariants
+ * Separates physical framing medium from maturity tier (`+1/0/-1/NULL`) across all 5 blocks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Governs geometry rules per grain.
  */                                                                                                                  // | || [O.4] DOC_GR    ||
 #[repr(u8)]                                                                                                          // | || [O.4] GR_REPR   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] GR_DRV    ||
 pub enum FrameworkGrain {                                                                                            // | || [O.4] GR_DEF    ||
-    /** Closed Option A `143+1` Sovereign Vault frame (`Rust`, `C`, `Go`, `Shell`, `Toml`, etc.). */                 // | || [O.4] GR_D1     ||
+    /**
+     * Closed Option A `143+1` Sovereign Vault frame (`Rust`, `C`, `Go`, `Shell`, `Toml`, etc.).
+     */                                                                                                              // | || [O.4] GR_D1     ||
     ClosedOptionAVault = 0,                                                                                          // | || [O.4] GR_V1     ||
-    /** `100`-col open-border tagged ceiling/floor (`Adoc`, `Md`, inside-root `Jsonc`). */                           // | || [O.4] GR_D2     ||
+    /**
+     * `100`-col open-border tagged ceiling/floor (`Adoc`, `Md`, inside-root `Jsonc`).
+     */                                                                                                              // | || [O.4] GR_D2     ||
     OpenTaggedBorder = 1,                                                                                            // | || [O.4] GR_V2     ||
-    /** Pure RFC-8259 commentless JSON using `"block_1_metadata".."block_5_closing"` keys. */                        // | || [O.4] GR_D3     ||
+    /**
+     * Pure RFC-8259 commentless JSON using `"block_1_metadata".."block_5_closing"` keys.
+     */                                                                                                              // | || [O.4] GR_D3     ||
     StructuredJsonObject = 2,                                                                                        // | || [O.4] GR_V3     ||
-    /** Universal 5-Block comment-banner grain for non-templated files (`.gitignore`, `.txt`). */                    // | || [O.4] GR_D4     ||
+    /**
+     * Universal 5-Block comment-banner grain for non-templated files (`.gitignore`, `.txt`).
+     */                                                                                                              // | || [O.4] GR_D4     ||
     GenericFiveBlockBanner = 3,                                                                                      // | || [O.4] GR_V4     ||
 }                                                                                                                    // | || [O.4] GR_END    ||
 /**
  * Language skin classification guiding format-aware Block 1..5 extraction and verification.
+ *
+ * # Variants
+ * Covers `16` deterministic file skins (`Adoc`, `Md`, `Toml`, `Tablet`, `Frame`, `Slate`, `Cmake`,
+ * `Makefile`, `Rust`, `Go`, `C`, `OmniTape`, `Shell`, `Json`, `Jsonc`, and `Generic`).
+ *
+ * # Invariants
+ * Unknown extensions route cleanly to `Generic` (never silently misclassified as `Toml`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0104 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Passive skins reject `#!` shebangs.
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `Generic` rests cleanly on standby.
  */                                                                                                                  // | || [O.4] DOC_FK    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] FK_DRV    ||
 pub enum MetadataFileKind {                                                                                          // | || [O.4] FK_DEF    ||
-    /** AsciiDoc manual or specification (`.adoc`). */                                                               // | || [O.4] FK_D01    ||
+    /**
+     * AsciiDoc manual or specification (`.adoc`).
+     */                                                                                                              // | || [O.4] FK_D01    ||
     Adoc,                                                                                                            // | || [O.4] FK_V01    ||
-    /** Markdown manual, README storefront, or Cognitive BIOS document (`.md`). */                                   // | || [O.4] FK_D02    ||
+    /**
+     * Markdown manual, README storefront, or Cognitive BIOS document (`.md`).
+     */                                                                                                              // | || [O.4] FK_D02    ||
     Md,                                                                                                              // | || [O.4] FK_V02    ||
-    /** TOML manifest or rule data contract (`.toml`). */                                                            // | || [O.4] FK_D03    ||
+    /**
+     * TOML manifest or rule data contract (`.toml`).
+     */                                                                                                              // | || [O.4] FK_D03    ||
     Toml,                                                                                                            // | || [O.4] FK_V03    ||
-    /** Sealed 100-column Sovereign Vellum vault (`.tablet`). */                                                     // | || [O.4] FK_D04    ||
+    /**
+     * Sealed 100-column Sovereign Vellum vault (`.tablet`).
+     */                                                                                                              // | || [O.4] FK_D04    ||
     Tablet,                                                                                                          // | || [O.4] FK_V04    ||
-    /** Architectural context timber frame (`.frame`). */                                                            // | || [O.4] FK_D05    ||
+    /**
+     * Architectural context timber frame (`.frame`).
+     */                                                                                                              // | || [O.4] FK_D05    ||
     Frame,                                                                                                           // | || [O.4] FK_V05    ||
-    /** Double-bracket working roster (`.slate`). */                                                                 // | || [O.4] FK_D06    ||
+    /**
+     * Double-bracket working roster (`.slate`).
+     */                                                                                                              // | || [O.4] FK_D06    ||
     Slate,                                                                                                           // | || [O.4] FK_V06    ||
-    /** CMake build orchestration manifest (`CMakeLists.txt`, `*.cmake`). */                                         // | || [O.4] FK_D07    ||
+    /**
+     * CMake build orchestration manifest (`CMakeLists.txt`, `*.cmake`).
+     */                                                                                                              // | || [O.4] FK_D07    ||
     Cmake,                                                                                                           // | || [O.4] FK_V07    ||
-    /** GNU Make command-base orchestrator or forwarder (`Makefile`, `*.mk`). */                                     // | || [O.4] FK_D08    ||
+    /**
+     * GNU Make command-base orchestrator or forwarder (`Makefile`, `*.mk`).
+     */                                                                                                              // | || [O.4] FK_D08    ||
     Makefile,                                                                                                        // | || [O.4] FK_V08    ||
-    /** Rust source or test module (`.rs`). */                                                                       // | || [O.4] FK_D09    ||
+    /**
+     * Rust source or test module (`.rs`).
+     */                                                                                                              // | || [O.4] FK_D09    ||
     Rust,                                                                                                            // | || [O.4] FK_V09    ||
-    /** Go source or test module (`.go`, `go.mod`). */                                                               // | || [O.4] FK_D10    ||
+    /**
+     * Go source or test module (`.go`, `go.mod`).
+     */                                                                                                              // | || [O.4] FK_D10    ||
     Go,                                                                                                              // | || [O.4] FK_V10    ||
-    /** C or C++ header or source (`.c`, `.h`, `.cpp`, `.hpp`). */                                                   // | || [O.4] FK_D11    ||
+    /**
+     * C or C++ header or source (`.c`, `.h`, `.cpp`, `.hpp`).
+     */                                                                                                              // | || [O.4] FK_D11    ||
     C,                                                                                                               // | || [O.4] FK_V11    ||
-    /** Native OmniCode object or ribbon source (`.omni`, `.tape`). */                                               // | || [O.4] FK_D12    ||
+    /**
+     * Native OmniCode object or ribbon source (`.omni`, `.tape`).
+     */                                                                                                              // | || [O.4] FK_D12    ||
     OmniTape,                                                                                                        // | || [O.4] FK_V12    ||
-    /** Executable POSIX/Bash shell script or external-cache runner (`.sh`, `.bash`). */                             // | || [O.4] FK_D13    ||
+    /**
+     * Executable POSIX/Bash shell script or external-cache runner (`.sh`, `.bash`).
+     */                                                                                                              // | || [O.4] FK_D13    ||
     Shell,                                                                                                           // | || [O.4] FK_V13    ||
-    /** Pure RFC-8259 commentless JSON contract or SSOT registry (`.json`). */                                       // | || [O.4] FK_D14    ||
+    /**
+     * Pure RFC-8259 commentless JSON contract or SSOT registry (`.json`).
+     */                                                                                                              // | || [O.4] FK_D14    ||
     Json,                                                                                                            // | || [O.4] FK_V14    ||
-    /** Open-border inside-root JSONC configuration (`.jsonc`, `devcontainer.json`, `tsconfig`). */                  // | || [O.4] FK_D15    ||
+    /**
+     * Open-border inside-root JSONC configuration (`.jsonc`, `devcontainer.json`, `tsconfig`).
+     */                                                                                                              // | || [O.4] FK_D15    ||
     Jsonc,                                                                                                           // | || [O.4] FK_V15    ||
-    /** Non-templated plain-text file evaluated via universal 5-Block banners (`.gitignore`). */                     // | || [O.4] FK_D16    ||
+    /**
+     * Non-templated plain-text file evaluated via universal 5-Block banners (`.gitignore`).
+     */                                                                                                              // | || [O.4] FK_D16    ||
     Generic,                                                                                                         // | || [O.4] FK_V16    ||
 }                                                                                                                    // | || [O.4] FK_END    ||
 /**
  * Extracted Block 1 and Block 5 Sovereign Metadata attributes for a single file.
+ *
+ * # Fields
+ * Captures parsed `@tag`/JSON metadata maps, empty-tag coordinates, `M.0..M.9` chambers, Z-relief
+ * markers, vault hull widths, geometry faults, Block 5 third-key witnesses, and Line-1 shebangs.
+ *
+ * # Invariants
+ * Populated deterministically in one pass by `metadata::scan::extract_metadata_with_rules`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0101..0105 | Tryte5 244/249/243/251]`: Consumed by `metadata::verify` for scoring.
  */                                                                                                                  // | || [O.4] DOC_EM    ||
 #[derive(Debug, Clone, Default)]                                                                                     // | || [O.4] EM_DRV    ||
 pub struct ExtractedMetadata {                                                                                       // | || [O.4] EM_DEF    ||
-    /** Key-value `@tag` or JSON metadata map (lowercased key without `@`, trimmed value). */                        // | || [O.4] EM_D01    ||
+    /**
+     * Key-value `@tag` or JSON metadata map (lowercased key without `@`, trimmed value).
+     */                                                                                                              // | || [O.4] EM_D01    ||
     pub tags: BTreeMap<String, String>,                                                                              // | || [O.4] EM_F01    ||
-    /** Optional explicit `@group` tag anchoring `ALGO-02` cluster affinity. */                                      // | || [O.4] EM_D02    ||
+    /**
+     * Optional explicit `@group` tag anchoring `ALGO-02` cluster affinity.
+     */                                                                                                              // | || [O.4] EM_D02    ||
     pub group: Option<String>,                                                                                       // | || [O.4] EM_F02    ||
-    /** Any explicitly declared `@key` lines or JSON fields with empty values (`line_no, tag`). */                   // | || [O.4] EM_D03    ||
+    /**
+     * Any explicitly declared `@key` lines or JSON fields with empty values (`line_no, tag`).
+     */                                                                                                              // | || [O.4] EM_D03    ||
     pub empty_tags: Vec<(usize, String)>,                                                                            // | || [O.4] EM_F03    ||
-    /** Line number if legacy single `@date` tag is present. */                                                      // | || [O.4] EM_D04    ||
+    /**
+     * Line number if legacy single `@date` tag is present.
+     */                                                                                                              // | || [O.4] EM_D04    ||
     pub bare_date_line: Option<usize>,                                                                               // | || [O.4] EM_F04    ||
-    /** Detected `M.1`..`M.8` chamber markers inside Block 1. */                                                     // | || [O.4] EM_D05    ||
+    /**
+     * Detected `M.1`..`M.8` chamber markers inside Block 1.
+     */                                                                                                              // | || [O.4] EM_D05    ||
     pub modules_found: Vec<String>,                                                                                  // | || [O.4] EM_F05    ||
-    /** Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 1. */                                                    // | || [O.4] EM_D06    ||
+    /**
+     * Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 1.
+     */                                                                                                              // | || [O.4] EM_D06    ||
     pub z_markers_found: Vec<String>,                                                                                // | || [O.4] EM_F06    ||
-    /** True if dual-audience `PURPOSE & ARCHITECTURAL ROLE` is present in Block 1. */                               // | || [O.4] EM_D07    ||
+    /**
+     * True if dual-audience `PURPOSE & ARCHITECTURAL ROLE` is present in Block 1.
+     */                                                                                                              // | || [O.4] EM_D07    ||
     pub has_purpose_dual_audience: bool,                                                                             // | || [O.4] EM_F07    ||
-    /** True if tri-audience (`Everyday` + `Intermediate` + `Systems/Senior/CPI-SI`) appears. */                     // | || [O.4] EM_D08    ||
+    /**
+     * True if tri-audience (`Everyday` + `Intermediate` + `Systems/Senior/CPI-SI`) appears.
+     */                                                                                                              // | || [O.4] EM_D08    ||
     pub has_tri_audience: bool,                                                                                      // | || [O.4] EM_F08    ||
-    /** True if Block 1 opens a Sovereign (`140` or `143`-col) or Open-Border hull. */                               // | || [O.4] EM_D09    ||
+    /**
+     * True if Block 1 opens a Sovereign (`140` or `143`-col) or Open-Border hull.
+     */                                                                                                              // | || [O.4] EM_D09    ||
     pub has_140_vault_hull: bool,                                                                                    // | || [O.4] EM_F09    ||
-    /** Detected width of the Block 1 hull (`143`, `140`, `100`, or `0` if unframed). */                             // | || [O.4] EM_D10    ||
+    /**
+     * Detected width of the Block 1 hull (`143`, `140`, `100`, or `0` if unframed).
+     */                                                                                                              // | || [O.4] EM_D10    ||
     pub detected_vault_cols: usize,                                                                                  // | || [O.4] EM_F10    ||
-    /** Line-level geometry faults observed inside a declared Block 1 hull. */                                       // | || [O.4] EM_D11    ||
+    /**
+     * Line-level geometry faults observed inside a declared Block 1 hull.
+     */                                                                                                              // | || [O.4] EM_D11    ||
     pub vault_geometry_errors: Vec<(usize, String)>,                                                                 // | || [O.4] EM_F11    ||
-    /** True when `BLOCK 1:` banner or `"block_1_metadata"` key exists in the buffer. */                             // | || [O.4] EM_D12    ||
+    /**
+     * True when `BLOCK 1:` banner or `"block_1_metadata"` key exists in the buffer.
+     */                                                                                                              // | || [O.4] EM_D12    ||
     pub has_block1_banner: bool,                                                                                     // | || [O.4] EM_F12    ||
-    /** True when `BLOCK 5:` banner or `"block_5_closing"` key exists in the buffer. */                              // | || [O.4] EM_D13    ||
+    /**
+     * True when `BLOCK 5:` banner or `"block_5_closing"` key exists in the buffer.
+     */                                                                                                              // | || [O.4] EM_D13    ||
     pub has_block5_banner: bool,                                                                                     // | || [O.4] EM_F13    ||
-    /** True when Block 1 explicitly declares skeleton / minimal / wireframe mode. */                                // | || [O.4] EM_D14    ||
+    /**
+     * True when Block 1 explicitly declares skeleton / minimal / wireframe mode.
+     */                                                                                                              // | || [O.4] EM_D14    ||
     pub has_skeleton_marker: bool,                                                                                   // | || [O.4] EM_F14    ||
-    /** True if Block 5 holds a legacy WEB Echo (`@scripture_web_echo`). */                                          // | || [O.4] EM_D15    ||
+    /**
+     * True if Block 5 holds a legacy WEB Echo (`@scripture_web_echo`).
+     */                                                                                                              // | || [O.4] EM_D15    ||
     pub has_block5_web_echo: bool,                                                                                   // | || [O.4] EM_F15    ||
-    /** Extracted Block 5 legacy WEB echo line content. */                                                           // | || [O.4] EM_D16    ||
+    /**
+     * Extracted Block 5 legacy WEB echo line content.
+     */                                                                                                              // | || [O.4] EM_D16    ||
     pub block5_echo_line: String,                                                                                    // | || [O.4] EM_F16    ||
-    /** True if Block 5 holds a triadic V2 3rd key (`@scripture_third_key`). */                                      // | || [O.4] EM_D17    ||
+    /**
+     * True if Block 5 holds a triadic V2 3rd key (`@scripture_third_key`).
+     */                                                                                                              // | || [O.4] EM_D17    ||
     pub has_block5_third_key: bool,                                                                                  // | || [O.4] EM_F17    ||
-    /** Extracted Block 5 `@scripture_third_key` line content. */                                                    // | || [O.4] EM_D18    ||
+    /**
+     * Extracted Block 5 `@scripture_third_key` line content.
+     */                                                                                                              // | || [O.4] EM_D18    ||
     pub block5_third_key_line: String,                                                                               // | || [O.4] EM_F18    ||
-    /** Exploratory domain `@tag` keys declared beyond the 24 canonical Vault tags. */                               // | || [O.4] EM_D19    ||
+    /**
+     * Exploratory domain `@tag` keys declared beyond the 24 canonical Vault tags.
+     */                                                                                                              // | || [O.4] EM_D19    ||
     pub custom_tags: Vec<String>,                                                                                    // | || [O.4] EM_F19    ||
-    /** True if Block 1 declares `[M.0]` Metadata Index / TOC (`meta_require_index_m0`). */                          // | || [O.4] EM_D20    ||
+    /**
+     * True if Block 1 declares `[M.0]` Metadata Index / TOC (`meta_require_index_m0`).
+     */                                                                                                              // | || [O.4] EM_D20    ||
     pub has_m0_index: bool,                                                                                          // | || [O.4] EM_F20    ||
     /**
      * True if Block 1 declares `[M.9]` Metadata Contract gate (`meta_require_metadata_contract`).
      */                                                                                                              // | || [O.4] EM_D21    ||
     pub has_m9_contract: bool,                                                                                       // | || [O.4] EM_F21    ||
-    /** True if Block 1 declares `METADATA --> OPENING` flow arrow (`meta_require_flow_arrow`). */                   // | || [O.4] EM_D22    ||
+    /**
+     * True if Block 1 declares `METADATA --> OPENING` flow arrow (`meta_require_flow_arrow`).
+     */                                                                                                              // | || [O.4] EM_D22    ||
     pub has_flow_arrow: bool,                                                                                        // | || [O.4] EM_F22    ||
-    /** Extracted `@metadata_contract` payload when declared inside Block 1. */                                      // | || [O.4] EM_D23    ||
+    /**
+     * Extracted `@metadata_contract` payload when declared inside Block 1.
+     */                                                                                                              // | || [O.4] EM_D23    ||
     pub metadata_contract_line: Option<String>,                                                                      // | || [O.4] EM_F23    ||
-    /** True when `@metadata_contract` explicitly includes `no_leak=true`. */                                        // | || [O.4] EM_D24    ||
+    /**
+     * True when `@metadata_contract` explicitly includes `no_leak=true`.
+     */                                                                                                              // | || [O.4] EM_D24    ||
     pub has_metadata_contract_no_leak: bool,                                                                         // | || [O.4] EM_F24    ||
-    /** Optional exploratory Block 1 chambers (`M.10`..`M.99`, `M.X`) beyond `M.0`..`M.9`. */                        // | || [O.4] EM_D25    ||
+    /**
+     * Optional exploratory Block 1 chambers (`M.10`..`M.99`, `M.X`) beyond `M.0`..`M.9`.
+     */                                                                                                              // | || [O.4] EM_D25    ||
     pub exploratory_modules: Vec<String>,                                                                            // | || [O.4] EM_F25    ||
-    /** Extracted 3-level `Subsection` coordinates (`M.y.z`) inside Block 1. */                                      // | || [O.4] EM_D26    ||
+    /**
+     * Extracted 3-level `Subsection` coordinates (`M.y.z`) inside Block 1.
+     */                                                                                                              // | || [O.4] EM_D26    ||
     pub subsections_found: Vec<SubsectionCoord>,                                                                     // | || [O.4] EM_F26    ||
-    /** Extracted 4-level `Group` coordinates (`M.y.z.<g>`) inside Block 1. */                                       // | || [O.4] EM_D27    ||
+    /**
+     * Extracted 4-level `Group` coordinates (`M.y.z.<g>`) inside Block 1.
+     */                                                                                                              // | || [O.4] EM_D27    ||
     pub groups_found: Vec<GroupCoord>,                                                                               // | || [O.4] EM_F27    ||
-    /** True when Block 1 uses modern `100`-col tagged open-border ceilings/floors. */                               // | || [O.4] EM_D28    ||
+    /**
+     * True when Block 1 uses modern `100`-col tagged open-border ceilings/floors.
+     */                                                                                                              // | || [O.4] EM_D28    ||
     pub is_open_border_doc: bool,                                                                                    // | || [O.4] EM_F28    ||
-    /** True when Block 1 was extracted from a pure RFC-8259 `"block_1_metadata"` JSON object. */                    // | || [O.4] EM_D29    ||
+    /**
+     * True when Block 1 was extracted from a pure RFC-8259 `"block_1_metadata"` JSON object.
+     */                                                                                                              // | || [O.4] EM_D29    ||
     pub is_structured_json: bool,                                                                                    // | || [O.4] EM_F29    ||
-    /** True when a bare Line-1 executable shebang (`#!`) appeared before Block 1. */                                // | || [O.4] EM_D30    ||
+    /**
+     * True when a bare Line-1 executable shebang (`#!`) appeared before Block 1.
+     */                                                                                                              // | || [O.4] EM_D30    ||
     pub has_shebang_line1: bool,                                                                                     // | || [O.4] EM_F30    ||
 }                                                                                                                    // | || [O.4] EM_END    ||
 /**
  * Complete quad-state Block 1 assessment outcome for a single audited file.
+ *
+ * # Fields
+ * - `tier`: Final quad-state [`MetadataTier`] (`Standard`, `Minimal`, `AlignedOutdated`,
+ *   or `Misaligned`).
+ * - `extracted`: Parsed [`ExtractedMetadata`] record.
+ * - `gaps`: Explicit upgrade debt notes when `tier != Standard`.
+ * - `seal_verified_crypto`: `true` when live Track 3 V1/V2 unseal verified cleanly.
+ *
+ * # Invariants
+ * `tier == MetadataTier::Standard` implies `gaps.is_empty()` and zero hard errors emitted.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `MetadataTier::Minimal` notice.
+ * - `[W-META-0107 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `MetadataTier::AlignedOutdated` note.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `MetadataTier::Misaligned`.
  */                                                                                                                  // | || [O.4] DOC_MA    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] MA_DRV    ||
 pub struct MetadataAssessment {                                                                                      // | || [O.4] MA_DEF    ||
-    /** Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`). */                           // | || [O.4] MA_D1     ||
+    /**
+     * Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
+     */                                                                                                              // | || [O.4] MA_D1     ||
     pub tier: MetadataTier,                                                                                          // | || [O.4] MA_F1     ||
-    /** Parsed Sovereign Metadata fields and geometry flags. */                                                      // | || [O.4] MA_D2     ||
+    /**
+     * Parsed Sovereign Metadata fields and geometry flags.
+     */                                                                                                              // | || [O.4] MA_D2     ||
     pub extracted: ExtractedMetadata,                                                                                // | || [O.4] MA_F2     ||
-    /** Explicit upgrade debt reasons when `tier != Standard`. */                                                    // | || [O.4] MA_D3     ||
+    /**
+     * Explicit upgrade debt reasons when `tier != Standard`.
+     */                                                                                                              // | || [O.4] MA_D3     ||
     pub gaps: Vec<String>,                                                                                           // | || [O.4] MA_F3     ||
-    /** `true` when live Track 3 cryptographic unseal ran and succeeded. */                                          // | || [O.4] MA_D4     ||
+    /**
+     * `true` when live Track 3 cryptographic unseal ran and succeeded.
+     */                                                                                                              // | || [O.4] MA_D4     ||
     pub seal_verified_crypto: bool,                                                                                  // | || [O.4] MA_F4     ||
 }                                                                                                                    // | || [O.4] MA_END    ||
 /**
  * Quad-state T4 outcome for `metadata::types` classification (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: dedicated format kind (`Adoc..Jsonc`) resolved deterministically.
- * - `Await (0)`: `Generic` fallback or standby `None` probe resting cleanly (`I-META-0106`).
- * - `Rollback (-1)`: classification anomaly (`E-META-0105`).
- * - `Halt (-2)`: Rung-3 interlock or self-audit trip (`E-META-0108`).
+ * # Variants
+ * - `Proceed (+1)`: Dedicated format kind (`Adoc..Jsonc`) resolved deterministically.
+ * - `Await (0)`: `Generic` fallback or standby `None` probe resting cleanly.
+ * - `Rollback (-1)`: Classification anomaly detected.
+ * - `Halt (-2)`: Rung-3 interlock or self-audit trip.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant (`1`, `0`, `-1`, `-2`) for stack PODs.
+ *
+ * # Invariants
+ * Total ordering matches `Proceed > Await > Rollback > Halt` for monotone meet (`min`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby or `Generic` route.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Classification anomaly.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Types self-audit failure.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum MetadataTypesStatus {                                                                                       // | || [O.4] ST_DEF    ||
-    /** All 16 file kinds and 4 structural grains map deterministically (`+1:PROCEED`). */                           // | || [O.4] ST_D1     ||
+    /**
+     * All 16 file kinds and 4 structural grains map deterministically (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Generic fallback or standby probe resting calmly (`0:AWAIT`). */                                             // | || [O.4] ST_D2     ||
+    /**
+     * Generic fallback or standby probe resting calmly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Classification anomaly detected (`-1:ROLLBACK`). */                                                          // | || [O.4] ST_D3     ||
+    /**
+     * Classification anomaly detected (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Self-audit or Rung-3 interlock tripped fail-closed (`NULL:HALT`). */                                         // | || [O.4] ST_D4     ||
+    /**
+     * Self-audit or Rung-3 interlock tripped fail-closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `metadata::types` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `kind_count (4B) + grain_count (4B) + macro_cpi (1B) + micro_si (1B) + diag_count (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `kind_count` / `grain_count`: Pinned `16` kinds and `4` structural grains.
+ * - `macro_cpi` / `micro_si`: Double-Rail CPI-SI clarity and micro verdict.
+ * - `diag_count` / `reserved`: Active `DIAG_META_*` count (`8`) and zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact size `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4).
+ *
+ * # Invariants
+ * `reserved` is always `0`; `kind_count == 16` and `grain_count == 4` required for commit.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `macro_cpi <= 0` blocks commit.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct MetadataTypesFlightCard {                                                                                 // | || [O.4] FC_DEF    ||
-    /** Active `MetadataFileKind` count pinned at compile time (`16`). */                                            // | || [O.4] FC_D1     ||
+    /**
+     * Active `MetadataFileKind` count pinned at compile time (`16`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub kind_count: u32,                                                                                             // | || [POD] KINDS     ||
-    /** Active `FrameworkGrain` count pinned at compile time (`4`). */                                               // | || [O.4] FC_D2     ||
+    /**
+     * Active `FrameworkGrain` count pinned at compile time (`4`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub grain_count: u32,                                                                                            // | || [POD] GRAINS    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Active `DIAG_META_*` preset count (`8`). */                                                                  // | || [O.4] FC_D5     ||
+    /**
+     * Active `DIAG_META_*` preset count (`8`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub diag_count: u8,                                                                                              // | || [POD] DIAGS     ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
- * Fixed 16-byte `#[repr(C)]` zero-padding `metadata::types` Proof Sheet POD synthesized in `A.5`.
+ * Fixed 16-byte `#[repr(C)]` zero-padding `metadata::types` Proof Sheet POD synthesized in Block 4.
  *
- * Interlocks downward on `CORE_SEALED == 1` and locks `earned_baton` non-zero (upper 16 bits
- * carrying `0x01`) strictly when `validity > 0` and `t4_verdict >= 0`.
+ * # Fields
+ * - `earned_baton`: Packed baton word (`0x01 << 16` when valid, `0` on fault).
+ * - `criteria_mask` / `escalation_code`: Four-section pass mask and DAR subcode (`105`/`108`).
+ * - `sec1_verify..sec4_emerge`, `validity`, `soundness`, `t4_verdict`, `reserved`: Proof cells.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4).
+ *
+ * # Invariants
+ * Interlocks downward on `CORE_SEALED == 1`; `earned_baton != 0` iff valid and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `105` on rollback.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `108` on halt.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct MetadataTypesProofSheet {                                                                                 // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`METADATA_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`). */                          // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`METADATA_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `105` rollback, `108` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `105` rollback, `108` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 classification triad verdict (`+1/0/-1/-2`). */                                                    // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 classification triad verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [O.4] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -420,8 +685,19 @@ impl FrameworkGrain {                                                           
     /**
      * Returns the canonical snake-case label for this structural [`FrameworkGrain`].
      *
-     * Used across `metadata::scan`, `metadata::verify`, and Blocks `2..5` to report
-     * physical framing grammar without branching on individual file extensions.
+     * # Arguments
+     * - `self`: Structural grain variant classifying a file's physical framing grammar.
+     *
+     * # Returns
+     * Static lowercase snake-case identifier string (`"closed_option_a_vault"`,
+     * `"open_tagged_border"`, `"structured_json_object"`, or `"generic_five_block_banner"`).
+     *
+     * # Panics & Invariants
+     * Pure `const fn` with exhaustive matching; never panics or allocates.
+     *
+     * # Diagnostic & DAR Codes
+     * Consumed by Block `1..5` scanners and verifiers when reporting
+     * `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` geometry faults.
      */                                                                                                              // | || [B.1] DOC_AS    ||
     #[must_use]                                                                                                      // | || [B.1] MU_AS     ||
     pub const fn as_str(self) -> &'static str {                                                                      // | || [B.1] FN_AS     ||
@@ -444,9 +720,20 @@ impl MetadataFileKind {                                                         
     /**
      * Detects [`MetadataFileKind`] deterministically from file name or extension.
      *
-     * Routes POSIX/Bash scripts to [`Self::Shell`], pure RFC-8259 files to [`Self::Json`],
-     * `.jsonc`/`devcontainer.json`/`tsconfig.json` to [`Self::Jsonc`], and all other
-     * non-templated text files (such as `.gitignore`) to [`Self::Generic`].
+     * # Arguments
+     * - `path`: Target file path whose filename and extension are inspected.
+     *
+     * # Returns
+     * Matching [`MetadataFileKind`] across all 16 formats, falling back honestly to
+     * [`MetadataFileKind::Generic`] for unknown or non-templated text files.
+     *
+     * # Panics & Invariants
+     * Never panics on missing filenames, non-UTF-8 bytes, or extensionless paths; delegates
+     * `.sh`, `.json`, and `.jsonc` detection to `common::paths`.
+     *
+     * # Diagnostic & DAR Codes
+     * Unknown paths route to [`MetadataFileKind::Generic`] (`0:AWAIT` under
+     * `[I-META-0106 | Tryte5 245/0xF5 Await]`) rather than false `Toml` classification.
      */                                                                                                              // | || [B.2] DOC_FP    ||
     #[must_use]                                                                                                      // | || [B.2] MU_FP     ||
     pub fn from_path(path: &Path) -> Self {                                                                          // | || [B.2] FN_FP     ||
@@ -490,9 +777,19 @@ impl MetadataFileKind {                                                         
     /**
      * Returns the structural [`FrameworkGrain`] governing this [`MetadataFileKind`].
      *
-     * Splits all 16 kinds cleanly into `ClosedOptionAVault` (`143+1` framed code/Shell),
-     * `OpenTaggedBorder` (`100`-col `.adoc`/`.md`/`.jsonc`), `StructuredJsonObject`
-     * (commentless RFC-8259 `.json`), and `GenericFiveBlockBanner` (non-templated text).
+     * # Arguments
+     * - `self`: Classified file format variant.
+     *
+     * # Returns
+     * One of the 4 [`FrameworkGrain`] physical framing families: `ClosedOptionAVault`,
+     * `OpenTaggedBorder`, `StructuredJsonObject`, or `GenericFiveBlockBanner`.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` covering all 16 [`MetadataFileKind`] variants exhaustively; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Selects the Block `1..5` framing checks that emit
+     * `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` (`DIAG_META_GEOMETRY_DRIFT`).
      */                                                                                                              // | || [B.2] DOC_GR    ||
     #[must_use]                                                                                                      // | || [B.2] MU_GR     ||
     pub const fn grain(self) -> FrameworkGrain {                                                                     // | || [B.2] FN_GR     ||
@@ -509,8 +806,19 @@ impl MetadataFileKind {                                                         
     /**
      * Returns `true` when this format supports closed `143`-col or open-border Block 1 Vaults.
      *
-     * Returns `false` strictly for commentless [`Self::Json`] (which carries a JSON object
-     * `"block_1_metadata"`) and [`Self::Generic`] plain-text files.
+     * # Arguments
+     * - `self`: Classified file format variant.
+     *
+     * # Returns
+     * `false` strictly for commentless [`Self::Json`] and [`Self::Generic`] plain-text files;
+     * `true` for all 14 framed or open-border formats.
+     *
+     * # Panics & Invariants
+     * Pure `const fn`; never panics or allocates.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards Block 1 hull extraction so pure JSON and generic text do not trigger spurious
+     * `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` closed-vault errors.
      */                                                                                                              // | || [B.2] DOC_V140  ||
     #[must_use]                                                                                                      // | || [B.2] MU_V140   ||
     pub const fn supports_vault_140(self) -> bool {                                                                  // | || [B.2] FN_V140   ||
@@ -519,8 +827,18 @@ impl MetadataFileKind {                                                         
     /**
      * Returns `true` when Line 1 may legally carry a bare `#!` executable shebang.
      *
-     * Strictly `true` for [`Self::Shell`]; passive data formats fail closed with
-     * `[E-META-0104 | Tryte5 243/0xF3 Halt]` (`DIAG_META_WX_VIOLATION`) if `#!` appears.
+     * # Arguments
+     * - `self`: Classified file format variant.
+     *
+     * # Returns
+     * `true` strictly for [`Self::Shell`]; `false` for all other 15 formats.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` enforcing the W^X passive-data boundary; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Passive formats carrying `#!` on Line 1 fail closed with
+     * `[E-META-0104 | Tryte5 243/0xF3 Halt]` (`DIAG_META_WX_VIOLATION`).
      */                                                                                                              // | || [B.2] DOC_SHB   ||
     #[must_use]                                                                                                      // | || [B.2] MU_SHB    ||
     pub const fn allows_shebang_line1(self) -> bool {                                                                // | || [B.2] FN_SHB    ||
@@ -529,8 +847,19 @@ impl MetadataFileKind {                                                         
     /**
      * Returns `true` when this file kind is strictly passive data (`wx_safe=true`).
      *
-     * Passive formats (`Toml`, `Tablet`, `Frame`, `Slate`, `Json`, `Jsonc`) must never
-     * begin with an executable `#!` shebang (`[E-META-0104 | Tryte5 243/0xF3 Halt]`).
+     * # Arguments
+     * - `self`: Classified file format variant.
+     *
+     * # Returns
+     * `true` for `Toml`, `Tablet`, `Frame`, `Slate`, `Json`, and `Jsonc`; `false` otherwise.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` locking passive configuration files against executable headers; never
+     * panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Pairs with `has_shebang_line1` in `metadata::verify` to trigger
+     * `[E-META-0104 | Tryte5 243/0xF3 Halt]` (`DIAG_META_WX_VIOLATION`).
      */                                                                                                              // | || [B.2] DOC_WX    ||
     #[must_use]                                                                                                      // | || [B.2] MU_WX     ||
     pub const fn is_passive_wx_data(self) -> bool {                                                                  // | || [B.2] FN_WX     ||
@@ -542,8 +871,19 @@ impl MetadataFileKind {                                                         
     /**
      * Returns the canonical lowercase format tag mixed into `ALGO-02` `V2` `shape_digest`.
      *
-     * Binds every sealed file to its concrete file-kind identity so cross-format seal
-     * transplantation fails cryptographic verification cleanly.
+     * # Arguments
+     * - `self`: Classified file format variant.
+     *
+     * # Returns
+     * Static lowercase format slug (`"rust"`, `"shell"`, `"json"`, `"jsonc"`, etc.) bound
+     * into the file's structural shape hash.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` with exhaustive matching across all 16 variants; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Cross-format seal reuse fails V2 verification under
+     * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_META_MISALIGNED`).
      */                                                                                                              // | || [B.2] DOC_ST    ||
     #[must_use]                                                                                                      // | || [B.2] MU_ST     ||
     pub const fn shape_tag(self) -> &'static str {                                                                   // | || [B.2] FN_ST     ||
@@ -569,16 +909,40 @@ impl MetadataFileKind {                                                         
 }                                                                                                                    // | || [B.2] IMP_FKE   ||
 impl MetadataAssessment {                                                                                            // | || [B.2] IMP_MA    ||
     /**
-     * Returns `true` when this Block 1 assessment cleared with zero hard errors
-     * (`Standard`, `Minimal`, or `AlignedOutdated`).
+     * Returns `true` when this Block 1 assessment cleared with zero hard errors.
+     *
+     * # Arguments
+     * - `&self`: Completed Block 1 [`MetadataAssessment`] to inspect.
+     *
+     * # Returns
+     * `true` for `Standard`, `Minimal`, or `AlignedOutdated`; `false` for `Misaligned`.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` reading only `self.tier`; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` strictly when hard faults emitted
+     * `[E-META-0101..0105]` (`DIAG_META_*`) and dropped `tier` to `Misaligned`.
      */                                                                                                              // | || [B.2] DOC_PT    ||
     #[must_use]                                                                                                      // | || [B.2] MU_PT     ||
     pub const fn is_passing_tier(&self) -> bool {                                                                    // | || [B.2] FN_PT     ||
         !matches!(self.tier, MetadataTier::Misaligned)                                                             // ==| || [B.2] PT_RET    ||
     }                                                                                                                // | || [B.2] FN_PTE    ||
     /**
-     * Returns `true` strictly when this file achieved full `+1:STANDARD` Block 1 compliance
-     * with zero upgrade debt gaps.
+     * Returns `true` strictly when this file achieved full `+1:STANDARD` Block 1 compliance.
+     *
+     * # Arguments
+     * - `&self`: Completed Block 1 [`MetadataAssessment`] to inspect.
+     *
+     * # Returns
+     * `true` if and only if `self.tier == MetadataTier::Standard` and `self.gaps.is_empty()`.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate with zero allocation or mutation; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Any non-empty `gaps` keeps the file in `[I-META-0106 | Tryte5 245/0xF5 Await]`
+     * (`Minimal`) or `[W-META-0107 | Tryte5 245/0xF5 Await]` (`AlignedOutdated`).
      */                                                                                                              // | || [B.2] DOC_ST2   ||
     #[must_use]                                                                                                      // | || [B.2] MU_ST2    ||
     pub fn is_standard(&self) -> bool {                                                                              // | || [B.2] FN_ST2    ||
@@ -595,9 +959,19 @@ impl MetadataAssessment {                                                       
 /**
  * Evaluates an optional [`MetadataFileKind`] into its quad-state [`MetadataTypesStatus`].
  *
+ * # Arguments
+ * - `kind`: Optional classified file kind (`None` for standby probe, `Some(k)` for live).
+ *
+ * # Returns
+ * [`MetadataTypesStatus::Proceed`] for all 15 dedicated formats, or
+ * [`MetadataTypesStatus::Await`] for `None` and [`MetadataFileKind::Generic`].
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero allocation; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kinds (`Adoc..Jsonc`) -> `MetadataTypesStatus::Proceed` (`+1:PROCEED`)
- * - `None` or [`MetadataFileKind::Generic`] -> `MetadataTypesStatus::Await` (`I-META-0106`)
+ * - Dedicated format kinds (`Adoc..Jsonc`) -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
+ * - `None` or [`MetadataFileKind::Generic`] -> `[I-META-0106 | Tryte5 245/0xF5 Await]`
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub const fn eval_metadata_types_status(kind: Option<MetadataFileKind>) -> MetadataTypesStatus {                     // | || [B.3] FN_EV     ||
@@ -649,8 +1023,19 @@ const _: () = assert!(                                                          
 /**
  * Returns `true` when all static Rung-6A `metadata::types` invariants hold at compile time.
  *
- * Confirms `CORE_SEALED == 1`, `Rev 5`, baton `0x01`, `16` file kinds, `4` structural grains,
- * and exact 12B/16B `#[repr(C)]` POD sizes cleanly without touching disk.
+ * # Arguments
+ * None (evaluates compile-time constants and `size_of` pins).
+ *
+ * # Returns
+ * `true` when `CORE_SEALED == 1`, `Rev 5`, baton `0x01`, `16` kinds, `4` grains, and
+ * 12B/16B `#[repr(C)]` POD sizes all match.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero allocation or I/O; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Any failure maps to `[E-META-0108 | Tryte5 243/0xF3 Halt]` inside
+ * [`metadata_types_self_audit`] and [`metadata_types_proof_sheet`].
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn metadata_types_static_proof() -> bool {                                                                 // | || [A.1] FN_SP     ||
@@ -669,8 +1054,21 @@ pub const fn metadata_types_static_proof() -> bool {                            
 /**
  * Executes a non-destructive self-audit verifying all 4 grains and 16 file-kind mappings.
  *
+ * # Arguments
+ * None (runs pure in-memory `Path::new` classification probes across all 4 grains).
+ *
+ * # Returns
+ * `Ok(())` when Shell, JSON, JSONC, devcontainer, Generic, and W^X predicates all hold.
+ *
  * # Errors
- * Returns `Err("[E-META-0108] ...")` (`Tryte5 243/0xF3 Halt`) if any kind or grain drifts.
+ * Returns `Err("[E-META-0108] ...")` if any file-kind or grain predicate drifts.
+ *
+ * # Panics & Invariants
+ * Read-only in-memory validation with zero filesystem access; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Any predicate drift escalates to `[E-META-0108 | Tryte5 243/0xF3 Halt]`
+ * (`DIAG_META_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn metadata_types_self_audit() -> Result<(), &'static str> {                                                     // | || [A.2] FN_SA     ||
     if !metadata_types_static_proof()                                                                                // | || [A.2] SA_SP     ||
@@ -701,9 +1099,19 @@ pub fn metadata_types_self_audit() -> Result<(), &'static str> {                
 /**
  * Runs the live Signal Triad gate over `Option<MetadataFileKind>` cleanly.
  *
+ * # Arguments
+ * - `kind`: Optional classified file kind to evaluate after self-audit clearance.
+ *
+ * # Returns
+ * [`MetadataTypesStatus::Halt`] on self-audit failure, else [`eval_metadata_types_status`].
+ *
+ * # Panics & Invariants
+ * Fails closed before classifying `kind` if [`metadata_types_self_audit`] fails; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `MetadataTypesStatus::Halt` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`)
- * - Otherwise delegates to [`eval_metadata_types_status`] (`Proceed` or `Await`)
+ * - Self-audit failure -> `[E-META-0108 | Tryte5 243/0xF3 Halt]`
+ * - Dedicated format kind -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
+ * - `None` or `Generic` -> `[I-META-0106 | Tryte5 245/0xF5 Await]`
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn metadata_types_triad_gate(kind: Option<MetadataFileKind>) -> MetadataTypesStatus {                            // | || [A.3] FN_TG     ||
@@ -723,6 +1131,21 @@ pub fn metadata_types_triad_gate(kind: Option<MetadataFileKind>) -> MetadataType
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW_IT  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUP   ||
+    /**
+     * Section 1 (`Always Pass`) inline test verifying Shell, JSON, JSONC, and Generic routing.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when all 4 newly added file kinds classify and emit exact `shape_tag` slugs.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if any path classifier or shape tag drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms baseline `+1:PROCEED` classification across all 4 structural grains.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_AT     ||
     fn test_metadata_types_sec1_always_pass_new_grains() {                                                           // | || [A.4] T1_FN     ||
         assert_eq!(                                                                                                  // | || [A.4] T1_1A     ||
@@ -738,6 +1161,21 @@ mod tests {                                                                     
         assert_eq!(MetadataFileKind::Jsonc.shape_tag(), "jsonc");                                                    // | || [A.4] T1_7      ||
         assert_eq!(MetadataFileKind::Generic.shape_tag(), "generic");                                                // | || [A.4] T1_8      ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test ensuring unknown extensions never map to `Toml`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `notes.txt` routes to `Generic` and W^X passive-data flags stay distinct.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_ne!` / `assert!` on legacy `Toml` fallback or W^X inversion.
+     *
+     * # Diagnostic & DAR Codes
+     * Protects `[E-META-0104 | Tryte5 243/0xF3 Halt]` passive-data boundary accuracy.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_AT     ||
     fn test_metadata_types_sec2_never_fail_no_false_toml_fallback() {                                                // | || [A.4] T2_FN     ||
         assert_ne!(MetadataFileKind::from_path(Path::new("notes.txt")), MetadataFileKind::Toml);                     // | || [A.4] T2_1      ||
@@ -745,6 +1183,22 @@ mod tests {                                                                     
         assert!(MetadataFileKind::Json.is_passive_wx_data());                                                        // | || [A.4] T2_3      ||
         assert!(!MetadataFileKind::Shell.is_passive_wx_data());                                                      // | || [A.4] T2_4      ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test locking grain labels, `DIAG_META_WX_VIOLATION`,
+     * and `Generic` standby triage.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when grain labels, subcode `104`, and `Await` triage match expected constants.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if grain labels or subcode numbering drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Locks `[E-META-0104 | Tryte5 243/0xF3 Halt]` and `[I-META-0106 | Tryte5 245/0xF5 Await]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_AT     ||
     fn test_metadata_types_sec3_invariants_diag_codes_and_grains() {                                                 // | || [A.4] T3_FN     ||
         assert_eq!(FrameworkGrain::StructuredJsonObject.as_str(), "structured_json_object");                         // | || [A.4] T3_1      ||
@@ -755,6 +1209,21 @@ mod tests {                                                                     
             MetadataTypesStatus::Await                                                                               // | || [A.4] T3_4B     ||
         );                                                                                                           // | || [A.4] T3_4C     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying Proof Sheet synthesis and `0x01` commit.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `metadata_types_proof_sheet` sets `0x000F`, readiness holds, and commit clears.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if Proof Sheet baton or Commit Law fails.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `+1:PROCEED` `0x01` release without `[E-META-0108 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_AT     ||
     fn test_metadata_types_sec4_emergence_proof_sheet_and_commit() {                                                 // | || [A.4] T4_FN     ||
         let ps = metadata_types_proof_sheet(Some(MetadataFileKind::Shell));                                          // | || [A.4] T4_PS     ||
@@ -778,9 +1247,20 @@ mod tests {                                                                     
  * Evaluates `metadata::types` criteria once (`1x`) and synthesizes a 16B
  * [`MetadataTypesProofSheet`].
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] evaluated for Section 3 live triad status.
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`MetadataTypesProofSheet`] packing `earned_baton`, criteria mask,
+ * section verdicts, validity, soundness, and escalation subcode.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation consumed once by Block 5 Flight Card builders; never panics.
+ *
  * # Diagnostic & DAR Codes
  * - Releases `earned_baton` (`0x01` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
- * - Encodes `escalation_code = 108` (`E-META-0108`) on halt or `105` (`E-META-0105`) on rollback.
+ * - Encodes `escalation_code = 108` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`) on halt or
+ *   `105` (`[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn metadata_types_proof_sheet(kind: Option<MetadataFileKind>) -> MetadataTypesProofSheet {                       // | || [A.5] FN_PS     ||
@@ -841,8 +1321,20 @@ pub fn metadata_types_proof_sheet(kind: Option<MetadataFileKind>) -> MetadataTyp
  * Synthesizes the 12-byte [`MetadataTypesFlightCard`] by evaluating
  * [`metadata_types_proof_sheet`] once (`1x`).
  *
- * Captures `16` file kinds, `4` structural grains, `8` `DIAG_META_*` presets, and both
- * CPI-/SI rails without double-running Block 4 checks.
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] evaluated once for live Section 3 status.
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`MetadataTypesFlightCard`] capturing `16` kinds, `4` grains,
+ * `8` `DIAG_META_*` presets, and both CPI-/SI rails.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap synthesis avoiding double evaluation of Block 4 checks; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Valid `kind` -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
+ * - `None` or `Generic` -> `micro_si = 0` (`[I-META-0106 | Tryte5 245/0xF5 Await]`)
+ * - Self-audit halt -> `macro_cpi = -2`, `micro_si = -2` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`)
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn metadata_types_flight_card(kind: Option<MetadataFileKind>) -> MetadataTypesFlightCard {                       // | || [C.1] FN_FC     ||
@@ -859,7 +1351,17 @@ pub fn metadata_types_flight_card(kind: Option<MetadataFileKind>) -> MetadataTyp
 /**
  * Returns `true` when `metadata::types` earns its `0x01` leaf baton cleanly.
  *
- * Evaluates [`metadata_types_proof_sheet`] for `MetadataFileKind::Rust` and checks `earned_baton`.
+ * # Arguments
+ * None (evaluates `metadata_types_proof_sheet(Some(MetadataFileKind::Rust))`).
+ *
+ * # Returns
+ * `true` when `earned_baton != 0`, else `false`.
+ *
+ * # Panics & Invariants
+ * Non-destructive readiness check; never panics or writes disk.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever `[E-META-0108 | Tryte5 243/0xF3 Halt]` trips in Block 4.
  */                                                                                                                  // | || [C.1] DOC_RD    ||
 #[must_use]                                                                                                          // | || [C.1] MU_RD     ||
 pub fn is_metadata_types_ready() -> bool {                                                                           // | || [C.1] FN_RD     ||
@@ -873,8 +1375,20 @@ pub fn is_metadata_types_ready() -> bool {                                      
 // || | ---[ C.2.1: Double-Rail & Tryte5 Projection Functions ([STD]) ]------------------------------------------------ | || [C.2.1] PROJ    ||
 // || | - - [ Group C.2.1.a: `project_metadata_types_rail` & `project_metadata_types_tryte5` ] - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 /**
- * Projects [`MetadataTypesFlightCard`] onto its CPI-/SI Double-Rail status label
- * (`"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or `"TRIPWIRE:HALT"`).
+ * Projects [`MetadataTypesFlightCard`] onto its CPI-/SI Double-Rail status label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataTypesFlightCard`].
+ *
+ * # Returns
+ * `"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or `"TRIPWIRE:HALT"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` matching `(card.macro_cpi, card.micro_si)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps `-2` -> `[E-META-0108 | Tryte5 243/0xF3 Halt]`, `-1` ->
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`, `0` -> `[I-META-0106 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [C.2] DOC_RL    ||
 #[must_use]                                                                                                          // | || [C.2] MU_RL     ||
 pub const fn project_metadata_types_rail(card: &MetadataTypesFlightCard) -> &'static str {                           // | || [C.2] FN_RL     ||
@@ -888,7 +1402,17 @@ pub const fn project_metadata_types_rail(card: &MetadataTypesFlightCard) -> &'st
 /**
  * Projects [`MetadataTypesFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
  *
- * Maps `+1 -> 246` (`Proceed`), `0 -> 245` (`Await`), `-1 -> 244` (`Rollback`), and `-2 -> 243`.
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataTypesFlightCard`].
+ *
+ * # Returns
+ * `246` (`Proceed`), `245` (`Await`), `244` (`Rollback`), or `243` (`Halt`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` over `card.micro_si`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps directly to Track 0 Tryte5 sentinels (`243/0xF3 Halt` through `246/0xF6 Proceed`).
  */                                                                                                                  // | || [C.2] DOC_T5    ||
 #[must_use]                                                                                                          // | || [C.2] MU_T5     ||
 pub const fn project_metadata_types_tryte5(card: &MetadataTypesFlightCard) -> u8 {                                   // | || [C.2] FN_T5     ||
@@ -903,6 +1427,14 @@ pub const fn project_metadata_types_tryte5(card: &MetadataTypesFlightCard) -> u8
 // || | - - [ Group C.3.1.a: `METADATA_TYPES_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Compile-time earned baton seal confirming Rung-6A `metadata::types` (`0x01`) stands sealed.
+ *
+ * # Value & Invariants
+ * Fixed at `1` after Block 4 static calipers verify all 16 kinds, 4 grains, and 12B/16B PODs;
+ * read by `metadata::scan`, `metadata::verify`, and `metadata/mod.rs` in O(1).
+ *
+ * # Diagnostic & DAR Codes
+ * Any non-`1` drift halts downstream compile-time assertions and
+ * `[E-META-0108 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const METADATA_TYPES_SEALED: u32 = 1;                                                                          // ==| || [PIN] SEALED=1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -915,7 +1447,18 @@ pub const METADATA_TYPES_SEALED: u32 = 1;                                       
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release baton `0x01`.
  *
- * Requires pinned kind/grain counts (`16`/`4`), positive `macro_cpi`, `micro_si >= 0`, pad `0`.
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataTypesFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `kind_count == 16`, `grain_count == 4`, `macro_cpi > 0`,
+ * `micro_si >= 0`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` gating [`commit_metadata_types_baton`]; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal maps to `[E-META-0108 | Tryte5 243/0xF3 Halt]` in [`commit_metadata_types_baton`].
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_metadata_types(card: &MetadataTypesFlightCard) -> bool {                                     // | || [C.4] FN_CAN    ||
@@ -927,8 +1470,20 @@ pub const fn can_commit_metadata_types(card: &MetadataTypesFlightCard) -> bool {
  * Atomically verifies [`can_commit_metadata_types`] before releasing `METADATA_TYPES_BATON_BIT`
  * (`0x01`).
  *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataTypesFlightCard`] seeking leaf baton release.
+ *
+ * # Returns
+ * `Ok(METADATA_TYPES_BATON_BIT)` (`0x01`) when all Commit Law invariants pass cleanly.
+ *
  * # Errors
- * Returns `Err("[E-META-0108] ...")` (`Tryte5 243/0xF3 Halt`) when Commit Law refuses release.
+ * Returns `Err("[E-META-0108] ...")` whenever [`can_commit_metadata_types`] returns `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero side effects; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal emits `[E-META-0108 | Tryte5 243/0xF3 Halt]` (`DIAG_META_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_metadata_types_baton(                                                                            // | || [C.4] FN_CMT    ||
     card: &MetadataTypesFlightCard,                                                                                  // | || [C.4] FN_CMT1   ||

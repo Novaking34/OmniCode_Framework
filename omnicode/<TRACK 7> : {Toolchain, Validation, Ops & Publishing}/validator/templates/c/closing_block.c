@@ -52,7 +52,12 @@ omni_template_unit_execute(                                                     
 // || | ---[ C.1.2: Standalone c_probe Driver Entrypoint ([OPT/EXT: standalone_probe]) ]------------------------------- | || [C.1.2] PROBE   ||
 // || | - - [ Group C.1.2.a: Optional CTest Probe main() Harness ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.2.a   ||
 #ifdef OMNI_TEMPLATE_STANDALONE_PROBE                                                                                // | || [C.1.2] PRB_IF  ||
-/** @brief Run standalone c_probe header + TU execution and map T4 states. @return 0/1/2. */                         // | || [C.1.2] DOC_MN  ||
+/**
+ * @brief Run standalone `c_probe` header and TU execution and map T4 states to POSIX exit codes.
+ * @return `0` (`OMNI_TMPL_AWAIT`/PROCEED), `1` (`ROLLBACK`), or `2` (`HALT`).
+ * @note Invariant: Zero-heap C99..C23 probe driver (`OMNI_TEMPLATE_STANDALONE_PROBE`).
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` maps to exit code `2` on failed readiness.
+ */                                                                                                                  // | || [C.1.2] DOC_MN  ||
 int main(void) {                                                                                                     // | || [C.1.2] FN_MAIN ||
   omnicode_template_cfg_t resolved;                                                                                  // | || [C.1.2] CFG_VAR ||
   omnicode_template_source_t src = OMNI_TMPL_SRC_FALLBACK;                                                           // | || [C.1.2] SRC_VAR ||
@@ -135,9 +140,17 @@ omni_tmpl_unit_project_tryte5(const omnicode_template_unit_proof_sheet_t *ps) { 
 // || | ---[ C.3.1: Closing Proof Card & Canonical TU Identity Seal Macros ([MIN/REQ]) ]------------------------------- | || [C.3.1] CARD_HD ||
 // || | - - [ Group C.3.1.a: Proof Binding & TU Compile-Time Seals ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 // || | PROOF_CARD: BODY_REF=B.1..B.3 | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND) | T4_STATE=+1:PROCEED                 | || [C.3.1] PROOF   ||
-/** @brief Canonical stable module identifier string sealing this Track N ISO C translation unit. */                 // | || [C.3.1] DOC_ID  ||
+/**
+ * @brief Canonical stable module identifier string sealing this Track N ISO C translation unit.
+ * @note Value: Exact ASCII mirror of Block 1 `@id`; locked once across all C99..C23 builds.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` if empty or out of sync with Block 1.
+ */                                                                                                                  // | || [C.3.1] DOC_ID  ||
 #define OMNI_TEMPLATE_UNIT_ID "omnicode.trackN.layer.module.c"                                                       // | || [C.3.1] UNIT_ID ||
-/** @brief Compile-time marker confirming all 5 Blocks of this C unit reached Block 5 closure. */                    // | || [C.3.1] DOC_SL  ||
+/**
+ * @brief Compile-time marker confirming all 5 Blocks of this C unit reached Block 5 closure (`1`).
+ * @note Value: Fixed at `1`; checked by `C.4` `omni_tmpl_unit_can_commit` before handoff.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` blocks commit whenever unset.
+ */                                                                                                                  // | || [C.3.1] DOC_SL  ||
 #define OMNI_TEMPLATE_UNIT_SEALED 1                                                                                // ==| || [C.3.1] SEALED  ||
 // || | NOTE ([OMITTED]): Pure .c units open no #ifndef guard or file-wide extern "C" in O.1..O.2 (guard_close=omitted).| || [C.3.1] OMITTED ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||

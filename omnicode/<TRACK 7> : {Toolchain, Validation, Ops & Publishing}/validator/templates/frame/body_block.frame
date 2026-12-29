@@ -12,7 +12,7 @@
 || +---[ B.1: [MIN/REQ] [Square] <PYRAMID> Downward Organic Layer Hierarchy (Rank 0..2 Acyclic DAG) | Z=0 LAYER DAG ]---+ || [MIN/REQ] B.1   ||
 || | DOC: WHAT - Draws rank-ordered directories as an indented `<PYRAMID>` staircase gated by `<--!` prerequisites.     | || [B.1] DOC_WHAT  ||
 || | DOC: WHY  - Visual indentation mirrors load-bearing gravity: wide immutable Rank 0 base supports upper ranks.      | || [B.1] DOC_WHY   ||
-|| | DOC: HOW  - `parse_track_policy_frame` & `body.rs` verify rank monotonicity (`dep_rank <= rank`, `acyclic_dag`).   | || [B.1] DOC_HOW   ||
+|| | DOC: HOW  - Verifies rank monotonicity (`dep_rank <= rank`, `acyclic_dag`) & coded DAR `[E-OMNI-0501..0503]`.      | || [B.1] DOC_HOW   ||
 || | ---[ B.1.1: Ground Floor Base (Rank 0 Immutable Data) ]----------------------------------------------------------- | || [B.1.1] BASE_R0 ||
 || | - - [ Group B.1.1.a: Immutable Rank 0 Foundation ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 +==[ layers ]=============================================================================================================+===================+

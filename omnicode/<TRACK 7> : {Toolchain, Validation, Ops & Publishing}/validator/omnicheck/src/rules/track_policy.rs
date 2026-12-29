@@ -132,7 +132,7 @@ use crate::common::vault::{                                                     
     VAULT_SEALED, is_supported_vault_width, vault_pillar_idx_for_width,                                              // | || [O.2] USE_VL1   ||
     vault_room_right_idx_for_width,                                                                                  // | || [O.2] USE_VL2   ||
 };                                                                                                                   // | || [O.2] USE_VLE   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Track Policy Revision, Baton Bit & Diagnostic Pins | Z=0 PINS ]------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x10`, max Track index `7` & `DIAG_RULE_TRACK_*` (`E-RULE-0501..0504`).         | || [O.3] DOC_WHAT  ||
@@ -142,36 +142,47 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x10, MAX_TRACK_NUMBER=7 & E-RULE-0501..0504 ] - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Track policy interface revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and runtime in commit gates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: revision mismatch halts Rung 4E.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const TRACK_POLICY_REV: u32 = 5;                                                                               // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit for Rung-4E `rules::track_policy` (`0x10`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x10` (`u32`), bitwise-disjoint from sibling Rung-4 leaves (`0x01..0x20`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on preflight fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const TRACK_POLICY_BATON_BIT: u32 = 0x10;                                                                      // ==| || [PIN] BATON=10  ||
 /**
  * Maximum valid OmniCode Track number (`7`, spanning Tracks `0..=7`).
+ *
+ * # Value & Invariants
+ * - Fixed at `7` (`u8`), enforced by [`is_valid_track_number`] across Tracks `0..=7`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Track number `> 7`.
  */                                                                                                                  // | || [O.3] DOC_MAX   ||
 pub const MAX_TRACK_NUMBER: u8 = 7;                                                                                  // | || [PIN] MAX_TRK=7 ||
 /**
- * Diagnostic code `[E-RULE-0501 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]` for Track > 7.
+ * Re-exports the 4 canonical Rung-4E `rules::track_policy` diagnostic codes from `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_RULE_TRACK_INVALID_NUM`: `[E-RULE-0501 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_RULE_TRACK_INVALID_UTF8`: `[E-RULE-0502 | Tryte5 251/0xFB TrapParityCrc]`
+ * - `DIAG_RULE_TRACK_MALFORMED_LAYER`: `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`
+ * - `DIAG_RULE_TRACK_POLICY_HALT`: `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.3] DOC_D1    ||
-pub const DIAG_RULE_TRACK_INVALID_NUM: OmniDiagCode =                                                                // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 501, Tryte5Trunk::TrapBounds);                     // | || [PIN] E_0501    ||
-/**
- * Diagnostic code `[E-RULE-0502 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]` for bad UTF-8.
- */                                                                                                                  // | || [O.3] DOC_D2    ||
-pub const DIAG_RULE_TRACK_INVALID_UTF8: OmniDiagCode =                                                               // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 502, Tryte5Trunk::TrapParityCrc);                  // | || [PIN] E_0502    ||
-/**
- * Diagnostic code `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for malformed layer.
- */                                                                                                                  // | || [O.3] DOC_D3    ||
-pub const DIAG_RULE_TRACK_MALFORMED_LAYER: OmniDiagCode =                                                            // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 503, Tryte5Trunk::Rollback);                       // | || [PIN] E_0503    ||
-/**
- * Diagnostic code `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]` for Python or audit trip.
- */                                                                                                                  // | || [O.3] DOC_D4    ||
-pub const DIAG_RULE_TRACK_POLICY_HALT: OmniDiagCode =                                                                // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 504, Tryte5Trunk::Halt);                         // ==| || [PIN] E_0504    ||
+pub use crate::error::{                                                                                              // | || [O.3] D1_DEF    ||
+    DIAG_RULE_TRACK_INVALID_NUM, DIAG_RULE_TRACK_INVALID_UTF8, DIAG_RULE_TRACK_MALFORMED_LAYER,                      // | || [O.3] D2_DEF    ||
+    DIAG_RULE_TRACK_POLICY_HALT,                                                                                     // | || [O.3] D3_DEF    ||
+};                                                                                                                 // ==| || [PIN] E_0504    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: TrackLayer, TrackPolicy, Quad-State Status & 20B/16B Proof PODs | Z=0 ONTOLOGY ]-----------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `TrackLayer`, `TrackPolicy`, `TrackPolicyStatus`, 20B Flight Card & 16B Proof Sheet PODs.   | || [O.4] DOC_WHAT  ||
@@ -181,147 +192,322 @@ pub const DIAG_RULE_TRACK_POLICY_HALT: OmniDiagCode =                           
 // || | - - [ Group O.4.1.a: TrackPolicyStatus, TrackPolicyFlightCard (20B) & ProofSheet (16B) ] - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome for Rung-4E `rules::track_policy` validation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (+1)`: Track policy verified with non-empty ID, zero Python & valid layers.
+ * - `Await (0)`: valid Track policy with zero declared layers standing by.
+ * - `Rollback (-1)`: empty ID, malformed layer, or out-of-range Track index.
+ * - `Halt (-2)`: `python_allowed = true` or self-audit invariant tripped fail-closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Discriminants are pinned compile-time in Block 4 `A.1` static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501..0503 | Tryte5 244/249/251]` (`Rollback`), `[E-RULE-0504 | Tryte5 243]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum TrackPolicyStatus {                                                                                         // | || [O.4] ST_DEF    ||
-    /** Track policy verified with non-empty ID, zero Python & valid layers (`+1:PROCEED`). */                       // | || [O.4] ST_D1     ||
+    /**
+     * Track policy verified with non-empty ID, zero Python & valid layers (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Valid Track policy with zero declared layers standing by (`0:AWAIT`). */                                     // | || [O.4] ST_D2     ||
+    /**
+     * Valid Track policy with zero declared layers standing by (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Empty ID, malformed layer, or out-of-range Track index (`-1:ROLLBACK`). */                                   // | || [O.4] ST_D3     ||
+    /**
+     * Empty ID, malformed layer, or out-of-range Track index (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** `python_allowed = true` or self-audit invariant tripped fail-closed (`NULL:HALT`). */                        // | || [O.4] ST_D4     ||
+    /**
+     * `python_allowed = true` or self-audit invariant tripped fail-closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Track Policy Flight Card POD.
+ *
+ * # Fields
+ * - `interface_rev`, `baton_bit`: ABI rev (`5`) and earned Rung-4E baton (`0x10` or `0`).
+ * - `layer_count`, `max_line_cols`: declared layer count and line width limit.
+ * - `macro_cpi`, `micro_si`, `tryte5_trunk`, `reserved`: dual-rail T4, sentinel byte, zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero hidden padding (`4*4 + 4*1 = 20B`).
+ *
+ * # Invariants
+ * - `baton_bit == TRACK_POLICY_BATON_BIT` iff preflight passed; `reserved == 0` unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501..0504 | Tryte5 243..251]`: mapped via [`project_track_policy_diag_tag`].
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct TrackPolicyFlightCard {                                                                                   // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`TRACK_POLICY_REV = 5`). */                                                          // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`TRACK_POLICY_REV = 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub interface_rev: u32,                                                                                          // | || [POD] REV       ||
-    /** Earned Rung-4E baton bit (`TRACK_POLICY_BATON_BIT = 0x10`, or `0`). */                                       // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-4E baton bit (`TRACK_POLICY_BATON_BIT = 0x10`, or `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
-    /** Count of declared architectural layers in the inspected [`TrackPolicy`]. */                                  // | || [O.4] FC_F3     ||
+    /**
+     * Count of declared architectural layers in the inspected [`TrackPolicy`].
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub layer_count: u32,                                                                                            // | || [POD] LAYERS    ||
-    /** Observed `max_line_cols` limit in the inspected [`TrackPolicy`]. */                                          // | || [O.4] FC_F4     ||
+    /**
+     * Observed `max_line_cols` limit in the inspected [`TrackPolicy`].
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub max_line_cols: u32,                                                                                          // | || [POD] COLS      ||
-    /** Macro CPI- ground clarity (`+1` clear, `-2` trip). */                                                        // | || [O.4] FC_F5     ||
+    /**
+     * Macro CPI- ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI policy verdict (`+1/0/-1/-2`). */                                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Micro -SI policy verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Projected Tryte5 sentinel byte (`243..=255`). */                                                             // | || [O.4] FC_F7     ||
+    /**
+     * Projected Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Explicit zero alignment tail locking exact 20-byte ABI size (`0`). */                                        // | || [O.4] FC_F8     ||
+    /**
+     * Explicit zero alignment tail locking exact 20-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Track Policy Proof Sheet POD synthesized in `A.5`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone summary and zero alignment pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (`4 + 2 + 2 + 8*1 = 16B`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501..0504 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct TrackPolicyProofSheet {                                                                                   // | || [O.4] PS_DEF    ||
-    /** Earned Rung-4E baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-4E baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-4E DAR subcode (`501..=504`). */                                                  // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-4E DAR subcode (`501..=504`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seal verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers & downward seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 policy triad verdict (`+1`, `0`, `-1`, or `-2`). */                                                // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 policy triad verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent `.toml == .frame` parity verdict (`+1`, `0`, `-1`, or `-2`). */                           // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent `.toml == .frame` parity verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte ABI size (`0`). */                                        // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || | ---[ O.4.2: TrackLayer & TrackPolicy Structural Contracts ([MIN/REQ]) ]---------------------------------------- | || [O.4.2] TRACK   ||
 // || | - - [ Group O.4.2.a: Downward Layer Entry & Full Per-Track Contract ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
 /**
  * Single downward architectural layer entry parsed from `[[layers]]` in `track.toml`/`track.frame`.
+ *
+ * # Fields
+ * - `name`, `path`: logical layer label and relative directory inside `<TRACK N>`.
+ * - `rank`, `allowed_dependencies`: numeric floor rank (`0` lowest) and permitted downward deps.
+ *
+ * # Invariants
+ * - `name` and `path` are non-empty ASCII strings in valid Track contracts.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed layer entry.
  */                                                                                                                  // | || [O.4] DOC_TL    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] TL_DRV    ||
 pub struct TrackLayer {                                                                                              // | || [O.4] TL_DEF    ||
-    /** Logical layer name (`"data"`, `"bedrock"`, `"validator"`, etc.). */                                          // | || [O.4] TL_F1     ||
+    /**
+     * Logical layer name (`"data"`, `"bedrock"`, `"validator"`, etc.).
+     */                                                                                                              // | || [O.4] TL_F1     ||
     pub name: String,                                                                                                // | || [O.4] TL_V1     ||
-    /** Relative directory path inside `<TRACK N>`. */                                                               // | || [O.4] TL_F2     ||
+    /**
+     * Relative directory path inside `<TRACK N>`.
+     */                                                                                                              // | || [O.4] TL_F2     ||
     pub path: String,                                                                                                // | || [O.4] TL_V2     ||
-    /** Numeric architectural rank (`0` = lowest data/standards floor). */                                           // | || [O.4] TL_F3     ||
+    /**
+     * Numeric architectural rank (`0` = lowest data/standards floor).
+     */                                                                                                              // | || [O.4] TL_F3     ||
     pub rank: u8,                                                                                                    // | || [O.4] TL_V3     ||
-    /** Allowed downward dependency layer names. */                                                                  // | || [O.4] TL_F4     ||
+    /**
+     * Allowed downward dependency layer names.
+     */                                                                                                              // | || [O.4] TL_F4     ||
     pub allowed_dependencies: Vec<String>,                                                                           // | || [O.4] TL_V4     ||
 }                                                                                                                    // | || [O.4] TL_END    ||
 /**
  * Structured per-Track contract extracted from `<TRACK N>/track.toml` or `track.frame`.
+ *
+ * # Fields
+ * - Identity & surfaces: `track_id`, `cargo_manifest`, `primary_doc`, `required_surfaces`.
+ * - Safety & rulers: `python_allowed`, `banner_cols`, `max_line_cols`, `max_external_deps`.
+ * - Architecture & quotas: `data_dirs`, `header_dirs`, `layers`, `c_standards`, `expected_*`.
+ *
+ * # Invariants
+ * - `python_allowed` must stay `false` under Four-Language law (`E-RULE-0504` if `true`).
+ * - Identical values parse from paired `track.toml` and `track.frame` files.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501..0504 | Tryte5 243..251]`: Track index, UTF-8, layer, and Python checks.
  */                                                                                                                  // | || [O.4] DOC_TP    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] TP_DRV    ||
 pub struct TrackPolicy {                                                                                             // | || [O.4] TP_DEF    ||
-    /** Canonical track identifier (`"track_0"`, `"track_7"`, etc.). */                                              // | || [O.4] TP_F01    ||
+    /**
+     * Canonical track identifier (`"track_0"`, `"track_7"`, etc.).
+     */                                                                                                              // | || [O.4] TP_F01    ||
     pub track_id: String,                                                                                            // | || [O.4] TP_V01    ||
-    /** Relative path to primary Cargo manifest (`"Cargo.toml"` by default). */                                      // | || [O.4] TP_F02    ||
+    /**
+     * Relative path to primary Cargo manifest (`"Cargo.toml"` by default).
+     */                                                                                                              // | || [O.4] TP_F02    ||
     pub cargo_manifest: String,                                                                                      // | || [O.4] TP_V02    ||
-    /** Relative path to master AsciiDoc manual (`"TRACK.adoc"` by default). */                                      // | || [O.4] TP_F03    ||
+    /**
+     * Relative path to master AsciiDoc manual (`"TRACK.adoc"` by default).
+     */                                                                                                              // | || [O.4] TP_F03    ||
     pub primary_doc: String,                                                                                         // | || [O.4] TP_V03    ||
-    /** Declared operational Python flag (`false` required by contract). */                                          // | || [O.4] TP_F04    ||
+    /**
+     * Declared operational Python flag (`false` required by contract).
+     */                                                                                                              // | || [O.4] TP_F04    ||
     pub python_allowed: bool,                                                                                        // | || [O.4] TP_V04    ||
-    /** Declared data/rule directories scanned for `.toml`/`.tablet` 1:1 pairs. */                                   // | || [O.4] TP_F05    ||
+    /**
+     * Declared data/rule directories scanned for `.toml`/`.tablet` 1:1 pairs.
+     */                                                                                                              // | || [O.4] TP_F05    ||
     pub data_dirs: Vec<String>,                                                                                      // | || [O.4] TP_V05    ||
-    /** Declared `.h` polyglot header scan directories (when explicitly configured). */                              // | || [O.4] TP_F06    ||
+    /**
+     * Declared `.h` polyglot header scan directories (when explicitly configured).
+     */                                                                                                              // | || [O.4] TP_F06    ||
     pub header_dirs: Vec<String>,                                                                                    // | || [O.4] TP_V06    ||
-    /** True when `[toolchains].header_dirs` was explicitly present in `track.toml`. */                              // | || [O.4] TP_F07    ||
+    /**
+     * True when `[toolchains].header_dirs` was explicitly present in `track.toml`.
+     */                                                                                                              // | || [O.4] TP_F07    ||
     pub has_explicit_header_dirs: bool,                                                                              // | || [O.4] TP_V07    ||
-    /** Declared downward layers parsed from `[[layers]]`. */                                                        // | || [O.4] TP_F08    ||
+    /**
+     * Declared downward layers parsed from `[[layers]]`.
+     */                                                                                                              // | || [O.4] TP_F08    ||
     pub layers: Vec<TrackLayer>,                                                                                     // | || [O.4] TP_V08    ||
-    /** C standards matrix override from `[toolchains].c_standards`. */                                              // | || [O.4] TP_F09    ||
+    /**
+     * C standards matrix override from `[toolchains].c_standards`.
+     */                                                                                                              // | || [O.4] TP_F09    ||
     pub c_standards: Vec<String>,                                                                                    // | || [O.4] TP_V09    ||
-    /** C++ standards matrix override from `[toolchains].cpp_compat_standards`. */                                   // | || [O.4] TP_F10    ||
+    /**
+     * C++ standards matrix override from `[toolchains].cpp_compat_standards`.
+     */                                                                                                              // | || [O.4] TP_F10    ||
     pub cpp_standards: Vec<String>,                                                                                  // | || [O.4] TP_V10    ||
-    /** Structural banner ceiling from `[audit.invariants]`. */                                                      // | || [O.4] TP_F11    ||
+    /**
+     * Structural banner ceiling from `[audit.invariants]`.
+     */                                                                                                              // | || [O.4] TP_F11    ||
     pub banner_cols: usize,                                                                                          // | || [O.4] TP_V11    ||
-    /** Maximum line column ceiling from `[audit.invariants]`. */                                                    // | || [O.4] TP_F12    ||
+    /**
+     * Maximum line column ceiling from `[audit.invariants]`.
+     */                                                                                                              // | || [O.4] TP_F12    ||
     pub max_line_cols: usize,                                                                                        // | || [O.4] TP_V12    ||
-    /** Maximum external Rust crate dependencies (`0`). */                                                           // | || [O.4] TP_F13    ||
+    /**
+     * Maximum external Rust crate dependencies (`0`).
+     */                                                                                                              // | || [O.4] TP_F13    ||
     pub max_external_deps: usize,                                                                                    // | || [O.4] TP_V13    ||
-    /** Whether monotonic `BLOCK 1..5` framing is enforced. */                                                       // | || [O.4] TP_F14    ||
+    /**
+     * Whether monotonic `BLOCK 1..5` framing is enforced.
+     */                                                                                                              // | || [O.4] TP_F14    ||
     pub require_5block: bool,                                                                                        // | || [O.4] TP_V14    ||
-    /** Whether 7-bit printable ASCII is enforced. */                                                                // | || [O.4] TP_F15    ||
+    /**
+     * Whether 7-bit printable ASCII is enforced.
+     */                                                                                                              // | || [O.4] TP_F15    ||
     pub ascii_only: bool,                                                                                            // | || [O.4] TP_V15    ||
-    /** Optional declared fallback chassis tier (`"TIER_MIN"`, etc.). */                                             // | || [O.4] TP_F16    ||
+    /**
+     * Optional declared fallback chassis tier (`"TIER_MIN"`, etc.).
+     */                                                                                                              // | || [O.4] TP_F16    ||
     pub fallback_tier: String,                                                                                       // | || [O.4] TP_V16    ||
-    /** Optional required Track root/contract surfaces verified on disk. */                                          // | || [O.4] TP_F17    ||
+    /**
+     * Optional required Track root/contract surfaces verified on disk.
+     */                                                                                                              // | || [O.4] TP_F17    ||
     pub required_surfaces: Vec<String>,                                                                              // | || [O.4] TP_V17    ||
-    /** Optional declared Include House floor count (`0` = unchecked). */                                            // | || [O.4] TP_F18    ||
+    /**
+     * Optional declared Include House floor count (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F18    ||
     pub expected_floors: usize,                                                                                      // | || [O.4] TP_V18    ||
-    /** Optional declared Include House `.h`/`.hpp` header quota (`0` = unchecked). */                               // | || [O.4] TP_F19    ||
+    /**
+     * Optional declared Include House `.h`/`.hpp` header quota (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F19    ||
     pub expected_headers: usize,                                                                                     // | || [O.4] TP_V19    ||
-    /** Optional declared Pass-1 limb bitmask (`0` = unchecked). */                                                  // | || [O.4] TP_F20    ||
+    /**
+     * Optional declared Pass-1 limb bitmask (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F20    ||
     pub limb_mask_pass1: usize,                                                                                      // | || [O.4] TP_V20    ||
-    /** Optional declared full Wave-D limb bitmask (`0` = unchecked). */                                             // | || [O.4] TP_F21    ||
+    /**
+     * Optional declared full Wave-D limb bitmask (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F21    ||
     pub limb_mask_all: usize,                                                                                        // | || [O.4] TP_V21    ||
-    /** Optional declared Floor 5 readers bitmask (`0` = unchecked). */                                              // | || [O.4] TP_F22    ||
+    /**
+     * Optional declared Floor 5 readers bitmask (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F22    ||
     pub readers_mask_all: usize,                                                                                     // | || [O.4] TP_V22    ||
-    /** Optional declared paired `data/` `.toml`/`.tablet` schema count (`0` = unchecked). */                        // | || [O.4] TP_F23    ||
+    /**
+     * Optional declared paired `data/` `.toml`/`.tablet` schema count (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F23    ||
     pub expected_schema_pairs: usize,                                                                                // | || [O.4] TP_V23    ||
-    /** Optional declared Rank-0 config valve quota (`0` = unchecked). */                                            // | || [O.4] TP_F24    ||
+    /**
+     * Optional declared Rank-0 config valve quota (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F24    ||
     pub expected_config_valves: usize,                                                                               // | || [O.4] TP_V24    ||
-    /** Optional declared Rank-0 error code quota (`0` = unchecked). */                                              // | || [O.4] TP_F25    ||
+    /**
+     * Optional declared Rank-0 error code quota (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F25    ||
     pub expected_error_codes: usize,                                                                                 // | || [O.4] TP_V25    ||
-    /** Optional declared ASM ABI constant quota (`0` = unchecked). */                                               // | || [O.4] TP_F26    ||
+    /**
+     * Optional declared ASM ABI constant quota (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F26    ||
     pub expected_asm_consts: usize,                                                                                  // | || [O.4] TP_V26    ||
-    /** Optional declared CTest polyglot probe quota (`0` = unchecked). */                                           // | || [O.4] TP_F27    ||
+    /**
+     * Optional declared CTest polyglot probe quota (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F27    ||
     pub expected_ctest_probes: usize,                                                                                // | || [O.4] TP_V27    ||
-    /** Optional declared CMake House `.cmake` module count (`0` = unchecked). */                                    // | || [O.4] TP_F28    ||
+    /**
+     * Optional declared CMake House `.cmake` module count (`0` = unchecked).
+     */                                                                                                              // | || [O.4] TP_F28    ||
     pub expected_cmake_modules: usize,                                                                               // | || [O.4] TP_V28    ||
 }                                                                                                                  // ==| || [O.4] TP_END    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -356,6 +542,18 @@ pub struct TrackPolicy {                                                        
 // || | - - [ Group B.1.1.a: Range Guard, TrackPolicy Methods, parse_track_policy_toml & KV Applier ] - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Returns `true` when `track_num` falls within OmniCode's canonical `0..=7` Track range.
+ *
+ * # Arguments
+ * - `track_num`: Candidate zero-based Track index (`0..=7` valid).
+ *
+ * # Returns
+ * `true` if `track_num <= MAX_TRACK_NUMBER`, else `false`.
+ *
+ * # Panics & Invariants
+ * - Pure `const fn`; never panics and allocates nothing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: signaled when `false`.
  */                                                                                                                  // | || [B.1] DOC_RNG   ||
 #[must_use]                                                                                                          // | || [B.1] MU_RNG    ||
 pub const fn is_valid_track_number(track_num: u8) -> bool {                                                          // | || [B.1] FN_RNG    ||
@@ -363,7 +561,19 @@ pub const fn is_valid_track_number(track_num: u8) -> bool {                     
 }                                                                                                                    // | || [B.1] FN_RNGE   ||
 impl TrackPolicy {                                                                                                   // | || [B.1] IMPL_TP   ||
     /**
-     * Returns default Track policy seeded from `base` when optional fields are absent.
+     * Returns a default [`TrackPolicy`] seeded from `base` when optional fields are absent.
+     *
+     * # Arguments
+     * - `base`: Global [`RuleSet`] supplying inherited ruler widths and C/C++ standard lists.
+     *
+     * # Returns
+     * Newly initialized [`TrackPolicy`] with `python_allowed = false` and zeroed optional quotas.
+     *
+     * # Panics & Invariants
+     * - Never panics; always starts with Four-Language safe `python_allowed == false`.
+     *
+     * # Diagnostic & DAR Codes
+     * - None emitted directly; feeds baseline state into `parse_track_policy_toml` and `_frame`.
      */                                                                                                              // | || [B.1] DOC_DEF   ||
     #[must_use]                                                                                                      // | || [B.1] MU_DEF    ||
     pub fn defaults_from(base: &RuleSet) -> Self {                                                                   // | || [B.1] FN_DEF    ||
@@ -400,6 +610,19 @@ impl TrackPolicy {                                                              
     }                                                                                                                // | || [B.1] FN_DEFE   ||
     /**
      * Merges per-Track overrides atop `base` [`RuleSet`] cleanly.
+     *
+     * # Arguments
+     * - `&self`: Parsed per-Track policy supplying ruler and toolchain overrides.
+     * - `base`: Global [`RuleSet`] cloned as the merge foundation.
+     *
+     * # Returns
+     * Owned [`RuleSet`] combining `base` defaults with this Track's active overrides.
+     *
+     * # Panics & Invariants
+     * - Never panics; empty `c_standards` or `cpp_standards` keep `base` defaults intact.
+     *
+     * # Diagnostic & DAR Codes
+     * - None emitted directly; produces the effective [`RuleSet`] audited downstream.
      */                                                                                                              // | || [B.1] DOC_EFF   ||
     #[must_use]                                                                                                      // | || [B.1] MU_EFF    ||
     pub fn effective_ruleset(&self, base: &RuleSet) -> RuleSet {                                                     // | || [B.1] FN_EFF    ||
@@ -417,8 +640,22 @@ impl TrackPolicy {                                                              
 /**
  * Parses `<TRACK N>/track.toml` bytes into a [`TrackPolicy`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `<TRACK N>/track.toml`.
+ * - `defaults`: Global [`RuleSet`] used to seed omitted per-Track policy fields.
+ *
+ * # Returns
+ * `Ok(TrackPolicy)` populated with `[[layers]]` entries and Track override scalars/lists.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8, array syntax, or scalar type mismatches.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0502`), malformed arrays, or scalar mismatches.
+ *
+ * # Panics & Invariants
+ * - Never panics; flushes each `[[layers]]` table only when its `path` is non-empty.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0502 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 input.
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed layer or field token.
  */                                                                                                                  // | || [B.1] DOC_PT    ||
 pub fn parse_track_policy_toml(raw: &[u8], defaults: &RuleSet) -> Result<TrackPolicy, String> {                      // | || [B.1] FN_PT     ||
     let mut pol = TrackPolicy::defaults_from(defaults);                                                              // | || [B.1] PT_0      ||
@@ -464,6 +701,24 @@ pub fn parse_track_policy_toml(raw: &[u8], defaults: &RuleSet) -> Result<TrackPo
 }                                                                                                                    // | || [B.1] FN_PTE    ||
 /**
  * Applies one decoded `(section, key, val)` tuple onto [`TrackPolicy`].
+ *
+ * # Arguments
+ * - `pol`: Mutable [`TrackPolicy`] receiving the decoded field update.
+ * - `sec`: Active TOML or `.frame` section identifier (`"track"`, `"toolchains"`, etc.).
+ * - `key`: Key name (including inline dotted keys like `"limb_masks.all"`).
+ * - `val`: Decoded [`TomlVal`] scalar or string-list payload.
+ *
+ * # Returns
+ * `Ok(())` when the field applies cleanly or is an ignored metadata key.
+ *
+ * # Errors
+ * Returns `Err(String)` when scalar/list expectations or integer/boolean conversions fail.
+ *
+ * # Panics & Invariants
+ * - Never panics; shared by both `parse_track_policy_toml` and `parse_track_policy_frame`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed Track policy scalar/list.
  */                                                                                                                  // | || [B.1] DOC_AP    ||
 fn apply_track_policy_kv(                                                                                            // | || [B.1] FN_AP     ||
     pol: &mut TrackPolicy,                                                                                           // | || [B.1] AP_P1     ||
@@ -550,6 +805,19 @@ fn apply_track_policy_kv(                                                       
 // || | - - [ Group B.2.1.a: Shape Unwrap, Clause Split, Layer Row Parser & Frame Walker ] - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 /**
  * Returns `true` if `s` contains `op` prior to any string quote or array bracket.
+ *
+ * # Arguments
+ * - `s`: Trimmed `.frame` statement slice to inspect.
+ * - `op`: Operator token (`":="`, `"=>"`, or `"=:"`) searched in the prefix.
+ *
+ * # Returns
+ * `true` when `op` appears before the first `"` or `[` character, else `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; slices strictly on valid UTF-8 character boundary returned by `str::find`.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; internal helper for `.frame` statement boundary detection.
  */                                                                                                                  // | || [B.2] DOC_OP    ||
 fn has_top_level_op(s: &str, op: &str) -> bool {                                                                     // | || [B.2] FN_OP     ||
     let prefix_end = s.find(['"', '[']).unwrap_or(s.len());                                                          // | || [B.2] OP_0      ||
@@ -557,6 +825,18 @@ fn has_top_level_op(s: &str, op: &str) -> bool {                                
 }                                                                                                                    // | || [B.2] FN_OPE    ||
 /**
  * Strips leading uppercase `<SHAPE>` tags and balanced outer containers (`[]`, `<>`, `{}`).
+ *
+ * # Arguments
+ * - `raw`: Raw `.frame` statement or clause slice.
+ *
+ * # Returns
+ * Borrowed inner slice with leading shape tags and outer wrapper delimiters removed.
+ *
+ * # Panics & Invariants
+ * - Never panics; leaves non-binding `[...]` slices intact so layer rows remain parseable.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; internal normalizer for `split_frame_clauses` and `flush_*`.
  */                                                                                                                  // | || [B.2] DOC_UNW   ||
 fn unwrap_frame_container(raw: &str) -> &str {                                                                       // | || [B.2] FN_UNW    ||
     let mut s = raw.trim();                                                                                          // | || [B.2] UNW_0     ||
@@ -587,6 +867,18 @@ fn unwrap_frame_container(raw: &str) -> &str {                                  
 }                                                                                                                    // | || [B.2] FN_UNWE   ||
 /**
  * Splits a `.frame` statement outside quotes, inner arrays, and inline braces on `::` and `&!`.
+ *
+ * # Arguments
+ * - `stmt`: Folded `.frame` statement string to split into independent assignment clauses.
+ *
+ * # Returns
+ * `Vec<String>` of unwrapped non-empty clauses in left-to-right order.
+ *
+ * # Panics & Invariants
+ * - Never panics; respects quote escapes plus nested `[...]` and `{...}` depths.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; feeds individual binding clauses into `flush_frame_statement`.
  */                                                                                                                  // | || [B.2] DOC_SPC   ||
 fn split_frame_clauses(stmt: &str) -> Vec<String> {                                                                  // | || [B.2] FN_SPC    ||
     let unwrapped = unwrap_frame_container(stmt);                                                                    // | || [B.2] SPC_0     ||
@@ -638,6 +930,18 @@ fn split_frame_clauses(stmt: &str) -> Vec<String> {                             
 }                                                                                                                    // | || [B.2] FN_SPCE   ||
 /**
  * Returns `true` when `body` begins a new `.frame` binding or composite shape row.
+ *
+ * # Arguments
+ * - `body`: Trimmed inner-room text of a single `.frame` line.
+ *
+ * # Returns
+ * `true` if a top-level `:=`, `=>`, or `=:` operator appears on `body`, else `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; continuation lines returning `false` fold onto the pending statement buffer.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; drives multiline statement folding in `parse_track_policy_frame`.
  */                                                                                                                  // | || [B.2] DOC_NEW   ||
 fn starts_new_frame_stmt(body: &str) -> bool {                                                                       // | || [B.2] FN_NEW    ||
     let unwrapped = unwrap_frame_container(body);                                                                    // | || [B.2] NEW_0     ||
@@ -648,6 +952,18 @@ fn starts_new_frame_stmt(body: &str) -> bool {                                  
 }                                                                                                                    // | || [B.2] FN_NEWE   ||
 /**
  * Finds index of matching `]` outside quoted strings inside a `[...]` slice.
+ *
+ * # Arguments
+ * - `s`: Slice starting with `[` to scan for its balanced closing `]`.
+ *
+ * # Returns
+ * `Some(byte_index)` of the matching closing `]`, or `None` when brackets are unclosed.
+ *
+ * # Panics & Invariants
+ * - Never panics; tracks nested `[...]` depth while ignoring quoted brackets.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: callers fail on `None`.
  */                                                                                                                  // | || [B.2] DOC_FCB   ||
 fn find_closing_bracket(s: &str) -> Option<usize> {                                                                  // | || [B.2] FN_FCB    ||
     let bytes = s.as_bytes();                                                                                        // | || [B.2] FCB_0     ||
@@ -674,6 +990,21 @@ fn find_closing_bracket(s: &str) -> Option<usize> {                             
 }                                                                                                                    // | || [B.2] FN_FCBE   ||
 /**
  * Extracts scalar or string-list RHS from a `.frame` `:=` statement, stripping trailing asides.
+ *
+ * # Arguments
+ * - `raw_rhs`: Right-hand side slice following `:=` inside a `.frame` clause.
+ *
+ * # Returns
+ * `Ok(TomlVal)` decoded as either a quoted/bare scalar or a parsed `[...]` string list.
+ *
+ * # Errors
+ * Returns `Err(String)` on unterminated `"..."` / `'...'` string or `[...]` array literals.
+ *
+ * # Panics & Invariants
+ * - Never panics; stops bare scalars cleanly at whitespace, `(`, `<`, `|`, or `}`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed `.frame` value literal.
  */                                                                                                                  // | || [B.2] DOC_FV    ||
 fn parse_frame_value(raw_rhs: &str) -> Result<TomlVal, String> {                                                     // | || [B.2] FN_FV     ||
     let t = raw_rhs.trim();                                                                                          // | || [B.2] FV_0      ||
@@ -707,6 +1038,21 @@ fn parse_frame_value(raw_rhs: &str) -> Result<TomlVal, String> {                
 }                                                                                                                    // | || [B.2] FN_FVE    ||
 /**
  * Parses one `[rank] name <--[!] [ deps... ] ( path: "..." )` row from `track.frame`.
+ *
+ * # Arguments
+ * - `row`: Folded `[layers]` row text extracted from `track.frame`.
+ *
+ * # Returns
+ * `Ok(TrackLayer)` holding parsed `name`, `path`, `rank`, and `allowed_dependencies`.
+ *
+ * # Errors
+ * Returns `Err(String)` when rank brackets, `<--` arrow, dependency array, or `path:` is invalid.
+ *
+ * # Panics & Invariants
+ * - Never panics; validates rank as unsigned integer and `path:` as a scalar string.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed layer row syntax.
  */                                                                                                                  // | || [B.2] DOC_LR    ||
 fn parse_frame_layer_row(row: &str) -> Result<TrackLayer, String> {                                                  // | || [B.2] FN_LR     ||
     let rank_end = row                                                                                               // | || [B.2] LR_0      ||
@@ -736,7 +1082,24 @@ fn parse_frame_layer_row(row: &str) -> Result<TrackLayer, String> {             
     Ok(TrackLayer { name: name_raw.trim().to_string(), path, rank, allowed_dependencies })                           // | || [B.2] LR_RET    ||
 }                                                                                                                    // | || [B.2] FN_LRE    ||
 /**
- * Flushes a folded `.frame` logical statement into `pol`, supporting shaped `::`/`&!` cells.
+ * Flushes a folded `.frame` logical statement into `pol`, supporting shaped `::` and `&!` cells.
+ *
+ * # Arguments
+ * - `pol`: Mutable [`TrackPolicy`] updated with parsed layer or key-value fields.
+ * - `sec`: Active `+==[section]` name from `track.frame`.
+ * - `stmt`: Complete folded statement string to decode and apply.
+ *
+ * # Returns
+ * `Ok(())` when the statement is empty, passive `=:`, or applies cleanly onto `pol`.
+ *
+ * # Errors
+ * Returns `Err(String)` when layer row decoding, value parsing, or field assignment fails.
+ *
+ * # Panics & Invariants
+ * - Never panics; expands inline `{ k := v }` tables into dotted keys matching TOML semantics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed statement or layer row.
  */                                                                                                                  // | || [B.2] DOC_FL    ||
 fn flush_frame_statement(pol: &mut TrackPolicy, sec: &str, stmt: &str) -> Result<(), String> {                       // | || [B.2] FN_FL     ||
     let s = stmt.trim();                                                                                             // | || [B.2] FL_0      ||
@@ -778,8 +1141,22 @@ fn flush_frame_statement(pol: &mut TrackPolicy, sec: &str, stmt: &str) -> Result
 /**
  * Parses `<TRACK N>/track.frame` bytes into a [`TrackPolicy`] matching `track.toml`.
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `<TRACK N>/track.frame`.
+ * - `defaults`: Global [`RuleSet`] providing fallback values and vault column width (`vault_cols`).
+ *
+ * # Returns
+ * `Ok(TrackPolicy)` decoded identically to its paired `track.toml` contract.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8, malformed layer rows, or value mismatches.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0502`), bad layer rows, or scalar mismatches.
+ *
+ * # Panics & Invariants
+ * - Never panics; strips Sovereign vault gutters via `crate::common::vault` before folding rows.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0502 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 input.
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed layer or binding syntax.
  */                                                                                                                  // | || [B.2] DOC_PF    ||
 pub fn parse_track_policy_frame(raw: &[u8], defaults: &RuleSet) -> Result<TrackPolicy, String> {                     // | || [B.2] FN_PF     ||
     let text = std::str::from_utf8(raw).map_err(|e| format!("Invalid UTF-8 track.frame: {e}"))?;                     // | || [B.2] PF_0      ||
@@ -843,10 +1220,19 @@ pub fn parse_track_policy_frame(raw: &[u8], defaults: &RuleSet) -> Result<TrackP
 /**
  * Evaluates a [`TrackPolicy`] against Four-Language and layer-integrity invariants.
  *
+ * # Arguments
+ * - `pol`: Borrowed [`TrackPolicy`] record to classify.
+ *
+ * # Returns
+ * Tuple `(TrackPolicyStatus, Option<OmniDiagCode>)` pairing quad-state verdict with any DAR code.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure read-only check prioritizing Four-Language `python_allowed` halt first.
+ * - Empty `layers` with valid `track_id` and `python_allowed == false` classifies as `Await`.
+ *
  * # Diagnostic & DAR Codes
- * - `python_allowed == true` -> `(TrackPolicyStatus::Halt, Some(DIAG_RULE_TRACK_POLICY_HALT))`
- * - Empty `track_id` or empty layer `name`/`path` -> `DIAG_RULE_TRACK_MALFORMED_LAYER` (`0503`)
- * - Zero declared layers -> `TrackPolicyStatus::Await` | Non-empty valid layers -> `Proceed`
+ * - `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `python_allowed == true`.
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: empty `track_id` or layer field.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_track_policy_status(pol: &TrackPolicy) -> (TrackPolicyStatus, Option<OmniDiagCode>) {                    // | || [B.3] FN_EV     ||
@@ -903,6 +1289,18 @@ const _: () = assert!(core::mem::size_of::<TrackPolicyFlightCard>() == 20);     
 const _: () = assert!(core::mem::size_of::<TrackPolicyProofSheet>() == 16);                                        // ==| || [A.1] SA_PS16   ||
 /**
  * Compile-time proof gate returning `true` when all static calipers for `rules::track_policy` hold.
+ *
+ * # Arguments
+ * - None; inspects Rev 5, baton `0x10`, and downward `ERROR`/`VAULT`/`SCHEMA`/`BUILTIN`/`TOML`.
+ *
+ * # Returns
+ * `true` iff every compile-time caliper for Rung-4E `rules::track_policy` holds.
+ *
+ * # Panics & Invariants
+ * - Pure `const fn`; never panics; matches the 7 Block 4 `A.1` static assertions.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: tripped if `false`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn track_policy_static_proof() -> bool {                                                                   // | || [A.1] FN_SP     ||
@@ -919,8 +1317,22 @@ pub const fn track_policy_static_proof() -> bool {                              
 /**
  * Verifies track-range bounds and `.frame` policy extraction for `rules::track_policy`.
  *
+ * # Arguments
+ * - None; runs pure in-memory checks on `0..=7` bounds and minimal `track.frame` decoding.
+ *
+ * # Returns
+ * `Ok(())` when all Rung-4E track-policy invariants pass cleanly.
+ *
  * # Errors
- * Returns a static diagnostic string (`E-RULE-0504`) if track bounds or frame extraction drift.
+ * Returns `Err(&'static str)` tagged `E-RULE-0501`, `0503`, or `0504` if any probe drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly non-destructive with zero filesystem I/O or global mutation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: track range guard drifted.
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `.frame` layer extraction failed.
+ * - `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: decoded policy fields drifted.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn track_policy_self_audit() -> Result<(), &'static str> {                                                       // | || [A.2] FN_SA     ||
     if !track_policy_static_proof()                                                                                  // | || [A.2] SA_C0     ||
@@ -952,6 +1364,19 @@ pub fn track_policy_self_audit() -> Result<(), &'static str> {                  
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
  * Runs the `rules::track_policy` Signal Triad gate over an optional [`TrackPolicy`].
+ *
+ * # Arguments
+ * - `pol`: Optional [`TrackPolicy`] evaluated after `track_policy_self_audit` clears.
+ *
+ * # Returns
+ * Quad-state [`TrackPolicyStatus`] (`Halt`, `Rollback`, `Await`, or `Proceed`).
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed to `Halt` when self-audit fails or `python_allowed == true`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0503 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed layer -> `Rollback`.
+ * - `[E-RULE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Python flag or audit trip -> `Halt`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn track_policy_triad_gate(pol: Option<&TrackPolicy>) -> TrackPolicyStatus {                                     // | || [A.3] FN_TG     ||
@@ -976,6 +1401,21 @@ pub fn track_policy_triad_gate(pol: Option<&TrackPolicy>) -> TrackPolicyStatus {
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always Pass (`B.1`/`B.2`): proves 1:1 `track.toml == track.frame` shaped parity.
+     *
+     * # Arguments
+     * - None; parses equivalent `v0.2` Track 0 contracts in TOML and shaped `.frame` formats.
+     *
+     * # Returns
+     * `()` when both parsers produce identical [`TrackPolicy`] structs and limb masks.
+     *
+     * # Panics & Invariants
+     * - Panics via `unwrap`/`assert_eq!` only if TOML-to-Frame parity or hex masks regress.
+     *
+     * # Diagnostic & DAR Codes
+     * - Verifies clean `+1:PROCEED` decoding (`0` faults across `[E-RULE-0501..0504]`).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_track_policy_sec1_always_pass_toml_merge_and_frame_parity() {                                            // | || [A.4] SEC1_PASS ||
         let base = RuleSet::builtin_rev5();                                                                          // | || [A.4] T1_BASE   ||
@@ -1010,6 +1450,21 @@ mod tests {                                                                     
         assert_eq!(p_toml.limb_mask_all, 0xFFFF);                                                                    // | || [A.4] T1_M2     ||
         assert_eq!(p_toml.readers_mask_all, 0x0001_FFFF);                                                            // | || [A.4] T1_M3     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail (`B.1`..`B.3`): rejects `python_allowed = true`, bad UTF-8, layers, `8`.
+     *
+     * # Arguments
+     * - None; probes Four-Language halt, invalid UTF-8 frame, broken layer row, and Track `8`.
+     *
+     * # Returns
+     * `()` when every fault path returns `Halt`, `Err`, or `false` as specified.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if forbidden Python or malformed Track input passes.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-RULE-0501..0504 | Tryte5 243..251]` fault localization directly.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_track_policy_sec2_never_fail_rejects_python_and_malformed_layers() {                                     // | || [A.4] SEC2_FAIL ||
         let base = RuleSet::builtin_rev5();                                                                          // | || [A.4] T2_B      ||
@@ -1021,6 +1476,21 @@ mod tests {                                                                     
         assert!(parse_track_policy_frame(b"+==[ layers ]==+\n| [0] broken\n", &base).is_err());                      // | || [A.4] T2_L      ||
         assert!(!is_valid_track_number(8));                                                                          // | || [A.4] T2_R      ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants (`B.1`): verifies explicit empty `header_dirs` and `effective_ruleset`.
+     *
+     * # Arguments
+     * - None; parses Track 7 override TOML and checks merged `max_line_cols` and `c_standards`.
+     *
+     * # Returns
+     * `()` when explicit empty `header_dirs` and effective ruleset overrides match cleanly.
+     *
+     * # Panics & Invariants
+     * - Panics via `unwrap`/`assert!` only if override merging or explicit-dir flags regress.
+     *
+     * # Diagnostic & DAR Codes
+     * - Confirms clean merge behavior with zero faults across `[E-RULE-0501..0504]`.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_track_policy_sec3_invariants_shaped_frame_and_effective_merge() {                                        // | || [A.4] SEC3_INV  ||
         let base = RuleSet::builtin_rev5();                                                                          // | || [A.4] T3_B      ||
@@ -1036,6 +1506,21 @@ mod tests {                                                                     
         assert_eq!(eff.max_line_cols, 96);                                                                           // | || [A.4] T3_COL    ||
         assert_eq!(eff.c_standards, vec!["c11", "c23"]);                                                             // | || [A.4] T3_CS     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence (`A.5`/`C.1`..`C.4`): verifies 16B Proof Sheet, 20B card, and commit gate.
+     *
+     * # Arguments
+     * - None; builds a 1-layer policy and runs Proof Sheet, flight card, projectors, and commit.
+     *
+     * # Returns
+     * `()` when baton `0x10` and `"CLEAR:PROCEED"` emerge end to end across Blocks 4 and 5.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if Proof Sheet, rail label, or commit gate invariants break.
+     *
+     * # Diagnostic & DAR Codes
+     * - Confirms `0` escalations (`[T-RULE-0500]`) and full baton relay (`0x10`).
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_track_policy_sec4_emergence_proof_sheet_and_commit_gate() {                                              // | || [A.4] SEC4_EMER ||
         let base = RuleSet::builtin_rev5();                                                                          // | || [A.4] T4_B      ||
@@ -1066,6 +1551,18 @@ mod tests {                                                                     
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
  * Evaluates all 4 proof sections once (`1x`) and synthesizes [`TrackPolicyProofSheet`].
+ *
+ * # Arguments
+ * - `pol`: Optional [`TrackPolicy`] probed in Sec 3 (`None` runs nominal baseline probe).
+ *
+ * # Returns
+ * 16-byte [`TrackPolicyProofSheet`] carrying `TRACK_POLICY_BATON_BIT` (`0x10`) when sound.
+ *
+ * # Panics & Invariants
+ * - Never panics; withholds `earned_baton = 0` and stamps `escalation_code` (`501..=504`) on err.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0501..0504 | Tryte5 243..251]`: encoded in `escalation_code` on fault.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn track_policy_proof_sheet(pol: Option<&TrackPolicy>) -> TrackPolicyProofSheet {                                // | || [A.5] FN_PS     ||
@@ -1162,6 +1659,24 @@ pub fn track_policy_proof_sheet(pol: Option<&TrackPolicy>) -> TrackPolicyProofSh
 // || | - - [ Group C.1.1.a: 20B Flight Card Synthesis & Readiness Probes ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
  * Populates a 20-byte stack [`TrackPolicyFlightCard`] by running [`track_policy_proof_sheet`].
+ *
+ * # Arguments
+ * - `pol`: Optional [`TrackPolicy`] reference evaluated once to capture layer count and width.
+ *
+ * # Returns
+ * A fixed 20-byte `#[repr(C)]` [`TrackPolicyFlightCard`] holding Rev 5, `TRACK_POLICY_BATON_BIT`
+ * (`0x10`) when earned, layer/column telemetry, rails, and projected Tryte5 sentinel trunk.
+ *
+ * # Panics & Invariants
+ * Never panics. Delegates evaluation strictly once (`1x`) to Block 4 [`track_policy_proof_sheet`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: Valid policy with zero Python and `>= 1` layers.
+ * - `[I-RULE-0500 | Tryte5 Await (245)]`: Valid policy with zero layers or `None` (`0x10` held).
+ * - `[E-RULE-0501 | Tryte5 TrapBounds (249)]`: Track ID or width out of bounds (`subcode = 501`).
+ * - `[E-RULE-0502 | Tryte5 TrapParityCrc (251)]`: Non-UTF-8 or frame mismatch (`subcode = 502`).
+ * - `[E-RULE-0503 | Tryte5 Rollback (244)]`: Invalid layer descriptor (`subcode = 503`).
+ * - `[E-RULE-0504 | Tryte5 Halt (243)]`: `python_allowed = true` or self-audit trip (`504`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn track_policy_flight_card(pol: Option<&TrackPolicy>) -> TrackPolicyFlightCard {                                // | || [C.1] FN_FC     ||
@@ -1190,14 +1705,40 @@ pub fn track_policy_flight_card(pol: Option<&TrackPolicy>) -> TrackPolicyFlightC
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
- * Returns `true` when `rules::track_policy` passes [`track_policy_self_audit`] without panicking.
+ * Reports whether `rules::track_policy` passes [`track_policy_self_audit`] cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`track_policy_self_audit`] returns `Ok(())`; `false` on any self-audit failure.
+ *
+ * # Panics & Invariants
+ * Never panics. Non-destructive in-memory probe with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: `true` when Rung-4E track policy self-audit clears.
+ * - `[E-RULE-0504 | Tryte5 Halt (243)]`: `false` when self-audit detects Four-Language drift.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_track_policy_ready() -> bool {                                                                             // | || [C.1] FN_RDY    ||
     track_policy_self_audit().is_ok()                                                                                // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
- * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-4E track policy diagnostics.
+ * Returns a human-readable readiness label for Rung-4E track policy diagnostics.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_track_policy_ready`] returns `true`, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Allocates zero heap memory and returns a static string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: `"READY"` when Rung-4E track policy is operational.
+ * - `[E-RULE-0504 | Tryte5 Halt (243)]`: `"UNAVAILABLE"` when self-audit fails closed.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn track_policy_status() -> &'static str {                                                                       // | || [C.1] FN_STS    ||
@@ -1217,6 +1758,21 @@ pub fn track_policy_status() -> &'static str {                                  
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`TrackPolicyFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TrackPolicyFlightCard`] synthesized by Block 5 `[C.1]`.
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Checks fail-closed halt states before rollback, await, proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: `"CLEAR:PROCEED"` when macro and micro rails clear.
+ * - `[I-RULE-0500 | Tryte5 Await (245)]`: `"CLEAR:AWAIT"` on valid zero-layer policies.
+ * - `[E-RULE-0501..0503 | Tryte5 Rollback (244)]`: `"THROW:ROLLBACK"` on bounds/UTF-8/layer fault.
+ * - `[E-RULE-0504 | Tryte5 Halt (243)]`: `"TRIP:HALT"` on `python_allowed` or self-audit trip.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_track_policy_rail_label(card: &TrackPolicyFlightCard) -> &'static str {                         // | || [C.2] FN_PRL    ||
@@ -1232,6 +1788,20 @@ pub const fn project_track_policy_rail_label(card: &TrackPolicyFlightCard) -> &'
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`TrackPolicyFlightCard`] onto its Tryte5 sentinel trunk byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TrackPolicyFlightCard`] produced by Rung-4E closing probes.
+ *
+ * # Returns
+ * The raw `u8` Tryte5 trunk value stored in `card.tryte5_trunk` (`243..=255`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and performs zero side effects.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: `246` on verified zero-Python track policy.
+ * - `[I-RULE-0500 | Tryte5 Await (245)]`: `245` on valid zero-layer policy.
+ * - `[E-RULE-0501..0504 | Tryte5 243..=251]`: Fault trunk matching bounds, UTF-8, layer, or halt.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_track_policy_tryte5(card: &TrackPolicyFlightCard) -> u8 {                                       // | || [C.2] FN_PT5    ||
@@ -1239,6 +1809,24 @@ pub const fn project_track_policy_tryte5(card: &TrackPolicyFlightCard) -> u8 {  
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`TrackPolicyFlightCard`] onto its canonical Rung-4E diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TrackPolicyFlightCard`] carrying rails and Tryte5 trunk.
+ *
+ * # Returns
+ * A static tag string among `"E-RULE-0504"`, `"E-RULE-0501"`, `"E-RULE-0502"`, `"E-RULE-0503"`,
+ * `"I-RULE-0500"`, or `"T-RULE-0500"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Prioritizes fail-closed halt (`E-RULE-0504`) before fault trunks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0504 | Tryte5 Halt (243)]`: Returned on `python_allowed = true` or self-audit trip.
+ * - `[E-RULE-0501 | Tryte5 TrapBounds (249)]`: Returned for out-of-range Track ID or width.
+ * - `[E-RULE-0502 | Tryte5 TrapParityCrc (251)]`: Returned for invalid UTF-8 or frame mismatch.
+ * - `[E-RULE-0503 | Tryte5 Rollback (244)]`: Returned for invalid layer declarations.
+ * - `[I-RULE-0500 | Tryte5 Await (245)]`: Returned when `micro_si == Await`.
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: Returned when all Rung-4E policy gates clear.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_track_policy_diag_tag(card: &TrackPolicyFlightCard) -> &'static str {                           // | || [C.2] FN_PDT    ||
@@ -1265,10 +1853,25 @@ pub const fn project_track_policy_diag_tag(card: &TrackPolicyFlightCard) -> &'st
 // || | - - [ Group C.3.1.a: Identity Seal, Earned Flag & Proof Sheet Anchor ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity for `rules::track_policy`.
+ *
+ * # Value & Invariants
+ * Fixed to `"omnicode.track7.validator.omnicheck.rules.track_policy"` matching Block 1 `@id`.
+ * Never empty; bound at compile time to Block 5 `[C.3]` identity sealing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: Stable telemetry identifier for Rung-4E policy logs.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const TRACK_POLICY_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.rules.track_policy";                 // ==| || [C.3] SEAL_ID   ||
 /**
- * O(1) earned joint seal flag for Rung-4E `rules::track_policy` (`1`).
+ * O(1) earned joint seal flag certifying Rung-4E `rules::track_policy` closure (`1`).
+ *
+ * # Value & Invariants
+ * Compile-time constant `1u32` consumed by `rules/mod.rs` and upper Track auditors to verify
+ * Rung-4E closure in O(1) without redundant re-climbs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: `1` certifies Rung-4E `0x10` joint seal is active.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Hub compile-time caliper fails if this seal is not `1`.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const TRACK_POLICY_SEALED: u32 = 1;                                                                            // ==| || [C.3] SEALED=1  ||
 // || | proof_sheet_ref : Block 4 A.5 `track_policy_proof_sheet` (16B POD; earned_baton >> 16 == 0x10)                  | || [C.3] PROOF_REF ||
@@ -1280,7 +1883,22 @@ pub const TRACK_POLICY_SEALED: u32 = 1;                                         
 // || | ---[ C.4.1: Atomic Policy Commit Predicates & Contract ([STD]) ]----------------------------------------------- | || [C.4.1] COMMIT  ||
 // || | - - [ Group C.4.1.a: Non-Faulted Baton Commit & Closing Contract ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
- * Returns `true` when `card` carries Rev 5, `TRACK_POLICY_BATON_BIT`, clear macro, and `>= 0`.
+ * Verifies whether `card` satisfies the Rung-4E Commit Law before releasing `0x10`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TrackPolicyFlightCard`] under commit evaluation.
+ *
+ * # Returns
+ * `true` strictly when `interface_rev == TRACK_POLICY_REV`, `baton_bit == TRACK_POLICY_BATON_BIT`,
+ * `macro_cpi > 0`, and `micro_si >= 0`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Refuses both `-1:ROLLBACK` and `NULL:HALT` cards fail-closed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: `true` on `+1:PROCEED` (`micro_si == 1`).
+ * - `[I-RULE-0500 | Tryte5 Await (245)]`: `true` on calm `0:AWAIT` (`micro_si == 0`).
+ * - `[E-RULE-0501..0504 | Tryte5 243..=251]`: `false` on any rollback or halt card.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_track_policy_card(card: &TrackPolicyFlightCard) -> bool {                                    // | || [C.4] FN_CAN    ||
@@ -1292,8 +1910,24 @@ pub const fn can_commit_track_policy_card(card: &TrackPolicyFlightCard) -> bool 
 /**
  * Evaluates `pol` and commits `TRACK_POLICY_BATON_BIT` (`0x10`) strictly when the card clears.
  *
+ * # Arguments
+ * - `pol`: Reference to the [`TrackPolicy`] under Four-Language and bounds commit verification.
+ *
+ * # Returns
+ * `Ok(TRACK_POLICY_BATON_BIT)` (`0x10`) when [`can_commit_track_policy_card`] returns `true`.
+ *
  * # Errors
- * Returns the canonical `E-RULE-0501..0504` diagnostic tag string when the commit gate blocks.
+ * Returns `Err(&'static str)` with the canonical `E-RULE-0501..0504` diagnostic tag string from
+ * [`project_track_policy_diag_tag`] whenever the commit gate blocks.
+ *
+ * # Panics & Invariants
+ * Never panics. Synthesizes a fresh [`TrackPolicyFlightCard`] via [`track_policy_flight_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0500 | Tryte5 Proceed (246)]`: `Ok(0x10)` on verified zero-Python track policies.
+ * - `[I-RULE-0500 | Tryte5 Await (245)]`: `Ok(0x10)` on valid zero-layer policies held at rest.
+ * - `[E-RULE-0501..0503 | Tryte5 Rollback (244)]`: Bounds, UTF-8, or layer defect rejected cleanly.
+ * - `[E-RULE-0504 | Tryte5 Halt (243)]`: `python_allowed = true` or self-audit trip blocks commit.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_track_policy(pol: &TrackPolicy) -> Result<u32, &'static str> {                                         // | || [C.4] FN_CMT    ||
     let card = track_policy_flight_card(Some(pol));                                                                  // | || [C.4] CMT_C     ||

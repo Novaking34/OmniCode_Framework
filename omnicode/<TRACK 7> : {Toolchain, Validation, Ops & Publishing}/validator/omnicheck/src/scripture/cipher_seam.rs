@@ -130,7 +130,7 @@ use super::ledger::{LEDGER_SEALED, ScriptureLedger};                            
 use super::ledger_toml::LEDGER_TOML_SEALED;                                                                          // | || [O.2] USE_LTM   ||
 use super::store::{LoadedWitness, STORE_SEALED};                                                                     // | || [O.2] USE_STR   ||
 use super::study::STUDY_SEALED;                                                                                      // | || [O.2] USE_STD   ||
-use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};                                              // ==| || [O.2] USE_ERR   ||
+use crate::error::Tryte5Trunk;                                                                                     // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Seam Revision, Wrapper Count & Diagnostic Pins | Z=0 PINS ]----------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x80`, wrapper count `18`, Mode B error notice & `DIAG_SEAL_SEAM_*`.            | || [O.3] DOC_WHAT  ||
@@ -138,30 +138,53 @@ use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};           
 // || | DOC: HOW  - Static pins verified in Block 4 `A.1`; `MODE_B_ERR` compiled cleanly only when local cipher absent. | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ABI Pins, Mode B Notice & Diagnostic Codes ([MIN/REQ]) ]------------------------------------------- | || [O.3.1] PINS    ||
 // || | - - [ Group O.3.1.a: Rung-5H Constants, Mode B Notice & I-SEAL-0001..2 / E-SEAL-0701..3 ] - - - - - - - - - -   | || [GRP] O.3.1.a   ||
-/** Mode A/B cipher seam interface ABI revision pin (`Rev 5`). */                                                    // | || [O.3] DOC_REV   ||
+/**
+ * Mode A/B cipher seam interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5H commit gates closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CIPHER_SEAM_INTERFACE_REV: u32 = 5;                                                                      // ==| || [PIN] REV=5     ||
-/** Intra-folder baton bit assigned to Rung-5H `cipher_seam` (`0x80`). */                                            // | || [O.3] DOC_BIT   ||
+/**
+ * Intra-folder baton bit assigned to Rung-5H `cipher_seam` (`0x80`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x80u32` inside Rung-5 `SCRIPTURE_FULL_MASK` (`0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed]`: Earned in Mode A with local cipher active.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await]`: Also earned cleanly in Mode B public builds.
+ */                                                                                                                  // | || [O.3] DOC_BIT   ||
 pub const CIPHER_SEAM_BATON_BIT: u32 = 0x80;                                                                       // ==| || [PIN] BIT=0x80  ||
-/** Total count of ALGO-02 Mode A/B dispatch wrappers surfaced by this seam (`18`). */                               // | || [O.3] DOC_CNT   ||
+/**
+ * Total count of ALGO-02 Mode A/B dispatch wrappers surfaced by this seam (`18`).
+ *
+ * # Value & Invariants
+ * Fixed to `18u8`; stamped into [`CipherSeamFlightCard`] and verified by self-audit.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt]`: Wrapper pin drift trips self-audit closed.
+ */                                                                                                                  // | || [O.3] DOC_CNT   ||
 pub const CIPHER_SEAM_WRAPPER_COUNT: u8 = 18;                                                                        // | || [PIN] WRP=18    ||
+/**
+ * Diagnostic notice returned by Mode B ALGO-02 stubs when local `cipher.rs` is absent.
+ *
+ * # Value & Invariants
+ * Compiled strictly under `#[cfg(not(omni_has_local_cipher))]`; pure 7-bit ASCII message.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await]`: Returned by mint/unseal wrappers in Mode B builds.
+ */                                                                                                                  // | || [O.3] DOC_MB    ||
 #[cfg(not(omni_has_local_cipher))]                                                                                   // | || [O.3] CFG_MB    ||
 const MODE_B_ERR: &str =                                                                                             // | || [O.3] MB_DEF    ||
     "ALGO-02 local cipher (src/scripture/cipher.rs) is absent in Mode B public build";                               // | || [PIN] MB_TXT    ||
-/** Info `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]` for Mode A local cipher active. */                   // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_SEAM_MODE_A: OmniDiagCode =                                                                      // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Info, DiagDomain::Scripture, 1, Tryte5Trunk::Proceed);                       // | || [PIN] I_0001    ||
-/** Info `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]` for Mode B public-only build. */                          // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_SEAM_MODE_B: OmniDiagCode =                                                                      // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Info, DiagDomain::Scripture, 2, Tryte5Trunk::Await);                         // | || [PIN] I_0002    ||
-/** Warn `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]` when mint/unseal defers in Mode B. */                     // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_SEAM_UNAVAILABLE: OmniDiagCode =                                                                 // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Warn, DiagDomain::Scripture, 701, Tryte5Trunk::Await);                       // | || [PIN] W_0701    ||
-/** Error `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for mode/GCD probe drift. */                      // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_SEAM_DRIFT: OmniDiagCode =                                                                       // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 702, Tryte5Trunk::Rollback);                   // | || [PIN] E_0702    ||
-/** Error `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]` for seam self-audit failure. */                         // | || [O.3] DOC_D5    ||
-pub const DIAG_SEAL_SEAM_HALT: OmniDiagCode =                                                                        // | || [O.3] D5_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 703, Tryte5Trunk::Halt);                     // ==| || [PIN] E_0703    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SEAL_SEAM_DRIFT, DIAG_SEAL_SEAM_HALT, DIAG_SEAL_SEAM_MODE_A, DIAG_SEAL_SEAM_MODE_B,                         // | || [O.3] REX_D1    ||
+    DIAG_SEAL_SEAM_UNAVAILABLE,                                                                                      // | || [O.3] REX_D2    ||
+};                                                                                                                 // ==| || [PIN] E_0703    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Cipher Availability, Quad-State Status & 20B/16B ABI PODs | Z=0 ONTOLOGY ]-----------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `CipherAvailability`, `CipherSeamStatus`, 20B `CipherSeamFlightCard` & 16B ProofSheet.      | || [O.4] DOC_WHAT  ||
@@ -171,85 +194,204 @@ pub const DIAG_SEAL_SEAM_HALT: OmniDiagCode =                                   
 // || | - - [ Group O.4.1.a: CipherAvailability, CipherSeamStatus & 20B/16B C-ABI Records ] - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Runtime availability mode of the local-only ALGO-02 cryptographic sealing engine.
+ *
+ * # Variants
+ * - `ModeALocalCipher`: Local workstation build with `src/scripture/cipher.rs` compiled in.
+ * - `ModeBPublicOnly`: Public/cloud build with study/cube/ledger active and minting deferred.
+ *
+ * # Invariants
+ * Selected deterministically at compile time by `build.rs` via `cfg(omni_has_local_cipher)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed]`: Mapped to `ModeALocalCipher`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await]`: Mapped to `ModeBPublicOnly`.
  */                                                                                                                  // | || [O.4] DOC_AV    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] AV_DRV    ||
 pub enum CipherAvailability {                                                                                        // | || [O.4] AV_DEF    ||
-    /** Mode A workstation build: local-only `src/scripture/cipher.rs` is compiled in. */                            // | || [O.4] AV_D1     ||
+    /**
+     * Mode A workstation build: local-only `src/scripture/cipher.rs` is compiled in.
+     */                                                                                                              // | || [O.4] AV_D1     ||
     ModeALocalCipher,                                                                                                // | || [O.4] AV_V1     ||
-    /** Mode B public/cloud build: study/cube/ledger active; minting deferred to workstation. */                     // | || [O.4] AV_D2     ||
+    /**
+     * Mode B public/cloud build: study/cube/ledger active; minting deferred to workstation.
+     */                                                                                                              // | || [O.4] AV_D2     ||
     ModeBPublicOnly,                                                                                                 // | || [O.4] AV_V2     ||
 }                                                                                                                    // | || [O.4] AV_END    ||
 /**
- * Quad-state T4 outcome for `scripture::cipher_seam` availability & gate checks (`+1/0/-1/-2`).
+ * Quad-state T4 outcome for `scripture::cipher_seam` availability and gate checks (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: Mode A local cipher active and verified (`I-SEAL-0001`).
+ * - `Await (0)`: Mode B public-only airlock parked cleanly (`I-SEAL-0002`, earns baton).
+ * - `Rollback (-1)`: Mode classification or GCD helper drifted (`E-SEAL-0702`).
+ * - `Halt (-2)`: Seam self-audit or lower scripture seal failed closed (`E-SEAL-0703`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Both `Proceed` (Mode A) and `Await` (clean Mode B) are valid non-failing operational states.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed]`: Mode A active.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await]`: Clean Mode B standby.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`: Mode/GCD drift.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt]`: Seam self-audit trip.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum CipherSeamStatus {                                                                                          // | || [O.4] ST_DEF    ||
-    /** Mode A local cipher active and verified (`I-SEAL-0001 | +1:PROCEED`). */                                     // | || [O.4] ST_D1     ||
+    /**
+     * Mode A local cipher active and verified (`I-SEAL-0001 | +1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Mode B public-only airlock parked cleanly (`I-SEAL-0002 | 0:AWAIT`, earns baton). */                         // | || [O.4] ST_D2     ||
+    /**
+     * Mode B public-only airlock parked cleanly (`I-SEAL-0002 | 0:AWAIT`, earns baton).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Mode classification or GCD helper drifted (`E-SEAL-0702 | -1:ROLLBACK`). */                                  // | || [O.4] ST_D3     ||
+    /**
+     * Mode classification or GCD helper drifted (`E-SEAL-0702 | -1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Seam self-audit or lower scripture seal failed closed (`E-SEAL-0703 | NULL:HALT`). */                        // | || [O.4] ST_D4     ||
+    /**
+     * Seam self-audit or lower scripture seal failed closed (`E-SEAL-0703 | NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Mode A/B Cipher Seam Flight Card POD.
+ *
+ * # Fields
+ * Captures `local_cipher_present`, `mode_code`, `wrapper_count`, `tryte5_code`, `gcd_probe`,
+ * `expected_wrappers`, Double-Rail polarity (`macro_cpi`, `micro_si`, `t4_verdict`), zero
+ * `reserved` byte, and earned `baton_bit` (`0x80`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes (`4 * 1 + 4 + 4 + 4 * 1 + 4`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed]`: `mode_code == 1`, `baton_bit == 0x80`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await]`: `mode_code == 2`, `baton_bit == 0x80`.
+ * - `[E-SEAL-0702..0703 | Tryte5 243/244]`: `baton_bit == 0` on fault.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct CipherSeamFlightCard {                                                                                    // | || [O.4] FC_DEF    ||
-    /** `1` when local-only `cipher.rs` is compiled in (Mode A), else `0` (Mode B). */                               // | || [O.4] FC_F1     ||
+    /**
+     * `1` when local-only `cipher.rs` is compiled in (Mode A), else `0` (Mode B).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub local_cipher_present: u8,                                                                                    // | || [POD] PRESENT   ||
-    /** Mode discriminant (`1` = Mode A local cipher, `2` = Mode B public-only). */                                  // | || [O.4] FC_F2     ||
+    /**
+     * Mode discriminant (`1` = Mode A local cipher, `2` = Mode B public-only).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub mode_code: u8,                                                                                               // | || [POD] MODE      ||
-    /** Count of ALGO-02 wrappers bridged by this seam (`18`). */                                                    // | || [O.4] FC_F3     ||
+    /**
+     * Count of ALGO-02 wrappers bridged by this seam (`18`).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub wrapper_count: u8,                                                                                           // | || [POD] WRAPPERS  ||
-    /** Mapped Track 0 Tryte5 sentinel byte (`243..=255`). */                                                        // | || [O.4] FC_F4     ||
+    /**
+     * Mapped Track 0 Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub tryte5_code: u8,                                                                                             // | || [POD] TRYTE5    ||
-    /** Deterministic `gcd_usize(31_102, 7)` verification witness (`1`). */                                          // | || [O.4] FC_F5     ||
+    /**
+     * Deterministic `gcd_usize(31_102, 7)` verification witness (`1`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub gcd_probe: u32,                                                                                              // | || [POD] GCD       ||
-    /** Expected wrapper count pin (`18`) checked against `wrapper_count`. */                                        // | || [O.4] FC_F6     ||
+    /**
+     * Expected wrapper count pin (`18`) checked against `wrapper_count`.
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub expected_wrappers: u32,                                                                                      // | || [POD] EXP_WRP   ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F7     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1` Mode A, `0` Mode B, `-1/-2` fault). */                                          // | || [O.4] FC_F8     ||
+    /**
+     * Micro -SI rail verdict (`+1` Mode A, `0` Mode B, `-1/-2` fault).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Combined Quad-State T4 verdict (`+1/0/-1/-2`). */                                                            // | || [O.4] FC_F9     ||
+    /**
+     * Combined Quad-State T4 verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub t4_verdict: i8,                                                                                              // | || [POD] T4        ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size. */                                          // | || [O.4] FC_F10    ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
-    /** Earned Rung-5H baton bit (`0x80` in both Mode A and clean Mode B, `0` on fault). */                          // | || [O.4] FC_F11    ||
+    /**
+     * Earned Rung-5H baton bit (`0x80` in both Mode A and clean Mode B, `0` on fault).
+     */                                                                                                              // | || [O.4] FC_F11    ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Cipher Seam Proof Sheet POD synthesized in Block 4.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5H baton word (non-zero in BOTH Mode A and clean Mode B).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero in Mode A, `2` (`I-SEAL-0002`) in Mode B, else `701..=703`.
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001..0002 | Tryte5 245/246]`: Clean Mode A/B Proof Sheets earn baton `0x80`.
+ * - `[E-SEAL-0702..0703 | Tryte5 243/244]`: Encoded in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct CipherSeamProofSheet {                                                                                    // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5H baton word (non-zero in BOTH Mode A `+1` and clean Mode B `0:AWAIT`). */                      // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5H baton word (non-zero in BOTH Mode A `+1` and clean Mode B `0:AWAIT`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero in Mode A, `2` (`I-SEAL-0002`) in clean Mode B, else `701..=703` on fault. */                           // | || [O.4] PS_F3     ||
+    /**
+     * Zero in Mode A, `2` (`I-SEAL-0002`) in clean Mode B, else `701..=703` on fault.
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit & GCD verification verdict (`+1` or `-2`). */                                           // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit and GCD verification verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 active Mode A (`+1`) / Mode B (`0`) availability verdict (`+1/0/-1/-2`). */                        // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 active Mode A (`+1`) / Mode B (`0`) availability verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent Mode A/B parity invariant verdict (`+1/0/-1/-2`). */                                      // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent Mode A/B parity invariant verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND Mode A, `0` AWAIT Mode B, `-1` UNSOUND). */                                       // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND Mode A, `0` AWAIT Mode B, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -284,13 +426,39 @@ pub struct CipherSeamProofSheet {                                               
 // || | - - [ Group B.1.1.a: `is_local_cipher_available`, `cipher_availability`, `gcd_usize` & Evaluator ] - - - - - -  | || [GRP] B.1.1.a   ||
 /**
  * Returns `true` when compiled with local-only `src/scripture/cipher.rs` present on disk.
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `true` in Mode A workstation builds (`omni_has_local_cipher`), `false` in Mode B builds.
+ *
+ * # Panics & Invariants
+ * - Never panics; evaluated strictly at compile time via `cfg!(omni_has_local_cipher)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Active when returning `true`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Active when returning `false`.
  */                                                                                                                  // | || [B.1] DOC_AVL   ||
 #[must_use]                                                                                                          // | || [B.1] MU_AVL    ||
 pub const fn is_local_cipher_available() -> bool {                                                                   // | || [B.1] FN_AVL    ||
     cfg!(omni_has_local_cipher)                                                                                    // ==| || [B.1] AVL_RET   ||
 }                                                                                                                    // | || [B.1] FN_AVLE   ||
 /**
- * Returns active [`CipherAvailability`] classifying Mode A (`+1`) vs Mode B (`0:AWAIT`) builds.
+ * Returns active `CipherAvailability` classifying Mode A (`+1`) vs Mode B (`0:AWAIT`) builds.
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `CipherAvailability::ModeALocalCipher` or `CipherAvailability::ModeBPublicOnly`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn` reading `is_local_cipher_available()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A active build.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B public-only build.
  */                                                                                                                  // | || [B.1] DOC_CA    ||
 #[must_use]                                                                                                          // | || [B.1] MU_CA     ||
 pub const fn cipher_availability() -> CipherAvailability {                                                           // | || [B.1] FN_CA     ||
@@ -302,6 +470,19 @@ pub const fn cipher_availability() -> CipherAvailability {                      
 }                                                                                                                    // | || [B.1] FN_CAE    ||
 /**
  * Computes greatest common divisor of `a` and `b` via deterministic Euclidean iteration.
+ *
+ * # Arguments
+ * - `a`: First non-negative integer operand.
+ * - `b`: Second non-negative integer operand.
+ *
+ * # Returns
+ * - `gcd(a, b)` (`gcd(a, 0) == a`, `gcd(0, 0) == 0`).
+ *
+ * # Panics & Invariants
+ * - Never panics; terminates in logarithmic steps without recursion or heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Coprime math checked in Block 4.
  */                                                                                                                  // | || [B.1] DOC_GCD   ||
 #[must_use]                                                                                                          // | || [B.1] MU_GCD    ||
 pub const fn gcd_usize(mut a: usize, mut b: usize) -> usize {                                                        // | || [B.1] FN_GCD    ||
@@ -313,11 +494,20 @@ pub const fn gcd_usize(mut a: usize, mut b: usize) -> usize {                   
     a                                                                                                              // ==| || [B.1] GCD_RET   ||
 }                                                                                                                    // | || [B.1] FN_GCDE   ||
 /**
- * Classifies an optional [`CipherAvailability`] into [`CipherSeamStatus`].
+ * Classifies an optional `CipherAvailability` into `CipherSeamStatus`.
+ *
+ * # Arguments
+ * - `avail`: Optional explicit mode (`None` queries live `cipher_availability()`).
+ *
+ * # Returns
+ * - `CipherSeamStatus::Proceed` for Mode A or `CipherSeamStatus::Await` for Mode B.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn`.
  *
  * # Diagnostic & DAR Codes
- * - `ModeALocalCipher` -> `CipherSeamStatus::Proceed` (`I-SEAL-0001 | +1:PROCEED`)
- * - `ModeBPublicOnly` -> `CipherSeamStatus::Await` (`I-SEAL-0002 | 0:AWAIT`)
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A -> `Proceed`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B -> `Await`.
  */                                                                                                                  // | || [B.1] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.1] MU_EV     ||
 pub const fn eval_cipher_seam_status(avail: Option<CipherAvailability>) -> CipherSeamStatus {                        // | || [B.1] FN_EV     ||
@@ -339,6 +529,21 @@ pub const fn eval_cipher_seam_status(avail: Option<CipherAvailability>) -> Ciphe
 // || | - - [ Group B.2.1.a: PRF, 3rd-Key Derivation, Shape Digest & V1/V2 Seal/Unseal Wrappers ] - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
  * Unbiased PRF index over `0..modulus` (Mode A local cipher; Mode B returns `0`).
+ *
+ * # Arguments
+ * - `key`: 32-byte PRF key buffer.
+ * - `domain`: Domain separation byte label.
+ * - `modulus`: Exclusive upper bound of the target index range.
+ *
+ * # Returns
+ * - Deterministic index in `0..modulus` in Mode A, or inert `0` in Mode B.
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates to private `cipher::unbiased_prf_index` in Mode A only.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Active in Mode A.
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Degrades cleanly to `0` in Mode B.
  */                                                                                                                  // | || [B.2] DOC_W01   ||
 #[must_use]                                                                                                          // | || [B.2] MU_W01    ||
 pub fn unbiased_prf_index(key: &[u8; 32], domain: &[u8], modulus: usize) -> usize {                                  // | || [B.2] FN_W01    ||
@@ -349,6 +554,20 @@ pub fn unbiased_prf_index(key: &[u8; 32], domain: &[u8], modulus: usize) -> usiz
 }                                                                                                                    // | || [B.2] FN_W01E   ||
 /**
  * Coprime fiber stride over the canonical canon span (Mode A local cipher; Mode B returns `1`).
+ *
+ * # Arguments
+ * - `key`: 32-byte PRF key buffer.
+ * - `domain`: Domain separation byte label.
+ *
+ * # Returns
+ * - Stride coprime to the canon span in Mode A, or inert `1` in Mode B.
+ *
+ * # Panics & Invariants
+ * - Never panics; verified coprime via `gcd_usize` in Mode A.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Active in Mode A.
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Degrades cleanly to `1` in Mode B.
  */                                                                                                                  // | || [B.2] DOC_W02   ||
 #[must_use]                                                                                                          // | || [B.2] MU_W02    ||
 pub fn coprime_fiber_stride(key: &[u8; 32], domain: &[u8]) -> usize {                                                // | || [B.2] FN_W02    ||
@@ -360,8 +579,23 @@ pub fn coprime_fiber_stride(key: &[u8; 32], domain: &[u8]) -> usize {           
 /**
  * Resolves one of the 13 barred `243..=255` WEB sentinel verses for Split 3 Cross-Lock.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `selector`: Cross-lock sentinel selector string (trite index or signal label).
+ *
+ * # Returns
+ * - `Ok(ThirdKeyWitness)` in Mode A, or `Err(String)` on bad selector or Mode B.
+ *
  * # Errors
- * Returns an error on invalid selector or in Mode B (`W-SEAL-0701`).
+ * - Invalid cross-lock selector (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; exposes zero private key material across the public seam.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid selector rejected.
  */                                                                                                                  // | || [B.2] DOC_W03   ||
 pub fn resolve_cross_lock_witness(                                                                                   // | || [B.2] FN_W03    ||
     scripture_root: &Path,                                                                                           // | || [B.2] W03_P1    ||
@@ -375,8 +609,24 @@ pub fn resolve_cross_lock_witness(                                              
 /**
  * Resolves a deterministic 3rd combined key from a raw ordinal and seal mode.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `raw_ord`: Unclamped raw ordinal mapped into the target canon plane.
+ * - `mode`: Active `SealMode` selecting `WEB` (`Open`/`CrossLock`) or `KJV` (`Close`).
+ *
+ * # Returns
+ * - `Ok(ThirdKeyWitness)` in Mode A, or `Err(String)` if store lookup fails or in Mode B.
+ *
  * # Errors
- * Returns an error if store lookup fails or in Mode B (`W-SEAL-0701`).
+ * - Store lookup failure (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates to Mode A local cipher when compiled with `cipher.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Store/ordinal resolution error.
  */                                                                                                                  // | || [B.2] DOC_W04   ||
 pub fn resolve_third_key_from_raw_ordinal(                                                                           // | || [B.2] FN_W04    ||
     scripture_root: &Path,                                                                                           // | || [B.2] W04_P1    ||
@@ -391,8 +641,27 @@ pub fn resolve_third_key_from_raw_ordinal(                                      
 /**
  * Derives a ledger-aware deterministic 3rd combined key witness (Mode A local cipher).
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ * - `mode`: Requested `SealMode` (`Open`, `Close`, or `CrossLock`).
+ * - `ledger`: Optional active `ScriptureLedger` used for collision avoidance.
+ * - `explicit_third`: Optional explicit 3rd-key selector override.
+ *
+ * # Returns
+ * - `Ok(ThirdKeyWitness)` in Mode A, or `Err(String)` on error or Mode B refusal.
+ *
  * # Errors
- * Returns an error on derivation failure or in Mode B (`W-SEAL-0701`).
+ * - Derivation or store lookup failure (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; enforces Mode A/B airlock boundary with zero secret exposure.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Derivation mismatch/failure.
  */                                                                                                                  // | || [B.2] DOC_W05   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] W05_ALW   ||
 pub fn derive_third_key_for_ledger(                                                                                  // | || [B.2] FN_W05    ||
@@ -423,8 +692,25 @@ pub fn derive_third_key_for_ledger(                                             
 /**
  * Derives a deterministic 3rd combined key witness from Track 3 disk (Mode A local cipher).
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ * - `mode`: Requested `SealMode` (`Open`, `Close`, or `CrossLock`).
+ *
+ * # Returns
+ * - `Ok(ThirdKeyWitness)` in Mode A, or `Err(String)` on error or Mode B refusal.
+ *
  * # Errors
- * Returns an error on derivation failure or in Mode B (`W-SEAL-0701`).
+ * - Derivation or store lookup failure (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates directly to `cipher::derive_third_key_witness` in Mode A.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Derivation failure.
  */                                                                                                                  // | || [B.2] DOC_W06   ||
 pub fn derive_third_key_witness(                                                                                     // | || [B.2] FN_W06    ||
     scripture_root: &Path,                                                                                           // | || [B.2] W06_P1    ||
@@ -450,8 +736,24 @@ pub fn derive_third_key_witness(                                                
 /**
  * Derives an offline synthetic 3rd combined key witness (Mode A local cipher).
  *
+ * # Arguments
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ * - `mode`: Requested `SealMode` (`Open`, `Close`, or `CrossLock`).
+ *
+ * # Returns
+ * - `Ok((ThirdKeyWitness, String))` synthetic witness and text in Mode A, or `Err` in Mode B.
+ *
  * # Errors
- * Returns an error on derivation failure or in Mode B (`W-SEAL-0701`).
+ * - Derivation failure (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; requires zero Track 3 disk I/O in Mode A self-tests.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Derivation error.
  */                                                                                                                  // | || [B.2] DOC_W07   ||
 pub fn derive_third_key_offline(                                                                                     // | || [B.2] FN_W07    ||
     kjv: &LoadedWitness,                                                                                             // | || [B.2] W07_P1    ||
@@ -468,6 +770,20 @@ pub fn derive_third_key_offline(                                                
 }                                                                                                                    // | || [B.2] FN_W07E   ||
 /**
  * Computes canonical 3-channel structural shape digest (`H_shape`) in Mode A (`[0; 32]` Mode B).
+ *
+ * # Arguments
+ * - `kind_tag`: Artifact kind label (for example `"rust"`, `"c"`, `"md"`, `"toml"`).
+ * - `text`: Optional document body slice (`None` produces metadata-only shape hash).
+ *
+ * # Returns
+ * - 32-byte `H_shape` commitment digest in Mode A, or zeroed `[0u8; 32]` in Mode B.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero secret material compiled into Mode B builds.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Active in Mode A.
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Returns `[0; 32]` in Mode B.
  */                                                                                                                  // | || [B.2] DOC_W08   ||
 #[must_use]                                                                                                          // | || [B.2] MU_W08    ||
 pub fn compute_file_shape_digest(kind_tag: &str, text: Option<&str>) -> [u8; 32] {                                   // | || [B.2] FN_W08    ||
@@ -478,6 +794,20 @@ pub fn compute_file_shape_digest(kind_tag: &str, text: Option<&str>) -> [u8; 32]
 }                                                                                                                    // | || [B.2] FN_W08E   ||
 /**
  * Seals legacy V1 metadata payload in Mode A (returns inert empty sentinel record in Mode B).
+ *
+ * # Arguments
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ *
+ * # Returns
+ * - `SealedToken` populated by Mode A cipher, or inert empty-token sentinel in Mode B.
+ *
+ * # Panics & Invariants
+ * - Never panics; Mode B preserves witness coordinates while leaving token strings empty.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Active V1 seal in Mode A.
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Inert sentinel in Mode B.
  */                                                                                                                  // | || [B.2] DOC_W09   ||
 #[must_use]                                                                                                          // | || [B.2] MU_W09    ||
 pub fn seal_metadata_payload(                                                                                        // | || [B.2] FN_W09    ||
@@ -503,8 +833,24 @@ pub fn seal_metadata_payload(                                                   
 /**
  * Unseals legacy V1 metadata payload (Mode A local cipher).
  *
+ * # Arguments
+ * - `token`: Legacy `OMNI-SEAL-V1:...` token string.
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ *
+ * # Returns
+ * - `Ok([u8; 24])` recovered 24-byte capsule payload in Mode A, or `Err(String)`.
+ *
  * # Errors
- * Returns an error on MAC verification failure or in Mode B (`W-SEAL-0701`).
+ * - MAC mismatch or malformed token (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; constant-time MAC check enforced inside Mode A `cipher.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unseal verification failure.
  */                                                                                                                  // | || [B.2] DOC_W10   ||
 pub fn unseal_metadata_payload(                                                                                      // | || [B.2] FN_W10    ||
     token: &str,                                                                                                     // | || [B.2] W10_P1    ||
@@ -522,8 +868,24 @@ pub fn unseal_metadata_payload(                                                 
 /**
  * Unseals legacy V1 metadata payload explicitly (Mode A local cipher).
  *
+ * # Arguments
+ * - `token`: Legacy `OMNI-SEAL-V1:...` token string.
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ *
+ * # Returns
+ * - `Ok([u8; 24])` recovered 24-byte capsule payload in Mode A, or `Err(String)`.
+ *
  * # Errors
- * Returns an error on MAC verification failure or in Mode B (`W-SEAL-0701`).
+ * - MAC mismatch or malformed token (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; explicit V1 entry point used by compatibility verifiers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: V1 MAC verification failure.
  */                                                                                                                  // | || [B.2] DOC_W11   ||
 pub fn unseal_metadata_payload_v1(                                                                                   // | || [B.2] FN_W11    ||
     token: &str,                                                                                                     // | || [B.2] W11_P1    ||
@@ -541,8 +903,25 @@ pub fn unseal_metadata_payload_v1(                                              
 /**
  * Seals hardened triadic `OMNI-SEAL-V2` metadata payload (Mode A local cipher).
  *
+ * # Arguments
+ * - `kjv` / `web` / `third`: Loaded Block 1 KJV, WEB, and Block 5 3rd-key witnesses.
+ * - `third_text`: Normalized text of the 3rd combined witness.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ * - `shape_digest`: 32-byte structural shape digest (`H_shape`) from `compute_file_shape_digest`.
+ *
+ * # Returns
+ * - `Ok(SealedToken)` carrying the 88-char `OMNI-SEAL-V2` token and metadata in Mode A.
+ *
  * # Errors
- * Returns an error on seal failure or in Mode B (`W-SEAL-0701`).
+ * - Cryptographic or witness invariant error (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates strictly to Mode A local `cipher::seal_metadata_payload_v2`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Seal failure.
  */                                                                                                                  // | || [B.2] DOC_W12   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] W12_ALW   ||
 pub fn seal_metadata_payload_v2(                                                                                     // | || [B.2] FN_W12    ||
@@ -570,8 +949,26 @@ pub fn seal_metadata_payload_v2(                                                
 /**
  * Unseals hardened `OMNI-SEAL-V2` metadata payload against an explicit 3rd witness.
  *
+ * # Arguments
+ * - `token`: Hardened `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` token string.
+ * - `kjv` / `web` / `third`: Loaded Block 1 KJV, WEB, and Block 5 3rd-key witnesses.
+ * - `third_text`: Normalized text of the 3rd combined witness.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ * - `shape_digest`: 32-byte structural shape digest (`H_shape`) for tamper binding.
+ *
+ * # Returns
+ * - `Ok([u8; 24])` recovered 24-byte capsule payload in Mode A, or `Err(String)`.
+ *
  * # Errors
- * Returns an error on MAC verification failure or in Mode B (`W-SEAL-0701`).
+ * - MAC mismatch, shape drift, or bad token (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; constant-time verification enforced inside Mode A `cipher.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Verification failure.
  */                                                                                                                  // | || [B.2] DOC_W13   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] W13_ALW   ||
 pub fn unseal_metadata_payload_v2_with_third(                                                                        // | || [B.2] FN_W13    ||
@@ -600,8 +997,27 @@ pub fn unseal_metadata_payload_v2_with_third(                                   
 /**
  * Unseals hardened `OMNI-SEAL-V2` payload resolving Block 5 third-key witness line.
  *
+ * # Arguments
+ * - `token`: Hardened `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` token string.
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ * - `shape_digest`: 32-byte structural shape digest (`H_shape`) for tamper binding.
+ * - `declared_third_line`: Optional raw Block 5 third-key witness declaration line.
+ *
+ * # Returns
+ * - `Ok(([u8; 24], ThirdKeyWitness, String))` capsule, resolved 3rd witness, and text in Mode A.
+ *
  * # Errors
- * Returns an error on verification failure or in Mode B (`W-SEAL-0701`).
+ * - MAC mismatch, missing 3rd witness, or drift (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; resolves declared Block 5 3rd key strictly inside Mode A.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unseal or witness mismatch.
  */                                                                                                                  // | || [B.2] DOC_W14   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] W14_ALW   ||
 pub fn unseal_metadata_payload_v2_with_declared_third(                                                               // | || [B.2] FN_W14    ||
@@ -634,8 +1050,26 @@ pub fn unseal_metadata_payload_v2_with_declared_third(                          
 /**
  * Unseals hardened `OMNI-SEAL-V2` payload by auto-deriving the 3rd combined key.
  *
+ * # Arguments
+ * - `token`: Hardened `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` token string.
+ * - `scripture_root`: Root directory of Track 3 Scripture on disk.
+ * - `kjv` / `web`: Loaded Block 1 KJV Anchor and WEB Light witnesses.
+ * - `file_id` / `group_tag` / `principle`: Target document identity and grounding principle.
+ * - `shape_digest`: 32-byte structural shape digest (`H_shape`) for tamper binding.
+ *
+ * # Returns
+ * - `Ok(([u8; 24], ThirdKeyWitness, String))` capsule, derived 3rd witness, and text in Mode A.
+ *
  * # Errors
- * Returns an error on verification failure or in Mode B (`W-SEAL-0701`).
+ * - MAC mismatch, store miss, or drift (`[E-SEAL-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; auto-derives the 3rd key via Mode A local cipher when `declared_third` absent.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0701 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clean refusal.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Verification failure.
  */                                                                                                                  // | || [B.2] DOC_W15   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] W15_ALW   ||
 pub fn unseal_metadata_payload_v2(                                                                                   // | || [B.2] FN_W15    ||
@@ -670,8 +1104,22 @@ pub fn unseal_metadata_payload_v2(                                              
 /**
  * Runs full `scripture` self-audit (all 8 public leaves + local ALGO-02 cipher in Mode A).
  *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `Ok(())` when every public leaf and (in Mode A) local `cipher` pass all self-audits.
+ *
  * # Errors
- * Returns a static diagnostic string if any public leaf or Mode A cipher invariant fails.
+ * - Static `&'static str` diagnostic tag if any public leaf or Mode A cipher self-audit fails.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves identical API surface across Mode A and Mode B builds.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Full Mode A self-audit green.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Public Mode B self-audit green.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Halts on leaf or cipher failure.
  */                                                                                                                  // | || [B.3] DOC_SA    ||
 pub fn scripture_self_audit() -> Result<(), &'static str> {                                                          // | || [B.3] FN_SA     ||
     super::scripture_public_self_audit()?;                                                                           // | || [B.3] SA_PUB    ||
@@ -680,7 +1128,21 @@ pub fn scripture_self_audit() -> Result<(), &'static str> {                     
     Ok(())                                                                                                         // ==| || [B.3] SA_OK     ||
 }                                                                                                                    // | || [B.3] FN_SAE    ||
 /**
- * Returns `true` when [`scripture_self_audit`] succeeds cleanly in active Mode A or Mode B.
+ * Returns `true` when `scripture_self_audit` succeeds cleanly in active Mode A or Mode B.
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `true` iff `scripture_self_audit().is_ok()`.
+ *
+ * # Panics & Invariants
+ * - Never panics; fast readiness probe invoked by crate startup and Rung-5 hub checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A suite ready.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B public suite ready.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Returns `false` on audit failure.
  */                                                                                                                  // | || [B.3] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [B.3] MU_RDY    ||
 pub fn is_scripture_ready() -> bool {                                                                                // | || [B.3] FN_RDY    ||
@@ -719,8 +1181,27 @@ pub fn is_scripture_ready() -> bool {                                           
 // || | ---[ A.1.1: Static Seam Revision, Lower Seals, Wrapper Count & POD Assertions ([MIN/REQ]) ]-------------------  | || [A.1.1] ASSERTS ||
 // || | - - [ Group A.1.1.a: Six Zero-Cost Compile-Time Rung-5H Calipers ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(CIPHER_SEAM_INTERFACE_REV == 5 && CIPHER_SEAM_BATON_BIT == 0x80);                            // ==| || [A.1] REV_PIN   ||
+/**
+ * Compile-time Mode A latch certifying local-only `cipher::CIPHER_SEALED == 1`.
+ *
+ * # Value & Invariants
+ * - Compiled strictly when `omni_has_local_cipher` is active; enforces `CIPHER_SEALED == 1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A local cipher interlock.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Trips static caliper if unsealed.
+ */                                                                                                                  // | || [A.1] DOC_LCA   ||
 #[cfg(omni_has_local_cipher)]                                                                                        // | || [A.1] LC_CA     ||
 const LOCAL_CIPHER_READY_PIN: bool = super::cipher::CIPHER_SEALED == 1;                                              // | || [A.1] LC_PIN_A  ||
+/**
+ * Compile-time Mode B latch holding `true` cleanly when local-only `cipher.rs` is absent.
+ *
+ * # Value & Invariants
+ * - Compiled strictly under `not(omni_has_local_cipher)` so public Mode B builds clear cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B public-only standby latch.
+ */                                                                                                                  // | || [A.1] DOC_LCB   ||
 #[cfg(not(omni_has_local_cipher))]                                                                                   // | || [A.1] LC_CB     ||
 const LOCAL_CIPHER_READY_PIN: bool = true;                                                                           // | || [A.1] LC_PIN_B  ||
 const _: () = assert!(                                                                                               // | || [A.1] LOW_0     ||
@@ -738,6 +1219,18 @@ const _: () = assert!(core::mem::size_of::<CipherSeamFlightCard>() == 20);      
 const _: () = assert!(core::mem::size_of::<CipherSeamProofSheet>() == 16);                                         // ==| || [A.1] PS_SIZE   ||
 /**
  * Compile-time proof returning `true` when all Rung-5H `cipher_seam` static calipers hold.
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `true` iff Rev 5, baton `0x80`, all 7 lower `scripture` leaf seals & local pin hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn` valid across both Mode A and Mode B compiles.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `cipher_seam_self_audit`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn cipher_seam_static_proof() -> bool {                                                                    // | || [A.1] FN_SP     ||
@@ -762,8 +1255,21 @@ pub const fn cipher_seam_static_proof() -> bool {                               
 /**
  * Verifies Mode A/B consistency and Euclidean GCD helpers for `scripture::cipher_seam`.
  *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `Ok(())` when static calipers, mode parity, GCD checks, and (Mode A) local cipher pass.
+ *
  * # Errors
- * Returns a static diagnostic string tagged `E-SEAL-0702` or `E-SEAL-0703` if invariants drift.
+ * - Static `&'static str` tagged `E-SEAL-0702` (drift) or `E-SEAL-0703` (halt) on failure.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure non-destructive in-memory probe with zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Mode/GCD mapping drifted.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Static calipers or local cipher failed.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn cipher_seam_self_audit() -> Result<(), &'static str> {                                                        // | || [A.2] SELF      ||
     if !cipher_seam_static_proof() || CIPHER_SEAM_MODULE_ID.is_empty() {                                             // | || [A.2] SA_P0     ||
@@ -804,11 +1310,21 @@ pub fn cipher_seam_self_audit() -> Result<(), &'static str> {                   
 // || | ---[ A.3.1: Seam Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------  | || [A.3.1] TRIAD_FN||
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
- * Runs the `scripture::cipher_seam` Signal Triad gate over an optional [`CipherAvailability`].
+ * Runs the `scripture::cipher_seam` Signal Triad gate over an optional `CipherAvailability`.
+ *
+ * # Arguments
+ * - `avail`: Optional availability override (`None` queries live build mode).
+ *
+ * # Returns
+ * - `Halt` if self-audit fails; else `Proceed` (Mode A) or `Await` (Mode B).
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed on self-audit failure while honoring clean Mode B `0:AWAIT`.
  *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `CipherSeamStatus::Halt` (`E-SEAL-0703`)
- * - Mode A -> `Proceed` (`I-SEAL-0001`); Mode B -> `Await` (`I-SEAL-0002`)
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A -> `Proceed`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B -> `Await`.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failure -> `Halt`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn cipher_seam_triad_gate(avail: Option<CipherAvailability>) -> CipherSeamStatus {                               // | || [A.3] FN_TG     ||
@@ -828,6 +1344,22 @@ pub fn cipher_seam_triad_gate(avail: Option<CipherAvailability>) -> CipherSeamSt
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always Pass: verifies Euclidean GCD coprime math and dual-mode status mapping.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when `gcd_usize` and Mode A/B status classification match expected values.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if GCD arithmetic or mode classification drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Verifies Mode A -> `Proceed`.
+     * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Verifies Mode B -> `Await`.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_cipher_seam_sec1_always_pass_mode_probes_and_gcd() {                                                     // | || [A.4] SEC1_PASS ||
         assert_eq!(gcd_usize(31_102, 7), 1);                                                                         // | || [A.4] T1_G1     ||
@@ -837,6 +1369,21 @@ mod tests {                                                                     
         assert_eq!(st_a, CipherSeamStatus::Proceed);                                                                 // | || [A.4] T1_MAB    ||
         assert_eq!(st_b, CipherSeamStatus::Await);                                                                   // | || [A.4] T1_MBB    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail: verifies Mode B `0:AWAIT` reports valid soundness `0` and earns `0x80`.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when simulated Mode B proof sheet yields `validity == 1`, `t4 == 0`, code `2`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if Mode B fails to earn baton `0x80` or drops `I-SEAL-0002`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Confirms honest Mode B escalation `2`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_cipher_seam_sec2_never_fail_mode_b_await_honesty() {                                                     // | || [A.4] SEC2_FAIL ||
         let ps_b = cipher_seam_proof_sheet(Some(CipherAvailability::ModeBPublicOnly));                               // | || [A.4] T2_PSB    ||
@@ -846,6 +1393,22 @@ mod tests {                                                                     
         assert_eq!(ps_b.escalation_code, DIAG_SEAL_SEAM_MODE_B.subcode);                                             // | || [A.4] T2_ESC    ||
         assert_eq!(ps_b.earned_baton >> 16, CIPHER_SEAM_BATON_BIT);                                                  // | || [A.4] T2_BTN    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants: verifies BOTH Mode A and Mode B flight cards project & commit `0x80`.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when `CLEAR:PROCEED` and `CLEAR:AWAIT` both satisfy `commit_cipher_seam_baton`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if dual-mode rail labels or Commit Law release drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A commits `0x80`.
+     * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B commits `0x80`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_cipher_seam_sec3_invariants_both_modes_commit_baton_0x80() {                                             // | || [A.4] SEC3_INV  ||
         let card_a = cipher_seam_flight_card(Some(CipherAvailability::ModeALocalCipher));                            // | || [A.4] T3_CA     ||
@@ -856,6 +1419,22 @@ mod tests {                                                                     
         assert_eq!(commit_cipher_seam_baton(&card_a), Ok(CIPHER_SEAM_BATON_BIT));                                    // | || [A.4] T3_CMTA   ||
         assert_eq!(commit_cipher_seam_baton(&card_b), Ok(CIPHER_SEAM_BATON_BIT));                                    // | || [A.4] T3_CMTB   ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence: verifies live build readiness, `0x000F` proof sheet & status badge.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when live Mode A (`READY:MODE_A`) or Mode B (`AWAIT:MODE_B`) proves baton `0x80`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if active build status disagrees with `is_local_cipher_available`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Live Mode A ready state.
+     * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Live Mode B honest standby state.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_cipher_seam_sec4_emergence_active_build_readiness_and_proof() {                                          // | || [A.4] SEC4_EMER ||
         let ps = cipher_seam_proof_sheet(None);                                                                      // | || [A.4] T4_PS     ||
@@ -881,10 +1460,22 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1/0 | sec4 : +1:CLEAR             | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND(A) or AWAIT(B) | escalations : NONE/0002 | t4_verdict : +1/0               | || [A.5] VERDICT   ||
 /**
- * Synthesizes [`CipherSeamProofSheet`] in one pass (`1x`) for Rung-5H `scripture::cipher_seam`.
+ * Synthesizes `CipherSeamProofSheet` in one pass (`1x`) for Rung-5H `scripture::cipher_seam`.
  *
- * Earns non-zero baton (`CIPHER_SEAM_BATON_BIT << 16`) in BOTH Mode A (`+1:PROCEED`) and clean
- * Mode B (`0:AWAIT`, `I-SEAL-0002`) because resting on absent local keys is valid under Commit Law.
+ * # Arguments
+ * - `avail`: Optional `CipherAvailability` override (`None` inspects active build mode).
+ *
+ * # Returns
+ * - 16-byte `CipherSeamProofSheet` earning `0x80 << 16` in both Mode A (`+1`) and Mode B (`0`).
+ *
+ * # Panics & Invariants
+ * - Never panics; withholds baton `0` only on rollback (`0702`) or self-audit halt (`0703`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A clears with code `0`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B clears with escalation `2`.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Drift escalates `702`.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Halt escalates `703`.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn cipher_seam_proof_sheet(avail: Option<CipherAvailability>) -> CipherSeamProofSheet {                          // | || [A.5] FN_PS     ||
@@ -962,6 +1553,22 @@ pub fn cipher_seam_proof_sheet(avail: Option<CipherAvailability>) -> CipherSeamP
 // || | - - [ Group C.1.1.a: `cipher_seam_flight_card`, `is_cipher_seam_ready` & `cipher_seam_status` ] - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
  * Synthesizes a 20-byte [`CipherSeamFlightCard`] from [`cipher_seam_proof_sheet`] in one pass.
+ *
+ * # Arguments
+ * - `avail`: Optional override [`CipherAvailability`]; `None` probes compiled Mode A/B presence.
+ *
+ * # Returns
+ * A 20-byte [`CipherSeamFlightCard`] carrying Mode A/B presence flags, wrapper count (`15`), GCD
+ * probe, Tryte5 sentinel byte, and earned baton bit (`0x80` when valid).
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`cipher_seam_proof_sheet`] once and respects Mode B `0:AWAIT` cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A local cipher active.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B public build rests calmly.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Mode/GCD drift caught.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Seam self-audit failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn cipher_seam_flight_card(avail: Option<CipherAvailability>) -> CipherSeamFlightCard {                          // | || [C.1] FN_FC     ||
@@ -993,11 +1600,41 @@ pub fn cipher_seam_flight_card(avail: Option<CipherAvailability>) -> CipherSeamF
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `scripture::cipher_seam` passes all Block 4 self-audit invariants.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`cipher_seam_self_audit`] returns `Ok(())` in either Mode A or Mode B; `false`
+ * otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ready in Mode A.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Ready (public-only) in Mode B.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_cipher_seam_ready() -> bool { cipher_seam_self_audit().is_ok() }                                         // ==| || [C.1] FN_RDY    ||
 /**
  * Returns honest Mode A/B readiness label (`"READY:MODE_A"`, `"AWAIT:MODE_B"`, `"UNAVAILABLE"`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY:MODE_A"` when ready with local cipher compiled in, `"AWAIT:MODE_B"` when ready in public
+ * Mode B, or `"UNAVAILABLE"` if [`is_cipher_seam_ready`] fails.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY:MODE_A"`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Reports `"AWAIT:MODE_B"`.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn cipher_seam_status() -> &'static str {                                                                        // | || [C.1] FN_STS    ||
@@ -1018,6 +1655,21 @@ pub fn cipher_seam_status() -> &'static str {                                   
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`CipherSeamFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CipherSeamFlightCard`] from [`cipher_seam_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed to `"TRIP:HALT"` when `macro_cpi <= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_cipher_seam_rail_label(card: &CipherSeamFlightCard) -> &'static str {                           // | || [C.2] FN_PRL    ||
@@ -1028,6 +1680,20 @@ pub const fn project_cipher_seam_rail_label(card: &CipherSeamFlightCard) -> &'st
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Extracts the Track 0 Tryte5 sentinel code (`243..=255`) recorded on `card`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CipherSeamFlightCard`] from [`cipher_seam_flight_card`].
+ *
+ * # Returns
+ * The `u8` Tryte5 sentinel byte stored in `card.tryte5_code` (`243`, `244`, `245`, or `246`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and reads directly from the C-ABI struct field.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Mode A sentinel `246`.
+ * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Mode B sentinel `245`.
+ * - `[E-SEAL-0702..0703 | Tryte5 244/243 | -1/NULL]`: Rollback `244` or Halt `243`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_cipher_seam_tryte5(card: &CipherSeamFlightCard) -> u8 { card.tryte5_code }                    // ==| || [C.2] FN_PT5    ||
@@ -1038,9 +1704,27 @@ pub const fn project_cipher_seam_tryte5(card: &CipherSeamFlightCard) -> u8 { car
 // || | DOC: HOW  - Public string constant matching Block 1 `@id` + `u32` seal pin verified in Block 4 calipers.        | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module ID & Joint Seal Constant ([MIN/REQ]) ]-----------------------------------------------------  | || [C.3.1] REC_PIN ||
 // || | - - [ Group C.3.1.a: `CIPHER_SEAM_MODULE_ID` & `CIPHER_SEAM_SEALED` ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::cipher_seam`. */                                         // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::cipher_seam` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.cipher_seam"` and verified non-empty
+ * inside [`can_commit_cipher_seam`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5H commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const CIPHER_SEAM_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.cipher_seam";               // ==| || [C.3] SEAL_ID   ||
-/** Compile-time joint baton certifying Rung-5H `cipher_seam` closure cleanly (`1`). */                              // | || [C.3] DOC_SLD   ||
+/**
+ * Compile-time joint baton certifying Rung-5H `cipher_seam` closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once dual-mode Mode A/B wrappers and closing ports verify cleanly; checked at
+ * compile time by `scripture/mod.rs` ahead of Rung-5 crate baton aggregation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CIPHER_SEAM_SEALED: u32 = 1;                                                                             // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND/AWAIT) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED             | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1052,6 +1736,20 @@ pub const CIPHER_SEAM_SEALED: u32 = 1;                                          
 // || | - - [ Group C.4.1.a: `can_commit_cipher_seam` & `commit_cipher_seam_baton` ] - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5H baton `0x80`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CipherSeamFlightCard`] from [`cipher_seam_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, `macro_cpi > 0`, `t4_verdict >= 0` (both Mode A `+1` and Mode B `0:AWAIT`),
+ * padding is zero, and `baton_bit == 0x80`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed on non-zero reserved padding or negative verdict.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001..0002 | Tryte5 246/245 | +1/0]`: Returns `true` for Mode A and Mode B.
+ * - `[E-SEAL-0702..0703 | Tryte5 244/243 | -1/NULL]`: Returns `false` on fault cards.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_cipher_seam(card: &CipherSeamFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
@@ -1065,8 +1763,23 @@ pub const fn can_commit_cipher_seam(card: &CipherSeamFlightCard) -> bool {      
 /**
  * Atomically verifies [`can_commit_cipher_seam`] before releasing `CIPHER_SEAM_BATON_BIT` (`0x80`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CipherSeamFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(CIPHER_SEAM_BATON_BIT)` (`0x80`) when [`can_commit_cipher_seam`] holds (`+1` or `0:AWAIT`).
+ *
  * # Errors
- * Returns `CipherSeamStatus::Rollback` or `CipherSeamStatus::Halt` when blocked.
+ * - `Err(CipherSeamStatus::Rollback)`: Returned when `t4_verdict == -1` (`E-SEAL-0702`).
+ * - `Err(CipherSeamStatus::Halt)`: Returned on self-audit halt or invalid card pins (`0703`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x80` when `can_commit_cipher_seam` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0001..0002 | Tryte5 246/245 | +1/0]`: Commits `Ok(0x80)` in Mode A and Mode B.
+ * - `[E-SEAL-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0703 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_cipher_seam_baton(                                                                               // | || [C.4] FN_CMT0   ||
     card: &CipherSeamFlightCard,                                                                                     // | || [C.4] FN_CMT1   ||

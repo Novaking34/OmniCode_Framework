@@ -50,10 +50,10 @@
 # || | Tripwire   : NULL:TRIPWIRE traps closed on duplicated root recipe, active Python, or corrupt ALGO-02 V2 seal.    | || [A.4.1] SIG_NL  ||
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
 # || | - - [ Group A.4.2.a: O(1) Forwarder Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
-# || | DAR_MAP 1: sec=A.1 | target=git_tracking_root | res=R20 | restore=keep root & hub Makefiles unignored | halt=NULL| || [A.4.2] DAR_1   ||
-# || | DAR_MAP 2: sec=A.2 | target=tab_or_backslash  | res=R10 | restore=keep .RECIPEPREFIX := > & flat eval | halt=NULL| || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 | target=verb_roster       | res=R15 | restore=sync O.3 OMNI_TARGETS == hub .PHONY | halt=NULL| || [A.4.2] DAR_3   ||
-# || | DAR_MAP 4: sec=A.4 | target=option_a_143_col  | res=R5  | restore=run omnicheck fmt --write Makefile  | halt=NULL| || [A.4.2] DAR_4   ||
+# || | DAR_MAP 1: sec=A.1 | code=E-LANG-0602 | target=git_tracking   | res=R20 | restore=keep twins unignored | hlt=NL  | || [A.4.2] DAR_1   ||
+# || | DAR_MAP 2: sec=A.2 | code=E-LANG-0601 | target=tab_or_bslash  | res=R10 | restore=use > & flat eval    | hlt=NL  | || [A.4.2] DAR_2   ||
+# || | DAR_MAP 3: sec=A.3 | code=W-LANG-0603 | target=verb_roster    | res=R15 | restore=sync OMNI_TARGETS    | hlt=NL  | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 4: sec=A.4 | code=E-LANG-0604 | target=option_a_143   | res=R5  | restore=omnicheck fmt --write| hlt=NL  | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet Summary (VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]----------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Synthesizes `A.1..A.4` checks & delegated `make makefile-audit` into one Proof Sheet verdict.        | || [A.5] DOC_WHAT  ||

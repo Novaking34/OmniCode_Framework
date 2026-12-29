@@ -14,6 +14,11 @@
 # || | DOC: HOW  - Uses POSIX `find -newer` piped to `grep -E` + `head -n 1` (zero GNU-only `find -quit` extensions).   | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Portable Source Staleness Probe (`runner_needs_build`) ]-------------------------------------------- | || [B.1.1] STALE   ||
 # || | - - [ Group B.1.1.a: `runner_needs_build` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+# DOC: runner_needs_build probes whether external cache binary is absent, forced, or stale.                           # | || [B.1] DOC_NB1   ||
+#   Parameters: none (compares $TOOL_ROOT .go/.mod mtimes against $BIN_PATH).                                         # | || [B.1] DOC_NB2   ||
+#   Returns / Exit Codes: 0 when rebuild is required, 1 when cached binary is fresh.                                  # | || [B.1] DOC_NB3   ||
+#   Invariants: Strictly Bash 3.2+ and POSIX find/grep/head; zero GNU-only flags.                                     # | || [B.1] DOC_NB4   ||
+#   DAR: [W-LANG-0903 | Tryte5 245/0xF5 Await] triggers safe atomic cache refresh.                                    # | || [B.1] DOC_NB5   ||
 runner_needs_build() {                                                                                                # | || [B.1] FN_NB     ||
     if [ ! -x "$BIN_PATH" ] || [ "${OMNI_RUNNER_REBUILD:-0}" = "1" ]; then                                            # | || [B.1] NB_IF     ||
         return 0                                                                                                      # | || [B.1] NB_YES1   ||
@@ -30,6 +35,11 @@ runner_needs_build() {                                                          
 # || | DOC: HOW  - Creates `$CACHE_ROOT` outside the repo, builds static binary, and swaps cleanly in one rename.       | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Static Zero-Dep Go External Cache Builder (`runner_build_cached`) ]--------------------------------- | || [B.2.1] BUILD   ||
 # || | - - [ Group B.2.1.a: `runner_build_cached` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+# DOC: runner_build_cached compiles RUNNER_PKG with CGO_ENABLED=0 and swaps atomically.                               # | || [B.2] DOC_BL1   ||
+#   Parameters: none (builds $RUNNER_PKG from $TOOL_ROOT into $BIN_PATH.tmp.$$).                                      # | || [B.2] DOC_BL2   ||
+#   Returns / Exit Codes: 0 on atomic mv swap, non-zero if go build fails.                                            # | || [B.2] DOC_BL3   ||
+#   Invariants: Writes strictly inside external $CACHE_ROOT (zero_repo_bins=true).                                    # | || [B.2] DOC_BL4   ||
+#   DAR: [E-LANG-0902 | Tryte5 244/0xF4 Rollback] on build or cache permission error.                                 # | || [B.2] DOC_BL5   ||
 runner_build_cached() {                                                                                               # | || [B.2] FN_BLD    ||
     mkdir -p "$CACHE_ROOT"                                                                                            # | || [B.2] BLD_MK    ||
     local tmp_bin="$BIN_PATH.tmp.$$"                                                                                  # | || [B.2] BLD_TMP   ||

@@ -125,14 +125,33 @@
 // || | - - [ Group O.2.1.a: `types`, `scan`, `verify` & Rungs 1..6D Seals ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 /**
  * Rung-6E leaf 1 (`0x01`): Block 5 `ClosingContractProfile`, `ClosingAssessment` & `DIAG_CLOS_*`.
+ *
+ * # Role & Downward Seams
+ * Pure taxonomy leaf downward over `error`, `core`, and `metadata..audit`; earns leaf bit `0x01`.
+ *
+ * # Diagnostic & DAR Codes
+ * Re-exports canonical `[E-CLOS-0501..0506]` diagnostic presets from `crate::error`.
  */                                                                                                                  // | || [O.2] DOC_TY    ||
 pub mod types;                                                                                                       // | || [O.2] MOD_TY    ||
 /**
  * Rung-6E leaf 2 (`0x02`): Four-grain Block 5 Closing port, 4-state witness & contract scanner.
+ *
+ * # Role & Downward Seams
+ * Single-pass Block 5 extractor downward over `closing::types` and `metadata::scan`; earns `0x02`.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `[E-CLOS-0501..0505]` fault vectors into `closing::verify` and trips `[E-CLOS-0506]` on
+ * halt.
  */                                                                                                                  // | || [O.2] DOC_SC    ||
 pub mod scan;                                                                                                        // | || [O.2] MOD_SC    ||
 /**
  * Rung-6E leaf 3 (`0x04`): Block 5 policy verifier emitting localized `[B5:C.n]` DAR tickets.
+ *
+ * # Role & Downward Seams
+ * Grading and DAR-emission leaf downward over `closing::{types, scan}`; earns leaf bit `0x04`.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits localized `[E-CLOS-0501..0505]` `DarRepairTicket`s and trips `[E-CLOS-0506]` on self-audit.
  */                                                                                                                  // | || [O.2] DOC_VF    ||
 pub mod verify;                                                                                                      // | || [O.2] MOD_VF    ||
 use crate::auditors::framework::audit::AUDIT_SEALED;                                                                 // | || [O.2] USE_AD    ||
@@ -151,30 +170,75 @@ use crate::scripture::SCRIPTURE_SEALED;                                         
 // || | - - [ Group O.3.1.a: `CLOSING_HUB_REV`, `CLOSING_BATON_BIT` (`0x10`) & `CLOSING_FULL_MASK` (`0x07`) ] - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for the Rung-6E Block 5 hub (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed scalar `5`, locked statically in Block 4 `A.1` calipers alongside `CLOSING_BATON_BIT`.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift fails `closing_hub_static_proof` under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CLOSING_HUB_REV: u32 = 5;                                                                                // ==| || [PIN] REV=5     ||
 /**
  * Capsule baton bit contributed by `auditors::framework::closing` into `framework/mod.rs` (`0x10`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x10` inside `framework::FRAMEWORK_FULL_MASK` (`0x1F`), packed into high 16
+ * bits of [`ClosingHubProofSheet::earned_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Released strictly by `commit_closing_capsule_baton`; refused under
+ * `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CLOSING_BATON_BIT: u32 = 0x10;                                                                           // ==| || [PIN] BIT=0x10  ||
 /**
  * Intra-capsule leaf bit for `closing::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Mirrors `types::CLOSING_TYPES_BATON_BIT` (`0x01`) inside `CLOSING_FULL_MASK` (`0x07`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `closing_active_mask()` triggers `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BT    ||
 pub const CLOSING_BIT_TYPES: u32 = types::CLOSING_TYPES_BATON_BIT;                                                 // ==| || [PIN] B_TY=0x01 ||
 /**
  * Intra-capsule leaf bit for `closing::scan` (`0x02`).
+ *
+ * # Value & Invariants
+ * Mirrors `scan::CLOSING_SCAN_BATON_BIT` (`0x02`) inside `CLOSING_FULL_MASK` (`0x07`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `closing_active_mask()` triggers `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BS    ||
 pub const CLOSING_BIT_SCAN: u32 = scan::CLOSING_SCAN_BATON_BIT;                                                    // ==| || [PIN] B_SC=0x02 ||
 /**
  * Intra-capsule leaf bit for `closing::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Mirrors `verify::CLOSING_VERIFY_BATON_BIT` (`0x04`) inside `CLOSING_FULL_MASK` (`0x07`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `closing_active_mask()` triggers `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BV    ||
 pub const CLOSING_BIT_VERIFY: u32 = verify::CLOSING_VERIFY_BATON_BIT;                                              // ==| || [PIN] B_VF=0x04 ||
 /**
  * Complete intra-capsule bitmask when all 3 Block 5 leaves certify cleanly (`0x07`).
+ *
+ * # Value & Invariants
+ * Bitwise OR `CLOSING_BIT_TYPES | CLOSING_BIT_SCAN | CLOSING_BIT_VERIFY == 0x07`, pinned
+ * statically in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Any missing bit in `project_closing_missing_mask` rejects Commit Law under `[E-CLOS-0506]`.
  */                                                                                                                  // | || [O.3] DOC_MSK   ||
 pub const CLOSING_FULL_MASK: u32 = CLOSING_BIT_TYPES | CLOSING_BIT_SCAN | CLOSING_BIT_VERIFY;                      // ==| || [PIN] FULL=0x07 ||
 /**
  * Ordered public submodule registry for Rung-6E Block 5 (`types`, `scan`, `verify`).
+ *
+ * # Value & Invariants
+ * Fixed 3-element array in downward DAG order (`len == 3`, pairwise unique in Block 4 `A.4`).
+ *
+ * # Diagnostic & DAR Codes
+ * Drives `ClosingHubFlightCard::child_count`; drift fails `closing_hub_static_proof` (`0506`).
  */                                                                                                                  // | || [O.3] DOC_SUB   ||
 pub const CLOSING_PUBLIC_SUBMODULES: [&str; 3] = ["types", "scan", "verify"];                                      // ==| || [PIN] SUBS=3    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -187,77 +251,161 @@ pub const CLOSING_PUBLIC_SUBMODULES: [&str; 3] = ["types", "scan", "verify"];   
 /**
  * Quad-state T4 outcome for the Rung-6E Block 5 capsule hub (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: all 3 leaves (`0x07`) certified -> capsule baton `0x10` released.
  * - `Await (0)`: partial leaf mask resting cleanly at `0:AWAIT`.
- * - `Rollback (-1)`: zero active leaves (`E-CLOS-0503`).
- * - `Halt (-2)`: zero expected mask, lower-rung seal failure, or self-audit halt (`E-CLOS-0506`).
+ * - `Rollback (-1)`: zero active leaves caught (`Rollback`).
+ * - `Halt (-2)`: zero expected mask, lower-rung seal failure, or self-audit halt.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte scalar matching Track 0 T4 ordering (`1, 0, -1, -2`).
+ *
+ * # Invariants
+ * Only `Proceed (+1)` satisfies `can_commit_closing_hub` for full `0x07 -> 0x10` baton release.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)` -> `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)` -> `[Tryte5 245/0xF5 Await]` (`[E-CLOS-0506]` partial mask).
+ * - `Rollback (-1)` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Halt (-2)` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum ClosingHubStatus {                                                                                          // | || [O.4] ST_DEF    ||
-    /** All 3 Block 5 leaves certified cleanly (`0x07 -> 0x10`, `+1:PROCEED`). */                                    // | || [O.4] ST_D1     ||
+    /**
+     * All 3 Block 5 leaves certified cleanly (`0x07 -> 0x10`, `+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Partial Block 5 leaf rollup resting cleanly (`0:AWAIT`). */                                                  // | || [O.4] ST_D2     ||
+    /**
+     * Partial Block 5 leaf rollup resting cleanly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Zero active Block 5 leaves caught (`-1:ROLLBACK`, `E-CLOS-0503`). */                                         // | || [O.4] ST_D3     ||
+    /**
+     * Zero active Block 5 leaves caught (`-1:ROLLBACK`, `E-CLOS-0503`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Zero expected mask, lower seal break, or self-audit halt (`NULL:HALT`, `E-CLOS-0506`). */                    // | || [O.4] ST_D4     ||
+    /**
+     * Zero expected mask, lower seal break, or self-audit halt (`NULL:HALT`, `E-CLOS-0506`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding Block 5 capsule Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `active_mask (4B) + expected_mask (4B) + macro_cpi (1B) + micro_si (1B) + child_count (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `active_mask`: active bitmask earned across `types | scan | verify` (`0x00..=0x07`).
+ * - `expected_mask`: expected full capsule bitmask (`CLOSING_FULL_MASK = 0x07`).
+ * - `macro_cpi`: Macro CPI- ground clarity (`+1` clear, `-2` trip).
+ * - `micro_si`: Micro -SI capsule verdict (`+1/0/-1/-2`).
+ * - `child_count`: registered Block 5 child leaf count (`3`).
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * `can_commit_closing_hub` requires `expected_mask == 0x07`, zero missing bits, `macro_cpi > 0`,
+ * `micro_si == +1`, and `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via `project_closing_diag_tag` onto `"E-CLOS-0506"`, `"E-CLOS-0503"`, or `"CLEAR"`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct ClosingHubFlightCard {                                                                                    // | || [O.4] FC_DEF    ||
-    /** Active bitmask earned across `types | scan | verify` (`0x00..=0x07`). */                                     // | || [O.4] FC_D1     ||
+    /**
+     * Active bitmask earned across `types | scan | verify` (`0x00..=0x07`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
-    /** Expected full capsule bitmask (`CLOSING_FULL_MASK = 0x07`). */                                               // | || [O.4] FC_D2     ||
+    /**
+     * Expected full capsule bitmask (`CLOSING_FULL_MASK = 0x07`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count of registered Block 5 child leaves (`3`). */                                                           // | || [O.4] FC_D5     ||
+    /**
+     * Count of registered Block 5 child leaves (`3`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub child_count: u8,                                                                                             // | || [POD] CHLD      ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Block 5 capsule Proof Sheet POD synthesized in `A.5`.
  *
- * Rolls up 3 child Proof Sheets once (`1x`) and locks `earned_baton` non-zero (`0x10` in high
- * 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ * # Fields
+ * - `earned_baton`: packs `CLOSING_BATON_BIT` (`0x10`) in high 16 bits when valid, else `0`.
+ * - `criteria_mask`: 4-bit pass mask across Sec 1..Sec 4 (`0x000F` full pass).
+ * - `escalation_code`: DAR subcode (`0` clear, `503` rollback, `506` halt).
+ * - `sec1_verify..sec4_emerge`: per-section T4 verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`: monotone meet-semilattice rollups.
+ * - `reserved`: explicit zero tail byte (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * Rolls up 3 child Proof Sheets once (`1x`); `earned_baton` is non-zero strictly when
+ * `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 503`: `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `escalation_code == 506`: `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct ClosingHubProofSheet {                                                                                    // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`CLOSING_BATON_BIT = 0x10` in high 16 bits, else `0`). */                                 // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`CLOSING_BATON_BIT = 0x10` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `503` rollback, `506` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `503` rollback, `506` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seal verdict (`+1` or `-2`). */                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers & downward seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 child Proof Sheet 1x rollup verdict (`+1` or `-2`). */                                             // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 child Proof Sheet 1x rollup verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 mask evaluator verdict (`+1/0/-1/-2`). */                                                          // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 mask evaluator verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -332,6 +480,16 @@ pub use verify::{                                                               
 /**
  * Computes the live 3-bit readiness mask (`0x00..=0x07`) across `closing::{types, scan, verify}`.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * Bitwise OR of `CLOSING_BIT_TYPES` (`0x01`), `CLOSING_BIT_SCAN` (`0x02`), and
+ * `CLOSING_BIT_VERIFY` (`0x04`) for each child leaf whose self-audit succeeds.
+ *
+ * # Panics & Invariants
+ * Never panics; runs zero-I/O leaf readiness probes in downward leaf order.
+ *
  * # Diagnostic & DAR Codes
  * Any cleared bit (`CLOSING_FULL_MASK & !mask`) maps cleanly to its failing leaf (`0x01` types,
  * `0x02` scan, `0x04` verify) under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
@@ -354,11 +512,21 @@ pub fn closing_active_mask() -> u32 {                                           
 /**
  * Evaluates a live Block 5 leaf bitmask against `expected_mask` into [`ClosingHubStatus`].
  *
+ * # Arguments
+ * - `active_mask`: Bitmask of currently ready Block 5 child leaves (`0x00..=0x07`).
+ * - `expected_mask`: Required leaf bitmask (normally `CLOSING_FULL_MASK = 0x07`).
+ *
+ * # Returns
+ * Quad-state [`ClosingHubStatus`] (`Proceed`, `Await`, `Rollback`, or `Halt`).
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` checking fail-closed zero masks first.
+ *
  * # Diagnostic & DAR Codes
- * - `expected_mask == 0` -> `Halt` (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`)
- * - `active_mask == 0` -> `Rollback` (`[E-CLOS-0503 | Tryte5 244/0xF4 Rollback]`)
- * - `(active_mask & expected_mask) == expected_mask` -> `Proceed` (`+1:PROCEED`)
- * - Partial non-zero subset -> `Await` (`0:AWAIT`)
+ * - `expected_mask == 0` -> `Halt` (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
+ * - `active_mask == 0` -> `Rollback` (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - `(active_mask & expected_mask) == expected_mask` -> `Proceed` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Partial non-zero subset -> `Await` (`[Tryte5 245/0xF5 Await]`).
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub const fn closing_eval_status(active_mask: u32, expected_mask: u32) -> ClosingHubStatus {                         // | || [B.3] FN_EV     ||
@@ -368,7 +536,23 @@ pub const fn closing_eval_status(active_mask: u32, expected_mask: u32) -> Closin
     else { ClosingHubStatus::Await }                                                                               // ==| || [B.3] EV_PA1    ||
 }                                                                                                                    // | || [B.3] FN_EVE    ||
 /**
- * Zero-heap hub triad gate verifying all lower-rung seals plus `closing_active_mask()`.
+ * Zero-heap hub triad gate verifying all lower-rung seals plus [`closing_active_mask`].
+ *
+ * # Arguments
+ * - `expected_mask`: Required child leaf bitmask (normally `CLOSING_FULL_MASK = 0x07`).
+ *
+ * # Returns
+ * [`ClosingHubStatus::Halt`] if any lower-rung or child seal is unsealed, else the
+ * [`closing_eval_status`] verdict over the live 3-leaf bitmask.
+ *
+ * # Panics & Invariants
+ * Never panics; checks Rung `1..6D` plus `closing::{types, scan, verify}` compile-time seals
+ * before probing live readiness.
+ *
+ * # Diagnostic & DAR Codes
+ * - Broken seal or zero expected mask -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
+ * - Zero ready leaves -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - Partial readiness -> `[Tryte5 245/0xF5 Await]`; full `0x07` -> `[Tryte5 246/0xF6 Proceed]`.
  */                                                                                                                  // | || [B.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [B.3] MU_TG     ||
 pub fn closing_triad_gate(expected_mask: u32) -> ClosingHubStatus {                                                  // | || [B.3] FN_TG     ||
@@ -429,6 +613,19 @@ const _: () = assert!(CLOSING_PUBLIC_SUBMODULES.len() == 3);                    
 /**
  * Compile-time `const` proof certifying Rung-6E Block 5 hub ABI sizes, `0x07` leaf completeness,
  * `0x10` capsule baton pin, and downward seals across Rungs `1..6D`.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `ClosingHubFlightCard` (`12` B), `ClosingHubProofSheet` (`16` B), Rev `5`, baton
+ * `0x10`, `CLOSING_FULL_MASK` (`0x07`), lower seals (`CORE..AUDIT`), and child leaf seals hold.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` backed by compile-time `const _: () = assert!(...)`.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` return trips `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]` inside `closing_self_audit`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn closing_hub_static_proof() -> bool {                                                                    // | || [A.1] FN_SP     ||
@@ -459,8 +656,20 @@ pub const fn closing_hub_static_proof() -> bool {                               
  * Runs a zero-I/O self-audit cascading cleanly across `closing::types`, `closing::scan`, and
  * `closing::verify`, certifying full Rung-6E Block 5 readiness.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when hub calipers and all 3 Block 5 child leaf self-audits succeed.
+ *
  * # Errors
- * Returns `"E-CLOS-0506"` if static calipers or any Block 5 child leaf self-audit fails.
+ * Returns `Err("E-CLOS-0506")` if static calipers or any Block 5 child leaf self-audit fails.
+ *
+ * # Panics & Invariants
+ * Never panics; fail-fast deterministic cascade in downward order (`types -> scan -> verify`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`: broken hub caliper or child leaf self-audit error.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn closing_self_audit() -> Result<(), &'static str> {                                                            // | || [A.2] FN_SA     ||
     if !closing_hub_static_proof() { return Err("E-CLOS-0506"); }                                                    // | || [A.2] SA_SP     ||
@@ -491,6 +700,21 @@ pub fn closing_self_audit() -> Result<(), &'static str> {                       
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (Always Pass) inline hub test verifying re-exports, `0x07` mask, and `0x10` commit.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when all 3 leaves report active, rail is `"CLEAR:PROCEED"`, and baton `0x10` commits.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if hub facade wiring or Commit Law regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Proves full `0x07 -> 0x10` relay produces zero `[E-CLOS-0501..0506]` faults.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_closing_hub_sec1_always_pass_reexports_and_baton() {                                                     // | || [A.4] SEC1_PASS ||
         let card = closing_flight_card();                                                                            // | || [A.4] T1_CARD   ||
@@ -501,6 +725,22 @@ mod tests {                                                                     
         assert!(can_commit_closing_hub(&card));                                                                      // | || [A.4] T1_CAN    ||
         assert_eq!(commit_closing_capsule_baton(&card), Ok(CLOSING_BATON_BIT));                                      // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (Never Fail) inline hub test verifying zero-mask guards and partial fault cards.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when zero active rolls back, zero expected halts, and partial cards refuse commit.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if missing-mask math or Commit Law refusal regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` and
+     * `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]` fault-card rejection.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_closing_hub_sec2_never_fail_guards_and_fault_cards() {                                                   // | || [A.4] SEC2_FAIL ||
         assert_eq!(closing_eval_status(0, CLOSING_FULL_MASK), ClosingHubStatus::Rollback);                           // | || [A.4] T2_RB     ||
@@ -512,6 +752,21 @@ mod tests {                                                                     
         assert_eq!(project_closing_missing_mask(&bad), 0x06);                                                        // | || [A.4] T2_MSE    ||
         assert_eq!(commit_closing_capsule_baton(&bad), Err("E-CLOS-0506"));                                          // | || [A.4] T2_NCMT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (Invariants) inline hub test checking distinct child names and leaf readiness.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `CLOSING_PUBLIC_SUBMODULES` names are pairwise unique and all 3 leaves are ready.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_ne!` if submodule registry or leaf readiness drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards leaf readiness across `types`, `scan`, and `verify` (`[E-CLOS-0506]`).
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_closing_hub_sec3_invariants_unique_submodule_ids() {                                                     // | || [A.4] SEC3_INV  ||
         assert_ne!(CLOSING_PUBLIC_SUBMODULES[0], CLOSING_PUBLIC_SUBMODULES[1]);                                      // | || [A.4] T3_1      ||
@@ -519,6 +774,22 @@ mod tests {                                                                     
         assert_ne!(CLOSING_PUBLIC_SUBMODULES[0], CLOSING_PUBLIC_SUBMODULES[2]);                                      // | || [A.4] T3_3      ||
         assert!(is_closing_types_ready() && is_closing_scan_ready() && is_closing_verify_ready());                   // | || [A.4] T3_RDY    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (Emergence) inline hub test verifying 16B ProofSheet synthesis and hub identity.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `closing_proof_sheet` packs `0x10`, rejects zero mask, and pins
+     * `CLOSING_AUDITOR_ID`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if 1x child ProofSheet relay or hub ID drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Certifies zero `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]` errors on capsule baton `0x10`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_closing_hub_sec4_emergence_readiness_and_proof_sheet() {                                                 // | || [A.4] SEC4_EMER ||
         let ps_ok = closing_proof_sheet(CLOSING_FULL_MASK);                                                          // | || [A.4] T4_PSOK   ||
@@ -546,9 +817,20 @@ mod tests {                                                                     
  * Evaluates all 3 Block 5 child Proof Sheets once (`1x`) and synthesizes a 16B
  * [`ClosingHubProofSheet`] releasing Capsule Baton `0x10`.
  *
+ * # Arguments
+ * - `expected_mask`: Required child leaf bitmask (normally `CLOSING_FULL_MASK = 0x07`).
+ *
+ * # Returns
+ * A 16-byte `#[repr(C)]` [`ClosingHubProofSheet`] packing `CLOSING_BATON_BIT` (`0x10`) in high
+ * 16 bits strictly when all 4 sections hold and `t4_verdict >= 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; invokes each child leaf ProofSheet exactly once (`1x`) with zero heap I/O.
+ *
  * # Diagnostic & DAR Codes
- * - Packs `CLOSING_BATON_BIT` (`0x10`) in high 16 bits strictly when all 4 sections hold.
- * - Sets `escalation_code = 506` (`E-CLOS-0506`) on halt or `503` (`E-CLOS-0503`) on rollback.
+ * - `escalation_code == 0`: clean (`[Tryte5 246/0xF6 Proceed]`).
+ * - `escalation_code == 503`: rollback (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - `escalation_code == 506`: halt or partial mask (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn closing_proof_sheet(expected_mask: u32) -> ClosingHubProofSheet {                                             // | || [A.5] FN_PS     ||
@@ -618,13 +900,25 @@ pub fn closing_proof_sheet(expected_mask: u32) -> ClosingHubProofSheet {        
 // || | ---[ C.1.1: Live Hub Flight Card & Readiness Probes ([MIN/REQ]) ]---------------------------------------------- | || [C.1.1] PLAY_FN ||
 // || | - - [ Group C.1.1.a: `closing_flight_card`, `is_closing_auditor_ready` & `closing_hub_status` ] - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
- * Synthesizes a 12-byte [`ClosingHubFlightCard`] from [`closing_proof_sheet`] in one pass.
+ * Synthesizes a 12-byte [`ClosingHubFlightCard`] from [`closing_proof_sheet`] in one pass (`1x`).
+ *
+ * # Arguments
+ * Takes no arguments; evaluates [`closing_proof_sheet`] against `CLOSING_FULL_MASK` (`0x07`).
+ *
+ * # Returns
+ * A fixed 12-byte [`ClosingHubFlightCard`] packing `active_mask`, `expected_mask = 0x07`,
+ * `macro_cpi`, `micro_si`, `child_count = 3`, and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`closing_proof_sheet`] once (`1x`) and only falls back to
+ * [`closing_active_mask`] when Section 2 validation detects missing leaf bits.
  *
  * # Diagnostic & DAR Codes
- * - All 3 leaves (`0x07`) ready -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Partial leaf rollup -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Zero leaves ready -> `micro_si = -1` (`THROW:ROLLBACK`, `E-CLOS-0503`)
- * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2` (`E-CLOS-0506`)
+ * - All 3 leaves (`0x07`) ready -> `macro_cpi = +1`, `micro_si = +1` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Partial leaf rollup -> `micro_si = 0` (`[Tryte5 245/0xF5 Await]`).
+ * - Zero leaves ready -> `micro_si = -1` (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn closing_flight_card() -> ClosingHubFlightCard {                                                               // | || [C.1] FN_FC     ||
@@ -642,13 +936,36 @@ pub fn closing_flight_card() -> ClosingHubFlightCard {                          
 /**
  * Returns `true` when all 3 Block 5 `closing/` submodules pass self-audit cleanly.
  *
+ * # Arguments
+ * Takes no arguments; delegates directly to [`closing_self_audit`].
+ *
+ * # Returns
+ * `true` when [`closing_self_audit`] yields `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero filesystem I/O.
+ *
  * # Diagnostic & DAR Codes
- * Returns `false` whenever any Block 5 leaf trips `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
+ * - `true` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_closing_auditor_ready() -> bool { closing_self_audit().is_ok() }                                         // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise hub readiness label (`"READY"` or `"UNAVAILABLE"`) for Block 5 telemetry.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_closing_auditor_ready`].
+ *
+ * # Returns
+ * Static ASCII status label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation for the returned string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn closing_hub_status() -> &'static str {                                                                        // | || [C.1] FN_STS    ||
@@ -668,6 +985,22 @@ pub fn closing_hub_status() -> &'static str {                                   
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`ClosingHubFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingHubFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt precedence before Rollback, Await, Proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR:PROCEED"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"CLEAR:AWAIT"` -> `[Tryte5 245/0xF5 Await]`.
+ * - `"THROW:ROLLBACK"` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"TRIP:HALT"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_closing_hub_rail(card: &ClosingHubFlightCard) -> &'static str {                                 // | || [C.2] FN_PRL    ||
@@ -678,6 +1011,20 @@ pub const fn project_closing_hub_rail(card: &ClosingHubFlightCard) -> &'static s
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Computes the exact missing Block 5 leaf bitmask (`expected_mask & !active_mask`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingHubFlightCard`].
+ *
+ * # Returns
+ * Bitmask of missing Block 5 child leaf bits (`0x01` types, `0x02` scan, `0x04` verify; `0` when
+ * complete).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); pure bitwise mask operation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `0` -> full `0x07` leaf closure (`[Tryte5 246/0xF6 Proceed]`).
+ * - Non-zero -> pinpoints missing child leaf bit under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_MIS   ||
 #[must_use]                                                                                                          // | || [C.2] MU_MIS    ||
 pub const fn project_closing_missing_mask(card: &ClosingHubFlightCard) -> u32 {                                      // | || [C.2] FN_MIS    ||
@@ -686,10 +1033,20 @@ pub const fn project_closing_missing_mask(card: &ClosingHubFlightCard) -> u32 { 
 /**
  * Maps [`ClosingHubFlightCard`] onto its canonical static DAR diagnostic tag string.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingHubFlightCard`].
+ *
+ * # Returns
+ * Static DAR tag: `"E-CLOS-0506"`, `"E-CLOS-0503"`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt and zero expected mask before Rollback/Await.
+ *
  * # Diagnostic & DAR Codes
- * - `"E-CLOS-0506"`: hub halt, zero expected mask, or partial missing leaf bits
- * - `"E-CLOS-0503"`: zero active Block 5 leaves (`Rollback`)
- * - `"CLEAR"`: full `0x07` leaf closure verified cleanly
+ * - `"E-CLOS-0506"` (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`): hub halt, zero expected mask, or
+ *   partial missing leaf bits.
+ * - `"E-CLOS-0503"` (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`): zero active Block 5 leaves.
+ * - `"CLEAR"` (`[Tryte5 246/0xF6 Proceed]`): full `0x07` leaf closure verified cleanly.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_closing_diag_tag(card: &ClosingHubFlightCard) -> &'static str {                                 // | || [C.2] FN_TAG    ||
@@ -700,6 +1057,21 @@ pub const fn project_closing_diag_tag(card: &ClosingHubFlightCard) -> &'static s
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`ClosingHubFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingHubFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); result is strictly bounded in `243..=246`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` (`0xF6`) -> `Proceed` | `245` (`0xF5`) -> `Await`.
+ * - `244` (`0xF4`) -> `Rollback`.
+ * - `243` (`0xF3`) -> `Halt` (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_closing_hub_tryte5(card: &ClosingHubFlightCard) -> u8 {                                         // | || [C.2] FN_PT5    ||
@@ -717,10 +1089,25 @@ pub const fn project_closing_hub_tryte5(card: &ClosingHubFlightCard) -> u8 {    
 // || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated Block 5 closing hub identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Aliases [`CLOSING_AUDITOR_ID`]
+ * (`"omnicode.track7.validator.omnicheck.auditors.framework.closing"`)
+ * so Block 5 `[C.3]` identity matches Block 1 `@id` and Block 2 `[O.3]` exactly.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const CLOSING_MODULE_ID: &str = CLOSING_AUDITOR_ID;                                                            // ==| || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Rung-6E Block 5 capsule closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1`; asserted at compile time by `framework/mod.rs` before Rung-6 capstone
+ * baton `0x0040` (`0x007F` cumulative) compiles.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CLOSING_SEALED: u32 = 1;                                                                                 // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -733,6 +1120,22 @@ pub const CLOSING_SEALED: u32 = 1;                                              
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Capsule Baton Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Block 5 baton `0x10`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingHubFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `CLOSING_SEALED == 1`, `expected_mask == CLOSING_FULL_MASK`,
+ * `project_closing_missing_mask(card) == 0`, `macro_cpi > 0`, `micro_si == Proceed`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); refuses partial, rollback, or halted hub cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> baton `0x10` eligible under `[Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> rejected under `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or
+ *   `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_closing_hub(card: &ClosingHubFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
@@ -747,8 +1150,23 @@ pub const fn can_commit_closing_hub(card: &ClosingHubFlightCard) -> bool {      
 /**
  * Atomically verifies [`can_commit_closing_hub`] before releasing Block 5 baton `0x10`.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingHubFlightCard`].
+ *
+ * # Returns
+ * `Ok(CLOSING_BATON_BIT)` (`0x10`) when [`can_commit_closing_hub`] holds.
+ *
  * # Errors
- * Returns diagnostic tag `"E-CLOS-0506"` or `"E-CLOS-0503"` when Commit Law refuses release.
+ * Returns `Err("E-CLOS-0506")` or `Err("E-CLOS-0503")` from [`project_closing_diag_tag`] when
+ * Commit Law refuses capsule baton release.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject gate with no partial release.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(0x10)` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `Err("E-CLOS-0503")` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Err("E-CLOS-0506")` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_closing_capsule_baton(                                                                           // | || [C.4] FN_CMT0   ||
     card: &ClosingHubFlightCard,                                                                                     // | || [C.4] FN_CMT1   ||

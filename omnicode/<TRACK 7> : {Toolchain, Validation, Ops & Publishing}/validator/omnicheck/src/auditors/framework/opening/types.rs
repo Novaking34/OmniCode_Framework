@@ -139,23 +139,54 @@ pub use crate::error::{                                                         
 // || | - - [ Group O.3.1.a: Opening Types Identity, Rev 5, Baton `0x01` & Code Count ] - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Canonical module identifier registered inside `ACTIVE_AUDITORS` for Block 2 Opening.
+ *
+ * # Value & Invariants
+ * Fixed static string `"omnicode.track7.validator.omnicheck.auditors.opening"` mirrored by
+ * `opening/mod.rs` and `framework/mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * Identity mismatch trips `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` (`DIAG_OPEN_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [O.3] DOC_AID   ||
 pub const OPENING_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.opening";                       // ==| || [PIN] AUD_ID    ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Exact module path registered inside `OPENING_PUBLIC_SUBMODULES[0]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Registry collision triggers `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_MOD   ||
 pub const OPENING_TYPES_MODULE_ID: &str =                                                                            // | || [O.3] MOD_0     ||
     "omnicode.track7.validator.omnicheck.auditors.framework.opening.types";                                        // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `opening::types` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` matching Block 1 `@interface_rev Rev 5`; locked by Block 4 `A.1` calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * Any drift trips `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` (`DIAG_OPEN_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const OPENING_TYPES_REV: u32 = 5;                                                                              // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `opening::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x01` OR-combined with `scan` (`0x02`) and `verify` (`0x04`) into `0x07`.
+ *
+ * # Diagnostic & DAR Codes
+ * Commit refusal maps to `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const OPENING_TYPES_BATON_BIT: u32 = 0x01;                                                                     // ==| || [PIN] BIT=0x01  ||
 /**
  * Count of canonical `DIAG_OPEN_0201..0206` diagnostic presets registered in `crate::error`.
+ *
+ * # Value & Invariants
+ * Fixed at `6`; pinned statically in Block 4 `A.1` and checked inside Block 5 Commit Law.
+ *
+ * # Diagnostic & DAR Codes
+ * Covers `[E-OPEN-0201]` through `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_CNT   ||
 pub const OPENING_DIAG_CODE_COUNT: u8 = 6;                                                                         // ==| || [PIN] DIAGS=6   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -169,200 +200,395 @@ pub const OPENING_DIAG_CODE_COUNT: u8 = 6;                                      
  * Deterministic behavioral intake vector extracted from Block 2 wiring and declared
  * `@intake_posture` contracts across all 16 [`MetadataFileKind`] formats and 4 grains.
  *
- * # Diagnostic & DAR Mapping
- * Contradictions recorded in `contradictions` emit `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`
- * (`DIAG_OPEN_POSTURE_DRIFT`), while geometry faults in `vestibule_geometry_errors` emit
- * `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]` (`DIAG_OPEN_GEOMETRY_DRIFT`).
+ * # Fields
+ * Captures declared posture key-values, observed W^X / dependency / language wiring signals,
+ * `O.0..O.K` chamber inventories, vestibule geometry faults, and posture contradictions.
+ *
+ * # Invariants
+ * Pure owned data snapshot produced by `opening::scan` and graded immutably by `opening::verify`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `vestibule_geometry_errors` emits `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]`
+ * - `contradictions` emits `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`
  */                                                                                                                  // | || [O.4] DOC_IBP   ||
 #[derive(Debug, Clone, Default, PartialEq, Eq)]                                                                      // | || [O.4] IBP_DRV   ||
 pub struct IntakeBehavioralProfile {                                                                                 // | || [O.4] IBP_DEF   ||
-    /** Declared `@intake_posture` or JSON `"intake_posture"` key-value promises (lowercased). */                    // | || [O.4] IBP_D01   ||
+    /**
+     * Declared `@intake_posture` or JSON `"intake_posture"` key-value promises (lowercased).
+     */                                                                                                              // | || [O.4] IBP_D01   ||
     pub declared_posture: BTreeMap<String, String>,                                                                  // | || [O.4] IBP_F01   ||
-    /** True when the buffer has no leading `#!` executable shebang. */                                              // | || [O.4] IBP_D02   ||
+    /**
+     * True when the buffer has no leading `#!` executable shebang.
+     */                                                                                                              // | || [O.4] IBP_D02   ||
     pub observed_wx_passive: bool,                                                                                   // | || [O.4] IBP_F02   ||
-    /** True when Block 2 contains non-empty external dependencies. */                                               // | || [O.4] IBP_D03   ||
+    /**
+     * True when Block 2 contains non-empty external dependencies.
+     */                                                                                                              // | || [O.4] IBP_D03   ||
     pub observed_has_external_deps: bool,                                                                            // | || [O.4] IBP_F03   ||
-    /** Observed `python_allowed` setting when declared (`Some(true/false)`). */                                     // | || [O.4] IBP_D04   ||
+    /**
+     * Observed `python_allowed` setting when declared (`Some(true/false)`).
+     */                                                                                                              // | || [O.4] IBP_D04   ||
     pub observed_python_allowed: Option<bool>,                                                                       // | || [O.4] IBP_F04   ||
-    /** Observed `allow_global_egress_default` setting when declared. */                                             // | || [O.4] IBP_D05   ||
+    /**
+     * Observed `allow_global_egress_default` setting when declared.
+     */                                                                                                              // | || [O.4] IBP_D05   ||
     pub observed_egress_allowed: Option<bool>,                                                                       // | || [O.4] IBP_F05   ||
-    /** Observed `zero_brick_read_only_probes` setting when declared. */                                             // | || [O.4] IBP_D06   ||
+    /**
+     * Observed `zero_brick_read_only_probes` setting when declared.
+     */                                                                                                              // | || [O.4] IBP_D06   ||
     pub observed_read_only_probes: Option<bool>,                                                                     // | || [O.4] IBP_F06   ||
-    /** Observed `[opening.policy].wx_safe` setting when declared. */                                                // | || [O.4] IBP_D07   ||
+    /**
+     * Observed `[opening.policy].wx_safe` setting when declared.
+     */                                                                                                              // | || [O.4] IBP_D07   ||
     pub observed_policy_wx_safe: Option<bool>,                                                                       // | || [O.4] IBP_F07   ||
-    /** Observed `[opening.policy].zero_deps` setting when declared. */                                              // | || [O.4] IBP_D08   ||
+    /**
+     * Observed `[opening.policy].zero_deps` setting when declared.
+     */                                                                                                              // | || [O.4] IBP_D08   ||
     pub observed_policy_zero_deps: Option<bool>,                                                                     // | || [O.4] IBP_F08   ||
-    /** First custom `[opening]` or `[opening.*]` table encountered in TOML. */                                      // | || [O.4] IBP_D09   ||
+    /**
+     * First custom `[opening]` or `[opening.*]` table encountered in TOML.
+     */                                                                                                              // | || [O.4] IBP_D09   ||
     pub observed_cargo_forbidden_opening_table: Option<String>,                                                      // | || [O.4] IBP_F09   ||
-    /** First Cargo crate-manifest Opening table (`package`/`workspace`/`dependencies`). */                          // | || [O.4] IBP_D10   ||
+    /**
+     * First Cargo crate-manifest Opening table (`package`/`workspace`/`dependencies`).
+     */                                                                                                              // | || [O.4] IBP_D10   ||
     pub observed_cargo_manifest_open_table: Option<String>,                                                          // | || [O.4] IBP_F10   ||
-    /** First Cargo workspace-config Opening table (`build`/`net`/`http`/`registries.*`). */                         // | || [O.4] IBP_D11   ||
+    /**
+     * First Cargo workspace-config Opening table (`build`/`net`/`http`/`registries.*`).
+     */                                                                                                              // | || [O.4] IBP_D11   ||
     pub observed_cargo_config_open_table: Option<String>,                                                            // | || [O.4] IBP_F11   ||
-    /** True when CMake/Clang strict warning walls (`-Werror` / `/WX`) appear. */                                    // | || [O.4] IBP_D12   ||
+    /**
+     * True when CMake/Clang strict warning walls (`-Werror` or `/WX`) appear.
+     */                                                                                                              // | || [O.4] IBP_D12   ||
     pub observed_strict_warnings: bool,                                                                              // | || [O.4] IBP_F12   ||
-    /** Count of active non-comment preamble lines stranded before `BLOCK 2:`. */                                    // | || [O.4] IBP_D13   ||
+    /**
+     * Count of active non-comment preamble lines stranded before `BLOCK 2:`.
+     */                                                                                                              // | || [O.4] IBP_D13   ||
     pub orphan_preamble_lines: usize,                                                                                // | || [O.4] IBP_F13   ||
-    /** True when `O.0` Opening Index & Axiom Map appears inside Block 2. */                                         // | || [O.4] IBP_D14   ||
+    /**
+     * True when `O.0` Opening Index & Axiom Map appears inside Block 2.
+     */                                                                                                              // | || [O.4] IBP_D14   ||
     pub has_opening_index: bool,                                                                                     // | || [O.4] IBP_F14   ||
-    /** Detected `O.1..O.K` chamber markers inside Block 2. */                                                       // | || [O.4] IBP_D15   ||
+    /**
+     * Detected `O.1..O.K` chamber markers inside Block 2.
+     */                                                                                                              // | || [O.4] IBP_D15   ||
     pub chambers_found: Vec<String>,                                                                                 // | || [O.4] IBP_F15   ||
-    /** Ordered countable `O.1..O.K` chamber numbers extracted in Block 2. */                                        // | || [O.4] IBP_D16   ||
+    /**
+     * Ordered countable `O.1..O.K` chamber numbers extracted in Block 2.
+     */                                                                                                              // | || [O.4] IBP_D16   ||
     pub chamber_numbers: Vec<usize>,                                                                                 // | || [O.4] IBP_F16   ||
-    /** Explicitly omitted non-core chambers (`omit=O.x` or `O.x: [OMITTED]`). */                                    // | || [O.4] IBP_D17   ||
+    /**
+     * Explicitly omitted non-core chambers (`omit=O.x` or `O.x: [OMITTED]`).
+     */                                                                                                              // | || [O.4] IBP_D17   ||
     pub omitted_chambers: Vec<String>,                                                                               // | || [O.4] IBP_F17   ||
-    /** Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 2. */                                                    // | || [O.4] IBP_D18   ||
+    /**
+     * Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 2.
+     */                                                                                                              // | || [O.4] IBP_D18   ||
     pub z_markers_found: Vec<String>,                                                                                // | || [O.4] IBP_F18   ||
-    /** True when `BLOCK 2:` opens a Sovereign (`143`/`140`-col) or Open-Border Vestibule. */                        // | || [O.4] IBP_D19   ||
+    /**
+     * True when `BLOCK 2:` opens a Sovereign (`143`/`140`-col) or Open-Border Vestibule.
+     */                                                                                                              // | || [O.4] IBP_D19   ||
     pub has_140_vestibule: bool,                                                                                     // | || [O.4] IBP_F19   ||
-    /** Detected column width of the Opening Vestibule (`143`, `140`, `100`, or `0`). */                             // | || [O.4] IBP_D20   ||
+    /**
+     * Detected column width of the Opening Vestibule (`143`, `140`, `100`, or `0`).
+     */                                                                                                              // | || [O.4] IBP_D20   ||
     pub detected_vault_cols: usize,                                                                                  // | || [O.4] IBP_F20   ||
-    /** True when Vestibule flow gate markers (`V-SPACE`, `OPENING`, `BODY`, `-->`) appear. */                       // | || [O.4] IBP_D21   ||
+    /**
+     * True when Vestibule flow gate markers (`V-SPACE`, `OPENING`, `BODY`, `-->`) appear.
+     */                                                                                                              // | || [O.4] IBP_D21   ||
     pub has_flow_gate: bool,                                                                                         // | || [O.4] IBP_F21   ||
-    /** True when dual-audience Block 2 rationale (`Everyday` + `Systems`/`Architect`) appears. */                   // | || [O.4] IBP_D22   ||
+    /**
+     * True when dual-audience Block 2 rationale (`Everyday` + `Systems`/`Architect`) appears.
+     */                                                                                                              // | || [O.4] IBP_D22   ||
     pub has_dual_audience: bool,                                                                                     // | || [O.4] IBP_F22   ||
-    /** True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears. */                   // | || [O.4] IBP_D23   ||
+    /**
+     * True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears.
+     */                                                                                                              // | || [O.4] IBP_D23   ||
     pub has_tri_audience: bool,                                                                                      // | || [O.4] IBP_F23   ||
-    /** True when Block 2 contains room-welded `DOC:` rows inside `Z=0` chambers. */                                 // | || [O.4] IBP_D24   ||
+    /**
+     * True when Block 2 contains room-welded `DOC:` rows inside `Z=0` chambers.
+     */                                                                                                              // | || [O.4] IBP_D24   ||
     pub has_room_connected_doc: bool,                                                                                // | || [O.4] IBP_F24   ||
-    /** True when Block 2 contains a legacy detached floating `Z=-1` `[ DOC: ... ]` sub-box. */                      // | || [O.4] IBP_D25   ||
+    /**
+     * True when Block 2 contains a legacy detached floating `Z=-1` `[ DOC: ... ]` sub-box.
+     */                                                                                                              // | || [O.4] IBP_D25   ||
     pub has_detached_doc_subbox: bool,                                                                               // | || [O.4] IBP_F25   ||
-    /** Hard hull geometry errors on a declared Opening Vestibule or Open-Border span. */                            // | || [O.4] IBP_D26   ||
+    /**
+     * Hard hull geometry errors on a declared Opening Vestibule or Open-Border span.
+     */                                                                                                              // | || [O.4] IBP_D26   ||
     pub vestibule_geometry_errors: Vec<(usize, String)>,                                                             // | || [O.4] IBP_F26   ||
-    /** Direct contradictions between declared `@intake_posture` and live wiring. */                                 // | || [O.4] IBP_D27   ||
+    /**
+     * Direct contradictions between declared `@intake_posture` and live wiring.
+     */                                                                                                              // | || [O.4] IBP_D27   ||
     pub contradictions: Vec<String>,                                                                                 // | || [O.4] IBP_F27   ||
-    /** True when active Block 2 C/C++ code exposes an `extern "C"` or `__cplusplus` guard. */                       // | || [O.4] IBP_D28   ||
+    /**
+     * True when active Block 2 C/C++ code exposes an `extern "C"` or `__cplusplus` guard.
+     */                                                                                                              // | || [O.4] IBP_D28   ||
     pub observed_has_extern_c: bool,                                                                                 // | || [O.4] IBP_F28   ||
-    /** True when active Block 2 C/C++ code guards C declarations with `__ASSEMBLER__`. */                           // | || [O.4] IBP_D29   ||
+    /**
+     * True when active Block 2 C/C++ code guards C declarations with `__ASSEMBLER__`.
+     */                                                                                                              // | || [O.4] IBP_D29   ||
     pub observed_has_asm_guard: bool,                                                                                // | || [O.4] IBP_F29   ||
-    /** True when active Block 2 C/C++ code includes hosted headers (`<stdio.h>`, etc.). */                          // | || [O.4] IBP_D30   ||
+    /**
+     * True when active Block 2 C/C++ code includes hosted headers (`<stdio.h>`, etc.).
+     */                                                                                                              // | || [O.4] IBP_D30   ||
     pub observed_has_hosted_c_include: bool,                                                                         // | || [O.4] IBP_F30   ||
-    /** True when active Block 2 C/C++ code calls `malloc`, `calloc`, `realloc`, or `free`. */                       // | || [O.4] IBP_D31   ||
+    /**
+     * True when active Block 2 C/C++ code calls `malloc`, `calloc`, `realloc`, or `free`.
+     */                                                                                                              // | || [O.4] IBP_D31   ||
     pub observed_has_heap_alloc: bool,                                                                               // | || [O.4] IBP_F31   ||
-    /** True when active Block 2 Rust code declares `#![no_std]` or `cfg_attr(..., no_std)`. */                      // | || [O.4] IBP_D32   ||
+    /**
+     * True when active Block 2 Rust code declares `#![no_std]` or `cfg_attr(..., no_std)`.
+     */                                                                                                              // | || [O.4] IBP_D32   ||
     pub observed_rust_no_std_attr: bool,                                                                             // | || [O.4] IBP_F32   ||
-    /** True when active Block 2 Rust code imports `std::` / `alloc::` or `extern crate std`. */                     // | || [O.4] IBP_D33   ||
+    /**
+     * True when active Block 2 Rust code imports `std::` / `alloc::` or `extern crate std`.
+     */                                                                                                              // | || [O.4] IBP_D33   ||
     pub observed_rust_std_import: bool,                                                                              // | || [O.4] IBP_F33   ||
-    /** True when active Block 2 Rust code uses heap containers/macros (`Vec::`, `vec![`). */                        // | || [O.4] IBP_D34   ||
+    /**
+     * True when active Block 2 Rust code uses heap containers/macros (`Vec::`, `vec![`).
+     */                                                                                                              // | || [O.4] IBP_D34   ||
     pub observed_rust_heap_alloc: bool,                                                                              // | || [O.4] IBP_F34   ||
-    /** True when active Block 2 Rust code uses `#[repr(C)]` or `#[repr(u8)]`. */                                    // | || [O.4] IBP_D35   ||
+    /**
+     * True when active Block 2 Rust code uses `#[repr(C)]` or `#[repr(u8)]`.
+     */                                                                                                              // | || [O.4] IBP_D35   ||
     pub observed_rust_repr_c: bool,                                                                                  // | || [O.4] IBP_F35   ||
-    /** True when active Block 2 Rust code contains standalone `unsafe` tokens. */                                   // | || [O.4] IBP_D36   ||
+    /**
+     * True when active Block 2 Rust code contains standalone `unsafe` tokens.
+     */                                                                                                              // | || [O.4] IBP_D36   ||
     pub observed_rust_unsafe: bool,                                                                                  // | || [O.4] IBP_F36   ||
-    /** True when active Block 2 Go code imports `"C"` (CGO). */                                                     // | || [O.4] IBP_D37   ||
+    /**
+     * True when active Block 2 Go code imports `"C"` (CGO).
+     */                                                                                                              // | || [O.4] IBP_D37   ||
     pub observed_go_cgo: bool,                                                                                       // | || [O.4] IBP_F37   ||
-    /** True when `BLOCK 2:` banner or `"block_2_opening"` key exists in the buffer. */                              // | || [O.4] IBP_D38   ||
+    /**
+     * True when `BLOCK 2:` banner or `"block_2_opening"` key exists in the buffer.
+     */                                                                                                              // | || [O.4] IBP_D38   ||
     pub has_block2_banner: bool,                                                                                     // | || [O.4] IBP_F38   ||
-    /** True when legacy Rev 5 `Sub-Assembly 2.` section headers appear in Block 2. */                               // | || [O.4] IBP_D39   ||
+    /**
+     * True when legacy Rev 5 `Sub-Assembly 2.` section headers appear in Block 2.
+     */                                                                                                              // | || [O.4] IBP_D39   ||
     pub has_legacy_subassembly: bool,                                                                                // | || [O.4] IBP_F39   ||
-    /** True when Block 2 explicitly declares skeleton / minimal mode. */                                            // | || [O.4] IBP_D40   ||
+    /**
+     * True when Block 2 explicitly declares skeleton / minimal mode.
+     */                                                                                                              // | || [O.4] IBP_D40   ||
     pub has_skeleton_marker: bool,                                                                                   // | || [O.4] IBP_F40   ||
-    /** True when Block 2 uses modern `100`-col tagged open-border ceilings/floors. */                               // | || [O.4] IBP_D41   ||
+    /**
+     * True when Block 2 uses modern `100`-col tagged open-border ceilings/floors.
+     */                                                                                                              // | || [O.4] IBP_D41   ||
     pub is_open_border_doc: bool,                                                                                    // | || [O.4] IBP_F41   ||
-    /** Extracted 3-level `Subsection` coordinates (`O.y.z`) inside Block 2. */                                      // | || [O.4] IBP_D42   ||
+    /**
+     * Extracted 3-level `Subsection` coordinates (`O.y.z`) inside Block 2.
+     */                                                                                                              // | || [O.4] IBP_D42   ||
     pub subsections_found: Vec<SubsectionCoord>,                                                                     // | || [O.4] IBP_F42   ||
-    /** Extracted 4-level `Group` coordinates (`O.y.z.<g>`) inside Block 2. */                                       // | || [O.4] IBP_D43   ||
+    /**
+     * Extracted 4-level `Group` coordinates (`O.y.z.<g>`) inside Block 2.
+     */                                                                                                              // | || [O.4] IBP_D43   ||
     pub groups_found: Vec<GroupCoord>,                                                                               // | || [O.4] IBP_F43   ||
-    /** True when active Block 2 Makefile lines declare `.RECIPEPREFIX`. */                                          // | || [O.4] IBP_D44   ||
+    /**
+     * True when active Block 2 Makefile lines declare `.RECIPEPREFIX`.
+     */                                                                                                              // | || [O.4] IBP_D44   ||
     pub observed_makefile_recipeprefix: bool,                                                                        // | || [O.4] IBP_F44   ||
-    /** True when active Block 2 Makefile lines declare `.ONESHELL:`. */                                             // | || [O.4] IBP_D45   ||
+    /**
+     * True when active Block 2 Makefile lines declare `.ONESHELL:`.
+     */                                                                                                              // | || [O.4] IBP_D45   ||
     pub observed_makefile_oneshell: bool,                                                                            // | || [O.4] IBP_F45   ||
-    /** True when any Block 2 Makefile line contains a literal TAB (`\t`). */                                        // | || [O.4] IBP_D46   ||
+    /**
+     * True when any Block 2 Makefile line contains a literal TAB (`\t`).
+     */                                                                                                              // | || [O.4] IBP_D46   ||
     pub observed_makefile_has_tab: bool,                                                                             // | || [O.4] IBP_F46   ||
-    /** True when Block 2 was extracted from a pure RFC-8259 `"block_2_opening"` JSON object. */                     // | || [O.4] IBP_D47   ||
+    /**
+     * True when Block 2 was extracted from a pure RFC-8259 `"block_2_opening"` JSON object.
+     */                                                                                                              // | || [O.4] IBP_D47   ||
     pub is_structured_json: bool,                                                                                    // | || [O.4] IBP_F47   ||
-    /** True when Shell Block 2 enables strict execution (`set -euo pipefail` or `set -eu`). */                      // | || [O.4] IBP_D48   ||
+    /**
+     * True when Shell Block 2 enables strict execution (`set -euo pipefail` or `set -eu`).
+     */                                                                                                              // | || [O.4] IBP_D48   ||
     pub observed_shell_strict_mode: bool,                                                                            // | || [O.4] IBP_F48   ||
-    /** True when Class B Shell runner routes compiled binaries strictly to external OS cache. */                    // | || [O.4] IBP_D49   ||
+    /**
+     * True when Class B Shell runner routes compiled binaries strictly to external OS cache.
+     */                                                                                                              // | || [O.4] IBP_D49   ||
     pub observed_shell_zero_repo_bins: bool,                                                                         // | || [O.4] IBP_F49   ||
-    /** True when Block 2 uses inside-root `100`-col `//` open-border JSONC beams. */                                // | || [O.4] IBP_D50   ||
+    /**
+     * True when Block 2 uses inside-root `100`-col `//` open-border JSONC beams.
+     */                                                                                                              // | || [O.4] IBP_D50   ||
     pub observed_jsonc_open_border: bool,                                                                            // | || [O.4] IBP_F50   ||
 }                                                                                                                    // | || [O.4] IBP_END   ||
 /**
  * Complete quad-state Block 2 Opening assessment outcome for a single audited file.
+ *
+ * # Fields
+ * Bundles the graded [`OpeningTier`], extracted [`IntakeBehavioralProfile`], and itemized
+ * upgrade debt `gaps`.
+ *
+ * # Invariants
+ * `tier == OpeningTier::Standard` implies zero hard errors and `gaps.is_empty()`.
+ *
+ * # Diagnostic & DAR Codes
+ * `OpeningTier::Misaligned` accompanies emitted `[E-OPEN-0201..0205]` DAR tickets on
+ * `CheckReport`.
  */                                                                                                                  // | || [O.4] DOC_OA    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] OA_DRV    ||
 pub struct OpeningAssessment {                                                                                       // | || [O.4] OA_DEF    ||
-    /** Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`). */                           // | || [O.4] OA_D1     ||
+    /**
+     * Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
+     */                                                                                                              // | || [O.4] OA_D1     ||
     pub tier: OpeningTier,                                                                                           // | || [O.4] OA_F1     ||
-    /** Extracted fractal intake chambers, preamble count, and posture profile. */                                   // | || [O.4] OA_D2     ||
+    /**
+     * Extracted fractal intake chambers, preamble count, and posture profile.
+     */                                                                                                              // | || [O.4] OA_D2     ||
     pub profile: IntakeBehavioralProfile,                                                                            // | || [O.4] OA_F2     ||
-    /** Itemized upgrade debt gaps when `tier != Standard`. */                                                       // | || [O.4] OA_D3     ||
+    /**
+     * Itemized upgrade debt gaps when `tier != Standard`.
+     */                                                                                                              // | || [O.4] OA_D3     ||
     pub gaps: Vec<String>,                                                                                           // | || [O.4] OA_F3     ||
 }                                                                                                                    // | || [O.4] OA_END    ||
 /**
  * Quad-state T4 outcome for `opening::types` taxonomy evaluation (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: dedicated Block 2 profile/kind maps deterministically.
  * - `Await (0)`: `Generic` fallback or standby `None` probe resting cleanly.
- * - `Rollback (-1)`: Opening posture or schema classification anomaly (`E-OPEN-0204`).
- * - `Halt (-2)`: Rung-3/6A interlock or self-audit trip (`E-OPEN-0206`).
+ * - `Rollback (-1)`: Opening posture or schema classification anomaly.
+ * - `Halt (-2)`: Rung-3/6A interlock or self-audit trip.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` (`1` byte) matching Track 0 T4 quad-state discriminants.
+ *
+ * # Invariants
+ * Exhaustive 4-state lattice with zero undefined discriminants.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback` -> `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]` (`DIAG_OPEN_CLASS_CONFLICT`)
+ * - `Halt` -> `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` (`DIAG_OPEN_SELF_AUDIT_HALT`)
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum OpeningTypesStatus {                                                                                        // | || [O.4] ST_DEF    ||
-    /** Block 2 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`). */                                  // | || [O.4] ST_D1     ||
+    /**
+     * Block 2 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Generic fallback or standby probe resting cleanly (`0:AWAIT`). */                                            // | || [O.4] ST_D2     ||
+    /**
+     * Generic fallback or standby probe resting cleanly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Opening taxonomy or class conflict caught (`-1:ROLLBACK`). */                                                // | || [O.4] ST_D3     ||
+    /**
+     * Opening taxonomy or class conflict caught (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-rung interlock or self-audit failure stops closed (`NULL:HALT`). */                                    // | || [O.4] ST_D4     ||
+    /**
+     * Lower-rung interlock or self-audit failure stops closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `opening::types` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `diag_count (4B) + chamber_target (4B) + macro_cpi (1B) + micro_si (1B) + rev_pin (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * Captures `diag_count`, `chamber_target`, `macro_cpi`, `micro_si`, `rev_pin`, and zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` exact `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`OpeningTypesProofSheet`] and checked by Commit Law in `C.4`.
+ *
+ * # Diagnostic & DAR Codes
+ * Halted or drifting cards refuse baton release under `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct OpeningTypesFlightCard {                                                                                  // | || [O.4] FC_DEF    ||
-    /** Active `DIAG_OPEN_*` preset count (`6`). */                                                                  // | || [O.4] FC_D1     ||
+    /**
+     * Active `DIAG_OPEN_*` preset count (`6`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub diag_count: u32,                                                                                             // | || [POD] DIAGS     ||
-    /** Canonical Block 2 chamber count (`O.0..O.6` = `7`). */                                                       // | || [O.4] FC_D2     ||
+    /**
+     * Canonical Block 2 chamber count (`O.0..O.6` = `7`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub chamber_target: u32,                                                                                         // | || [POD] CHMBRS    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Pinned interface revision (`5`). */                                                                          // | || [O.4] FC_D5     ||
+    /**
+     * Pinned interface revision (`5`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub rev_pin: u8,                                                                                                 // | || [POD] REV       ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `opening::types` Proof Sheet POD synthesized in `A.5`.
  *
+ * # Fields
+ * Carries `earned_baton`, `criteria_mask`, `escalation_code`, 4 section verdicts, `validity`,
+ * `soundness`, `t4_verdict`, and zero alignment tail `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` exact `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
  * Interlocks downward on `CORE_SEALED == 1` and `METADATA_SEALED == 1`, locking `earned_baton`
  * non-zero (`0x01` in high 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Sets `escalation_code = 206` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`) on halt or `204`
+ * (`[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct OpeningTypesProofSheet {                                                                                  // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`OPENING_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`). */                           // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`OPENING_TYPES_BATON_BIT == 0x01` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `204` rollback, `206` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `204` rollback, `206` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -400,6 +626,15 @@ impl IntakeBehavioralProfile {                                                  
      * Returns `true` when extraction recorded any hard Block 2 geometry error or
      * `@intake_posture` honesty contradiction.
      *
+     * # Arguments
+     * - `&self`: Extracted [`IntakeBehavioralProfile`] to inspect.
+     *
+     * # Returns
+     * `true` when `vestibule_geometry_errors` or `contradictions` is non-empty, else `false`.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate with zero allocation; never panics.
+     *
      * # Diagnostic & DAR Codes
      * - `vestibule_geometry_errors` maps to `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]`
      * - `contradictions` maps to `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`
@@ -411,6 +646,19 @@ impl IntakeBehavioralProfile {                                                  
     /**
      * Returns `true` when Block 2 declared a non-empty `@intake_posture` or JSON
      * `"intake_posture"` map with zero honesty contradictions.
+     *
+     * # Arguments
+     * - `&self`: Extracted [`IntakeBehavioralProfile`] to inspect.
+     *
+     * # Returns
+     * `true` if `declared_posture` is non-empty and `contradictions` is empty.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate; never panics or mutates state.
+     *
+     * # Diagnostic & DAR Codes
+     * Contradictions drop this check to `false` and trigger
+     * `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_OPEN_POSTURE_DRIFT`).
      */                                                                                                              // | || [B.1] DOC_CP    ||
     #[must_use]                                                                                                      // | || [B.1] MU_CP     ||
     pub fn has_complete_posture(&self) -> bool {                                                                     // | || [B.1] FN_CP     ||
@@ -418,7 +666,21 @@ impl IntakeBehavioralProfile {                                                  
     }                                                                                                                // | || [B.1] FN_CPE    ||
     /**
      * Returns the lowercased `class` token declared inside `@intake_posture` or JSON
-     * `"intake_posture"`, if present (e.g., `"rust_opening.lib"`, `"shell_opening.runner"`).
+     * `"intake_posture"`, if present.
+     *
+     * # Arguments
+     * - `&self`: Extracted [`IntakeBehavioralProfile`] to inspect.
+     *
+     * # Returns
+     * `Some(&str)` containing the declared class/subclass (e.g., `"rust_opening.lib"`), or
+     * `None` when omitted.
+     *
+     * # Panics & Invariants
+     * Pure map lookup with zero allocation; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Invalid or mismatched class tokens emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`
+     * (`DIAG_OPEN_CLASS_CONFLICT`) inside `opening::verify`.
      */                                                                                                              // | || [B.1] DOC_DC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_DC     ||
     pub fn declared_class(&self) -> Option<&str> {                                                                   // | || [B.1] FN_DC     ||
@@ -434,8 +696,19 @@ impl IntakeBehavioralProfile {                                                  
 // || | - - [ Group B.2.1.a: `is_passing_tier` & `is_standard` ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 impl OpeningAssessment {                                                                                             // | || [B.2] IMP_OA    ||
     /**
-     * Returns `true` when this Block 2 assessment cleared with zero hard errors
-     * (`Standard`, `Minimal`, or `AlignedOutdated`).
+     * Returns `true` when this Block 2 assessment cleared with zero hard errors.
+     *
+     * # Arguments
+     * - `&self`: Completed Block 2 [`OpeningAssessment`] to inspect.
+     *
+     * # Returns
+     * `true` for `Standard`, `Minimal`, or `AlignedOutdated`; `false` for `Misaligned`.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` matching `self.tier`; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` strictly when `[E-OPEN-0201..0205]` forced `OpeningTier::Misaligned`.
      */                                                                                                              // | || [B.2] DOC_PT    ||
     #[must_use]                                                                                                      // | || [B.2] MU_PT     ||
     pub const fn is_passing_tier(&self) -> bool {                                                                    // | || [B.2] FN_PT     ||
@@ -444,6 +717,18 @@ impl OpeningAssessment {                                                        
     /**
      * Returns `true` strictly when this file achieved full `+1:STANDARD` Block 2 compliance
      * with zero upgrade debt gaps.
+     *
+     * # Arguments
+     * - `&self`: Completed Block 2 [`OpeningAssessment`] to inspect.
+     *
+     * # Returns
+     * `true` if and only if `self.tier == OpeningTier::Standard` and `self.gaps.is_empty()`.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate with zero allocation; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Non-empty gaps keep the file at `0:AWAIT` (`Minimal` or `AlignedOutdated`) with `0` errors.
      */                                                                                                              // | || [B.2] DOC_ST    ||
     #[must_use]                                                                                                      // | || [B.2] MU_ST     ||
     pub fn is_standard(&self) -> bool {                                                                              // | || [B.2] FN_ST     ||
@@ -460,9 +745,19 @@ impl OpeningAssessment {                                                        
 /**
  * Evaluates an optional [`MetadataFileKind`] into its quad-state [`OpeningTypesStatus`].
  *
+ * # Arguments
+ * - `kind`: Optional classified file kind (`None` for standby probe, `Some(k)` for live).
+ *
+ * # Returns
+ * [`OpeningTypesStatus::Proceed`] for all 15 dedicated formats, or
+ * [`OpeningTypesStatus::Await`] for `None` and [`MetadataFileKind::Generic`].
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero allocation; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kinds (`Adoc..Jsonc`) -> `OpeningTypesStatus::Proceed` (`+1:PROCEED`)
- * - `None` or [`MetadataFileKind::Generic`] -> `OpeningTypesStatus::Await` (`0:AWAIT`)
+ * - Dedicated format kinds (`Adoc..Jsonc`) -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
+ * - `None` or [`MetadataFileKind::Generic`] -> `0:AWAIT` (`Tryte5 245/0xF5 Await`)
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub const fn eval_opening_types_status(kind: Option<MetadataFileKind>) -> OpeningTypesStatus {                       // | || [B.3] FN_EV     ||
@@ -514,8 +809,19 @@ const _: () = assert!(                                                          
 /**
  * Returns `true` when all static Rung-6B `opening::types` invariants hold at compile time.
  *
- * Confirms `CORE_SEALED == 1`, `METADATA_SEALED == 1`, `Rev 5`, baton `0x01`, `6` DAR presets,
- * and exact 12B/16B `#[repr(C)]` POD sizes cleanly without allocating.
+ * # Arguments
+ * None (evaluates `CORE_SEALED`, `METADATA_SEALED`, `Rev 5`, baton `0x01`, `6` DAR presets,
+ * and 12B/16B `size_of` calipers).
+ *
+ * # Returns
+ * `true` when all static Rung-6B opening-types interlocks and POD sizes match.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero allocation or disk I/O; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Any failure maps to `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` inside
+ * [`opening_types_self_audit`] and [`opening_types_proof_sheet`].
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn opening_types_static_proof() -> bool {                                                                  // | || [A.1] FN_SP     ||
@@ -535,8 +841,21 @@ pub const fn opening_types_static_proof() -> bool {                             
 /**
  * Executes a non-destructive self-audit verifying Block 2 profile methods and DAR presets.
  *
+ * # Arguments
+ * None (runs pure in-memory checks on [`IntakeBehavioralProfile`] and [`OpeningAssessment`]).
+ *
+ * # Returns
+ * `Ok(())` when all profile, assessment, and file-kind status predicates hold cleanly.
+ *
  * # Errors
- * Returns `Err("[E-OPEN-0206] ...")` (`Tryte5 243/0xF3 Halt`) if any Opening type drifts.
+ * Returns `Err("[E-OPEN-0206] ...")` if any Block 2 profile or status predicate drifts.
+ *
+ * # Panics & Invariants
+ * Read-only in-memory validation with zero filesystem access; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Self-audit failures escalate to `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`
+ * (`DIAG_OPEN_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn opening_types_self_audit() -> Result<(), &'static str> {                                                      // | || [A.2] FN_SA     ||
     let mut prof = IntakeBehavioralProfile::default();                                                               // | || [A.2] SA_PF     ||
@@ -567,9 +886,19 @@ pub fn opening_types_self_audit() -> Result<(), &'static str> {                 
 /**
  * Runs the live Signal Triad gate over `Option<MetadataFileKind>` cleanly.
  *
+ * # Arguments
+ * - `kind`: Optional classified file kind to evaluate after self-audit clearance.
+ *
+ * # Returns
+ * [`OpeningTypesStatus::Halt`] on self-audit failure, else [`eval_opening_types_status`].
+ *
+ * # Panics & Invariants
+ * Fails closed before evaluating `kind` if [`opening_types_self_audit`] fails; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `OpeningTypesStatus::Halt` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`)
- * - Otherwise delegates to [`eval_opening_types_status`] (`Proceed` or `Await`)
+ * - Self-audit failure -> `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`
+ * - Dedicated format kind -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
+ * - `None` or `Generic` -> `0:AWAIT` (`Tryte5 245/0xF5 Await`)
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn opening_types_triad_gate(kind: Option<MetadataFileKind>) -> OpeningTypesStatus {                              // | || [A.3] FN_TG     ||
@@ -589,6 +918,22 @@ pub fn opening_types_triad_gate(kind: Option<MetadataFileKind>) -> OpeningTypesS
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW_IT  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUP   ||
+    /**
+     * Section 1 (`Always Pass`) inline test verifying clean profile class and posture queries.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `declared_class`, `has_complete_posture`, and `has_hard_scan_faults` hold.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if baseline profile query behavior drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms clean JSON Opening profile produces zero
+     * `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_AT     ||
     fn test_opening_types_sec1_always_pass_profile_and_assessment() {                                                // | || [A.4] T1_FN     ||
         let mut p = IntakeBehavioralProfile::default();                                                              // | || [A.4] T1_P      ||
@@ -596,6 +941,21 @@ mod tests {                                                                     
         assert_eq!(p.declared_class(), Some("json_opening.contract"));                                               // | || [A.4] T1_A1     ||
         assert!(p.has_complete_posture() && !p.has_hard_scan_faults());                                              // | || [A.4] T1_A2     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test confirming contradictions mark profile misaligned.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when populated `contradictions` trips `has_hard_scan_faults` and clears pass flags.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if misaligned assessments ever report passing or standard.
+     *
+     * # Diagnostic & DAR Codes
+     * Protects `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]` contradiction surfacing.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_AT     ||
     fn test_opening_types_sec2_never_fail_detects_faults_and_misaligned() {                                          // | || [A.4] T2_FN     ||
         let mut p = IntakeBehavioralProfile::default();                                                              // | || [A.4] T2_P      ||
@@ -603,6 +963,22 @@ mod tests {                                                                     
         let a = OpeningAssessment { tier: OpeningTier::Misaligned, profile: p, gaps: Vec::new() };                   // | || [A.4] T2_A      ||
         assert!(a.profile.has_hard_scan_faults() && !a.is_passing_tier() && !a.is_standard());                       // | || [A.4] T2_CK     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test pinning `DIAG_OPEN` subcodes `203`/`204` and triad.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when subcodes `203` and `204` and `Jsonc` triad evaluation return `Proceed`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if `DIAG_OPEN_*` subcodes or triad gating drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Locks `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]` and
+     * `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_AT     ||
     fn test_opening_types_sec3_invariants_diag_codes_and_triad() {                                                   // | || [A.4] T3_FN     ||
         assert_eq!(DIAG_OPEN_POSTURE_DRIFT.subcode, 203);                                                            // | || [A.4] T3_1      ||
@@ -612,6 +988,21 @@ mod tests {                                                                     
             OpeningTypesStatus::Proceed                                                                              // | || [A.4] T3_3B     ||
         );                                                                                                           // | || [A.4] T3_3C     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying Proof Sheet synthesis and `0x01` commit.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `opening_types_proof_sheet` sets `0x000F`, readiness holds, and commit clears.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if Proof Sheet baton or Commit Law fails.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `+1:PROCEED` `0x01` release without `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_AT     ||
     fn test_opening_types_sec4_emergence_proof_sheet_and_commit() {                                                  // | || [A.4] T4_FN     ||
         let ps = opening_types_proof_sheet(Some(MetadataFileKind::Shell));                                           // | || [A.4] T4_PS     ||
@@ -635,9 +1026,20 @@ mod tests {                                                                     
  * Evaluates `opening::types` criteria once (`1x`) and synthesizes a 16B
  * [`OpeningTypesProofSheet`].
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] evaluated for Section 3 live triad status.
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`OpeningTypesProofSheet`] packing `earned_baton`, criteria mask,
+ * section verdicts, validity, soundness, and escalation subcode.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation consumed once by Block 5 Flight Card builders; never panics.
+ *
  * # Diagnostic & DAR Codes
  * - Releases `earned_baton` (`0x01` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
- * - Encodes `escalation_code = 206` (`E-OPEN-0206`) on halt or `204` (`E-OPEN-0204`) on rollback.
+ * - Encodes `escalation_code = 206` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`) on halt or
+ *   `204` (`[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn opening_types_proof_sheet(kind: Option<MetadataFileKind>) -> OpeningTypesProofSheet {                         // | || [A.5] FN_PS     ||
@@ -693,11 +1095,23 @@ pub fn opening_types_proof_sheet(kind: Option<MetadataFileKind>) -> OpeningTypes
 // || | ---[ C.1.1: `opening_types_flight_card` & `is_opening_types_ready` ([MIN/REQ]) ]------------------------------- | || [C.1.1] PLAY    ||
 // || | - - [ Group C.1.1.a: 1x Flight Card & Readiness Predicate ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
- * Synthesizes the 12-byte [`OpeningTypesFlightCard`] by evaluating [`opening_types_proof_sheet`]
- * once (`1x`).
+ * Synthesizes the 12-byte [`OpeningTypesFlightCard`] by evaluating
+ * [`opening_types_proof_sheet`] once (`1x`).
  *
- * Captures `6` `DIAG_OPEN_*` presets, `7` canonical Block 2 chambers (`O.0..O.6`), `Rev 5`,
- * and both CPI-/SI rails without double-running Block 4 checks.
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] passed once into [`opening_types_proof_sheet`].
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`OpeningTypesFlightCard`] packing `diag_count = 6`,
+ * `chamber_target = 7`, `rev_pin = 5`, and both CPI-/SI rails.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation with no double execution of Block 4 checks; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps `validity > 0` onto `macro_cpi = +1` (else `-2`) and propagates `t4_verdict`
+ * (`+1/0/-1/-2`) across `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]` and
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn opening_types_flight_card(kind: Option<MetadataFileKind>) -> OpeningTypesFlightCard {                         // | || [C.1] FN_FC     ||
@@ -711,7 +1125,19 @@ pub fn opening_types_flight_card(kind: Option<MetadataFileKind>) -> OpeningTypes
 /**
  * Returns `true` when `opening::types` earns its `0x01` leaf baton cleanly.
  *
- * Evaluates [`opening_types_proof_sheet`] for `MetadataFileKind::Rust` and checks `earned_baton`.
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`opening_types_proof_sheet`] for `MetadataFileKind::Rust` yields a non-zero
+ * `earned_baton`, otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Zero-heap readiness probe consumed by `opening::mod` mask rollup; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]` or
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` suppresses baton release.
  */                                                                                                                  // | || [C.1] DOC_RD    ||
 #[must_use]                                                                                                          // | || [C.1] MU_RD     ||
 pub fn is_opening_types_ready() -> bool {                                                                            // | || [C.1] FN_RD     ||
@@ -725,8 +1151,21 @@ pub fn is_opening_types_ready() -> bool {                                       
 // || | ---[ C.2.1: Double-Rail & Tryte5 Projection Functions ([STD]) ]------------------------------------------------ | || [C.2.1] PROJ    ||
 // || | - - [ Group C.2.1.a: `project_opening_types_rail` & `project_opening_types_tryte5` ] - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 /**
- * Projects [`OpeningTypesFlightCard`] onto its CPI-/SI Double-Rail status label
- * (`"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or `"TRIPWIRE:HALT"`).
+ * Projects [`OpeningTypesFlightCard`] onto its CPI-/SI Double-Rail status label.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningTypesFlightCard`] synthesized in Block 5.
+ *
+ * # Returns
+ * Static rail label `"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or
+ * `"TRIPWIRE:HALT"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap matcher over `(card.macro_cpi, card.micro_si)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"THROW:ROLLBACK"` aligns with `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ * - `"TRIPWIRE:HALT"` aligns with `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_RL    ||
 #[must_use]                                                                                                          // | || [C.2] MU_RL     ||
 pub const fn project_opening_types_rail(card: &OpeningTypesFlightCard) -> &'static str {                             // | || [C.2] FN_RL     ||
@@ -740,7 +1179,18 @@ pub const fn project_opening_types_rail(card: &OpeningTypesFlightCard) -> &'stat
 /**
  * Projects [`OpeningTypesFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
  *
- * Maps `+1 -> 246` (`Proceed`), `0 -> 245` (`Await`), `-1 -> 244` (`Rollback`), and `-2 -> 243`.
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningTypesFlightCard`] synthesized in Block 5.
+ *
+ * # Returns
+ * `246` (`Proceed`), `245` (`Await`), `244` (`Rollback`), or `243` (`Halt`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` total mapping over `card.micro_si`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Mirrors Track 0 Tryte5 trunks (`246/0xF6 Proceed`, `245/0xF5 Await`, `244/0xF4 Rollback`,
+ * `243/0xF3 Halt`) for `[E-OPEN-0201..0206]`.
  */                                                                                                                  // | || [C.2] DOC_T5    ||
 #[must_use]                                                                                                          // | || [C.2] MU_T5     ||
 pub const fn project_opening_types_tryte5(card: &OpeningTypesFlightCard) -> u8 {                                     // | || [C.2] FN_T5     ||
@@ -755,6 +1205,13 @@ pub const fn project_opening_types_tryte5(card: &OpeningTypesFlightCard) -> u8 {
 // || | - - [ Group C.3.1.a: `OPENING_TYPES_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Compile-time earned baton seal confirming Rung-6B `opening::types` (`0x01`) stands sealed.
+ *
+ * # Value & Invariants
+ * Fixed at `1`; locked by Block 4 `opening_types_proof_sheet` and checked statically by
+ * `opening::scan`, `opening::verify`, and `opening::mod`.
+ *
+ * # Diagnostic & DAR Codes
+ * Drift from `1` triggers `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` fail-closed.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const OPENING_TYPES_SEALED: u32 = 1;                                                                           // ==| || [PIN] SEALED=1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -767,7 +1224,19 @@ pub const OPENING_TYPES_SEALED: u32 = 1;                                        
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release baton `0x01`.
  *
- * Requires `diag_count == 6`, `rev_pin == 5`, positive `macro_cpi`, `micro_si >= 0`, pad `0`.
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningTypesFlightCard`] under commit review.
+ *
+ * # Returns
+ * `true` when `diag_count == 6`, `rev_pin == 5`, `macro_cpi > 0`, `micro_si >= 0`, and
+ * `reserved == 0`, otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap gate enforcing fail-closed Commit Law; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returning `false` causes [`commit_opening_types_baton`] to emit
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_opening_types(card: &OpeningTypesFlightCard) -> bool {                                       // | || [C.4] FN_CAN    ||
@@ -778,8 +1247,20 @@ pub const fn can_commit_opening_types(card: &OpeningTypesFlightCard) -> bool {  
  * Atomically verifies [`can_commit_opening_types`] before releasing `OPENING_TYPES_BATON_BIT`
  * (`0x01`).
  *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningTypesFlightCard`] validated against Commit Law.
+ *
+ * # Returns
+ * `Ok(OPENING_TYPES_BATON_BIT)` (`0x01`) when Commit Law holds.
+ *
  * # Errors
- * Returns `Err("[E-OPEN-0206] ...")` (`Tryte5 243/0xF3 Halt`) when Commit Law refuses release.
+ * Returns `Err("[E-OPEN-0206] ...")` when [`can_commit_opening_types`] returns `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero heap allocation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal maps deterministically to `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_opening_types_baton(                                                                             // | || [C.4] FN_CMT    ||
     card: &OpeningTypesFlightCard,                                                                                   // | || [C.4] FN_CMT1   ||

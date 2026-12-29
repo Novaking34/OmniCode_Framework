@@ -16,7 +16,12 @@
 // || | DOC: HOW  - Real .c units include "<module>.h" first; this standalone template anchors Floor 0 bedrock/prelude. | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Hoverable File Brief & Paired Self-Header Anchor ([MIN/REQ]) ]------------------------------------- | || [O.1.1] SELF    ||
 // || | - - [ Group O.1.1.a: File Docstring & Self-Header Inclusion ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
-/** @file @brief Track N ISO C99..C23 translation unit axiom, config, and fallback intake. */                        // | || [O.1] FILE_DOC  ||
+/**
+ * @file
+ * @brief Track N ISO C99..C23 translation unit axiom, config, and fallback intake.
+ * @note Invariant: Freestanding, zero-heap C99..C23 TU anchored directly to paired self-header.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if hosted libc or heap allocation leaks.
+ */                                                                                                                  // | || [O.1] FILE_DOC  ||
 #if defined(__has_include)                                                                                           // | || [O.1] HAS_SELF  ||
 #if __has_include("omni_template_self.h")                                                                            // | || [O.1] PROBE_SLF ||
 #include "omni_template_self.h"                                                                                    // ==| || [PIN] SELF_HDR  ||
@@ -48,21 +53,49 @@
 #if (OMNI_PRELUDE_MASK_ALL == OMNI_U_CONST(0))                                                                       // | || [O.3.1] CHK_MSK ||
 #error "Self-header Floor 0 prelude mask must be non-zero"                                                           // | || [O.3.1] ERR_MSK ||
 #endif                                                                                                               // | || [O.3.1] END_MSK ||
-/** @brief Immutable translation-unit revision pin matched against paired header (Rev 5). */                         // | || [O.3.1] DOC_REV ||
+/**
+ * @brief Immutable translation-unit revision pin matched against paired header (`Rev 5`).
+ * @note Value: Fixed at `5`; enforced by Block 4 `A.1` TU static assertions.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on TU revision mismatch.
+ */                                                                                                                  // | || [O.3.1] DOC_REV ||
 #define OMNI_TMPL_UNIT_REV_PIN OMNI_U_CONST(5)                                                                     // ==| || [PIN] REV=5     ||
-/** @brief Unoverrideable lower wall bounding TU batch fallback overrides (1). */                                    // | || [O.3.1] DOC_BMN ||
+/**
+ * @brief Unoverrideable lower wall bounding TU batch fallback overrides (`1`).
+ * @note Invariant: Verified statically against `OMNI_TMPL_UNIT_MIN_BATCH` by fallback clamps.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on floor inversion.
+ */                                                                                                                  // | || [O.3.1] DOC_BMN ||
 #define OMNI_TMPL_UNIT_BATCH_ABS_MIN OMNI_U_CONST(1)                                                                 // | || [PIN] B_MIN=1   ||
-/** @brief Unoverrideable zero-heap upper wall bounding TU batch fallback overrides (64). */                         // | || [O.3.1] DOC_BMX ||
+/**
+ * @brief Unoverrideable zero-heap upper wall bounding TU batch fallback overrides (`64`).
+ * @note Invariant: Protects TU stack storage under `ALLOC_ZERO_HEAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on ceiling breach.
+ */                                                                                                                  // | || [O.3.1] DOC_BMX ||
 #define OMNI_TMPL_UNIT_BATCH_ABS_MAX OMNI_U_CONST(64)                                                                // | || [PIN] B_MAX=64  ||
-/** @brief Unoverrideable upper wall bounding TU retry-budget fallback overrides (16). */                            // | || [O.3.1] DOC_RMX ||
+/**
+ * @brief Unoverrideable upper wall bounding TU retry-budget fallback overrides (`16`).
+ * @note Invariant: Guarantees bounded O(1) retry termination with zero infinite loops.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on retry ceiling breach.
+ */                                                                                                                  // | || [O.3.1] DOC_RMX ||
 #define OMNI_TMPL_UNIT_RETRY_ABS_MAX OMNI_U_CONST(16)                                                                // | || [PIN] R_MAX=16  ||
 // || | ---[ O.3.2: Static Host Probes & Hoverable TU-Private Axiom Enum Mirrors ([STD]) ]----------------------------- | || [O.3.2] HOST    ||
 // || | - - [ Group O.3.2.a: Host Width Probes & TU Axiom Enum Mirror ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.2.a   ||
-/** @brief Static host binary word width witnessed from Floor 0 prelude inside this TU. */                           // | || [O.3.2] DOC_HBT ||
+/**
+ * @brief Static host binary word width witnessed from Floor 0 prelude inside this TU.
+ * @note Invariant: Mirrors `OMNI_HOST_WORD_BITS` with zero hosted headers.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on host width drift.
+ */                                                                                                                  // | || [O.3.2] DOC_HBT ||
 #define OMNI_TMPL_UNIT_HOST_BITS OMNI_HOST_WORD_BITS                                                                 // | || [HOST] BITS     ||
-/** @brief Static host dual-rail trit lane count witnessed from Floor 0 prelude inside this TU. */                   // | || [O.3.2] DOC_HTR ||
+/**
+ * @brief Static host dual-rail trit lane count witnessed from Floor 0 prelude inside this TU.
+ * @note Invariant: Mirrors `OMNI_HOST_TRIT_LANES` (`host bits / 2`).
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on host trit-lane drift.
+ */                                                                                                                  // | || [O.3.2] DOC_HTR ||
 #define OMNI_TMPL_UNIT_HOST_TRITS OMNI_HOST_TRIT_LANES                                                               // | || [HOST] TRITS    ||
-/** @brief Typed TU-private compile-time mirror of immutable axioms for clangd hover tooltips. */                    // | || [O.3.2] DOC_AXE ||
+/**
+ * @brief Typed TU-private compile-time mirror of immutable axioms for clangd hover tooltips.
+ * @note Invariant: Enumerators match `O.3.1` macro pins 1:1.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` if typed mirror diverges.
+ */                                                                                                                  // | || [O.3.2] DOC_AXE ||
 enum omnicode_template_unit_axioms {                                                                                 // | || [O.3.2] AX_ENUM ||
   OMNI_TMPL_UNIT_AXIOM_REV = 5,   /**< Immutable Rev 5 TU seam lock (OMNI_TMPL_UNIT_REV_PIN). */                     // | || [O.3.2] AX_REV  ||
   OMNI_TMPL_UNIT_AXIOM_BMIN = 1,  /**< Absolute batch floor (OMNI_TMPL_UNIT_BATCH_ABS_MIN). */                       // | || [O.3.2] AX_MIN  ||
@@ -79,40 +112,76 @@ enum omnicode_template_unit_axioms {                                            
 #if defined(__has_include)                                                                                           // | || [O.4.1] HAS_INC ||
 #if __has_include("omni_template_unit.gen.h")                                                                        // | || [O.4.1] PROBE_H ||
 #include "omni_template_unit.gen.h"                                                                                  // | || [O.4.1] LOAD_H  ||
-/** @brief Latch set to 1 when a generated TU config header was loaded at compile time. */                           // | || [O.4.1] DOC_GN1 ||
+/**
+ * @brief Latch set to `1` when a generated TU config header was loaded at compile time.
+ * @note Invariant: Feeds `OMNI_TMPL_UNIT_CFG_INJECTED` provenance cleanly.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` records generated-config provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_GN1 ||
 #define OMNI_TMPL_UNIT_HAS_GEN 1                                                                                     // | || [O.4.1] GEN_ON  ||
 #endif                                                                                                               // | || [O.4.1] END_PRB ||
 #endif                                                                                                               // | || [O.4.1] END_HAS ||
 #ifndef OMNI_TMPL_UNIT_HAS_GEN                                                                                       // | || [O.4.1] CHK_GEN ||
-/** @brief Latch set to 0 when no generated TU config header was present at compile time. */                         // | || [O.4.1] DOC_GN0 ||
+/**
+ * @brief Latch set to `0` when no generated TU config header was present at compile time.
+ * @note Invariant: Routes TU startup calmly onto `O.4.2` fallback rungs.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` records fallback provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_GN0 ||
 #define OMNI_TMPL_UNIT_HAS_GEN 0                                                                                     // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
 #if (OMNI_TMPL_UNIT_HAS_GEN > 0) || defined(OMNI_TMPL_UNIT_IDEAL_BATCH)                                              // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time TU provenance: 1 when generated header or -D ideal batch supplied values. */                 // | || [O.4.1] DOC_IN1 ||
+/**
+ * @brief Compile-time TU provenance: `1` when generated header or `-D` ideal batch supplied values.
+ * @note Invariant: Stored in `k_omni_tmpl_unit_fallback.cfg_injected`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if injected values breach `O.4.2` clamps.
+ */                                                                                                                  // | || [O.4.1] DOC_IN1 ||
 #define OMNI_TMPL_UNIT_CFG_INJECTED 1                                                                                // | || [O.4.1] INJ_ON  ||
 #elif defined(OMNI_TMPL_UNIT_RETRY_CAP) || defined(OMNI_TMPL_UNIT_MAX_BATCH)                                         // | || [O.4.1] CHK_IN2 ||
-/** @brief Compile-time TU provenance: 1 when -D retry or max batch override supplied values. */                     // | || [O.4.1] DOC_IN2 ||
+/**
+ * @brief Compile-time TU provenance: `1` when `-D` retry or max batch override supplied values.
+ * @note Invariant: Stored in `k_omni_tmpl_unit_fallback.cfg_injected`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if overrides breach `O.4.2` clamps.
+ */                                                                                                                  // | || [O.4.1] DOC_IN2 ||
 #define OMNI_TMPL_UNIT_CFG_INJECTED 1                                                                                // | || [O.4.1] INJ_ON2 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
-/** @brief Compile-time TU provenance: 0 when pure Block 2 survival fallback rungs apply. */                         // | || [O.4.1] DOC_IN0 ||
+/**
+ * @brief Compile-time TU provenance: `0` when pure Block 2 survival fallback rungs apply.
+ * @note Invariant: Keeps `.rodata` survival state deterministic without external configs.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` marks fallback TU provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_IN0 ||
 #define OMNI_TMPL_UNIT_CFG_INJECTED 0                                                                                // | || [O.4.1] INJ_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
 // || | ---[ O.4.2: Quarantined TU Fallback Rungs & Compile-Time Axiom Corridor Clamp ([MIN/REQ]) ]-------------------- | || [O.4.2] RUNGS   ||
 // || | - - [ Group O.4.2.a: Batch/Retry Fallback Defaults & Preprocessor Clamps ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.2.a   ||
 #ifndef OMNI_TMPL_UNIT_MIN_BATCH                                                                                     // | || [O.4.2] IF_MIN  ||
-/** @brief Quarantined TU survival minimum batch fallback (default 1; bounded by ABS_MIN). */                        // | || [O.4.2] DOC_MIN ||
+/**
+ * @brief Quarantined TU survival minimum batch fallback (default `1`; bounded by `ABS_MIN`).
+ * @note Invariant: `BATCH_ABS_MIN <= MIN_BATCH <= IDEAL_BATCH`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on TU corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_MIN ||
 #define OMNI_TMPL_UNIT_MIN_BATCH OMNI_U_CONST(1)                                                                     // | || [PIN] MIN_B=1   ||
 #endif /* OMNI_TMPL_UNIT_MIN_BATCH */                                                                                // | || [O.4.2] END_MIN ||
 #ifndef OMNI_TMPL_UNIT_IDEAL_BATCH                                                                                   // | || [O.4.2] IF_IDL  ||
-/** @brief Quarantined TU ideal batch fallback (default 16; overridable by config/build). */                         // | || [O.4.2] DOC_IDL ||
+/**
+ * @brief Quarantined TU ideal batch fallback (default `16`; overridable by config/build).
+ * @note Invariant: `MIN_BATCH <= IDEAL_BATCH <= MAX_BATCH`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on TU corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_IDL ||
 #define OMNI_TMPL_UNIT_IDEAL_BATCH OMNI_U_CONST(16)                                                                  // | || [DFLT] IDL_B=16 ||
 #endif /* OMNI_TMPL_UNIT_IDEAL_BATCH */                                                                              // | || [O.4.2] END_IDL ||
 #ifndef OMNI_TMPL_UNIT_MAX_BATCH                                                                                     // | || [O.4.2] IF_MAX  ||
-/** @brief Quarantined TU upper batch ceiling fallback (default 64; clamped by ABS_MAX). */                          // | || [O.4.2] DOC_MAX ||
+/**
+ * @brief Quarantined TU upper batch ceiling fallback (default `64`; clamped by `ABS_MAX`).
+ * @note Invariant: `IDEAL_BATCH <= MAX_BATCH <= BATCH_ABS_MAX`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on ceiling breach.
+ */                                                                                                                  // | || [O.4.2] DOC_MAX ||
 #define OMNI_TMPL_UNIT_MAX_BATCH OMNI_U_CONST(64)                                                                    // | || [PIN] MAX_B=64  ||
 #endif /* OMNI_TMPL_UNIT_MAX_BATCH */                                                                                // | || [O.4.2] END_MAX ||
 #ifndef OMNI_TMPL_UNIT_RETRY_CAP                                                                                     // | || [O.4.2] IF_RTY  ||
-/** @brief Quarantined TU retry budget fallback (default 4; clamped by RETRY_ABS_MAX). */                            // | || [O.4.2] DOC_RTY ||
+/**
+ * @brief Quarantined TU retry budget fallback (default `4`; clamped by `RETRY_ABS_MAX`).
+ * @note Invariant: `RETRY_CAP <= RETRY_ABS_MAX` checked statically below.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on retry ceiling breach.
+ */                                                                                                                  // | || [O.4.2] DOC_RTY ||
 #define OMNI_TMPL_UNIT_RETRY_CAP OMNI_U_CONST(4)                                                                     // | || [DFLT] RETRY=4  ||
 #endif /* OMNI_TMPL_UNIT_RETRY_CAP */                                                                                // | || [O.4.2] END_RTY ||
 #if (OMNI_TMPL_UNIT_MIN_BATCH < OMNI_TMPL_UNIT_BATCH_ABS_MIN)                                                        // | || [O.4.2] CLM_AMN ||
@@ -162,7 +231,11 @@ typedef struct omnicode_template_unit_proof_sheet {                             
   int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                             // | || [POD] PS_T4     ||
   uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                                // | || [POD] PS_PAD    ||
 } omnicode_template_unit_proof_sheet_t;                                                                            // ==| || [POD] END_PS    ||
-/** @brief W^X read-only .rodata survival fallback descriptor for zero-heap TU startup. */                           // | || [O.4.3] DOC_ROD ||
+/**
+ * @brief W^X read-only `.rodata` survival fallback descriptor for zero-heap TU startup.
+ * @note Invariant: Immutable 16B `static const` descriptor verified by Block 3 `B.1.1`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` if `.rodata` fallback fails self-audit.
+ */                                                                                                                  // | || [O.4.3] DOC_ROD ||
 OMNI_MAYBE_UNUSED static const omnicode_template_unit_state_t k_omni_tmpl_unit_fallback = {                          // | || [O.4.3] ROD_OPN ||
   OMNI_TMPL_UNIT_REV_PIN, OMNI_TMPL_UNIT_IDEAL_BATCH,                                                                // | || [O.4.3] ROD_V1  ||
   OMNI_TMPL_UNIT_RETRY_CAP, OMNI_TMPL_UNIT_CFG_INJECTED                                                              // | || [O.4.3] ROD_V2  ||

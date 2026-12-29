@@ -57,10 +57,10 @@ AUDIT [ <PROOF_RIBBON> ] {                                                      
 [ TRIPWIRE : NULL ] := { NULL:TRIPWIRE --> [ wx_shebang_or_seal_fracture_escalated_to_operator ] }                    # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Coordinates ]---------------------------------------------------------------- | || [A.4.3] DAR_HDR ||
 # || | - - [ Group A.4.3.a: O(1) Ribbon Repair Pointers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
-[ DAR : A.1 ] := { [ target : spine_5 ]   & [ res : R20 ] & [ restore : order_5_stage_spine ] }                       # | || [A.4.3] DAR_VFY ||
-[ DAR : A.2 ] := { [ target : omni_tape ] & [ res : R10 ] & [ restore : strip_shebang_add_flow ] }                    # | || [A.4.3] DAR_VAL ||
-[ DAR : A.3 ] := { [ target : pair_omni ] & [ res : R15 ] & [ restore : align_tape_omni_pair ] }                      # | || [A.4.3] DAR_ASR ||
-[ DAR : A.4 ] := { [ target : v2_seal ]   & [ res : R5 ]  & [ restore : remint_v2_or_halt ] }                         # | || [A.4.3] DAR_EMR ||
+[ DAR : A.1 ] := { [ code : E-OMNI-0201 ] & [ res : R20 ] & [ restore : order_5_stage_spine ] }                       # | || [A.4.3] DAR_VFY ||
+[ DAR : A.2 ] := { [ code : E-OMNI-0202 ] & [ res : R10 ] & [ restore : strip_shebang_add_flow ] }                    # | || [A.4.3] DAR_VAL ||
+[ DAR : A.3 ] := { [ code : W-OMNI-0203 ] & [ res : R15 ] & [ restore : align_tape_omni_0301 ] }                      # | || [A.4.3] DAR_ASR ||
+[ DAR : A.4 ] := { [ code : E-OMNI-0204 ] & [ res : R5 ]  & [ restore : remint_v2_or_halt ] }                         # | || [A.4.3] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]--------------------------------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Summarizes A.1..A.4 verdicts into one Proof Sheet cell gating entry into Stage-5 `REEL`.             | || [A.5] DOC_WHAT  ||

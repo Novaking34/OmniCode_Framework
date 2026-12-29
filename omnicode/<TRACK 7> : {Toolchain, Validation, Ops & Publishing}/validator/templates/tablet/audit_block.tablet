@@ -54,10 +54,10 @@
 || | - - [ Group A.4.2.a: O(1) Room & Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
 || | DAR_MAP CHECK    | SEC | TARGET_ROOM    | RES | RESTORE ACTION & HALT GATE                                         | || [HDR] DAR_MAP   ||
 || +------------------+-----+----------------+-----+--------------------------------------------------------------------+ || [DIV] DAR_MAP   ||
-|| | check_verify     | A.1 | ROOM 4.1 / B.1 | R20 | Restore 143+1 wall/pillar bounds & record counts | halt=NULL       | || [DAR] VERIFY    ||
-|| | check_validate   | A.2 | ROOM 4.2 / O.2 | R10 | Strip CR/#! & restore W^X passive monolith lock  | halt=NULL       | || [DAR] VALIDATE  ||
-|| | check_assertions | A.3 | ROOM 2.1 / .tm | R15 | Re-sync ROOM 2.1 <-> sibling .toml [schema] 1:1  | halt=NULL       | || [DAR] ASSERT    ||
-|| | check_emergence  | A.4 | ROOM 3.3 / Rdr | R5  | Break cycle & reconcile Floor 5 reader POD keys  | halt=NULL       | || [DAR] EMERGE    ||
+|| | check_verify     | A.1 | ROOM 4.1 / B.1 | R20 | [E-OMNI-0401] Restore 143+1 walls & record counts | halt=NULL      | || [DAR] VERIFY    ||
+|| | check_validate   | A.2 | ROOM 4.2 / O.2 | R10 | [E-OMNI-0402] Strip CR/#! & restore W^X lock      | halt=NULL      | || [DAR] VALIDATE  ||
+|| | check_assertions | A.3 | ROOM 2.1 / .tm | R15 | [W-OMNI-0403] Re-sync ROOM 2.1 <-> .toml [schema] | halt=NULL      | || [DAR] ASSERT    ||
+|| | check_emergence  | A.4 | ROOM 3.3 / Rdr | R5  | [E-OMNI-0404] Break cycle & reconcile POD keys    | halt=NULL      | || [DAR] EMERGE    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]--------------------------------+ || [MIN/REQ] A.5   ||
 || | ROOM 4.5: PROOF SHEET PINCH GATE (VALIDITY & SOUNDNESS SUMMARY)                                                    | || [A.5] HEADER    ||

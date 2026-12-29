@@ -37,6 +37,8 @@ HEAD [ <INTAKE_RIBBON> ] {                                                      
 # || | DOC: HOW  - Uses Tier-1 `PROVIDED_FIRST` (`<--!`) and `GUARD_TO` (`!-->`) directly in active ribbon expressions. | || [O.3] DOC_HOW   ||
 # || | ---[ O.3.1: Ribbon Prerequisite Interlocks ]-------------------------------------------------------------------- | || [O.3.1] GUARDS  ||
 # || | - - [ Group O.3.1.a: Upstream Seal Prerequisite & Body Entry Gate ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
+# DOC: Ribbon causal prerequisite locks guarding monotonic METADATA -> HEAD -> BODY flow.                             # | || [O.3] DOC_GD1   ||
+#   DAR: [E-OMNI-0201 | Rollback] on spine order fault; [E-OMNI-0202] on W^X shebang breach.                          # | || [O.3] DOC_GD2   ||
 { [ BODY ] <--! [ METADATA ] }                                                                                        # | || [O.3] REV_GUARD ||
 { [ HEAD ] !--> [ BODY ] }                                                                                            # | || [O.3] FWD_GUARD ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||

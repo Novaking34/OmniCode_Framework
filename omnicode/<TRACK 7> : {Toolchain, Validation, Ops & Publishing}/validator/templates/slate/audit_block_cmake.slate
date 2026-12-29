@@ -69,10 +69,10 @@
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ]------------------------------------------------------------------ | || [A.4.3] DAR_HDR ||
 # || | - - [ Group A.4.3.a: O(1) CMake Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
 [ [audit.dar] ]                                                                                                       # | || [A.4.3] DAR_TB  ||
-  check_verify     := "sec=A.1 | target=probe_matrix.cmake | res=R20 | restore=sync CTest"                            # | || [A.4.3] DAR_VFY ||
-  check_validate   := "sec=A.2 | target=toolchain.cmake | res=R10 | restore=check CC/CXX"                             # | || [A.4.3] DAR_VAL ||
-  check_assertions := "sec=A.3 | target=CMakeLists.txt | res=R15 | restore=align 1:1 twin"                            # | || [A.4.3] DAR_ASR ||
-  check_emergence  := "sec=A.4 | target=cmake/registry.toml | res=R5 | restore=rank DAG | halt=NULL"                  # | || [A.4.3] DAR_EMR ||
+  check_verify     := "[E-OMNI-0601] sec=A.1 | probe_matrix.cmake | R20 | brackets/CTest"                             # | || [A.4.3] DAR_VFY ||
+  check_validate   := "[E-OMNI-0602] sec=A.2 | toolchain.cmake | R10 | twin/CC"                                       # | || [A.4.3] DAR_VAL ||
+  check_assertions := "[E-OMNI-0603] sec=A.3 | CMakeLists.txt | R15 | wx/class"                                       # | || [A.4.3] DAR_ASR ||
+  check_emergence  := "[E-OMNI-0604] sec=A.4 | cmake/registry.toml | R5 | DAG | halt=NULL"                            # | || [A.4.3] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (<AIRLOCK> Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]----------------------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Synthesizes A.1..A.4 CMake QA verdicts into one Proof Sheet gating Block 5 Triple-Rail Closing.      | || [A.5] DOC_WHAT  ||

@@ -123,7 +123,7 @@
 // || | ---[ O.2.1: Rung-1 Error & Rung-5A Seal Imports ([MIN/REQ]) ]-------------------------------------------------- | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: Structured DAR Code & Downward Baton Bindings ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use super::crypto::CRYPTO_SEALED;                                                                                    // | || [O.2] USE_CRY   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable 66-Book Canon Totals, Baton & DAR Code Pins | Z=0 PINS ]-------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x02`, `66` books (`39`/`27`), `1,189` chapters (`929`/`260`) & `E-SEAL-0201..4`| || [O.3] DOC_WHAT  ||
@@ -131,35 +131,90 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | DOC: HOW  - Zero magic book/chapter counts leak into Block 3 lookups or downstream `store`/`study` callers.     | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Revision, Canon Totals, Baton Bit & E-SEAL-0201..0204 ([MIN/REQ]) ]-------------------------------- | || [O.3.1] ABI_PIN ||
 // || | - - [ Group O.3.1.a: Canon Totals & Diagnostic Code Presets ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
-/** Interface ABI revision pin for Rung-5B `scripture::canon` (`Rev 5`). */                                          // | || [O.3] DOC_REV   ||
+/**
+ * Interface ABI revision pin for Rung-5B `scripture::canon` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]` and stamped into [`CanonFlightCard`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5B commit gates closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CANON_INTERFACE_REV: u32 = 5;                                                                            // ==| || [PIN] REV=5     ||
-/** Earned intra-folder baton bit assigned to Rung-5B `canon` (`0x02`). */                                           // | || [O.3] DOC_BTN   ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5B `canon` (`0x02`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x02u32` inside Rung-5 `SCRIPTURE_FULL_MASK` (`0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Withheld (`0`) whenever Proof Sheet checks fail.
+ */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CANON_BATON_BIT: u32 = 0x02;                                                                             // ==| || [PIN] BATON=02  ||
-/** Total canonical books in the Protestant Bible (`66`). */                                                         // | || [O.3] DOC_TBK   ||
+/**
+ * Total canonical books in the Protestant Bible (`66`).
+ *
+ * # Value & Invariants
+ * Fixed to `66usize` (`CANON_OT_BOOKS + CANON_NT_BOOKS`); equals `CANONICAL_BOOKS.len()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Locked compile-time and verified by self-audit.
+ */                                                                                                                  // | || [O.3] DOC_TBK   ||
 pub const CANON_TOTAL_BOOKS: usize = 66;                                                                             // | || [PIN] BKS=66    ||
-/** Canonical Old Testament book count (`39`). */                                                                    // | || [O.3] DOC_OTB   ||
+/**
+ * Canonical Old Testament book count (`39`).
+ *
+ * # Value & Invariants
+ * Fixed to `39usize` covering `Genesis` (`1`) through `Malachi` (`39`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Verified exhaustively in [`canon_self_audit`].
+ */                                                                                                                  // | || [O.3] DOC_OTB   ||
 pub const CANON_OT_BOOKS: usize = 39;                                                                                // | || [PIN] OT=39     ||
-/** Canonical New Testament book count (`27`). */                                                                    // | || [O.3] DOC_NTB   ||
+/**
+ * Canonical New Testament book count (`27`).
+ *
+ * # Value & Invariants
+ * Fixed to `27usize` covering `Matthew` (`40`) through `Revelation` (`66`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Verified exhaustively in [`canon_self_audit`].
+ */                                                                                                                  // | || [O.3] DOC_NTB   ||
 pub const CANON_NT_BOOKS: usize = 27;                                                                                // | || [PIN] NT=27     ||
-/** Total chapters across all 66 canonical books (`1,189`). */                                                       // | || [O.3] DOC_TCH   ||
+/**
+ * Total chapters across all 66 canonical books (`1,189`).
+ *
+ * # Value & Invariants
+ * Fixed to `1189u16` (`CANON_OT_CHAPTERS + CANON_NT_CHAPTERS`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Summed across all 66 books during self-audit.
+ */                                                                                                                  // | || [O.3] DOC_TCH   ||
 pub const CANON_TOTAL_CHAPTERS: u16 = 1189;                                                                          // | || [PIN] CH=1189   ||
-/** Total chapters across the 39 Old Testament books (`929`). */                                                     // | || [O.3] DOC_OTC   ||
+/**
+ * Total chapters across the 39 Old Testament books (`929`).
+ *
+ * # Value & Invariants
+ * Fixed to `929u16`; verified by summing OT chapter caps in [`CANONICAL_BOOKS`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Verified exhaustively in [`canon_self_audit`].
+ */                                                                                                                  // | || [O.3] DOC_OTC   ||
 pub const CANON_OT_CHAPTERS: u16 = 929;                                                                              // | || [PIN] OTCH=929  ||
-/** Total chapters across the 27 New Testament books (`260`). */                                                     // | || [O.3] DOC_NTC   ||
+/**
+ * Total chapters across the 27 New Testament books (`260`).
+ *
+ * # Value & Invariants
+ * Fixed to `260u16`; verified by summing NT chapter caps in [`CANONICAL_BOOKS`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Verified exhaustively in [`canon_self_audit`].
+ */                                                                                                                  // | || [O.3] DOC_NTC   ||
 pub const CANON_NT_CHAPTERS: u16 = 260;                                                                              // | || [PIN] NTCH=260  ||
-/** `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unrecognized Bible book name. */                  // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_CANON_UNKNOWN_BOOK: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.3] D1_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 201, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D1_ARG    ||
-);                                                                                                                   // | || [PIN] E_0201    ||
-/** `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Chapter `0` or exceeds book max. */                  // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_CANON_BAD_CHAPTER: OmniDiagCode =                                                                // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 202, Tryte5Trunk::TrapBounds);                 // | || [PIN] E_0202    ||
-/** `[E-SEAL-0203 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Verse number is zero (`0`). */                       // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_CANON_ZERO_VERSE: OmniDiagCode =                                                                 // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 203, Tryte5Trunk::TrapBounds);                 // | || [PIN] E_0203    ||
-/** `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Canon atlas self-audit or caliper halt. */                   // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_CANON_HALT: OmniDiagCode =                                                                       // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 204, Tryte5Trunk::Halt);                     // ==| || [PIN] E_0204    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SEAL_CANON_BAD_CHAPTER, DIAG_SEAL_CANON_HALT, DIAG_SEAL_CANON_UNKNOWN_BOOK,                                 // | || [O.3] REX_D1    ||
+    DIAG_SEAL_CANON_ZERO_VERSE,                                                                                      // | || [O.3] REX_D2    ||
+};                                                                                                                 // ==| || [PIN] E_0204    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Testament, CanonDivision, 66-Book Static Atlas & Proof PODs | Z=0 ONTOLOGY ]---------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `Testament`, `CanonDivision`, `CanonicalBookSpec`, `CANONICAL_BOOKS[66]` & 20B/16B PODs.    | || [O.4] DOC_WHAT  ||
@@ -167,128 +222,351 @@ pub const DIAG_SEAL_CANON_HALT: OmniDiagCode =                                  
 // || | DOC: HOW  - `O.4.1` defines types & PODs; `O.4.2` publishes the complete static `CANONICAL_BOOKS` array.        | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Canon Taxonomy Types, Status Enum & Proof PODs ([STD]) ]------------------------------------------- | || [O.4.1] PODS    ||
 // || | - - [ Group O.4.1.a: Testament, CanonDivision, CanonicalBookSpec & 20B/16B PODs ] - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
-/** Canonical Biblical testament (`OldTestament` = OT, `NewTestament` = NT). */                                      // | || [O.4] DOC_TS    ||
+/**
+ * Canonical Biblical testament (`OldTestament` = OT, `NewTestament` = NT).
+ *
+ * # Variants
+ * - `OldTestament (0)`: Old Testament (`39` books, `929` chapters, Genesis..Malachi).
+ * - `NewTestament (1)`: New Testament (`27` books, `260` chapters, Matthew..Revelation).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(u8)]` unsigned 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Partitions all 66 entries in [`CANONICAL_BOOKS`] into exactly `39` OT and `27` NT books.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Verified exhaustively in [`canon_self_audit`].
+ */                                                                                                                  // | || [O.4] DOC_TS    ||
 #[repr(u8)]                                                                                                          // | || [O.4] TS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]                                                  // | || [O.4] TS_DRV    ||
 pub enum Testament {                                                                                                 // | || [O.4] TS_DEF    ||
-    /** Old Testament (`39` books, `929` chapters, Genesis..Malachi). */                                             // | || [O.4] TS_D1     ||
+    /**
+     * Old Testament (`39` books, `929` chapters, Genesis..Malachi).
+     */                                                                                                              // | || [O.4] TS_D1     ||
     OldTestament = 0,                                                                                                // | || [O.4] TS_OT     ||
-    /** New Testament (`27` books, `260` chapters, Matthew..Revelation). */                                          // | || [O.4] TS_D2     ||
+    /**
+     * New Testament (`27` books, `260` chapters, Matthew..Revelation).
+     */                                                                                                              // | || [O.4] TS_D2     ||
     NewTestament = 1,                                                                                                // | || [O.4] TS_NT     ||
 }                                                                                                                    // | || [O.4] TS_END    ||
-/** Traditional literary/covenant division of a canonical Bible book (`9` divisions). */                             // | || [O.4] DOC_DV    ||
+/**
+ * Traditional literary/covenant division of a canonical Bible book (`9` divisions).
+ *
+ * # Variants
+ * - `Pentateuch (0)`: Genesis..Deuteronomy (`5` books).
+ * - `Historical (1)`: Joshua..Esther (`12` books).
+ * - `WisdomPoetry (2)`: Job..Song of Solomon (`5` books).
+ * - `MajorProphets (3)`: Isaiah..Daniel (`5` books).
+ * - `MinorProphets (4)`: Hosea..Malachi (`12` books).
+ * - `GospelsActs (5)`: Matthew..Acts (`5` books).
+ * - `PaulineEpistles (6)`: Romans..Philemon (`13` books).
+ * - `GeneralEpistles (7)`: Hebrews..Jude (`8` books).
+ * - `Apocalyptic (8)`: Revelation (`1` book).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(u8)]` unsigned 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Every entry in [`CANONICAL_BOOKS`] carries exactly one of these nine canonical divisions.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Covers all 66 books (`5+12+5+5+12+5+13+8+1 == 66`).
+ */                                                                                                                  // | || [O.4] DOC_DV    ||
 #[repr(u8)]                                                                                                          // | || [O.4] DV_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]                                                  // | || [O.4] DV_DRV    ||
 pub enum CanonDivision {                                                                                             // | || [O.4] DV_DEF    ||
-    /** Books of Moses / Law (`Genesis..Deuteronomy`, 5 books). */                                                   // | || [O.4] DV_D0     ||
+    /**
+     * Books of Moses / Law (`Genesis..Deuteronomy`, 5 books).
+     */                                                                                                              // | || [O.4] DV_D0     ||
     Pentateuch = 0,                                                                                                  // | || [O.4] DV_0      ||
-    /** Old Testament History (`Joshua..Esther`, 12 books). */                                                       // | || [O.4] DV_D1     ||
+    /**
+     * Old Testament History (`Joshua..Esther`, 12 books).
+     */                                                                                                              // | || [O.4] DV_D1     ||
     Historical = 1,                                                                                                  // | || [O.4] DV_1      ||
-    /** Wisdom & Poetry (`Job..Song of Solomon`, 5 books). */                                                        // | || [O.4] DV_D2     ||
+    /**
+     * Wisdom and Poetry (`Job..Song of Solomon`, 5 books).
+     */                                                                                                              // | || [O.4] DV_D2     ||
     WisdomPoetry = 2,                                                                                                // | || [O.4] DV_2      ||
-    /** Major Prophets (`Isaiah..Daniel`, 5 books). */                                                               // | || [O.4] DV_D3     ||
+    /**
+     * Major Prophets (`Isaiah..Daniel`, 5 books).
+     */                                                                                                              // | || [O.4] DV_D3     ||
     MajorProphets = 3,                                                                                               // | || [O.4] DV_3      ||
-    /** Minor Prophets (`Hosea..Malachi`, 12 books). */                                                              // | || [O.4] DV_D4     ||
+    /**
+     * Minor Prophets (`Hosea..Malachi`, 12 books).
+     */                                                                                                              // | || [O.4] DV_D4     ||
     MinorProphets = 4,                                                                                               // | || [O.4] DV_4      ||
-    /** Gospels & Acts (`Matthew..Acts`, 5 books). */                                                                // | || [O.4] DV_D5     ||
+    /**
+     * Gospels and Acts (`Matthew..Acts`, 5 books).
+     */                                                                                                              // | || [O.4] DV_D5     ||
     GospelsActs = 5,                                                                                                 // | || [O.4] DV_5      ||
-    /** Pauline Epistles (`Romans..Philemon`, 13 books). */                                                          // | || [O.4] DV_D6     ||
+    /**
+     * Pauline Epistles (`Romans..Philemon`, 13 books).
+     */                                                                                                              // | || [O.4] DV_D6     ||
     PaulineEpistles = 6,                                                                                             // | || [O.4] DV_6      ||
-    /** General Epistles (`Hebrews..Jude`, 8 books). */                                                              // | || [O.4] DV_D7     ||
+    /**
+     * General Epistles (`Hebrews..Jude`, 8 books).
+     */                                                                                                              // | || [O.4] DV_D7     ||
     GeneralEpistles = 7,                                                                                             // | || [O.4] DV_7      ||
-    /** Apocalyptic Prophecy (`Revelation`, 1 book). */                                                              // | || [O.4] DV_D8     ||
+    /**
+     * Apocalyptic Prophecy (`Revelation`, 1 book).
+     */                                                                                                              // | || [O.4] DV_D8     ||
     Apocalyptic = 8,                                                                                                 // | || [O.4] DV_8      ||
 }                                                                                                                    // | || [O.4] DV_END    ||
-/** Static descriptor for one canonical book in the 66-book Protestant Canon (`Copy`, zero-heap). */                 // | || [O.4] DOC_BS    ||
+/**
+ * Static descriptor for one canonical book in the 66-book Protestant Canon (`Copy`, zero-heap).
+ *
+ * # Fields
+ * - `number`: 1-based canonical book index (`1..=66`).
+ * - `name`: Canonical display name (`"Psalms"`, `"Song of Solomon"`, `"1 Corinthians"`).
+ * - `dir_name`: Track 3 filesystem directory name (`"Psalms"`, `"Song_of_Solomon"`).
+ * - `abbrev`: Standard short abbreviation (`"Gen"`, `"Ps"`, `"Prov"`, `"Matt"`, `"Rev"`).
+ * - `testament`: Testament affiliation (`OldTestament` or `NewTestament`).
+ * - `division`: Literary/covenant division (`Pentateuch`..`Apocalyptic`).
+ * - `chapters`: Exact chapter count inside this canonical book (`1..=150`).
+ *
+ * # Invariants
+ * Every entry in [`CANONICAL_BOOKS`] has monotonic `number == idx + 1` and `chapters >= 1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc]`: Unknown book lookup returns `None`.
+ * - `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds]`: Chapter outside `1..=chapters` fails bounds.
+ */                                                                                                                  // | || [O.4] DOC_BS    ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] BS_DRV    ||
 pub struct CanonicalBookSpec {                                                                                       // | || [O.4] BS_DEF    ||
-    /** 1-based canonical book index (`1..=66`). */                                                                  // | || [O.4] BS_F1     ||
+    /**
+     * 1-based canonical book index (`1..=66`).
+     */                                                                                                              // | || [O.4] BS_F1     ||
     pub number: u8,                                                                                                  // | || [O.4] BS_NUM    ||
-    /** Canonical display name (`"Psalms"`, `"Song of Solomon"`, `"1 Corinthians"`). */                              // | || [O.4] BS_F2     ||
+    /**
+     * Canonical display name (`"Psalms"`, `"Song of Solomon"`, `"1 Corinthians"`).
+     */                                                                                                              // | || [O.4] BS_F2     ||
     pub name: &'static str,                                                                                          // | || [O.4] BS_NM     ||
-    /** Track 3 filesystem directory name (`"Psalms"`, `"Song_of_Solomon"`, `"1_Corinthians"`). */                   // | || [O.4] BS_F3     ||
+    /**
+     * Track 3 filesystem directory name (`"Psalms"`, `"Song_of_Solomon"`, `"1_Corinthians"`).
+     */                                                                                                              // | || [O.4] BS_F3     ||
     pub dir_name: &'static str,                                                                                      // | || [O.4] BS_DIR    ||
-    /** Standard short abbreviation (`"Gen"`, `"Ps"`, `"Prov"`, `"Matt"`, `"Rev"`). */                               // | || [O.4] BS_F4     ||
+    /**
+     * Standard short abbreviation (`"Gen"`, `"Ps"`, `"Prov"`, `"Matt"`, `"Rev"`).
+     */                                                                                                              // | || [O.4] BS_F4     ||
     pub abbrev: &'static str,                                                                                        // | || [O.4] BS_AB     ||
-    /** Testament affiliation (`OldTestament` or `NewTestament`). */                                                 // | || [O.4] BS_F5     ||
+    /**
+     * Testament affiliation (`OldTestament` or `NewTestament`).
+     */                                                                                                              // | || [O.4] BS_F5     ||
     pub testament: Testament,                                                                                        // | || [O.4] BS_TS     ||
-    /** Literary/covenant division (`Pentateuch`..`Apocalyptic`). */                                                 // | || [O.4] BS_F6     ||
+    /**
+     * Literary/covenant division (`Pentateuch`..`Apocalyptic`).
+     */                                                                                                              // | || [O.4] BS_F6     ||
     pub division: CanonDivision,                                                                                     // | || [O.4] BS_DV     ||
-    /** Exact chapter count inside this canonical book (`1..=150`). */                                               // | || [O.4] BS_F7     ||
+    /**
+     * Exact chapter count inside this canonical book (`1..=150`).
+     */                                                                                                              // | || [O.4] BS_F7     ||
     pub chapters: u16,                                                                                               // | || [O.4] BS_CH     ||
 }                                                                                                                    // | || [O.4] BS_END    ||
-/** Quad-state T4 outcome for Rung-5B `scripture::canon` validation (`+1/0/-1/-2`). */                               // | || [O.4] DOC_CS    ||
+/**
+ * Quad-state T4 outcome for Rung-5B `scripture::canon` validation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: Valid canonical book, chapter, and non-zero verse.
+ * - `Await (0)`: Optional citation omitted cleanly at standby.
+ * - `Rollback (-1)`: Unknown book, chapter out of range, or verse zero.
+ * - `Halt (-2)`: Canon table caliper or self-audit tripwire failed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Monotone T4 ordering (`-2 < -1 < 0 < +1`) for Proof Sheet aggregation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201..0203 | Tryte5 249/251]`: Mapped to `Rollback`.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Mapped to `Halt`.
+ */                                                                                                                  // | || [O.4] DOC_CS    ||
 #[repr(i8)]                                                                                                          // | || [O.4] CS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CS_DRV    ||
 pub enum CanonStatus {                                                                                               // | || [O.4] CS_DEF    ||
-    /** Valid canonical book, chapter, and non-zero verse (`+1:PROCEED`). */                                         // | || [O.4] CS_D1     ||
+    /**
+     * Valid canonical book, chapter, and non-zero verse (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] CS_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Optional citation omitted cleanly at standby (`0:AWAIT`). */                                                 // | || [O.4] CS_D2     ||
+    /**
+     * Optional citation omitted cleanly at standby (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] CS_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Unknown book, chapter out of range, or verse zero (`-1:ROLLBACK`). */                                        // | || [O.4] CS_D3     ||
+    /**
+     * Unknown book, chapter out of range, or verse zero (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] CS_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Canon table caliper or self-audit tripwire failed (`NULL:HALT`). */                                          // | || [O.4] CS_D4     ||
+    /**
+     * Canon table caliper or self-audit tripwire failed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] CS_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] CS_END    ||
-/** Fixed 20-byte `#[repr(C)]` zero-padding Canon Flight Card POD emitted in Block 5 `C.1`. */                       // | || [O.4] DOC_FC    ||
+/**
+ * Fixed 20-byte `#[repr(C)]` zero-padding Canon Flight Card POD emitted in Block 5 `[C.1]`.
+ *
+ * # Fields
+ * - `rev`: Interface revision pin (`CANON_INTERFACE_REV == 5`).
+ * - `baton_mask`: Earned Rung-5B baton bit (`0x02`, else `0`).
+ * - `total_chapters`: Total verified chapter sum (`1,189`).
+ * - `dar_code`: Zero when clean, else DAR subcode (`201..=204`).
+ * - `book_count`, `ot_books`, `nt_books`: Canonical book totals (`66`, `39`, `27`).
+ * - `tryte5_trunk`: Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+ * - `macro_cpi`, `micro_si`: Macro CPI- and Micro -SI rails.
+ * - `reserved0`, `reserved`: Explicit zero padding bytes locking `20`-byte size.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes (`4 + 4 + 2 + 2 + 8 * 1`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `reserved0 == 0` and `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201..0204 | Tryte5 243/249/251]`: Encoded in `dar_code` and `tryte5_trunk`.
+ */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct CanonFlightCard {                                                                                         // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`CANON_INTERFACE_REV == 5`). */                                                      // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`CANON_INTERFACE_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-5B baton bit (`CANON_BATON_BIT = 0x02`, else `0`). */                                            // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-5B baton bit (`CANON_BATON_BIT = 0x02`, else `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Total verified chapter sum (`CANON_TOTAL_CHAPTERS == 1189`). */                                              // | || [O.4] FC_F3     ||
+    /**
+     * Total verified chapter sum (`CANON_TOTAL_CHAPTERS == 1189`).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub total_chapters: u16,                                                                                         // | || [POD] CHAPS     ||
-    /** Zero when clean, else DAR subcode (`201..=204`). */                                                          // | || [O.4] FC_F4     ||
+    /**
+     * Zero when clean, else DAR subcode (`201..=204`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR       ||
-    /** Total verified canonical books (`66`). */                                                                    // | || [O.4] FC_F5     ||
+    /**
+     * Total verified canonical books (`66`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub book_count: u8,                                                                                              // | || [POD] BOOKS     ||
-    /** Old Testament book count (`39`). */                                                                          // | || [O.4] FC_F6     ||
+    /**
+     * Old Testament book count (`39`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub ot_books: u8,                                                                                                // | || [POD] OT        ||
-    /** New Testament book count (`27`). */                                                                          // | || [O.4] FC_F7     ||
+    /**
+     * New Testament book count (`27`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub nt_books: u8,                                                                                                // | || [POD] NT        ||
-    /** Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`). */                                                 // | || [O.4] FC_F8     ||
+    /**
+     * Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_F9     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_F10    ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Explicit zero alignment pad `0` locking exact 20-byte ABI size. */                                           // | || [O.4] FC_F11    ||
+    /**
+     * Explicit zero alignment pad `0` locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F11    ||
     pub reserved0: u8,                                                                                               // | || [POD] PAD0      ||
-    /** Explicit zero alignment pad `1` locking exact 20-byte ABI size. */                                           // | || [O.4] FC_F12    ||
+    /**
+     * Explicit zero alignment pad `1` locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F12    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
-/** Fixed 16-byte `#[repr(C)]` zero-padding Canon Proof Sheet POD synthesized in Block 4 `A.5`. */                   // | || [O.4] DOC_PS    ||
+/**
+ * Fixed 16-byte `#[repr(C)]` zero-padding Canon Proof Sheet POD synthesized in Block 4 `[A.5]`.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero when clean, else DAR subcode (`201..=204`).
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any failure.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201..0204 | Tryte5 243/249/251]`: Encoded in `escalation_code` on fault.
+ */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct CanonProofSheet {                                                                                         // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`201..=204`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`201..=204`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seals verdict (`+1` or `-2`). */                                        // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers and downward seals verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 66-book / 1,189-chapter self-audit verdict (`+1` or `-2`). */                                      // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 66-book / 1,189-chapter self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live citation boundary probe verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live citation boundary probe verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || | ---[ O.4.2: Static 66-Book Protestant Canon Atlas ([MIN/REQ]) ]------------------------------------------------ | || [O.4.2] ATLAS   ||
 // || | - - [ Group O.4.2.a: Complete 39 OT + 27 NT Canonical Book Table (`CANONICAL_BOOKS`) ] - - - - - - - - - - - -  | || [GRP] O.4.2.a   ||
-/** Helper constructor keeping [`CANONICAL_BOOKS`] table declarations compact and readable. */                       // | || [O.4] DOC_MK    ||
+/**
+ * Constructs one static [`CanonicalBookSpec`] row inside [`CANONICAL_BOOKS`].
+ *
+ * # Arguments
+ * - `number`: 1-based canonical book index (`1..=66`).
+ * - `name`: Canonical display title (`"Genesis"`..`"Revelation"`).
+ * - `dir_name`: Track 3 folder name using underscores for spaces.
+ * - `abbrev`: Canonical short abbreviation (`"Gen"`, `"Ps"`, etc.).
+ * - `testament`: [`Testament`] classification (`OldTestament` or `NewTestament`).
+ * - `division`: [`CanonDivision`] literary classification.
+ * - `chapters`: Exact canonical chapter count (`1..=150`).
+ *
+ * # Returns
+ * A copyable [`CanonicalBookSpec`] evaluated at compile time.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Row consistency is checked exhaustively in [`canon_self_audit`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Table drift caught by Block 4 self-audit.
+ */                                                                                                                  // | || [O.4] DOC_MK    ||
 const fn book_spec(                                                                                                  // | || [O.4] MK_0      ||
     number: u8,                                                                                                      // | || [O.4] MK_1      ||
     name: &'static str,                                                                                              // | || [O.4] MK_2      ||
@@ -300,13 +578,36 @@ const fn book_spec(                                                             
 ) -> CanonicalBookSpec {                                                                                             // | || [O.4] MK_8      ||
     CanonicalBookSpec { number, name, dir_name, abbrev, testament, division, chapters }                              // | || [O.4] MK_9      ||
 }                                                                                                                    // | || [O.4] MK_E      ||
+/**
+ * Private shorthand alias for [`Testament::OldTestament`] inside [`CANONICAL_BOOKS`].
+ *
+ * # Value & Invariants
+ * Equals `Testament::OldTestament`; keeps table rows within Option A active-code bounds.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Used strictly to populate static OT rows (`39`).
+ */                                                                                                                  // | || [O.4] DOC_OT    ||
 const OT: Testament = Testament::OldTestament;                                                                       // | || [O.4] SH_OT     ||
+/**
+ * Private shorthand alias for [`Testament::NewTestament`] inside [`CANONICAL_BOOKS`].
+ *
+ * # Value & Invariants
+ * Equals `Testament::NewTestament`; keeps table rows within Option A active-code bounds.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Used strictly to populate static NT rows (`27`).
+ */                                                                                                                  // | || [O.4] DOC_NT    ||
 const NT: Testament = Testament::NewTestament;                                                                       // | || [O.4] SH_NT     ||
 /**
  * Complete static 66-book Protestant Canon table (`39` OT = `929` ch; `27` NT = `260` ch).
  *
- * Indexed `0..66` matching canonical book numbers `1..=66` (`Genesis`..`Revelation`). Verified
- * exhaustively at runtime in [`canon_self_audit`] (`1,189` chapters total).
+ * # Value & Invariants
+ * Indexed `0..66` matching canonical book numbers `1..=66` (`Genesis`..`Revelation`). Zero-heap
+ * static slice verified exhaustively at runtime in [`canon_self_audit`] (`1,189` chapters).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201..0203 | Tryte5 249/251]`: Ground truth for book/chapter/verse validation.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`: Any count or ordering mismatch fails self-audit.
  */                                                                                                                  // | || [O.4] DOC_CB    ||
 pub const CANONICAL_BOOKS: [CanonicalBookSpec; 66] = {                                                               // | || [O.4] CB_00     ||
     use CanonDivision::{                                                                                             // | || [O.4] CB_U0     ||
@@ -414,7 +715,21 @@ pub const CANONICAL_BOOKS: [CanonicalBookSpec; 66] = {                          
 // || | ---[ B.1.1: Const Taxonomy Accessors & Ordinal Book Lookup ([MIN/REQ]) ]--------------------------------------- | || [B.1.1] ACC_FNS ||
 // || | - - [ Group B.1.1.a: `Testament`, `CanonDivision` & `canonical_book_by_number` ] - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 impl Testament {                                                                                                     // | || [B.1] IMPL_TS   ||
-    /** Returns the two-letter testament code (`"OT"` or `"NT"`). */                                                 // | || [B.1] DOC_TSC   ||
+    /**
+     * Returns the two-letter testament code (`"OT"` or `"NT"`).
+     *
+     * # Arguments
+     * - `self`: `Testament` variant to format.
+     *
+     * # Returns
+     * - `"OT"` for `OldTestament`, `"NT"` for `NewTestament`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure zero-heap `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Canon self-audit checks OT/NT split.
+     */                                                                                                              // | || [B.1] DOC_TSC   ||
     #[must_use]                                                                                                      // | || [B.1] MU_TSC    ||
     pub const fn as_code(self) -> &'static str {                                                                     // | || [B.1] FN_TSC    ||
         match self {                                                                                                 // | || [B.1] TSC_M     ||
@@ -424,7 +739,21 @@ impl Testament {                                                                
     }                                                                                                                // | || [B.1] FN_TSCE   ||
 }                                                                                                                    // | || [B.1] IMPL_TSE  ||
 impl CanonDivision {                                                                                                 // | || [B.1] IMPL_DV   ||
-    /** Returns the human-readable canonical division label (`"Pentateuch"`..`"Apocalyptic"`). */                    // | || [B.1] DOC_DVL   ||
+    /**
+     * Returns the human-readable canonical division label (`"Pentateuch"`..`"Apocalyptic"`).
+     *
+     * # Arguments
+     * - `self`: `CanonDivision` variant to label.
+     *
+     * # Returns
+     * - Static ASCII label matching one of the 9 Protestant literary divisions.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure zero-heap `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Verified across all 66 books.
+     */                                                                                                              // | || [B.1] DOC_DVL   ||
     #[must_use]                                                                                                      // | || [B.1] MU_DVL    ||
     pub const fn as_label(self) -> &'static str {                                                                    // | || [B.1] FN_DVL    ||
         match self {                                                                                                 // | || [B.1] DVL_M     ||
@@ -441,7 +770,19 @@ impl CanonDivision {                                                            
     }                                                                                                                // | || [B.1] FN_DVLE   ||
 }                                                                                                                    // | || [B.1] IMPL_DVE  ||
 /**
- * Returns the [`CanonicalBookSpec`] for 1-based canonical book number `1..=66`, else `None`.
+ * Returns the `CanonicalBookSpec` for 1-based canonical book number `1..=66`, else `None`.
+ *
+ * # Arguments
+ * - `number`: 1-based canonical book ordinal (`1` = Genesis, `66` = Revelation).
+ *
+ * # Returns
+ * - `Some(CanonicalBookSpec)` for `1..=66`, or `None` for `0` or `> 66`.
+ *
+ * # Panics & Invariants
+ * - Never panics; guards array index strictly inside `1..=CANON_TOTAL_BOOKS` (`66`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Out-of-canon yields `None`.
  */                                                                                                                  // | || [B.1] DOC_BN    ||
 #[must_use]                                                                                                          // | || [B.1] MU_BN     ||
 pub const fn canonical_book_by_number(number: u8) -> Option<CanonicalBookSpec> {                                     // | || [B.1] FN_BN     ||
@@ -457,7 +798,22 @@ pub const fn canonical_book_by_number(number: u8) -> Option<CanonicalBookSpec> {
 // || | DOC: HOW  - Byte-by-byte ASCII fold treating `'_'` and `' '` equivalently and trimming outer spaces/periods.    | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Zero-Heap Name Matcher & Canonical Book Lookup ([MIN/REQ]) ]--------------------------------------- | || [B.2.1] LKP_FNS ||
 // || | - - [ Group B.2.1.a: `canon_name_eq` & `lookup_canonical_book` ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
-/** Compares two ASCII book tokens case-insensitively (`'_'` == `' '`, trimming trailing `.`). */                    // | || [B.2] DOC_EQ    ||
+/**
+ * Compares two ASCII book tokens case-insensitively (`'_'` == `' '`, trimming trailing `.`).
+ *
+ * # Arguments
+ * - `input`: Caller-supplied book name, folder slug, or abbreviation token.
+ * - `target`: Canonical reference token from `CANONICAL_BOOKS` or the alias table.
+ *
+ * # Returns
+ * - `true` iff both trimmed tokens match byte-for-byte after ASCII lowercase and `_` fold.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap byte loop with early length check.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Drives `lookup_canonical_book`.
+ */                                                                                                                  // | || [B.2] DOC_EQ    ||
 fn canon_name_eq(input: &str, target: &str) -> bool {                                                                // | || [B.2] FN_EQ     ||
     let a = input.trim().trim_end_matches('.').as_bytes();                                                           // | || [B.2] EQ_A      ||
     let b = target.trim().trim_end_matches('.').as_bytes();                                                          // | || [B.2] EQ_B      ||
@@ -478,9 +834,17 @@ fn canon_name_eq(input: &str, target: &str) -> bool {                           
 /**
  * Looks up a canonical Bible book by full name, directory slug, abbreviation, or common alias.
  *
- * Strictly zero-heap: recognizes all 66 canonical names, Track 3 underscore directory names,
- * abbreviations (`"Gen"`, `"Ps"`, `"Prov"`, `"1 Cor"`, `"Rev"`), and standard aliases (`"Psalm"`,
- * `"Song of Songs"`, `"Canticles"`, `"Apocalypse"`, `"Psa"`, `"Pro"`, `"Mat"`, `"Jn"`, `"Rom"`).
+ * # Arguments
+ * - `query`: Book name, Track 3 folder slug (`Song_of_Solomon`), abbreviation, or alias.
+ *
+ * # Returns
+ * - `Some(CanonicalBookSpec)` on match across the 66-book canon, or `None` if unknown.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap scan across `CANONICAL_BOOKS` and 32 static aliases.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unknown book returns `None`.
  */                                                                                                                  // | || [B.2] DOC_LKP   ||
 #[must_use]                                                                                                          // | || [B.2] MU_LKP    ||
 pub fn lookup_canonical_book(query: &str) -> Option<CanonicalBookSpec> {                                             // | || [B.2] FN_LKP    ||
@@ -521,10 +885,26 @@ pub fn lookup_canonical_book(query: &str) -> Option<CanonicalBookSpec> {        
 /**
  * Validates `(book_query, chapter, verse)` against the closed 66-book Protestant Canon.
  *
+ * # Arguments
+ * - `book_query`: Book name, Track 3 directory slug, abbreviation, or standard alias.
+ * - `chapter`: 1-based canonical chapter number checked against `1..=spec.chapters`.
+ * - `verse`: 1-based canonical verse number checked against `verse >= 1`.
+ *
+ * # Returns
+ * - `Ok(CanonicalBookSpec)` when `(book, chapter, verse)` falls within canonical bounds.
+ *
  * # Errors
- * - `DIAG_SEAL_CANON_UNKNOWN_BOOK` (`[E-SEAL-0201]`): unrecognized book name or alias.
- * - `DIAG_SEAL_CANON_BAD_CHAPTER` (`[E-SEAL-0202]`): `chapter == 0` or `chapter > spec.chapters`.
- * - `DIAG_SEAL_CANON_ZERO_VERSE` (`[E-SEAL-0203]`): `verse == 0`.
+ * - `DIAG_SEAL_CANON_UNKNOWN_BOOK` (`[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc]`): bad book.
+ * - `DIAG_SEAL_CANON_BAD_CHAPTER` (`[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds]`): bad chapter.
+ * - `DIAG_SEAL_CANON_ZERO_VERSE` (`[E-SEAL-0203 | Tryte5 249/0xF9 TrapBounds]`): `verse == 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap anti-hallucination guard ahead of Track 3 disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unknown book name/alias.
+ * - `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Chapter zero or exceeds canon.
+ * - `[E-SEAL-0203 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Zero verse index rejected.
  */                                                                                                                  // | || [B.3] DOC_VLD   ||
 pub fn validate_canonical_citation(                                                                                  // | || [B.3] FN_VLD1   ||
     book_query: &str,                                                                                                // | || [B.3] FN_VLD2   ||
@@ -543,7 +923,21 @@ pub fn validate_canonical_citation(                                             
     Ok(spec)                                                                                                       // ==| || [B.3] VLD_OK    ||
 }                                                                                                                    // | || [B.3] FN_VLDE   ||
 /**
- * Evaluates an optional `(book, chapter, verse)` probe into quad-state [`CanonStatus`].
+ * Evaluates an optional `(book, chapter, verse)` probe into quad-state `CanonStatus`.
+ *
+ * # Arguments
+ * - `probe`: Optional citation tuple (`None` yields `Await`, `Some` validates via canon).
+ *
+ * # Returns
+ * - `CanonStatus::Proceed` when valid, `Await` when `None`, `Rollback` when out of canon.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap wrapper over `validate_canonical_citation`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unknown book -> Rollback.
+ * - `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Bad chapter -> Rollback.
+ * - `[E-SEAL-0203 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Zero verse -> Rollback.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_canon_citation_status(probe: Option<(&str, usize, usize)>) -> CanonStatus {                              // | || [B.3] FN_EV     ||
@@ -600,7 +994,21 @@ const _: () = assert!(                                                          
         && (CanonStatus::Rollback as i8) == -1 && (CanonStatus::Halt as i8) == -2                                    // | || [A.1] T4_NEG    ||
         && DIAG_SEAL_CANON_UNKNOWN_BOOK.subcode == 201 && DIAG_SEAL_CANON_HALT.subcode == 204                        // | || [A.1] T4_DIAG   ||
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
-/** Static proof latch certifying Rung-5B canon calipers and downward seals (`true`). */                             // | || [A.1] DOC_SP    ||
+/**
+ * Static proof latch certifying Rung-5B canon calipers and downward seals (`true`).
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `true` iff Rev 5, baton `0x02`, `ERROR_SEALED`/`CRYPTO_SEALED`, 66 books & POD sizes hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn` summarizing the six compile-time calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `canon_self_audit`.
+ */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn canon_static_proof() -> bool {                                                                          // | || [A.1] FN_SP     ||
     CANON_INTERFACE_REV == 5                                                                                         // | || [A.1] SP_1      ||
@@ -623,8 +1031,20 @@ pub const fn canon_static_proof() -> bool {                                     
  * (`1..=66`), testament totals (`39` OT = `929` ch; `27` NT = `260` ch; `1,189` total), alias
  * lookup, and hostile citation rejection (`E-SEAL-0201..0203`).
  *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `Ok(())` when all 66 books, chapter sums, aliases, and hostile citation guards verify.
+ *
  * # Errors
- * Returns `Err("[E-SEAL-0204] ...")` (`Tryte5 243/0xF3 Halt`) if any canon invariant drifts.
+ * - Static `&'static str` tagged `[E-SEAL-0204 | Tryte5 243/0xF3 Halt]` on any canon drift.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap and zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Returned on any canon audit failure.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn canon_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] SELF      ||
     if !canon_static_proof() {                                                                                       // | || [A.2] SA_SP     ||
@@ -678,11 +1098,22 @@ pub fn canon_self_audit() -> Result<(), &'static str> {                         
 // || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
- * Runs the live Signal Triad gate for Rung-5B `scripture::canon` returning [`CanonStatus`].
+ * Runs the live Signal Triad gate for Rung-5B `scripture::canon` returning `CanonStatus`.
+ *
+ * # Arguments
+ * - `probe`: Optional `(book, chapter, verse)` citation tuple to classify after self-audit.
+ *
+ * # Returns
+ * - `Halt` if static calipers or self-audit fail; else `eval_canon_citation_status(probe)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap fail-closed gate ahead of Track 3 store lookups.
  *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `CanonStatus::Halt` (`[E-SEAL-0204 | Tryte5 243/0xF3 Halt]`)
- * - Out-of-canon citation -> `CanonStatus::Rollback` (`[E-SEAL-0201..0203]`)
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unknown book -> Rollback.
+ * - `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Bad chapter -> Rollback.
+ * - `[E-SEAL-0203 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Zero verse -> Rollback.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failure -> Halt.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn canon_triad_gate(probe: Option<(&str, usize, usize)>) -> CanonStatus {                                        // | || [A.3] FN_TG     ||
@@ -704,6 +1135,21 @@ pub fn canon_triad_gate(probe: Option<(&str, usize, usize)>) -> CanonStatus {   
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always Pass: verifies Genesis/Revelation lookups, divisions, aliases & valid citation.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when boundary books, testament codes, aliases, and `John 6:35` validate cleanly.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if canonical book table entries or alias lookups drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Pins core 66-book table accuracy.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_canon_sec1_always_pass() {                                                                               // | || [A.4] SEC1_PASS ||
         let genesis = canonical_book_by_number(1).expect("Genesis");                                                 // | || [A.4] T1_GN     ||
@@ -718,6 +1164,23 @@ mod tests {                                                                     
         assert_eq!(lookup_canonical_book("Apocalypse").map(|b| b.number), Some(66));                                 // | || [A.4] T1_AP     ||
         assert!(validate_canonical_citation("John", 6, 35).is_ok());                                                 // | || [A.4] T1_JN     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail: verifies out-of-range ordinals, unknown books, bad chapters & verse zero.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when every hostile book/chapter/verse probe returns its exact `DIAG_SEAL_CANON_*`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if any invalid citation passes or emits the wrong diag code.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Rejects `"Enoch"`.
+     * - `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Rejects `Psalms 0/151`.
+     * - `[E-SEAL-0203 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Rejects `Jude 1:0`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_canon_sec2_never_fail() {                                                                                // | || [A.4] SEC2_FAIL ||
         assert_eq!(canonical_book_by_number(0), None);                                                               // | || [A.4] T2_B0     ||
@@ -728,6 +1191,21 @@ mod tests {                                                                     
         assert_eq!(validate_canonical_citation("Psalms", 151, 1), Err(DIAG_SEAL_CANON_BAD_CHAPTER));                 // | || [A.4] T2_C151   ||
         assert_eq!(validate_canonical_citation("Jude", 1, 0), Err(DIAG_SEAL_CANON_ZERO_VERSE));                      // | || [A.4] T2_V0     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants: verifies 1,189 total chapters and 66/66 name/dir/abbrev round-trips.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when every book's name, directory slug, and abbreviation resolve back to `*spec`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if chapter total or zero-heap resolver round-trips drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Guards exhaustive 66-book parity.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_canon_sec3_invariants_and_assertions() {                                                                 // | || [A.4] SEC3_INV  ||
         let total: u16 = CANONICAL_BOOKS.iter().map(|b| b.chapters).sum();                                           // | || [A.4] T3_SM     ||
@@ -739,6 +1217,22 @@ mod tests {                                                                     
         }                                                                                                            // | || [A.4] T3_LE     ||
         assert_eq!(eval_canon_citation_status(None), CanonStatus::Await);                                            // | || [A.4] T3_AW     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence: verifies proof sheet synthesis, baton `0x02` commit & Block 5 projectors.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when `Matthew 4:4` commits `0x02`, `Jude 4:1` escalates `202`, and labels match.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if Proof Sheet, Flight Card, Tryte5, or baton contracts drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Escalates `Jude 4:1` (`202`).
+     * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Confirms self-audit and readiness.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_canon_sec4_emergence_readiness() {                                                                       // | || [A.4] SEC4_EMER ||
         let ps_ok = canon_proof_sheet(Some(("Matthew", 4, 4)));                                                      // | || [A.4] T4_PO     ||
@@ -767,12 +1261,22 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Evaluates Block 4 criteria once (`1x`, strictly zero-heap) and synthesizes a 16-byte
- * [`CanonProofSheet`].
+ * Evaluates Block 4 criteria once (`1x`, strictly zero-heap) into a 16-byte `CanonProofSheet`.
  *
- * Interlocks downward on sealed `ERROR_SEALED == 1` and `CRYPTO_SEALED == 1`. Releases
- * `earned_baton != 0` (upper 16 bits carrying `CANON_BATON_BIT = 0x02`) whenever `validity > 0`
- * and `t4_verdict >= 0`; withholds `0` with exact `escalation_code` (`201..=204`).
+ * # Arguments
+ * - `probe`: Optional `(book, chapter, verse)` citation evaluated in Sec 3 (`None` -> `Await`).
+ *
+ * # Returns
+ * - 16-byte `CanonProofSheet` carrying `earned_baton` (`0x02 << 16 | ...`) or `0` on failure.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap and interlocks on `ERROR_SEALED` and `CRYPTO_SEALED`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `201` bad book.
+ * - `[E-SEAL-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Escalates `202` bad chapter.
+ * - `[E-SEAL-0203 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Escalates `203` zero verse.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `204` on self-audit halt.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn canon_proof_sheet(probe: Option<(&str, usize, usize)>) -> CanonProofSheet {                                   // | || [A.5] FN_PS     ||
@@ -872,7 +1376,24 @@ pub fn canon_proof_sheet(probe: Option<(&str, usize, usize)>) -> CanonProofSheet
 // || | ---[ C.1.1: Live Zero-Heap Canon Flight Card & Readiness Handshake ([MIN/REQ]) ]------------------------------- | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich Preflight Card & Non-Panicking Status Port ] - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
- * Populates a 20-byte stack [`CanonFlightCard`] from Block 4 `A.5` [`canon_proof_sheet`] (`1x`).
+ * Populates a 20-byte zero-heap [`CanonFlightCard`] from Block 4 [`canon_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * - `probe`: Optional `(book, chapter, verse)` citation tuple verified alongside the 66-book atlas.
+ *
+ * # Returns
+ * A 20-byte [`CanonFlightCard`] carrying revision, baton bit `0x02`, `1,189` chapters, `66` books,
+ * DAR escalation subcode, and Tryte5 sentinel trunk byte (`243..=255`).
+ *
+ * # Panics & Invariants
+ * Zero heap allocation and never panics; invokes [`canon_proof_sheet`] exactly once.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: 66-book atlas and probe valid.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby `None` probe held calmly.
+ * - `[E-SEAL-0201 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Unknown book name.
+ * - `[E-SEAL-0202..0203 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Chapter/verse bounds fault.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Canon self-audit or caliper failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn canon_flight_card(probe: Option<(&str, usize, usize)>) -> CanonFlightCard {                                   // | || [C.1] FN_FC     ||
@@ -906,12 +1427,42 @@ pub fn canon_flight_card(probe: Option<(&str, usize, usize)>) -> CanonFlightCard
         reserved: 0,                                                                                                 // | || [C.1] FC_PD     ||
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
-/** Returns `true` when `scripture::canon` earns a non-zero baton via [`canon_proof_sheet`]. */                      // | || [C.1] DOC_RDY   ||
+/**
+ * Returns `true` when `scripture::canon` earns a non-zero baton via [`canon_proof_sheet`].
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if `canon_proof_sheet(None).earned_baton != 0`; `false` on canon self-audit halt.
+ *
+ * # Panics & Invariants
+ * Zero heap allocation and never panics; verifies all 66 books and 1,189 chapters in memory.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5B canon atlas stands ready.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
+ */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_canon_ready() -> bool {                                                                                    // | || [C.1] FN_RDY    ||
     canon_proof_sheet(None).earned_baton != 0                                                                        // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
-/** Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-5B telemetry cards. */                                 // | || [C.1] DOC_STS   ||
+/**
+ * Returns a lightweight static readiness string (`"READY"` or `"UNAVAILABLE"`) for Rung-5B.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_canon_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Zero heap allocation and never panics; delegates directly to [`is_canon_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
+ */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn canon_status() -> &'static str {                                                                              // | || [C.1] FN_STS    ||
     if is_canon_ready() { "READY" } else { "UNAVAILABLE" }                                                           // | || [C.1] STS_B     ||
@@ -928,7 +1479,24 @@ pub fn canon_status() -> &'static str {                                         
 // || | - rollback : -1:ROLLBACK  ( Unknown book, bad chapter, or verse 0 caught with E-SEAL-0201..0203 )               | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Corrupted canon sum or caliper halt E-SEAL-0204 locks canon closed )                | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
-/** Projects a [`CanonFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label. */                   // | || [C.2] DOC_PRL   ||
+/**
+ * Projects a [`CanonFlightCard`] onto its CPI-SI Double-Rail `Macro CPI- : Micro -SI` label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CanonFlightCard`] produced by [`canon_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; fails closed to `"TRIP:HALT"` when `macro_cpi <= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0201..0203 | Tryte5 251/249 | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
+ */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_canon_rail_label(card: &CanonFlightCard) -> &'static str {                                      // | || [C.2] FN_PRL    ||
     if card.macro_cpi <= 0 || card.micro_si <= (CanonStatus::Halt as i8) {                                           // | || [C.2] PRL_H     ||
@@ -941,7 +1509,22 @@ pub const fn project_canon_rail_label(card: &CanonFlightCard) -> &'static str { 
         "CLEAR:PROCEED"                                                                                            // ==| || [C.2] PRL_PR    ||
     }                                                                                                                // | || [C.2] PRL_END   ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
-/** Projects a [`CanonFlightCard`] onto its in-band Tryte5 sentinel byte (`243..=255`). */                           // | || [C.2] DOC_PT5   ||
+/**
+ * Projects a [`CanonFlightCard`] onto its in-band Track 0 Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CanonFlightCard`] produced by [`canon_flight_card`].
+ *
+ * # Returns
+ * In-band Tryte5 sentinel byte (`243..=255`), defaulting to `243` on halt or `255` if out of band.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and guarantees the returned byte lies inside `243..=255`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Forced when `card.macro_cpi <= 0`.
+ * - `[I-SEAL-0000 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: Guard for out-of-band trunk.
+ */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_canon_tryte5(card: &CanonFlightCard) -> u8 {                                                    // | || [C.2] FN_PT5    ||
     if card.macro_cpi <= 0 {                                                                                         // | || [C.2] PT5_H     ||
@@ -959,9 +1542,27 @@ pub const fn project_canon_tryte5(card: &CanonFlightCard) -> u8 {               
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::canon` matching Block 1 `@id`. */                        // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::canon` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.canon"` and verified non-empty inside
+ * [`can_commit_canon`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5B commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const CANON_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.canon";                             // | || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Block 1..5 closure for Rung-5B `canon` (`1`). */                      // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Block 1..5 closure for Rung-5B `canon` (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once the 66-book / 1,189-chapter atlas and closing ports verify cleanly; checked at
+ * compile time by `cube`, `store`, `ledger_toml`, `ledger`, `study`, and `scripture/mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CANON_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -971,7 +1572,23 @@ pub const CANON_SEALED: u32 = 1;                                                
 // || | DOC: HOW  - `can_commit_canon` checks 20B POD pins; `commit_canon_baton` returns `Ok(0x02)`.                    | || [C.4] DOC_HOW   ||
 // || | ---[ C.4.1: Commit Law Predicate & Rung-5B Baton Release Gate ([STD]) ]---------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & `0x02` Baton Emitter ] - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
-/** Pure `const` Commit Law predicate verifying whether `card` may release Rung-5B baton `0x02`. */                  // | || [C.4] DOC_CAN   ||
+/**
+ * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5B baton `0x02`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CanonFlightCard`] evaluated by [`canon_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, static calipers hold, `book_count == 66`, `total_chapters == 1,189`, padding
+ * is zero, `dar_code == 0`, and `micro_si >= 0:AWAIT`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; fails closed on any non-zero padding or DAR fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `true` for clear cards.
+ * - `[E-SEAL-0201..0204 | Tryte5 251/249/243 | -1/NULL]`: Returns `false` on fault cards.
+ */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_canon(card: &CanonFlightCard) -> bool {                                                      // | || [C.4] FN_CAN    ||
     CANON_SEALED == 1                                                                                                // | || [C.4] CAN_SLD   ||
@@ -990,8 +1607,23 @@ pub const fn can_commit_canon(card: &CanonFlightCard) -> bool {                 
 /**
  * Atomically verifies [`can_commit_canon`] and releases Rung-5B baton (`0x02`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CanonFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(CANON_BATON_BIT)` (`0x02`) when [`can_commit_canon`] holds.
+ *
  * # Errors
- * Returns `Err(CanonStatus::Halt)` (`0204`) or `Err(CanonStatus::Rollback)` (`0201..0203`).
+ * - `Err(CanonStatus::Halt)`: Returned when `macro_cpi <= 0` or `micro_si <= Halt` (`0204`).
+ * - `Err(CanonStatus::Rollback)`: Returned on recoverable citation faults (`0201..0203`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x02` when `can_commit_canon(card)` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Commits `Ok(0x02)`.
+ * - `[E-SEAL-0201..0203 | Tryte5 251/249 | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_canon_baton(card: &CanonFlightCard) -> Result<u32, CanonStatus> {                                // | || [C.4] FN_CMT    ||
     if !can_commit_canon(card) {                                                                                     // | || [C.4] CMT_CHK   ||

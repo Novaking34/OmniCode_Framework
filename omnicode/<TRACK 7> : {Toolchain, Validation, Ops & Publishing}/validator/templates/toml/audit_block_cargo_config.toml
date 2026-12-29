@@ -59,10 +59,10 @@
 # || | - NULL:TRIPWIRE      : active table injection in Block 4 or corrupt ALGO-02 seal locks gate -> Operator          | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR_MAP Fault-Localization Coordinate Registry ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
 # || | - - [ Group A.4.3.a: O(1) Repair Coordinate Rows ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
-# || | - check_verify       : sec=A.1 | target=[RESERVED] gates | res=R20 | restore=clear active TOML in Block 4        | || [A.4.3] DAR_VFY ||
-# || | - check_validate     : sec=A.2 | target=.cargo/config.toml | res=R10 | restore=strip raw tables / colon paths    | || [A.4.3] DAR_VAL ||
-# || | - check_assertions   : sec=A.3 | target=.cargo/config.{toml,slate} | res=R15 | restore=cargo+omnicheck parity    | || [A.4.3] DAR_ASR ||
-# || | - check_emergence    : sec=A.4 | target=Track crates | res=R5 | restore=sync aliases | halt=NULL                 | || [A.4.3] DAR_EMR ||
+# || | - check_verify       : [E-LANG-0401] sec=A.1 | [RESERVED] gates | R20 | clear active TOML in Block 4             | || [A.4.3] DAR_VFY ||
+# || | - check_validate     : [E-LANG-0402] sec=A.2 | .cargo/config.toml | R10 | strip raw tables / colon paths         | || [A.4.3] DAR_VAL ||
+# || | - check_assertions   : [E-LANG-0403] sec=A.3 | .cargo/config.{toml,slate} | R15 | cargo+omnicheck class parity   | || [A.4.3] DAR_ASR ||
+# || | - check_emergence    : [E-LANG-0404] sec=A.4 | Track crates | R5 | sync aliases / self-audit | halt=NULL         | || [A.4.3] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]------------------------------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Summarizes A.1..A.4 comment-only signals, Valid vs Sound verdict & Block 5 `[term]` readiness.       | || [A.5] DOC_WHAT  ||

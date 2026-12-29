@@ -94,7 +94,12 @@ omni_template_execute(                                                          
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 // || | ---[ C.1.2: External Paired Translation-Unit Prototypes ([OPT/EXT: paired_tu]) ]------------------------------- | || [C.1.2] TU_EXEC ||
 // || | - - [ Group C.1.2.a: Optional Paired .c Unit Execution Declarations ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.2.a   ||
-/** @brief Return true when paired .c TU self-audit and edge probe return PROCEED. @return Ready. */                 // | || [C.1.2] DOC_URD ||
+/**
+ * @brief Return true when paired `.c` TU self-audit and edge probe return `PROCEED`.
+ * @return `true` iff the paired `.c` unit passes Block 4 preflight cleanly; `false` otherwise.
+ * @note Invariant: Non-allocating, non-panicking `OMNI_NOEXCEPT` readiness declaration.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` triggers `false` on TU preflight fault.
+ */                                                                                                                  // | || [C.1.2] DOC_URD ||
 OMNI_NODISCARD bool omni_template_unit_is_ready(void) OMNI_NOEXCEPT;                                                 // | || [C.1.2] FN_URD  ||
 /**
  * @brief Execute audited paired .c batch clamping through TU triad gate into caller sink.
@@ -174,9 +179,17 @@ omni_template_project_tryte5(const omnicode_template_flight_card_t *card) OMNI_N
 // || | ---[ C.3.1: Closing Proof Card & Canonical Header Identity Seal Macros ([MIN/REQ]) ]--------------------------- | || [C.3.1] CARD_HD ||
 // || | - - [ Group C.3.1.a: Proof Binding & Compile-Time Seal Macros ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 // || | PROOF_CARD: BODY_REF=B.1..B.3 | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND) | T4_STATE=+1:PROCEED                 | || [C.3.1] PROOF   ||
-/** @brief Canonical stable module identifier string sealing this Track N polyglot header. */                        // | || [C.3.1] DOC_ID  ||
+/**
+ * @brief Canonical stable module identifier string sealing this Track N polyglot header.
+ * @note Value: Exact ASCII mirror of Block 1 `@id`; locked once across all C/C++ dialects.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` if empty or out of sync with Block 1.
+ */                                                                                                                  // | || [C.3.1] DOC_ID  ||
 #define OMNI_TEMPLATE_HEADER_ID "omnicode.trackN.layer.module.h"                                                     // | || [C.3.1] HDR_ID  ||
-/** @brief Compile-time marker confirming all 5 Blocks of this header reached Block 5 closure. */                    // | || [C.3.1] DOC_SL  ||
+/**
+ * @brief Compile-time marker confirming all 5 Blocks of this header reached Block 5 closure (`1`).
+ * @note Value: Fixed at `1`; verified by `C.4` Commit Law before downstream baton handoff.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` blocks promotion whenever unset.
+ */                                                                                                                  // | || [C.3.1] DOC_SL  ||
 #define OMNI_TEMPLATE_SEALED 1                                                                                     // ==| || [C.3.1] SEALED  ||
 // || | ---[ C.3.2: Polyglot Extern-C & Assembler Firewall Closure (Opened in O.2) ([MIN/REQ]) ]----------------------- | || [C.3.2] CPP_ASM ||
 // || | - - [ Group C.3.2.a: Balanced Extern-C & Assembler Guard Pop ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.2.a   ||

@@ -149,7 +149,15 @@ use omnicheck::auditors::framework::metadata::MetadataFileKind;                 
 use omnicheck::auditors::framework::{                                                                                // | || [O.2] USE_F0    ||
     FRAMEWORK_BATON_BIT, FRAMEWORK_FULL_MASK, detect_framework_file_kind,                                            // | || [O.2] USE_F1    ||
     evaluate_framework_content_with_rules, framework_proof_sheet,                                                    // | || [O.2] USE_F2    ||
-};                                                                                                                 // ==| || [O.2] USE_FE    ||
+};                                                                                                                   // | || [O.2] USE_FE    ||
+use omnicheck::auditors::languages::omnicode::tablet::audit_tablet_content_with_rules;                               // | || [O.2] USE_LT    ||
+use omnicheck::auditors::languages::traditional::c::audit_c_content_with_rules;                                      // | || [O.2] USE_LC    ||
+use omnicheck::auditors::languages::{                                                                                // | || [O.2] USE_L0    ||
+    LANGUAGES_WING_MASK, languages_hub_proof_sheet,                                                                  // | || [O.2] USE_L1    ||
+};                                                                                                                   // | || [O.2] USE_LE    ||
+use omnicheck::error::{                                                                                              // | || [O.2] USE_LD0   ||
+    DIAG_LANG_C_FORBIDDEN_CONSTRUCT, DIAG_OMNI_TABLET_WALL_OR_BLANK,                                                 // | || [O.2] USE_LD1   ||
+};                                                                                                                 // ==| || [O.2] USE_LDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Fixture Pins, Screen Count & Codes | Z=0 PINS ]----------------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x04`, 6 active Stage-1 screen domains & `DIAG_TEST_FIXTURE_*` codes.           | || [O.3] DOC_WHAT  ||
@@ -161,8 +169,13 @@ use omnicheck::auditors::framework::{                                           
 pub const FIXTURES_REV: u32 = 5;                                                                                   // ==| || [PIN] REV=5     ||
 /** Earned child baton bit for `tests::common::fixtures` (`0x04`). */                                                // | || [O.3] DOC_BTN   ||
 pub const FIXTURES_BATON_BIT: u32 = 0x04;                                                                          // ==| || [PIN] BATON=04  ||
-/** Count of Rung `1..6` Stage-1 baseline screens provided (`6`: error..framework). */                               // | || [O.3] DOC_CNT   ||
-pub const STAGE1_SCREEN_DOMAINS: u32 = 6;                                                                          // ==| || [PIN] SCR=6     ||
+/**
+ * Count of Rung `1..7` Stage-1 baseline screens provided (`7`: error..languages).
+ *
+ * # Value & Invariants
+ * Fixed at `7`; verified statically in Block 4 `A.1` and iterated in `eval_fixtures_status()`.
+ */                                                                                                                  // | || [O.3] DOC_CNT   ||
+pub const STAGE1_SCREEN_DOMAINS: u32 = 7;                                                                          // ==| || [PIN] SCR=7     ||
 /** Diagnostic code `[E-AUDT-0031 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]` for write fault. */                      // | || [O.3] DOC_D1    ||
 pub const DIAG_TEST_FIXTURE_WRITE: OmniDiagCode =                                                                    // | || [O.3] D1_DEF    ||
     OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Audit, 31, Tryte5Trunk::TrapBus);                         // | || [PIN] E_0031    ||
@@ -935,23 +948,175 @@ pub fn screen_stage3_framework_baseline() -> CleanWaterFilterReceipt {          
         s4,                                                                                                          // | || [B.2] S3F_R8    ||
     )                                                                                                                // | || [B.2] S3F_RE    ||
 }                                                                                                                    // | || [B.2] FN_S3FE   ||
+/**
+ * Runs the Stage-1 Clean Water Filter baseline screen for Rung 7 (`auditors::languages`).
+ *
+ * # Returns
+ * Fixed 16-byte Stage-1 [`CleanWaterFilterReceipt`] (`domain_mask = 0x0003`, `80` coded links,
+ * `earned_baton = LANGUAGES_WING_MASK == 0x0300`) gating Tier-2 unit language isolation.
+ *
+ * # Panics & Invariants
+ * Pure in-memory probe with zero disk mutation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-OMNI-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Withholds `0x0300` if hub proof drifts.
+ */                                                                                                                  // | || [B.2] DOC_S1L   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S1L    ||
+pub fn screen_stage1_languages_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_S1L    ||
+    let ok_ps = languages_hub_proof_sheet(LANGUAGES_WING_MASK);                                                      // | || [B.2] S1L_OK    ||
+    let bad_ps = languages_hub_proof_sheet(0);                                                                       // | || [B.2] S1L_BD    ||
+    let s1 = if ok_ps.validity == 1 && ok_ps.t4_verdict == 1 && ok_ps.earned_baton != 0 {                            // | || [B.2] S1L_S1A   ||
+        1                                                                                                            // | || [B.2] S1L_S1B   ||
+    } else {                                                                                                         // | || [B.2] S1L_S1C   ||
+        -1                                                                                                           // | || [B.2] S1L_S1D   ||
+    };                                                                                                               // | || [B.2] S1L_S1    ||
+    let s2 = if bad_ps.earned_baton == 0 && bad_ps.t4_verdict == -2 { 1 } else { -1 };                               // | || [B.2] S1L_S2    ||
+    let s3 = if DIAG_LANG_C_FORBIDDEN_CONSTRUCT.is_valid()                                                           // | || [B.2] S1L_S3A   ||
+        && DIAG_OMNI_TABLET_WALL_OR_BLANK.is_valid()                                                                 // | || [B.2] S1L_S3A2  ||
+    {                                                                                                                // | || [B.2] S1L_S3A3  ||
+        1                                                                                                            // | || [B.2] S1L_S3B   ||
+    } else {                                                                                                         // | || [B.2] S1L_S3C   ||
+        -1                                                                                                           // | || [B.2] S1L_S3D   ||
+    };                                                                                                               // | || [B.2] S1L_S3    ||
+    let s4 = if ok_ps.criteria_mask == 0x000F { 1 } else { -1 };                                                     // | || [B.2] S1L_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S1L_R0    ||
+        FILTER_TIER_FUNCTIONAL,                                                                                      // | || [B.2] S1L_R1    ||
+        0x0003,                                                                                                      // | || [B.2] S1L_R2    ||
+        80,                                                                                                          // | || [B.2] S1L_R3    ||
+        LANGUAGES_WING_MASK,                                                                                         // | || [B.2] S1L_R4    ||
+        s1,                                                                                                          // | || [B.2] S1L_R5    ||
+        s2,                                                                                                          // | || [B.2] S1L_R6    ||
+        s3,                                                                                                          // | || [B.2] S1L_R7    ||
+        s4,                                                                                                          // | || [B.2] S1L_R8    ||
+    )                                                                                                                // | || [B.2] S1L_RE    ||
+}                                                                                                                    // | || [B.2] FN_S1LE   ||
+/**
+ * Runs the Stage-2 Clean Water Filter baseline screen for Rung 7 (`auditors::languages`).
+ *
+ * # Returns
+ * Fixed 16-byte Stage-2 [`CleanWaterFilterReceipt`] (`domain_mask = 0x0003`, `17` links,
+ * `earned_baton = LANGUAGES_WING_MASK == 0x0300`) gating Tier-3 integrated language pipelines.
+ *
+ * # Panics & Invariants
+ * Gates strictly on `screen_stage1_languages_baseline()` advancing to `FILTER_TIER_UNIT`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-0102]` / `[E-OMNI-0401]`: Probes live C and `.tablet` isolation paths cleanly.
+ */                                                                                                                  // | || [B.2] DOC_S2L   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S2L    ||
+pub fn screen_stage2_languages_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_S2L    ||
+    let prev = screen_stage1_languages_baseline();                                                                   // | || [B.2] S2L_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_UNIT) { 1 } else { -1 };                                 // | || [B.2] S2L_S1    ||
+    let rules = RuleSet::builtin_rev5();                                                                             // | || [B.2] S2L_RL    ||
+    let mut rc = CheckReport::default();                                                                             // | || [B.2] S2L_RC    ||
+    let bad_c = concat!(                                                                                             // | || [B.2] S2L_BC0   ||
+        "/* BLOCK 1:\nBLOCK 2:\nBLOCK 3:\n*/\nvoid* p = malloc(8);\n",                                               // | || [B.2] S2L_BC1   ||
+        "/* BLOCK 4:\nBLOCK 5: */\n",                                                                                // | || [B.2] S2L_BC2   ||
+    );                                                                                                               // | || [B.2] S2L_BC    ||
+    audit_c_content_with_rules(                                                                                      // | || [B.2] S2L_AC    ||
+        Path::new("include/bedrock/s2_bad.h"), bad_c.as_bytes(), &rules, &mut rc,                                    // | || [B.2] S2L_AC2   ||
+    );                                                                                                               // | || [B.2] S2L_AC3   ||
+    let s2 = if rc.has_diag_code(DIAG_LANG_C_FORBIDDEN_CONSTRUCT) { 1 } else { -1 };                                 // | || [B.2] S2L_S2    ||
+    let mut rt = CheckReport::default();                                                                             // | || [B.2] S2L_RT    ||
+    audit_tablet_content_with_rules(Path::new("s2_bad.tablet"), b"broken\n", &rules, &mut rt);                       // | || [B.2] S2L_AT    ||
+    let s3 = if rt.has_diag_code(DIAG_OMNI_TABLET_WALL_OR_BLANK) { 1 } else { -1 };                                  // | || [B.2] S2L_S3    ||
+    let s4 = if prev.earned_baton == LANGUAGES_WING_MASK { 1 } else { -1 };                                          // | || [B.2] S2L_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S2L_R0    ||
+        FILTER_TIER_UNIT,                                                                                            // | || [B.2] S2L_R1    ||
+        0x0003,                                                                                                      // | || [B.2] S2L_R2    ||
+        17,                                                                                                          // | || [B.2] S2L_R3    ||
+        LANGUAGES_WING_MASK,                                                                                         // | || [B.2] S2L_R4    ||
+        s1,                                                                                                          // | || [B.2] S2L_R5    ||
+        s2,                                                                                                          // | || [B.2] S2L_R6    ||
+        s3,                                                                                                          // | || [B.2] S2L_R7    ||
+        s4,                                                                                                          // | || [B.2] S2L_R8    ||
+    )                                                                                                                // | || [B.2] S2L_RE    ||
+}                                                                                                                    // | || [B.2] FN_S2LE   ||
+/**
+ * Runs the Stage-3 Clean Water Filter baseline screen for Rung 7 (`languages -> DAR log`).
+ *
+ * # Returns
+ * Fixed 16-byte Stage-3 [`CleanWaterFilterReceipt`] (`domain_mask = 0x0003`, `16` links,
+ * `earned_baton = LANGUAGES_WING_MASK == 0x0300`) gating Tier-4 system language checks.
+ *
+ * # Panics & Invariants
+ * Chains both `DIAG_LANG_C_FORBIDDEN_CONSTRUCT` and `DIAG_OMNI_TABLET_WALL_OR_BLANK` DAR
+ * tickets through `StructuredLogRecord::from_dar_ticket`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-0102]` & `[E-OMNI-0401]`: Formatted with `[DAR ` hints across both language wings.
+ */                                                                                                                  // | || [B.2] DOC_S3L   ||
+#[must_use]                                                                                                          // | || [B.2] MU_S3L    ||
+pub fn screen_stage3_languages_baseline() -> CleanWaterFilterReceipt {                                               // | || [B.2] FN_S3L    ||
+    let prev = screen_stage2_languages_baseline();                                                                   // | || [B.2] S3L_PR    ||
+    let s1 = if can_advance_filter_stage(&prev, FILTER_TIER_INTEGRATED) { 1 } else { -1 };                           // | || [B.2] S3L_S1    ||
+    let rules = RuleSet::builtin_rev5();                                                                             // | || [B.2] S3L_RL    ||
+    let mut rc = CheckReport::default();                                                                             // | || [B.2] S3L_RC    ||
+    let bad_c = concat!(                                                                                             // | || [B.2] S3L_BC0   ||
+        "/* BLOCK 1:\nBLOCK 2:\nBLOCK 3:\n*/\nvoid* p = malloc(8);\n",                                               // | || [B.2] S3L_BC1   ||
+        "/* BLOCK 4:\nBLOCK 5: */\n",                                                                                // | || [B.2] S3L_BC2   ||
+    );                                                                                                               // | || [B.2] S3L_BC    ||
+    audit_c_content_with_rules(                                                                                      // | || [B.2] S3L_AC    ||
+        Path::new("include/bedrock/s3_bad.h"), bad_c.as_bytes(), &rules, &mut rc,                                    // | || [B.2] S3L_AC2   ||
+    );                                                                                                               // | || [B.2] S3L_AC3   ||
+    let c_dar = if rc.has_diag_code(DIAG_LANG_C_FORBIDDEN_CONSTRUCT) {                                               // | || [B.2] S3L_CD0   ||
+        let tk = omnicheck::error::DarRepairTicket::for_framework_room(                                              // | || [B.2] S3L_CD1   ||
+            DIAG_LANG_C_FORBIDDEN_CONSTRUCT, 3, "B.1", Some(1), Some(0),                                             // | || [B.2] S3L_CD2   ||
+            omnicheck::error::DarRepairTier::Tier2Semantic, "zero heap",                                             // | || [B.2] S3L_CD3   ||
+        );                                                                                                           // | || [B.2] S3L_CD3B  ||
+        let r = StructuredLogRecord::from_dar_ticket(DiagLevel::Error, "s3_bad.h", "c", tk);                         // | || [B.2] S3L_CD3E  ||
+        r.format_ascii_with_hint().contains("[DAR ")                                                                 // | || [B.2] S3L_CD4   ||
+    } else {                                                                                                         // | || [B.2] S3L_CD5   ||
+        false                                                                                                        // | || [B.2] S3L_CD6   ||
+    };                                                                                                               // | || [B.2] S3L_CDE   ||
+    let mut rt = CheckReport::default();                                                                             // | || [B.2] S3L_RT    ||
+    audit_tablet_content_with_rules(Path::new("s3_bad.tablet"), b"broken\n", &rules, &mut rt);                       // | || [B.2] S3L_AT    ||
+    let t_dar = if rt.has_diag_code(DIAG_OMNI_TABLET_WALL_OR_BLANK) {                                                // | || [B.2] S3L_TD0   ||
+        let tk = omnicheck::error::DarRepairTicket::for_framework_room(                                              // | || [B.2] S3L_TD1   ||
+            DIAG_OMNI_TABLET_WALL_OR_BLANK, 1, "M.1", Some(1), Some(0),                                              // | || [B.2] S3L_TD2   ||
+            omnicheck::error::DarRepairTier::Tier2Semantic, "143 cols",                                              // | || [B.2] S3L_TD3   ||
+        );                                                                                                           // | || [B.2] S3L_TD3B  ||
+        let r = StructuredLogRecord::from_dar_ticket(DiagLevel::Error, "s3_bad.tablet", "tb", tk);                   // | || [B.2] S3L_TD3E  ||
+        r.format_ascii_with_hint().contains("[DAR ")                                                                 // | || [B.2] S3L_TD4   ||
+    } else {                                                                                                         // | || [B.2] S3L_TD5   ||
+        false                                                                                                        // | || [B.2] S3L_TD6   ||
+    };                                                                                                               // | || [B.2] S3L_TDE   ||
+    let s2 = if c_dar && t_dar { 1 } else { -1 };                                                                    // | || [B.2] S3L_S2    ||
+    let s3 = if rc.verdict() == T4Verdict::Rollback                                                                  // | || [B.2] S3L_S3A   ||
+        && rt.verdict() == T4Verdict::Rollback                                                                       // | || [B.2] S3L_S3B   ||
+    { 1 } else { -1 };                                                                                               // | || [B.2] S3L_S3    ||
+    let s4 = if prev.earned_baton == LANGUAGES_WING_MASK { 1 } else { -1 };                                          // | || [B.2] S3L_S4    ||
+    super::assertions::make_filter_receipt(                                                                          // | || [B.2] S3L_R0    ||
+        FILTER_TIER_INTEGRATED,                                                                                      // | || [B.2] S3L_R1    ||
+        0x0003,                                                                                                      // | || [B.2] S3L_R2    ||
+        16,                                                                                                          // | || [B.2] S3L_R3    ||
+        LANGUAGES_WING_MASK,                                                                                         // | || [B.2] S3L_R4    ||
+        s1,                                                                                                          // | || [B.2] S3L_R5    ||
+        s2,                                                                                                          // | || [B.2] S3L_R6    ||
+        s3,                                                                                                          // | || [B.2] S3L_R7    ||
+        s4,                                                                                                          // | || [B.2] S3L_R8    ||
+    )                                                                                                                // | || [B.2] S3L_RE    ||
+}                                                                                                                    // | || [B.2] FN_S3LE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Deterministic Fixtures Status Evaluator | Z=0 ORACLE ]----------------------------------------+ || [B.3] ORACLE    ||
-// || | DOC: WHAT - Runs all 18 Stage-1..3 screens into `FixturesStatus` and maps faults onto `E-AUDT-0031..0033`.      | || [B.3] DOC_WHAT  ||
+// || | DOC: WHAT - Runs all 21 Stage-1..3 screens into `FixturesStatus` and maps faults onto `E-AUDT-0031..0033`.      | || [B.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Block 4 self-audit and Block 5 closing probes a non-panicking quad-state readiness verdict.   | || [B.3] DOC_WHY   ||
-// || | DOC: HOW  - Verifies 6/6 Stage-1, Stage-2, and Stage-3 receipts advance cleanly toward `FILTER_TIER_SYSTEM`.    | || [B.3] DOC_HOW   ||
+// || | DOC: HOW  - Verifies 7/7 Stage-1, Stage-2, and Stage-3 receipts advance cleanly toward `FILTER_TIER_SYSTEM`.    | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Stage-1..3 Screen Rollup & DAR Code Mapper ([MIN/REQ]) ]------------------------------------------- | || [B.3.1] ORACLE_F||
 // || | - - [ Group B.3.1.a: Quad-State Screen Evaluation & Diagnostic Selector ] - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 /**
- * Evaluates all eighteen Rung `1..6` Stage-1..3 baseline screens into [`FixturesStatus`].
+ * Evaluates all twenty-one Rung `1..7` Stage-1..3 baseline screens into [`FixturesStatus`].
+ *
+ * # Returns
+ * [`FixturesStatus::Proceed`] when all 7 Stage-3 chains advance cleanly, else degraded status.
  *
  * # Diagnostic & DAR Codes
  * - Pin drift -> `Halt` (`[E-AUDT-0033 | Tryte5 243/0xF3 Halt]`)
- * - All 6 Stage-3 chains failed -> `Rollback` (`[E-AUDT-0032 | Tryte5 251/0xFB TrapParityCrc]`)
+ * - All 7 Stage-3 chains failed -> `Rollback` (`[E-AUDT-0032 | Tryte5 251/0xFB TrapParityCrc]`)
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_fixtures_status() -> FixturesStatus {                                                                    // | || [B.3] FN_EV     ||
-    if FIXTURES_REV != 5 || FIXTURES_BATON_BIT != 0x04 || STAGE1_SCREEN_DOMAINS != 6 {                               // | || [B.3] EV_REV    ||
+    if FIXTURES_REV != 5 || FIXTURES_BATON_BIT != 0x04 || STAGE1_SCREEN_DOMAINS != 7 {                               // | || [B.3] EV_REV    ||
         return FixturesStatus::Halt;                                                                                 // | || [B.3] EV_HALT   ||
     }                                                                                                                // | || [B.3] EV_REVE   ||
     let stage3_screens = [                                                                                           // | || [B.3] EV_S0     ||
@@ -961,6 +1126,7 @@ pub fn eval_fixtures_status() -> FixturesStatus {                               
         screen_stage3_rules_baseline(),                                                                              // | || [B.3] EV_S4     ||
         screen_stage3_scripture_baseline(),                                                                          // | || [B.3] EV_S5     ||
         screen_stage3_framework_baseline(),                                                                          // | || [B.3] EV_S6     ||
+        screen_stage3_languages_baseline(),                                                                          // | || [B.3] EV_S7     ||
     ];                                                                                                               // | || [B.3] EV_SE     ||
     let mut ok_count: u32 = 0;                                                                                       // | || [B.3] EV_C0     ||
     for sc in stage3_screens {                                                                                       // | || [B.3] EV_LP     ||
@@ -1010,7 +1176,7 @@ pub const fn fixtures_diag_for_status(status: FixturesStatus) -> Option<OmniDiag
 // || +---[ A.0: QA INDEX & Fixtures Leaf 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]---------------+ || [A.0] QA_INDEX  ||
 // || | - [class] rust_audit.unit_test : Shared fixtures & Stage-1 screen bench, Triad & Proof Sheet (`unit_tests=0`).  | || [A.0] HOST_CLS  ||
 // || | - [A.1]   [VERIFY]   Always Pass : 5 compile-time const assertions pinning Rev 5, baton `0x04` & 12B/16B PODs.  | || [A.0] ITEM_1    ||
-// || | - [A.2]   [VALIDATE] Never Fail  : `fixtures_self_audit` checking clean/fault samples & all 5 Stage-1 screens.  | || [A.0] ITEM_2    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `fixtures_self_audit` checking clean/fault samples & all 7 Stage-1..3 runs.  | || [A.0] ITEM_2    ||
 // || | - [A.3]   [TRIAD]    Assertions  : `fixtures_triad_gate` Signal Triad + 4-Signal Quad & `DAR_MAP` pointers.     | || [A.0] ITEM_3    ||
 // || | - [A.4]   [EMERGE]   Shared Gate : `fixtures_emerge_check` (`#[test]` [OMITTED] to avoid 4-binary duplication). | || [A.0] ITEM_4    ||
 // || | - [A.5]   [PROOF]    Proof Sheet : Executable 1x `fixtures_proof_sheet` (16B POD, earned baton `0x04` relay).   | || [A.0] ITEM_5    ||
@@ -1018,13 +1184,13 @@ pub const fn fixtures_diag_for_status(status: FixturesStatus) -> Option<OmniDiag
 // || | T4 Tripwires: +1:PROCEED | 0:AWAIT (partial) | -1:ROLLBACK (E-AUDT-0032) | NULL:HALT (E-AUDT-0033).             | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (5 Compile-Time Fixtures Calipers) | Z=0 CALIBERS ]-------------------+ || [A.1] PINS      ||
-// || | DOC: WHAT - Locks 5 compile-time calipers for Rev 5, baton `0x04`, 5 Stage-1 domains, codes & 12B/16B PODs.     | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 5 compile-time calipers for Rev 5, baton `0x04`, 7 Stage-1 domains, codes & 12B/16B PODs.     | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Prevents Stage-1 screen count or fixture diagnostic subcodes from drifting silently at build time.  | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Evaluated at zero runtime cost by `rustc` across all 4 Cargo integration test binaries.             | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Static Revision, Screen Count, Code & POD Calipers ([MIN/REQ]) ]----------------------------------- | || [A.1.1] ASSERTS ||
 // || | - - [ Group A.1.1.a: Five Compile-Time Fixtures Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
-    FIXTURES_REV == 5 && FIXTURES_BATON_BIT == 0x04 && STAGE1_SCREEN_DOMAINS == 6                                    // | || [A.1] REV_1     ||
+    FIXTURES_REV == 5 && FIXTURES_BATON_BIT == 0x04 && STAGE1_SCREEN_DOMAINS == 7                                    // | || [A.1] REV_1     ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] COD_0     ||
     DIAG_TEST_FIXTURE_WRITE.is_valid()                                                                               // | || [A.1] COD_1     ||
@@ -1097,7 +1263,11 @@ pub fn fixtures_triad_gate() -> FixturesStatus {                                
 // || | ---[ A.4.1: Non-Duplicating Stage-1 Baton Convergence Probe ([STD]) ]------------------------------------------ | || [A.4.1] EMER_FN ||
 // || | - - [ Group A.4.1.a: Rung 1..5 Stage-1 Earned Baton Union Check ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 /**
- * Verifies Rung `1..6` Stage-1..3 baseline screens converge to cumulative baton `0x007E`.
+ * Verifies Rung `1..7` Stage-1..3 baseline screens converge to cumulative baton `0x037E`.
+ *
+ * # Returns
+ * `true` when `FIXTURES_SEALED == 1` and all 7 Stage-1, Stage-2, and Stage-3 baseline receipts
+ * unite cleanly onto `0x037E`.
  */                                                                                                                  // | || [A.4] DOC_EM    ||
 #[must_use]                                                                                                          // | || [A.4] MU_EM     ||
 pub fn fixtures_emerge_check() -> bool {                                                                             // | || [A.4] FN_EM     ||
@@ -1106,22 +1276,25 @@ pub fn fixtures_emerge_check() -> bool {                                        
         | screen_stage1_core_baseline().earned_baton                                                                 // | || [A.4] EM_U2     ||
         | screen_stage1_rules_baseline().earned_baton                                                                // | || [A.4] EM_U3     ||
         | screen_stage1_scripture_baseline().earned_baton                                                            // | || [A.4] EM_U4     ||
-        | screen_stage1_framework_baseline().earned_baton;                                                           // | || [A.4] EM_U5     ||
+        | screen_stage1_framework_baseline().earned_baton                                                            // | || [A.4] EM_U5     ||
+        | screen_stage1_languages_baseline().earned_baton;                                                           // | || [A.4] EM_U6     ||
     let u2 = screen_stage2_error_baseline().earned_baton                                                             // | || [A.4] EM_V0     ||
         | screen_stage2_common_baseline().earned_baton                                                               // | || [A.4] EM_V1     ||
         | screen_stage2_core_baseline().earned_baton                                                                 // | || [A.4] EM_V2     ||
         | screen_stage2_rules_baseline().earned_baton                                                                // | || [A.4] EM_V3     ||
         | screen_stage2_scripture_baseline().earned_baton                                                            // | || [A.4] EM_V4     ||
-        | screen_stage2_framework_baseline().earned_baton;                                                           // | || [A.4] EM_V5     ||
+        | screen_stage2_framework_baseline().earned_baton                                                            // | || [A.4] EM_V5     ||
+        | screen_stage2_languages_baseline().earned_baton;                                                           // | || [A.4] EM_V6     ||
     let u3 = screen_stage3_error_baseline().earned_baton                                                             // | || [A.4] EM_W0     ||
         | screen_stage3_common_baseline().earned_baton                                                               // | || [A.4] EM_W1     ||
         | screen_stage3_core_baseline().earned_baton                                                                 // | || [A.4] EM_W2     ||
         | screen_stage3_rules_baseline().earned_baton                                                                // | || [A.4] EM_W3     ||
         | screen_stage3_scripture_baseline().earned_baton                                                            // | || [A.4] EM_W4     ||
-        | screen_stage3_framework_baseline().earned_baton;                                                           // | || [A.4] EM_W5     ||
+        | screen_stage3_framework_baseline().earned_baton                                                            // | || [A.4] EM_W5     ||
+        | screen_stage3_languages_baseline().earned_baton;                                                           // | || [A.4] EM_W6     ||
     FIXTURES_SEALED == 1                                                                                             // | || [A.4] EM_R0     ||
         && !FIXTURES_MODULE_ID.is_empty()                                                                            // | || [A.4] EM_R1     ||
-        && u1 == 0x007E && u2 == 0x007E && u3 == 0x007E                                                            // ==| || [A.4] EM_RET    ||
+        && u1 == 0x037E && u2 == 0x037E && u3 == 0x037E                                                            // ==| || [A.4] EM_RET    ||
 }                                                                                                                    // | || [A.4] FN_EME    ||
 // || | NOTE (Shared Workbench): `#[test]` is intentionally [OMITTED] in `tests/common/` (`unit_tests=0`).              | || [A.4] OMIT_NOTE ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||

@@ -20,7 +20,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        v0_2_0_uruo_active
 @doc-created:       2026-10-07
-@doc-updated:       2026-12-25
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -127,6 +127,7 @@ even when commercial clouds stumble.
 
 > [!TIP]
 > **OmniCode in Plain English:**
+>
 > * **Nouns (`[ Cell ]`, `[ Vessel ]`, `[ Storehouse ]`)** are bounded physical boxes.
 > * **Verbs (`-->`, `<--`, `v--`, `^--`, `=`)** are directional pipes moving data cleanly.
 > * **Quad-State (`T4`)** replaces brittle crashes with `+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`,
@@ -152,22 +153,23 @@ Versions are **macro state coordinates**, not raw commit counters: Slot 1 (`M`) 
 * `v0.1.2` (`12%`): Standalone engine decoupling & 5-Block validator seed.
 * `v0.1.3` (`13%`): Big House submodules mounted, root 5-Block Rev 5 manifests & FaithNet field kit.
 * **`v0.2.0-dev` (`20%` -- Active):** Clean-room `omnicode/` Wave D (`103/103` Track 0 headers),
-  `8-Floor CMake House` (`117` probes), Track 7 minimal-root `omnicheck` Rungs `0..5` (`0x003F`
-  Option A `+1:STANDARD`, `108/108` living templates, `20` `fmt` profiles, `18` auditors, Mode A/B
-  `scripture/`, 4-stage Clean Water Filter `0x003E`, `566` Mode A / `560` Mode B Rust + `13` Go
-  tests, staged `omniscaffold/`), V2-sealed Makefiles & READMEs, remote sandbox parity (submodules,
-  `asciidoctor >= 2.0.26`, `sqlite3+fts5`, Mode A/B `omnicheck`), and `59`-target bridge.
+  `8-Floor CMake House` (`117` probes), Track 7 minimal-root `omnicheck` Rungs `0..8` + Wings
+  `7A..7C` (`0x07FF` Option A `+1:STANDARD`, `131/131` living templates across `16` families, `24`
+  `fmt` profiles / `108` embedded, `23` auditors, Mode A/B `scripture/`, 4-stage Clean Water Filter
+  `0x07FE`, `1,113` Mode A / `1,107` Mode B Rust + `13` Go `-race` tests with downward-DAG slice
+  batons, staged `omniscaffold/`), V2-sealed Makefiles & READMEs, remote sandbox parity, and
+  `59`-target bridge.
 * `v1.0.0` (`100%`): First full stable revolution complete (`80` ticks ahead -- zero rush).
 <!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
 <!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
 
 ### 1.2 Hard Ecosystem Laws
 
-- [x] **Four-Language Line:** ISO `C99..C23`/`C++20..C23`/ASM, zero-dep `Rust 2024`, zero-dep
+* [x] **Four-Language Line:** ISO `C99..C23`/`C++20..C23`/ASM, zero-dep `Rust 2024`, zero-dep
   `Go 1.26+`, and thin POSIX/Makefile wrappers (zero operational Python).
-- [x] **Every Cog Stays a Cog:** `omnicode/`, `FaithNet/`, and `Tenebris-and-Lux/` each build and
+* [x] **Every Cog Stays a Cog:** `omnicode/`, `FaithNet/`, and `Tenebris-and-Lux/` each build and
   verify independently before meshing as big gears.
-- [x] **External-Domain Apps Stay Outside:** Third-party-domain projects live strictly outside this
+* [x] **External-Domain Apps Stay Outside:** Third-party-domain projects live strictly outside this
   repo to preserve clean framework decoupling.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
@@ -198,7 +200,7 @@ cog inside it stays a cog.**
 flowchart TD
     subgraph HOUSE["OmniCode Big House (v0.2.0-dev - Unified Sovereign Framework)"]
         direction TB
-        CLEAN["omnicode/ Clean Room (Tracks 0..7)<br/>103 Hdrs | 8-Flr CMake | 18 Auditors"]
+        CLEAN["omnicode/ Clean Room (Tracks 0..7)<br/>103 Hdrs | 8-Flr CMake | 23 Auditors"]
         LEGACY["Legacy Root (Tracks 0..5 v0.1.3)<br/>Rust VM | DAR | Graduating to omnicode/"]
         FN["FaithNet/ Submodule (FNP/1)<br/>0-Dep Go 1.26 | 512B Sectors | Tryte5 | AP"]
         TL["Tenebris-and-Lux/ Submodule<br/>Cornerstone C23/C11 Engine | RPG Cartridge"]
@@ -214,7 +216,7 @@ flowchart TD
 
 | Surface / Machine | Primary Stack | Verified State & Role |
 | :--- | :--- | :--- |
-| [omnicode/][clean-md] | C/ASM, Rust, Go | Active Trunk: T0 (103 hdrs), T3, T7 (108 tpls) |
+| [omnicode/][clean-md] | C/ASM, Rust, Go | Active Trunk: T0 (103 hdrs), T3, T7 (131 tpls) |
 | Legacy Root (`T0..5`) | Rust, ASM, C | `v0.1.3` VM, lexicon & DAR graduating cleanly |
 | [FaithNet/][fn-readme] | Go 1.26 (`0` deps) | Offline-first `FNP/1` (`512B`), `Tryte5` & AP |
 | [Tenebris][tl-readme] | ISO `C23/C11`, Rust | Cornerstone engine & flagship RPG cartridge |
@@ -298,18 +300,20 @@ empirical floor preventing drift.
 
 ### Active `v0.2.0-dev` Alignment Board
 
-- [x] Mount `FaithNet/` & `Tenebris-and-Lux/` submodules with standalone Zero-Brick & C23/C11 gates
-- [x] Establish clean-room `omnicode/` trunk (`Track 0` Wave D `103/103` headers, `88` Stage-5
+* [x] Mount `FaithNet/` & `Tenebris-and-Lux/` submodules with standalone Zero-Brick & C23/C11 gates
+* [x] Establish clean-room `omnicode/` trunk (`Track 0` Wave D `103/103` headers, `88` Stage-5
   schema files, `117` CTest probes, `8-Floor CMake House`)
-- [x] Graduate minimal-root zero-dep Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders,
-  Rungs `0..5` `0x003F` at Option A `+1:STANDARD`, `error/` DAR tickets, Mode A/B `scripture/`,
-  4-stage Clean Water Filter `0x003E`, `18` auditors, `14` rule files, `108/108` `v0.2.0-dev`
-  living templates, `20` `fmt` profiles, `566` Mode A / `560` Mode B tests) & Go `omni` (`13`)
-- [x] Seal root & `omnicode/Makefile` plus `omnicode/README.{adoc,md}` & root `README.md` (`V2`)
-- [x] Harden `59`-target Drive WAL bridge (`9/9` self-test, PGID timeouts, `32 KiB` delta cap,
+* [x] Graduate minimal-root zero-dep Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders,
+  Rungs `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD`, `error/` DAR tickets, Mode A/B
+  `scripture/`, in-process template cache, 4-stage Clean Water Filter `0x07FE`, `23` auditors, `14`
+  rule files, `131/131` `v0.2.0-dev` living templates across `16` families, `24` `fmt` profiles /
+  `108` embedded, `1,113` Mode A / `1,107` Mode B tests) & Go `omni` (`13` `-race` tests + slice
+  batons)
+* [x] Seal root & `omnicode/Makefile` plus `omnicode/README.{adoc,md}` & root `README.md` (`V2`)
+* [x] Harden `59`-target Drive WAL bridge (`9/9` self-test, PGID timeouts, `32 KiB` delta cap,
   `.pack_inputs_cache.json`, read-only `.links/` default)
-- [ ] Plan & modularize Track 7 Go conductor `infra/omni/` (Stage III Part B)
-- [ ] Complete Post-Wave-D slow block-by-block C header polish & Track `1..6` clean-room graduation
+* [ ] Plan & modularize Track 7 Go conductor `infra/omni/` (Stage III Part B)
+* [ ] Complete Post-Wave-D slow block-by-block C header polish & Track `1..6` clean-room graduation
 <!-- --------------------------------------------------- end::proofs-bridge-validity-soundness[] -->
 <!-- ---[ P.2: HAZARDS ]-------------------------------- tag::proofs-hazards-warnings-cautions[] -->
 
@@ -338,9 +342,9 @@ make makefile-audit && make -C omnicode gate-t7
 
 ### 3.3 Falsification Criteria
 
-- [x] Zero lines `> 100` cols (except exempted Block 1 V2 seal); zero CR/non-ASCII bytes.
-- [x] Zero broken local links or duplicate Block 5 headings; exact `100`-col HTML seams.
-- [x] `omnicheck md -v README.md` and `omnicheck seal --verify README.md` pass at `5/5 +1:STANDARD`.
+* [x] Zero lines `> 100` cols (except exempted Block 1 V2 seal); zero CR/non-ASCII bytes.
+* [x] Zero broken local links or duplicate Block 5 headings; exact `100`-col HTML seams.
+* [x] `omnicheck md -v README.md` and `omnicheck seal --verify README.md` pass at `5/5 +1:STANDARD`.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
 

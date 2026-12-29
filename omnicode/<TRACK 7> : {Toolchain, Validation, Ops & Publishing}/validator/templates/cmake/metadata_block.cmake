@@ -55,7 +55,7 @@
 # || | @seams         in: cmake/<SHARED>.cmake | out: track_<N>/*.cmake | pairs: cmake.slate | doc: <DOC>[<ROOM>]       | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
 # || |                2. Root CMakeLists.txt owns project(); `*.cmake` modules lock `include_guard(GLOBAL)` only.       | || [M.6] INVAR 2   ||
-# || |                3. Out-of-source Ninja only; zero FetchContent/Python/`file(REMOVE)`; strict `-Werror` / `/WX`.   | || [M.6] INVAR 3   ||
+# || |                3. Out-of-source Ninja only; zero FetchContent/Python/`file(REMOVE)`; DAR [E-LANG-0501..0504].    | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||

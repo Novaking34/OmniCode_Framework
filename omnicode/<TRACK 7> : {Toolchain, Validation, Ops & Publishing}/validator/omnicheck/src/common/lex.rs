@@ -120,7 +120,7 @@
 // || | DOC: HOW  - Explicit named imports inside `O.2.1` with zero leakage into Blocks 3, 4, or 5.                     | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Sealed Rung-1 & Rung-2A Imports ([MIN/REQ]) ]------------------------------------------------------ | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: Error Tryte5 Trunks & Rung-2A ASCII Baton Bindings ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                  // | || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, Tryte5Trunk};                                                                       // | || [O.2] USE_ERR   ||
 use super::ascii::{ASCII_SEALED, MAX_LINE_COLS, ascii_static_proof};                                               // ==| || [O.2] USE_ASC   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Lexer Revision, Depth & Baton Pins | Z=0 PINS ]----------------------------------------------+ || [REQ] O.3 PINS  ||
@@ -131,77 +131,157 @@ use super::ascii::{ASCII_SEALED, MAX_LINE_COLS, ascii_static_proof};            
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x04, Fence Floor 3 & Block Depth Ceiling 64 ] - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for `common::lex` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), verified compile-time in Block 4 `A.1` and stamped onto every
+ *   [`LexFlightCard::rev`] before Block 5 `C.4` [`can_commit_lex_card`] clears commit.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: stamped rev drift or self-audit trip.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const LEX_REV: u32 = 5;                                                                                        // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit assigned to Rung-2C `common::lex` inside `src/common/mod.rs` (`0x04`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask (`0x04`), disjoint from sibling Rung-2A/2B/2D/2E leaf bits
+ *   and released only when [`LexProofSheet`] certifies validity.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on self-audit fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const LEX_BATON_BIT: u32 = 0x04;                                                                               // ==| || [PIN] BATON=04  ||
 /**
  * Minimum backtick or tilde count opening a Markdown fenced code block (`3`).
+ *
+ * # Value & Invariants
+ * - Fixed at `3` (`usize`), matching CommonMark 0.31 / GFM fenced code-block rules parsed
+ *   inside [`md_fence_marker`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0703 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed fence/window state.
  */                                                                                                                  // | || [O.3] DOC_FNC   ||
 pub const MD_FENCE_MIN_LEN: usize = 3;                                                                             // ==| || [PIN] FENCE=3   ||
 /**
- * Maximum nested Rust block-comment depth before tripping `[E-CORE-0702 | NULL:HALT]`.
+ * Maximum nested Rust block-comment depth before tripping depth-overflow halt (`64`).
+ *
+ * # Value & Invariants
+ * - Fixed at `64` (`usize`), enforced in [`eval_lex_state_status`] so malformed deeply nested
+ *   block-comment sequences fail closed deterministically.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: nested depth exceeds `64`.
  */                                                                                                                  // | || [O.3] DOC_DEP   ||
 pub const LEX_MAX_BLOCK_DEPTH: usize = 64;                                                                         // ==| || [PIN] DEPTH=64  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quad-State Status, 20B Flight Card, 16B Proof Sheet & Diagnostic Presets | Z=0 ONTOLOGY ]--------------+ || [O.4] ONTOLOGY  ||
-// || | DOC: WHAT - Defines `LexStatus`, 20B `LexFlightCard`, 16B `LexProofSheet` & `DIAG_LEX_*` DAR presets.           | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Defines `LexStatus`, 20B `LexFlightCard`, 16B `LexProofSheet` & `DIAG_LEX_*` DAR re-exports.        | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Binds deterministic lexical state tracking onto zero-padding stack PODs and Tryte5 DAR tags.        | || [O.4] DOC_WHY   ||
-// || | DOC: HOW  - `O.4.1` locks enum & 20B/16B PODs; `O.4.2` declares `E-CORE-0701..0704` constants.                  | || [O.4] DOC_HOW   ||
+// || | DOC: HOW  - `O.4.1` locks enum & 20B/16B PODs; `O.4.2` re-exports `E-CORE-0701..0704` from `crate::error`.      | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Quad-State LexStatus, 20B Flight Card & 16B Proof Sheet ([MIN/REQ]) ]------------------------------ | || [O.4.1] PODS    ||
 // || | - - [ Group O.4.1.a: LexStatus Enum & 20B LexFlightCard POD ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome governing `common::lex` lexical state verification.
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: all comments and doc windows balanced cleanly (`depth == 0`).
  * - `Await (0)`: open Option A multi-line doc window awaiting closing delimiter (`Tryte5 245`).
- * - `Rollback (-1)`: unclosed C or Rust block comment (`E-CORE-0701`).
- * - `Halt (-2)`: depth overflow `> 64` (`E-CORE-0702`) or self-audit trip (`E-CORE-0704`).
+ * - `Rollback (-1)`: unclosed C/Rust block comment or malformed fence/window state.
+ * - `Halt (-2)`: depth overflow `> 64` or downward seal/self-audit trip.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(i8)]`, exact size `1` byte, alignment `1` (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - Discriminants match the universal Track 0 T4 lattice (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unclosed C/Rust block comment.
+ * - `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: Rust block depth exceeds `64`.
+ * - `[E-CORE-0703 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed fence/window state.
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: downward seal or self-audit trip.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum LexStatus {                                                                                                 // | || [O.4] ST_DEF    ||
-    /** All comment scopes balanced cleanly (`+1:PROCEED`). */                                                       // | || [O.4] ST_D1     ||
+    /**
+     * All comment scopes balanced cleanly (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Open multi-line doc window waiting calmly for closing delimiter (`0:AWAIT`). */                              // | || [O.4] ST_D2     ||
+    /**
+     * Open multi-line doc window waiting calmly for closing delimiter (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Unclosed C/Rust block comment (`0701`) or malformed state (`0703`) (`-1:ROLLBACK`). */                       // | || [O.4] ST_D3     ||
+    /**
+     * Unclosed C/Rust block comment (`0701`) or malformed state (`0703`) (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Nested depth overflow (`0702`) or preflight self-audit trip (`0704`) (`NULL:HALT`). */                       // | || [O.4] ST_D4     ||
+    /**
+     * Nested depth overflow (`0702`) or preflight self-audit trip (`0704`) (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Flight Card POD emitted by Block 5 `C.1`.
  *
- * # ABI Layout (`20` bytes, alignment `4`, zero hidden padding)
- * `rev (4B) + baton_mask (4B) + block_depth (4B) + dar_code (2B) + state_flags (1B) +`
- * `tryte5_trunk (1B) + macro_cpi (1B) + micro_si (1B) + has_input (1B) + reserved (1B) = 20B`.
+ * # Fields
+ * - `rev`, `baton_mask`, `block_depth`: ABI rev (`5`), earned baton (`0x04`), nesting depth.
+ * - `dar_code`, `state_flags`, `tryte5_trunk`: DAR subcode (`0 | 701..=704`), state bits, tag.
+ * - `macro_cpi`, `micro_si`, `has_input`, `reserved`: dual-rail T4 verdicts, input flag, pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `20` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 4 + 4 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 20` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask == LEX_BATON_BIT` iff `macro_cpi == 1 && micro_si >= 0 && dar_code == 0`.
+ * - `reserved` is always `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701..0704 | Tryte5 243..249]`: carried in `dar_code` and `tryte5_trunk`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct LexFlightCard {                                                                                           // | || [O.4] FC_DEF    ||
-    /** Interface revision stamped by preflight (`LEX_REV == 5`). */                                                 // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision stamped by preflight (`LEX_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-2C baton (`LEX_BATON_BIT = 0x04`) when `>= 0:AWAIT`, else `0x00`. */                             // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-2C baton (`LEX_BATON_BIT = 0x04`) when `>= 0:AWAIT`, else `0x00`.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Observed nested Rust block-comment depth (`0` when closed). */                                               // | || [O.4] FC_F3     ||
+    /**
+     * Observed nested Rust block-comment depth (`0` when closed).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub block_depth: u32,                                                                                            // | || [POD] DEPTH     ||
-    /** Module DAR subcode (`0` clean, or `701..=704` matching `E-CORE-0701..0704`). */                              // | || [O.4] FC_F4     ||
+    /**
+     * Module DAR subcode (`0` when clean, or `701..=704` matching `E-CORE-0701..0704`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Bitmask of lexical flags (`0x01` C-block, `0x02` Rust-block, `0x04` doc-window). */                          // | || [O.4] FC_F5     ||
+    /**
+     * Bitmask of lexical flags (`0x01` C-block, `0x02` Rust-block, `0x04` doc-window).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub state_flags: u8,                                                                                             // | || [POD] FLAGS     ||
-    /** Active Track 0 Tryte5 sentinel trunk byte (`243..=255`). */                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Active Track 0 Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire). */                                                  // | || [O.4] FC_F7     ||
+    /**
+     * Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro `-SI` verdict (`+1/0/-1/-2` matching [`LexStatus`]). */                                                // | || [O.4] FC_F8     ||
+    /**
+     * Micro `-SI` verdict (`+1/0/-1/-2` matching [`LexStatus`]).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when active lexical state flags were supplied, else `0`. */                                              // | || [O.4] FC_F9     ||
+    /**
+     * Active state indicator (`1` when non-zero lexical state flags were supplied, else `0`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub has_input: u8,                                                                                               // | || [POD] INPUT     ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`). */                                    // | || [O.4] FC_F10    ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 // || | - - [ Group O.4.1.b: 16-Byte Zero-Padding Rung-2C Proof Sheet POD ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.b   ||
@@ -210,71 +290,86 @@ pub struct LexFlightCard {                                                      
  *
  * Interlocks downward on sealed Rung 1 (`ERROR_SEALED == 1`) and Rung 2A (`ASCII_SEALED == 1`)
  * before evaluating Sec 1..Sec 4 once (`1x`) and releasing or withholding `earned_baton`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone lattice summary and zero pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 2 + 2 + 8*1 = 16` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701..0704 | Tryte5 243..249]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct LexProofSheet {                                                                                           // | || [O.4] PS_DEF    ||
-    /** Earned Rung-2C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-2C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-2C DAR subcode (`701`, `702`, `703`, or `704`). */                                // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-2C DAR subcode (`701`, `702`, `703`, or `704`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static caliper and downward baton verdict (`+1` or `-2`). */                                       // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static caliper and downward baton verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 non-destructive self-audit verdict (`+1` or `-2`). */                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 non-destructive self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live lexical state verdict (`+1`, `0`, `-1`, or `-2`). */                                          // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live lexical state verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
-// || | ---[ O.4.2: Canonical Rung-2C Diagnostic Code Presets ([STD]) ]------------------------------------------------ | || [O.4.2] PRESETS ||
+// || | ---[ O.4.2: Canonical Rung-2C Diagnostic Code Re-Exports ([STD]) ]--------------------------------------------  | || [O.4.2] PRESETS ||
 // || | - - [ Group O.4.2.a: Unclosed Block, Depth Overflow, Fence & Self-Audit Diagnostic Constants ] - - - - - - - -  | || [GRP] O.4.2.a   ||
 /**
- * `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Unclosed C or Rust block comment.
+ * Re-exports the canonical Rung-2C `common::lex` diagnostic codes from Rung 1 `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_LEX_UNCLOSED_BLOCK`: `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_LEX_DEPTH_OVERFLOW`: `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`
+ * - `DIAG_LEX_MALFORMED_FENCE`: `[E-CORE-0703 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ * - `DIAG_LEX_SELF_AUDIT`: `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.4] DOC_701   ||
-pub const DIAG_LEX_UNCLOSED_BLOCK: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] D701_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D701_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D701_3    ||
-    701,                                                                                                             // | || [O.4] D701_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D701_5    ||
-);                                                                                                                   // | || [O.4] D701_E    ||
-/**
- * `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: Nested Rust comment depth > 64.
- */                                                                                                                  // | || [O.4] DOC_702   ||
-pub const DIAG_LEX_DEPTH_OVERFLOW: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] D702_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D702_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D702_3    ||
-    702,                                                                                                             // | || [O.4] D702_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D702_5    ||
-);                                                                                                                   // | || [O.4] D702_E    ||
-/**
- * `[E-CORE-0703 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Malformed fence or doc-window state.
- */                                                                                                                  // | || [O.4] DOC_703   ||
-pub const DIAG_LEX_MALFORMED_FENCE: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] D703_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D703_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D703_3    ||
-    703,                                                                                                             // | || [O.4] D703_4    ||
-    Tryte5Trunk::TrapBus,                                                                                            // | || [O.4] D703_5    ||
-);                                                                                                                   // | || [O.4] D703_E    ||
-/**
- * `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-1/2A seal or self-audit tripwire.
- */                                                                                                                  // | || [O.4] DOC_704   ||
-pub const DIAG_LEX_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] D704_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D704_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D704_3    ||
-    704,                                                                                                             // | || [O.4] D704_4    ||
-    Tryte5Trunk::Halt,                                                                                               // | || [O.4] D704_5    ||
-);                                                                                                                 // ==| || [O.4] D704_E    ||
+pub use crate::error::{                                                                                              // | || [O.4] D701_1    ||
+    DIAG_LEX_DEPTH_OVERFLOW, DIAG_LEX_MALFORMED_FENCE, DIAG_LEX_SELF_AUDIT,                                          // | || [O.4] D701_2    ||
+    DIAG_LEX_UNCLOSED_BLOCK,                                                                                         // | || [O.4] D701_3    ||
+};                                                                                                                 // ==| || [O.4] D704_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Divides real code from comments and strings so validators never chase false alarms.    : || [O.5] HUMAN     ||
@@ -311,6 +406,19 @@ pub const DIAG_LEX_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(         
  * Tracks double-quoted strings (`"..."` with `\` escapes) and single-quoted TOML literal strings
  * (`'...'`, where backslashes stay literal) so `#` inside literals never truncates active data
  * while Option A hash-rail right-hand gutters strip cleanly with zero heap allocation.
+ *
+ * # Arguments
+ * - `line`: Single 7-bit ASCII line slice from a `#`-commented file (TOML, CMake, Slate, Shell).
+ *
+ * # Returns
+ * - Borrowed prefix `&str` of `line` ending directly before the first unquoted `#`, or all of
+ *   `line` when no unquoted `#` appears.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, `O(line.len())` byte scan preserving UTF-8 boundaries.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: quote preservation checked in self-audit.
  */                                                                                                                  // | || [B.1] DOC_HSH   ||
 #[must_use]                                                                                                          // | || [B.1] MU_HSH    ||
 pub fn strip_unquoted_hash(line: &str) -> &str {                                                                     // | || [B.1] FN_HSH    ||
@@ -348,6 +456,19 @@ pub fn strip_unquoted_hash(line: &str) -> &str {                                
  * Strips `//` and C/C++ block comments from `line`, updating `in_block_comment` across lines.
  *
  * Preserves double-quoted strings and single-quoted character literals including `\` escapes.
+ *
+ * # Arguments
+ * - `line`: Single 7-bit ASCII source line to strip.
+ * - `in_block_comment`: Mutable cross-line C block-comment state flag.
+ *
+ * # Returns
+ * - Owned `String` containing active non-comment code bytes from `line`.
+ *
+ * # Panics & Invariants
+ * - Never panics; `O(line.len())` single-pass scan updating `*in_block_comment` deterministically.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unclosed `*in_block_comment`.
  */                                                                                                                  // | || [B.1] DOC_CC    ||
 #[must_use]                                                                                                          // | || [B.1] MU_CC     ||
 pub fn strip_c_comments_on_line(line: &str, in_block_comment: &mut bool) -> String {                                 // | || [B.1] FN_CC     ||
@@ -405,6 +526,21 @@ pub fn strip_c_comments_on_line(line: &str, in_block_comment: &mut bool) -> Stri
  * Strips `//` and nested Rust block comments from `line`, updating `block_depth`.
  *
  * Tracks arbitrary nested block comments while preserving quoted Rust strings.
+ *
+ * # Arguments
+ * - `line`: Single 7-bit ASCII Rust source line to strip.
+ * - `block_depth`: Mutable cross-line nesting counter for Rust block comments.
+ *
+ * # Returns
+ * - Owned `String` holding active non-comment code bytes from `line`.
+ *
+ * # Panics & Invariants
+ * - Never panics; `O(line.len())` single-pass scan; pair with [`eval_lex_state_status`] to cap
+ *   depth against [`LEX_MAX_BLOCK_DEPTH`] (`64`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unclosed `*block_depth > 0`.
+ * - `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: `*block_depth > 64`.
  */                                                                                                                  // | || [B.1] DOC_RC    ||
 #[must_use]                                                                                                          // | || [B.1] MU_RC     ||
 pub fn strip_rust_comments_on_line(line: &str, block_depth: &mut usize) -> String {                                  // | || [B.1] FN_RC     ||
@@ -457,8 +593,21 @@ pub fn strip_rust_comments_on_line(line: &str, block_depth: &mut usize) -> Strin
 // || | ---[ B.2.1: Multi-Line Doc Window, Fence Marker & T4 State Evaluator ([MIN/REQ]) ]----------------------------- | || [B.2.1] WIN_FNC ||
 // || | - - [ Group B.2.1.a: `is_multiline_doc_window_open`, `md_fence_marker` & `eval_lex_state_status` ] - - - - - -  | || [GRP] B.2.1.a   ||
 /**
- * Returns `true` when `line` opens an Option A Multi-Line Docstring Window (block comment opener)
- * without closing on the same line or carrying a double-pipe right rail.
+ * Returns `true` when `line` opens an Option A Multi-Line Docstring Window without closing on
+ * the same line or carrying a double-pipe right rail.
+ *
+ * # Arguments
+ * - `line`: Single raw source line inspected for a block-comment doc-window opening delimiter.
+ *
+ * # Returns
+ * - `true` when trimmed `line` opens a multi-line block-comment doc header without closing on
+ *   the same line and carries no right-hand gutter rail; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero allocation, `O(line.len())`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0703 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed doc-window delimiter.
  */                                                                                                                  // | || [B.2] DOC_MDW   ||
 #[must_use]                                                                                                          // | || [B.2] MU_MDW    ||
 pub fn is_multiline_doc_window_open(line: &str) -> bool {                                                            // | || [B.2] FN_MDW    ||
@@ -470,8 +619,18 @@ pub fn is_multiline_doc_window_open(line: &str) -> bool {                       
 /**
  * Parses a trimmed Markdown fenced code opener or closer (` ``` ` or ` ~~~ ` of length `>= 3`).
  *
- * Returns `Some((fence_byte, run_len))` when `trimmed` begins with at least [`MD_FENCE_MIN_LEN`]
- * identical backtick or tilde characters, else `None`.
+ * # Arguments
+ * - `trimmed`: Leading-whitespace-trimmed Markdown line slice.
+ *
+ * # Returns
+ * - `Some((fence_byte, run_len))` when `trimmed` begins with at least [`MD_FENCE_MIN_LEN`] (`3`)
+ *   identical backtick (`b'\x60'`) or tilde (`b'~'`) bytes; otherwise `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero allocation, `O(run_len)` scan.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0703 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed fence delimiter state.
  */                                                                                                                  // | || [B.2] DOC_FNC   ||
 #[must_use]                                                                                                          // | || [B.2] MU_FNC    ||
 pub fn md_fence_marker(trimmed: &str) -> Option<(u8, usize)> {                                                       // | || [B.2] FN_FNC    ||
@@ -485,11 +644,22 @@ pub fn md_fence_marker(trimmed: &str) -> Option<(u8, usize)> {                  
 /**
  * Evaluates lexical block-comment and doc-window state into `(LexStatus, flags, dar_code)`.
  *
+ * # Arguments
+ * - `in_c_block`: `true` if a C/C++ block comment remains unclosed at EOF.
+ * - `rust_depth`: Active Rust nested block-comment depth (`0` when balanced).
+ * - `doc_window`: `true` if currently inside an Option A multi-line doc window.
+ *
+ * # Returns
+ * - `(LexStatus, state_flags, dar_code)` where `state_flags` packs `0x01` (C-block), `0x02`
+ *   (Rust-block), and `0x04` (doc-window).
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`. Depth overflow (`> 64`) strictly dominates unclosed
+ *   block rollback (`701`) and calm doc-window standby (`0:AWAIT`).
+ *
  * # Diagnostic & DAR Codes
- * - `rust_depth > LEX_MAX_BLOCK_DEPTH` -> `(LexStatus::Halt, flags, 702)` (`E-CORE-0702`)
- * - `in_c_block` or `rust_depth > 0` -> `(LexStatus::Rollback, flags, 701)` (`E-CORE-0701`)
- * - `doc_window` -> `(LexStatus::Await, flags, 0)` (`Tryte5 245`)
- * - Balanced -> `(LexStatus::Proceed, flags, 0)` (`+1:PROCEED`)
+ * - `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: `rust_depth > 64`.
+ * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `in_c_block` or `rust_depth > 0`.
  */                                                                                                                  // | || [B.2] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.2] MU_EV     ||
 pub const fn eval_lex_state_status(                                                                                  // | || [B.2] FN_EV     ||
@@ -520,6 +690,20 @@ pub const fn eval_lex_state_status(                                             
 // || | - - [ Group B.3.1.a: C/C++ Call & Standalone Identifier Scanners ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 /**
  * Returns `true` when C/C++ call symbol `sym` appears with a left ident boundary before `(`.
+ *
+ * # Arguments
+ * - `code`: Comment-stripped C/C++ code line slice.
+ * - `sym`: Bare identifier name of the call target (e.g., `"malloc"`, `"calloc"`).
+ *
+ * # Returns
+ * - `true` if `sym` appears preceded by a non-ident character (or start of line) and followed by
+ *   optional whitespace and `'('`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; `O(code.len())` substring scan with zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: boundary matching checked in self-audit.
  */                                                                                                                  // | || [B.3] DOC_CCAL  ||
 #[must_use]                                                                                                          // | || [B.3] MU_CCAL   ||
 pub fn has_c_call_token(code: &str, sym: &str) -> bool {                                                             // | || [B.3] FN_CCAL   ||
@@ -539,6 +723,19 @@ pub fn has_c_call_token(code: &str, sym: &str) -> bool {                        
 }                                                                                                                    // | || [B.3] FN_CCALE  ||
 /**
  * Returns `true` when standalone C/C++ identifier `ident` appears outside double-quoted strings.
+ *
+ * # Arguments
+ * - `code`: Comment-stripped C/C++ code line slice.
+ * - `ident`: Identifier token to locate with both left and right word boundaries.
+ *
+ * # Returns
+ * - `true` when `ident` occurs unquoted and bounded on both sides; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates directly to [`find_unquoted_rust_token`] with zero allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: quote skipping verified in self-audit.
  */                                                                                                                  // | || [B.3] DOC_CID   ||
 #[must_use]                                                                                                          // | || [B.3] MU_CID    ||
 pub fn has_standalone_c_ident(code: &str, ident: &str) -> bool {                                                     // | || [B.3] FN_CID    ||
@@ -547,6 +744,22 @@ pub fn has_standalone_c_ident(code: &str, ident: &str) -> bool {                
 // || | - - [ Group B.3.1.b: Rust Unquoted Token, `std`/`alloc`, Heap & Go Import Scanners ] - - - - - - - - - - - - -  | || [GRP] B.3.1.b   ||
 /**
  * Searches `code` for `pat` outside double-quoted strings with optional ident boundary checks.
+ *
+ * # Arguments
+ * - `code`: Comment-stripped source line slice.
+ * - `pat`: Non-empty byte pattern to search for outside `"..."` literals.
+ * - `left_bound`: Require a non-`[A-Za-z0-9_]` byte (or line start) directly before `pat`.
+ * - `right_bound`: Require a non-`[A-Za-z0-9_]` byte (or line end) directly after `pat`.
+ *
+ * # Returns
+ * - `true` on the first unquoted boundary-compliant occurrence of `pat`; `false` on empty `pat`
+ *   or no match.
+ *
+ * # Panics & Invariants
+ * - Never panics; handles empty or longer-than-input `pat` safely and respects `\"` escapes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: string-literal guard checked in audit.
  */                                                                                                                  // | || [B.3] DOC_RTOK  ||
 #[must_use]                                                                                                          // | || [B.3] MU_RTOK   ||
 pub fn find_unquoted_rust_token(                                                                                     // | || [B.3] FN_RTOK   ||
@@ -587,6 +800,19 @@ pub fn find_unquoted_rust_token(                                                
 }                                                                                                                    // | || [B.3] FN_RTOKE  ||
 /**
  * Returns `true` when standalone identifier `ident` appears outside Rust string literals.
+ *
+ * # Arguments
+ * - `code`: Comment-stripped Rust code line slice.
+ * - `ident`: Identifier token checked with both left and right `[A-Za-z0-9_]` boundaries.
+ *
+ * # Returns
+ * - `true` if `ident` occurs outside double-quoted strings with clean boundaries; else `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero allocation via [`find_unquoted_rust_token`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: identifier isolation checked in audit.
  */                                                                                                                  // | || [B.3] DOC_RID   ||
 #[must_use]                                                                                                          // | || [B.3] MU_RID    ||
 pub fn has_standalone_rust_ident(code: &str, ident: &str) -> bool {                                                  // | || [B.3] FN_RID    ||
@@ -594,6 +820,19 @@ pub fn has_standalone_rust_ident(code: &str, ident: &str) -> bool {             
 }                                                                                                                    // | || [B.3] FN_RIDE   ||
 /**
  * Returns `true` when hosted `std::` or `alloc::` imports/paths appear outside Rust strings.
+ *
+ * # Arguments
+ * - `code`: Comment-stripped Rust code line slice.
+ *
+ * # Returns
+ * - `true` when `use std::`, `use alloc::`, `extern crate std`, `extern crate alloc`, or `std::`
+ *   appears outside string literals; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero allocation, used by `no_std` Track 0 Rust language auditors.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `no_std` scanner checked in self-audit.
  */                                                                                                                  // | || [B.3] DOC_RSTD  ||
 #[must_use]                                                                                                          // | || [B.3] MU_RSTD   ||
 pub fn has_rust_std_import(code: &str) -> bool {                                                                     // | || [B.3] FN_RSTD   ||
@@ -605,6 +844,19 @@ pub fn has_rust_std_import(code: &str) -> bool {                                
 }                                                                                                                    // | || [B.3] FN_RSTDE  ||
 /**
  * Returns `true` when dynamic heap types or macros appear outside Rust string literals.
+ *
+ * # Arguments
+ * - `code`: Comment-stripped Rust code line slice.
+ *
+ * # Returns
+ * - `true` when `Vec::`, `String::`, `Box::`, `BTreeMap::`, `HashMap::`, `vec![`, or `format!(`
+ *   appears outside double-quoted strings; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero allocation, guards `ALLOC_ZERO_HEAP` Rust modules cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: heap-token scanner checked in audit.
  */                                                                                                                  // | || [B.3] DOC_RHP   ||
 #[must_use]                                                                                                          // | || [B.3] MU_RHP    ||
 pub fn has_rust_heap_alloc(code: &str) -> bool {                                                                     // | || [B.3] FN_RHP    ||
@@ -619,6 +871,20 @@ pub fn has_rust_heap_alloc(code: &str) -> bool {                                
 /**
  * Inspects a comment-stripped Go line for `import` statements, returning
  * `(saw_cgo, saw_external_module)` without false-positiving on stdlib or relative imports.
+ *
+ * # Arguments
+ * - `active`: Comment-stripped Go source line slice.
+ * - `in_import_block`: Mutable cross-line flag tracking parenthesized `import ( ... )` blocks.
+ *
+ * # Returns
+ * - `(saw_cgo, saw_external_module)`: `saw_cgo` is `true` on `import "C"`; `saw_external_module`
+ *   is `true` when an import path's first segment contains `.` (excluding `.` and `..`).
+ *
+ * # Panics & Invariants
+ * - Never panics; zero allocation, updates `*in_import_block` on `(` open and `)` close.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Go 0-dep import rule checked in audit.
  */                                                                                                                  // | || [B.3] DOC_GOI   ||
 #[must_use]                                                                                                          // | || [B.3] MU_GOI    ||
 pub fn scan_go_import_line(active: &str, in_import_block: &mut bool) -> (bool, bool) {                               // | || [B.3] FN_GOI    ||
@@ -722,8 +988,21 @@ const _: () = assert!(                                                          
 /**
  * Runs a non-destructive self-audit verifying all `common::lex` strippers, windows, and scanners.
  *
+ * # Arguments
+ * - None; exercises `#`, C/C++, nested Rust, doc-window, fence, C/Rust/Go token, and state checks
+ *   purely in memory.
+ *
+ * # Returns
+ * - `Ok(())` when all lexical strippers and scanners preserve string boundaries cleanly.
+ *
  * # Errors
- * Returns a static diagnostic string tagged `E-CORE-0704` if any lexical invariant drifts.
+ * - Returns `Err(&'static str)` tagged `E-CORE-0704` if any lexical invariant drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: lexical helper self-audit trip.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn lex_self_audit() -> Result<(), &'static str> {                                                                // | || [A.2] FN_SA     ||
     let mut c_blk = false;                                                                                           // | || [A.2] SA_CB     ||
@@ -758,11 +1037,22 @@ pub fn lex_self_audit() -> Result<(), &'static str> {                           
 /**
  * Runs the `common::lex` Signal Triad gate over active lexical state, returning [`LexStatus`].
  *
+ * # Arguments
+ * - `in_c_block`: `true` if a C/C++ block comment remains unclosed.
+ * - `rust_depth`: Active Rust nested block-comment depth (`0` when closed).
+ * - `doc_window`: `true` if inside an Option A multi-line doc window.
+ *
+ * # Returns
+ * - [`LexStatus::Halt`] on self-audit failure or `rust_depth > 64`, else the live
+ *   [`eval_lex_state_status`] verdict.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed (`Halt`) when [`lex_self_audit`] fails before reading inputs.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `LexStatus::Halt` (`E-CORE-0704`)
- * - `rust_depth > 64` -> `LexStatus::Halt` (`E-CORE-0702`)
- * - Unclosed C/Rust block comment -> `LexStatus::Rollback` (`E-CORE-0701`)
- * - Open multi-line doc window -> `LexStatus::Await` (`Tryte5 245`)
+ * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unclosed C/Rust block comment.
+ * - `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: nested Rust depth `> 64`.
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: preflight self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn lex_triad_gate(in_c_block: bool, rust_depth: usize, doc_window: bool) -> LexStatus {                          // | || [A.3] FN_TG     ||
@@ -784,6 +1074,22 @@ pub fn lex_triad_gate(in_c_block: bool, rust_depth: usize, doc_window: bool) -> 
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies quote-safe `#` stripping, doc-window/fence recognition,
+     * C.1 Flight Card clearance, and C.4 hash commit (`B.1`/`B.2`/`C.1`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if nominal stripping or commit fails on balanced state.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0701..0704 | Tryte5 243..249]`: verifies clean `+1:PROCEED` (`0` faults).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_lex_sec1_always_pass_strippers_and_commit() {                                                            // | || [A.4] SEC1_PASS ||
         let card = lex_flight_card(false, 0, false);                                                                 // | || [A.4] T1_CARD   ||
@@ -794,6 +1100,23 @@ mod tests {                                                                     
         assert!(can_commit_lex_card(&card));                                                                         // | || [A.4] T1_CAN    ||
         assert_eq!(commit_stripped_hash(&card, "k = 1 # ok"), Ok("k = 1 "));                                         // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): proves unclosed C block comments trigger `E-CORE-0701` rollback and
+     * nested Rust depth `> 64` triggers `E-CORE-0702` halt with zero baton (`B.2`/`C.1`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if fault cards project wrong DAR tags or release non-zero baton.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unclosed block comment.
+     * - `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: depth overflow `> 64`.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_lex_sec2_never_fail_unclosed_and_depth_overflow() {                                                      // | || [A.4] SEC2_FAIL ||
         let unc = lex_flight_card(true, 0, false);                                                                   // | || [A.4] T2_UNC    ||
@@ -805,6 +1128,22 @@ mod tests {                                                                     
         assert_eq!(project_lex_diag_tag(&ovf), "E-CORE-0702");                                                       // | || [A.4] T2_OT     ||
         assert_eq!(ovf.baton_mask, 0);                                                                               // | || [A.4] T2_OB     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants): proves C, Rust `std`/heap, and Go import scanners ignore quoted
+     * string payloads while detecting genuine unquoted tokens (`B.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if string literals cause false positives or real tokens are missed.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: quote-boundary lexer invariants.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_lex_sec3_invariants_c_rust_go_quote_boundaries() {                                                       // | || [A.4] SEC3_INV  ||
         let mut go_blk = false;                                                                                      // | || [A.4] T3_GB     ||
@@ -815,6 +1154,23 @@ mod tests {                                                                     
         assert_eq!(scan_go_import_line("import \"C\"", &mut go_blk), (true, false));                                 // | || [A.4] T3_GOC    ||
         assert_eq!(scan_go_import_line("import \"fmt\"", &mut go_blk), (false, false));                              // | || [A.4] T3_GOF    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies `is_lex_ready`, `lex_status`, `LEX_MODULE_ID`, and 16-byte
+     * `lex_proof_sheet` baton issuance across Proceed, Await, and Rollback (`A.5`/`C.1`/`C.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if Proof Sheet fails to emit `0x04` on clean/await states or fails
+     *   to withhold `earned_baton` (`escalation_code = 701`) on unclosed block state.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `ps_bad.escalation_code`.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_lex_sec4_emergence_proof_sheet_and_readiness() {                                                         // | || [A.4] SEC4_EMER ||
         let ps_ok = lex_proof_sheet(false, 0, false);                                                                // | || [A.4] T4_OK     ||
@@ -840,7 +1196,20 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Compile-time `const` proof certifying Rung-1/2A seals, Rev 5, limits & 20B/16B POD sizes.
+ * Compile-time `const` proof certifying Rung-1/2A seals, Rev 5, limits, and 20B/16B POD sizes.
+ *
+ * # Arguments
+ * - None; pure compile-time check evaluated over `O.3`, `O.4`, and downward `ERROR_SEALED` /
+ *   `ASCII_SEALED` constants.
+ *
+ * # Returns
+ * - `true` iff all Rung-2C static calipers and downward Rung-1/2A seals hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `sec1_verify = -2`.
  */                                                                                                                  // | || [A.5] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.5] MU_SP     ||
 pub const fn lex_static_proof() -> bool {                                                                            // | || [A.5] FN_SP     ||
@@ -858,8 +1227,24 @@ pub const fn lex_static_proof() -> bool {                                       
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`LexProofSheet`].
  *
  * Combines compile-time [`lex_static_proof`] (Sec 1), [`lex_self_audit`] (Sec 2),
- * [`eval_lex_state_status`] (Sec 3), and emergent readiness (Sec 4) in one pass. Releases a
- * non-zero `earned_baton` strictly when `validity > 0` and `t4_verdict >= 0`.
+ * [`eval_lex_state_status`] (Sec 3), and emergent readiness (Sec 4) in one pass.
+ *
+ * # Arguments
+ * - `in_c_block`: `true` if a C/C++ block comment remains unclosed.
+ * - `rust_depth`: Active Rust nested block-comment depth (`0` when closed).
+ * - `doc_window`: `true` if inside an Option A multi-line doc window.
+ *
+ * # Returns
+ * - Fixed 16-byte [`LexProofSheet`] releasing `LEX_BATON_BIT` (`0x04`) in the upper 16 bits of
+ *   `earned_baton` strictly when `validity > 0 && t4_verdict >= 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; monotone meet `t4_verdict = min(sec1..4)`, fails closed on Sec 1/2 drift.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `escalation_code = 701`.
+ * - `[E-CORE-0702 | Tryte5 249/0xF9 TrapBounds | NULL:HALT]`: `escalation_code = 702`.
+ * - `[E-CORE-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `escalation_code = 704` on audit trip.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn lex_proof_sheet(in_c_block: bool, rust_depth: usize, doc_window: bool) -> LexProofSheet {                     // | || [A.5] FN_PS     ||
@@ -957,12 +1342,24 @@ pub fn lex_proof_sheet(in_c_block: bool, rust_depth: usize, doc_window: bool) ->
 /**
  * Populates a 20-byte stack [`LexFlightCard`] from Block 4 `A.5` [`lex_proof_sheet`] (`1x`).
  *
+ * # Arguments
+ * - `in_c_block` - Whether a C-style block comment remains unclosed at EOF.
+ * - `rust_depth` - Current nested Rust block-comment depth (`<= MAX_BLOCK_COMMENT_DEPTH`).
+ * - `doc_window` - Whether a multi-line doc-comment window is currently open.
+ *
+ * # Returns
+ * A stack-allocated [`LexFlightCard`] carrying earned baton bit `0x04`, clamped depth, state
+ * bitflags, Tryte5 trunk byte, and Double-Rail Macro/Micro posture.
+ *
+ * # Panics & Invariants
+ * Never panics. Runs [`lex_proof_sheet`] once (`1x`) and zeroes `baton_mask` on failure.
+ *
  * # Diagnostic & DAR Codes
- * - Balanced state -> `micro_si = +1`, `dar_code = 0`, `baton_mask = 0x04`
- * - Open doc window -> `micro_si = 0`, `dar_code = 0`, `tryte5_trunk = 245`, `baton_mask = 0x04`
- * - Unclosed comment -> `micro_si = -1`, `dar_code = 701` (`E-CORE-0701`), `baton_mask = 0`
- * - Depth > 64 -> `micro_si = -2`, `dar_code = 702` (`E-CORE-0702`), `baton_mask = 0`
- * - Self-audit trip -> `macro_cpi = -2`, `dar_code = 704` (`E-CORE-0704`), `baton_mask = 0`
+ * - `[T-CORE-0700 | Tryte5 246 Proceed]` - Balanced state (`baton_mask = 0x04`).
+ * - `[I-CORE-0700 | Tryte5 245 Await]` - Open doc window resting calmly (`baton_mask = 0x04`).
+ * - `[E-CORE-0701 | Tryte5 249 TrapBounds]` - Unclosed comment (`dar_code = 701`).
+ * - `[E-CORE-0702 | Tryte5 249 TrapBounds]` - Depth `> 64` (`dar_code = 702`).
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Self-audit or seal trip (`dar_code = 704`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn lex_flight_card(in_c_block: bool, rust_depth: usize, doc_window: bool) -> LexFlightCard {                     // | || [C.1] FN_FC     ||
@@ -993,8 +1390,25 @@ pub fn lex_flight_card(in_c_block: bool, rust_depth: usize, doc_window: bool) ->
 /**
  * Runs Block 4 [`lex_triad_gate`] on lexical state and returns `Ok(())` or its [`LexStatus`].
  *
+ * # Arguments
+ * - `in_c_block` - Whether a C-style block comment remains open.
+ * - `rust_depth` - Current nested Rust block-comment depth.
+ * - `doc_window` - Whether a multi-line doc-comment window is currently open.
+ *
+ * # Returns
+ * `Ok(())` when the Signal Triad evaluates to `Proceed` or `Await`.
+ *
  * # Errors
- * Returns `Err(LexStatus::Rollback)` (`E-CORE-0701`) or `Err(LexStatus::Halt)` (`0702`/`0704`).
+ * Returns `Err(LexStatus::Rollback)` on unclosed comment state, or `Err(LexStatus::Halt)` on
+ * nest-depth overflow or preflight self-audit failure.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; delegates directly to Block 4 `A.3` [`lex_triad_gate`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701 | Tryte5 249 TrapBounds]` - Unclosed comment (`LexStatus::Rollback`).
+ * - `[E-CORE-0702 | Tryte5 249 TrapBounds]` - Nest depth overflow (`LexStatus::Halt`).
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Preflight self-audit trip (`LexStatus::Halt`).
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 pub fn execute_lex_state(                                                                                            // | || [C.1] FN_EX     ||
     in_c_block: bool,                                                                                                // | || [C.1] EX_A1     ||
@@ -1008,6 +1422,19 @@ pub fn execute_lex_state(                                                       
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when `common::lex` earns a non-zero baton via [`lex_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when Block 4 `A.5` emits a non-zero `earned_baton` on balanced idle state.
+ *
+ * # Panics & Invariants
+ * Never panics. Runs one `1x` preflight proof-sheet pass with zero allocations.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0700 | Tryte5 246 Proceed]` - `true` (Rung-2C leaf ready).
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - `false` (preflight self-audit or seal trip).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_lex_ready() -> bool {                                                                                      // | || [C.1] FN_RDY    ||
@@ -1015,6 +1442,19 @@ pub fn is_lex_ready() -> bool {                                                 
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-2C telemetry probes.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_lex_ready`] succeeds; otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Always returns a static 7-bit ASCII uppercase telemetry token.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0700 | Tryte5 246 Proceed]` - `"READY"` telemetry status.
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - `"UNAVAILABLE"` telemetry status.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn lex_status() -> &'static str {                                                                                // | || [C.1] FN_STS    ||
@@ -1034,6 +1474,21 @@ pub fn lex_status() -> &'static str {                                           
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`LexFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`LexFlightCard`] emitted by [`lex_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` prioritizing `macro_cpi <= 0` fail-closed before micro checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0700 | Tryte5 246 Proceed]` - `"CLEAR:PROCEED"` posture.
+ * - `[I-CORE-0700 | Tryte5 245 Await]` - `"CLEAR:AWAIT"` posture.
+ * - `[E-CORE-0701 | Tryte5 249 TrapBounds]` - `"THROW:ROLLBACK"` posture (also `0703`).
+ * - `[E-CORE-0702 | Tryte5 249 TrapBounds]` - `"TRIP:HALT"` posture (also `0704`).
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_lex_rail_label(card: &LexFlightCard) -> &'static str {                                          // | || [C.2] FN_PRL    ||
@@ -1049,6 +1504,21 @@ pub const fn project_lex_rail_label(card: &LexFlightCard) -> &'static str {     
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`LexFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card` - Reference to the [`LexFlightCard`] to project.
+ *
+ * # Returns
+ * A byte guaranteed to lie in `243..=255` (`Tryte5Trunk::Halt` when `macro_cpi <= 0`,
+ * `card.tryte5_trunk` when `>= 243`, or `Tryte5Trunk::NullSentinel` otherwise).
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` clamping out-of-band values to `255` (`NullSentinel`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Forced when `card.macro_cpi <= 0`.
+ * - `[E-CORE-0701 | Tryte5 249 TrapBounds]` - Passed through for unclosed/overflow faults.
+ * - `[E-CORE-0703 | Tryte5 248 TrapBus]` - Passed through for malformed fence faults.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_lex_tryte5(card: &LexFlightCard) -> u8 {                                                        // | || [C.2] FN_PT5    ||
@@ -1062,6 +1532,22 @@ pub const fn project_lex_tryte5(card: &LexFlightCard) -> u8 {                   
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`LexFlightCard`] onto its canonical Rung-2C diagnostic tag string.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`LexFlightCard`] to map.
+ *
+ * # Returns
+ * Static tag `"E-CORE-0701"`, `"E-CORE-0702"`, `"E-CORE-0703"`, `"E-CORE-0704"`,
+ * `"I-CORE-0700"`, or `"T-CORE-0700"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn`; `macro_cpi <= 0` always resolves to `"E-CORE-0704"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701 | Tryte5 249 TrapBounds]` - Unclosed comment tag.
+ * - `[E-CORE-0702 | Tryte5 249 TrapBounds]` - Comment nesting depth overflow tag.
+ * - `[E-CORE-0703 | Tryte5 248 TrapBus]` - Malformed fence tag.
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Self-audit or seal trip tag.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_lex_diag_tag(card: &LexFlightCard) -> &'static str {                                            // | || [C.2] FN_PDT    ||
@@ -1086,10 +1572,24 @@ pub const fn project_lex_diag_tag(card: &LexFlightCard) -> &'static str {       
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity constant for `common::lex` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.common.lex"`. Non-empty 7-bit ASCII string checked at
+ * compile time in [`can_commit_lex_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Empty or mismatched identity fails Rung-2C commit gates.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const LEX_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.common.lex";                                    // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Block 1..5 closure for `common::lex` (`1`).
+ *
+ * # Value & Invariants
+ * `1u32`. Read downward by `common::vault` and `common::mod` in `const` assertions to confirm
+ * Rung-2C closure in `O(1)` without re-climbing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Zero seal halts Rung-2C and dependent leaves.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const LEX_SEALED: u32 = 1;                                                                                     // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -1102,6 +1602,22 @@ pub const LEX_SEALED: u32 = 1;                                                  
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & Hash-Strip Emitter ] - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit lexical outputs.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`LexFlightCard`] evaluated under Commit Law pins.
+ *
+ * # Returns
+ * `true` only when `LEX_SEALED == 1`, [`lex_static_proof`] holds, `rev == LEX_REV`,
+ * `baton_mask == LEX_BATON_BIT`, `macro_cpi > 0`, `micro_si >= Await`, `dar_code == 0`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` rejecting `-1:ROLLBACK` and `NULL:HALT` cards unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0700 | Tryte5 246 Proceed]` - Commit permitted (`true`).
+ * - `[E-CORE-0701 | Tryte5 249 TrapBounds]` - Refused when `dar_code != 0` (`false`).
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Refused when `macro_cpi <= 0` or seal invalid (`false`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_lex_card(card: &LexFlightCard) -> bool {                                                     // | || [C.4] FN_CAN    ||
@@ -1118,8 +1634,26 @@ pub const fn can_commit_lex_card(card: &LexFlightCard) -> bool {                
 /**
  * Atomically verifies [`can_commit_lex_card`] before returning `strip_unquoted_hash(line)`.
  *
+ * # Type Parameters
+ * - `'a` - Borrow lifetime linking the returned comment-stripped slice to `line`.
+ *
+ * # Arguments
+ * - `card` - Precomputed [`LexFlightCard`] proving Rung-2C clearance.
+ * - `line` - Source line stripped of any unquoted `#` trailing comment.
+ *
+ * # Returns
+ * `Ok(&'a str)` containing the quote-safe active prefix of `line`.
+ *
  * # Errors
- * Returns `Err(project_lex_diag_tag(card))` (`"E-CORE-0701"`..`"E-CORE-0704"`) if commit fails.
+ * Returns `Err(project_lex_diag_tag(card))` when [`can_commit_lex_card`] fails.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; borrows directly from `line` without copying.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701 | Tryte5 249 TrapBounds]` - Unclosed comment refusal tag.
+ * - `[E-CORE-0702 | Tryte5 249 TrapBounds]` - Nest depth overflow refusal tag.
+ * - `[E-CORE-0704 | Tryte5 243 Halt]` - Self-audit or unsealed card refusal tag.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_stripped_hash<'a>(                                                                                     // | || [C.4] FN_CMT    ||
     card: &LexFlightCard,                                                                                            // | || [C.4] CMT_A1    ||

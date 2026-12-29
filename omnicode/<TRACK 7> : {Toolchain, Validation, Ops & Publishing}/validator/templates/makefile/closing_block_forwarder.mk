@@ -24,6 +24,7 @@
 # || | DOC: HOW  - Wraps each `OMNI_ROOT_MK_POS_*` binding in `$(eval ...)` so trailing `# | ||` never pads spaces.     | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Quad-State Root Forwarder Exit Positions (`OMNI_ROOT_MK_POS_*`) ]----------------------------------- | || [C.2.1] EXITS   ||
 # || | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Positions ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+# DOC: Safe-stop T4 root forwarder exit labels wrapped in $(eval ...) (DAR [E-LANG-0601..0604]).                      # | || [C.2.1] DOC_EX1 ||
 $(eval OMNI_ROOT_MK_POS_PROCEED := +1:PROCEED -> all verbs forwarded, 143-col Option A & V2 green)                    # | || [C.2.1] POS_1   ||
 $(eval OMNI_ROOT_MK_POS_AWAIT := 0:AWAIT -> root gateway rests armed awaiting next milestone)                         # | || [C.2.1] POS_2   ||
 $(eval OMNI_ROOT_MK_POS_ROLLBACK := -1:ROLLBACK -> Closing <-- Audit catches tab/bslash/list drift)                   # | || [C.2.1] POS_3   ||

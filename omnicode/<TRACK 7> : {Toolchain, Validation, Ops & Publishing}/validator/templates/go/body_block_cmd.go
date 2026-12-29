@@ -16,7 +16,10 @@
 // || | ---[ B.1.1: Non-Global FlagSet Parser ([MIN/REQ]) ]------------------------------------------------------------ | || [B.1.1] PARSE_FN||
 // || | - - [ Group B.1.1.a: Safe CLI Argument Parser ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 // ParseCmdFlags parses CLI arguments without mutating global flag state or calling os.Exit.                         // | || [B.1] DOC_PF    ||
-// Returns a parse error mapping to CmdExitRollback (1) [E-T7-0001] on unknown flags.                                // | || [B.1] DOC_PF2   ||
+//   Parameters: args - raw CLI argument slice (typically os.Args[1:]).                                              // | || [B.1] DOC_PF2   ||
+//   Returns: (CmdFlags, nil) on clean parse, or (zero, err) on unknown or invalid flags.                            // | || [B.1] DOC_PF3   ||
+//   Invariants: Isolated flag.NewFlagSet(ContinueOnError) with io.Discard; 100% -race-safe.                         // | || [B.1] DOC_PF4   ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] mapped to CmdExitRollback (1).                                    // | || [B.1] DOC_PF5   ||
 func ParseCmdFlags(args []string) (CmdFlags, error) {                                                                // | || [B.1] FN_PF     ||
     fs := flag.NewFlagSet("omnicmd", flag.ContinueOnError)                                                           // | || [B.1] FS_NEW    ||
     fs.SetOutput(io.Discard)                                                                                         // | || [B.1] FS_OUT    ||
@@ -36,6 +39,10 @@ func ParseCmdFlags(args []string) (CmdFlags, error) {                           
 // || | ---[ B.2.1: Flag Defaulting & Limit Corridor Guard ([MIN/REQ]) ]----------------------------------------------- | || [B.2.1] NORM_FN ||
 // || | - - [ Group B.2.1.a: Value Normalization & Bounds Check ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 // NormalizeCmdFlags fills an unset zero Limit with CmdDefaultLimit cleanly.                                         // | || [B.2] DOC_NC    ||
+//   Parameters: cfg - parsed CmdFlags value struct.                                                                 // | || [B.2] DOC_NC2   ||
+//   Returns: CmdFlags with Limit defaulted when zero.                                                               // | || [B.2] DOC_NC3   ||
+//   Invariants: Pure value transform; zero global state or side effects.                                            // | || [B.2] DOC_NC4   ||
+//   DAR: [W-LANG-0303 | Tryte5 245/0xF5 Await] preserves clean default posture.                                     // | || [B.2] DOC_NC5   ||
 func NormalizeCmdFlags(cfg CmdFlags) CmdFlags {                                                                      // | || [B.2] FN_NC     ||
     if cfg.Limit == 0 {                                                                                              // | || [B.2] LIM_ZERO  ||
         cfg.Limit = CmdDefaultLimit                                                                                  // | || [B.2] LIM_DEF   ||
@@ -43,7 +50,10 @@ func NormalizeCmdFlags(cfg CmdFlags) CmdFlags {                                 
     return cfg                                                                                                       // | || [B.2] NC_RET    ||
 }                                                                                                                    // | || [B.2] FN_NCE    ||
 // ValidateCmdFlags verifies cfg.Limit lies inside [CmdMinLimit ..= CmdMaxLimit].                                    // | || [B.2] DOC_VC    ||
-// Returns CmdProceed (+1) when bounded or CmdRollback (-1) [E-T7-0001] on breach.                                   // | || [B.2] DOC_VC2   ||
+//   Parameters: cfg - normalized CmdFlags value struct.                                                             // | || [B.2] DOC_VC2   ||
+//   Returns: CmdProceed (+1) when bounded, or CmdRollback (-1) on limit breach.                                     // | || [B.2] DOC_VC3   ||
+//   Invariants: Pure O(1) bounds guard preventing runaway CLI concurrency.                                          // | || [B.2] DOC_VC4   ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] on corridor violation.                                            // | || [B.2] DOC_VC5   ||
 func ValidateCmdFlags(cfg CmdFlags) CmdStatus {                                                                      // | || [B.2] FN_VC     ||
     if cfg.Limit < CmdMinLimit || cfg.Limit > CmdMaxLimit {                                                        // ==| || [B.2] VC_CHK    ||
         return CmdRollback                                                                                           // | || [B.2] VC_ERR    ||
@@ -58,7 +68,10 @@ func ValidateCmdFlags(cfg CmdFlags) CmdStatus {                                 
 // || | ---[ B.3.1: Testable CLI Protocol Runner ([MIN/REQ]) ]--------------------------------------------------------- | || [B.3.1] RUN_FN  ||
 // || | - - [ Group B.3.1.a: Deterministic Writer Dispatch ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 // RunCmdProtocol executes the validated CLI workflow writing output to out cleanly.                                 // | || [B.3] DOC_RC    ||
-// Returns CmdProceed (+1), CmdAwait (0 dry-run), or CmdRollback (-1) [E-T7-0001] on fault.                          // | || [B.3] DOC_RC2   ||
+//   Parameters: cfg - normalized CmdFlags; out - optional io.Writer for verbose output.                             // | || [B.3] DOC_RC2   ||
+//   Returns: CmdProceed (+1), CmdAwait (0 dry-run), or CmdRollback (-1) on invalid cfg.                             // | || [B.3] DOC_RC3   ||
+//   Invariants: Writer-injected and -race-safe; never touches os.Stdout or os.Exit directly.                        // | || [B.3] DOC_RC4   ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] on invalid flag corridor.                                         // | || [B.3] DOC_RC5   ||
 func RunCmdProtocol(cfg CmdFlags, out io.Writer) CmdStatus {                                                         // | || [B.3] FN_RC     ||
     if ValidateCmdFlags(cfg) != CmdProceed {                                                                         // | || [B.3] RC_VAL    ||
         return CmdRollback                                                                                           // | || [B.3] RC_VERR   ||

@@ -97,10 +97,10 @@ endif()                                                                         
 # || | Tripwire   : NULL:TRIPWIRE traps closed on `file(REMOVE)`, circular `include()`, or corrupted source tree.       | || [A.4.1] SIG_NL  ||
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP) ]------------------------------------------------------------ | || [A.4.2] DAR_MAP ||
 # || | - - [ Group A.4.2.a: O(1) Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
-# || | DAR_MAP 1: sec=A.1 | target=ctest_matrix | res=R20 | restore=recount add_test loop | halt=NULL                   | || [A.4.2] DAR_VFY ||
-# || | DAR_MAP 2: sec=A.2 | target=compiler_id  | res=R10 | restore=fix CC/CXX env path | halt=NULL                     | || [A.4.2] DAR_VAL ||
-# || | DAR_MAP 3: sec=A.3 | target=module_root  | res=R15 | restore=sync OMNI_CMAKE_ROOT | halt=NULL                    | || [A.4.2] DAR_ASR ||
-# || | DAR_MAP 4: sec=A.4 | target=include_dag  | res=R5  | restore=break circular include | halt=NULL                  | || [A.4.2] DAR_EMR ||
+# || | DAR_MAP 1: sec=A.1 | code=E-LANG-0502 | target=ctest_matrix | res=R20 | restore=recount add_test loop | hlt=NULL | || [A.4.2] DAR_VFY ||
+# || | DAR_MAP 2: sec=A.2 | code=E-LANG-0501 | target=compiler_id  | res=R10 | restore=fix CC/CXX env path   | hlt=NULL | || [A.4.2] DAR_VAL ||
+# || | DAR_MAP 3: sec=A.3 | code=W-LANG-0503 | target=module_root  | res=R15 | restore=sync OMNI_CMAKE_ROOT  | hlt=NULL | || [A.4.2] DAR_ASR ||
+# || | DAR_MAP 4: sec=A.4 | code=E-LANG-0504 | target=include_dag  | res=R5  | restore=break circular inc    | hlt=NULL | || [A.4.2] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
 # || | DOC: WHAT - Computes live Proof Sheet variables (`VALIDITY`/`SOUNDNESS`/`T4_VERDICT`) from `A.1..A.4` signals.   | || [A.5] DOC_WHAT  ||

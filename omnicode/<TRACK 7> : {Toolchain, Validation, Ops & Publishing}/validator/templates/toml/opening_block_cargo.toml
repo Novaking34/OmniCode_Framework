@@ -67,7 +67,7 @@ bare_metal = []                                                                 
 # ||   : For Intermediate Developers: Separates [MIN/REQ] `[package]`/`[dependencies]` from [OPT/EXT] `[workspace]` &   : || [O.5] INTERMED  ||
 # ||   :   `[features]`, keeping `Cargo.toml` free of `.cargo/config.toml` workspace keys (`[build]`/`[net]`).          : || [O.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Enforces `cargo_opening.manifest` folding without custom `[opening.*]`   : || [O.5] ENGINE    ||
-# ||   :   tables while co-located `DOC:` rows preserve lossless `Code <-> Data <-> Docs` projection across crates.     : || [O.5] ENGINE+   ||
+# ||   :   tables while co-located `DOC:` rows preserve `Code <-> Data <-> Docs` parity (`[E-LANG-0401..0404]`).        : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
 # ||   : @intake_posture class=cargo_opening.manifest | wx_safe=true | zero_deps=true | python=false | no_leak=true     : || [O.6] PROMISE   ||

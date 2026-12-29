@@ -121,7 +121,7 @@
 // || | DOC: HOW  - Explicit named imports inside `O.2.1` with zero leakage into Blocks 3, 4, or 5.                     | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Sealed Rung-1 & Rung-2A/2C Imports ([MIN/REQ]) ]--------------------------------------------------- | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: Error Trunks & Downward Rung-2A/2C Baton Bindings ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                  // | || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, Tryte5Trunk};                                                                       // | || [O.2] USE_ERR   ||
 use super::ascii::{ASCII_SEALED, ascii_static_proof};                                                                // | || [O.2] USE_ASC   ||
 use super::lex::{LEX_SEALED, lex_static_proof};                                                                    // ==| || [O.2] USE_LEX   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -133,134 +133,331 @@ use super::lex::{LEX_SEALED, lex_static_proof};                                 
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x08, Tablet 100 & Sovereign 143/140 Pillars ] - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for `common::vault` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and stamped onto every
+ *   [`VaultFlightCard::rev`] before Block 5 `C.4` [`can_commit_vault_card`] clears commit.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: stamped rev drift or self-audit trip.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const VAULT_REV: u32 = 5;                                                                                      // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit assigned to Rung-2D `common::vault` inside `src/common/mod.rs` (`0x08`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask (`0x08`), disjoint from sibling Rung-2A..2C/2E leaf bits
+ *   and released only when [`VaultProofSheet`] certifies validity.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on self-audit fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const VAULT_BATON_BIT: u32 = 0x08;                                                                             // ==| || [PIN] BATON=08  ||
 /**
  * Maximum Markdown Block 1 `@scripture_seal OMNI-SEAL-V2:` line width ceiling (`112` cols).
+ *
+ * # Value & Invariants
+ * - Fixed at `112` (`usize`), accommodating fixed-length V2 seal lines inside `<= 100`-col
+ *   open-border Markdown files via [`is_md_v2_seal_exempt_line`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: line width exceeds ceiling.
  */                                                                                                                  // | || [O.3] DOC_MDV2  ||
 pub const MD_V2_SEAL_MAX_COLS: usize = 112;                                                                        // ==| || [PIN] MDV2=112  ||
 /**
  * Exact line length required on every row of a legacy `100`-col `.tablet` vault.
+ *
+ * # Value & Invariants
+ * - Fixed at `100` (`usize`), strictly `> TABLET_PILLAR_COL` (`77`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.tablet` hull width drift.
  */                                                                                                                  // | || [O.3] DOC_TVC   ||
 pub const TABLET_VAULT_COLS: usize = 100;                                                                            // | || [PIN] TVC=100   ||
 /**
  * One-based column index of the central pillar inside a `100`-col `.tablet` vault (`77`).
+ *
+ * # Value & Invariants
+ * - Fixed at `77` (`usize`), strictly `> TABLET_ROOM_RIGHT_COL` (`75`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: pillar alignment drift.
  */                                                                                                                  // | || [O.3] DOC_TPC   ||
 pub const TABLET_PILLAR_COL: usize = 77;                                                                             // | || [PIN] TPC=77    ||
 /**
  * One-based left outer column index of an Inner Room inside a `.tablet` vault (`3`).
+ *
+ * # Value & Invariants
+ * - Fixed at `3` (`usize`), strictly `< TABLET_ROOM_RIGHT_COL` (`75`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: inner-room rail drift.
  */                                                                                                                  // | || [O.3] DOC_TRL   ||
 pub const TABLET_ROOM_LEFT_COL: usize = 3;                                                                           // | || [PIN] TRL=3     ||
 /**
  * One-based right outer column index of an Inner Room inside a `.tablet` vault (`75`).
+ *
+ * # Value & Invariants
+ * - Fixed at `75` (`usize`), exactly `TABLET_PILLAR_COL - 2`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: inner-room right rail drift.
  */                                                                                                                  // | || [O.3] DOC_TRR   ||
 pub const TABLET_ROOM_RIGHT_COL: usize = 75;                                                                         // | || [PIN] TRR=75    ||
 /**
  * Transitional legacy Sovereign Vellum Vault column width (`140` cols).
+ *
+ * # Value & Invariants
+ * - Fixed at `140` (`usize`), recognized by [`is_supported_vault_width`] for `-1:OUTDATED`
+ *   compatibility before Option A `143`-col promotion.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unsupported hull width.
  */                                                                                                                  // | || [O.3] DOC_LVC   ||
 pub const LEGACY_VAULT_COLS: usize = 140;                                                                            // | || [PIN] LVC=140   ||
 /**
  * One-based starting column of the Pillar inside transitional `140`-col frames (`120`).
+ *
+ * # Value & Invariants
+ * - Fixed at `120` (`usize`), corresponding to 0-based byte offset `119`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: legacy pillar misalignment.
  */                                                                                                                  // | || [O.3] DOC_LPC   ||
 pub const LEGACY_VAULT_PILLAR_COL: usize = 120;                                                                      // | || [PIN] LPC=120   ||
 /**
  * Option A Sovereign Vellum Vault visible column width (`143` + `1` LF = `144` B).
+ *
+ * # Value & Invariants
+ * - Fixed at `143` (`usize`), locking `144`-byte (`12^2`) physical lines across all active
+ *   code, schema, and build files.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: line overflows `143` cols.
  */                                                                                                                  // | || [O.3] DOC_SVC   ||
 pub const SOVEREIGN_VAULT_COLS: usize = 143;                                                                       // ==| || [PIN] SVC=143   ||
 /**
  * One-based starting column of the Pillar inside Option A `143`-col frames (`cols 123..124`).
+ *
+ * # Value & Invariants
+ * - Fixed at `123` (`usize`), corresponding to 0-based byte offset `122` returned by
+ *   [`vault_pillar_idx_for_width`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing or shifted pillar.
  */                                                                                                                  // | || [O.3] DOC_SPC   ||
 pub const SOVEREIGN_PILLAR_COL: usize = 123;                                                                       // ==| || [PIN] SPC=123   ||
 /**
  * One-based right rail column of Inner Room inside Option A `143`-col frames (`Lucas L(10)=121`).
+ *
+ * # Value & Invariants
+ * - Fixed at `121` (`usize`), strictly `SOVEREIGN_PILLAR_COL - 2`, matching 0-based index `120`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: inner-room right rail drift.
  */                                                                                                                  // | || [O.3] DOC_SRR   ||
 pub const SOVEREIGN_ROOM_RIGHT_COL: usize = 121;                                                                   // ==| || [PIN] SRR=121   ||
 // || | - - [ Group O.3.1.b: Code Zone Lanes, Open-Border Beams & Asymmetric Score Weights ] - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
 /**
  * Golden code column ceiling (`1..=80` cols) carrying `+1` asymmetric zone weight.
+ *
+ * # Value & Invariants
+ * - Fixed at `80` (`usize`), strictly `< CODE_RISKY_MAX_COLS` (`100`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: zone boundary baseline.
  */                                                                                                                  // | || [O.3] DOC_CGC   ||
 pub const CODE_GOLDEN_COLS: usize = 80;                                                                              // | || [PIN] CGC=80    ||
 /**
  * Risky-but-valid code column ceiling (`81..=100` cols) carrying neutral `0` zone weight.
+ *
+ * # Value & Invariants
+ * - Fixed at `100` (`usize`), separating clean Option A code from `Zone3:Refactor` lines.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: active code exceeds `100` cols.
  */                                                                                                                  // | || [O.3] DOC_CRC   ||
 pub const CODE_RISKY_MAX_COLS: usize = 100;                                                                          // | || [PIN] CRC=100   ||
 /**
- * Zero-based gap start column (`121`, 1-based col `122`) before central pillar gutter.
+ * One-based gap column (`122`, 0-based offset `121`) directly before the central pillar gutter.
+ *
+ * # Value & Invariants
+ * - Fixed at `122` (`usize`), strictly `SOVEREIGN_PILLAR_COL - 1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: active code cuts into gutter.
  */                                                                                                                  // | || [O.3] DOC_GSC   ||
 pub const GUTTER_START_COL: usize = 122;                                                                             // | || [PIN] GSC=122   ||
 /**
  * Standard line ceiling for modern AsciiDoc (`.adoc`) open-border documents (`100`).
+ *
+ * # Value & Invariants
+ * - Fixed at `100` (`usize`), paired with [`ADOC_CEILING_COLS`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.adoc` width exceeds `100`.
  */                                                                                                                  // | || [O.3] DOC_AMC   ||
 pub const ADOC_MAX_LINE_COLS: usize = 100;                                                                           // | || [PIN] AMC=100   ||
 /**
  * Legacy extended line ceiling retained for unwrapped legacy `.adoc` prose/tables (`1024`).
+ *
+ * # Value & Invariants
+ * - Fixed at `1024` (`usize`), used strictly for `-1:OUTDATED` untagged `.adoc` archives.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: legacy `.adoc` exceeds `1024`.
  */                                                                                                                  // | || [O.3] DOC_LAM   ||
 pub const LEGACY_ADOC_MAX_LINE_COLS: usize = 1024;                                                                   // | || [PIN] LAM=1024  ||
 /**
  * Canonical open-border ceiling/floor width (`100`-col tagged beams) for modern `.adoc` files.
+ *
+ * # Value & Invariants
+ * - Fixed at `100` (`usize`), enforced by [`is_tagged_open_border_adoc_open`] and close checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.adoc` beam width mismatch.
  */                                                                                                                  // | || [O.3] DOC_ACC   ||
 pub const ADOC_CEILING_COLS: usize = 100;                                                                            // | || [PIN] ACC=100   ||
 /**
  * Standard line ceiling for modern Markdown (`.md`) open-border documents (`100`).
+ *
+ * # Value & Invariants
+ * - Fixed at `100` (`usize`), paired with [`MD_CEILING_COLS`] and [`MD_V2_SEAL_MAX_COLS`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.md` width exceeds `100`.
  */                                                                                                                  // | || [O.3] DOC_MMC   ||
 pub const MD_MAX_LINE_COLS: usize = 100;                                                                             // | || [PIN] MMC=100   ||
 /**
  * Canonical open-border ceiling/floor width (`100`-col HTML-comment seams) for modern `.md`.
+ *
+ * # Value & Invariants
+ * - Fixed at `100` (`usize`), enforced by [`is_tagged_open_border_md_open`] and close checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.md` beam width mismatch.
  */                                                                                                                  // | || [O.3] DOC_MCC   ||
 pub const MD_CEILING_COLS: usize = 100;                                                                              // | || [PIN] MCC=100   ||
 /**
  * Asymmetric zone score weight for Golden (`1..=80`) active code lines (`+1`).
+ *
+ * # Value & Invariants
+ * - Fixed at `1` (`i64`); the sole positive weight inside
+ *   [`ColumnZoneMetrics::asymmetric_score_100`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: weight ordering verified in self-audit.
  */                                                                                                                  // | || [O.3] DOC_ZWG   ||
 pub const ZONE_WEIGHT_GOLDEN: i64 = 1;                                                                               // | || [PIN] ZWG=+1    ||
 /**
  * Asymmetric zone score weight for RiskyValid (`81..=100`) active code lines (`0`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0` (`i64`); neutral weight between Golden (`+1`) and RefactorOptimize (`-4`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: weight ordering verified in self-audit.
  */                                                                                                                  // | || [O.3] DOC_ZWR   ||
 pub const ZONE_WEIGHT_RISKY: i64 = 0;                                                                                // | || [PIN] ZWR=0     ||
 /**
  * Asymmetric zone score weight for RefactorOptimize (`101..=max`) lines (`-4`).
+ *
+ * # Value & Invariants
+ * - Fixed at `-4` (`i64`); advisory negative weight driving narrow readable code lines.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: adjacent to gutter-cut zone.
  */                                                                                                                  // | || [O.3] DOC_ZWF   ||
 pub const ZONE_WEIGHT_REFACTOR: i64 = -4;                                                                            // | || [PIN] ZWF=-4    ||
 /**
  * Asymmetric zone score weight for GutterCut code-into-gutter lines (`-15`).
+ *
+ * # Value & Invariants
+ * - Fixed at `-15` (`i64`); heavy penalty when active code collides with right-hand hotlinks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: active code cuts into gutter.
  */                                                                                                                  // | || [O.3] DOC_ZWC   ||
 pub const ZONE_WEIGHT_GUTTER_CUT: i64 = -15;                                                                         // | || [PIN] ZWC=-15   ||
 /**
  * Asymmetric zone score weight for framed lines overflowing `vault_cols` (`-25`).
+ *
+ * # Value & Invariants
+ * - Fixed at `-25` (`i64`); steepest penalty strictly below [`ZONE_WEIGHT_GUTTER_CUT`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: framed hull overflow.
  */                                                                                                                  // | || [O.3] DOC_ZWO   ||
 pub const ZONE_WEIGHT_OVERFLOW: i64 = -25;                                                                         // ==| || [PIN] ZWO=-25   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Rail/Zone Ontology, 20B Flight Card, 16B Proof Sheet & Diagnostic Presets | Z=0 ONTOLOGY ]-------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `CodeRailMarker`, `ColumnZone`, `ColumnZoneMetrics`, `VaultStatus`, PODs & `0801..0804`.    | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Gives `core.rs`, `fmt/zones.rs`, and all auditors exact zero-float zone scoring & DAR fault codes.  | || [O.4] DOC_WHY   ||
-// || | DOC: HOW  - `O.4.1` defines rail/zone types; `O.4.2` locks T4 status, 20B/16B PODs & `E-CORE-0801..0804`.       | || [O.4] DOC_HOW   ||
+// || | DOC: HOW  - `O.4.1` defines rail/zone types; `O.4.2` locks T4 status, PODs & `crate::error` `0801..0804`.       | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Option A Code Rail Marker & Column-Zone Telemetry Types ([MIN/REQ]) ]------------------------------ | || [O.4.1] RAIL_ZN ||
 // || | - - [ Group O.4.1.a: `CodeRailMarker`, `ColumnZone` & `ColumnZoneMetrics` ] - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Option A active-code rail separator tokens pairing source with right-gutter hotlinks.
+ *
+ * # Variants
+ * - `SlashPin2`, `SlashPin1`, `SlashStd`: C/C++/Rust/Go slash-comment rail tokens.
+ * - `HashPin2`, `HashPin1`, `HashStd`: TOML/CMake/Makefile/Shell/Slate hash-comment rail tokens.
+ * - `FramePipe`: raw `.frame` pipe rail token (single pipe, space, double-pipe pillar).
+ *
+ * # Invariants
+ * - Every marker ends with the 2-pipe Sovereign Pillar aligned at `pillar_idx`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: code intrudes into rail token.
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: malformed or shifted rail.
  */                                                                                                                  // | || [O.4] DOC_CRM   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] CRM_DRV   ||
 pub enum CodeRailMarker {                                                                                            // | || [O.4] CRM_DEF   ||
-    /** Rust/C double-pinned ABI rail (`"// ==| ||"`, len 9; max 114 code cols at 143). */                           // | || [O.4] CRM_D1    ||
+    /**
+     * Rust/C double-pinned ABI rail (slash + `==|` + pillar, len 9; max 114 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D1    ||
     SlashPin2,                                                                                                       // | || [O.4] CRM_V1    ||
-    /** Rust/C single-pinned rail (`"// =| ||"`, len 8; max 115 code cols at 143). */                                // | || [O.4] CRM_D2    ||
+    /**
+     * Rust/C single-pinned rail (slash + `=|` + pillar, len 8; max 115 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D2    ||
     SlashPin1,                                                                                                       // | || [O.4] CRM_V2    ||
-    /** Rust/C standard framed rail (`"// | ||"`, len 7; max 116 code cols at 143). */                               // | || [O.4] CRM_D3    ||
+    /**
+     * Rust/C standard framed rail (slash + `|` + pillar, len 7; max 116 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D3    ||
     SlashStd,                                                                                                        // | || [O.4] CRM_V3    ||
-    /** TOML/CMake/Slate double-pinned rail (`"# ==| ||"`, len 8; max 115 code cols at 143). */                      // | || [O.4] CRM_D4    ||
+    /**
+     * TOML/CMake/Slate double-pinned rail (hash + `==|` + pillar, len 8; max 115 cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D4    ||
     HashPin2,                                                                                                        // | || [O.4] CRM_V4    ||
-    /** TOML/CMake/Slate single-pinned rail (`"# =| ||"`, len 7; max 116 code cols at 143). */                       // | || [O.4] CRM_D5    ||
+    /**
+     * TOML/CMake/Slate single-pinned rail (hash + `=|` + pillar, len 7; max 116 cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D5    ||
     HashPin1,                                                                                                        // | || [O.4] CRM_V5    ||
-    /** TOML/CMake/Slate standard rail (`"# | ||"`, len 6; max 117 code cols at 143). */                             // | || [O.4] CRM_D6    ||
+    /**
+     * TOML/CMake/Slate standard rail (hash + `|` + pillar, len 6; max 117 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D6    ||
     HashStd,                                                                                                         // | || [O.4] CRM_V6    ||
-    /** Raw `.frame` pipe rail (`"| ||"`, len 4; max 119 code cols at 143). */                                       // | || [O.4] CRM_D7    ||
+    /**
+     * Raw `.frame` pipe rail (`|` + space + pillar, len 4; max 119 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D7    ||
     FramePipe,                                                                                                       // | || [O.4] CRM_V7    ||
 }                                                                                                                    // | || [O.4] CRM_END   ||
 impl CodeRailMarker {                                                                                                // | || [O.4] CRM_IMP   ||
-    /** Returns the literal framed rail marker token. */                                                             // | || [O.4] CRM_AS_D  ||
+    /**
+     * Returns the literal framed rail marker token for this variant.
+     *
+     * # Arguments
+     * - `self`: Rail marker variant (`Slash*`, `Hash*`, or `FramePipe`).
+     *
+     * # Returns
+     * - Static 7-bit ASCII rail string terminating with the 2-pipe Sovereign Pillar.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn`, `O(1)` exhaustive match.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: pillar token check.
+     */                                                                                                              // | || [O.4] CRM_AS_D  ||
     #[must_use]                                                                                                      // | || [O.4] CRM_AS_M  ||
     pub const fn as_str(self) -> &'static str {                                                                      // | || [O.4] CRM_AS_F  ||
         match self {                                                                                                 // | || [O.4] CRM_AS_B  ||
@@ -273,7 +470,22 @@ impl CodeRailMarker {                                                           
             Self::FramePipe => "| ||",                                                                               // | || [O.4] CRM_A7    ||
         }                                                                                                            // | || [O.4] CRM_AS_E  ||
     }                                                                                                                // | || [O.4] CRM_AS_X  ||
-    /** Maximum active-code columns permitted before colliding into `pillar_idx` hotlinks. */                        // | || [O.4] CRM_MC_D  ||
+    /**
+     * Computes maximum active-code columns permitted before colliding into `pillar_idx`.
+     *
+     * # Arguments
+     * - `self`: Active rail marker variant determining token width (`4..=9` bytes).
+     * - `pillar_idx`: Zero-based byte offset of the Sovereign Pillar (`122` at `143` cols).
+     *
+     * # Returns
+     * - Maximum code column ceiling (`usize`) leaving a 1-space breathing gap before rail.
+     *
+     * # Panics & Invariants
+     * - Never panics; uses `saturating_sub` for all small `pillar_idx` inputs.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: code exceeds ceiling.
+     */                                                                                                              // | || [O.4] CRM_MC_D  ||
     #[must_use]                                                                                                      // | || [O.4] CRM_MC_M  ||
     pub const fn max_code_cols_for_pillar(self, pillar_idx: usize) -> usize {                                        // | || [O.4] CRM_MC_F  ||
         ((pillar_idx + 2).saturating_sub(self.as_str().len())).saturating_sub(1)                                   // ==| || [O.4] CRM_MC_B  ||
@@ -281,38 +493,96 @@ impl CodeRailMarker {                                                           
 }                                                                                                                    // | || [O.4] CRM_IMPE  ||
 /**
  * Column zone classification along an Option A `143`-column code card.
+ *
+ * # Variants
+ * - `Golden`: `1..=80` cols (`+1` weight).
+ * - `RiskyValid`: `81..=100` cols (`0` weight).
+ * - `RefactorOptimize`: `101..=max_code` cols (`-4` advisory weight).
+ * - `GutterCut`: `> max_code` cols (`-15` weight).
+ * - `HullOverflow`: `> vault_cols` (`-25` weight).
+ *
+ * # Invariants
+ * - Partitions every framed code row into exactly one ordered hygiene zone.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `HullOverflow`.
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `GutterCut`.
  */                                                                                                                  // | || [O.4] DOC_CZ    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] CZ_DRV    ||
 pub enum ColumnZone {                                                                                                // | || [O.4] CZ_DEF    ||
-    /** Zone 1 (`1..=80`): golden narrow code lane (`+1` weight). */                                                 // | || [O.4] CZ_D1     ||
+    /**
+     * Zone 1 (`1..=80`): golden narrow code lane (`+1` weight).
+     */                                                                                                              // | || [O.4] CZ_D1     ||
     Golden,                                                                                                          // | || [O.4] CZ_V1     ||
-    /** Zone 2 (`81..=100`): risky-but-valid code lane (`0` weight). */                                              // | || [O.4] CZ_D2     ||
+    /**
+     * Zone 2 (`81..=100`): risky-but-valid code lane (`0` weight).
+     */                                                                                                              // | || [O.4] CZ_D2     ||
     RiskyValid,                                                                                                      // | || [O.4] CZ_V2     ||
-    /** Zone 3 (`101..=max_code`): refactor/optimize advisory zone (`-4` weight). */                                 // | || [O.4] CZ_D3     ||
+    /**
+     * Zone 3 (`101..=max_code`): refactor/optimize advisory zone (`-4` weight).
+     */                                                                                                              // | || [O.4] CZ_D3     ||
     RefactorOptimize,                                                                                                // | || [O.4] CZ_V3     ||
-    /** Zone 4 (`> max_code`): cuts into OmniCode hotlink gutter (`-15` weight). */                                  // | || [O.4] CZ_D4     ||
+    /**
+     * Zone 4 (`> max_code`): cuts into OmniCode hotlink gutter (`-15` weight).
+     */                                                                                                              // | || [O.4] CZ_D4     ||
     GutterCut,                                                                                                       // | || [O.4] CZ_V4     ||
-    /** Zone 5 (`> vault_cols`): overflows framed Option A width (`-25` weight). */                                  // | || [O.4] CZ_D5     ||
+    /**
+     * Zone 5 (`> vault_cols`): overflows framed Option A width (`-25` weight).
+     */                                                                                                              // | || [O.4] CZ_D5     ||
     HullOverflow,                                                                                                    // | || [O.4] CZ_V5     ||
 }                                                                                                                    // | || [O.4] CZ_END    ||
 /**
  * Aggregated column-zone telemetry and deterministic integer `[-100, +100]` hygiene score.
+ *
+ * # Fields
+ * - `golden`, `risky_valid`, `refactor_optimize`, `gutter_cut`, `hull_overflow`: per-zone counts.
+ *
+ * # Invariants
+ * - Zero floating-point arithmetic; `asymmetric_score_100` clamps strictly to `-100..=100`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `hull_overflow > 0`.
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `gutter_cut > 0`.
  */                                                                                                                  // | || [O.4] DOC_CZM   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]                                                                // | || [O.4] CZM_DRV   ||
 pub struct ColumnZoneMetrics {                                                                                       // | || [O.4] CZM_DEF   ||
-    /** Active code lines resting inside `1..=80` golden zone. */                                                    // | || [O.4] CZM_F1    ||
+    /**
+     * Active code lines resting inside the `1..=80` golden zone.
+     */                                                                                                              // | || [O.4] CZM_F1    ||
     pub golden: usize,                                                                                               // | || [O.4] CZM_V1    ||
-    /** Active code lines resting inside `81..=100` risky-but-valid zone. */                                         // | || [O.4] CZM_F2    ||
+    /**
+     * Active code lines resting inside the `81..=100` risky-but-valid zone.
+     */                                                                                                              // | || [O.4] CZM_F2    ||
     pub risky_valid: usize,                                                                                          // | || [O.4] CZM_V2    ||
-    /** Active code lines inside `101..=max_code` needing refactor review. */                                        // | || [O.4] CZM_F3    ||
+    /**
+     * Active code lines inside `101..=max_code` flagged for refactor review.
+     */                                                                                                              // | || [O.4] CZM_F3    ||
     pub refactor_optimize: usize,                                                                                    // | || [O.4] CZM_V3    ||
-    /** Active code lines cutting into the OmniCode hotlink gutter. */                                               // | || [O.4] CZM_F4    ||
+    /**
+     * Active code lines cutting into the OmniCode hotlink gutter.
+     */                                                                                                              // | || [O.4] CZM_F4    ||
     pub gutter_cut: usize,                                                                                           // | || [O.4] CZM_V4    ||
-    /** Framed lines overflowing canonical Option A width. */                                                        // | || [O.4] CZM_F5    ||
+    /**
+     * Framed lines overflowing canonical Option A width.
+     */                                                                                                              // | || [O.4] CZM_F5    ||
     pub hull_overflow: usize,                                                                                        // | || [O.4] CZM_V5    ||
 }                                                                                                                    // | || [O.4] CZM_END   ||
 impl ColumnZoneMetrics {                                                                                             // | || [O.4] CZM_IMP   ||
-    /** Total classified code lines contributing to the asymmetric score. */                                         // | || [O.4] CZM_TD    ||
+    /**
+     * Returns the total classified code lines contributing to the asymmetric score.
+     *
+     * # Arguments
+     * - `self`: Reference to accumulated zone counters.
+     *
+     * # Returns
+     * - Sum of all five [`ColumnZone`] line counts (`usize`).
+     *
+     * # Panics & Invariants
+     * - Pure `const fn`, `O(1)`; sums realistic source line counts without heap allocation.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: zero-total guard checked below.
+     */                                                                                                              // | || [O.4] CZM_TD    ||
     #[must_use]                                                                                                      // | || [O.4] CZM_TM    ||
     pub const fn total(&self) -> usize {                                                                             // | || [O.4] CZM_TF    ||
         self.golden                                                                                                  // | || [O.4] CZM_T1    ||
@@ -321,7 +591,23 @@ impl ColumnZoneMetrics {                                                        
             + self.gutter_cut                                                                                        // | || [O.4] CZM_T4    ||
             + self.hull_overflow                                                                                     // | || [O.4] CZM_T5    ||
     }                                                                                                                // | || [O.4] CZM_TE    ||
-    /** Records one [`ColumnZone`] observation. */                                                                   // | || [O.4] CZM_RD    ||
+    /**
+     * Records one [`ColumnZone`] line observation into the matching bucket.
+     *
+     * # Arguments
+     * - `self`: Mutable telemetry accumulator.
+     * - `zone`: Observed [`ColumnZone`] classification for a framed code row.
+     *
+     * # Returns
+     * - `()` after incrementing the matching counter by `1`.
+     *
+     * # Panics & Invariants
+     * - Never panics on realistic file sizes; `O(1)` exhaustive match over all 5 zones.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `HullOverflow` bucket.
+     * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `GutterCut` bucket.
+     */                                                                                                              // | || [O.4] CZM_RD    ||
     pub fn record(&mut self, zone: ColumnZone) {                                                                     // | || [O.4] CZM_RF    ||
         match zone {                                                                                                 // | || [O.4] CZM_RM    ||
             ColumnZone::Golden => self.golden += 1,                                                                  // | || [O.4] CZM_R1    ||
@@ -331,7 +617,22 @@ impl ColumnZoneMetrics {                                                        
             ColumnZone::HullOverflow => self.hull_overflow += 1,                                                     // | || [O.4] CZM_R5    ||
         }                                                                                                            // | || [O.4] CZM_RME   ||
     }                                                                                                                // | || [O.4] CZM_RE    ||
-    /** Computes asymmetric integer gauge in `[-100, +100]` (`-1.00 .. +1.00` scaled x100). */                       // | || [O.4] CZM_SD    ||
+    /**
+     * Computes deterministic asymmetric integer gauge in `[-100, +100]` (`-1.00..+1.00` x100).
+     *
+     * # Arguments
+     * - `self`: Accumulated [`ColumnZoneMetrics`] snapshot.
+     *
+     * # Returns
+     * - Clamped signed score (`i8`) in `-100..=100`, or `0` when `total() == 0`.
+     *
+     * # Panics & Invariants
+     * - Never panics; guards against division by zero and uses pure `i64` integer math.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: weighted `-25` per line.
+     * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: weighted `-15` per line.
+     */                                                                                                              // | || [O.4] CZM_SD    ||
     #[must_use]                                                                                                      // | || [O.4] CZM_SM    ||
     pub const fn asymmetric_score_100(&self) -> i8 {                                                                 // | || [O.4] CZM_SF    ||
         let total = self.total();                                                                                    // | || [O.4] CZM_S0    ||
@@ -344,7 +645,21 @@ impl ColumnZoneMetrics {                                                        
         let scaled = (raw * 100) / (total as i64);                                                                   // | || [O.4] CZM_S7    ||
         if scaled > 100 { 100 } else if scaled < -100 { -100 } else { scaled as i8 }                               // ==| || [O.4] CZM_S8    ||
     }                                                                                                                // | || [O.4] CZM_SE    ||
-    /** Formats deterministic fixed-point asymmetric gauge without floating point. */                                // | || [O.4] CZM_GD    ||
+    /**
+     * Formats deterministic fixed-point asymmetric gauge string without floating point.
+     *
+     * # Arguments
+     * - `self`: Accumulated [`ColumnZoneMetrics`] snapshot.
+     *
+     * # Returns
+     * - Pure 7-bit ASCII summary `"{s:+}({sign}{whole}.{frac:02}) [G:.. R:.. F:.. C:.. O:..]"`.
+     *
+     * # Panics & Invariants
+     * - Never panics; uses `i16::unsigned_abs` to avoid `i8::MIN` overflow hazards.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0801..0802 | Tryte5 249/0xF9 TrapBounds]`: reflected via `C:` and `O:` counts.
+     */                                                                                                              // | || [O.4] CZM_GD    ||
     #[must_use]                                                                                                      // | || [O.4] CZM_GM    ||
     pub fn format_gauge(&self) -> String {                                                                           // | || [O.4] CZM_GF    ||
         let s = self.asymmetric_score_100();                                                                         // | || [O.4] CZM_G0    ||
@@ -362,125 +677,192 @@ impl ColumnZoneMetrics {                                                        
         )                                                                                                            // | || [O.4] CZM_G8    ||
     }                                                                                                                // | || [O.4] CZM_GE    ||
 }                                                                                                                    // | || [O.4] CZM_IMPE  ||
-// || | ---[ O.4.2: Quad-State VaultStatus, 20B/16B PODs & Diagnostic Presets ([STD]) ]-------------------------------- | || [O.4.2] PODS    ||
+// || | ---[ O.4.2: Quad-State VaultStatus, 20B/16B PODs & Diagnostic Re-Exports ([STD]) ]----------------------------  | || [O.4.2] PODS    ||
 // || | - - [ Group O.4.2.a: VaultStatus, VaultFlightCard (20B), VaultProofSheet (16B) & `E-CORE-0801..0804` ] - - - -  | || [GRP] O.4.2.a   ||
 /**
  * Quad-state T4 outcome governing `common::vault` frame-geometry inspection.
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: line fits cleanly inside Option A `vault_cols` without cutting the gutter.
  * - `Await (0)`: optional line absent (`None`) resting calmly at `Tryte5 245`.
- * - `Rollback (-1)`: hull overflow (`0801`), gutter cut (`0802`), or missing rail (`0803`).
- * - `Halt (-2)`: downward seal or self-audit trip (`E-CORE-0804`).
+ * - `Rollback (-1)`: hull overflow, gutter cut, or missing/shifted pillar rail.
+ * - `Halt (-2)`: downward seal or self-audit invariant tripped closed.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(i8)]`, exact size `1` byte, alignment `1` (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - Discriminants match the universal Track 0 T4 lattice (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: hull width overflow.
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: active code cuts gutter.
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing/shifted pillar.
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: downward seal or self-audit trip.
  */                                                                                                                  // | || [O.4] DOC_VST   ||
 #[repr(i8)]                                                                                                          // | || [O.4] VST_REPR  ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] VST_DRV   ||
 pub enum VaultStatus {                                                                                               // | || [O.4] VST_DEF   ||
-    /** Vault or open-border line fits exact column bounds cleanly (`+1:PROCEED`). */                                // | || [O.4] VST_D1    ||
+    /**
+     * Vault or open-border line fits exact column bounds cleanly (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] VST_D1    ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Optional line absent resting calmly at standby (`0:AWAIT`). */                                               // | || [O.4] VST_D2    ||
+    /**
+     * Optional line absent resting calmly at standby (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] VST_D2    ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Hull overflow (`0801`), gutter cut (`0802`), or bad pillar (`0803`) (`-1:ROLLBACK`). */                      // | || [O.4] VST_D3    ||
+    /**
+     * Hull overflow (`0801`), gutter cut (`0802`), or bad pillar (`0803`) (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] VST_D3    ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Downward seal or self-audit invariant tripped fail-closed (`0804`, `NULL:HALT`). */                          // | || [O.4] VST_D4    ||
+    /**
+     * Downward seal or self-audit invariant tripped fail-closed (`0804`, `NULL:HALT`).
+     */                                                                                                              // | || [O.4] VST_D4    ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] VST_END   ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Flight Card POD emitted by Block 5 `C.1`.
  *
- * # ABI Layout (`20` bytes, alignment `4`, zero hidden padding)
- * `rev (4B) + baton_mask (4B) + line_cols (4B) + dar_code (2B) + zone_code (1B) +`
- * `tryte5_trunk (1B) + macro_cpi (1B) + micro_si (1B) + is_sovereign (1B) + reserved (1B) = 20B`.
+ * # Fields
+ * - `rev`, `baton_mask`, `line_cols`: ABI rev (`5`), earned baton (`0x08`), line width bytes.
+ * - `dar_code`, `zone_code`, `tryte5_trunk`: DAR subcode (`0 | 801..=804`), zone `0..=5`, tag.
+ * - `macro_cpi`, `micro_si`, `is_sovereign`, `reserved`: dual-rail T4 verdicts, sov flag, pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `20` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 4 + 4 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 20` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask == VAULT_BATON_BIT` iff `macro_cpi == 1 && micro_si >= 0 && dar_code == 0`.
+ * - `reserved` is always `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801..0804 | Tryte5 243..251]`: carried in `dar_code` and `tryte5_trunk`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct VaultFlightCard {                                                                                         // | || [O.4] FC_DEF    ||
-    /** Interface revision stamped by preflight (`VAULT_REV == 5`). */                                               // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision stamped by preflight (`VAULT_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-2D baton (`VAULT_BATON_BIT = 0x08`) when `>= 0:AWAIT`, else `0x00`. */                           // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-2D baton (`VAULT_BATON_BIT = 0x08`) when `>= 0:AWAIT`, else `0x00`.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Observed line width in bytes (`0` when absent). */                                                           // | || [O.4] FC_F3     ||
+    /**
+     * Observed line width in bytes (`0` when absent).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub line_cols: u32,                                                                                              // | || [POD] COLS      ||
-    /** Module DAR subcode (`0` clean, or `801..=804` matching `E-CORE-0801..0804`). */                              // | || [O.4] FC_F4     ||
+    /**
+     * Module DAR subcode (`0` when clean, or `801..=804` matching `E-CORE-0801..0804`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Zone index (`0` unframed, `1` Golden, `2` Risky, `3` Refactor, `4` Gutter, `5` Over). */                     // | || [O.4] FC_F5     ||
+    /**
+     * Zone index (`0` unframed, `1` Golden, `2` Risky, `3` Refactor, `4` Gutter, `5` Over).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub zone_code: u8,                                                                                               // | || [POD] ZONE      ||
-    /** Active Track 0 Tryte5 sentinel trunk byte (`243..=255`). */                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Active Track 0 Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire). */                                                  // | || [O.4] FC_F7     ||
+    /**
+     * Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro `-SI` verdict (`+1/0/-1/-2` matching [`VaultStatus`]). */                                              // | || [O.4] FC_F8     ||
+    /**
+     * Micro `-SI` verdict (`+1/0/-1/-2` matching [`VaultStatus`]).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when line matches a valid Sovereign vault hull or framed code row, else `0`. */                          // | || [O.4] FC_F9     ||
+    /**
+     * Sovereign hull flag (`1` when line matches Sovereign vault or framed code row, else `0`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub is_sovereign: u8,                                                                                            // | || [POD] SOV       ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`). */                                    // | || [O.4] FC_F10    ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Rung-2D Proof Sheet POD synthesized in Block 4 `A.5`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone lattice summary and zero pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 2 + 2 + 8*1 = 16` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801..0804 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct VaultProofSheet {                                                                                         // | || [O.4] PS_DEF    ||
-    /** Earned Rung-2D baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-2D baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-2D DAR subcode (`801`, `802`, `803`, or `804`). */                                // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-2D DAR subcode (`801`, `802`, `803`, or `804`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static caliper and downward baton verdict (`+1` or `-2`). */                                       // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static caliper and downward baton verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 non-destructive self-audit verdict (`+1` or `-2`). */                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 non-destructive self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live vault-geometry verdict (`+1`, `0`, `-1`, or `-2`). */                                         // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live vault-geometry verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 /**
- * `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Line exceeds vault hull width.
+ * Re-exports the canonical Rung-2D `common::vault` diagnostic codes from Rung 1 `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_VAULT_HULL_OVERFLOW`: `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_VAULT_GUTTER_CUT`: `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_VAULT_BAD_PILLAR`: `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`
+ * - `DIAG_VAULT_SELF_AUDIT`: `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.4] DOC_801   ||
-pub const DIAG_VAULT_HULL_OVERFLOW: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] D801_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D801_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D801_3    ||
-    801,                                                                                                             // | || [O.4] D801_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D801_5    ||
-);                                                                                                                   // | || [O.4] D801_E    ||
-/**
- * `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Active code cuts into hotlink gutter.
- */                                                                                                                  // | || [O.4] DOC_802   ||
-pub const DIAG_VAULT_GUTTER_CUT: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] D802_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D802_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D802_3    ||
-    802,                                                                                                             // | || [O.4] D802_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D802_5    ||
-);                                                                                                                   // | || [O.4] D802_E    ||
-/**
- * `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Framed row missing pillar rail.
- */                                                                                                                  // | || [O.4] DOC_803   ||
-pub const DIAG_VAULT_BAD_PILLAR: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] D803_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D803_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D803_3    ||
-    803,                                                                                                             // | || [O.4] D803_4    ||
-    Tryte5Trunk::TrapParityCrc,                                                                                      // | || [O.4] D803_5    ||
-);                                                                                                                   // | || [O.4] D803_E    ||
-/**
- * `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Downward seal or vault self-audit tripwire.
- */                                                                                                                  // | || [O.4] DOC_804   ||
-pub const DIAG_VAULT_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] D804_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D804_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D804_3    ||
-    804,                                                                                                             // | || [O.4] D804_4    ||
-    Tryte5Trunk::Halt,                                                                                               // | || [O.4] D804_5    ||
-);                                                                                                                 // ==| || [O.4] D804_E    ||
+pub use crate::error::{                                                                                              // | || [O.4] D801_1    ||
+    DIAG_VAULT_BAD_PILLAR, DIAG_VAULT_GUTTER_CUT, DIAG_VAULT_HULL_OVERFLOW,                                          // | || [O.4] D801_2    ||
+    DIAG_VAULT_SELF_AUDIT,                                                                                           // | || [O.4] D801_3    ||
+};                                                                                                                 // ==| || [O.4] D804_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Keeps frame walls, column zones, and doc beams aligned across every OmniCode file.     : || [O.5] HUMAN     ||
@@ -513,6 +895,19 @@ pub const DIAG_VAULT_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(       
 // || | - - [ Group B.1.1.a: Pillar Geometry, Banner Detection, Z-Compact & Relief-Decor Stripping ] - - - - - - - - -  | || [GRP] B.1.1.a   ||
 /**
  * Returns `true` when `len` matches either Option A `vault_cols` (`143`) or `LEGACY_VAULT_COLS`.
+ *
+ * # Arguments
+ * - `len`: Observed visible byte length of a framed vault line (excluding trailing LF).
+ * - `vault_cols`: Active Sovereign vault width ceiling (normally [`SOVEREIGN_VAULT_COLS`]).
+ *
+ * # Returns
+ * - `true` iff `len == vault_cols` or `len == LEGACY_VAULT_COLS` (`140`); otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unsupported hull line width.
  */                                                                                                                  // | || [B.1] DOC_SW    ||
 #[must_use]                                                                                                          // | || [B.1] MU_SW     ||
 pub const fn is_supported_vault_width(len: usize, vault_cols: usize) -> bool {                                       // | || [B.1] FN_SW     ||
@@ -520,6 +915,19 @@ pub const fn is_supported_vault_width(len: usize, vault_cols: usize) -> bool {  
 }                                                                                                                    // | || [B.1] FN_SWE    ||
 /**
  * Returns the 0-based byte offset of the Sovereign Pillar (`122` for `143`, `119` for `140`).
+ *
+ * # Arguments
+ * - `line_len`: Observed visible line length in bytes.
+ *
+ * # Returns
+ * - Zero-based byte index (`usize`) of the two-pipe Sovereign Pillar (`122` for `143`, `119`
+ *   for `140`, or `line_len.saturating_sub(21)` for custom widths).
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)` using saturating subtraction.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: pillar alignment offset.
  */                                                                                                                  // | || [B.1] DOC_PI    ||
 #[must_use]                                                                                                          // | || [B.1] MU_PI     ||
 pub const fn vault_pillar_idx_for_width(line_len: usize) -> usize {                                                  // | || [B.1] FN_PI     ||
@@ -533,6 +941,18 @@ pub const fn vault_pillar_idx_for_width(line_len: usize) -> usize {             
 }                                                                                                                    // | || [B.1] FN_PIE    ||
 /**
  * Returns the 0-based byte offset of the Inner Room right rail (`120` at `143`, `117` at `140`).
+ *
+ * # Arguments
+ * - `line_len`: Observed visible vault line length in bytes.
+ *
+ * # Returns
+ * - Zero-based byte offset (`pillar_idx.saturating_sub(2)`) of the inner right rail.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: inner-room rail alignment.
  */                                                                                                                  // | || [B.1] DOC_RR    ||
 #[must_use]                                                                                                          // | || [B.1] MU_RR     ||
 pub const fn vault_room_right_idx_for_width(line_len: usize) -> usize {                                              // | || [B.1] FN_RR     ||
@@ -542,7 +962,20 @@ pub const fn vault_room_right_idx_for_width(line_len: usize) -> usize {         
  * Returns `true` when `line` opens a structural block banner beginning with `marker`.
  *
  * Strips leading comment/vault markers (`///`, `//!`, `//`, C block opener, `<!--`, `*`, `#`, `|`)
- * tagged open-border wrappers (`===[ ... ]===`) so quoted strings never pose as block headers.
+ * and tagged open-border wrappers (`===[ ... ]===`) so quoted strings never pose as headers.
+ *
+ * # Arguments
+ * - `line`: Raw source or documentation line slice to inspect.
+ * - `marker`: Expected structural banner prefix (e.g., `"BLOCK 1:"`, `"BLOCK 2:"`).
+ *
+ * # Returns
+ * - `true` when the stripped inner heading begins with `marker`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, monotonically shrinks `s` in the strip loop.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: banner detection checked in self-audit.
  */                                                                                                                  // | || [B.1] DOC_BB    ||
 #[must_use]                                                                                                          // | || [B.1] MU_BB     ||
 pub fn is_block_banner_line(line: &str, marker: &str) -> bool {                                                      // | || [B.1] FN_BB     ||
@@ -571,6 +1004,18 @@ pub fn is_block_banner_line(line: &str, marker: &str) -> bool {                 
 /**
  * Strips optional language comment leaders (`///`, `//!`, `//`, `#`, C block opener) cleanly to
  * Sovereign Vellum Vault border geometry (`+===...`, double-pipe walls, inner `|` rails).
+ *
+ * # Arguments
+ * - `line`: Raw line slice from any supported language or schema family.
+ *
+ * # Returns
+ * - Borrowed `&str` trimmed past at most one leading comment prefix and subsequent whitespace.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, `O(line.len())`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: feeds vault geometry checks.
  */                                                                                                                  // | || [B.1] DOC_SPX   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SPX    ||
 pub fn strip_vault_comment_prefix(line: &str) -> &str {                                                              // | || [B.1] FN_SPX    ||
@@ -585,6 +1030,20 @@ pub fn strip_vault_comment_prefix(line: &str) -> &str {                         
 }                                                                                                                    // | || [B.1] FN_SPXE   ||
 /**
  * Returns `true` when `line` is a bordered Sovereign Vellum Vault line fitting within `vault_cols`.
+ *
+ * # Arguments
+ * - `line`: Raw line slice to classify as a framed vault wall or cap.
+ * - `vault_cols`: Maximum permitted framed width (typically `143`).
+ *
+ * # Returns
+ * - `true` when `line.len() <= vault_cols` and its stripped body carries matching `+===..+`,
+ *   `+==[..+`, `+---..+`, double-pipe, or single-pipe outer borders; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: returns `false` on overflow.
  */                                                                                                                  // | || [B.1] DOC_SVL   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SVL    ||
 pub fn is_sovereign_vault_line(line: &str, vault_cols: usize) -> bool {                                              // | || [B.1] FN_SVL    ||
@@ -598,6 +1057,21 @@ pub fn is_sovereign_vault_line(line: &str, vault_cols: usize) -> bool {         
 }                                                                                                                    // | || [B.1] FN_SVLE   ||
 /**
  * Returns `true` when `line` is a wide Sovereign hull cap (`+===...===+`) exceeding `max_cols`.
+ *
+ * # Arguments
+ * - `line`: Raw line slice inspected for a Sovereign outer hull cap.
+ * - `max_cols`: Standard prose/code ceiling (typically `100`).
+ * - `vault_cols`: Sovereign framed hull width ceiling (typically `143`).
+ *
+ * # Returns
+ * - `true` iff `max_cols < line.len() <= vault_cols` and the stripped body is a `+===...===+`
+ *   hull cap wider than `max_cols`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: rejects caps `> vault_cols`.
  */                                                                                                                  // | || [B.1] DOC_SWC   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SWC    ||
 pub fn is_sovereign_wide_cap(line: &str, max_cols: usize, vault_cols: usize) -> bool {                               // | || [B.1] FN_SWC    ||
@@ -610,6 +1084,19 @@ pub fn is_sovereign_wide_cap(line: &str, max_cols: usize, vault_cols: usize) -> 
 }                                                                                                                    // | || [B.1] FN_SWCE   ||
 /**
  * Checks compact bracketed gutter elevation tokens like `[Z:+1]` alongside `Z=+1`.
+ *
+ * # Arguments
+ * - `line`: Raw line slice inspected for a bracketed Z-elevation tag.
+ * - `z_marker`: Canonical elevation marker using `=` (e.g., `"Z=+1"`, `"Z=0"`, `"Z=-1"`).
+ *
+ * # Returns
+ * - `true` when `line` contains `[<z_marker with '=' replaced by ':'>]`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; allocates one small formatted bracket token.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: elevation token check verified in audit.
  */                                                                                                                  // | || [B.1] DOC_ZC    ||
 #[must_use]                                                                                                          // | || [B.1] MU_ZC     ||
 pub fn contains_z_compact(line: &str, z_marker: &str) -> bool {                                                      // | || [B.1] FN_ZC     ||
@@ -619,6 +1106,19 @@ pub fn contains_z_compact(line: &str, z_marker: &str) -> bool {                 
 /**
  * Strips language comment leaders, right-hand Outer Gutter after the pillar, and concentric
  * Vault wall characters (`|`, `:`) to expose clean text inside any relief chamber.
+ *
+ * # Arguments
+ * - `line`: Raw line slice from a Sovereign vault chamber (Z=+1, Z=0, or Z=-1).
+ * - `vault_cols`: Active Sovereign vault hull width (`143`).
+ *
+ * # Returns
+ * - Owned `String` containing trimmed inner payload text free of comment and wall decor.
+ *
+ * # Panics & Invariants
+ * - Never panics; guards all slice indices with `.get(...)` and monotonically trims walls.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: handles missing pillar cleanly.
  */                                                                                                                  // | || [B.1] DOC_SMD   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SMD    ||
 pub fn strip_metadata_line_decor(line: &str, vault_cols: usize) -> String {                                          // | || [B.1] FN_SMD    ||
@@ -661,6 +1161,19 @@ pub fn strip_metadata_line_decor(line: &str, vault_cols: usize) -> String {     
 // || | - - [ Group B.2.1.a: `detect_framed_code_rail`, `classify_framed_code_zone` & `inspect_framed_code_line` ] - -  | || [GRP] B.2.1.a   ||
 /**
  * Splits a framed line into `(active_code_prefix, CodeRailMarker, right_gutter_label)`.
+ *
+ * # Arguments
+ * - `line`: Raw source or schema line inspected for an Option A right-hand rail marker.
+ *
+ * # Returns
+ * - `Some((prefix, marker, gutter))` when a recognized [`CodeRailMarker`] separates `prefix`
+ *   from a single right-gutter hotlink slot ending in double-pipe walls; otherwise `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, searches rail markers right-to-left deterministically.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: missing or malformed rail.
  */                                                                                                                  // | || [B.2] DOC_DFR   ||
 #[must_use]                                                                                                          // | || [B.2] MU_DFR    ||
 pub fn detect_framed_code_rail(line: &str) -> Option<(&str, CodeRailMarker, &str)> {                                 // | || [B.2] FN_DFR    ||
@@ -694,6 +1207,23 @@ pub fn detect_framed_code_rail(line: &str) -> Option<(&str, CodeRailMarker, &str
 }                                                                                                                    // | || [B.2] FN_DFRE   ||
 /**
  * Classifies an active code line length into one of the five Option A [`ColumnZone`] bands.
+ *
+ * # Arguments
+ * - `active_code_len`: Trimmed byte length of active code preceding the rail marker.
+ * - `total_line_len`: Full visible byte length of the framed row.
+ * - `marker`: Detected [`CodeRailMarker`] determining maximum safe code columns.
+ * - `vault_cols`: Canonical Option A hull width (`143`).
+ *
+ * # Returns
+ * - [`ColumnZone`] variant (`Golden`, `RiskyValid`, `RefactorOptimize`, `GutterCut`, or
+ *   `HullOverflow`).
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `O(1)` integer boundary classification.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `ColumnZone::HullOverflow`.
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `ColumnZone::GutterCut`.
  */                                                                                                                  // | || [B.2] DOC_CFZ   ||
 #[must_use]                                                                                                          // | || [B.2] MU_CFZ    ||
 pub fn classify_framed_code_zone(                                                                                    // | || [B.2] FN_CFZ    ||
@@ -721,6 +1251,21 @@ pub fn classify_framed_code_zone(                                               
 }                                                                                                                    // | || [B.2] FN_CFZE   ||
 /**
  * Inspects an Option A framed active code line returning `(zone, marker, active_len, max_code)`.
+ *
+ * # Arguments
+ * - `line`: Candidate Option A (`143`) or legacy (`140`) framed code line.
+ * - `vault_cols`: Canonical Sovereign hull width (`143`).
+ *
+ * # Returns
+ * - `Some((zone, marker, active_len, max_code))` when `line` matches a supported vault width,
+ *   carries an aligned pillar and closing border, and parses a [`CodeRailMarker`]; else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, guards `line.len() >= 121` before pillar indexing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `zone == GutterCut`.
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `None` on shifted pillar.
  */                                                                                                                  // | || [B.2] DOC_IFL   ||
 #[must_use]                                                                                                          // | || [B.2] MU_IFL    ||
 pub fn inspect_framed_code_line(                                                                                     // | || [B.2] FN_IFL    ||
@@ -739,6 +1284,21 @@ pub fn inspect_framed_code_line(                                                
 /**
  * Returns `true` when `line` is a valid Option A (`143`) or legacy (`140`) framed code row
  * whose active code payload does not exceed `max_cols.min(max_code)`.
+ *
+ * # Arguments
+ * - `line`: Candidate framed active code line.
+ * - `max_cols`: Active-code column budget (normally `100`).
+ * - `vault_cols`: Canonical Sovereign hull width (`143`).
+ *
+ * # Returns
+ * - `true` when [`inspect_framed_code_line`] succeeds and `active_len <= max_cols.min(max_code)`;
+ *   otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: active code exceeds budget.
  */                                                                                                                  // | || [B.2] DOC_SFCL  ||
 #[must_use]                                                                                                          // | || [B.2] MU_SFCL   ||
 pub fn is_sovereign_framed_code_line(line: &str, max_cols: usize, vault_cols: usize) -> bool {                       // | || [B.2] FN_SFCL   ||
@@ -756,6 +1316,19 @@ pub fn is_sovereign_framed_code_line(line: &str, max_cols: usize, vault_cols: us
 // || | - - [ Group B.3.1.a: `extract_open_border_tag`, `.adoc`/`.md` Beams & `is_md_v2_seal_exempt_line` ] - - - - -   | || [GRP] B.3.1.a   ||
 /**
  * Extracts `(tag_name, is_open)` from a tagged open-border `.adoc` or `.md` seam line.
+ *
+ * # Arguments
+ * - `line`: Raw line slice from an open-border AsciiDoc or Markdown document.
+ *
+ * # Returns
+ * - `Some((tag_name, true))` for `tag::<name>[]`, `Some((tag_name, false))` for `end::<name>[]`
+ *   (with optional trailing ` -->`), or `None` when absent or containing illegal tag chars.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, enforces `[A-Za-z0-9_-]` tag names.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: tag extraction verified in self-audit.
  */                                                                                                                  // | || [B.3] DOC_EOB   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EOB    ||
 pub fn extract_open_border_tag(line: &str) -> Option<(&str, bool)> {                                                 // | || [B.3] FN_EOB    ||
@@ -775,6 +1348,19 @@ pub fn extract_open_border_tag(line: &str) -> Option<(&str, bool)> {            
 }                                                                                                                    // | || [B.3] FN_EOBE   ||
 /**
  * Returns `true` when `line` opens a tagged open-border `.adoc` Block ceiling at `ceiling_cols`.
+ *
+ * # Arguments
+ * - `line`: Raw AsciiDoc line slice.
+ * - `ceiling_cols`: Exact expected beam width (normally `100`).
+ *
+ * # Returns
+ * - `true` iff `line.len() == ceiling_cols`, starts with `"// ==="`, and holds an open tag.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: beam length != `ceiling_cols`.
  */                                                                                                                  // | || [B.3] DOC_AO    ||
 #[must_use]                                                                                                          // | || [B.3] MU_AO     ||
 pub fn is_tagged_open_border_adoc_open(line: &str, ceiling_cols: usize) -> bool {                                    // | || [B.3] FN_AO     ||
@@ -784,6 +1370,19 @@ pub fn is_tagged_open_border_adoc_open(line: &str, ceiling_cols: usize) -> bool 
 }                                                                                                                    // | || [B.3] FN_AOE    ||
 /**
  * Returns `true` when `line` closes a tagged open-border `.adoc` Block floor at `ceiling_cols`.
+ *
+ * # Arguments
+ * - `line`: Raw AsciiDoc line slice.
+ * - `ceiling_cols`: Exact expected beam width (normally `100`).
+ *
+ * # Returns
+ * - `true` iff `line.len() == ceiling_cols`, starts with `"// ==="`, and holds a closing tag.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: floor length != `ceiling_cols`.
  */                                                                                                                  // | || [B.3] DOC_AC    ||
 #[must_use]                                                                                                          // | || [B.3] MU_AC     ||
 pub fn is_tagged_open_border_adoc_close(line: &str, ceiling_cols: usize) -> bool {                                   // | || [B.3] FN_AC     ||
@@ -793,6 +1392,20 @@ pub fn is_tagged_open_border_adoc_close(line: &str, ceiling_cols: usize) -> bool
 }                                                                                                                    // | || [B.3] FN_ACE    ||
 /**
  * Returns `true` when `line` is any exact-width tagged open-border `.adoc` Block/Room seam.
+ *
+ * # Arguments
+ * - `line`: Raw AsciiDoc line slice.
+ * - `ceiling_cols`: Exact expected beam width (normally `100`).
+ *
+ * # Returns
+ * - `true` iff `line.len() == ceiling_cols`, starts with `"// ==="` or `"// ---"`, and carries
+ *   a valid `tag::[]` or `end::[]` seam marker.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: seam width != `ceiling_cols`.
  */                                                                                                                  // | || [B.3] DOC_AS    ||
 #[must_use]                                                                                                          // | || [B.3] MU_AS     ||
 pub fn is_tagged_open_border_adoc_seam(line: &str, ceiling_cols: usize) -> bool {                                    // | || [B.3] FN_AS     ||
@@ -802,6 +1415,19 @@ pub fn is_tagged_open_border_adoc_seam(line: &str, ceiling_cols: usize) -> bool 
 }                                                                                                                    // | || [B.3] FN_ASE    ||
 /**
  * Returns `true` when `line` opens a tagged open-border `.md` Block ceiling at `ceiling_cols`.
+ *
+ * # Arguments
+ * - `line`: Raw Markdown line slice.
+ * - `ceiling_cols`: Exact expected beam width (normally `100`).
+ *
+ * # Returns
+ * - `true` iff `line` spans `ceiling_cols`, wraps `"<!-- ==="` .. `"[] -->"`, and opens a tag.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.md` ceiling width mismatch.
  */                                                                                                                  // | || [B.3] DOC_MO    ||
 #[must_use]                                                                                                          // | || [B.3] MU_MO     ||
 pub fn is_tagged_open_border_md_open(line: &str, ceiling_cols: usize) -> bool {                                      // | || [B.3] FN_MO     ||
@@ -812,6 +1438,19 @@ pub fn is_tagged_open_border_md_open(line: &str, ceiling_cols: usize) -> bool { 
 }                                                                                                                    // | || [B.3] FN_MOE    ||
 /**
  * Returns `true` when `line` closes a tagged open-border `.md` Block floor at `ceiling_cols`.
+ *
+ * # Arguments
+ * - `line`: Raw Markdown line slice.
+ * - `ceiling_cols`: Exact expected beam width (normally `100`).
+ *
+ * # Returns
+ * - `true` iff `line` spans `ceiling_cols`, wraps `"<!-- ==="` .. `"[] -->"`, and closes a tag.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.md` floor width mismatch.
  */                                                                                                                  // | || [B.3] DOC_MC    ||
 #[must_use]                                                                                                          // | || [B.3] MU_MC     ||
 pub fn is_tagged_open_border_md_close(line: &str, ceiling_cols: usize) -> bool {                                     // | || [B.3] FN_MC     ||
@@ -822,6 +1461,20 @@ pub fn is_tagged_open_border_md_close(line: &str, ceiling_cols: usize) -> bool {
 }                                                                                                                    // | || [B.3] FN_MCE    ||
 /**
  * Returns `true` when `line` is any exact-width tagged open-border `.md` Block/Room seam.
+ *
+ * # Arguments
+ * - `line`: Raw Markdown line slice.
+ * - `ceiling_cols`: Exact expected beam width (normally `100`).
+ *
+ * # Returns
+ * - `true` iff `line` spans `ceiling_cols`, starts with `"<!-- ==="` or `"<!-- ---"`, ends with
+ *   `"[] -->"`, and extracts a valid open or close tag.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `.md` seam width mismatch.
  */                                                                                                                  // | || [B.3] DOC_MS    ||
 #[must_use]                                                                                                          // | || [B.3] MU_MS     ||
 pub fn is_tagged_open_border_md_seam(line: &str, ceiling_cols: usize) -> bool {                                      // | || [B.3] FN_MS     ||
@@ -832,6 +1485,19 @@ pub fn is_tagged_open_border_md_seam(line: &str, ceiling_cols: usize) -> bool { 
 }                                                                                                                    // | || [B.3] FN_MSE    ||
 /**
  * Returns `true` when an `.adoc` payload declares modern tagged open-border Block ceilings.
+ *
+ * # Arguments
+ * - `text`: Full AsciiDoc document text slice.
+ *
+ * # Returns
+ * - `true` when any line starts with `"// ===[ BLOCK "` and contains `"]===""` and `" tag::"`;
+ *   otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; short-circuits on the first matching Block ceiling line.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: modern `.adoc` detection in self-audit.
  */                                                                                                                  // | || [B.3] DOC_AD    ||
 #[must_use]                                                                                                          // | || [B.3] MU_AD     ||
 pub fn is_tagged_open_border_adoc_doc(text: &str) -> bool {                                                          // | || [B.3] FN_AD     ||
@@ -842,6 +1508,20 @@ pub fn is_tagged_open_border_adoc_doc(text: &str) -> bool {                     
 }                                                                                                                    // | || [B.3] FN_ADE    ||
 /**
  * Returns `true` when `line` is a pure `=` or tagged open-border `.adoc` ceiling/floor beam.
+ *
+ * # Arguments
+ * - `line`: Raw AsciiDoc line slice.
+ * - `ceiling_cols`: Active open-border beam width (normally `100`).
+ *
+ * # Returns
+ * - `true` for exact tagged open/close `.adoc` beams or legacy pure-`=` beams of length
+ *   `ceiling_cols`, `143`, or `140`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: rejects off-width beam bars.
  */                                                                                                                  // | || [B.3] DOC_OBB   ||
 #[must_use]                                                                                                          // | || [B.3] MU_OBB    ||
 pub fn is_open_border_beam(line: &str, ceiling_cols: usize) -> bool {                                                // | || [B.3] FN_OBB    ||
@@ -862,6 +1542,19 @@ pub fn is_open_border_beam(line: &str, ceiling_cols: usize) -> bool {           
  * Because `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` is 88 fixed bytes and Markdown / open-border
  * JSONC lack AsciiDoc attribute interpolation, single-line `@scripture-seal:` / `@scripture_seal`
  * tags span 104..110 columns inside Block 1 comments and are exempted from the 100-col cap.
+ *
+ * # Arguments
+ * - `line`: Raw Block 1 Markdown or JSONC line slice.
+ *
+ * # Returns
+ * - `true` iff `line.len() <= MD_V2_SEAL_MAX_COLS` (`112`), trimmed text begins with
+ *   `@scripture_seal ` or `@scripture-seal:`, and carries `"OMNI-SEAL-V2:"`; else `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, strictly caps exemption at `112` cols.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: V2 line exceeding `112` cols.
  */                                                                                                                  // | || [B.3] DOC_MDV2  ||
 #[must_use]                                                                                                          // | || [B.3] MU_MDV2   ||
 pub fn is_md_v2_seal_exempt_line(line: &str) -> bool {                                                               // | || [B.3] FN_MDV2   ||
@@ -875,11 +1568,24 @@ pub fn is_md_v2_seal_exempt_line(line: &str) -> bool {                          
 /**
  * Evaluates an optional source line against `vault_cols` into `(VaultStatus, cols, zone, dar)`.
  *
+ * # Arguments
+ * - `line`: Optional source line slice (`None` enters calm standby `0:AWAIT`).
+ * - `vault_cols`: Active Sovereign hull width ceiling (normally `143`).
+ *
+ * # Returns
+ * - `(VaultStatus::Await, 0, 0, 0)` on `None`.
+ * - `(VaultStatus::Rollback, cols, 5, 801)` when `line.len() > vault_cols`.
+ * - `(VaultStatus::Rollback, cols, 4, 802)` when active code cuts into the right gutter.
+ * - `(VaultStatus::Rollback, cols, 0, 803)` when a framed line carries a shifted/missing pillar.
+ * - `(VaultStatus::Proceed, cols, zone_code, 0)` on valid framed (`1..=3`) or unframed (`0`).
+ *
+ * # Panics & Invariants
+ * - Never panics; clamps byte counts via `u32::try_from(...).unwrap_or(u32::MAX)`.
+ *
  * # Diagnostic & DAR Codes
- * - `None` -> `(VaultStatus::Await, 0, 0, 0)` (`Tryte5 245`)
- * - `line.len() > vault_cols` -> `(VaultStatus::Rollback, cols, 5, 801)` (`E-CORE-0801`)
- * - GutterCut zone -> `(VaultStatus::Rollback, cols, 4, 802)` (`E-CORE-0802`)
- * - Valid line -> `(VaultStatus::Proceed, cols, zone_code, 0)`
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: hull width overflow.
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: active code cuts gutter.
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: shifted/missing pillar.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_vault_line_status(                                                                                       // | || [B.3] FN_EV     ||
@@ -956,10 +1662,23 @@ const _: () = assert!(                                                          
 // || | ---[ A.2.1: Non-Destructive Rung-2D Vault Self-Audit ([MIN/REQ]) ]--------------------------------------------- | || [A.2.1] SELF_FN ||
 // || | - - [ Group A.2.1.a: Pillar, Decor, Zone & V2-Seal Sanity Checks ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 /**
- * Runs a non-destructive self-audit verifying `common::vault` rulers, decor, zones & seals.
+ * Runs a non-destructive self-audit verifying `common::vault` rulers, decor, zones, and seals.
+ *
+ * # Arguments
+ * - None; checks Option A pillar/inner-room offsets, block banners, Z-compact tokens, metadata
+ *   decor stripping, open-border tags, and Markdown V2 seal exemptions in memory.
+ *
+ * # Returns
+ * - `Ok(())` when every Option A geometric ruler and parser predicate holds cleanly.
  *
  * # Errors
- * Returns a static diagnostic string tagged `E-CORE-0804` if any vault predicate drifts.
+ * - Returns `Err(&'static str)` tagged `E-CORE-0804` if any vault predicate drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: vault geometry self-audit trip.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn vault_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] FN_SA     ||
     if vault_pillar_idx_for_width(SOVEREIGN_VAULT_COLS) != 122                                                       // | || [A.2] SA_C1     ||
@@ -985,10 +1704,21 @@ pub fn vault_self_audit() -> Result<(), &'static str> {                         
 /**
  * Runs the `common::vault` Signal Triad gate over `line` and `vault_cols`.
  *
+ * # Arguments
+ * - `line`: Optional source line slice (`None` yields `VaultStatus::Await`).
+ * - `vault_cols`: Active Sovereign hull width ceiling (normally `143`).
+ *
+ * # Returns
+ * - [`VaultStatus::Halt`] on self-audit failure, else [`eval_vault_line_status`] verdict.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed (`Halt`) when [`vault_self_audit`] fails ahead of geometry scans.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `VaultStatus::Halt` (`E-CORE-0804`)
- * - Hull overflow / gutter cut / bad pillar -> `VaultStatus::Rollback` (`0801`/`0802`/`0803`)
- * - `None` -> `VaultStatus::Await` (`Tryte5 245`)
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: hull width overflow.
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: active code cuts gutter.
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: bad pillar alignment.
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: preflight self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn vault_triad_gate(line: Option<&str>, vault_cols: usize) -> VaultStatus {                                      // | || [A.3] FN_TG     ||
@@ -1010,6 +1740,22 @@ pub fn vault_triad_gate(line: Option<&str>, vault_cols: usize) -> VaultStatus { 
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies `ColumnZoneMetrics` integer scoring, gauge formatting, C.1
+     * Flight Card clearance, and C.4 pillar commit (`O.4`/`B.1`/`C.1`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if golden score != `+100` or pillar commit != `Ok(122)`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0801..0804 | Tryte5 243..251]`: verifies clean `+1:PROCEED` (`0` faults).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_vault_sec1_always_pass_metrics_and_commit() {                                                            // | || [A.4] SEC1_PASS ||
         let mut m = ColumnZoneMetrics::default();                                                                    // | || [A.4] T1_M0     ||
@@ -1021,6 +1767,22 @@ mod tests {                                                                     
         assert!(can_commit_vault_card(&card));                                                                       // | || [A.4] T1_CAN    ||
         assert_eq!(commit_vault_pillar_col(&card, SOVEREIGN_VAULT_COLS), Ok(122));                                   // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): proves lines exceeding `SOVEREIGN_VAULT_COLS` (`144` cols) map to
+     * `E-CORE-0801` rollback, withhold `baton_mask`, and fail C.4 commit (`B.3`/`C.1`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if overflowing rows project wrong tag or release non-zero baton.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: 144-col hull overflow.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_vault_sec2_never_fail_overflow_and_gutter_cut() {                                                        // | || [A.4] SEC2_FAIL ||
         let over = "x".repeat(SOVEREIGN_VAULT_COLS + 1);                                                             // | || [A.4] T2_OV     ||
@@ -1030,6 +1792,22 @@ mod tests {                                                                     
         assert_eq!(commit_vault_pillar_col(&card, SOVEREIGN_VAULT_COLS), Err("E-CORE-0801"));                        // | || [A.4] T2_ERR    ||
         assert_eq!(card.baton_mask, 0);                                                                              // | || [A.4] T2_BTN    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants): verifies exact `100`-col tagged `.adoc` open-border beams and
+     * `CodeRailMarker::SlashStd` active-code ceiling (`116` at pillar `122`) (`O.4`/`B.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` on beam width or rail-column ceiling calculation drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0801..0803 | Tryte5 249..251]`: exact beam and rail ceiling invariants.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_vault_sec3_invariants_open_border_and_rails() {                                                          // | || [A.4] SEC3_INV  ||
         let seam = format!("// ===[ BLOCK 1 ]==={} tag::b1[]", "=".repeat(70));                                      // | || [A.4] T3_SM     ||
@@ -1038,6 +1816,23 @@ mod tests {                                                                     
         assert!(is_open_border_beam(&seam, ADOC_CEILING_COLS));                                                      // | || [A.4] T3_OB     ||
         assert_eq!(CodeRailMarker::SlashStd.max_code_cols_for_pillar(122), 116);                                     // | || [A.4] T3_MC     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies `is_vault_ready`, `vault_status`, `VAULT_MODULE_ID`, and
+     * 16-byte `vault_proof_sheet` baton issuance vs. overflow withholding (`A.5`/`C.1`/`C.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if Proof Sheet fails to emit `0x08` on clean lines or fails to
+     *   withhold baton (`escalation_code = 801`) on overflow.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `ps_bad.escalation_code`.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_vault_sec4_emergence_proof_sheet_and_readiness() {                                                       // | || [A.4] SEC4_EMER ||
         let ps_ok = vault_proof_sheet(Some("let ok = 1;"), SOVEREIGN_VAULT_COLS);                                    // | || [A.4] T4_OK     ||
@@ -1063,7 +1858,19 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Compile-time `const` proof certifying Rung-1/2A/2C seals, Option A rulers & 20B/16B POD sizes.
+ * Compile-time `const` proof certifying Rung-1/2A/2C seals, Option A rulers, and POD sizes.
+ *
+ * # Arguments
+ * - None; pure compile-time verification over `O.3`, `O.4`, and downward Rung-1/2A/2C seals.
+ *
+ * # Returns
+ * - `true` iff all Rung-2D Option A rulers and downward seals hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `sec1_verify = -2`.
  */                                                                                                                  // | || [A.5] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.5] MU_SP     ||
 pub const fn vault_static_proof() -> bool {                                                                          // | || [A.5] FN_SP     ||
@@ -1083,8 +1890,24 @@ pub const fn vault_static_proof() -> bool {                                     
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`VaultProofSheet`].
  *
  * Combines compile-time [`vault_static_proof`] (Sec 1), [`vault_self_audit`] (Sec 2),
- * [`eval_vault_line_status`] (Sec 3), and emergent readiness (Sec 4) in one pass. Releases a
- * non-zero `earned_baton` strictly when `validity > 0` and `t4_verdict >= 0`.
+ * [`eval_vault_line_status`] (Sec 3), and emergent readiness (Sec 4) in one pass.
+ *
+ * # Arguments
+ * - `line`: Optional source line slice (`None` yields calm standby `t4_verdict = 0`).
+ * - `vault_cols`: Active Sovereign hull width ceiling (normally `143`).
+ *
+ * # Returns
+ * - Fixed 16-byte [`VaultProofSheet`] releasing `VAULT_BATON_BIT` (`0x08`) in the upper 16 bits
+ *   of `earned_baton` strictly when `validity > 0 && t4_verdict >= 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; monotone meet `t4_verdict = min(sec1..4)`, fails closed on Sec 1/2 drift.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `escalation_code = 801`.
+ * - `[E-CORE-0802 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `escalation_code = 802`.
+ * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `escalation_code = 803`.
+ * - `[E-CORE-0804 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `escalation_code = 804` on audit trip.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn vault_proof_sheet(line: Option<&str>, vault_cols: usize) -> VaultProofSheet {                                 // | || [A.5] FN_PS     ||
@@ -1182,11 +2005,24 @@ pub fn vault_proof_sheet(line: Option<&str>, vault_cols: usize) -> VaultProofShe
 /**
  * Populates a 20-byte stack [`VaultFlightCard`] from Block 4 `A.5` [`vault_proof_sheet`] (`1x`).
  *
+ * # Arguments
+ * - `line` - Optional source line evaluated against `vault_cols` through Block 4 `A.5`.
+ * - `vault_cols` - Active Sovereign Frame column ceiling (typically `143` or `140`).
+ *
+ * # Returns
+ * A stack-allocated [`VaultFlightCard`] carrying earned baton bit `0x08`, line width, zone code,
+ * Tryte5 trunk byte, and Double-Rail Macro/Micro posture.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes [`vault_proof_sheet`] once (`1x`) and zeroes `baton_mask` on failure.
+ *
  * # Diagnostic & DAR Codes
- * - Valid line -> `micro_si = +1`, `dar_code = 0`, `baton_mask = 0x08`
- * - `None` -> `micro_si = 0`, `dar_code = 0`, `tryte5_trunk = 245`, `baton_mask = 0x08`
- * - Overflow / gutter cut / bad pillar -> `micro_si = -1`, `dar_code = 801..=803`, `baton_mask = 0`
- * - Self-audit trip -> `macro_cpi = -2`, `dar_code = 804` (`E-CORE-0804`), `baton_mask = 0`
+ * - `[T-CORE-0800 | Tryte5 246 Proceed]` - Valid geometry (`baton_mask = 0x08`).
+ * - `[I-CORE-0800 | Tryte5 245 Await]` - `None` line resting calmly (`baton_mask = 0x08`).
+ * - `[E-CORE-0801 | Tryte5 249 TrapBounds]` - Line overflow (`dar_code = 801`).
+ * - `[E-CORE-0802 | Tryte5 249 TrapBounds]` - Gutter cut (`dar_code = 802`).
+ * - `[E-CORE-0803 | Tryte5 251 TrapParityCrc]` - Pillar fault (`dar_code = 803`).
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Self-audit or seal trip (`dar_code = 804`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn vault_flight_card(line: Option<&str>, vault_cols: usize) -> VaultFlightCard {                                 // | || [C.1] FN_FC     ||
@@ -1223,8 +2059,25 @@ pub fn vault_flight_card(line: Option<&str>, vault_cols: usize) -> VaultFlightCa
 /**
  * Runs Block 4 [`vault_triad_gate`] on `line` and returns `Ok(())` or its [`VaultStatus`] fault.
  *
+ * # Arguments
+ * - `line` - Source line checked against Sovereign Vault column and gutter laws.
+ * - `vault_cols` - Active Sovereign Frame column ceiling (`143` or `140`).
+ *
+ * # Returns
+ * `Ok(())` when the Signal Triad evaluates to `Proceed` or `Await`.
+ *
  * # Errors
- * Returns `Err(VaultStatus::Rollback)` (`0801..=0803`) or `Err(VaultStatus::Halt)` (`0804`).
+ * Returns `Err(VaultStatus::Rollback)` on overflow, gutter cut, or pillar faults, or
+ * `Err(VaultStatus::Halt)` if preflight self-audit fails.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; delegates directly to Block 4 `A.3` [`vault_triad_gate`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249 TrapBounds]` - Overflow fault (`VaultStatus::Rollback`).
+ * - `[E-CORE-0802 | Tryte5 249 TrapBounds]` - Gutter cut fault (`VaultStatus::Rollback`).
+ * - `[E-CORE-0803 | Tryte5 251 TrapParityCrc]` - Pillar alignment fault (`VaultStatus::Rollback`).
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Self-audit or seal trip (`VaultStatus::Halt`).
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 pub fn execute_vault_check(line: &str, vault_cols: usize) -> Result<(), VaultStatus> {                               // | || [C.1] FN_EX     ||
     match vault_triad_gate(Some(line), vault_cols) {                                                                 // | || [C.1] EX_M      ||
@@ -1234,6 +2087,19 @@ pub fn execute_vault_check(line: &str, vault_cols: usize) -> Result<(), VaultSta
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when `common::vault` earns a non-zero baton via [`vault_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when Block 4 `A.5` emits a non-zero `earned_baton` at `SOVEREIGN_VAULT_COLS`.
+ *
+ * # Panics & Invariants
+ * Never panics. Runs one `1x` preflight proof-sheet pass with zero allocations.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0800 | Tryte5 245 Await]` - `true` (Rung-2D leaf ready on standby).
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - `false` (preflight self-audit or seal trip).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_vault_ready() -> bool {                                                                                    // | || [C.1] FN_RDY    ||
@@ -1241,6 +2107,19 @@ pub fn is_vault_ready() -> bool {                                               
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-2D telemetry probes.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_vault_ready`] succeeds; otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Always returns a static 7-bit ASCII uppercase telemetry token.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0800 | Tryte5 245 Await]` - `"READY"` telemetry status.
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - `"UNAVAILABLE"` telemetry status.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn vault_status() -> &'static str {                                                                              // | || [C.1] FN_STS    ||
@@ -1260,6 +2139,21 @@ pub fn vault_status() -> &'static str {                                         
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`VaultFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`VaultFlightCard`] emitted by [`vault_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` prioritizing `macro_cpi <= 0` fail-closed before micro checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0800 | Tryte5 246 Proceed]` - `"CLEAR:PROCEED"` posture.
+ * - `[I-CORE-0800 | Tryte5 245 Await]` - `"CLEAR:AWAIT"` posture.
+ * - `[E-CORE-0801 | Tryte5 249 TrapBounds]` - `"THROW:ROLLBACK"` posture (also `0802`/`0803`).
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - `"TRIP:HALT"` posture.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_vault_rail_label(card: &VaultFlightCard) -> &'static str {                                      // | || [C.2] FN_PRL    ||
@@ -1275,6 +2169,21 @@ pub const fn project_vault_rail_label(card: &VaultFlightCard) -> &'static str { 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`VaultFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card` - Reference to the [`VaultFlightCard`] to project.
+ *
+ * # Returns
+ * A byte guaranteed to lie in `243..=255` (`Tryte5Trunk::Halt` when `macro_cpi <= 0`,
+ * `card.tryte5_trunk` when `>= 243`, or `Tryte5Trunk::NullSentinel` otherwise).
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` clamping out-of-band values to `255` (`NullSentinel`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Forced when `card.macro_cpi <= 0`.
+ * - `[E-CORE-0801 | Tryte5 249 TrapBounds]` - Passed through for overflow/gutter faults.
+ * - `[E-CORE-0803 | Tryte5 251 TrapParityCrc]` - Passed through for pillar faults.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_vault_tryte5(card: &VaultFlightCard) -> u8 {                                                    // | || [C.2] FN_PT5    ||
@@ -1288,6 +2197,22 @@ pub const fn project_vault_tryte5(card: &VaultFlightCard) -> u8 {               
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`VaultFlightCard`] onto its canonical Rung-2D diagnostic tag string.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`VaultFlightCard`] to map.
+ *
+ * # Returns
+ * Static tag `"E-CORE-0801"`, `"E-CORE-0802"`, `"E-CORE-0803"`, `"E-CORE-0804"`,
+ * `"I-CORE-0800"`, or `"T-CORE-0800"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn`; `macro_cpi <= 0` always resolves to `"E-CORE-0804"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249 TrapBounds]` - Line overflow tag.
+ * - `[E-CORE-0802 | Tryte5 249 TrapBounds]` - Gutter cut tag.
+ * - `[E-CORE-0803 | Tryte5 251 TrapParityCrc]` - Pillar alignment fault tag.
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Self-audit or seal trip tag.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_vault_diag_tag(card: &VaultFlightCard) -> &'static str {                                        // | || [C.2] FN_PDT    ||
@@ -1312,10 +2237,24 @@ pub const fn project_vault_diag_tag(card: &VaultFlightCard) -> &'static str {   
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity constant for `common::vault` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.common.vault"`. Non-empty 7-bit ASCII string checked at
+ * compile time in [`can_commit_vault_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Empty or mismatched identity fails Rung-2D commit gates.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const VAULT_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.common.vault";                                // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Block 1..5 closure for `common::vault` (`1`).
+ *
+ * # Value & Invariants
+ * `1u32`. Read downward by `common::contracts` and `common::mod` in `const` assertions to confirm
+ * Rung-2D closure in `O(1)` without re-climbing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Zero seal halts Rung-2D and dependent leaves.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const VAULT_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -1328,6 +2267,22 @@ pub const VAULT_SEALED: u32 = 1;                                                
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & Pillar-Column Emitter ] - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit vault geometry outputs.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`VaultFlightCard`] evaluated under Commit Law pins.
+ *
+ * # Returns
+ * `true` only when `VAULT_SEALED == 1`, [`vault_static_proof`] holds, `rev == VAULT_REV`,
+ * `baton_mask == VAULT_BATON_BIT`, `macro_cpi > 0`, `micro_si >= Await`, `dar_code == 0`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` rejecting `-1:ROLLBACK` and `NULL:HALT` cards unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0800 | Tryte5 246 Proceed]` - Commit permitted (`true`).
+ * - `[E-CORE-0801 | Tryte5 249 TrapBounds]` - Refused when `dar_code != 0` (`false`).
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Refused when `macro_cpi <= 0` or seal invalid (`false`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_vault_card(card: &VaultFlightCard) -> bool {                                                 // | || [C.4] FN_CAN    ||
@@ -1344,8 +2299,25 @@ pub const fn can_commit_vault_card(card: &VaultFlightCard) -> bool {            
 /**
  * Atomically verifies [`can_commit_vault_card`] + width support before emitting pillar offset.
  *
+ * # Arguments
+ * - `card` - Precomputed [`VaultFlightCard`] proving Rung-2D clearance.
+ * - `width` - Candidate Sovereign Vault total line width (expected `143` or `140`).
+ *
+ * # Returns
+ * `Ok(usize)` containing the 0-based pillar column index from [`vault_pillar_idx_for_width`].
+ *
  * # Errors
- * Returns `Err(project_vault_diag_tag(card))` (`"E-CORE-0801"`..`"E-CORE-0804"`) if commit fails.
+ * Returns `Err(project_vault_diag_tag(card))` if the Flight Card fails Commit Law checks, or
+ * `Err("E-CORE-0803")` when `width` is not a supported vault width.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` enforcing atomic width and Flight Card verification.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801 | Tryte5 249 TrapBounds]` - Overflow card refusal tag.
+ * - `[E-CORE-0802 | Tryte5 249 TrapBounds]` - Gutter cut card refusal tag.
+ * - `[E-CORE-0803 | Tryte5 251 TrapParityCrc]` - Unsupported width or pillar fault refusal tag.
+ * - `[E-CORE-0804 | Tryte5 243 Halt]` - Self-audit or unsealed card refusal tag.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_vault_pillar_col(                                                                                // | || [C.4] FN_CMT    ||
     card: &VaultFlightCard,                                                                                          // | || [C.4] CMT_A1    ||

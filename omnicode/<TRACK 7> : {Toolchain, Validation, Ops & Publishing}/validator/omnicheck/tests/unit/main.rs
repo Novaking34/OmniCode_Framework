@@ -1,5 +1,5 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Tier-2 Unit Runner (`0x003E`)           | [Z:+1] META    || [Z:+1] METADATA ||
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Tier-2 Unit Runner (`0x07FE`)           | [Z:+1] META    || [Z:+1] METADATA ||
 // || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [M.0] OPEN      ||
@@ -18,7 +18,7 @@
 // || | @file          validator/omnicheck/tests/unit/main.rs                                                           | || [M.1] FILE      ||
 // || | @id            omnicode.track7.validator.omnicheck.tests.unit                                                   | || [M.2] ID        ||
 // || | @group         track7.validator.omnicheck                                                                       | || [M.2] GROUP     ||
-// || | @layer         Track 7 Verification Floor - Tier-2 Isolated Unit Convergence Runner (`0x003E`)                  | || [M.2] LAYER     ||
+// || | @layer         Track 7 Verification Floor - Tier-2 Isolated Unit Convergence Runner (`0x07FE`)                  | || [M.2] LAYER     ||
 // || | @archetype     rust_unit_test | verification_probe | std_only | zero_deps | zero_unsafe | tier_1_working        | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> [ rust_vault_unit_test ] | Option A 143+1 LF = 144 B | Rust 2024                        | || [M.2] ONTOLOGY  ||
 // || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.b   ||
@@ -26,7 +26,7 @@
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-29                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -35,19 +35,19 @@
 // || | ---[ M.4.1: Architectural Role, Chassis Envelope & Runner Seams ([MIN/REQ]) ]---------------------------------- | || [M.4.1] ROLE_SM ||
 // || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
 // || | @system        OmniCode Track 7 Verification Floor (`unit_tests` Stage-2 Convergence Runner)                    | || [M.4] SYSTEM    ||
-// || | @role          Mount 8 Unit Domains & Converge `error..scripture` Into Stage-2 Baton `0x003E`                   | || [M.4] ROLE      ||
+// || | @role          Mount 8 Unit Domains & Converge `error..auditors` Into Stage-2 Baton `0x07FE`                    | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Tier-2 Unit Runner)                               | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only | zero_unsafe | repr_c                                            | || [M.5] PROFILE   ||
-// || | @scale         O(M) over 8 registered domains (`0x0002|..|0x0020 == 0x003E` Stage-2 baton)                      | || [M.5] SCALE     ||
+// || | @scale         O(M) over 8 registered domains (`0x0002|..|0x0740 == 0x07FE`, 60 coded links)                    | || [M.5] SCALE     ||
 // || | @format        rust_vault_unit_test                                                                             | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-bit <=> Option A 143+1 LF = 144 B                                  | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT (-2) | MIN=0x0002 (error) | IDEAL=0x003E (5 folders) | MAX=8 Domains                   | || [EXT] ENVELOPE  ||
+// || | @envelope      NULL:HALT (-2) | MIN=0x0002 (error) | IDEAL=0x07FE (7 suites) | MAX=8 Domains                    | || [EXT] ENVELOPE  ||
 // || | @tags          domain:tests class:rust_metadata.unit_test schema_tier:standard                                  | || [EXT] CUSTOM    ||
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
 // || | @seams         in: unit/{error,common,core,rules,scripture,fmt,cli,auditors} | uses: common | out: cargo test   | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; multi-line rustdoc).     | || [M.6] INVAR 1   ||
-// || |                2. Converges Stage-2 Proof Sheets (`0x003E`) and gates Tier-3 Clean Water Filter advancement.    | || [M.6] INVAR 2   ||
-// || |                3. Preserves untouched `fmt`, `cli`, and `auditors` mounts cleanly inside the 8-domain roster.   | || [M.6] INVAR 3   ||
+// || |                2. Converges Stage-2 Proof Sheets (`0x07FE`, 60 links) and gates Tier-3 advancement.             | || [M.6] INVAR 2   ||
+// || |                3. Preserves untouched `cli` mount cleanly alongside `fmt` & 3-wing `auditors` in 8 domains.     | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
@@ -66,9 +66,9 @@
 // ||   :   For Everyday Builders: Runs every isolated unit check from one clean entry point so small boundary bugs     : || [M.8] HUMAN     ||
 // ||   :     are proven cleanly before cross-module pipelines or full CLI binary tests run.                            : || [M.8] HUMAN+    ||
 // ||   :   For Intermediate Developers: Mounts `common`, `error`, `common_unit`, `core`, `rules`, `scripture`, `fmt`,  : || [M.8] INTERMED  ||
-// ||   :     `cli`, and `auditors`, converging Rung `1..5` Proof Sheets into Stage-2 baton `0x003E`.                   : || [M.8] INTERMED+ ||
-// ||   :   For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter runner uniting Rungs `1..5` unit mirrors    : || [M.8] ENGINE    ||
-// ||   :     (`0x0002|0x0004|0x0008|0x0010|0x0020 == 0x003E`) and certifying `FILTER_TIER_INTEGRATED` advancement.     : || [M.8] ENGINE+   ||
+// ||   :     `cli`, and `auditors`, converging Rung `1..8` & Wing-7A Proof Sheets into Stage-2 baton `0x07FE`.         : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter runner uniting Rungs `1..8` & Wing-7A       : || [M.8] ENGINE    ||
+// ||   :     (`0x0002|..|0x0080|0x0740 == 0x07FE`, `60` links) and certifying `FILTER_TIER_INTEGRATED` advancement.    : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.9] OPEN      ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
@@ -83,27 +83,26 @@
 // || Level 2 Chambers: [O.0] Index | O.1 Mod Doc | O.2 Imports | O.3 Pins | O.4 Status & PODs | O.5 Model | O.6 Gate     || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Unit Runner Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [REQ] O.0 INDEX ||
-// || | - [class]  rust_opening.unit_test : Tier-2 unit binary entrypoint converging 8 domain suites (`0x003E`).        | || [O.0] HOST_CLS  ||
+// || | - [class]  rust_opening.unit_test : Tier-2 unit binary entrypoint converging 8 domain suites (`0x07FE`).        | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [MIN/REQ] Suite Rustdoc & Allow: Closed `/*! ... */` docs + `#![allow(dead_code)]`.                  | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Domain Mounts        : Mounts `common`, `error..scripture`, `fmt`, `cli`, and `auditors`.  | || [O.0] ITEM_2    ||
-// || | - [O.3]    [MIN/REQ] Runner Pins & Mask   : Rev 5, tier `2`, `0x003E` Stage-2 baton & 8 registered domains.     | || [O.0] ITEM_3    ||
+// || | - [O.3]    [MIN/REQ] Runner Pins & Mask   : Rev 5, tier `2`, `0x07FE` Stage-2 baton & 8 registered domains.     | || [O.0] ITEM_3    ||
 // || | - [O.4]    [STD]     Status & Proof PODs  : `UnitRunnerStatus`, 12B FlightCard & 16B ProofSheet.                | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Audience & Gate  : Everyday/Intermediate/Systems model + verified `@intake_posture`.   | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Runner Multi-Line Rustdoc & Dead-Code Allowance | Z=0 THRESHOLD ]--------------------------------------+ || [O.1] SUITE_DOC ||
 // || | DOC: WHAT - Documents the Tier-2 Unit Cargo test binary (`unit_tests`) entrypoint.                              | || [O.1] DOC_WHAT  ||
-// || | DOC: WHY  - Unifies all 8 unit domains and proves Stage-2 Clean Water Filter convergence (`0x007E`).            | || [O.1] DOC_WHY   ||
+// || | DOC: WHY  - Unifies all 8 unit domains and proves Stage-2 Clean Water Filter convergence (`0x07FE`).            | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Closed `/*! ... */` multi-line docs + `#![allow(dead_code)]` cleanly inside `O.1.1`.                | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Closed Multi-Line Documentation & Allow Latch ([MIN/REQ]) ]---------------------------------------- | || [O.1.1] DOC_STD ||
 // || | - - [ Group O.1.1.a: Unit Runner Header & Clean Water Filter Convergence ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 /*!
- * Track 7 Tier-2 Isolated Unit test binary entrypoint (`0x007E` Stage-2 convergence).
+ * Track 7 Tier-2 Isolated Unit test binary entrypoint (`0x07FE` Stage-2 convergence).
  *
  * # Clean Water Filter Stage 2
  * Converges unit Proof Sheets from `error` (`0x0002`), `common_unit` (`0x0004`), `core`
- * (`0x0008`), `rules` (`0x0010`), `scripture` (`0x0020`), and `auditors::framework` (`0x0040`)
- * alongside `fmt`, `cli`, and remaining `auditors`, advancing cleanly into
- * `FILTER_TIER_INTEGRATED`.
+ * (`0x0008`), `rules` (`0x0010`), `scripture` (`0x0020`), `fmt` (`0x0080`), and 3-wing
+ * `auditors` (`0x0740`) alongside `cli`, advancing cleanly into `FILTER_TIER_INTEGRATED`.
  */                                                                                                                  // | || [O.1] MOD_DOC   ||
 #![allow(dead_code, unused_imports)]                                                                               // ==| || [PIN] ALLOW_DC  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -131,8 +130,8 @@ use crate::common::{                                                            
 use omnicheck::error::Tryte5Trunk;                                                                                 // ==| || [O.2] USE_T5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Tier-2 Runner Pins, Baton & Domain Roster | Z=0 PINS ]---------------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Locks Rev 5, macro tier `2`, Stage-2 expected baton `0x007E` & 8 mounted domains.                   | || [O.3] DOC_WHAT  ||
-// || | DOC: WHY  - Proves all 6 upgraded unit folders converge cleanly alongside `fmt`, `cli`, and `auditors`.         | || [O.3] DOC_WHY   ||
+// || | DOC: WHAT - Locks Rev 5, macro tier `2`, Stage-2 expected baton `0x07FE` & 8 mounted domains.                   | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Proves all 7 upgraded unit suites converge cleanly alongside `cli` in 8 domains.                    | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Checked statically in Block 4 `A.1` const assertions before any runtime test executes.              | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Runner Revision, Stage-2 Baton & Domain Roster ([MIN/REQ]) ]--------------------------------------- | || [O.3.1] VECTORS ||
 // || | - - [ Group O.3.1.a: Tier-2 Unit Runner Constants ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
@@ -140,10 +139,20 @@ use omnicheck::error::Tryte5Trunk;                                              
 pub const UNIT_RUNNER_REV: u32 = 5;                                                                                // ==| || [PIN] REV=5     ||
 /** Macro altitude tier identifier (`2` = Tier-2 Isolated Unit Mesh). */                                             // | || [O.3] DOC_TIER  ||
 pub const SUITE_TIER: u8 = 2;                                                                                      // ==| || [PIN] TIER=2    ||
-/** Cumulative Stage-2 unit baton (`0x0002|0x0004|0x0008|0x0010|0x0020|0x0040 == 0x007E`). */                        // | || [O.3] DOC_BTN   ||
-pub const UNIT_STAGE2_EXPECTED_BATON: u32 = 0x007E;                                                                // ==| || [PIN] BTN=007E  ||
-/** Minimum coded links proven across the 6 upgraded Tier-2 unit folders (`31`). */                                  // | || [O.3] DOC_LNK   ||
-pub const UNIT_STAGE2_EXPECTED_LINKS: u16 = 31;                                                                    // ==| || [PIN] LNK=31    ||
+/**
+ * Cumulative Stage-2 unit baton (`0x0002|..|0x0080|0x0740 == 0x07FE`).
+ *
+ * # Value & Invariants
+ * Unites Rungs `1..5` (`0x003E`), Wing 7A `fmt` (`0x0080`), and 3-wing `auditors` (`0x0740`).
+ */                                                                                                                  // | || [O.3] DOC_BTN   ||
+pub const UNIT_STAGE2_EXPECTED_BATON: u32 = 0x07FE;                                                                // ==| || [PIN] BTN=07FE  ||
+/**
+ * Coded links proven across Rung `1..8` & Wing-7A `fmt` (`48 + 12 = 60`).
+ *
+ * # Value & Invariants
+ * Embedded into `unit_runner_filter_receipt()` for Stage-3 advancement checks.
+ */                                                                                                                  // | || [O.3] DOC_LNK   ||
+pub const UNIT_STAGE2_EXPECTED_LINKS: u16 = 60;                                                                    // ==| || [PIN] LNK=60    ||
 /** Registered domain modules mounted inside Tier-2 unit testing (`8`). */                                           // | || [O.3] DOC_DOM   ||
 pub const DOMAINS: [&str; 8] = [                                                                                     // | || [PIN] DOM_0     ||
     "error", "common", "core", "rules", "scripture", "fmt", "cli", "auditors",                                       // | || [PIN] DOM_1     ||
@@ -216,9 +225,9 @@ pub struct UnitRunnerProofSheet {                                               
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Runs every isolated unit domain from one clean entry point before integration tests.   : || [O.5] HUMAN     ||
 // ||   : For Intermediate Developers: Mounts 8 unit domains (`error..scripture`, `fmt`, `cli`, `auditors`) and locks   : || [O.5] INTERMED  ||
-// ||   :   `UNIT_STAGE2_EXPECTED_BATON = 0x003E` before Block 3 converges the five upgraded unit Proof Sheets.         : || [O.5] INTERMED+ ||
+// ||   :   `UNIT_STAGE2_EXPECTED_BATON = 0x07FE` (`60` links) before Block 3 converges all 7 unit Proof Sheets.        : || [O.5] INTERMED+ ||
 // ||   : For Senior Engineers & CPI-SI Agents: Zero-dep Tier-2 Clean Water Filter convergence binary anchoring         : || [O.5] ENGINE    ||
-// ||   :   Stage-2 (`0x0002|0x0004|0x0008|0x0010|0x0020 == 0x003E`) advancement into Tier-3 `integrated_tests`.        : || [O.5] ENGINE+   ||
+// ||   :   Stage-2 (`0x0002|..|0x0080|0x0740 == 0x07FE`) advancement into Tier-3 `integrated_tests`.                   : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
 // ||   : @intake_posture class=rust_opening.unit_test | zero_deps=true | zero_unsafe=true | repr_c=true                : || [O.6] POSTURE   ||
@@ -231,9 +240,9 @@ pub struct UnitRunnerProofSheet {                                               
 // || Level 2 Cogs: [B.0] Order List | [B.1] Domains | [B.2] Baton Rollup | [B.3] Filter Receipt | [B.4] WHY/Gate         || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
-// || | - [class] rust_body.unit_test : Stage-2 convergence oracle uniting 6 upgraded unit folders (`0x007E`).          | || [B.0] HOST_CLS  ||
+// || | - [class] rust_body.unit_test : Stage-2 convergence oracle uniting 7 upgraded unit suites (`0x07FE`).           | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Domain Roster    : `unit_runner_domain_count` & `unit_runner_has_domain` lookup helpers.     | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Baton Rollup     : `unit_runner_stage2_baton` converging `error..framework` (`0x007E`).      | || [B.0] ITEM_2    ||
+// || | - [B.2] <Triangle> Baton Rollup     : `unit_runner_stage2_baton` converging `error..auditors` (`0x07FE`).       | || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}   Filter Receipt   : `unit_runner_filter_receipt` & `eval_unit_runner_status`.                 | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   Tri-Audience WHY : Strict zero-`#[test]` Body boundary + `@body_contract`.                   | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
@@ -258,57 +267,71 @@ pub fn unit_runner_has_domain(name: &str) -> bool {                             
     DOMAINS.contains(&name)                                                                                          // | || [B.1] HD_RET    ||
 }                                                                                                                    // | || [B.1] FN_HDE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Stage-2 Cumulative Folder Baton Rollup (`0x007E`) | Z=0 ROLLUP ]----------------------------+ || [B.2] ROLLUP    ||
-// || | DOC: WHAT - Rolls `error`, `common_unit`, `core`, `rules`, `scripture` & `framework` Proof Sheets (`0x007E`).   | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures all 6 Rung-1..6 unit suites earn their baton before Tier-3 integrated pipelines advance.    | || [B.2] DOC_WHY   ||
+// || +---[ B.2: <Triangle> Stage-2 Cumulative Folder Baton Rollup (`0x07FE`) | Z=0 ROLLUP ]----------------------------+ || [B.2] ROLLUP    ||
+// || | DOC: WHAT - Rolls `error`, `common_unit`, `core`, `rules`, `scripture`, `fmt` & `auditors` Proof Sheets.        | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures all 7 Rung-1..8 + Wing-7A unit suites earn their baton before Tier-3 pipelines advance.     | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - Evaluates each unit Proof Sheet once and ORs `earned_baton >> 16` only when `validity > 0`.         | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Six-Folder Stage-2 Baton Aggregator ([MIN/REQ]) ]-------------------------------------------------- | || [B.2.1] FAULT_FN||
+// || | ---[ B.2.1: Seven-Suite Stage-2 Baton Aggregator ([MIN/REQ]) ]------------------------------------------------- | || [B.2.1] FAULT_FN||
 // || | - - [ Group B.2.1.a: Clean Water Filter Stage-2 Baton Convergence ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
- * Converges `error`, `common_unit`, `core`, `rules`, `scripture` & `framework` batons (`0x007E`).
- */                                                                                                                  // | || [B.2] DOC_BT    ||
-#[must_use]                                                                                                          // | || [B.2] MU_BT     ||
-pub fn unit_runner_stage2_baton() -> u32 {                                                                           // | || [B.2] FN_BT     ||
+ * Evaluates all 7 upgraded Stage-2 unit Proof Sheets once (`1x`), returning `(baton, all_ready)`.
+ *
+ * # Returns
+ * Tuple `(baton, all_ready)` where `baton` is the bitwise OR of valid `earned_baton >> 16` slots
+ * and `all_ready` holds strictly when all 7 Proof Sheets settle at valid, sound `+1:PROCEED`.
+ */                                                                                                                  // | || [B.2] DOC_EV2   ||
+#[must_use]                                                                                                          // | || [B.2] MU_EV2    ||
+fn unit_runner_eval_stage2() -> (u32, bool) {                                                                        // | || [B.2] FN_EV2    ||
     let p_err = error::unit_error_proof_sheet();                                                                     // | || [B.2] BT_ER     ||
     let p_com = common_unit::unit_common_proof_sheet();                                                              // | || [B.2] BT_CM     ||
     let p_cor = core::unit_core_proof_sheet();                                                                       // | || [B.2] BT_CR     ||
     let p_rul = rules::unit_rules_proof_sheet();                                                                     // | || [B.2] BT_RL     ||
     let p_scr = scripture::unit_scripture_proof_sheet();                                                             // | || [B.2] BT_SC     ||
-    let p_fwk = auditors::framework::unit_framework_proof_sheet();                                                   // | || [B.2] BT_FW     ||
+    let p_fmt = fmt::unit_fmt_proof_sheet();                                                                         // | || [B.2] BT_FM     ||
+    let p_aud = auditors::unit_auditors_proof_sheet();                                                               // | || [B.2] BT_AU     ||
     let mut baton: u32 = 0;                                                                                          // | || [B.2] BT_0      ||
-    if p_err.validity > 0 && p_err.t4_verdict >= 0 { baton |= p_err.earned_baton >> 16; }                            // | || [B.2] BT_1      ||
-    if p_com.validity > 0 && p_com.t4_verdict >= 0 { baton |= p_com.earned_baton >> 16; }                            // | || [B.2] BT_2      ||
-    if p_cor.validity > 0 && p_cor.t4_verdict >= 0 { baton |= p_cor.earned_baton >> 16; }                            // | || [B.2] BT_3      ||
-    if p_rul.validity > 0 && p_rul.t4_verdict >= 0 { baton |= p_rul.earned_baton >> 16; }                            // | || [B.2] BT_4      ||
-    if p_scr.validity > 0 && p_scr.t4_verdict >= 0 { baton |= p_scr.earned_baton >> 16; }                            // | || [B.2] BT_5      ||
-    if p_fwk.validity > 0 && p_fwk.t4_verdict >= 0 { baton |= p_fwk.earned_baton >> 16; }                            // | || [B.2] BT_6      ||
-    baton                                                                                                          // ==| || [B.2] BT_RET    ||
+    let mut ready = true;                                                                                            // | || [B.2] BT_RDY    ||
+    let mut acc = |val: i8, snd: i8, t4: i8, eb: u32| {                                                              // | || [B.2] BT_AC0    ||
+        if val > 0 && t4 >= 0 { baton |= eb >> 16; }                                                                 // | || [B.2] BT_AC1    ||
+        if val != 1 || snd != 1 || t4 != 1 || (eb >> 16) == 0 { ready = false; }                                     // | || [B.2] BT_AC2    ||
+    };                                                                                                               // | || [B.2] BT_ACE    ||
+    acc(p_err.validity, p_err.soundness, p_err.t4_verdict, p_err.earned_baton);                                      // | || [B.2] BT_1      ||
+    acc(p_com.validity, p_com.soundness, p_com.t4_verdict, p_com.earned_baton);                                      // | || [B.2] BT_2      ||
+    acc(p_cor.validity, p_cor.soundness, p_cor.t4_verdict, p_cor.earned_baton);                                      // | || [B.2] BT_3      ||
+    acc(p_rul.validity, p_rul.soundness, p_rul.t4_verdict, p_rul.earned_baton);                                      // | || [B.2] BT_4      ||
+    acc(p_scr.validity, p_scr.soundness, p_scr.t4_verdict, p_scr.earned_baton);                                      // | || [B.2] BT_5      ||
+    acc(p_fmt.validity, p_fmt.soundness, p_fmt.t4_verdict, p_fmt.earned_baton);                                      // | || [B.2] BT_6      ||
+    acc(p_aud.validity, p_aud.soundness, p_aud.t4_verdict, p_aud.earned_baton);                                      // | || [B.2] BT_7      ||
+    (baton, ready && baton == UNIT_STAGE2_EXPECTED_BATON)                                                          // ==| || [B.2] BT_RET    ||
+}                                                                                                                    // | || [B.2] FN_EV2E   ||
+/**
+ * Converges `error..auditors` Stage-2 unit Proof Sheet batons (`0x07FE`).
+ *
+ * # Returns
+ * Bitwise OR of all 7 converged Stage-2 unit Proof Sheet batons (`earned_baton >> 16`).
+ */                                                                                                                  // | || [B.2] DOC_BT    ||
+#[must_use]                                                                                                          // | || [B.2] MU_BT     ||
+pub fn unit_runner_stage2_baton() -> u32 {                                                                           // | || [B.2] FN_BT     ||
+    unit_runner_eval_stage2().0                                                                                    // ==| || [B.2] BT_ONE    ||
 }                                                                                                                    // | || [B.2] FN_BTE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Stage-2 Runner Filter Receipt & Status Evaluator | Z=0 ORACLE ]-------------------------------+ || [B.3] ORACLE    ||
-// || | DOC: WHAT - Synthesizes 16B `unit_runner_filter_receipt()` (`0x007E`) & evaluates `UnitRunnerStatus`.           | || [B.3] DOC_WHAT  ||
-// || | DOC: WHY  - Certifies that all 6 upgraded unit suites are clean before Tier-3 integrated pipelines begin.       | || [B.3] DOC_WHY   ||
+// || | DOC: WHAT - Synthesizes 16B `unit_runner_filter_receipt()` (`0x07FE`) & evaluates `UnitRunnerStatus`.           | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Certifies that all 7 upgraded unit suites are clean before Tier-3 integrated pipelines begin.       | || [B.3] DOC_WHY   ||
 // || | DOC: HOW  - Converts converged Proof Sheet batons into `tier_rank = FILTER_TIER_UNIT` cleanly.                  | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Stage-2 Runner Receipt Synthesizer & Status Selector ([MIN/REQ]) ]--------------------------------- | || [B.3.1] ORACLE_F||
-// || | - - [ Group B.3.1.a: Clean Water Filter Stage-2 Receipt (`0x007E`) & Evaluator ] - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+// || | - - [ Group B.3.1.a: Clean Water Filter Stage-2 Receipt (`0x07FE`) & Evaluator ] - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 /**
- * Converges all 6 upgraded Stage-2 unit suites into one [`CleanWaterFilterReceipt`].
+ * Converges all 7 upgraded Stage-2 unit suites into one [`CleanWaterFilterReceipt`].
+ *
+ * # Returns
+ * Stage-2 receipt (`tier_rank = 2`, `earned_baton = 0x07FE`, `error_code_links = 60`).
  */                                                                                                                  // | || [B.3] DOC_FR    ||
 #[must_use]                                                                                                          // | || [B.3] MU_FR     ||
 pub fn unit_runner_filter_receipt() -> CleanWaterFilterReceipt {                                                     // | || [B.3] FN_FR     ||
-    let baton = unit_runner_stage2_baton();                                                                          // | || [B.3] FR_BT     ||
+    let (baton, ready7) = unit_runner_eval_stage2();                                                                 // | || [B.3] FR_BT     ||
     let s1 = if SUITE_TIER == 2 && unit_runner_domain_count() == 8 { 1 } else { -1 };                                // | || [B.3] FR_S1     ||
-    let s2 = if error::is_unit_error_ready()                                                                         // | || [B.3] FR_G0     ||
-        && common_unit::is_unit_common_ready()                                                                       // | || [B.3] FR_G1     ||
-        && core::is_unit_core_ready()                                                                                // | || [B.3] FR_G2     ||
-        && rules::is_unit_rules_ready()                                                                              // | || [B.3] FR_G3     ||
-        && scripture::is_unit_scripture_ready()                                                                      // | || [B.3] FR_G4     ||
-        && auditors::framework::is_unit_framework_ready()                                                            // | || [B.3] FR_G5     ||
-    {                                                                                                                // | || [B.3] FR_GA     ||
-        1                                                                                                            // | || [B.3] FR_GB     ||
-    } else {                                                                                                         // | || [B.3] FR_GC     ||
-        -1                                                                                                           // | || [B.3] FR_GD     ||
-    };                                                                                                               // | || [B.3] FR_S2     ||
+    let s2 = if ready7 { 1 } else { -1 };                                                                            // | || [B.3] FR_S2     ||
     let s3 = if baton == UNIT_STAGE2_EXPECTED_BATON { 1 } else { -1 };                                               // | || [B.3] FR_S3     ||
     let s4 = if common::is_common_ready() && baton == UNIT_STAGE2_EXPECTED_BATON { 1 } else { -1 };                  // | || [B.3] FR_S4     ||
     make_filter_receipt(                                                                                             // | || [B.3] FR_M0     ||
@@ -340,10 +363,10 @@ pub const fn eval_unit_runner_status(rcpt: &CleanWaterFilterReceipt) -> UnitRunn
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||
 // ||   : For Everyday Builders: Gathers all Stage-2 unit folder results into one clear Stage-2 pass/fail check.        : || [B.4] HUMAN     ||
-// ||   : For Intermediate Developers: Rolls `error`, `common_unit`, `core`, `rules`, `scripture` & `framework` into    : || [B.4] INTERMED  ||
-// ||   :   `0x007E` strictly inside Block 3 so Block 4 owns every `#[test]` attribute cleanly (`no_leak=true`).        : || [B.4] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter convergence binary oracle uniting Rungs `1..6`: || [B.4] ENGINE    ||
-// ||   :   unit suites and certifying `can_advance_filter_stage(..., FILTER_TIER_INTEGRATED)` before Tier-3 pipelines. : || [B.4] ENGINE+   ||
+// ||   : For Intermediate Developers: Rolls `error`, `common_unit`, `core`, `rules`, `scripture`, `fmt` & `auditors`   : || [B.4] INTERMED  ||
+// ||   :   into `0x07FE` strictly inside Block 3 so Block 4 owns every `#[test]` attribute cleanly (`no_leak=true`).   : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter convergence binary oracle uniting Rungs 1..8  : || [B.4] ENGINE    ||
+// ||   :   + Wing-7A suites and certifying `can_advance_filter_stage(..., FILTER_TIER_INTEGRATED)` before Tier 3.      : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=rust_body.unit_test | archetype=verification_probe | subsystems=3 | zero_deps=true       : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ zero_unsafe=true | no_leak=true | audience=tri                                                : || [B.4] CONTRACT+ ||
 // ||   : @body_contract+ schema_tier=standard | subsections=3 | groups=3                                               : || [B.4] CONTRACT++||
@@ -356,16 +379,16 @@ pub const fn eval_unit_runner_status(rcpt: &CleanWaterFilterReceipt) -> UnitRunn
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Unit Runner 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]-----------------+ || [A.0] QA_INDEX  ||
 // || | - [class] rust_audit.unit_test : Stage-2 runner bench, Signal Triad, 4 `#[test]`s & 16B Proof Sheet.            | || [A.0] HOST_CLS  ||
-// || | - [A.1]   [VERIFY]   Always Pass : 5 compile-time calipers pinning Rev 5, `0x007E`, child seals & PODs.         | || [A.0] ITEM_1    ||
-// || | - [A.2]   [VALIDATE] Never Fail  : `unit_runner_self_audit` cascading `common` + all 6 unit suites.             | || [A.0] ITEM_2    ||
+// || | - [A.1]   [VERIFY]   Always Pass : 5 compile-time calipers pinning Rev 5, `0x07FE`, child seals & PODs.         | || [A.0] ITEM_1    ||
+// || | - [A.2]   [VALIDATE] Never Fail  : `unit_runner_self_audit` cascading `common` + all 7 unit suites.             | || [A.0] ITEM_2    ||
 // || | - [A.3]   [TRIAD]    Assertions  : `unit_runner_triad_gate` Signal Triad + 4-Signal Quad & `DAR_MAP`.           | || [A.0] ITEM_3    ||
-// || | - [A.4]   [EMERGE]   Unit Tests  : 4 live `#[test]` functions certifying `0x007E` Stage-2 convergence.          | || [A.0] ITEM_4    ||
-// || | - [A.5]   [PROOF]    Proof Sheet : Executable `unit_runner_proof_sheet` (16B POD, 1x eval, baton `0x007E`).     | || [A.0] ITEM_5    ||
+// || | - [A.4]   [EMERGE]   Unit Tests  : 4 live `#[test]` functions certifying `0x07FE` Stage-2 convergence.          | || [A.0] ITEM_4    ||
+// || | - [A.5]   [PROOF]    Proof Sheet : Executable `unit_runner_proof_sheet` (16B POD, 1x eval, baton `0x07FE`).     | || [A.0] ITEM_5    ||
 // || | - [A.6]   [WHY]      Contract    : Tri-Audience WHY & `@audit_contract` (`archetype=rust_unit_suite`).          | || [A.0] ITEM_6    ||
-// || | T4 Tripwires: +1:PROCEED (`0x007E`) | 0:AWAIT | -1:ROLLBACK (suite failure) | NULL:HALT (caliper/audit).        | || [A.0] T4_GATE   ||
+// || | T4 Tripwires: +1:PROCEED (`0x07FE`) | 0:AWAIT | -1:ROLLBACK (suite failure) | NULL:HALT (caliper/audit).        | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (5 Compile-Time Calipers) | Z=0 CALIBERS ]----------------------------+ || [A.1] PINS      ||
-// || | DOC: WHAT - Locks 5 compile-time assertions for Rev 5, tier `2`, `0x007E`, 6 unit seals & 12B/16B PODs.         | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 5 compile-time assertions for Rev 5, tier `2`, `0x07FE`, 7 unit seals & 12B/16B PODs.         | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Fails compilation immediately if any converged Stage-2 unit mirror or POD size ever drifts.         | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Evaluated by `rustc` at zero runtime cost using `std::mem::size_of` cleanly inside `A.1.1`.         | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Static Seal, Baton & POD Layout Calipers ([MIN/REQ]) ]--------------------------------------------- | || [A.1.1] ASSERTS ||
@@ -373,7 +396,7 @@ pub const fn eval_unit_runner_status(rcpt: &CleanWaterFilterReceipt) -> UnitRunn
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
     UNIT_RUNNER_REV == 5                                                                                             // | || [A.1] REV_1     ||
         && SUITE_TIER == 2                                                                                           // | || [A.1] REV_2     ||
-        && UNIT_STAGE2_EXPECTED_BATON == 0x007E                                                                      // | || [A.1] REV_3     ||
+        && UNIT_STAGE2_EXPECTED_BATON == 0x07FE                                                                      // | || [A.1] REV_3     ||
         && DOMAINS.len() == 8                                                                                        // | || [A.1] REV_4     ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
@@ -383,7 +406,8 @@ const _: () = assert!(                                                          
         && core::UNIT_CORE_SEALED == 1                                                                               // | || [A.1] SLD_4     ||
         && rules::UNIT_RULES_SEALED == 1                                                                             // | || [A.1] SLD_5     ||
         && scripture::UNIT_SCRIPTURE_SEALED == 1                                                                     // | || [A.1] SLD_6     ||
-        && auditors::framework::UNIT_FRAMEWORK_SEALED == 1                                                           // | || [A.1] SLD_7     ||
+        && fmt::UNIT_FMT_SEALED == 1                                                                                 // | || [A.1] SLD_7     ||
+        && auditors::UNIT_AUDITORS_SEALED == 1                                                                       // | || [A.1] SLD_8     ||
 );                                                                                                                 // ==| || [A.1] SEAL_PIN  ||
 const _: () = assert!(std::mem::size_of::<UnitRunnerFlightCard>() == 12);                                          // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(std::mem::size_of::<UnitRunnerProofSheet>() == 16);                                          // ==| || [A.1] PS_SIZE   ||
@@ -395,13 +419,16 @@ const _: () = assert!(                                                          
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Cascading Runner Self-Audit) | Z=0 RUNTIME PROBE ]------------------+ || [A.2] AUDIT     ||
-// || | DOC: WHAT - Runs `unit_runner_self_audit` cascading `common` + all 6 converged Stage-2 unit self-audits.        | || [A.2] DOC_WHAT  ||
+// || | DOC: WHAT - Runs `unit_runner_self_audit` cascading `common` + all 7 converged Stage-2 unit self-audits.        | || [A.2] DOC_WHAT  ||
 // || | DOC: WHY  - Guards against silent Stage-2 unit breakage before Tier-3 integrated pipelines advance cleanly.     | || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - Non-destructive cascade consumed 1x by `unit_runner_proof_sheet` and Block 4 `#[test]` cases.       | || [A.2] DOC_HOW   ||
 // || | ---[ A.2.1: Unit Runner Self-Audit Probe ([MIN/REQ]) ]--------------------------------------------------------- | || [A.2.1] PROBE   ||
-// || | - - [ Group A.2.1.a: Workbench & Six-Folder Self-Audit Cascade ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+// || | - - [ Group A.2.1.a: Workbench & Seven-Folder Self-Audit Cascade ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 /**
- * Cascades non-destructive self-audits across `common` and all 6 upgraded unit mirrors.
+ * Cascades non-destructive self-audits across `common` and all 7 upgraded unit mirrors.
+ *
+ * # Returns
+ * `Ok(())` when `common` and all 7 Stage-2 unit suites pass self-audit.
  *
  * # Errors
  * Returns a static diagnostic string if the workbench or any converged unit mirror fails.
@@ -416,7 +443,8 @@ pub fn unit_runner_self_audit() -> Result<(), &'static str> {                   
     core::unit_core_self_audit()?;                                                                                   // | || [A.2] SA_CR     ||
     rules::unit_rules_self_audit()?;                                                                                 // | || [A.2] SA_RL     ||
     scripture::unit_scripture_self_audit()?;                                                                         // | || [A.2] SA_SC     ||
-    auditors::framework::unit_framework_self_audit()?;                                                               // | || [A.2] SA_FWK    ||
+    fmt::unit_fmt_self_audit()?;                                                                                     // | || [A.2] SA_FMT    ||
+    auditors::unit_auditors_self_audit()?;                                                                           // | || [A.2] SA_AUD    ||
     Ok(())                                                                                                         // ==| || [A.2] VERDICT   ||
 }                                                                                                                    // | || [A.2] SELF_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -428,6 +456,9 @@ pub fn unit_runner_self_audit() -> Result<(), &'static str> {                   
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
  * Runs the Stage-2 unit runner Signal Triad gate returning [`UnitRunnerStatus`].
+ *
+ * # Returns
+ * [`UnitRunnerStatus::Halt`] on self-audit error, else the evaluated Stage-2 runner status.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn unit_runner_triad_gate() -> UnitRunnerStatus {                                                                // | || [A.3] TRIAD_FN  ||
@@ -438,10 +469,10 @@ pub fn unit_runner_triad_gate() -> UnitRunnerStatus {                           
     eval_unit_runner_status(&rcpt)                                                                                 // ==| || [A.3] EVAL_RET  ||
 }                                                                                                                    // | || [A.3] TRIAD_END ||
 // || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Unit Runner Signal Semantics                        | || [A.3] SIG_QUAD  ||
-// || | DAR_MAP  : A.1=O.3_0x007E@R20 | A.2=six_units@R10 | A.3=triad_gate@R15 | A.4=four_sec_tests@R5                  | || [A.3] DAR_MAP   ||
+// || | DAR_MAP  : A.1=O.3_0x07FE@R20 | A.2=seven_units@R10 | A.3=triad_gate@R15 | A.4=four_sec_tests@R5                | || [A.3] DAR_MAP   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Live Four-Section Unit Runner Tests | Z=0 UNIT_TESTS ]----------------------------+ || [A.4] TESTS     ||
-// || | DOC: WHAT - Executes 4 canonical Stage-2 `#[test]` cases certifying 8 domains, `0x007E` baton & Tier-3 gate.    | || [A.4] DOC_WHAT  ||
+// || | DOC: WHAT - Executes 4 canonical Stage-2 `#[test]` cases certifying 8 domains, `0x07FE` baton & Tier-3 gate.    | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Proves the Clean Water Filter Stage-2 binary converges cleanly before Tier-3 pipelines run.         | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - Executed via `cargo test --test unit_tests` with zero `#[test]` leakage outside Block 4.            | || [A.4] DOC_HOW   ||
 // || | ---[ A.4.1: Four-Section Stage-2 Unit Runner Test Cases ([STD]) ]---------------------------------------------- | || [A.4.1] UNIT_FNS||
@@ -486,8 +517,8 @@ fn test_unit_runner_sec4_emergence_readiness() {                                
 }                                                                                                                    // | || [A.4] T4_END    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Executable Stage-2 Runner Proof Sheet Synthesizer (1x Eval) | Z=0 PROOF SYNTHESIS ]------------+ || [A.5] PROOF     ||
-// || | DOC: WHAT - Synthesizes 16B `UnitRunnerProofSheet` evaluating Sec 1..Sec 4 once (`1x`) + `0x007E` relay.        | || [A.5] DOC_WHAT  ||
-// || | DOC: WHY  - Hands Block 5 one verified Stage-2 POD without repeating all 6 unit Proof Sheets per query.         | || [A.5] DOC_WHY   ||
+// || | DOC: WHAT - Synthesizes 16B `UnitRunnerProofSheet` evaluating Sec 1..Sec 4 once (`1x`) + `0x07FE` relay.        | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Hands Block 5 one verified Stage-2 POD without repeating all 7 unit Proof Sheets per query.         | || [A.5] DOC_WHY   ||
 // || | DOC: HOW  - Consumed 1x by Block 5 `C.1` (`unit_runner_flight_card`) & `C.4` (`commit_unit_runner_verdict`).    | || [A.5] DOC_HOW   ||
 // || | ---[ A.5.1: Valid & Sound Unit Runner Proof Sheet Synthesizer ([STD]) ]---------------------------------------- | || [A.5.1] PROOF   ||
 // || | - - [ Group A.5.1.a: Section Verdicts, Executable `unit_runner_proof_sheet` & Baton Interlock ] - - - - - - -   | || [GRP] A.5.1.a   ||
@@ -495,6 +526,9 @@ fn test_unit_runner_sec4_emergence_readiness() {                                
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
  * Evaluates Stage-2 unit runner criteria once (`1x`) into [`UnitRunnerProofSheet`].
+ *
+ * # Returns
+ * Fixed 16-byte `#[repr(C)]` [`UnitRunnerProofSheet`] carrying `0x07FE` in its upper 16 bits.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn unit_runner_proof_sheet() -> UnitRunnerProofSheet {                                                           // | || [A.5] FN_PS     ||
@@ -505,7 +539,8 @@ pub fn unit_runner_proof_sheet() -> UnitRunnerProofSheet {                      
         && core::UNIT_CORE_SEALED == 1                                                                               // | || [A.5] PS_S1E    ||
         && rules::UNIT_RULES_SEALED == 1                                                                             // | || [A.5] PS_S1F    ||
         && scripture::UNIT_SCRIPTURE_SEALED == 1                                                                     // | || [A.5] PS_S1F2   ||
-        && auditors::framework::UNIT_FRAMEWORK_SEALED == 1                                                           // | || [A.5] PS_S1F3   ||
+        && fmt::UNIT_FMT_SEALED == 1                                                                                 // | || [A.5] PS_S1F3   ||
+        && auditors::UNIT_AUDITORS_SEALED == 1                                                                       // | || [A.5] PS_S1F4   ||
     {                                                                                                                // | || [A.5] PS_S1G    ||
         1                                                                                                            // | || [A.5] PS_S1H    ||
     } else {                                                                                                         // | || [A.5] PS_S1I    ||
@@ -576,9 +611,9 @@ pub fn unit_runner_proof_sheet() -> UnitRunnerProofSheet {                      
 // ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Confirms every Stage-2 unit domain passes before integrated pipelines begin.           : || [A.6] HUMAN     ||
 // ||   : For Intermediate Developers: Pins 5 static calipers, `unit_runner_self_audit`, Signal Triad, 4 `#[test]`s     : || [A.6] INTERMED  ||
-// ||   :   & executable `unit_runner_proof_sheet` inside Block 4 certifying `0x007E` Stage-2 convergence.              : || [A.6] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter convergence runner (`0x007E`) uniting         : || [A.6] ENGINE    ||
-// ||   :   Rungs `1..6` unit mirrors into `can_advance_filter_stage(..., FILTER_TIER_INTEGRATED)`.                     : || [A.6] ENGINE+   ||
+// ||   :   & executable `unit_runner_proof_sheet` inside Block 4 certifying `0x07FE` Stage-2 convergence.              : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter convergence runner (`0x07FE`) uniting         : || [A.6] ENGINE    ||
+// ||   :   Rungs `1..8` + Wing-7A unit mirrors into `can_advance_filter_stage(..., FILTER_TIER_INTEGRATED)`.           : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=rust_audit.unit_test | archetype=rust_unit_suite | domain=tests | subsystems=3          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=5 | self_audit=true             : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ unit_tests=4 | four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true : || [A.6] CONTR_3   ||
@@ -622,7 +657,7 @@ pub fn unit_runner_flight_card() -> UnitRunnerFlightCard {                      
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
- * Returns `true` when the Tier-2 unit runner earns its `0x003E` Stage-2 baton.
+ * Returns `true` when the Tier-2 unit runner earns its `0x07FE` Stage-2 baton.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_unit_runner_ready() -> bool {                                                                              // | || [C.1] FN_RDY    ||
@@ -643,7 +678,7 @@ pub fn unit_runner_status() -> &'static str {                                   
 // || | DOC: HOW  - Const projectors reverse-walk `Closing <-- Audit <-- Unit Mirror` onto `CLEAR/THROW/TRIP`.          | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Live Projectors ([MIN/REQ]) ]----------------------------------- | || [C.2.1] POS_HDR ||
 // || | - - [ Group C.2.1.a: Quad-State Exits, Reverse-Walk Rails & Projection Functions ] - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-// || | - proceed  : +1:PROCEED   ( All 5 upgraded unit suites converge into Stage-2 baton `0x003E` -> Tier-3 open )    | || [C.2] POS_1     ||
+// || | - proceed  : +1:PROCEED   ( All 7 upgraded unit suites converge into Stage-2 baton `0x07FE` -> Tier-3 open )    | || [C.2] POS_1     ||
 // || | - await    : 0:AWAIT      ( Unit runner resting calmly at Tryte5 245 pending review )                           | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Any Stage-2 unit failure -> Closing <-- Audit localization back to unit mirror )    | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Broken caliper or self-audit halts runner closed at Tryte5 243 )                    | || [C.2] POS_4     ||
@@ -693,12 +728,12 @@ pub const UNIT_RUNNER_SEALED: u32 = 1;                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // || +---[ C.4: [COMMIT] Atomic Runner Commit Gate & @closing_contract | Z=0 COMMIT ]----------------------------------+ || [C.4] COMMIT    ||
 // || | DOC: WHAT - Enforces Commit Law in `const fn` (`can_commit_unit_runner` & `commit_unit_runner_verdict`).        | || [C.4] DOC_WHAT  ||
-// || | DOC: WHY  - Releases cumulative Stage-2 baton `0x003E` ONLY when all 4 sections clear with zero padding drift.  | || [C.4] DOC_WHY   ||
-// || | DOC: HOW  - `can_commit_unit_runner` checks 12B POD pins; `commit_unit_runner_verdict` emits `Ok(0x003E)`.      | || [C.4] DOC_HOW   ||
+// || | DOC: WHY  - Releases cumulative Stage-2 baton `0x07FE` ONLY when all 4 sections clear with zero padding drift.  | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - `can_commit_unit_runner` checks 12B POD pins; `commit_unit_runner_verdict` emits `Ok(0x07FE)`.      | || [C.4] DOC_HOW   ||
 // || | ---[ C.4.1: Commit Law Predicate & Stage-2 Baton Emitter ([STD]) ]--------------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Stage-2 Runner Gate ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
- * Pure `const` Commit Law predicate verifying whether `card` may release Stage-2 `0x003E`.
+ * Pure `const` Commit Law predicate verifying whether `card` may release Stage-2 `0x07FE`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_unit_runner(card: &UnitRunnerFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
@@ -712,7 +747,7 @@ pub const fn can_commit_unit_runner(card: &UnitRunnerFlightCard) -> bool {      
         && card.reserved == 0                                                                                      // ==| || [C.4] CAN_PAD   ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 /**
- * Atomically verifies [`can_commit_unit_runner`] before releasing Stage-2 baton `0x003E`.
+ * Atomically verifies [`can_commit_unit_runner`] before releasing Stage-2 baton `0x07FE`.
  *
  * # Errors
  * Returns `Err("E-AUDT-0031")` on halt or `Err("E-AUDT-0021")` on rollback.
@@ -738,10 +773,10 @@ pub const fn commit_unit_runner_verdict(                                        
 // ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 // ||   : For Everyday Builders: Confirms all Stage-2 unit suites pass before cross-module integration tests begin.     : || [C.5] HUMAN     ||
 // ||   : For Intermediate Developers: Feeds 12B `UnitRunnerFlightCard` from Block 4 `A.5` (`1x`), projects             : || [C.5] INTERMED  ||
-// ||   :   Double-Rail/Tryte5 & releases cumulative Stage-2 baton `0x003E` cleanly toward `integrated_tests`.          : || [C.5] INTERMED+ ||
-// ||   : For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter convergence binary closing Rungs `1..5`       : || [C.5] ENGINE    ||
+// ||   :   Double-Rail/Tryte5 & releases cumulative Stage-2 baton `0x07FE` cleanly toward `integrated_tests`.          : || [C.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Tier-2 Clean Water Filter convergence binary closing Rungs 1..8 + 7A    : || [C.5] ENGINE    ||
 // ||   :   isolated unit proofs with ALGO-02 V2 3rd key witness ahead of Tier-3 cross-module pipelines.                : || [C.5] ENGINE+   ||
-// ||   : - witness_proceed  (+1:PROCEED)  : All 5 unit mirrors converge (`0x003E`); Tier-3 integrated gate open.       : || [C.5] WIT_P1    ||
+// ||   : - witness_proceed  (+1:PROCEED)  : All 7 unit mirrors converge (`0x07FE`); Tier-3 integrated gate open.       : || [C.5] WIT_P1    ||
 // ||   : - witness_await    (0:AWAIT)     : Unit runner pauses calmly at Tryte5 245 without mutating assertions.       : || [C.5] WIT_0     ||
 // ||   : - witness_rollback (-1:ROLLBACK) : Unit convergence fault routes cleanly back to failing Stage-2 mirror.      : || [C.5] WIT_N1    ||
 // ||   : - witness_halt     (NULL:HALT)   : Broken caliper or self-audit halts runner closed at Tryte5 243.            : || [C.5] WIT_NULL  ||

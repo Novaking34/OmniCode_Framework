@@ -54,8 +54,19 @@ const _: () = assert!(                                                          
 /**
  * Verifies caller capacity lies inside `[TEMPLATE_FALLBACK_MIN_CAP ..= TEMPLATE_MAX_CAP]`.
  *
+ * # Arguments
+ * - `cap`: Requested stack buffer capacity to bounds-check.
+ *
+ * # Returns
+ * [`TemplateStatus::Proceed`] when `cap` lies within `[16 ..= 256]`, else
+ * [`TemplateStatus::Rollback`].
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap, pure `core::`).
+ *
  * # Diagnostic & DAR Codes
- * Returns `TemplateStatus::Rollback` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`) out of bounds.
+ * - In bounds -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Out of bounds -> `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
  */                                                                                                                  // | || [A.2] DOC_BP    ||
 #[must_use]                                                                                                          // | || [A.2] BP_MU     ||
 pub const fn bounds_probe(cap: u32) -> TemplateStatus {                                                              // | || [A.2] BOUNDS    ||
@@ -67,8 +78,21 @@ pub const fn bounds_probe(cap: u32) -> TemplateStatus {                         
 /**
  * Executes non-destructive pass/fail self-audit across nominal and fault vectors.
  *
+ * # Arguments
+ * Takes no arguments; runs stack-only default, stale-revision, and over-ceiling probes.
+ *
+ * # Returns
+ * `Ok(())` when nominal validation passes and all negative vectors invert cleanly to `Rollback`.
+ *
  * # Errors
- * Returns `Err("[E-T0-0002] ...")` (`Tryte5 243/0xF3 Halt`) if nominal or fault vectors drift.
+ * Returns `Err(...)` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`) if nominal or fault vectors drift.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation, zero I/O, and strictly non-destructive.
+ *
+ * # Diagnostic & DAR Codes
+ * - Self-audit green -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Self-audit failure -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn template_self_audit() -> Result<(), &'static str> {                                                           // | || [A.2] SELF      ||
     let norm = normalize_cfg(None);                                                                                  // | || [A.2] PASS_DEF  ||
@@ -94,9 +118,21 @@ pub fn template_self_audit() -> Result<(), &'static str> {                      
 /**
  * Runs the live Signal Triad gate returning `Proceed`, `Await`, `Rollback`, or `Halt`.
  *
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] evaluated after `template_self_audit()` clears.
+ *
+ * # Returns
+ * [`TemplateStatus::Halt`] on self-audit failure, [`TemplateStatus::Rollback`] on rev/bounds
+ * faults, [`TemplateStatus::Proceed`] on explicit valid config, or [`TemplateStatus::Await`] on
+ * fallback defaults.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; fails closed on self-audit regression.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `TemplateStatus::Halt` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`)
- * - Bad rev or bounds -> `TemplateStatus::Rollback` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`)
+ * - Self-audit failure -> `Halt` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ * - Bad rev or bounds -> `Rollback` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`).
+ * - Fallback -> `Await` (`[I-T0-0000 | Tryte5 245/0xF5 Await]`) | explicit -> `Proceed` (`246`).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn template_triad_gate(cfg: Option<&TemplateCfg>) -> TemplateStatus {                                            // | || [A.3] TRIAD_FN  ||
@@ -131,24 +167,90 @@ pub fn template_triad_gate(cfg: Option<&TemplateCfg>) -> TemplateStatus {       
 #[cfg(test)]                                                                                                         // | || [A.4] CFG_TEST  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`always_pass`): confirms nominal `TEMPLATE_INTERFACE_REV` + `TEMPLATE_IDEAL_CAP`
+     * passes both [`validate_cfg`] and [`template_triad_gate`].
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if nominal validation or triad gate regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies clean `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` happy path.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_template_sec1_always_pass() {                                                                            // | || [A.4] SEC1_PASS ||
         let ok = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_IDEAL_CAP };                     // | || [A.4] T1_CFG    ||
         assert_eq!(validate_cfg(Some(&ok)), TemplateStatus::Proceed);                                                // | || [A.4] T1_VAL    ||
         assert_eq!(template_triad_gate(Some(&ok)), TemplateStatus::Proceed);                                         // | || [A.4] T1_TRIAD  ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`never_fail`): verifies `None` and over-ceiling capacity (`TEMPLATE_MAX_CAP + 1`)
+     * invert deterministically to [`TemplateStatus::Rollback`].
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if negative fault vectors fail to reject cleanly.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]` fault containment.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_template_sec2_never_fail() {                                                                             // | || [A.4] SEC2_FAIL ||
         let bad = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_MAX_CAP + 1 };                  // | || [A.4] T2_CFG    ||
         assert_eq!(validate_cfg(None), TemplateStatus::Rollback);                                                    // | || [A.4] T2_NONE   ||
         assert_eq!(template_triad_gate(Some(&bad)), TemplateStatus::Rollback);                                       // | || [A.4] T2_TRIAD  ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`invariants`): certifies corridor edges (`MIN`, `MAX`) pass [`bounds_probe`] and
+     * absent caller config rests calmly at [`TemplateStatus::Await`].
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if inclusive bounds or `Await` fallback semantics drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` edges and
+     * `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_template_sec3_invariants_and_assertions() {                                                              // | || [A.4] SEC3_INV  ||
         assert_eq!(bounds_probe(TEMPLATE_FALLBACK_MIN_CAP), TemplateStatus::Proceed);                                // | || [A.4] T3_MIN    ||
         assert_eq!(bounds_probe(TEMPLATE_MAX_CAP), TemplateStatus::Proceed);                                         // | || [A.4] T3_MAX    ||
         assert_eq!(template_triad_gate(None), TemplateStatus::Await);                                                // | || [A.4] T3_AWAIT  ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`emerge`): proves [`template_proof_sheet`], [`template_flight_card`], rail labels,
+     * and [`commit_template_cfg`] integrate end-to-end across good and faulty configs.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if Proof Sheet baton, rail, or Commit Law regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `1x` baton synthesis (`[T-T0-0000 | Tryte5 246/0xF6 Proceed]`) and fault withholding
+     * (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_template_sec4_emergence_readiness() {                                                                    // | || [A.4] SEC4_EMER ||
         let ok = TemplateCfg { version_tag: TEMPLATE_INTERFACE_REV, flags: TEMPLATE_IDEAL_CAP };                     // | || [A.4] T4_OK     ||
@@ -181,8 +283,21 @@ mod tests {                                                                     
 /**
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`TemplateProofSheet`].
  *
- * Releases `earned_baton != 0` strictly when `validity > 0` and `t4_verdict >= 0`. Withholds `0`
- * and stamps `escalation_code` (`1` for `[E-T0-0001]`, `2` for `[E-T0-0002]`) on any fault.
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] evaluated inside Section 3 protocol checks.
+ *
+ * # Returns
+ * A fixed 16-byte [`TemplateProofSheet`] carrying section verdicts, `criteria_mask`,
+ * `escalation_code` (`0`, `1`, or `2`), and `earned_baton` (non-zero iff valid and `t4 >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; runs `template_self_audit()` strictly once (`1x`) with
+ * `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Clean pass/await -> `escalation_code = 0` (`[T-T0-0000 | Tryte5 246/0xF6 Proceed]` or `245`).
+ * - Bounds/rev fault -> `escalation_code = 1` (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`).
+ * - Caliper or self-audit halt -> `escalation_code = 2` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn template_proof_sheet(cfg: Option<&TemplateCfg>) -> TemplateProofSheet {                                       // | || [A.5] FN_PS     ||

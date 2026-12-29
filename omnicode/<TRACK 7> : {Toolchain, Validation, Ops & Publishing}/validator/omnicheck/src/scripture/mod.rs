@@ -124,23 +124,42 @@
 // || | ---[ O.2.1: Sealed Downward Imports & Eight Mounted Child Leaves ([MIN/REQ]) ]--------------------------------- | || [O.2.1] MOD_LIST||
 // || | - - [ Group O.2.1.a: Rung 1/3 Interlock Imports & Ordered Rung-5A..5H Submodules ] - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use crate::core::{CORE_CUMULATIVE_BATON, CORE_SEALED, core_proof_sheet};                                             // | || [O.2] USE_CORE  ||
-use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};                                                // | || [O.2] USE_ERR   ||
-/** Rung-5A (`0x01`) pure FIPS SHA-256, HMAC-SHA256, hex & seal token syntax leaf. */                                // | || [O.2] DOC_CR    ||
+use crate::error::Tryte5Trunk;                                                                                       // | || [O.2] USE_ERR   ||
+/**
+ * Rung-5A (`0x01`) pure FIPS SHA-256, HMAC-SHA256, hex, and seal token syntax leaf.
+ */                                                                                                                  // | || [O.2] DOC_CR    ||
 pub mod crypto;                                                                                                      // | || [O.2] MOD_CR    ||
-/** Rung-5B (`0x02`) zero-heap 66-book Protestant canon, testaments & divisions leaf. */                             // | || [O.2] DOC_CN    ||
+/**
+ * Rung-5B (`0x02`) zero-heap 66-book Protestant canon, testaments, and divisions leaf.
+ */                                                                                                                  // | || [O.2] DOC_CN    ||
 pub mod canon;                                                                                                       // | || [O.2] MOD_CN    ||
-/** Rung-5C (`0x04`) 5D `[C<high>.<low>[trytes]]` hypercube coordinate & ASCII key leaf. */                          // | || [O.2] DOC_CB    ||
+/**
+ * Rung-5C (`0x04`) 5D `[C<high>.<low>[trytes]]` hypercube coordinate and ASCII key leaf.
+ */                                                                                                                  // | || [O.2] DOC_CB    ||
 pub mod cube;                                                                                                        // | || [O.2] MOD_CB    ||
-/** Rung-5D (`0x08`) Track 3 KJV/WEB corpus store, sentinels & passage context window leaf. */                       // | || [O.2] DOC_ST    ||
+/**
+ * Rung-5D (`0x08`) Track 3 KJV/WEB corpus store, sentinels, and passage context window leaf.
+ */                                                                                                                  // | || [O.2] DOC_ST    ||
 pub mod store;                                                                                                       // | || [O.2] MOD_ST    ||
-/** Rung-5E (`0x10`) Option A 143+1 `scripture_hash_ledger.toml` parser & serializer leaf. */                        // | || [O.2] DOC_LT    ||
+/**
+ * Rung-5E (`0x10`) Option A 143+1 `scripture_hash_ledger.toml` parser and serializer leaf.
+ */                                                                                                                  // | || [O.2] DOC_LT    ||
 pub mod ledger_toml;                                                                                                 // | || [O.2] MOD_LT    ||
-/** Rung-5F (`0x20`) ALGO-02 witness Merkle chain, combinator roles & cached ledger leaf. */                         // | || [O.2] DOC_LD    ||
+/**
+ * Rung-5F (`0x20`) ALGO-02 witness Merkle chain, combinator roles, and cached ledger leaf.
+ */                                                                                                                  // | || [O.2] DOC_LD    ||
 pub mod ledger;                                                                                                      // | || [O.2] MOD_LD    ||
-/** Rung-5G (`0x40`) Word-First `--study`, `--ground`, integer BM25/PMI & context leaf. */                           // | || [O.2] DOC_SY    ||
+/**
+ * Rung-5G (`0x40`) Word-First `--study`, `--ground`, integer BM25/PMI, and context leaf.
+ */                                                                                                                  // | || [O.2] DOC_SY    ||
 pub mod study;                                                                                                       // | || [O.2] MOD_SY    ||
-/** Rung-5H (`0x80`) compile-time Mode A (local cipher) vs Mode B (public) dispatch seam. */                         // | || [O.2] DOC_CS    ||
+/**
+ * Rung-5H (`0x80`) compile-time Mode A (local cipher) vs Mode B (public) dispatch seam.
+ */                                                                                                                  // | || [O.2] DOC_CS    ||
 pub mod cipher_seam;                                                                                                 // | || [O.2] MOD_CS    ||
+/**
+ * Local-only Mode A ALGO-02 cryptographic core compiled strictly under `omni_has_local_cipher`.
+ */                                                                                                                  // | || [O.2] DOC_CP    ||
 #[cfg(omni_has_local_cipher)]                                                                                        // | || [O.2] CFG_CP    ||
 mod cipher;                                                                                                        // ==| || [O.2] MOD_CP    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -150,25 +169,105 @@ mod cipher;                                                                     
 // || | DOC: HOW  - Pinned statically in Block 4 `A.1` const assertions (`0x01|...|0x80 == 0x00FF`).                    | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Hub ABI, Leaf Baton Masks, Submodule Roster & Diagnostic Codes ([MIN/REQ]) ]----------------------- | || [O.3.1] MASKS   ||
 // || | - - [ Group O.3.1.a: Eight Leaf Bits, 0x00FF Mask, 0x0020/0x002F/0x003F & E-SEAL-0801..0804 ] - - - - - - - -   | || [GRP] O.3.1.a   ||
-/** Hub interface ABI revision pin (`Rev 5`). */                                                                     // | || [O.3] DOC_REV   ||
+/**
+ * Hub interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5 hub commit closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const SCRIPTURE_INTERFACE_REV: u32 = 5;                                                                        // ==| || [PIN] REV=5     ||
-/** Earned intra-folder baton bit assigned to Rung-5A `crypto` (`0x01`). */                                          // | || [O.3] DOC_B1    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5A `crypto` (`0x01`).
+ *
+ * # Value & Invariants
+ * Aliased to `crypto::CRYPTO_BATON_BIT` (`0x01u32`); disjoint within `SCRIPTURE_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B1    ||
 pub const SCRIPTURE_BIT_CRYPTO: u32 = crypto::CRYPTO_BATON_BIT;                                                      // | || [PIN] BIT_01    ||
-/** Earned intra-folder baton bit assigned to Rung-5B `canon` (`0x02`). */                                           // | || [O.3] DOC_B2    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5B `canon` (`0x02`).
+ *
+ * # Value & Invariants
+ * Aliased to `canon::CANON_BATON_BIT` (`0x02u32`); disjoint within `SCRIPTURE_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B2    ||
 pub const SCRIPTURE_BIT_CANON: u32 = canon::CANON_BATON_BIT;                                                         // | || [PIN] BIT_02    ||
-/** Earned intra-folder baton bit assigned to Rung-5C `cube` (`0x04`). */                                            // | || [O.3] DOC_B3    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5C `cube` (`0x04`).
+ *
+ * # Value & Invariants
+ * Aliased to `cube::CUBE_BATON_BIT` (`0x04u32`); disjoint within `SCRIPTURE_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B3    ||
 pub const SCRIPTURE_BIT_CUBE: u32 = cube::CUBE_BATON_BIT;                                                            // | || [PIN] BIT_04    ||
-/** Earned intra-folder baton bit assigned to Rung-5D `store` (`0x08`). */                                           // | || [O.3] DOC_B4    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5D `store` (`0x08`).
+ *
+ * # Value & Invariants
+ * Aliased to `store::STORE_BATON_BIT` (`0x08u32`); disjoint within `SCRIPTURE_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B4    ||
 pub const SCRIPTURE_BIT_STORE: u32 = store::STORE_BATON_BIT;                                                         // | || [PIN] BIT_08    ||
-/** Earned intra-folder baton bit assigned to Rung-5E `ledger_toml` (`0x10`). */                                     // | || [O.3] DOC_B5    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5E `ledger_toml` (`0x10`).
+ *
+ * # Value & Invariants
+ * Aliased to `ledger_toml::LEDGER_TOML_BATON_BIT` (`0x10u32`); disjoint within `0x00FF`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B5    ||
 pub const SCRIPTURE_BIT_LEDGER_TOML: u32 = ledger_toml::LEDGER_TOML_BATON_BIT;                                       // | || [PIN] BIT_10    ||
-/** Earned intra-folder baton bit assigned to Rung-5F `ledger` (`0x20`). */                                          // | || [O.3] DOC_B6    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5F `ledger` (`0x20`).
+ *
+ * # Value & Invariants
+ * Aliased to `ledger::LEDGER_BATON_BIT` (`0x20u32`); disjoint within `SCRIPTURE_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B6    ||
 pub const SCRIPTURE_BIT_LEDGER: u32 = ledger::LEDGER_BATON_BIT;                                                      // | || [PIN] BIT_20    ||
-/** Earned intra-folder baton bit assigned to Rung-5G `study` (`0x40`). */                                           // | || [O.3] DOC_B7    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5G `study` (`0x40`).
+ *
+ * # Value & Invariants
+ * Aliased to `study::STUDY_BATON_BIT` (`0x40u32`); disjoint within `SCRIPTURE_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B7    ||
 pub const SCRIPTURE_BIT_STUDY: u32 = study::STUDY_BATON_BIT;                                                         // | || [PIN] BIT_40    ||
-/** Earned intra-folder baton bit assigned to Rung-5H `cipher_seam` (`0x80`). */                                     // | || [O.3] DOC_B8    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5H `cipher_seam` (`0x80`).
+ *
+ * # Value & Invariants
+ * Aliased to `cipher_seam::CIPHER_SEAM_BATON_BIT` (`0x80u32`); disjoint within `0x00FF`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Missing bit surfaces via missing-mask projector.
+ */                                                                                                                  // | || [O.3] DOC_B8    ||
 pub const SCRIPTURE_BIT_CIPHER_SEAM: u32 = cipher_seam::CIPHER_SEAM_BATON_BIT;                                       // | || [PIN] BIT_80    ||
-/** Complete cumulative intra-folder baton mask certifying all 8 public leaves (`0x00FF`). */                        // | || [O.3] DOC_FULL  ||
+/**
+ * Complete cumulative intra-folder baton mask certifying all 8 public leaves (`0x00FF`).
+ *
+ * # Value & Invariants
+ * Bitwise OR across all eight disjoint leaf bits (`0x01..=0x80 == 0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801..0803 | Tryte5 243..=245]`: Expected target mask for hub status checks.
+ */                                                                                                                  // | || [O.3] DOC_FULL  ||
 pub const SCRIPTURE_FULL_MASK: u32 = SCRIPTURE_BIT_CRYPTO                                                            // | || [PIN] MSK_0     ||
     | SCRIPTURE_BIT_CANON                                                                                            // | || [PIN] MSK_1     ||
     | SCRIPTURE_BIT_CUBE                                                                                             // | || [PIN] MSK_2     ||
@@ -177,13 +276,45 @@ pub const SCRIPTURE_FULL_MASK: u32 = SCRIPTURE_BIT_CRYPTO                       
     | SCRIPTURE_BIT_LEDGER                                                                                           // | || [PIN] MSK_5     ||
     | SCRIPTURE_BIT_STUDY                                                                                            // | || [PIN] MSK_6     ||
     | SCRIPTURE_BIT_CIPHER_SEAM;                                                                                   // ==| || [PIN] MASK=00FF ||
-/** Crate-level Rung-5 baton bit released to `src/registry.toml` on commit (`0x0020`). */                            // | || [O.3] DOC_CRB   ||
+/**
+ * Crate-level Rung-5 baton bit released to `src/registry.toml` on commit (`0x0020`).
+ *
+ * # Value & Invariants
+ * Fixed to `0x0020u32`; released atomically only when all eight public leaves clear `0x00FF`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801..0803 | Tryte5 243..=245]`: Refused whenever any leaf bit or rail fails.
+ */                                                                                                                  // | || [O.3] DOC_CRB   ||
 pub const SCRIPTURE_CRATE_BATON_RUNG5: u32 = 0x0020;                                                               // ==| || [PIN] R5=0x0020 ||
-/** Wing-local cumulative baton spanning Rungs 0..3 + Rung 5 (`0x000F | 0x0020 = 0x002F`). */                        // | || [O.3] DOC_WNG   ||
+/**
+ * Wing-local cumulative baton spanning Rungs 0..3 plus Rung 5 (`0x000F | 0x0020 = 0x002F`).
+ *
+ * # Value & Invariants
+ * Equals `CORE_CUMULATIVE_BATON | SCRIPTURE_CRATE_BATON_RUNG5` (`0x002F`), parallel to Rung 4.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt]`: Verified compile-time in Block 4 `[A.1]`.
+ */                                                                                                                  // | || [O.3] DOC_WNG   ||
 pub const SCRIPTURE_WING_BATON: u32 = CORE_CUMULATIVE_BATON | SCRIPTURE_CRATE_BATON_RUNG5;                         // ==| || [PIN] WNG=002F  ||
-/** Full Pass-2 foundation baton across Rungs `0..5` (`0x003F`, matching Track 0 PASS1). */                          // | || [O.3] DOC_CUM   ||
+/**
+ * Full Pass-2 foundation baton across Rungs `0..5` (`0x003F`, matching Track 0 PASS1).
+ *
+ * # Value & Invariants
+ * Fixed to `0x003Fu32`; spans Rungs `0..3` (`0x000F`) + Rung 4 (`0x0010`) + Rung 5 (`0x0020`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt]`: Locked compile-time against Pass-2 baton drift.
+ */                                                                                                                  // | || [O.3] DOC_CUM   ||
 pub const SCRIPTURE_CUMULATIVE_BATON: u32 = 0x003F;                                                                // ==| || [PIN] CUM=003F  ||
-/** Ordered list of active public Rung-5 scripture submodule identifiers (`crypto..cipher_seam`). */                 // | || [O.3] DOC_SUB   ||
+/**
+ * Ordered list of active public Rung-5 scripture submodule identifiers (`crypto..cipher_seam`).
+ *
+ * # Value & Invariants
+ * Fixed 8-element static array of pairwise-unique dot-separated module IDs in DAG order.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0804 | Tryte5 251/0xFB TrapParityCrc]`: Registry drift trips self-audit closed.
+ */                                                                                                                  // | || [O.3] DOC_SUB   ||
 pub const SCRIPTURE_PUBLIC_SUBMODULES: [&str; 8] = [                                                                 // | || [O.3] SUB_DEF   ||
     crypto::CRYPTO_MODULE_ID,                                                                                        // | || [O.3] SUB_0     ||
     canon::CANON_MODULE_ID,                                                                                          // | || [O.3] SUB_1     ||
@@ -194,22 +325,10 @@ pub const SCRIPTURE_PUBLIC_SUBMODULES: [&str; 8] = [                            
     study::STUDY_MODULE_ID,                                                                                          // | || [O.3] SUB_6     ||
     cipher_seam::CIPHER_SEAM_MODULE_ID,                                                                              // | || [O.3] SUB_7     ||
 ];                                                                                                                 // ==| || [O.3] SUB_END   ||
-/** Diagnostic code `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]` for hub halt/self-audit. */                   // | || [O.3] DOC_D1    ||
-pub const DIAG_SCRIPTURE_HUB_HALT: OmniDiagCode =                                                                    // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 801, Tryte5Trunk::Halt);                       // | || [PIN] E_0801    ||
-/** Diagnostic code `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for zero active. */                     // | || [O.3] DOC_D2    ||
-pub const DIAG_SCRIPTURE_HUB_EMPTY: OmniDiagCode =                                                                   // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 802, Tryte5Trunk::Rollback);                   // | || [PIN] E_0802    ||
-/** Diagnostic code `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]` for partial rollup. */                         // | || [O.3] DOC_D3    ||
-pub const DIAG_SCRIPTURE_HUB_PARTIAL: OmniDiagCode =                                                                 // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Warn, DiagDomain::Scripture, 803, Tryte5Trunk::Await);                       // | || [PIN] W_0803    ||
-/** Diagnostic code `[E-SEAL-0804 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]` for reg drift. */                    // | || [O.3] DOC_D4    ||
-pub const DIAG_SCRIPTURE_HUB_REGISTRY: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.3] D4_DEF    ||
-    DiagLevel::Error,                                                                                                // | || [PIN] E_0804A   ||
-    DiagDomain::Scripture,                                                                                           // | || [PIN] E_0804B   ||
-    804,                                                                                                             // | || [PIN] E_0804C   ||
-    Tryte5Trunk::TrapParityCrc,                                                                                      // | || [PIN] E_0804D   ||
-);                                                                                                                 // ==| || [PIN] E_0804    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SCRIPTURE_HUB_EMPTY, DIAG_SCRIPTURE_HUB_HALT, DIAG_SCRIPTURE_HUB_PARTIAL,                                   // | || [O.3] REX_D1    ||
+    DIAG_SCRIPTURE_HUB_REGISTRY,                                                                                     // | || [O.3] REX_D2    ||
+};                                                                                                                 // ==| || [PIN] E_0804    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]-----------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `ScriptureHubStatus` (`+1/0/-1/-2`), 12B FlightCard & 16B `ScriptureHubProofSheet`.         | || [O.4] DOC_WHAT  ||
@@ -219,65 +338,157 @@ pub const DIAG_SCRIPTURE_HUB_REGISTRY: OmniDiagCode = OmniDiagCode::with_trunk( 
 // || | - - [ Group O.4.1.a: ScriptureHubStatus, ScriptureHubFlightCard (12B) & ProofSheet (16B) ] - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome for `src/scripture/` module-hub baton aggregation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: All 8 public scripture leaves passed and earned full `0x00FF`.
+ * - `Await (0)`: Partial leaf readiness holding calmly at `0:AWAIT` (`W-SEAL-0803`).
+ * - `Rollback (-1)`: Zero active scripture leaves passed readiness checks (`E-SEAL-0802`).
+ * - `Halt (-2)`: Expected mask zero or hub self-audit tripped fail-closed (`E-SEAL-0801`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Monotone T4 ordering (`-2 < -1 < 0 < +1`) for Proof Sheet aggregation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await]`: Mapped to `Await`.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback]`: Mapped to `Rollback`.
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt]`: Mapped to `Halt`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum ScriptureHubStatus {                                                                                        // | || [O.4] ST_DEF    ||
-    /** All 8 public scripture leaves passed and earned full `SCRIPTURE_FULL_MASK` (`0x00FF`). */                    // | || [O.4] ST_D1     ||
+    /**
+     * All 8 public scripture leaves passed and earned full `SCRIPTURE_FULL_MASK` (`0x00FF`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Partial leaf readiness holding calmly at `0:AWAIT` (`W-SEAL-0803`). */                                       // | || [O.4] ST_D2     ||
+    /**
+     * Partial leaf readiness holding calmly at `0:AWAIT` (`W-SEAL-0803`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Zero active scripture leaves passed readiness checks (`E-SEAL-0802`). */                                     // | || [O.4] ST_D3     ||
+    /**
+     * Zero active scripture leaves passed readiness checks (`E-SEAL-0802`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Expected mask zero or hub self-audit invariant tripped fail-closed (`E-SEAL-0801`). */                       // | || [O.4] ST_D4     ||
+    /**
+     * Expected mask zero or hub self-audit invariant tripped fail-closed (`E-SEAL-0801`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding Scripture Hub Flight Card POD.
+ *
+ * # Fields
+ * - `active_mask`: Observed bitmask of ready child leaves (`0x00..=0x00FF`).
+ * - `expected_mask`: Expected full bitmask required for `+1:PROCEED` (`0x00FF`).
+ * - `macro_cpi`, `micro_si`: Double-Rail ground clarity and hub verdict.
+ * - `child_count`: Count of mounted public child leaves audited by this hub (`8`).
+ * - `reserved`: Explicit zero padding byte locking exact `12`-byte size.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes (`4 + 4 + 4 * 1`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801..0804 | Tryte5 243..=251]`: Projected via `project_scripture_diag_tag`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct ScriptureHubFlightCard {                                                                                  // | || [O.4] FC_DEF    ||
-    /** Observed bitmask of ready child leaves (`0x00..=SCRIPTURE_FULL_MASK`). */                                    // | || [O.4] FC_F1     ||
+    /**
+     * Observed bitmask of ready child leaves (`0x00..=SCRIPTURE_FULL_MASK`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
-    /** Expected full bitmask required for `+1:PROCEED` (`SCRIPTURE_FULL_MASK = 0x00FF`). */                         // | || [O.4] FC_F2     ||
+    /**
+     * Expected full bitmask required for `+1:PROCEED` (`SCRIPTURE_FULL_MASK = 0x00FF`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`ScriptureHubStatus`]). */                                // | || [O.4] FC_F4     ||
+    /**
+     * Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`ScriptureHubStatus`]).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count of mounted public child leaves audited by this hub (`8`). */                                           // | || [O.4] FC_F5     ||
+    /**
+     * Count of mounted public child leaves audited by this hub (`8`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub child_count: u8,                                                                                             // | || [POD] CHILDREN  ||
-    /** Explicit zero alignment pad byte locking exact 12-byte ABI size. */                                          // | || [O.4] FC_F6     ||
+    /**
+     * Explicit zero alignment pad byte locking exact 12-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Scripture Hub Proof Sheet POD synthesized in Block 4.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5 crate baton word (`0` whenever `validity <= 0` or `t4 < 0`).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero when clean, else hub DAR subcode (`801..=804`).
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801..0804 | Tryte5 243..=251]`: Encoded in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct ScriptureHubProofSheet {                                                                                  // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5 crate baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                        // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5 crate baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else hub DAR subcode (`801..=804`). */                                                      // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else hub DAR subcode (`801..=804`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static child seals and registry verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static child seals and registry verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 Rung-3 interlock + 8-leaf Proof Sheet rollup verdict (`+1` or `-2`). */                            // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 Rung-3 interlock and 8-leaf Proof Sheet rollup verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -425,6 +636,19 @@ pub use self::cipher_seam::{                                                    
 // || | - - [ Group B.2.1.a: Single-Pass Bitmask Rollup ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
  * Aggregates all eight Rung-5 public scripture leaves into one `u32` bitmask (`0x00..=0x00FF`).
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `u32` mask with bits `0..=7` set for each healthy Rung-5 leaf (`0x00FF` when all 8 pass).
+ *
+ * # Panics & Invariants
+ * - Never panics; evaluates each child leaf exactly once with zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `0x0000` mask (all leaves down).
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial mask (`0 < mask < 0x00FF`).
  */                                                                                                                  // | || [B.2] DOC_MSK   ||
 #[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
 pub fn scripture_active_mask() -> u32 {                                                                              // | || [B.2] FN_MSK    ||
@@ -447,12 +671,23 @@ pub fn scripture_active_mask() -> u32 {                                         
 // || | ---[ B.3.1: Mask-to-T4 Verdict Translator ([STD]) ]------------------------------------------------------------ | || [B.3.1] EVAL_FN ||
 // || | - - [ Group B.3.1.a: Pure Bitmask Classification ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 /**
- * Classifies an observed child baton mask against `expected` into [`ScriptureHubStatus`].
+ * Classifies an observed child baton mask against `expected` into `ScriptureHubStatus`.
+ *
+ * # Arguments
+ * - `active`: Observed bitmask produced by `scripture_active_mask()`.
+ * - `expected`: Required target bitmask (normally `SCRIPTURE_FULL_MASK = 0x00FF`).
+ *
+ * # Returns
+ * - `Halt` when `expected == 0`, `Proceed` when full, `Rollback` when `active == 0`, else `Await`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn` separating classification from I/O.
  *
  * # Diagnostic & DAR Codes
- * - `expected == 0` -> `ScriptureHubStatus::Halt` (`[E-SEAL-0801 | Tryte5 243/0xF3 Halt]`)
- * - `(active & expected) == expected` -> `ScriptureHubStatus::Proceed`
- * - `active == 0` -> `ScriptureHubStatus::Rollback` (`E-SEAL-0802`); else `Await` (`W-SEAL-0803`)
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `expected == 0` contract failure.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Zero active child leaves.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial child leaf readiness.
+ * - `[E-SEAL-0804 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Mask parity mismatch.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] EV_MU     ||
 pub const fn scripture_eval_status(active: u32, expected: u32) -> ScriptureHubStatus {                               // | || [B.3] FN_EV     ||
@@ -536,8 +771,21 @@ const _: () = assert!(core::mem::size_of::<ScriptureHubProofSheet>() == 16);    
 /**
  * Cascades non-destructive Rung-5 self-audits across all eight public `scripture` leaves.
  *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `Ok(())` when the hub registry, all 8 child self-audits, and mask classification pass.
+ *
  * # Errors
- * Returns the first invariant violation tagged `E-SEAL-*` from the hub or any public child leaf.
+ * - First static `&'static str` invariant violation tagged `E-SEAL-*` from hub or child leaf.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap inside hub orchestration and short-circuits on error.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Baton mask classification drifted.
+ * - `[E-SEAL-0804 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Submodule registry drifted.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn scripture_public_self_audit() -> Result<(), &'static str> {                                                   // | || [A.2] SELF      ||
     if CORE_SEALED != 1                                                                                              // | || [A.2] SA_REG0   ||
@@ -575,10 +823,19 @@ pub fn scripture_public_self_audit() -> Result<(), &'static str> {              
 /**
  * Runs the `src/scripture/` Signal Triad gate against `expected_mask`, returning hub status.
  *
+ * # Arguments
+ * - `expected_mask`: Required bitmask of active child leaves (normally `0x00FF`).
+ *
+ * # Returns
+ * - `Halt` on self-audit failure or `expected_mask == 0`, else `scripture_eval_status`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly zero-heap fail-closed hub interlock.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure or `expected_mask == 0` -> `ScriptureHubStatus::Halt` (`E-SEAL-0801`)
- * - Zero active leaves -> `ScriptureHubStatus::Rollback` (`E-SEAL-0802`)
- * - Partial leaf mask -> `ScriptureHubStatus::Await` (`W-SEAL-0803`)
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed or `expected == 0`.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Zero active child leaves.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial child leaf readiness.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn scripture_triad_gate(expected_mask: u32) -> ScriptureHubStatus {                                              // | || [A.3] TRIAD_FN  ||
@@ -598,6 +855,21 @@ pub fn scripture_triad_gate(expected_mask: u32) -> ScriptureHubStatus {         
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always Pass: verifies 8 public submodules, full `0x00FF` mask & `0x0020` commit.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when the hub flight card reports `CLEAR:PROCEED`, `0` missing, and commits `0x0020`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if any leaf drops out of `0x00FF` or hub commit logic drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Pins full hub readiness contract.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_scripture_hub_sec1_always_pass_reexports_and_baton() {                                                   // | || [A.4] SEC1_PASS ||
         let card = scripture_flight_card();                                                                          // | || [A.4] T1_CARD   ||
@@ -608,6 +880,23 @@ mod tests {                                                                     
         assert!(can_commit_scripture_hub(&card));                                                                    // | || [A.4] T1_CAN    ||
         assert_eq!(commit_scripture_rung_baton(&card), Ok(SCRIPTURE_CRATE_BATON_RUNG5));                             // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail: verifies zero-active rollback, zero-expected halt & partial fault card.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when synthetic fault cards project missing mask `0x00FC` and block baton release.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if fault-state diag tags or commit refusal break.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Zero expected mask halts.
+     * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Zero active mask rolls back.
+     * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial card blocks with `W-SEAL-0803`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_scripture_hub_sec2_never_fail_guards_and_fault_cards() {                                                 // | || [A.4] SEC2_FAIL ||
         assert_eq!(scripture_eval_status(0, SCRIPTURE_FULL_MASK), ScriptureHubStatus::Rollback);                     // | || [A.4] T2_RB     ||
@@ -624,6 +913,21 @@ mod tests {                                                                     
         assert_eq!(project_scripture_diag_tag(&bad), "W-SEAL-0803");                                                 // | || [A.4] T2_TAG    ||
         assert_eq!(commit_scripture_rung_baton(&bad), Err("W-SEAL-0803"));                                           // | || [A.4] T2_NCMT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants: verifies pairwise uniqueness of all 8 submodule names and leaf readiness.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when `SCRIPTURE_PUBLIC_SUBMODULES` has zero duplicates and all 8 leaves are ready.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_ne!`/`assert!` if registry entries duplicate or any leaf is unready.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0804 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Guards registry uniqueness.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_scripture_hub_sec3_invariants_unique_submodule_ids() {                                                   // | || [A.4] SEC3_INV  ||
         let mut i = 0usize;                                                                                          // | || [A.4] T3_I      ||
@@ -639,6 +943,21 @@ mod tests {                                                                     
         assert!(is_ledger_toml_ready() && is_ledger_ready());                                                        // | || [A.4] T3_RDY2A  ||
         assert!(is_study_ready() && is_cipher_seam_ready());                                                         // | || [A.4] T3_RDY2B  ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence: verifies hub self-audit, `0x0020` proof sheet & zero-mask escalation `801`.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when full mask earns `0x0020`, zero mask escalates `801`, and module ID holds.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if Proof Sheet synthesis or Rung-5 baton relay breaks.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Zero expected mask escalates `801`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_scripture_hub_sec4_emergence_readiness_and_proof_sheet() {                                               // | || [A.4] SEC4_EMER ||
         let ps_ok = scripture_proof_sheet(SCRIPTURE_FULL_MASK);                                                      // | || [A.4] T4_PSOK   ||
@@ -667,10 +986,22 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Evaluates Rung 3 + all 8 child Proof Sheets once (`1x`) into [`ScriptureHubProofSheet`].
+ * Evaluates Rung 3 and all 8 child Proof Sheets once (`1x`) into `ScriptureHubProofSheet`.
  *
- * Interlocks downward on `CORE_SEALED == 1` and `core_proof_sheet(true)` baton (parallel to Rung 4
- * `rules/`) and collects child `earned_baton` proofs across all 8 public leaves into `0x0020`.
+ * # Arguments
+ * - `expected_mask`: Required child leaf bitmask (normally `SCRIPTURE_FULL_MASK = 0x00FF`).
+ *
+ * # Returns
+ * - 16-byte `ScriptureHubProofSheet` earning `0x0020 << 16` when all 8 leaves clear cleanly.
+ *
+ * # Panics & Invariants
+ * - Never panics; interlocks downward on `CORE_SEALED == 1` and `core_proof_sheet(true)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `801` on hub halt.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Escalates `802` on empty mask.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Escalates `803` on partial mask.
+ * - `[E-SEAL-0804 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `804` registry.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn scripture_proof_sheet(expected_mask: u32) -> ScriptureHubProofSheet {                                         // | || [A.5] FN_PS     ||
@@ -786,6 +1117,22 @@ pub fn scripture_proof_sheet(expected_mask: u32) -> ScriptureHubProofSheet {    
 // || | - - [ Group C.1.1.a: `scripture_flight_card`, `is_scripture_public_ready` & `scripture_hub_status` ] - - - - -  | || [GRP] C.1.1.a   ||
 /**
  * Synthesizes a 12-byte [`ScriptureHubFlightCard`] from [`scripture_proof_sheet`] in one pass.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * A 12-byte [`ScriptureHubFlightCard`] packing `active_mask`, `expected_mask` (`0x00FF`), macro
+ * and micro rail verdicts, public child leaf count (`8`), and zero reserved padding.
+ *
+ * # Panics & Invariants
+ * Zero heap allocation and never panics; invokes [`scripture_proof_sheet`] once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: All 8 public leaves earn `0x00FF`.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial child leaf readiness.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Zero active child leaves.
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Hub self-audit or caliper failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn scripture_flight_card() -> ScriptureHubFlightCard {                                                           // | || [C.1] FN_FC     ||
@@ -806,11 +1153,37 @@ pub fn scripture_flight_card() -> ScriptureHubFlightCard {                      
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when all 8 public `scripture/` submodules pass self-audit cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`scripture_public_self_audit`] returns `Ok(())`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and executes purely in memory across all 8 public Rung-5 leaves.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: All 8 public leaves stand ready.
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: One or more public leaves failed.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_scripture_public_ready() -> bool { scripture_public_self_audit().is_ok() }                               // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise hub readiness label (`"READY"` or `"UNAVAILABLE"`) for Rung-5 telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_scripture_public_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates; delegates directly to [`is_scripture_public_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn scripture_hub_status() -> &'static str {                                                                      // | || [C.1] FN_STS    ||
@@ -830,6 +1203,21 @@ pub fn scripture_hub_status() -> &'static str {                                 
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`ScriptureHubFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`ScriptureHubFlightCard`] from [`scripture_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; fails closed to `"TRIP:HALT"` when `macro_cpi <= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_scripture_hub_rail(card: &ScriptureHubFlightCard) -> &'static str {                             // | || [C.2] FN_PRL    ||
@@ -840,6 +1228,19 @@ pub const fn project_scripture_hub_rail(card: &ScriptureHubFlightCard) -> &'stat
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Computes the exact missing child leaf bitmask (`expected_mask & !active_mask`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`ScriptureHubFlightCard`] from [`scripture_flight_card`].
+ *
+ * # Returns
+ * Bitmask of Rung-5 child leaf bits (`0x01..0x80`) absent from `card.active_mask` (`0` when full).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `0` when all 8 leaves pass.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Non-zero mask identifies missing leaves.
  */                                                                                                                  // | || [C.2] DOC_MIS   ||
 #[must_use]                                                                                                          // | || [C.2] MU_MIS    ||
 pub const fn project_scripture_missing_mask(card: &ScriptureHubFlightCard) -> u32 {                                  // | || [C.2] FN_MIS    ||
@@ -847,6 +1248,21 @@ pub const fn project_scripture_missing_mask(card: &ScriptureHubFlightCard) -> u3
 }                                                                                                                    // | || [C.2] FN_MISE   ||
 /**
  * Maps [`ScriptureHubFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`ScriptureHubFlightCard`] from [`scripture_flight_card`].
+ *
+ * # Returns
+ * One of `"E-SEAL-0801"`, `"E-SEAL-0802"`, `"W-SEAL-0803"`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; fails closed to `"E-SEAL-0801"` on broken mask/halt.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Returns `"E-SEAL-0801"`.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Returns `"E-SEAL-0802"`.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Returns `"W-SEAL-0803"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `"CLEAR"`.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_scripture_diag_tag(card: &ScriptureHubFlightCard) -> &'static str {                             // | || [C.2] FN_TAG    ||
@@ -857,6 +1273,22 @@ pub const fn project_scripture_diag_tag(card: &ScriptureHubFlightCard) -> &'stat
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`ScriptureHubFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`ScriptureHubFlightCard`] from [`scripture_flight_card`].
+ *
+ * # Returns
+ * Track 0 Tryte5 sentinel byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; never panics and fails closed to `243` on halt.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Returns `243`.
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Returns `244`.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Returns `245`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `246`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_scripture_hub_tryte5(card: &ScriptureHubFlightCard) -> u8 {                                     // | || [C.2] FN_PT5    ||
@@ -872,11 +1304,37 @@ pub const fn project_scripture_hub_tryte5(card: &ScriptureHubFlightCard) -> u8 {
 // || | DOC: HOW  - Preserves both `SCRIPTURE_MODULE_ID` & `SCRIPTURE_HUB_MODULE_ID` alongside `SCRIPTURE_SEALED = 1`.  | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Hub Identity Constants & Joint Seal ([MIN/REQ]) ]-------------------------------------------------  | || [C.3.1] REC_PIN ||
 // || | - - [ Group C.3.1.a: Authoritative Hub IDs & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated scripture hub identity constant matching Block 1 `@id`. */                               // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated scripture hub identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture"` and verified non-empty inside
+ * [`can_commit_scripture_hub`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5 commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const SCRIPTURE_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture";                             // ==| || [C.3] SEAL_ID   ||
-/** Canonical hub identity alias preserved for backward diagnostic compatibility. */                                 // | || [C.3] DOC_HID   ||
+/**
+ * Canonical hub identity alias preserved for diagnostic telemetry parity.
+ *
+ * # Value & Invariants
+ * Always identical to [`SCRIPTURE_MODULE_ID`] (`"omnicode.track7.validator.omnicheck.scripture"`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Stable hub alias for Rung-5 logs.
+ */                                                                                                                  // | || [C.3] DOC_HID   ||
 pub const SCRIPTURE_HUB_MODULE_ID: &str = SCRIPTURE_MODULE_ID;                                                       // | || [C.3] SEAL_HID  ||
-/** Earned compile-time joint baton certifying Rung-5 scripture folder closure cleanly (`1`). */                     // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Rung-5 scripture folder closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once all 8 public scripture leaves and hub closing ports verify cleanly; checked at
+ * compile time by upper crate rungs (`auditors`, `cli`, `lib.rs`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const SCRIPTURE_SEALED: u32 = 1;                                                                               // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -888,6 +1346,21 @@ pub const SCRIPTURE_SEALED: u32 = 1;                                            
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Crate Baton Gate ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5 baton `0x0020`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`ScriptureHubFlightCard`] from [`scripture_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, `expected_mask == SCRIPTURE_FULL_MASK`, zero child leaves are missing,
+ * `macro_cpi > 0`, `micro_si == Proceed`, and padding is zero; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; fails closed on any missing child leaf or non-zero
+ * padding byte.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `true` when `0x00FF` holds.
+ * - `[E-SEAL-0801..W-SEAL-0803 | Tryte5 243..=245]`: Returns `false` on incomplete/fault cards.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_scripture_hub(card: &ScriptureHubFlightCard) -> bool {                                       // | || [C.4] FN_CAN    ||
@@ -902,8 +1375,24 @@ pub const fn can_commit_scripture_hub(card: &ScriptureHubFlightCard) -> bool {  
 /**
  * Atomically verifies [`can_commit_scripture_hub`] before releasing Rung-5 crate baton `0x0020`.
  *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`ScriptureHubFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(SCRIPTURE_CRATE_BATON_RUNG5)` (`0x0020`) when [`can_commit_scripture_hub`] holds.
+ *
  * # Errors
- * Returns diagnostic tag `"E-SEAL-0801"`, `"E-SEAL-0802"`, or `"W-SEAL-0803"` when blocked.
+ * Returns `Err(&'static str)` containing `"E-SEAL-0801"`, `"E-SEAL-0802"`, or `"W-SEAL-0803"` via
+ * [`project_scripture_diag_tag`] whenever commit preconditions fail.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; never panics and never emits `0x0020` on fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Commits `Ok(0x0020)`.
+ * - `[W-SEAL-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial rollup (`Err("W-SEAL-0803")`).
+ * - `[E-SEAL-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Zero active (`Err("E-SEAL-0802")`).
+ * - `[E-SEAL-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Broken hub (`Err("E-SEAL-0801")`).
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_scripture_rung_baton(                                                                            // | || [C.4] FN_CMT0   ||
     card: &ScriptureHubFlightCard,                                                                                   // | || [C.4] FN_CMT1   ||

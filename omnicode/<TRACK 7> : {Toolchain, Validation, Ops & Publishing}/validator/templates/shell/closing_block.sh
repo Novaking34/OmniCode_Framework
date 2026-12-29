@@ -16,6 +16,11 @@
 # || | DOC: HOW  - Pure wrapper around Block 4 `shell_self_audit` returning `0` (`Proceed`) or non-zero failure.        | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Pre-Dispatch Readiness Gate (`shell_is_ready`) ]---------------------------------------------------- | || [C.1.1] READY   ||
 # || | - - [ Group C.1.1.a: `shell_is_ready` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+# DOC: shell_is_ready gates Block 5 execution on Block 4 shell_self_audit clearance.                                  # | || [C.1] DOC_RD1   ||
+#   Parameters: none.                                                                                                 # | || [C.1] DOC_RD2   ||
+#   Returns / Exit Codes: 0 when ready, else propagates 1 (Rollback) or 2 (Halt).                                     # | || [C.1] DOC_RD3   ||
+#   Invariants: Read-only readiness gate invoked by main before dispatch.                                             # | || [C.1] DOC_RD4   ||
+#   DAR: [E-LANG-0904 | Tryte5 243/0xF3 Halt] blocks execution on failed audit.                                       # | || [C.1] DOC_RD5   ||
 shell_is_ready() {                                                                                                    # | || [C.1] FN_RDY    ||
     shell_self_audit                                                                                                  # | || [C.1] RDY_SA    ||
 }                                                                                                                     # | || [C.1] FN_RDYE   ||
@@ -26,6 +31,11 @@ shell_is_ready() {                                                              
 # || | DOC: HOW  - `case "$1"` printing `+1:PROCEED`, `-1:ROLLBACK`, or `NULL:HALT` deterministically.                  | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: POSIX Exit-Code to T4 Verdict Mapper (`shell_project_verdict`) ]------------------------------------ | || [C.2.1] PROJ    ||
 # || | - - [ Group C.2.1.a: `shell_project_verdict` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+# DOC: shell_project_verdict maps POSIX exit codes (0/1/2) to canonical T4 labels.                                    # | || [C.2] DOC_PV1   ||
+#   Parameters: $1 - numeric POSIX exit code (defaults to 2 when omitted).                                            # | || [C.2] DOC_PV2   ||
+#   Returns / Exit Codes: prints `+1:PROCEED`, `-1:ROLLBACK`, or `NULL:HALT` (exit 0).                                # | || [C.2] DOC_PV3   ||
+#   Invariants: Pure total case mapping aligned to Rust/Go T4 labels.                                                 # | || [C.2] DOC_PV4   ||
+#   DAR: 1 -> [E-LANG-0902 | Rollback]; 2/* -> [E-LANG-0904 | Halt].                                                  # | || [C.2] DOC_PV5   ||
 shell_project_verdict() {                                                                                             # | || [C.2] FN_PV     ||
     case "${1:-2}" in                                                                                                 # | || [C.2] PV_CS     ||
         0) printf '+1:PROCEED\n' ;;                                                                                   # | || [C.2] PV_0      ||
@@ -49,6 +59,11 @@ readonly SHELL_SCRIPT_SEALED=1                                                  
 # || | DOC: HOW  - Compares `${BASH_SOURCE[0]}` against `$0` before executing `main "$@"`.                              | || [C.4] DOC_HOW   ||
 # || | ---[ C.4.1: Gated Main Function & Source Guard ]---------------------------------------------------------------- | || [C.4.1] MAIN    ||
 # || | - - [ Group C.4.1.a: `main` & Direct-Execution Guard ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
+# DOC: main enforces Sandwich-Effect readiness ahead of bounded subcommand dispatch.                                  # | || [C.4] DOC_MN1   ||
+#   Parameters: $@ - caller CLI arguments (defaults $1 to $SHELL_DEFAULT_MODE).                                       # | || [C.4] DOC_MN2   ||
+#   Returns / Exit Codes: 0 (Proceed/Await), 1 (Rollback), or 2 (Halt).                                               # | || [C.4] DOC_MN3   ||
+#   Invariants: Source-safe; invoked directly only when BASH_SOURCE[0] == $0.                                         # | || [C.4] DOC_MN4   ||
+#   DAR: [E-LANG-0902 | Rollback] / [E-LANG-0904 | Halt] propagate verbatim.                                          # | || [C.4] DOC_MN5   ||
 main() {                                                                                                              # | || [C.4] FN_MN     ||
     shell_is_ready || return $?                                                                                       # | || [C.4] MN_RDY    ||
     shell_run_action "${1:-$SHELL_DEFAULT_MODE}"                                                                      # | || [C.4] MN_ACT    ||

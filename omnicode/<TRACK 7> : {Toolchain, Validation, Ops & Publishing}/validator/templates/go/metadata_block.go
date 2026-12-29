@@ -47,7 +47,7 @@
 // || | @seams         in: Go 1.26 stdlib + Track rules | out: CLI conductors & -race tests | audited_by: track_7       | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; 4-level Sub->Group).     | || [M.6] INVAR 1   ||
 // || |                2. Strictly Go standard library only (0 external modules in go.mod; zero CGO; 0 hard tabs).      | || [M.6] INVAR 2   ||
-// || |                3. Read-only preflight checks and explicit T4 return states (+1 / 0 / -1 / NULL).                | || [M.6] INVAR 3   ||
+// || |                3. Multi-line GoDoc (Parameters/Returns/Invariants/DAR [E-LANG-0301..0304]) & T4 return states.  | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||

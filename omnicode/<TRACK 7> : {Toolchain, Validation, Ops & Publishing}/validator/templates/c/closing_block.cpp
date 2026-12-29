@@ -43,16 +43,29 @@ Status unit_execute(                                                            
   return step_batch(cfg, requested_items, out_clamped);                                                            // ==| || [C.1.1] EX_RUN  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 namespace {                                                                                                          // | || [C.1.1] ANON_OP ||
-/** @brief Canonical TU-private identifier string sealing this Track N ISO C++ translation unit. */                  // | || [C.1.1] DOC_ID  ||
+/**
+ * @brief Canonical TU-private identifier string sealing this Track N ISO C++ translation unit.
+ * @note Value: Exact ASCII mirror of Block 1 `@id` scoped inside an anonymous namespace.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on empty or drifted unit identity.
+ */                                                                                                                  // | || [C.1.1] DOC_ID  ||
 [[maybe_unused]] inline constexpr const char* kUnitId = "omnicode.trackN.layer.module.cpp";                          // | || [C.1.1] UNIT_ID ||
-/** @brief Compile-time marker confirming all 5 Blocks of this C++ unit reached Block 5 closure. */                  // | || [C.1.1] DOC_SL  ||
+/**
+ * @brief Compile-time marker confirming all 5 Blocks of this C++ unit reached Block 5 closure.
+ * @note Value: Fixed `true`; paired with `C.4` Commit Law inside standalone probes.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` blocks promotion whenever `false`.
+ */                                                                                                                  // | || [C.1.1] DOC_SL  ||
 [[maybe_unused]] inline constexpr bool kUnitSealed = true;                                                           // | || [C.1.1] SEALED  ||
 } /* anonymous namespace */                                                                                          // | || [C.1.1] ANON_CL ||
 } /* namespace omnicode::template_mod */                                                                           // ==| || [C.1.1] NS_CLS  ||
 // || | ---[ C.1.2: Global-Scope cpp_probe Driver Entrypoint ([OPT/EXT: standalone_probe]) ]--------------------------- | || [C.1.2] PROBE   ||
 // || | - - [ Group C.1.2.a: Optional Standalone C++ Probe Driver ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.2.a   ||
 #ifdef OMNI_CPP_TEMPLATE_STANDALONE_PROBE                                                                            // | || [C.1.2] PRB_IF  ||
-/** @brief Run global cpp_probe header + TU execution and map Status exits. @return 0/1/2. */                        // | || [C.1.2] DOC_MN  ||
+/**
+ * @brief Run global `cpp_probe` header + TU execution and map quad-state `Status` to POSIX exits.
+ * @return `0` on `Proceed`/`Await`, `1` on `Rollback`, or `2` on `Halt` tripwire.
+ * @note Invariant: Zero-exception, zero-heap probe entrypoint gated behind standalone macro.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` maps tripwires deterministically to exit `2`.
+ */                                                                                                                  // | || [C.1.2] DOC_MN  ||
 int main() {                                                                                                         // | || [C.1.2] FN_MAIN ||
   using omnicode::template_mod::Config;                                                                              // | || [C.1.2] USE_CFG ||
   using omnicode::template_mod::Source;                                                                              // | || [C.1.2] USE_SRC ||

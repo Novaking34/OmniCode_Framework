@@ -101,10 +101,10 @@
  * Rung 2 (`0x0004`, cumulative `0x0007`) shared ASCII, path, lexer, vault, and contract hub.
  *
  * # Rung-2F Hub Diagnostic & DAR Codes
- * - `E-CORE-0401` (`Tryte5 243 / 0xF3 Halt`, `NULL:HALT`): `expected_mask == 0` or audit trip.
- * - `E-CORE-0402` (`Tryte5 244 / 0xF4 Rollback`, `-1:ROLLBACK`): zero leaves ready (`0x00`).
- * - `E-CORE-0403` (`Tryte5 245 / 0xF5 Await`, `0:AWAIT`): partial leaf mask (`active < 0x1F`).
- * - `E-CORE-0404` (`Tryte5 251 / 0xFB TrapParityCrc`, `NULL:HALT`): submodule registry drift.
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `expected_mask == 0` or audit trip.
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: zero leaves ready (`0x00`).
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial leaf mask (`active < 0x1F`).
+ * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: submodule registry drift.
  *
  * # For Everyday Builders & Non-Programmers
  * Acts as the single shared toolbox for `omnicheck` so `core.rs`, `fmt/`, `rules/`, and every
@@ -123,15 +123,40 @@
 // || | ---[ O.2.1: Sealed Rung-1 Import & Five Mounted Child Leaves ([MIN/REQ]) ]------------------------------------- | || [O.2.1] MOD_LIST||
 // || | - - [ Group O.2.1.a: Rung-1 Interlock Import & Ordered Rung-2A..2E Submodules ] - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 use crate::error::{ERROR_CRATE_BATON_RUNG1, ERROR_FULL_MASK, ERROR_SEALED, error_proof_sheet};                       // | || [O.2] USE_ERR   ||
-/** Rung-2A (`0x01`) 7-bit ASCII, Unix LF, `%XX` clamping & 80-col banner helper leaf. */                            // | || [O.2] DOC_AS    ||
+/**
+ * Rung-2A (`0x01`) 7-bit ASCII, Unix LF, `%XX` clamping, and 80-col banner helper leaf.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501..0504 | Tryte5 243..251]`: non-ASCII, CRLF, banner over, self-audit.
+ */                                                                                                                  // | || [O.2] DOC_AS    ||
 pub mod ascii;                                                                                                       // | || [O.2] MOD_AS    ||
-/** Rung-2B (`0x02`) path, extension, Cargo/CMake/Makefile, template & sub-orch classifier leaf. */                  // | || [O.2] DOC_PT    ||
+/**
+ * Rung-2B (`0x02`) path, extension, Cargo/CMake/Makefile, template, and sub-orch classifier.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601..0604 | Tryte5 243..255]`: traversal, empty path, depth over, self-audit.
+ */                                                                                                                  // | || [O.2] DOC_PT    ||
 pub mod paths;                                                                                                       // | || [O.2] MOD_PT    ||
-/** Rung-2C (`0x04`) quote-safe `#`, C/C++, nested Rust, fence, doc-window & token lexer leaf. */                    // | || [O.2] DOC_LX    ||
+/**
+ * Rung-2C (`0x04`) quote-safe `#`, C/C++, nested Rust, fence, doc-window, and token lexer.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0701..0704 | Tryte5 243..249]`: unclosed block, depth overflow, fence, audit.
+ */                                                                                                                  // | || [O.2] DOC_LX    ||
 pub mod lex;                                                                                                         // | || [O.2] MOD_LX    ||
-/** Rung-2D (`0x08`) Option A 143+1 vault geometry, rail-zone & open-border seam scanner leaf. */                    // | || [O.2] DOC_VL    ||
+/**
+ * Rung-2D (`0x08`) Option A `143+1` vault geometry, rail-zone, and open-border seam scanner.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0801..0804 | Tryte5 243..251]`: hull overflow, gutter cut, bad pillar, audit.
+ */                                                                                                                  // | || [O.2] DOC_VL    ||
 pub mod vault;                                                                                                       // | || [O.2] MOD_VL    ||
-/** Rung-2E (`0x10`) dotted-class, pipe-KV, schema-tier & 4-level hierarchy parser leaf. */                          // | || [O.2] DOC_CT    ||
+/**
+ * Rung-2E (`0x10`) dotted-class, pipe-KV, schema-tier, and 4-level hierarchy parser leaf.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901..0904 | Tryte5 243..249]`: bad class, bad KV, bad hierarchy, self-audit.
+ */                                                                                                                  // | || [O.2] DOC_CT    ||
 pub mod contracts;                                                                                                 // ==| || [O.2] MOD_CT    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Hub Revision, Baton Bitmasks & Submodule Roster | Z=0 PINS ]---------------------------------+ || [REQ] O.3 PINS  ||
@@ -142,44 +167,105 @@ pub mod contracts;                                                              
 // || | - - [ Group O.3.1.a: Five Leaf Bits, Full Mask 0x1F, Rung-2 Baton 0x0004 & Roster ] - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Hub interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` alongside all 5 leaf revs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: hub static-proof or audit mismatch.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const COMMON_INTERFACE_REV: u32 = 5;                                                                           // ==| || [PIN] REV=5     ||
 /**
  * Earned intra-folder baton bit assigned to Rung-2A `ascii` (`0x01`).
+ *
+ * # Value & Invariants
+ * - Mirrors [`ascii::ASCII_BATON_BIT`] (`0x01`), disjoint from `COMMON_BIT_PATHS..CONTRACTS`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
  */                                                                                                                  // | || [O.3] DOC_B1    ||
 pub const COMMON_BIT_ASCII: u32 = ascii::ASCII_BATON_BIT;                                                            // | || [PIN] BIT_01    ||
 /**
  * Earned intra-folder baton bit assigned to Rung-2B `paths` (`0x02`).
+ *
+ * # Value & Invariants
+ * - Mirrors [`paths::PATHS_BATON_BIT`] (`0x02`), disjoint from sibling Rung-2 leaf bits.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
  */                                                                                                                  // | || [O.3] DOC_B2    ||
 pub const COMMON_BIT_PATHS: u32 = paths::PATHS_BATON_BIT;                                                            // | || [PIN] BIT_02    ||
 /**
  * Earned intra-folder baton bit assigned to Rung-2C `lex` (`0x04`).
+ *
+ * # Value & Invariants
+ * - Mirrors [`lex::LEX_BATON_BIT`] (`0x04`), disjoint from sibling Rung-2 leaf bits.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
  */                                                                                                                  // | || [O.3] DOC_B3    ||
 pub const COMMON_BIT_LEX: u32 = lex::LEX_BATON_BIT;                                                                  // | || [PIN] BIT_04    ||
 /**
  * Earned intra-folder baton bit assigned to Rung-2D `vault` (`0x08`).
+ *
+ * # Value & Invariants
+ * - Mirrors [`vault::VAULT_BATON_BIT`] (`0x08`), disjoint from sibling Rung-2 leaf bits.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
  */                                                                                                                  // | || [O.3] DOC_B4    ||
 pub const COMMON_BIT_VAULT: u32 = vault::VAULT_BATON_BIT;                                                            // | || [PIN] BIT_08    ||
 /**
  * Earned intra-folder baton bit assigned to Rung-2E `contracts` (`0x10`).
+ *
+ * # Value & Invariants
+ * - Mirrors [`contracts::CONTRACTS_BATON_BIT`] (`0x10`), completing the 5-leaf `0x1F` union.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
  */                                                                                                                  // | || [O.3] DOC_B5    ||
 pub const COMMON_BIT_CONTRACTS: u32 = contracts::CONTRACTS_BATON_BIT;                                                // | || [PIN] BIT_10    ||
 /**
  * Complete cumulative intra-folder baton mask certifying all 5 common leaves (`0x1F`).
+ *
+ * # Value & Invariants
+ * - Bitwise union `0x01 | 0x02 | 0x04 | 0x08 | 0x10 == 0x1F`, verified statically in `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `active_mask == 0`.
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0 < active_mask < 0x1F`.
  */                                                                                                                  // | || [O.3] DOC_FULL  ||
 pub const COMMON_FULL_MASK: u32 =                                                                                    // | || [PIN] MSK_0     ||
     COMMON_BIT_ASCII | COMMON_BIT_PATHS | COMMON_BIT_LEX | COMMON_BIT_VAULT | COMMON_BIT_CONTRACTS;                // ==| || [PIN] MASK=0x1F ||
 /**
  * Crate-level Rung-2 baton bit released upward to `src/registry.toml` upon hub commit (`0x0004`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask (`1 << 2`), disjoint from Rung-0 (`0x0001`) and Rung-1 (`0x0002`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on invalid Proof Sheet.
  */                                                                                                                  // | || [O.3] DOC_CRB   ||
 pub const COMMON_CRATE_BATON_RUNG2: u32 = 0x0004;                                                                  // ==| || [PIN] R2=0x0004 ||
 /**
  * Cumulative foundation baton spanning Rung 0 (`0x0001`), Rung 1 (`0x0002`), and Rung 2 (`0x0004`).
+ *
+ * # Value & Invariants
+ * - Exact union `0x0007`, verified compile-time in Block 4 `A.1` for O(1) Rung-3 interlock.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: downward baton interlock mismatch.
  */                                                                                                                  // | || [O.3] DOC_CUM   ||
 pub const COMMON_CUMULATIVE_BATON: u32 =                                                                             // | || [PIN] CUM_0     ||
     0x0001 | ERROR_CRATE_BATON_RUNG1 | COMMON_CRATE_BATON_RUNG2;                                                   // ==| || [PIN] CUM=0007  ||
 /**
  * Ordered list of active Rung-2 common submodule identifiers (`ascii..contracts`).
+ *
+ * # Value & Invariants
+ * - Fixed 5-element slice of non-empty pairwise-distinct ASCII identifiers audited in `A.2`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: empty or duplicate module ID.
  */                                                                                                                  // | || [O.3] DOC_SUB   ||
 pub const COMMON_SUBMODULES: [&str; 5] = [                                                                           // | || [O.3] SUB_DEF   ||
     ascii::ASCII_MODULE_ID,                                                                                          // | || [O.3] SUB_0     ||
@@ -190,7 +276,7 @@ pub const COMMON_SUBMODULES: [&str; 5] = [                                      
 ];                                                                                                                 // ==| || [O.3] SUB_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]-----------------------+ || [O.4] ONTOLOGY  ||
-// || | DOC: WHAT - Defines `CommonHubStatus` (`+1/0/-1/-2`), 12B `CommonHubFlightCard` & 16B `CommonHubProofSheet`.    | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Defines `CommonHubStatus`, 12B `CommonHubFlightCard`, 16B `CommonHubProofSheet` & hub DAR codes.    | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Exposes exact missing leaf bits to callers and upper rungs with zero heap allocation.               | || [O.4] DOC_WHY   ||
 // || | DOC: HOW  - `#[repr(C)]` layouts pinned strictly to `12` and `16` bytes in Block 4 `A.1` static calipers.       | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Hub T4 Enum, 12B Flight Card & 16B Proof Sheet Records ([STD]) ]----------------------------------- | || [O.4.1] PODS    ||
@@ -198,45 +284,88 @@ pub const COMMON_SUBMODULES: [&str; 5] = [                                      
 /**
  * Quad-state T4 outcome for `src/common/` module-hub baton aggregation (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: all 5 leaves passed and earned full `COMMON_FULL_MASK` (`0x1F`).
- * - `Await (0)`: partial leaf mask (`E-CORE-0403 | Tryte5 245`).
- * - `Rollback (-1)`: zero active leaves (`E-CORE-0402 | Tryte5 244`).
- * - `Halt (-2)`: zero expected mask or hub self-audit tripped (`E-CORE-0401 | Tryte5 243`).
+ * - `Await (0)`: partial leaf mask holding calmly at standby (`0 < active < expected`).
+ * - `Rollback (-1)`: zero active leaves ready (`active == 0`).
+ * - `Halt (-2)`: zero expected mask or hub self-audit invariant tripped closed.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(i8)]`, exact size `1` byte, alignment `1` (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - Discriminants match the universal Track 0 T4 lattice (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `expected_mask == 0` or audit trip.
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: zero leaves ready (`0x00`).
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial leaf mask (`active < 0x1F`).
+ * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: submodule registry drift.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum CommonHubStatus {                                                                                           // | || [O.4] ST_DEF    ||
-    /** All 5 common leaves passed and earned full `COMMON_FULL_MASK` (`0x1F`). */                                   // | || [O.4] ST_D1     ||
+    /**
+     * All 5 common leaves passed and earned full `COMMON_FULL_MASK` (`0x1F`, `+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Partial leaf readiness holding calmly at `0:AWAIT` (`E-CORE-0403`). */                                       // | || [O.4] ST_D2     ||
+    /**
+     * Partial leaf readiness holding calmly at `0:AWAIT` (`[E-CORE-0403]`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Zero active common leaves passed readiness checks (`E-CORE-0402`). */                                        // | || [O.4] ST_D3     ||
+    /**
+     * Zero active common leaves passed readiness checks (`-1:ROLLBACK`, `[E-CORE-0402]`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Expected mask zero or hub self-audit invariant tripped fail-closed (`E-CORE-0401`). */                       // | || [O.4] ST_D4     ||
+    /**
+     * Expected mask zero or hub self-audit invariant tripped fail-closed (`[E-CORE-0401]`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding Common Hub Flight Card POD.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `active_mask (4B) + expected_mask (4B) + macro_cpi (1B) + micro_si (1B) + child_count (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `active_mask`, `expected_mask`: observed vs. expected 5-leaf readiness bitmasks (`u32`).
+ * - `macro_cpi`, `micro_si`, `child_count`, `reserved`: dual-rail T4 verdicts, count (`5`), pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `12` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 4 + 1 + 1 + 1 + 1 = 12` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `child_count == 5` and `reserved == 0`.
+ * - Commit gate requires `macro_cpi == 1 && micro_si == 1 && active_mask == expected_mask`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401..0404 | Tryte5 243..251]`: mapped via `macro_cpi`, `micro_si`, and mask delta.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct CommonHubFlightCard {                                                                                     // | || [O.4] FC_DEF    ||
-    /** Observed bitmask of ready child leaves (`0x00..=COMMON_FULL_MASK`). */                                       // | || [O.4] FC_F1     ||
+    /**
+     * Observed bitmask of ready child leaves (`0x00..=COMMON_FULL_MASK`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
-    /** Expected full bitmask required for `+1:PROCEED` (`COMMON_FULL_MASK = 0x1F`). */                              // | || [O.4] FC_F2     ||
+    /**
+     * Expected full bitmask required for `+1:PROCEED` (`COMMON_FULL_MASK = 0x1F`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F3     ||
+    /**
+     * Macro `CPI-` rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`CommonHubStatus`]). */                                   // | || [O.4] FC_F4     ||
+    /**
+     * Micro `-SI` rail hub verdict (`+1/0/-1/-2` matching [`CommonHubStatus`]).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count of mounted child leaves audited by this hub (`5`). */                                                  // | || [O.4] FC_F5     ||
+    /**
+     * Count of mounted child leaves audited by this hub (`5`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub child_count: u8,                                                                                             // | || [POD] CHILDREN  ||
-    /** Explicit zero alignment pad byte locking exact 12-byte ABI size. */                                          // | || [O.4] FC_F6     ||
+    /**
+     * Explicit zero alignment pad byte locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
@@ -245,33 +374,84 @@ pub struct CommonHubFlightCard {                                                
  * Interlocks downward on sealed Rung 1 (`error_proof_sheet`) and aggregates all 5 child leaf
  * Proof Sheets once (`1x`), locking `earned_baton` non-zero (upper 16 bits carrying
  * `COMMON_CRATE_BATON_RUNG2 = 0x0004`) strictly when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone lattice summary and zero pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 2 + 2 + 8*1 = 16` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401..0404 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct CommonHubProofSheet {                                                                                     // | || [O.4] PS_DEF    ||
-    /** Earned Rung-2 crate baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                        // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-2 crate baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else hub DAR subcode (`401`..`404` matching `E-CORE-0401..0404`). */                        // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else hub DAR subcode (`401..=404` matching `E-CORE-0401..0404`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static child seals and registry verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static child seals and registry verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 Rung-1 interlock + 5-leaf Proof Sheet rollup verdict (`+1` or `-2`). */                            // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 Rung-1 interlock + 5-leaf Proof Sheet rollup verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
+/**
+ * Re-exports canonical Rung-2F `common` hub diagnostic codes from Rung 1 `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_COMMON_HUB_HALT`: `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`
+ * - `DIAG_COMMON_HUB_EMPTY`: `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`
+ * - `DIAG_COMMON_HUB_PARTIAL`: `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`
+ * - `DIAG_COMMON_HUB_REGISTRY`: `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`
+ */                                                                                                                  // | || [O.4] DOC_401   ||
+pub use crate::error::{                                                                                              // | || [O.4] D401_1    ||
+    DIAG_COMMON_HUB_EMPTY, DIAG_COMMON_HUB_HALT, DIAG_COMMON_HUB_PARTIAL,                                            // | || [O.4] D401_2    ||
+    DIAG_COMMON_HUB_REGISTRY,                                                                                        // | || [O.4] D401_3    ||
+};                                                                                                                 // ==| || [O.4] D404_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Organizes ASCII, path, lexer, vault, and contract tools behind one tidy doorway.       : || [O.5] HUMAN     ||
@@ -383,10 +563,19 @@ pub use self::contracts::{                                                      
 /**
  * Aggregates all 5 child leaf readiness checks into one `u32` baton mask (`0x00..=0x1F`).
  *
- * # Bit Positions
- * - `0x01`: `ascii::is_ascii_ready()` | `0x02`: `paths::is_paths_ready()`
- * - `0x04`: `lex::is_lex_ready()` | `0x08`: `vault::is_vault_ready()`
- * - `0x10`: `contracts::is_contracts_ready()` | `0x1F`: `COMMON_FULL_MASK`
+ * # Arguments
+ * - None; probes each mounted Rung-2A..2E leaf readiness predicate once in ladder order.
+ *
+ * # Returns
+ * - Cumulative leaf bitmask (`0x00..=COMMON_FULL_MASK`): `0x01` (`ascii`), `0x02` (`paths`),
+ *   `0x04` (`lex`), `0x08` (`vault`), and `0x10` (`contracts`).
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside the hub, single-pass `O(1)` rollup.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: returned mask equals `0x00`.
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: returned mask is strictly `< 0x1F`.
  */                                                                                                                  // | || [B.2] DOC_MSK   ||
 #[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
 pub fn common_active_mask() -> u32 {                                                                                 // | || [B.2] FN_MSK    ||
@@ -408,11 +597,23 @@ pub fn common_active_mask() -> u32 {                                            
 /**
  * Classifies an observed child baton mask against `expected` into [`CommonHubStatus`].
  *
+ * # Arguments
+ * - `active`: Observed bitmask of ready Rung-2A..2E leaves (`0x00..=0x1F`).
+ * - `expected`: Required leaf bitmask for full hub clearance (`COMMON_FULL_MASK = 0x1F`).
+ *
+ * # Returns
+ * - [`CommonHubStatus::Proceed`] (`+1`) when `(active & expected) == expected`.
+ * - [`CommonHubStatus::Await`] (`0`) when `active` is non-zero but missing expected bits.
+ * - [`CommonHubStatus::Rollback`] (`-1`) when `active == 0` with non-zero `expected`.
+ * - [`CommonHubStatus::Halt`] (`-2`) when `expected == 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)` bitwise comparison.
+ *
  * # Diagnostic & DAR Codes
- * - `expected == 0` -> `CommonHubStatus::Halt` (`E-CORE-0401 | Tryte5 243`)
- * - `(active & expected) == expected` -> `CommonHubStatus::Proceed` (`+1:PROCEED`)
- * - `active == 0` -> `CommonHubStatus::Rollback` (`E-CORE-0402 | Tryte5 244`)
- * - Otherwise -> `CommonHubStatus::Await` (`E-CORE-0403 | Tryte5 245`)
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `expected == 0`.
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `active == 0`.
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial mask (`0 < active < expected`).
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] EV_MU     ||
 pub const fn common_eval_status(active: u32, expected: u32) -> CommonHubStatus {                                     // | || [B.3] FN_EV     ||
@@ -487,8 +688,23 @@ const _: () = assert!(core::mem::size_of::<CommonHubProofSheet>() == 16);       
 /**
  * Cascades non-destructive Rung-2 self-audits across all five `common` leaf modules.
  *
+ * # Arguments
+ * - None; verifies `ERROR_SEALED == 1`, `COMMON_SUBMODULES` integrity, all 5 leaf self-audits,
+ *   and all 4 [`common_eval_status`] T4 mask mappings.
+ *
+ * # Returns
+ * - `Ok(())` when the hub registry, all 5 leaves, and mask mappings pass cleanly.
+ *
  * # Errors
- * Returns the first invariant violation tagged `E-CORE-0401..0904` from the hub or any child leaf.
+ * - Returns `Err(&'static str)` carrying the first invariant violation tagged `E-CORE-0401..0904`
+ *   from the hub or any child leaf.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside the hub, short-circuits on first child fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: baton mask mapping drift.
+ * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: submodule registry drift.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn common_self_audit() -> Result<(), &'static str> {                                                             // | || [A.2] SELF      ||
     if ERROR_SEALED != 1 || COMMON_SUBMODULES.len() != 5 || COMMON_MODULE_ID.is_empty() {                            // | || [A.2] SA_REG    ||
@@ -518,10 +734,20 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
 /**
  * Runs the `src/common/` Signal Triad gate against `expected_mask`, returning [`CommonHubStatus`].
  *
+ * # Arguments
+ * - `expected_mask`: Required cumulative leaf mask (`COMMON_FULL_MASK = 0x1F` nominally).
+ *
+ * # Returns
+ * - [`CommonHubStatus::Halt`] on self-audit failure or `expected_mask == 0`, else the live
+ *   [`common_eval_status`] classification of [`common_active_mask`].
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed (`Halt`) ahead of any mask evaluation if self-audit trips.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure or `expected_mask == 0` -> `CommonHubStatus::Halt` (`E-CORE-0401`)
- * - Zero active leaves -> `CommonHubStatus::Rollback` (`E-CORE-0402`)
- * - Partial leaf mask -> `CommonHubStatus::Await` (`E-CORE-0403`)
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit failure or `expected == 0`.
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: zero active leaves ready.
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial leaf readiness mask.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn common_triad_gate(expected_mask: u32) -> CommonHubStatus {                                                    // | || [A.3] TRIAD_FN  ||
@@ -543,6 +769,23 @@ pub fn common_triad_gate(expected_mask: u32) -> CommonHubStatus {               
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies nominal 5-leaf `common` hub rollup, C.2 projectors, and
+     * C.4 `0x0004` crate baton commit (`O.3`/`B.2`/`C.1`/`C.2`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if `COMMON_SUBMODULES.len() != 5`, `common_active_mask() != 0x1F`,
+     *   or `commit_common_rung_baton` fails to release `COMMON_CRATE_BATON_RUNG2` (`0x0004`).
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0401..0404 | Tryte5 243..251]`: verifies clean `+1:PROCEED` (`0` faults).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_common_hub_sec1_always_pass_reexports_and_baton() {                                                      // | || [A.4] SEC1_PASS ||
         let card = common_flight_card();                                                                             // | || [A.4] T1_CARD   ||
@@ -553,6 +796,24 @@ mod tests {                                                                     
         assert!(can_commit_common_hub(&card));                                                                       // | || [A.4] T1_CAN    ||
         assert_eq!(commit_common_rung_baton(&card), Ok(COMMON_CRATE_BATON_RUNG2));                                   // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): verifies zero-mask rollback, zero-expected halt, missing-leaf mask
+     * projection, and C.4 commit refusal on partial cards (`B.3`/`A.3`/`C.2`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if degraded cards are allowed to commit or misreport missing bits.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `common_triad_gate(0)`.
+     * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `common_eval_status(0, 0x1F)`.
+     * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial card rejected with tag.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_common_hub_sec2_never_fail_guards_and_fault_cards() {                                                    // | || [A.4] SEC2_FAIL ||
         assert_eq!(common_eval_status(0, COMMON_FULL_MASK), CommonHubStatus::Rollback);                              // | || [A.4] T2_RB     ||
@@ -572,6 +833,22 @@ mod tests {                                                                     
         assert_eq!(project_common_diag_tag(&bad), "E-CORE-0403");                                                    // | || [A.4] T2_TAG    ||
         assert_eq!(commit_common_rung_baton(&bad), Err("E-CORE-0403"));                                              // | || [A.4] T2_NCMT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants): proves all 5 `COMMON_SUBMODULES` IDs are pairwise distinct and all 5
+     * mounted Rung-2A..2E leaves report ready (`O.2`/`O.3`/`B.1`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` on duplicate module IDs or any unready child leaf.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: submodule ID uniqueness.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_common_hub_sec3_invariants_unique_submodule_ids() {                                                      // | || [A.4] SEC3_INV  ||
         let mut i = 0usize;                                                                                          // | || [A.4] T3_I      ||
@@ -586,6 +863,23 @@ mod tests {                                                                     
         assert!(is_ascii_ready() && is_paths_ready() && is_lex_ready());                                             // | || [A.4] T3_RDY1   ||
         assert!(is_vault_ready() && is_contracts_ready());                                                           // | || [A.4] T3_RDY2   ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies `common_self_audit`, `is_common_ready`, `common_status`, and
+     * 16-byte `common_proof_sheet` baton issuance vs. zero-mask withholding (`A.2`/`A.5`/`C.1`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if `common_proof_sheet` fails to emit `0x0004` on clean `0x1F` or
+     *   fails to withhold `earned_baton` (`escalation_code = 401`) on `expected_mask == 0`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `ps_zero.escalation_code == 401`.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_common_hub_sec4_emergence_readiness_and_proof_sheet() {                                                  // | || [A.4] SEC4_EMER ||
         let ps_ok = common_proof_sheet(COMMON_FULL_MASK);                                                            // | || [A.4] T4_PSOK   ||
@@ -618,8 +912,23 @@ mod tests {                                                                     
  *
  * Interlocks downward on `ERROR_SEALED == 1` and `error_proof_sheet(ERROR_FULL_MASK)` baton
  * and collects child `earned_baton` proofs from `ascii`, `paths`, `lex`, `vault`, and `contracts`
- * in a single pass. Locks `earned_baton` non-zero (carrying `COMMON_CRATE_BATON_RUNG2 = 0x0004`
- * in its high 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ * in a single pass.
+ *
+ * # Arguments
+ * - `expected_mask`: Required cumulative leaf mask (`COMMON_FULL_MASK = 0x1F` nominally).
+ *
+ * # Returns
+ * - Fixed 16-byte [`CommonHubProofSheet`] carrying `COMMON_CRATE_BATON_RUNG2` (`0x0004`) in the
+ *   upper 16 bits of `earned_baton` strictly when `validity > 0 && t4_verdict >= 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside the hub, monotone meet `t4_verdict = min(sec1..4)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `escalation_code = 401` on halt.
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `escalation_code = 402` on empty.
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `escalation_code = 403` on partial.
+ * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: `escalation_code = 404` drift.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn common_proof_sheet(expected_mask: u32) -> CommonHubProofSheet {                                               // | || [A.5] FN_PS     ||
@@ -743,11 +1052,20 @@ pub fn common_proof_sheet(expected_mask: u32) -> CommonHubProofSheet {          
 /**
  * Populates a 12-byte stack [`CommonHubFlightCard`] from [`common_proof_sheet`] (`1x`).
  *
+ * # Arguments
+ * - None; runs `common_proof_sheet(COMMON_FULL_MASK)` once and projects the active leaf bitmask.
+ *
+ * # Returns
+ * - Fixed 12-byte [`CommonHubFlightCard`] carrying `active_mask`, `expected_mask` (`0x1F`),
+ *   dual-rail `macro_cpi` / `micro_si`, and `child_count = 5`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside the hub, locks `reserved = 0`.
+ *
  * # Diagnostic & DAR Codes
- * - Full `0x1F` rollup -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Partial rollup (`active < 0x1F`) -> `micro_si = 0` (`E-CORE-0403`)
- * - Zero rollup (`active == 0`) -> `micro_si = -1` (`E-CORE-0402`)
- * - Self-audit failure -> `macro_cpi = -2`, `micro_si = -2` (`E-CORE-0401`)
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit failure (`macro_cpi = -2`).
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: zero active leaves (`0x00`).
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial leaf rollup (`active < 0x1F`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn common_flight_card() -> CommonHubFlightCard {                                                                 // | || [C.1] FN_FC     ||
@@ -768,6 +1086,18 @@ pub fn common_flight_card() -> CommonHubFlightCard {                            
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when all 5 Rung-2 common leaves pass [`common_self_audit`] without panicking.
+ *
+ * # Arguments
+ * - None; executes [`common_self_audit`] non-destructively.
+ *
+ * # Returns
+ * - `true` on `Ok(())`; `false` on any hub or child-leaf invariant failure.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside the hub.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401..0904 | Tryte5 243..255]`: returns `false` on any Rung-2 audit fault.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_common_ready() -> bool {                                                                                   // | || [C.1] FN_RDY    ||
@@ -775,6 +1105,18 @@ pub fn is_common_ready() -> bool {                                              
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-2 common-hub diagnostics.
+ *
+ * # Arguments
+ * - None; queries [`is_common_ready`] directly.
+ *
+ * # Returns
+ * - `"READY"` when all 5 Rung-2 leaves pass self-audit; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside the hub.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `"UNAVAILABLE"` on audit failure.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn common_status() -> &'static str {                                                                             // | || [C.1] FN_STS    ||
@@ -795,10 +1137,19 @@ pub fn common_status() -> &'static str {                                        
 /**
  * Projects a [`CommonHubFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
  *
- * # Diagnostic & DAR Mapping
- * - `macro_cpi <= 0` or `micro_si <= -2` -> `"TRIP:HALT"` (`E-CORE-0401`)
- * - `micro_si == -1` -> `"THROW:ROLLBACK"` (`E-CORE-0402`)
- * - `micro_si == 0` -> `"CLEAR:AWAIT"` (`E-CORE-0403`) | `micro_si > 0` -> `"CLEAR:PROCEED"`
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`CommonHubFlightCard`].
+ *
+ * # Returns
+ * - `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)` branch check.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `"TRIP:HALT"`.
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `"THROW:ROLLBACK"`.
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `"CLEAR:AWAIT"`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_common_hub_rail(card: &CommonHubFlightCard) -> &'static str {                                   // | || [C.2] FN_PRL    ||
@@ -814,6 +1165,18 @@ pub const fn project_common_hub_rail(card: &CommonHubFlightCard) -> &'static str
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Returns the exact bitmask of expected child leaves missing from `card.active_mask`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`CommonHubFlightCard`].
+ *
+ * # Returns
+ * - Bitmask `card.expected_mask & !card.active_mask` (`0` when all expected leaves are active).
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)` bitwise operation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: non-zero mask pins missing leaf bits.
  */                                                                                                                  // | || [C.2] DOC_PMM   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PMM    ||
 pub const fn project_common_missing_mask(card: &CommonHubFlightCard) -> u32 {                                        // | || [C.2] FN_PMM    ||
@@ -822,12 +1185,21 @@ pub const fn project_common_missing_mask(card: &CommonHubFlightCard) -> u32 {   
 /**
  * Projects a [`CommonHubFlightCard`] onto its canonical Rung-2F hub diagnostic tag string.
  *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`CommonHubFlightCard`].
+ *
+ * # Returns
+ * - Static 7-bit ASCII tag `"E-CORE-0401"`, `"E-CORE-0402"`, `"E-CORE-0403"`, `"E-CORE-0404"`,
+ *   or `"T-CORE-0400"` on full `0x1F` closure.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)` deterministic priority order.
+ *
  * # Diagnostic & DAR Codes
- * - `macro_cpi <= 0` or `expected_mask == 0` or `micro_si <= -2` -> `"E-CORE-0401"`
- * - `child_count != 5` -> `"E-CORE-0404"`
- * - `active_mask == 0` -> `"E-CORE-0402"`
- * - Missing bits non-zero -> `"E-CORE-0403"`
- * - Full `0x1F` closure -> `"T-CORE-0400"`
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: halt or zero expected mask.
+ * - `[E-CORE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: zero active leaves.
+ * - `[E-CORE-0403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing expected leaf bits.
+ * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: `child_count != 5`.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_common_diag_tag(card: &CommonHubFlightCard) -> &'static str {                                   // | || [C.2] FN_PDT    ||
@@ -855,10 +1227,24 @@ pub const fn project_common_diag_tag(card: &CommonHubFlightCard) -> &'static str
 // || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated hub identity constant for `src/common/` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * - Fixed 7-bit ASCII string `"omnicode.track7.validator.omnicheck.common"`, checked non-empty
+ *   by [`common_self_audit`] and [`can_commit_common_hub`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0404 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: empty hub identity drift.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const COMMON_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.common";                                     // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Rung-2 `src/common/` closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * - Fixed at `1` (`u32`), consumed in `O(1)` by Rung-3 `src/core.rs` and upper crate rungs
+ *   without re-climbing all 5 child leaves.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401 | Tryte5 243/0xF3 Halt | NULL:HALT]`: checked inside [`can_commit_common_hub`].
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const COMMON_SEALED: u32 = 1;                                                                                  // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -871,6 +1257,19 @@ pub const COMMON_SEALED: u32 = 1;                                               
 // || | - - [ Group C.4.1.a: Pass-On Hub Commit Predicate & `0x0004` Baton Emitter ] - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-2 baton `0x0004`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`CommonHubFlightCard`].
+ *
+ * # Returns
+ * - `true` iff `ERROR_SEALED == 1`, `COMMON_SEALED == 1`, `macro_cpi > 0`, `micro_si == +1`,
+ *   `expected_mask == 0x1F`, all 5 leaf bits are active, `child_count == 5`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401..0404 | Tryte5 243..251]`: returns `false` on any degraded or partial card.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_common_hub(card: &CommonHubFlightCard) -> bool {                                             // | || [C.4] FN_CAN    ||
@@ -887,9 +1286,21 @@ pub const fn can_commit_common_hub(card: &CommonHubFlightCard) -> bool {        
 /**
  * Atomically verifies [`can_commit_common_hub`] and releases crate-level Rung-2 baton (`0x0004`).
  *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`CommonHubFlightCard`].
+ *
+ * # Returns
+ * - `Ok(COMMON_CRATE_BATON_RUNG2)` (`0x0004`) when the Commit Law holds cleanly.
+ *
  * # Errors
- * Returns `Err(project_common_diag_tag(card))` (`"E-CORE-0401"`..`"E-CORE-0404"`) if any leaf
- * is missing or the hub self-audit failed.
+ * - Returns `Err(project_common_diag_tag(card))` (`"E-CORE-0401"`..`"E-CORE-0404"`) if any leaf
+ *   is missing, the registry drifted, or the hub self-audit failed.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)` fail-closed atomic gate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0401..0404 | Tryte5 243..251]`: emitted verbatim as static `Err` tag string.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_common_rung_baton(card: &CommonHubFlightCard) -> Result<u32, &'static str> {                     // | || [C.4] FN_CMT    ||
     if !can_commit_common_hub(card) {                                                                                // | || [C.4] CMT_CHK   ||

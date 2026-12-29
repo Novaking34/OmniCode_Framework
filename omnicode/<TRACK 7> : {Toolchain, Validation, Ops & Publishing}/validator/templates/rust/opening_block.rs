@@ -47,23 +47,95 @@
 // || | DOC: HOW  - Verified compile-time in Block 4 `A.1` const assertions against C header ABI constants 1:1.         | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Immutable Revision & Bidirectional Width Ladder ([MIN/REQ]) ]-------------------------------------- | || [O.3.1] ABI_PIN ||
 // || | - - [ Group O.3.1.a: Rev 5, Bit/Trit Symmetry & Absolute Corridor Ceilings ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** Module interface ABI revision pin (`Rev 5`, matching C `OMNI_TEMPLATE_INTERFACE_REV`). */                        // | || [O.3] DOC_REV   ||
+/**
+ * Module interface ABI revision pin (`Rev 5`, matching C `OMNI_TEMPLATE_INTERFACE_REV`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `5` and verified at compile time by Block 4 `A.1` calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * Any mismatch fails validation under `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const TEMPLATE_INTERFACE_REV: u32 = 5;                                                                         // ==| || [PIN] REV=5     ||
-/** Immutable survival minimum binary word width (`16` bits). */                                                     // | || [O.3] DOC_WMIN  ||
+/**
+ * Immutable survival minimum binary word width (`16` bits).
+ *
+ * # Value & Invariants
+ * Strictly equals `TEMPLATE_TRIT_MIN_LANES * 2` (`16` bits).
+ *
+ * # Diagnostic & DAR Codes
+ * Ladder drift trips Block 4 `A.1` compile-time calipers (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ */                                                                                                                  // | || [O.3] DOC_WMIN  ||
 pub const TEMPLATE_WORD_MIN_BITS: u32 = 16;                                                                          // | || [PIN] W_MIN=16  ||
-/** Immutable ceiling binary word width (`64` bits). */                                                              // | || [O.3] DOC_WMAX  ||
+/**
+ * Immutable ceiling binary word width (`64` bits).
+ *
+ * # Value & Invariants
+ * Strictly equals `TEMPLATE_TRIT_MAX_LANES * 2` (`64` bits).
+ *
+ * # Diagnostic & DAR Codes
+ * Ladder drift trips Block 4 `A.1` compile-time calipers (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ */                                                                                                                  // | || [O.3] DOC_WMAX  ||
 pub const TEMPLATE_WORD_MAX_BITS: u32 = 64;                                                                          // | || [PIN] W_MAX=64  ||
-/** Immutable survival minimum dual-rail trit lanes (`8` trits = 16 bits). */                                        // | || [O.3] DOC_TMIN  ||
+/**
+ * Immutable survival minimum dual-rail trit lanes (`8` trits = `16` bits).
+ *
+ * # Value & Invariants
+ * Strictly equals `TEMPLATE_WORD_MIN_BITS / 2` (`8` trits).
+ *
+ * # Diagnostic & DAR Codes
+ * Ladder drift trips Block 4 `A.1` compile-time calipers (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ */                                                                                                                  // | || [O.3] DOC_TMIN  ||
 pub const TEMPLATE_TRIT_MIN_LANES: u32 = 8;                                                                          // | || [PIN] T_MIN=8   ||
-/** Immutable ceiling dual-rail trit lanes (`32` trits = 64 bits). */                                                // | || [O.3] DOC_TMAX  ||
+/**
+ * Immutable ceiling dual-rail trit lanes (`32` trits = `64` bits).
+ *
+ * # Value & Invariants
+ * Strictly equals `TEMPLATE_WORD_MAX_BITS / 2` (`32` trits).
+ *
+ * # Diagnostic & DAR Codes
+ * Ladder drift trips Block 4 `A.1` compile-time calipers (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ */                                                                                                                  // | || [O.3] DOC_TMAX  ||
 pub const TEMPLATE_TRIT_MAX_LANES: u32 = 32;                                                                         // | || [PIN] T_MAX=32  ||
-/** Absolute immutable floor below which no config override may descend (`8`). */                                    // | || [O.3] DOC_AMIN  ||
+/**
+ * Absolute immutable floor below which no config override may descend (`8`).
+ *
+ * # Value & Invariants
+ * Satisfies `TEMPLATE_ABS_MIN_CAP <= TEMPLATE_FALLBACK_MIN_CAP` statically in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Capacity below floor trips `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [O.3] DOC_AMIN  ||
 pub const TEMPLATE_ABS_MIN_CAP: u32 = 8;                                                                             // | || [PIN] ABS_MIN   ||
-/** Absolute immutable ceiling above which no stack buffer may expand (`1024`). */                                   // | || [O.3] DOC_AMAX  ||
+/**
+ * Absolute immutable ceiling above which no stack buffer may expand (`1024`).
+ *
+ * # Value & Invariants
+ * Satisfies `TEMPLATE_MAX_CAP <= TEMPLATE_ABS_MAX_CAP` statically in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Capacity above ceiling trips `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [O.3] DOC_AMAX  ||
 pub const TEMPLATE_ABS_MAX_CAP: u32 = 1024;                                                                          // | || [PIN] ABS_MAX   ||
-/** Native target binary pointer bit width (`32` or `64`). */                                                        // | || [O.3] DOC_HBIT  ||
+/**
+ * Native target binary pointer bit width (`32` or `64`).
+ *
+ * # Value & Invariants
+ * Selected at compile time via `cfg!(target_pointer_width = "32")` and pinned to `2x` host trits.
+ *
+ * # Diagnostic & DAR Codes
+ * Host bit/trit drift trips Block 4 `A.1` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ */                                                                                                                  // | || [O.3] DOC_HBIT  ||
 pub const TEMPLATE_HOST_BITS: u32 = if cfg!(target_pointer_width = "32") { 32 } else { 64 };                         // | || [HOST] BITS     ||
-/** Native target dual-rail trit lane count (`TEMPLATE_HOST_BITS / 2`). */                                           // | || [O.3] DOC_HTRT  ||
+/**
+ * Native target dual-rail trit lane count (`TEMPLATE_HOST_BITS / 2`).
+ *
+ * # Value & Invariants
+ * `16` trits on 32-bit targets and `32` trits on 64-bit targets (`TEMPLATE_HOST_TRITS * 2`).
+ *
+ * # Diagnostic & DAR Codes
+ * Host bit/trit drift trips Block 4 `A.1` (`[E-T0-0002 | Tryte5 243/0xF3 Halt]`).
+ */                                                                                                                  // | || [O.3] DOC_HTRT  ||
 pub const TEMPLATE_HOST_TRITS: u32 = TEMPLATE_HOST_BITS / 2;                                                         // | || [HOST] TRITS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quarantined Fallback Rungs, Provenance & C-ABI POD Ontology | Z=0 ONTOLOGY ]---------------------------+ || [O.4] ONTOLOGY  ||
@@ -72,113 +144,292 @@ pub const TEMPLATE_HOST_TRITS: u32 = TEMPLATE_HOST_BITS / 2;                    
 // || | DOC: HOW  - O.4.1 pins fallback rungs + 2-bit provenance; O.4.2 defines T4 status, 8B Cfg & 20B Flight Card.    | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Quarantined Elastic Fallback Rungs & Provenance Codes ([MIN/REQ]) ]-------------------------------- | || [O.4.1] RUNGS   ||
 // || | - - [ Group O.4.1.a: Elastic MIN/IDEAL/MAX Defaults & 2-Bit Provenance ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
-/** Bare-minimum survival capacity floor (`16`) enforced when degrading under pressure. */                           // | || [O.4] DOC_MINC  ||
+/**
+ * Bare-minimum survival capacity floor (`16`) enforced when degrading under pressure.
+ *
+ * # Value & Invariants
+ * Bounded inside `[TEMPLATE_ABS_MIN_CAP ..= TEMPLATE_IDEAL_CAP]` statically in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Values below this floor fail `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [O.4] DOC_MINC  ||
 pub const TEMPLATE_FALLBACK_MIN_CAP: u32 = 16;                                                                       // | || [PIN] MIN_CAP   ||
-/** Default balanced workstation ideal capacity target (`64`). */                                                    // | || [O.4] DOC_IDLC  ||
+/**
+ * Default balanced workstation ideal capacity target (`64`).
+ *
+ * # Value & Invariants
+ * Bounded inside `[TEMPLATE_FALLBACK_MIN_CAP ..= TEMPLATE_MAX_CAP]` statically in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Nominal `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` operating target.
+ */                                                                                                                  // | || [O.4] DOC_IDLC  ||
 pub const TEMPLATE_IDEAL_CAP: u32 = 64;                                                                              // | || [DFLT] IDEAL=64 ||
-/** Hard inclusive upper capacity ceiling (`256`) for O.4 bounds checks. */                                          // | || [O.4] DOC_MAXC  ||
+/**
+ * Hard inclusive upper capacity ceiling (`256`) for O.4 bounds checks.
+ *
+ * # Value & Invariants
+ * Bounded inside `[TEMPLATE_IDEAL_CAP ..= TEMPLATE_ABS_MAX_CAP]` statically in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Values exceeding this ceiling fail `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [O.4] DOC_MAXC  ||
 pub const TEMPLATE_MAX_CAP: u32 = 256;                                                                               // | || [PIN] MAX_CAP   ||
-/** Active stack buffer capacity default bound to [`TEMPLATE_IDEAL_CAP`]. */                                         // | || [O.4] DOC_BUFC  ||
+/**
+ * Active stack buffer capacity default bound to [`TEMPLATE_IDEAL_CAP`].
+ *
+ * # Value & Invariants
+ * Clamped inside `[TEMPLATE_FALLBACK_MIN_CAP ..= TEMPLATE_MAX_CAP]` at compile time.
+ *
+ * # Diagnostic & DAR Codes
+ * Fallback capacity defaults yield `[I-T0-0000 | Tryte5 245/0xF5 Await]` until explicitly set.
+ */                                                                                                                  // | || [O.4] DOC_BUFC  ||
 pub const TEMPLATE_BUFFER_CAP: u32 = TEMPLATE_IDEAL_CAP;                                                             // | || [DFLT] BUF_CAP  ||
-/** Compile-time elastic scaling tier selector (`0` = MIN fallback, `1` = IDEAL default). */                         // | || [O.4] DOC_TIER  ||
+/**
+ * Compile-time elastic scaling tier selector (`0` = MIN fallback, `1` = IDEAL default).
+ *
+ * # Value & Invariants
+ * `0` forces degraded survival `Await` mode; `> 0` permits nominal `Proceed` on explicit config.
+ *
+ * # Diagnostic & DAR Codes
+ * Tier `0` rests calmly at `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ */                                                                                                                  // | || [O.4] DOC_TIER  ||
 pub const TEMPLATE_ELASTIC_TIER: u8 = 1;                                                                             // | || [DFLT] TIER=1   ||
-/** Provenance tag `0`: pure O.4 survival fallback applied. */                                                       // | || [O.4] DOC_PR0   ||
+/**
+ * Provenance tag `0`: pure O.4 survival fallback applied.
+ *
+ * # Value & Invariants
+ * Two-bit provenance code `0` (`0b00`) stamped into [`TemplateFlightCard::provenance`].
+ *
+ * # Diagnostic & DAR Codes
+ * Routes protocol readiness to `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ */                                                                                                                  // | || [O.4] DOC_PR0   ||
 pub const TEMPLATE_PROV_FALLBACK: u8 = 0;                                                                            // | || [PROV] FALLBACK ||
-/** Provenance tag `1`: explicit caller/config override active. */                                                   // | || [O.4] DOC_PR1   ||
+/**
+ * Provenance tag `1`: explicit caller/config override active.
+ *
+ * # Value & Invariants
+ * Two-bit provenance code `1` (`0b01`) stamped when caller supplies non-zero rev and flags.
+ *
+ * # Diagnostic & DAR Codes
+ * Enables `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` when corridor checks pass.
+ */                                                                                                                  // | || [O.4] DOC_PR1   ||
 pub const TEMPLATE_PROV_CONFIG: u8 = 1;                                                                              // | || [PROV] CONFIG   ||
-/** Provenance tag `2`: external data/schema hydration active. */                                                    // | || [O.4] DOC_PR2   ||
+/**
+ * Provenance tag `2`: external data/schema hydration active.
+ *
+ * # Value & Invariants
+ * Two-bit provenance code `2` (`0b10`) reserved for data-layer hydration sources.
+ *
+ * # Diagnostic & DAR Codes
+ * Nominal `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` provenance tag.
+ */                                                                                                                  // | || [O.4] DOC_PR2   ||
 pub const TEMPLATE_PROV_DATA: u8 = 2;                                                                                // | || [PROV] DATA     ||
-/** Provenance tag `3`: combined config + data hydration active. */                                                  // | || [O.4] DOC_PR3   ||
+/**
+ * Provenance tag `3`: combined config and data hydration active.
+ *
+ * # Value & Invariants
+ * Two-bit provenance code `3` (`0b11`) combining explicit caller config and hydrated data.
+ *
+ * # Diagnostic & DAR Codes
+ * Nominal `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` provenance tag.
+ */                                                                                                                  // | || [O.4] DOC_PR3   ||
 pub const TEMPLATE_PROV_CONFIG_DATA: u8 = 3;                                                                         // | || [PROV] CFG_DATA ||
 // || | ---[ O.4.2: Quad-State T4 Status, 8B Config POD & 20B Stack Flight Card ([STD]) ]------------------------------ | || [O.4.2] PODS    ||
 // || | - - [ Group O.4.2.a: #[repr(i8)] T4 Enum & #[repr(C)] Config/FlightCard Records ] - - - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
 /**
  * Quad-state T4 outcome matching C `enum omnicode_template_status` (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: `[T-T0-0000 | Tryte5 246]` caller state and bounds cleared.
- * - `Await (0)`: `[I-T0-0000 | Tryte5 245]` safe MIN/IDEAL fallback active.
- * - `Rollback (-1)`: `[E-T0-0001 | Tryte5 249]` out-of-range capacity or stale rev.
- * - `Halt (-2)`: `[E-T0-0002 | Tryte5 243]` hard invariant or self-audit tripwire.
+ * # Variants
+ * - `Proceed (+1)`: caller state and bounds cleared cleanly.
+ * - `Await (0)`: safe MIN/IDEAL fallback active at calm rest.
+ * - `Rollback (-1)`: out-of-range capacity or stale revision rejected.
+ * - `Halt (-2)`: hard invariant or self-audit tripwire triggered.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` (`1` byte, alignment `1`), pinned statically in Block 4 `A.1`.
+ *
+ * # Invariants
+ * Monotone meet ordering `Halt (-2) < Rollback (-1) < Await (0) < Proceed (+1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `Await` -> `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
+ * - `Rollback` -> `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `Halt` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum TemplateStatus {                                                                                            // | || [O.4] ST_DEF    ||
-    /** Nominal `+1:PROCEED` verdict: caller state and bounds passed cleanly. */                                     // | || [O.4] ST_D1     ||
+    /**
+     * Nominal `+1:PROCEED` verdict: caller state and bounds passed cleanly.
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Balanced `0:AWAIT` verdict: safe fallback or degraded MIN mode is active. */                                 // | || [O.4] ST_D2     ||
+    /**
+     * Balanced `0:AWAIT` verdict: safe fallback or degraded MIN mode is active.
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Reject `-1:ROLLBACK` verdict: out-of-range input or recoverable fault caught. */                             // | || [O.4] ST_D3     ||
+    /**
+     * Reject `-1:ROLLBACK` verdict: out-of-range input or recoverable fault caught.
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Fail-closed `NULL:HALT` verdict (`-2`): hard invariant tripwire tripped. */                                  // | || [O.4] ST_D4     ||
+    /**
+     * Fail-closed `NULL:HALT` verdict (`-2`): hard invariant tripwire tripped.
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 8-byte `#[repr(C)]` POD config record matching C `omnicode_template_cfg_t`.
  *
- * Pinned statically in Block 4 `A.1` (`size_of == 8`, zero hidden padding, `ALLOC_ZERO_HEAP`).
+ * # Fields
+ * - `version_tag`: interface revision pin (`TEMPLATE_INTERFACE_REV`, offset `0..=3`).
+ * - `flags`: requested or normalized buffer capacity flags (offset `4..=7`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` (`8` bytes, alignment `4`, zero hidden padding), pinned in Block 4 `A.1`.
+ *
+ * # Invariants
+ * Stack-only `Copy` POD (`ALLOC_ZERO_HEAP`); validated before commitment in Block 3 and Block 5.
+ *
+ * # Diagnostic & DAR Codes
+ * Invalid `version_tag` or out-of-corridor `flags` trip `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
  */                                                                                                                  // | || [O.4] DOC_CF    ||
 #[repr(C)]                                                                                                           // | || [O.4] CF_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CF_DRV    ||
 pub struct TemplateCfg {                                                                                             // | || [O.4] CF_DEF    ||
-    /** Interface revision tag (`TEMPLATE_INTERFACE_REV`, byte offset `0..=3`). */                                   // | || [O.4] CF_FD1    ||
+    /**
+     * Interface revision tag (`TEMPLATE_INTERFACE_REV`, byte offset `0..=3`).
+     */                                                                                                              // | || [O.4] CF_FD1    ||
     pub version_tag: u32,                                                                                            // | || [POD] VERSION   ||
-    /** Requested or normalized buffer capacity flags (byte offset `4..=7`). */                                      // | || [O.4] CF_FD2    ||
+    /**
+     * Requested or normalized buffer capacity flags (byte offset `4..=7`).
+     */                                                                                                              // | || [O.4] CF_FD2    ||
     pub flags: u32,                                                                                                  // | || [POD] FLAGS     ||
 }                                                                                                                  // ==| || [POD] END_CF    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Block 5 Flight Card POD.
  *
- * Populated in `C.1` [`template_flight_card`] from `A.5` [`template_proof_sheet`] (`1x` eval).
+ * # Fields
+ * - `resolved`: normalized [`TemplateCfg`] snapshot committed on `>= 0:AWAIT`.
+ * - `baton_mask`: cumulative earned readiness baton bitmask (`0x01` when ready).
+ * - `dar_code`: DAR diagnostic escalation subcode (`0` when clean).
+ * - `macro_cpi`: Macro CPI- rail ground clarity (`+1`, `0`, `-1`, `-2`).
+ * - `micro_si`: Micro -SI rail execution disposition (`+1`, `0`, `-1`, `-2`).
+ * - `provenance`: two-bit configuration provenance (`TEMPLATE_PROV_*`, `0..=3`).
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` (`20` bytes, alignment `4`, zero hidden padding), pinned in Block 4 `A.1`.
+ *
+ * # Invariants
+ * Populated in `C.1` [`template_flight_card`] from `A.5` [`template_proof_sheet`] (`1x` eval)
+ * with `reserved == 0` guaranteed.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via `project_template_rail_label` and `project_template_tryte5` (`243..=249`).
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct TemplateFlightCard {                                                                                      // | || [O.4] FC_DEF    ||
-    /** Resolved configuration snapshot committed atomically on `>= 0:AWAIT`. */                                     // | || [O.4] FC_F1     ||
+    /**
+     * Resolved configuration snapshot committed atomically on `>= 0:AWAIT`.
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub resolved: TemplateCfg,                                                                                       // | || [POD] RESOLVED  ||
-    /** Cumulative earned readiness baton bitmask (`0x01` when ready). */                                            // | || [O.4] FC_F2     ||
+    /**
+     * Cumulative earned readiness baton bitmask (`0x01` when ready).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** DAR diagnostic error code (`0` when clean). */                                                               // | || [O.4] FC_F3     ||
+    /**
+     * DAR diagnostic error code (`0` when clean).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub dar_code: u32,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Macro CPI- rail ground clarity (`+1`, `0`, `-1`, `-2`). */                                                   // | || [O.4] FC_F4     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail execution disposition (`+1`, `0`, `-1`, `-2`). */                                             // | || [O.4] FC_F5     ||
+    /**
+     * Micro -SI rail execution disposition (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Two-bit configuration provenance (`TEMPLATE_PROV_*`, `0..=3`). */                                            // | || [O.4] FC_F6     ||
+    /**
+     * Two-bit configuration provenance (`TEMPLATE_PROV_*`, `0..=3`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub provenance: u8,                                                                                              // | || [POD] PROV      ||
-    /** Explicit zero alignment pad byte locking 20-byte ABI size. */                                                // | || [O.4] FC_F7     ||
+    /**
+     * Explicit zero alignment pad byte locking 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Proof Sheet POD synthesized in Block 4 `A.5`.
  *
+ * # Fields
+ * - `earned_baton`: earned baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+ * - `criteria_mask`: 4-bit pass mask across Sec 1..Sec 4 (`0x000F` full pass).
+ * - `escalation_code`: DAR subcode (`0` clean, `1` rollback, `2` halt).
+ * - `sec1_verify..sec4_emerge`: individual Section 1..4 verdicts (`+1/0/-1/-2`).
+ * - `validity`: formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+ * - `soundness`: live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+ * - `t4_verdict`: monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` (`16` bytes, alignment `4`, zero hidden padding), pinned in Block 4 `A.1`.
+ *
+ * # Invariants
  * Evaluates Block 4 criteria once (`1x`) and locks `earned_baton` non-zero strictly when
- * `validity > 0` and `t4_verdict >= 0`; withholds `0` on `[E-T0-0001]` or `[E-T0-0002]`.
+ * `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 0` -> `[T-T0-0000 | Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`.
+ * - `escalation_code == 1` -> `[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `escalation_code == 2` -> `[E-T0-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct TemplateProofSheet {                                                                                      // | || [O.4] PS_DEF    ||
-    /** Earned module baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                              // | || [O.4] PS_F1     ||
+    /**
+     * Earned module baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`1` bounds/rev rollback, `2` self-audit halt). */                         // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`1` bounds/rev rollback, `2` self-audit halt).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static proof calipers T4 verdict (`+1` or `-2`). */                                                // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static proof calipers T4 verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit fault containment T4 verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit fault containment T4 verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 protocol and corridor verdict (`+1`, `0`, `-1`, or `-2`). */                                       // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 protocol and corridor verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant (`+1`, `0`, `-1`, or `-2`). */                                        // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||

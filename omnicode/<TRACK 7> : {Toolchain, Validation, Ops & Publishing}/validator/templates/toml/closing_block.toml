@@ -69,8 +69,8 @@ status = "TEMPLATE_TOML_SEALED"                                                 
 # ||   : For Senior Engineers & CPI-SI Agents: Exports 2 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.  : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; committing baton forward cleanly to consumers.   : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Contract sits calmly at rest without drift until next trigger or companion. : || [C.5] WIT_0     ||
-# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints broken Proof, key, or geometry fault into DAR map.   : || [C.5] WIT_N1    ||
-# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, dep leak, or Double HALT locks downstream promotion.   : || [C.5] WIT_NULL  ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk routes `[E-LANG-0401..0403]` syntax/policy/class fault to DAR. : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : `[E-LANG-0404]` self-audit halt, broken seal, or Double HALT locks gate.    : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
 # ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||

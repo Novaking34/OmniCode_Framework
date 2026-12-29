@@ -52,7 +52,7 @@
 // ||   :   "A wicked messenger falls into trouble, but a trustworthy envoy gains healing." [C68.240[++++-]]            : || [WEB +1] TXT    ||
 // ||   :   Coordinates: [C70.116[00-++]] (Proverbs 25:13) | [C68.240[++++-]] (Proverbs 13:17) dual-witness anchor      : || [M.7] ANCHOR    ||
 // ||   : @principle     A faithful runner dispatches exact cached steps with zero path drift or stale rebuilds.        : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:86c3c8118f22efe3b4f8932b:4120dda25e13d9b1191ebcfe9161f476668891220f11dc97      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:93baafda9af3b0331d5f62cc:632b7ad1168b407af777be8427f819cf80a087d1381274b4      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -870,6 +870,30 @@ func (c *Context) runTrack7TestRung(                                            
     }                                                                                                                // | || [B.3] END_SW7   ||
 }                                                                                                                    // | || [B.3] END_RT7R  ||
                                                                                                                      // | || [B.3] SP_T7B    ||
+func (c *Context) runTrack7TestRungFiltered(                                                                         // | || [B.3] FN_RT7F   ||
+    ts presets.TrackSpec, td workspace.TrackDir, label string, filters []string,                                     // | || [B.3] RT7F_ARG  ||
+) error {                                                                                                            // | || [B.3] RT7F_RET  ||
+    if len(filters) == 0 {                                                                                           // | || [B.3] CHK_0F    ||
+        return c.runTrack7TestRung(ts, td, label)                                                                    // | || [B.3] CALL_ALL  ||
+    }                                                                                                                // | || [B.3] END_0F    ||
+    manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                          // | || [B.3] T7F_MAN   ||
+    var args []string                                                                                                // | || [B.3] T7F_ARGS  ||
+    switch label {                                                                                                   // | || [B.3] SW_T7F    ||
+    case "rust_lib":                                                                                                 // | || [B.3] F_LIB     ||
+        args = []string{"test", "--manifest-path", manifest, "--lib", "--"}                                          // | || [B.3] F_LIBA    ||
+    case "rust_unit":                                                                                                // | || [B.3] F_UNT     ||
+        args = []string{"test", "--manifest-path", manifest, "--test", "unit_tests", "--"}                           // | || [B.3] F_UNTA    ||
+    case "rust_functional":                                                                                          // | || [B.3] F_FNC     ||
+        args = []string{"test", "--manifest-path", manifest, "--test", "functional_tests", "--"}                     // | || [B.3] F_FNCA    ||
+    case "rust_integrated":                                                                                          // | || [B.3] F_INT     ||
+        args = []string{"test", "--manifest-path", manifest, "--test", "integrated_tests", "--"}                     // | || [B.3] F_INTA    ||
+    default:                                                                                                         // | || [B.3] F_DEF     ||
+        return c.runTrack7TestRung(ts, td, label)                                                                    // | || [B.3] F_DEFA    ||
+    }                                                                                                                // | || [B.3] END_SWF   ||
+    args = append(args, filters...)                                                                                  // | || [B.3] ADD_FLT   ||
+    return c.runCmd(td.AbsPath, nil, "cargo", args...)                                                               // | || [B.3] RUN_FLT   ||
+}                                                                                                                    // | || [B.3] END_RT7F  ||
+                                                                                                                     // | || [B.3] SP_T7B    ||
 func (c *Context) testTrack7(ts presets.TrackSpec, td workspace.TrackDir) error {                                    // | || [B.3] FN_TT7    ||
     var ldg *BatonLedger                                                                                             // | || [B.3] T7_LDG    ||
     if !c.Opts.DryRun {                                                                                              // | || [B.3] CHK_DRY   ||
@@ -894,6 +918,63 @@ func (c *Context) testTrack7(ts presets.TrackSpec, td workspace.TrackDir) error 
                     continue                                                                                         // | || [B.3] CNT_HIT   ||
                 }                                                                                                    // | || [B.3] END_HIT   ||
             }                                                                                                        // | || [B.3] END_DIG   ||
+            if c.Opts.Label == "" {                                                                                  // | || [B.3] CHK_SLC   ||
+                slices, sErr := Track7RungSlices(c.Root, c.Tracks, r.Label)                                          // | || [B.3] GET_SLC   ||
+                if sErr == nil && len(slices) > 0 {                                                                  // | || [B.3] HAS_SLC   ||
+                    var dirty []Track7TestSliceSpec                                                                  // | || [B.3] SL_DRT    ||
+                    var dirtyFlts []string                                                                           // | || [B.3] SL_FLTS   ||
+                    seenFlt := make(map[string]bool)                                                                 // | || [B.3] SL_SEEN   ||
+                    for _, sl := range slices {                                                                      // | || [B.3] LP_SLC    ||
+                        if hit, _, _ := ldg.CheckAndTouch(sl.Key, sl.Digest, c.Opts.Force); hit {                    // | || [B.3] HIT_SLC   ||
+                            continue                                                                                 // | || [B.3] CNT_SLC   ||
+                        }                                                                                            // | || [B.3] END_HSL   ||
+                        dirty = append(dirty, sl)                                                                    // | || [B.3] ADD_DRT   ||
+                        for _, f := range sl.Filters {                                                               // | || [B.3] LP_FLT    ||
+                            if !seenFlt[f] {                                                                         // | || [B.3] CHK_SF    ||
+                                seenFlt[f] = true                                                                    // | || [B.3] SET_SF    ||
+                                dirtyFlts = append(dirtyFlts, f)                                                     // | || [B.3] ADD_DF    ||
+                            }                                                                                        // | || [B.3] END_SF    ||
+                        }                                                                                            // | || [B.3] END_LF    ||
+                    }                                                                                                // | || [B.3] END_LS    ||
+                    if len(dirty) == 0 {                                                                             // | || [B.3] ALL_WRM   ||
+                        if dig != "" {                                                                               // | || [B.3] MNT_TOP   ||
+                            ldg.Mint(r.Key, dig, r.Rail, 0)                                                          // | || [B.3] DO_MTOP   ||
+                        }                                                                                            // | || [B.3] END_MT    ||
+                        _ = ldg.Save()                                                                               // | || [B.3] SAV_WRM   ||
+                        _, _ = fmt.Fprintf(c.Out,                                                                    // | || [B.3] PRT_WRM   ||
+                            "OMNI [test t7:%s] [BATON +1:PROCEED] (slices=%d/%d)\n",                                 // | || [B.3] PRT_WR2   ||
+                            r.Label, len(slices), len(slices))                                                       // | || [B.3] PRT_WR3   ||
+                        cached++                                                                                     // | || [B.3] INC_WRM   ||
+                        continue                                                                                     // | || [B.3] CNT_WRM   ||
+                    }                                                                                                // | || [B.3] END_WRM   ||
+                    rStart := time.Now()                                                                             // | || [B.3] SL_T0     ||
+                    if len(dirty) < len(slices) {                                                                    // | || [B.3] PART_SL   ||
+                        err := c.runTrack7TestRungFiltered(ts, td, r.Label, dirtyFlts)                               // | || [B.3] DO_PSL    ||
+                        if err != nil {                                                                              // | || [B.3] CHK_PSL   ||
+                            return err                                                                               // | || [B.3] ERR_PSL   ||
+                        }                                                                                            // | || [B.3] END_PSL   ||
+                    } else {                                                                                         // | || [B.3] FULL_SL   ||
+                        if err := c.runTrack7TestRung(ts, td, r.Label); err != nil {                                 // | || [B.3] DO_FSL    ||
+                            return err                                                                               // | || [B.3] ERR_FSL   ||
+                        }                                                                                            // | || [B.3] END_FSL   ||
+                    }                                                                                                // | || [B.3] END_XSL   ||
+                    durMs := time.Since(rStart).Milliseconds()                                                       // | || [B.3] SL_DUR    ||
+                    executed++                                                                                       // | || [B.3] INC_EXS   ||
+                    for _, sl := range dirty {                                                                       // | || [B.3] LP_MNT    ||
+                        ldg.Mint(sl.Key, sl.Digest, sl.Rail, durMs)                                                  // | || [B.3] DO_MSL    ||
+                    }                                                                                                // | || [B.3] END_LPM   ||
+                    if dig != "" {                                                                                   // | || [B.3] CHK_MDG   ||
+                        ldg.Mint(r.Key, dig, r.Rail, durMs)                                                          // | || [B.3] DO_MDG    ||
+                    }                                                                                                // | || [B.3] END_MDG   ||
+                    _ = ldg.Save()                                                                                   // | || [B.3] SAV_SL    ||
+                    if len(dirty) < len(slices) {                                                                    // | || [B.3] PRT_PS0   ||
+                        _, _ = fmt.Fprintf(c.Out,                                                                    // | || [B.3] PRT_PS1   ||
+                            "OMNI [test t7:%s] [SLICE-BATON +1:PROCEED] (dirty=%d/%d)\n",                            // | || [B.3] PRT_PS2   ||
+                            r.Label, len(dirty), len(slices))                                                        // | || [B.3] PRT_PS3   ||
+                    }                                                                                                // | || [B.3] END_PS0   ||
+                    continue                                                                                         // | || [B.3] CNT_DSL   ||
+                }                                                                                                    // | || [B.3] END_HSL2  ||
+            }                                                                                                        // | || [B.3] END_CSL   ||
         }                                                                                                            // | || [B.3] END_BTN   ||
         rStart := time.Now()                                                                                         // | || [B.3] RNG_T0    ||
         if err := c.runTrack7TestRung(ts, td, r.Label); err != nil {                                                 // | || [B.3] DO_RNG    ||
@@ -1033,9 +1114,11 @@ func isSkippedWalkDir(name string) bool {                                       
 func isOptionACandidate(path string, raw []byte) bool {                                                              // | || [B.3] FN_OPTA   ||
     base := filepath.Base(path)                                                                                      // | || [B.3] BASE_N    ||
     ext := strings.ToLower(filepath.Ext(base))                                                                       // | || [B.3] EXT_N     ||
-    supported := base == "CMakeLists.txt" || base == "go.mod" ||                                                     // | || [B.3] SUP_B     ||
-        ext == ".h" || ext == ".c" || ext == ".go" || ext == ".rs" ||                                                // | || [B.3] SUP_E1    ||
-        ext == ".toml" || ext == ".frame" || ext == ".slate" || ext == ".cmake"                                      // | || [B.3] SUP_E2    ||
+    supported := base == "CMakeLists.txt" || base == "go.mod" || base == "Makefile" ||                               // | || [B.3] SUP_B     ||
+        ext == ".h" || ext == ".c" || ext == ".cpp" || ext == ".hpp" ||                                              // | || [B.3] SUP_E1    ||
+        ext == ".go" || ext == ".rs" || ext == ".toml" || ext == ".tablet" ||                                        // | || [B.3] SUP_E2    ||
+        ext == ".frame" || ext == ".slate" || ext == ".cmake" ||                                                     // | || [B.3] SUP_E3    ||
+        ext == ".sh" || ext == ".omni" || ext == ".tape"                                                             // | || [B.3] SUP_E4    ||
     if !supported {                                                                                                  // | || [B.3] NOT_SUP   ||
         return false                                                                                                 // | || [B.3] RET_NSUP  ||
     }                                                                                                                // | || [B.3] END_NSUP  ||
@@ -1100,8 +1183,8 @@ func collectSealedFiles(trackDir string) ([]string, error) {                    
 }                                                                                                                    // | || [B.3] CSEAL_END ||
                                                                                                                      // | || [B.3] SP_B3J    ||
 func (c *Context) omnicheckStamp() string {                                                                          // | || [B.3] FN_OCST   ||
-    if st, err := os.Stat(c.omnicheckPath()); err == nil {                                                           // | || [B.3] ST_OC     ||
-        return fmt.Sprintf("oc:%d:%d", st.Size(), st.ModTime().UnixNano())                                           // | || [B.3] FMT_OC    ||
+    if dig, err := RawFileDigest(c.omnicheckPath()); err == nil {                                                    // | || [B.3] ST_OC     ||
+        return "oc:" + dig                                                                                           // | || [B.3] FMT_OC    ||
     }                                                                                                                // | || [B.3] END_SOC   ||
     return "oc:absent"                                                                                               // | || [B.3] RET_NOC   ||
 }                                                                                                                    // | || [B.3] END_OCST  ||

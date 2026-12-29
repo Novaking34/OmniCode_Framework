@@ -17,9 +17,20 @@
 /**
  * Validates optional configuration against Block 2 ABI revision without allocation or I/O.
  *
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] to verify against `TEMPLATE_INTERFACE_REV`.
+ *
+ * # Returns
+ * [`TemplateStatus::Proceed`] when `cfg` is `Some` with `version_tag == TEMPLATE_INTERFACE_REV`,
+ * else [`TemplateStatus::Rollback`].
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap, pure `core::`).
+ *
  * # Diagnostic & DAR Codes
- * - `Some(c)` with `c.version_tag == TEMPLATE_INTERFACE_REV` -> `TemplateStatus::Proceed`
- * - `None` or stale revision -> `TemplateStatus::Rollback` (`[E-T0-0001 | Tryte5 249]`)
+ * - Valid rev -> `TemplateStatus::Proceed` (`[T-T0-0000 | Tryte5 246/0xF6 Proceed]`).
+ * - `None` or stale rev -> `TemplateStatus::Rollback`
+ *   (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`).
  */                                                                                                                  // | || [B.1] DOC_V1    ||
 #[must_use]                                                                                                          // | || [B.1] VAL_MU    ||
 pub const fn validate_cfg(cfg: Option<&TemplateCfg>) -> TemplateStatus {                                             // | || [B.1] FN_VAL    ||
@@ -38,8 +49,22 @@ pub const fn validate_cfg(cfg: Option<&TemplateCfg>) -> TemplateStatus {        
 /**
  * Normalizes optional configuration and returns `(resolved_cfg, provenance_tag)`.
  *
- * Pure stack `const fn` (`ALLOC_ZERO_HEAP`) applying O.4 `MIN`/`IDEAL` fallback rungs whenever
- * caller fields are absent or zero, emitting explicit 2-bit `TEMPLATE_PROV_*` provenance.
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] whose zero or absent fields fall back to O.4 rungs.
+ *
+ * # Returns
+ * Tuple `(TemplateCfg, u8)` pairing the normalized config record with its 2-bit provenance code
+ * (`TEMPLATE_PROV_CONFIG` when caller provided both non-zero fields, else
+ * `TEMPLATE_PROV_FALLBACK`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, `ALLOC_ZERO_HEAP`); respects `TEMPLATE_ELASTIC_TIER` selection.
+ *
+ * # Diagnostic & DAR Codes
+ * - Explicit caller config (`TEMPLATE_PROV_CONFIG`) -> eligible for
+ *   `[T-T0-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Fallback defaulted config (`TEMPLATE_PROV_FALLBACK`) -> routes to
+ *   `[I-T0-0000 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [B.2] DOC_NP    ||
 #[must_use]                                                                                                          // | || [B.2] NP_MU     ||
 pub const fn normalize_cfg_with_prov(cfg: Option<&TemplateCfg>) -> (TemplateCfg, u8) {                               // | || [B.2] FN_NP     ||
@@ -68,7 +93,17 @@ pub const fn normalize_cfg_with_prov(cfg: Option<&TemplateCfg>) -> (TemplateCfg,
 /**
  * Normalizes optional configuration using elastic `MIN` / `IDEAL` capacity rungs cleanly.
  *
- * Convenience wrapper over [`normalize_cfg_with_prov`] discarding the provenance octet.
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] forwarded directly to [`normalize_cfg_with_prov`].
+ *
+ * # Returns
+ * The resolved [`TemplateCfg`] record without the provenance octet.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); pure projection `.0` over [`normalize_cfg_with_prov`].
+ *
+ * # Diagnostic & DAR Codes
+ * Pure convenience wrapper; callers requiring provenance telemetry use [`normalize_cfg_with_prov`].
  */                                                                                                                  // | || [B.2] DOC_N1    ||
 #[must_use]                                                                                                          // | || [B.2] NRM_MU    ||
 pub const fn normalize_cfg(cfg: Option<&TemplateCfg>) -> TemplateCfg {                                               // | || [B.2] FN_NRM    ||
@@ -84,10 +119,21 @@ pub const fn normalize_cfg(cfg: Option<&TemplateCfg>) -> TemplateCfg {          
 /**
  * Evaluates pure T4 validation status across caller config and O.4 capacity bounds cleanly.
  *
+ * # Arguments
+ * - `cfg`: Optional borrowed [`TemplateCfg`] normalized and checked against Rev 5 and corridor.
+ *
+ * # Returns
+ * [`TemplateStatus::Proceed`], [`TemplateStatus::Await`], or [`TemplateStatus::Rollback`].
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); validates revision and `[MIN ..= MAX]` bounds before
+ * choosing `Proceed` vs `Await`.
+ *
  * # Diagnostic & DAR Codes
- * - Explicit rev + bounded capacity -> `TemplateStatus::Proceed` (`[T-T0-0000 | Tryte5 246]`)
- * - Fallback defaulted config -> `TemplateStatus::Await` (`[I-T0-0000 | Tryte5 245]`)
- * - Out-of-corridor capacity or stale rev -> `TemplateStatus::Rollback` (`[E-T0-0001]`)
+ * - Explicit rev + bounded capacity -> `Proceed` (`[T-T0-0000 | Tryte5 246/0xF6 Proceed]`).
+ * - Fallback defaulted or tier-0 config -> `Await` (`[I-T0-0000 | Tryte5 245/0xF5 Await]`).
+ * - Out-of-corridor capacity or stale rev -> `Rollback`
+ *   (`[E-T0-0001 | Tryte5 249/0xF9 TrapBounds]`).
  */                                                                                                                  // | || [B.3] DOC_P1    ||
 #[must_use]                                                                                                          // | || [B.3] PRO_MU    ||
 pub const fn protocol_status(cfg: Option<&TemplateCfg>) -> TemplateStatus {                                          // | || [B.3] FN_PRO    ||

@@ -46,7 +46,7 @@
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
 // || | @seams         parent: metadata/mod.rs | below: metadata/{types,scan}, error, core, rules, scripture | out: CLI | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; multi-line rustdoc).     | || [M.6] INVAR 1   ||
-// || |                2. Emits coded `DIAG_META_0101..0108` (`push_coded_error`) preserving all substring diagnostics. | || [M.6] INVAR 2   ||
+// || |                2. Emits coded `DIAG_META_0101..0108` (`push_dar_issue`) preserving all substring diagnostics.   | || [M.6] INVAR 2   ||
 // || |                3. Enforces `-1:OUTDATED` (`errors=0`) & `0:MINIMAL` (`[MIN/REQ]`) vs `+1:STANDARD` (`[STD]`).   | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
@@ -103,7 +103,7 @@
  * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]`: Vault `143`-col or `100`-col open-border drift.
  * - `[E-META-0103 | Tryte5 244/0xF4 Rollback]`: Empty `@tag` or empty required JSON string field.
  * - `[E-META-0104 | Tryte5 243/0xF3 Halt]`: Passive `wx_safe=true` file carries executable `#!`.
- * - `[E-META-0105 | Tryte5 244/0xF4 Rollback]`: Date, contract, archetype, or Scripture seal err.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`: Date, contract, archetype, or seal error.
  * - `[E-META-0108 | Tryte5 243/0xF3 Halt]`: Verifier self-audit tripped fail-closed.
  *
  * # For Everyday Builders & Non-Programmers
@@ -112,7 +112,7 @@
  *
  * # For Systems Programmers & CPI-SI DAR Agents
  * Enforces 4-grain Block 1 compliance, Mode A/B ALGO-02 unseal verification, and structured
- * `CheckReport::push_coded_error` Tryte5 tickets strictly downward over `metadata::{types,scan}`.
+ * `CheckReport::push_dar_issue` Tryte5 tickets strictly downward over `metadata::{types,scan}`.
  */                                                                                                                  // | || [O.1] MOD_DOC   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Downward-Only Import Firewall | Z=0 FIREWALL ]---------------------------------------------------------+ || [O.2] FIREWALL  ||
@@ -150,14 +150,32 @@ use super::types::{                                                             
 // || | - - [ Group O.3.1.a: Rung-6A Verifier Constants ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin locked by Rung-6A `metadata::verify` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Revision drift blocks verifier commit.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const METADATA_VERIFY_REV: u32 = 5;                                                                            // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `metadata::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x04` combined with `types` (`0x01`) and `scan` (`0x02`) into `0x07`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Emitted inside `earned_baton` on valid run.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const METADATA_VERIFY_BATON_BIT: u32 = 0x04;                                                                   // ==| || [PIN] BIT=0x04  ||
 /**
- * Canonical dot-separated Rung-6A verifier leaf module identifier.
+ * Canonical dot-separated Rung-6A verifier leaf module identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.auditors.framework.metadata.verify"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identifier halts commit gate.
  */                                                                                                                  // | || [O.3] DOC_MID   ||
 pub const METADATA_VERIFY_MODULE_ID: &str =                                                                          // | || [O.3] MID_0     ||
     "omnicode.track7.validator.omnicheck.auditors.framework.metadata.verify";                                      // ==| || [PIN] MOD_ID    ||
@@ -171,77 +189,157 @@ pub const METADATA_VERIFY_MODULE_ID: &str =                                     
 /**
  * Quad-state T4 outcome for `metadata::verify` policy evaluation (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: Block 1 achieved `+1:STANDARD` with zero errors.
- * - `Await (0)`: Block 1 cleared `0:MINIMAL` (`I-META-0106`) or `-1:OUTDATED` (`W-META-0107`).
- * - `Rollback (-1)`: Block 1 emitted `E-META-0101`, `0102`, `0103`, or `0105` DAR tickets.
- * - `Halt (-2)`: Passive `wx_safe` `#!` breach (`E-META-0104`) or self-audit trip (`E-META-0108`).
+ * - `Await (0)`: Block 1 cleared `0:MINIMAL` or `-1:OUTDATED` with zero errors.
+ * - `Rollback (-1)`: Block 1 emitted hard DAR repair tickets (`0101..0103`, `0105`).
+ * - `Halt (-2)`: Passive `wx_safe` `#!` breach (`0104`) or self-audit trip (`0108`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant (`1`, `0`, `-1`, `-2`) for stack PODs.
+ *
+ * # Invariants
+ * Total ordering matches `Proceed > Await > Rollback > Halt` for monotone meet (`min`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Clean minimal baseline.
+ * - `[W-META-0107 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Prior-generation upgrade notice.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Policy/seal error.
+ * - `[E-META-0104 | Tryte5 243/0xF3 Halt | NULL:HALT]`: W^X passive shebang violation.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Verifier self-audit failure.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum MetadataVerifyStatus {                                                                                      // | || [O.4] ST_DEF    ||
-    /** Block 1 cleared full `+1:STANDARD` with zero errors (`+1:PROCEED`). */                                       // | || [O.4] ST_D1     ||
+    /**
+     * Block 1 cleared full `+1:STANDARD` with zero errors (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Block 1 cleared `0:MINIMAL` or `-1:OUTDATED` with zero errors (`0:AWAIT`). */                                // | || [O.4] ST_D2     ||
+    /**
+     * Block 1 cleared `0:MINIMAL` or `-1:OUTDATED` with zero errors (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Block 1 tripped hard errors (`Misaligned` / `E-META-0101..0105`). */                                         // | || [O.4] ST_D3     ||
+    /**
+     * Block 1 tripped hard errors (`Misaligned` / `E-META-0101..0105`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** W^X shebang breach or self-audit invariant tripped (`E-META-0104`/`0108`). */                                // | || [O.4] ST_D4     ||
+    /**
+     * W^X shebang breach or self-audit invariant tripped (`E-META-0104`/`0108`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `metadata::verify` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `error_count (4B) + gap_count (4B) + macro_cpi (1B) + micro_si (1B) + crypto_verified (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `error_count` / `gap_count`: Hard error count and non-blocking upgrade gap count.
+ * - `macro_cpi` / `micro_si`: Double-Rail CPI-SI clarity and micro verdict.
+ * - `crypto_verified`: `1` if live cryptographic V1/V2 unseal verified, else `0`.
+ * - `reserved`: Explicit zero tail byte (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact size `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4).
+ *
+ * # Invariants
+ * `reserved` is always `0`; `error_count > 0` blocks baton commit in Block 5.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Non-zero `error_count`.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `macro_cpi <= 0` trips halt.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct MetadataVerifyFlightCard {                                                                                // | || [O.4] FC_DEF    ||
-    /** Count of hard errors emitted (`0` on clean `Proceed`/`Await`). */                                            // | || [O.4] FC_D1     ||
+    /**
+     * Count of hard errors emitted (`0` on clean `Proceed`/`Await`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub error_count: u32,                                                                                            // | || [POD] ERRS      ||
-    /** Count of non-blocking upgrade gaps (`0` on `+1:STANDARD`). */                                                // | || [O.4] FC_D2     ||
+    /**
+     * Count of non-blocking upgrade gaps (`0` on `+1:STANDARD`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub gap_count: u32,                                                                                              // | || [POD] GAPS      ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` if cryptographic V1/V2 unseal succeeded, else `0`. */                                                    // | || [O.4] FC_D5     ||
+    /**
+     * `1` if cryptographic V1/V2 unseal succeeded, else `0`.
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub crypto_verified: u8,                                                                                         // | || [POD] CRYPTO    ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
- * Fixed 16-byte `#[repr(C)]` zero-padding `metadata::verify` Proof Sheet POD synthesized in `A.5`.
+ * Fixed 16-byte `#[repr(C)]` zero-padding `metadata::verify` Proof Sheet POD synthesized in
+ * Block 4.
  *
- * Interlocks downward on `METADATA_TYPES_SEALED` and `METADATA_SCAN_SEALED`, locking
- * `earned_baton` non-zero (upper 16 bits carrying `0x04`) strictly when valid and `>= 0:AWAIT`.
+ * # Fields
+ * - `earned_baton`: Packed baton word (`0x04 << 16` when valid, `0` on fault).
+ * - `criteria_mask` / `escalation_code`: Four-section pass mask and DAR subcode (`105`/`108`).
+ * - `sec1_verify..sec4_emerge`, `validity`, `soundness`, `t4_verdict`, `reserved`: Proof cells.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4).
+ *
+ * # Invariants
+ * Interlocks downward on `METADATA_TYPES_SEALED` and `METADATA_SCAN_SEALED`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `105` on fault.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `108` on halt.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct MetadataVerifyProofSheet {                                                                                // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`METADATA_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`). */                         // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`METADATA_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `105` misaligned, `108` halt). */                                          // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `105` misaligned, `108` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 verification triad verdict (`+1/0/-1/-2`). */                                                      // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 verification triad verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -265,7 +363,7 @@ pub struct MetadataVerifyProofSheet {                                           
 // || +---[ B.0: Internal Order & Verifier Map (class=rust_body.lib | B.1..B.3 -> B.4 | BODY --> AUDIT) | Z=0 MAP ]-----+ || [B.0] ORG CHART ||
 // || | - [B.1] [Square]   Public Entrypoints : `audit_metadata_with_rules` & `audit_metadata_scoped`.                  | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> Seal & Grain Gates : W^X shebang check, ALGO-02 V1/V2 unseal & 4-grain gap classification.   | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Coded Finalizer    : Emits `push_coded_error` (`DIAG_META_*`) & grades quad-state tier.      | || [B.0] ITEM_3    ||
+// || | - [B.3] {Circle}   Coded Finalizer    : Emits `push_dar_issue` (`DIAG_META_*`) & grades quad-state tier.        | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   Tri-Aud WHY & Gate : Strict zero-`#[test]` Body boundary + `@body_contract`.                 | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Block 1 Metadata Verification Entrypoints | Z=0 ENTRYPOINTS ]---------------------------------+ || [B.1] ENTRY     ||
@@ -275,8 +373,26 @@ pub struct MetadataVerifyProofSheet {                                           
 // || | ---[ B.1.1: `audit_metadata_with_rules` & `audit_metadata_scoped` ([MIN/REQ]) ]-------------------------------- | || [B.1.1] ENTRY   ||
 // || | - - [ Group B.1.1.a: Whole-File & Block-Unit Metadata Auditors ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 /**
- * Audits Block 1 and Block 5 metadata for one whole file, pushing coded `DIAG_META_*` errors on
- * `Misaligned` violations and recording quad-state tier counters on `report`.
+ * Audits Block 1 and Block 5 metadata for one whole file, emitting coded `DIAG_META_*` DAR
+ * tickets on `Misaligned` violations and recording quad-state tier counters on `report`.
+ *
+ * # Arguments
+ * - `path`: Target file path used for diagnostic attribution and archetype checks.
+ * - `text`: Full UTF-8 source contents of the target file.
+ * - `kind`: Classified [`MetadataFileKind`] governing framing and gap rules.
+ * - `rules`: Active [`RuleSet`] governing required tags, modules, and vault widths.
+ * - `report`: Mutable [`CheckReport`] receiving DAR tickets and tier telemetry.
+ *
+ * # Returns
+ * Completed [`MetadataAssessment`] containing the quad-state tier, extracted data, and gaps.
+ *
+ * # Panics & Invariants
+ * Delegates directly to [`audit_metadata_scoped`] with [`AuditScope::WholeFile`]; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `[E-META-0101 | Tryte5 244/0xF4 Rollback]`, `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]`,
+ * `[E-META-0103 | Tryte5 244/0xF4 Rollback]`, `[E-META-0104 | Tryte5 243/0xF3 Halt]`, and
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` via `CheckReport::push_dar_issue`.
  */                                                                                                                  // | || [B.1] DOC_AM    ||
 pub fn audit_metadata_with_rules(                                                                                    // | || [B.1] FN_AM     ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet, report: &mut CheckReport,                      // | || [B.1] AM_A1     ||
@@ -286,12 +402,26 @@ pub fn audit_metadata_with_rules(                                               
 /**
  * Audits Block 1 metadata with explicit whole-file vs block-unit [`AuditScope`].
  *
+ * # Arguments
+ * - `path`: Target file path used for diagnostic attribution and archetype checks.
+ * - `text`: Full UTF-8 source contents of the file or single-block template fragment.
+ * - `kind`: Classified [`MetadataFileKind`] governing framing and W^X policy.
+ * - `rules`: Active [`RuleSet`] governing required banners, tags, and vault bounds.
+ * - `scope`: Whole-file or single-block [`AuditScope`] controlling Block 5 and template rules.
+ * - `report`: Mutable [`CheckReport`] receiving DAR tickets and quad-state tier counters.
+ *
+ * # Returns
+ * Completed [`MetadataAssessment`] carrying final tier, extracted tags, gaps, and seal flag.
+ *
+ * # Panics & Invariants
+ * Pure read-only verification over `text`; never mutates disk or panics on malformed input.
+ *
  * # Diagnostic & DAR Codes
- * - `DIAG_META_BANNER_MISSING` (`E-META-0101`): missing Block 1 / Block 5 banner or JSON key
- * - `DIAG_META_GEOMETRY_DRIFT` (`E-META-0102`): vault `143`-col or `100`-col open-border error
- * - `DIAG_META_EMPTY_TAG` (`E-META-0103`): empty `@tag` or required pure JSON string field
- * - `DIAG_META_WX_VIOLATION` (`E-META-0104`): passive `wx_safe=true` file starts with `#!`
- * - `DIAG_META_MISALIGNED` (`E-META-0105`): invalid ISO date, contract, archetype, or seal error
+ * - `[E-META-0101 | Tryte5 244/0xF4 Rollback]` (`DIAG_META_BANNER_MISSING`): missing banner
+ * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` (`DIAG_META_GEOMETRY_DRIFT`): border error
+ * - `[E-META-0103 | Tryte5 244/0xF4 Rollback]` (`DIAG_META_EMPTY_TAG`): empty `@tag`/JSON key
+ * - `[E-META-0104 | Tryte5 243/0xF3 Halt]` (`DIAG_META_WX_VIOLATION`): passive `#!` shebang
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_META_MISALIGNED`): date/seal/contract
  */                                                                                                                  // | || [B.1] DOC_AMS   ||
 pub fn audit_metadata_scoped(                                                                                        // | || [B.1] FN_AMS    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet,                                                // | || [B.1] AMS_A1    ||
@@ -338,6 +468,30 @@ pub fn audit_metadata_scoped(                                                   
 // || | DOC: HOW  - Modular helpers mapping every hard fault to its exact `DIAG_META_*` code and DAR repair action.     | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Dates, ALGO-02 Witness Unseal & Contract Validators ([MIN/REQ]) ]---------------------------------- | || [B.2.1] GATES   ||
 // || | - - [ Group B.2.1.a: `verify_dates_and_seals`, `verify_metadata_contract` & Grain Gaps ] - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+/**
+ * Verifies ISO dates, dual-witness ALGO-02 seals, geometry faults, contracts, and grain gaps.
+ *
+ * # Arguments
+ * - `path`: Target file path for diagnostic and archetype attribution.
+ * - `text`: Full file contents used for V2 `shape_digest` verification.
+ * - `kind`: Classified [`MetadataFileKind`] governing grain ceiling and maturity gaps.
+ * - `rules`: Active [`RuleSet`] supplying date, vault, and contract policies.
+ * - `is_tpl`: `true` when auditing a template schema allowing placeholder dates and seals.
+ * - `meta`: Extracted Block 1 and Block 5 metadata snapshot.
+ * - `hard_errors`: Mutable list accumulating `(line_no, OmniDiagCode, message, action)` tuples.
+ * - `gaps`: Mutable list accumulating non-fatal maturity upgrade gaps.
+ * - `report`: Mutable [`CheckReport`] finalized with emitted DAR tickets and tier counts.
+ *
+ * # Returns
+ * Completed [`MetadataAssessment`] produced by [`finalize_assessment`].
+ *
+ * # Panics & Invariants
+ * Guards 10-byte ISO prefix checks via [`is_valid_iso_date_prefix`] before slicing `[..10]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Records `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` for geometry faults and
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` for date, witness, seal, or contract errors.
+ */                                                                                                                  // | || [B.2] DOC_VDS   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] ALW_VDS   ||
 fn verify_dates_and_seals(                                                                                           // | || [B.2] FN_VDS    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet,                                                // | || [B.2] VDS_A1    ||
@@ -388,7 +542,10 @@ fn verify_dates_and_seals(                                                      
     }                                                                                                                // | || [B.2] VDS_ASE   ||
     if (kjv_tag.is_some() || web_tag.is_some()) && seal_tag.is_none() {                                              // | || [B.2] VDS_NS0   ||
         hard_errors.push((None, DIAG_META_MISALIGNED,                                                                // | || [B.2] VDS_NS1   ||
-            "Scripture witness citations declared without @scripture_seal cryptographic binding".into(),             // | || [B.2] VDS_NS2   ||
+            concat!(                                                                                                 // | || [B.2] VDS_NS2A  ||
+                "Scripture witness citations declared without ",                                                     // | || [B.2] VDS_NS2B  ||
+                "@scripture_seal cryptographic binding",                                                             // | || [B.2] VDS_NS2C  ||
+            ).into(),                                                                                                // | || [B.2] VDS_NS2   ||
             "Mint @scripture_seal via omnicheck seal --mint --open"));                                               // | || [B.2] VDS_NS3   ||
     }                                                                                                                // | || [B.2] VDS_NSE   ||
     let mut seal_verified_crypto = false;                                                                            // | || [B.2] VDS_SVC   ||
@@ -436,6 +593,36 @@ fn verify_dates_and_seals(                                                      
     finalize_assessment(path, meta.clone(), std::mem::take(hard_errors), std::mem::take(gaps),                       // | || [B.2] VDS_FN0   ||
         seal_verified_crypto, rules, report, open_ceiling_cols)                                                      // | || [B.2] VDS_FN1   ||
 }                                                                                                                    // | || [B.2] FN_VDSE   ||
+/**
+ * Verifies ALGO-02 V1 or V2 cryptographic seal syntax, dual witnesses, and Block 5 witness line.
+ *
+ * # Arguments
+ * - `path`: Target file path for early-return assessment finalization.
+ * - `text`: Full file contents used to compute V2 `shape_digest`.
+ * - `kind`: Classified [`MetadataFileKind`] supplying `shape_tag()`.
+ * - `rules`: Active [`RuleSet`] providing V1/V2 seal prefixes.
+ * - `meta`: Extracted metadata containing Block 1 tags and Block 5 witness lines.
+ * - `seal_val`: Raw `@scripture_seal` token string.
+ * - `kjv_tag`: Optional Block 1 `@scripture_kjv` citation.
+ * - `web_tag`: Optional Block 1 `@scripture_web` citation.
+ * - `hard_errors`: Mutable vector receiving structured `DIAG_META_MISALIGNED` entries.
+ * - `gaps`: Mutable vector receiving non-fatal upgrade gaps.
+ * - `legacy_gaps`: Mutable vector receiving V1/legacy combinator upgrade notices.
+ * - `seal_verified_crypto`: Set to `true` when Mode A cryptographic unsealing succeeds.
+ * - `report`: Mutable [`CheckReport`] used on early finalization when required seal tags lack.
+ * - `open_cols`: Open-border ceiling width forwarded to [`finalize_assessment`].
+ *
+ * # Returns
+ * `Some(MetadataAssessment)` when a missing core seal dependency forces early finalization,
+ * or `None` to continue remaining contract and grain checks.
+ *
+ * # Panics & Invariants
+ * Degrades cleanly under Mode B when local cipher or Scripture store is absent; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * All malformed seals, missing seal prerequisites, and V1/V2 unseal or third-key mismatches
+ * emit `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_META_MISALIGNED`).
+ */                                                                                                                  // | || [B.2] DOC_VSB   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] ALW_VSB   ||
 fn verify_seal_binding(                                                                                              // | || [B.2] FN_VSB    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet, meta: &ExtractedMetadata,                      // | || [B.2] VSB_A1    ||
@@ -479,19 +666,22 @@ fn verify_seal_binding(                                                         
         Some(v) => v,                                                                                                // | || [B.2] VSB_SVD   ||
     };                                                                                                               // | || [B.2] VSB_SVE   ||
     let Some(kjv_ref) = kjv_tag else {                                                                               // | || [B.2] VSB_K0    ||
-        hard_errors.push((None, DIAG_META_MISALIGNED, "@scripture_seal missing @scripture_kjv".into(),               // | || [B.2] VSB_K1    ||
+        hard_errors.push((None, DIAG_META_MISALIGNED,                                                                // | || [B.2] VSB_K1A   ||
+            "@scripture_seal missing @scripture_kjv".into(),                                                         // | || [B.2] VSB_K1    ||
             "Add @scripture_kjv citation"));                                                                         // | || [B.2] VSB_K2    ||
         return Some(finalize_assessment(path, meta.clone(), std::mem::take(hard_errors),                             // | || [B.2] VSB_K3    ||
             std::mem::take(gaps), false, rules, report, open_cols));                                                 // | || [B.2] VSB_K4    ||
     };                                                                                                               // | || [B.2] VSB_KE    ||
     let Some(web_ref) = web_tag else {                                                                               // | || [B.2] VSB_W0    ||
-        hard_errors.push((None, DIAG_META_MISALIGNED, "@scripture_seal missing @scripture_web".into(),               // | || [B.2] VSB_W1    ||
+        hard_errors.push((None, DIAG_META_MISALIGNED,                                                                // | || [B.2] VSB_W1A   ||
+            "@scripture_seal missing @scripture_web".into(),                                                         // | || [B.2] VSB_W1    ||
             "Add @scripture_web citation"));                                                                         // | || [B.2] VSB_W2    ||
         return Some(finalize_assessment(path, meta.clone(), std::mem::take(hard_errors),                             // | || [B.2] VSB_W3    ||
             std::mem::take(gaps), false, rules, report, open_cols));                                                 // | || [B.2] VSB_W4    ||
     };                                                                                                               // | || [B.2] VSB_WE    ||
     let Some(file_id) = meta.tags.get("id").map(String::as_str) else {                                               // | || [B.2] VSB_I0    ||
-        hard_errors.push((None, DIAG_META_MISALIGNED, "@scripture_seal missing @id".into(), "Add @id"));             // | || [B.2] VSB_I1    ||
+        hard_errors.push((None, DIAG_META_MISALIGNED,                                                                // | || [B.2] VSB_I1A   ||
+            "@scripture_seal missing @id".into(), "Add @id"));                                                       // | || [B.2] VSB_I1    ||
         return Some(finalize_assessment(path, meta.clone(), std::mem::take(hard_errors),                             // | || [B.2] VSB_I2    ||
             std::mem::take(gaps), false, rules, report, open_cols));                                                 // | || [B.2] VSB_I3    ||
     };                                                                                                               // | || [B.2] VSB_IE    ||
@@ -509,7 +699,8 @@ fn verify_seal_binding(                                                         
             if is_local_cipher_available() && let Some(sc_root) = discover_scripture_root() {                        // | || [B.2] VSB_V2A   ||
                 let Some(group_tag) = resolve_group_tag(meta, file_id) else {                                        // | || [B.2] VSB_V2G0  ||
                     hard_errors.push((None, DIAG_META_MISALIGNED,                                                    // | || [B.2] VSB_V2G1  ||
-                        "@scripture_seal missing @group tag or ledger group entry".into(), "Add @group"));           // | || [B.2] VSB_V2G2  ||
+                        "@scripture_seal missing @group tag or ledger group entry".into(),                           // | || [B.2] VSB_V2G2  ||
+                        "Add @group"));                                                                              // | || [B.2] VSB_V2G2B ||
                     return Some(finalize_assessment(path, meta.clone(), std::mem::take(hard_errors),                 // | || [B.2] VSB_V2G3  ||
                         std::mem::take(gaps), false, rules, report, open_cols));                                     // | || [B.2] VSB_V2G4  ||
                 };                                                                                                   // | || [B.2] VSB_V2GE  ||
@@ -528,8 +719,14 @@ fn verify_seal_binding(                                                         
                                 *seal_verified_crypto = true;                                                        // | || [B.2] VSB_SVC1  ||
                                 if !meta.has_block5_third_key {                                                      // | || [B.2] VSB_3K0   ||
                                     let r = &third.reference;                                                        // | || [B.2] VSB_3K1   ||
-                                    hard_errors.push((None, DIAG_META_MISALIGNED, format!(                           // | || [B.2] VSB_3K2   ||
-                                        "OMNI-SEAL-V2 requires Block 5 @scripture_third_key matching '{r}'"),        // | || [B.2] VSB_3K3   ||
+                                    let msg = format!(                                                               // | || [B.2] VSB_3K2A  ||
+                                        concat!(                                                                     // | || [B.2] VSB_3K2B  ||
+                                            "OMNI-SEAL-V2 requires Block 5 ",                                        // | || [B.2] VSB_3K2C  ||
+                                            "@scripture_third_key matching '{}'",                                    // | || [B.2] VSB_3K2D  ||
+                                        ),                                                                           // | || [B.2] VSB_3K2E  ||
+                                        r,                                                                           // | || [B.2] VSB_3K2F  ||
+                                    );                                                                               // | || [B.2] VSB_3K3   ||
+                                    hard_errors.push((None, DIAG_META_MISALIGNED, msg,                               // | || [B.2] VSB_3K2   ||
                                         "Add Block 5 @scripture_third_key"));                                        // | || [B.2] VSB_3K4   ||
                                 } else if !echo_matches_reference(                                                   // | || [B.2] VSB_3K5   ||
                                     &meta.block5_third_key_line, &third.reference,                                   // | || [B.2] VSB_3K5B  ||
@@ -557,8 +754,14 @@ fn verify_seal_binding(                                                         
                                     if !mode_ok {                                                                    // | || [B.2] VSB_3KH   ||
                                         let line = &meta.block5_third_key_line;                                      // | || [B.2] VSB_3KI   ||
                                         let m = third.mode.as_str();                                                 // | || [B.2] VSB_3KJ   ||
-                                        hard_errors.push((None, DIAG_META_MISALIGNED, format!(                       // | || [B.2] VSB_3KK   ||
-                                            "Block 5 @scripture_third_key '{line}' mode mismatches V2 {m} token"),   // | || [B.2] VSB_3KL   ||
+                                        let msg = format!(                                                           // | || [B.2] VSB_3KK0  ||
+                                            concat!(                                                                 // | || [B.2] VSB_3KK1  ||
+                                                "Block 5 @scripture_third_key '{}' ",                                // | || [B.2] VSB_3KK2  ||
+                                                "mode mismatches V2 {} token",                                       // | || [B.2] VSB_3KK3  ||
+                                            ),                                                                       // | || [B.2] VSB_3KK4  ||
+                                            line, m,                                                                 // | || [B.2] VSB_3KK5  ||
+                                        );                                                                           // | || [B.2] VSB_3KL   ||
+                                        hard_errors.push((None, DIAG_META_MISALIGNED, msg,                           // | || [B.2] VSB_3KK   ||
                                             "Match Block 5 3rd-key mode label to V2 seal mode"));                    // | || [B.2] VSB_3KM   ||
                                     }                                                                                // | || [B.2] VSB_3KN   ||
                                 }                                                                                    // | || [B.2] VSB_3KE2  ||
@@ -576,7 +779,8 @@ fn verify_seal_binding(                                                         
                 }                                                                                                    // | || [B.2] VSB_LWX   ||
             } else if resolve_group_tag(meta, file_id).is_none() {                                                   // | || [B.2] VSB_MB0   ||
                 hard_errors.push((None, DIAG_META_MISALIGNED,                                                        // | || [B.2] VSB_MB1   ||
-                    "@scripture_seal missing @group tag or ledger group entry".into(), "Add @group"));               // | || [B.2] VSB_MB2   ||
+                    "@scripture_seal missing @group tag or ledger group entry".into(),                               // | || [B.2] VSB_MB2   ||
+                    "Add @group"));                                                                                  // | || [B.2] VSB_MB2B  ||
             }                                                                                                        // | || [B.2] VSB_V2E   ||
         }                                                                                                            // | || [B.2] VSB_V2X   ||
         SealVersion::V1Legacy => {                                                                                   // | || [B.2] VSB_V1    ||
@@ -586,13 +790,20 @@ fn verify_seal_binding(                                                         
                 && !echo_matches_reference(&meta.block5_echo_line, web_ref)                                          // | || [B.2] VSB_V1E0B ||
             {                                                                                                        // | || [B.2] VSB_V1E0C ||
                 let echo = &meta.block5_echo_line;                                                                   // | || [B.2] VSB_V1E1  ||
-                hard_errors.push((None, DIAG_META_MISALIGNED, format!(                                               // | || [B.2] VSB_V1E2  ||
-                    "Block 5 WEB echo '{echo}' does not match @scripture_web '{web_ref}'"), "Fix Block 5 echo"));    // | || [B.2] VSB_V1E3  ||
+                let msg = format!(                                                                                   // | || [B.2] VSB_V1E2A ||
+                    concat!(                                                                                         // | || [B.2] VSB_V1E2B ||
+                        "Block 5 WEB echo '{}' does not match ",                                                     // | || [B.2] VSB_V1E2C ||
+                        "@scripture_web '{}'",                                                                       // | || [B.2] VSB_V1E2D ||
+                    ),                                                                                               // | || [B.2] VSB_V1E2E ||
+                    echo, web_ref,                                                                                   // | || [B.2] VSB_V1E2F ||
+                );                                                                                                   // | || [B.2] VSB_V1E3  ||
+                hard_errors.push((None, DIAG_META_MISALIGNED, msg, "Fix Block 5 echo"));                             // | || [B.2] VSB_V1E2  ||
             }                                                                                                        // | || [B.2] VSB_V1EE  ||
             if is_local_cipher_available() && let Some(sc_root) = discover_scripture_root() {                        // | || [B.2] VSB_V1C0  ||
                 let Some(group_tag) = resolve_group_tag(meta, file_id) else {                                        // | || [B.2] VSB_V1G0  ||
                     hard_errors.push((None, DIAG_META_MISALIGNED,                                                    // | || [B.2] VSB_V1G1  ||
-                        "@scripture_seal missing @group tag or ledger group entry".into(), "Add @group"));           // | || [B.2] VSB_V1G3  ||
+                        "@scripture_seal missing @group tag or ledger group entry".into(),                           // | || [B.2] VSB_V1G3  ||
+                        "Add @group"));                                                                              // | || [B.2] VSB_V1G3B ||
                     return Some(finalize_assessment(path, meta.clone(), std::mem::take(hard_errors),                 // | || [B.2] VSB_V1G4  ||
                         std::mem::take(gaps), false, rules, report, open_cols));                                     // | || [B.2] VSB_V1G5  ||
                 };                                                                                                   // | || [B.2] VSB_V1GE  ||
@@ -614,6 +825,27 @@ fn verify_seal_binding(                                                         
     }                                                                                                                // | || [B.2] VSB_MTE   ||
     None                                                                                                             // | || [B.2] VSB_RET   ||
 }                                                                                                                    // | || [B.2] FN_VSBE   ||
+/**
+ * Verifies the Block 1 M.9 `@metadata_contract` payload, locks, counts, and archetype bounds.
+ *
+ * # Arguments
+ * - `path`: Target file path forwarded to language archetype checks.
+ * - `kind`: Classified [`MetadataFileKind`] controlling legacy Shell exemption and archetypes.
+ * - `rules`: Active [`RuleSet`] supplying bounded language archetypes and qualifiers.
+ * - `meta`: Extracted Block 1 metadata carrying `metadata_contract_line`, audience, and counts.
+ * - `hard_errors`: Mutable vector receiving `DIAG_META_MISALIGNED` violations.
+ *
+ * # Returns
+ * `()` after checking `no_leak=true`, `audience`, `schema_tier`, `subsections`, `groups`,
+ * and language-specific archetypes.
+ *
+ * # Panics & Invariants
+ * Returns immediately when no `@metadata_contract` line was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Every contract mismatch or unbounded archetype emits
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_META_MISALIGNED`).
+ */                                                                                                                  // | || [B.2] DOC_VMC   ||
 fn verify_metadata_contract(                                                                                         // | || [B.2] FN_VMC    ||
     path: &Path, kind: MetadataFileKind, rules: &RuleSet, meta: &ExtractedMetadata,                                  // | || [B.2] VMC_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VMC_A2    ||
@@ -707,6 +939,28 @@ fn verify_metadata_contract(                                                    
         }                                                                                                            // | || [B.2] VMC_OKE   ||
     }                                                                                                                // | || [B.2] VMC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VMCE   ||
+/**
+ * Validates C/C++, Rust, and Go `v0.2.0` bounded archetype tokens and dotted subclasses.
+ *
+ * # Arguments
+ * - `path`: Target file path (used to distinguish `.c`/`.h` vs `.cpp`/`.hpp` C/C++ roots).
+ * - `kind`: Classified [`MetadataFileKind`] selecting C/C++, Rust, or Go archetype tables.
+ * - `rules`: Active [`RuleSet`] providing bounded archetype, qualifier, and subclass lists.
+ * - `meta`: Extracted Block 1 metadata containing M.2 `@archetype` tokens.
+ * - `tier_v`: Parsed lowercase `schema_tier` value (`template_schema` allows placeholders).
+ * - `contract_arch`: Optional lowercase `archetype` value from `@metadata_contract`.
+ * - `hard_errors`: Mutable vector receiving `DIAG_META_MISALIGNED` entries.
+ *
+ * # Returns
+ * `()` after verifying both contract `archetype` and M.2 `@archetype` token membership.
+ *
+ * # Panics & Invariants
+ * Returns immediately for file kinds outside `{C, Rust, Go}`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unbounded archetypes or illegal dotted subclasses emit
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_META_MISALIGNED`).
+ */                                                                                                                  // | || [B.2] DOC_VLA   ||
 fn verify_lang_archetypes(                                                                                           // | || [B.2] FN_VLA    ||
     path: &Path, kind: MetadataFileKind, rules: &RuleSet, meta: &ExtractedMetadata,                                  // | || [B.2] VLA_A1    ||
     tier_v: &str, contract_arch: Option<&str>,                                                                       // | || [B.2] VLA_A2    ||
@@ -768,6 +1022,30 @@ fn verify_lang_archetypes(                                                      
         }                                                                                                            // | || [B.2] VLA_ML    ||
     }                                                                                                                // | || [B.2] VLA_ME2   ||
 }                                                                                                                    // | || [B.2] FN_VLAE   ||
+/**
+ * Collects maturity gaps and legacy upgrade notices across all 4 structural framework grains.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] dispatching pure JSON, Generic, or Vault rules.
+ * - `rules`: Active [`RuleSet`] defining standard modules, Z-markers, tags, and M.0/M.9 gates.
+ * - `meta`: Extracted Block 1 and Block 5 metadata snapshot.
+ * - `pending_md`: `true` for Markdown files holding an explicit `PENDING_*` seal placeholder.
+ * - `hard_errors`: Mutable vector upgraded to `DIAG_META_MISALIGNED` for incomplete Vaults.
+ * - `gaps`: Mutable vector receiving active structural upgrade gaps.
+ * - `legacy_gaps`: Mutable vector receiving backward-compatible `-1:OUTDATED` upgrade notices.
+ * - `_open_cols`: Reserved open-border ceiling width for signature symmetry.
+ *
+ * # Returns
+ * `()` after appending all grain-specific gaps and legacy transition notices.
+ *
+ * # Panics & Invariants
+ * Pure in-memory inspection; never panics or mutates `meta`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Incomplete closed Sovereign Vaults emit `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - Non-fatal gaps route files cleanly into `[I-META-0106 | Tryte5 245/0xF5 Await]` (`Minimal`)
+ *   or `[W-META-0107 | Tryte5 245/0xF5 Await]` (`AlignedOutdated`).
+ */                                                                                                                  // | || [B.2] DOC_CGG   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] ALW_CGG   ||
 fn collect_grain_gaps(                                                                                               // | || [B.2] FN_CGG    ||
     kind: MetadataFileKind, rules: &RuleSet, meta: &ExtractedMetadata, pending_md: bool,                             // | || [B.2] CGG_A1    ||
@@ -820,7 +1098,11 @@ fn collect_grain_gaps(                                                          
         if meta.has_block5_banner && !meta.has_block5_third_key {                                                    // | || [B.2] CGG_50    ||
             if meta.has_block5_web_echo {                                                                            // | || [B.2] CGG_51    ||
                 legacy_gaps.push(                                                                                    // | || [B.2] CGG_52    ||
-                    "legacy:block5-web-echo (replace @scripture_web_echo with @scripture_third_key)".into());        // | || [B.2] CGG_53    ||
+                    concat!(                                                                                         // | || [B.2] CGG_53A   ||
+                        "legacy:block5-web-echo (replace @scripture_web_echo ",                                      // | || [B.2] CGG_53B   ||
+                        "with @scripture_third_key)",                                                                // | || [B.2] CGG_53C   ||
+                    ).into(),                                                                                        // | || [B.2] CGG_53    ||
+                );                                                                                                   // | || [B.2] CGG_53D   ||
             } else if rules.meta_require_block5_web_echo && !pending_md {                                            // | || [B.2] CGG_54    ||
                 gaps.push("block5-third-key".into());                                                                // | || [B.2] CGG_55    ||
             }                                                                                                        // | || [B.2] CGG_56    ||
@@ -898,6 +1180,24 @@ fn collect_grain_gaps(                                                          
 // || | DOC: HOW  - Builds localized `DarRepairTicket::for_framework_room` & calls `report.push_dar_issue` cleanly.     | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: `finalize_assessment`, Date/Echo Helpers & Status Evaluator ([MIN/REQ]) ]-------------------------- | || [B.3.1] FIN     ||
 // || | - - [ Group B.3.1.a: `finalize_assessment`, `is_valid_iso_date_prefix` & `eval_metadata_verify_status` ] - - -  | || [GRP] B.3.1.a   ||
+/**
+ * Maps a Block 1 [`OmniDiagCode`] and message onto its `(room_id, z_depth, DarRepairTier)`.
+ *
+ * # Arguments
+ * - `code`: Structured `DIAG_META_*` diagnostic code being localized.
+ * - `msg`: Human-readable error message used to narrow `DIAG_META_MISALIGNED` to M.2/M.3/M.7/M.9.
+ *
+ * # Returns
+ * Tuple `(room_id, z_depth, DarRepairTier)` pinpointing exact Block 1 room and repair tier.
+ *
+ * # Panics & Invariants
+ * Pure read-only routing table; never panics or allocates.
+ *
+ * # Diagnostic & DAR Codes
+ * Routes `[E-META-0104 | Tryte5 243/0xF3 Halt]` and M.7 Scripture errors to
+ * `Tier3CovenantLocked`, `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` to `Tier1Mechanical`,
+ * and semantic faults (`0101`, `0103`, `0105`) to `Tier2Semantic`.
+ */                                                                                                                  // | || [B.3] DOC_DRT   ||
 fn dar_room_and_tier_for_meta(code: OmniDiagCode, msg: &str) -> (&'static str, i8, DarRepairTier) {                  // | || [B.3] FN_DRT    ||
     if code == DIAG_META_WX_VIOLATION { return ("M.6", 0, DarRepairTier::Tier3CovenantLocked); }                     // | || [B.3] DRT_WX    ||
     if code == DIAG_META_GEOMETRY_DRIFT { return ("M.0", 1, DarRepairTier::Tier1Mechanical); }                       // | || [B.3] DRT_GE    ||
@@ -914,6 +1214,31 @@ fn dar_room_and_tier_for_meta(code: OmniDiagCode, msg: &str) -> (&'static str, i
     }                                                                                                                // | || [B.3] DRT_M3C   ||
     ("M.2", 0, DarRepairTier::Tier2Semantic)                                                                       // ==| || [B.3] DRT_DF    ||
 }                                                                                                                    // | || [B.3] FN_DRTE   ||
+/**
+ * Emits all hard DAR tickets onto `report`, grades the quad-state [`MetadataTier`], and
+ * builds the completed [`MetadataAssessment`].
+ *
+ * # Arguments
+ * - `path`: Target file path attributed on each emitted DAR ticket.
+ * - `extracted`: Owned [`ExtractedMetadata`] snapshot attached to the returned assessment.
+ * - `hard_errors`: Accumulated `(line_no, OmniDiagCode, message, action)` fault list.
+ * - `gaps`: Accumulated non-fatal upgrade debt gaps (`minimal:*`, `legacy:*`, or standard).
+ * - `seal_verified_crypto`: Whether Mode A cryptographic unsealing succeeded.
+ * - `rules`: Active [`RuleSet`] governing skeleton admission and vault column targets.
+ * - `report`: Mutable [`CheckReport`] receiving emitted DAR issues and tier tally.
+ * - `open_ceiling_cols`: Expected open-border width (`100`) for open-border docs.
+ *
+ * # Returns
+ * Completed [`MetadataAssessment`] with finalized [`MetadataTier`].
+ *
+ * # Panics & Invariants
+ * Always calls `report.record_metadata_tier(tier)` exactly once per audited file; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-empty `hard_errors` emits `CheckReport::push_dar_issue` tickets (`E-META-0101..0105`)
+ * and grades `Misaligned`; zero errors grade `Standard`, `Minimal` (`I-META-0106`), or
+ * `AlignedOutdated` (`W-META-0107`).
+ */                                                                                                                  // | || [B.3] DOC_FIN   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.3] ALW_FIN   ||
 fn finalize_assessment(                                                                                              // | || [B.3] FN_FIN    ||
     path: &Path, extracted: ExtractedMetadata,                                                                       // | || [B.3] FIN_A1    ||
@@ -956,6 +1281,23 @@ fn finalize_assessment(                                                         
     report.record_metadata_tier(tier);                                                                               // | || [B.3] FIN_REC   ||
     MetadataAssessment { tier, extracted, gaps, seal_verified_crypto }                                             // ==| || [B.3] FIN_RET   ||
 }                                                                                                                    // | || [B.3] FN_FINE   ||
+/**
+ * Checks whether a trimmed metadata date string starts with a valid `YYYY-MM-DD` ISO prefix.
+ *
+ * # Arguments
+ * - `val`: Raw `@created` or `@updated` string value.
+ *
+ * # Returns
+ * `true` when the first 10 ASCII bytes match `YYYY-MM-DD` with `MM` in `1..=12` and `DD` in
+ * `1..=31`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Guards short (`< 10` bytes) and non-ASCII inputs before slicing; never panics on UTF-8.
+ *
+ * # Diagnostic & DAR Codes
+ * Invalid prefixes trigger `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`
+ * (`DIAG_META_MISALIGNED`) in [`verify_dates_and_seals`].
+ */                                                                                                                  // | || [B.3] DOC_ISO   ||
 fn is_valid_iso_date_prefix(val: &str) -> bool {                                                                     // | || [B.3] FN_ISO    ||
     let t = val.trim();                                                                                              // | || [B.3] ISO_T     ||
     if t.len() < 10 || !t.is_ascii() { return false; }                                                               // | || [B.3] ISO_L     ||
@@ -970,20 +1312,65 @@ fn is_valid_iso_date_prefix(val: &str) -> bool {                                
     let day: u8 = t[8..10].parse().unwrap_or(0);                                                                     // | || [B.3] ISO_D     ||
     (1..=12).contains(&mon) && (1..=31).contains(&day)                                                               // | || [B.3] ISO_RET   ||
 }                                                                                                                    // | || [B.3] FN_ISOE   ||
+/**
+ * Checks whether a Block 5 witness line contains the primary Scripture reference citation.
+ *
+ * # Arguments
+ * - `echo_line`: Cleaned Block 5 third-key or legacy WEB witness line.
+ * - `kjv_or_web_ref`: Canonical citation string (composite `+` citations match their first part).
+ *
+ * # Returns
+ * `true` when `echo_line` contains the trimmed primary reference substring.
+ *
+ * # Panics & Invariants
+ * Pure read-only substring check; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches trigger `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` inside
+ * [`verify_seal_binding`].
+ */                                                                                                                  // | || [B.3] DOC_ECM   ||
 fn echo_matches_reference(echo_line: &str, kjv_or_web_ref: &str) -> bool {                                           // | || [B.3] FN_ECM    ||
     let first_part = kjv_or_web_ref.split('+').next().unwrap_or(kjv_or_web_ref).trim();                              // | || [B.3] ECM_1     ||
     echo_line.contains(first_part)                                                                                   // | || [B.3] ECM_2     ||
 }                                                                                                                    // | || [B.3] FN_ECME   ||
+/**
+ * Resolves the file's `@group` tag from extracted metadata or the default Scripture ledger.
+ *
+ * # Arguments
+ * - `meta`: Extracted Block 1 metadata carrying optional inline `group`.
+ * - `file_id`: Canonical Block 1 `@id` used as fallback ledger lookup key.
+ *
+ * # Returns
+ * `Some(group)` from `meta.group` or ledger lookup, or `None` when neither declares a group.
+ *
+ * # Panics & Invariants
+ * Read-only lookup falling back cleanly when ledger is absent; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `None` during V1/V2 seal verification triggers
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_META_MISALIGNED`).
+ */                                                                                                                  // | || [B.3] DOC_RGT   ||
 fn resolve_group_tag(meta: &ExtractedMetadata, file_id: &str) -> Option<String> {                                    // | || [B.3] FN_RGT    ||
     meta.group.clone().or_else(|| group_for_file_id_from_default_ledger(file_id))                                    // | || [B.3] RGT_1     ||
 }                                                                                                                    // | || [B.3] FN_RGTE   ||
 /**
  * Projects a [`MetadataAssessment`] into its quad-state [`MetadataVerifyStatus`].
  *
+ * # Arguments
+ * - `assessment`: Completed Block 1 [`MetadataAssessment`] to classify.
+ *
+ * # Returns
+ * [`MetadataVerifyStatus::Proceed`] for `Standard`, [`MetadataVerifyStatus::Await`] for
+ * `Minimal` or `AlignedOutdated`, and [`MetadataVerifyStatus::Rollback`] for `Misaligned`.
+ *
+ * # Panics & Invariants
+ * Pure exhaustive match over `assessment.tier`; never panics or allocates.
+ *
  * # Diagnostic & DAR Codes
- * - `MetadataTier::Standard` -> `Proceed (+1)`
- * - `MetadataTier::Minimal` / `AlignedOutdated` -> `Await (0)` (`I-META-0106` / `W-META-0107`)
- * - `MetadataTier::Misaligned` -> `Rollback (-1)` (`E-META-0101..0105`)
+ * - `MetadataTier::Standard` -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
+ * - `MetadataTier::Minimal` / `AlignedOutdated` -> `[I-META-0106 | Tryte5 245/0xF5 Await]` /
+ *   `[W-META-0107 | Tryte5 245/0xF5 Await]`
+ * - `MetadataTier::Misaligned` -> `Rollback` (`[E-META-0101..0105]`)
  */                                                                                                                  // | || [B.3] DOC_EVV   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EVV    ||
 pub fn eval_metadata_verify_status(assessment: &MetadataAssessment) -> MetadataVerifyStatus {                        // | || [B.3] FN_EVV    ||
@@ -1033,8 +1420,18 @@ const _: () = assert!(core::mem::size_of::<MetadataVerifyProofSheet>() == 16);  
 /**
  * Returns `true` when all static Rung-6A `metadata::verify` invariants hold at compile time.
  *
- * Confirms `METADATA_TYPES_SEALED == 1`, `METADATA_SCAN_SEALED == 1`, `Rev 5`, baton `0x04`,
- * and exact 12B/16B `#[repr(C)]` POD sizes without allocating or touching disk.
+ * # Arguments
+ * None (evaluates lower `types`/`scan` seals, `Rev 5`, baton `0x04`, and `size_of` calipers).
+ *
+ * # Returns
+ * `true` when all static Rung-6A verifier interlocks and 12B/16B `#[repr(C)]` POD sizes match.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero allocation or disk I/O; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Any failure maps to `[E-META-0108 | Tryte5 243/0xF3 Halt]` inside
+ * [`metadata_verify_self_audit`] and [`metadata_verify_proof_sheet`].
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn metadata_verify_static_proof() -> bool {                                                                // | || [A.1] FN_SP     ||
@@ -1054,8 +1451,21 @@ pub const fn metadata_verify_static_proof() -> bool {                           
 /**
  * Executes a non-destructive self-audit verifying Block 1 quad-state grading and coded DAR codes.
  *
+ * # Arguments
+ * None (probes skeleton `0:MINIMAL`, legacy `-1:OUTDATED`, and misaligned DAR tickets in memory).
+ *
+ * # Returns
+ * `Ok(())` when all three quad-state tiers and `DIAG_META_MISALIGNED` DAR tickets verify cleanly.
+ *
  * # Errors
- * Returns `Err("[E-META-0108] ...")` (`Tryte5 243/0xF3 Halt`) if any verifier tier or code drifts.
+ * Returns `Err("[E-META-0108] ...")` if any tier classification or DAR ticket lookup drifts.
+ *
+ * # Panics & Invariants
+ * Read-only in-memory probes with zero filesystem access; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Verifier self-audit failure escalates to `[E-META-0108 | Tryte5 243/0xF3 Halt]`
+ * (`DIAG_META_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn metadata_verify_self_audit() -> Result<(), &'static str> {                                                    // | || [A.2] FN_SA     ||
     let rules = RuleSet::builtin_rev5();                                                                             // | || [A.2] SA_RL     ||
@@ -1087,7 +1497,10 @@ pub fn metadata_verify_self_audit() -> Result<(), &'static str> {               
             "clean legacy did not yield -1:OUTDATED"                                                                 // | || [A.2] SA_E2C    ||
         ));                                                                                                          // | || [A.2] SA_E2D    ||
     }                                                                                                                // | || [A.2] SA_C2E    ||
-    let bad = "// BLOCK 1:\n// @created bad-date\n// @scripture_kjv Gen 1:1\n// BLOCK 2:\n// BLOCK 5:\n";            // | || [A.2] SA_BD     ||
+    let bad = concat!(                                                                                               // | || [A.2] SA_BD     ||
+        "// BLOCK 1:\n// @created bad-date\n// @scripture_kjv Gen 1:1\n",                                            // | || [A.2] SA_BD1    ||
+        "// BLOCK 2:\n// BLOCK 5:\n",                                                                                // | || [A.2] SA_BD2    ||
+    );                                                                                                               // | || [A.2] SA_BD     ||
     let mut r_bd = CheckReport::default();                                                                           // | || [A.2] SA_RBD    ||
     let a_bd = audit_metadata_with_rules(                                                                            // | || [A.2] SA_ABD    ||
         Path::new("bd.rs"), bad, MetadataFileKind::Rust, &rules, &mut r_bd,                                          // | || [A.2] SA_ABD1   ||
@@ -1110,9 +1523,21 @@ pub fn metadata_verify_self_audit() -> Result<(), &'static str> {               
 /**
  * Runs the live Signal Triad gate over `Option<&MetadataAssessment>` cleanly.
  *
+ * # Arguments
+ * - `assessment`: Optional Block 1 [`MetadataAssessment`] (`None` checks standby readiness).
+ *
+ * # Returns
+ * [`MetadataVerifyStatus::Halt`] on self-audit failure, [`eval_metadata_verify_status`] for
+ * `Some(a)`, or [`MetadataVerifyStatus::Proceed`] for `None` standby.
+ *
+ * # Panics & Invariants
+ * Fails closed before inspecting `assessment` if [`metadata_verify_self_audit`] fails; never
+ * panics.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `MetadataVerifyStatus::Halt` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`)
- * - Otherwise delegates to [`eval_metadata_verify_status`] (or `Proceed` on `None` standby)
+ * - Self-audit failure -> `[E-META-0108 | Tryte5 243/0xF3 Halt]`
+ * - Misaligned tier -> `Rollback` (`[E-META-0101..0105]`)
+ * - Standard tier or `None` standby -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn metadata_verify_triad_gate(assessment: Option<&MetadataAssessment>) -> MetadataVerifyStatus {                 // | || [A.3] FN_TG     ||
@@ -1135,6 +1560,21 @@ pub fn metadata_verify_triad_gate(assessment: Option<&MetadataAssessment>) -> Me
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW_IT  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUP   ||
+    /**
+     * Section 1 (`Always Pass`) inline test verifying clean `0:MINIMAL` pure JSON verification.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when a well-formed pure JSON file grades `Minimal` with `0` hard errors.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if pure JSON triggers spurious hard errors or wrong tier.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms clean JSON rests at `[I-META-0106 | Tryte5 245/0xF5 Await]` (`0` errors).
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_AT     ||
     fn test_metadata_verify_sec1_always_pass_minimal_json_and_generic() {                                            // | || [A.4] T1_FN     ||
         let rules = RuleSet::builtin_rev5();                                                                         // | || [A.4] T1_RL     ||
@@ -1150,6 +1590,22 @@ mod tests {                                                                     
         assert_eq!(a.tier, MetadataTier::Minimal);                                                                   // | || [A.4] T1_A1     ||
         assert_eq!(rep.error_count(), 0);                                                                            // | || [A.4] T1_A2     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test confirming coded W^X and missing-banner errors fire.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when a `#!` TOML file records both `DIAG_META_WX_VIOLATION` and `BANNER_MISSING`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if passive-data W^X or banner checks fail to emit DAR codes.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-META-0104 | Tryte5 243/0xF3 Halt]` and
+     * `[E-META-0101 | Tryte5 244/0xF4 Rollback]`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_AT     ||
     fn test_metadata_verify_sec2_never_fail_coded_wx_and_banner_errors() {                                           // | || [A.4] T2_FN     ||
         let rules = RuleSet::builtin_rev5();                                                                         // | || [A.4] T2_RL     ||
@@ -1160,6 +1616,21 @@ mod tests {                                                                     
         assert!(r1.has_diag_code(DIAG_META_WX_VIOLATION));                                                           // | || [A.4] T2_CK1    ||
         assert!(r1.has_diag_code(DIAG_META_BANNER_MISSING));                                                         // | || [A.4] T2_CK2    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test confirming Shell scripts legally allow Line-1 `#!`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when a `#!` `.sh` script avoids `DIAG_META_WX_VIOLATION` and grades `Minimal`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if Shell W^X exemption regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms Shell scripts never trip `[E-META-0104 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_AT     ||
     fn test_metadata_verify_sec3_invariants_shell_allows_shebang() {                                                 // | || [A.4] T3_FN     ||
         let rules = RuleSet::builtin_rev5();                                                                         // | || [A.4] T3_RL     ||
@@ -1171,6 +1642,21 @@ mod tests {                                                                     
         assert!(!rep.has_diag_code(DIAG_META_WX_VIOLATION));                                                         // | || [A.4] T3_CK1    ||
         assert_eq!(a.tier, MetadataTier::Minimal);                                                                   // | || [A.4] T3_CK2    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying verifier Proof Sheet and `0x04` commit.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `metadata_verify_proof_sheet` sets `0x000F`, readiness holds, and commit clears.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if Proof Sheet baton or Commit Law fails.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `+1:PROCEED` `0x04` release without `[E-META-0108 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_AT     ||
     fn test_metadata_verify_sec4_emergence_proof_sheet_and_commit() {                                                // | || [A.4] T4_FN     ||
         let ps = metadata_verify_proof_sheet(None);                                                                  // | || [A.4] T4_PS     ||
@@ -1194,9 +1680,20 @@ mod tests {                                                                     
  * Evaluates `metadata::verify` criteria once (`1x`) and synthesizes a 16B
  * [`MetadataVerifyProofSheet`].
  *
+ * # Arguments
+ * - `assessment`: Optional Block 1 [`MetadataAssessment`] evaluated for Section 3 status.
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`MetadataVerifyProofSheet`] packing `earned_baton`, criteria mask,
+ * section verdicts, validity, soundness, and escalation subcode.
+ *
+ * # Panics & Invariants
+ * Single-pass evaluation consumed once by Block 5 Flight Card builders; never panics.
+ *
  * # Diagnostic & DAR Codes
  * - Releases `earned_baton` (`0x04` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
- * - Encodes `escalation_code = 108` (`E-META-0108`) on halt or `105` (`E-META-0105`) on rollback.
+ * - Encodes `escalation_code = 108` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`) on halt or
+ *   `105` (`[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn metadata_verify_proof_sheet(                                                                                  // | || [A.5] FN_PS     ||
@@ -1259,8 +1756,19 @@ pub fn metadata_verify_proof_sheet(                                             
  * Synthesizes the 12-byte [`MetadataVerifyFlightCard`] by evaluating
  * [`metadata_verify_proof_sheet`] once (`1x`).
  *
- * Captures misalignment error count, gap count, live crypto verification flag, and both
- * CPI-/SI rails without double-running Block 4 checks.
+ * # Arguments
+ * - `assessment`: Optional Block 1 [`MetadataAssessment`] (`None` for standby probe).
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`MetadataVerifyFlightCard`] capturing error count, gap count,
+ * live crypto verification flag, and both CPI-/SI rails.
+ *
+ * # Panics & Invariants
+ * Single-pass synthesis avoiding double evaluation of Block 4 checks; saturates gap count.
+ *
+ * # Diagnostic & DAR Codes
+ * - Misaligned tier -> `micro_si = -1` (`[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`)
+ * - Self-audit halt -> `macro_cpi = -2`, `micro_si = -2` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`)
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn metadata_verify_flight_card(                                                                                  // | || [C.1] FN_FC     ||
@@ -1278,7 +1786,17 @@ pub fn metadata_verify_flight_card(                                             
 /**
  * Returns `true` when `metadata::verify` earns its `0x04` leaf baton cleanly.
  *
- * Evaluates [`metadata_verify_proof_sheet`] in standby mode and confirms `earned_baton != 0`.
+ * # Arguments
+ * None (evaluates `metadata_verify_proof_sheet(None)` in standby mode).
+ *
+ * # Returns
+ * `true` when `earned_baton != 0`, else `false`.
+ *
+ * # Panics & Invariants
+ * Non-destructive readiness check; never panics or touches disk.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever `[E-META-0108 | Tryte5 243/0xF3 Halt]` trips in Block 4.
  */                                                                                                                  // | || [C.1] DOC_RD    ||
 #[must_use]                                                                                                          // | || [C.1] MU_RD     ||
 pub fn is_metadata_verify_ready() -> bool {                                                                          // | || [C.1] FN_RD     ||
@@ -1292,8 +1810,20 @@ pub fn is_metadata_verify_ready() -> bool {                                     
 // || | ---[ C.2.1: Double-Rail & Tryte5 Projection Functions ([STD]) ]------------------------------------------------ | || [C.2.1] PROJ    ||
 // || | - - [ Group C.2.1.a: `project_metadata_verify_rail` & `project_metadata_verify_tryte5` ] - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 /**
- * Projects [`MetadataVerifyFlightCard`] onto its CPI-/SI Double-Rail status label
- * (`"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or `"TRIPWIRE:HALT"`).
+ * Projects [`MetadataVerifyFlightCard`] onto its CPI-/SI Double-Rail status label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataVerifyFlightCard`].
+ *
+ * # Returns
+ * `"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or `"TRIPWIRE:HALT"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` matching `(card.macro_cpi, card.micro_si)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps `-2` -> `[E-META-0108 | Tryte5 243/0xF3 Halt]`, `-1` ->
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`, `0` -> `[I-META-0106 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [C.2] DOC_RL    ||
 #[must_use]                                                                                                          // | || [C.2] MU_RL     ||
 pub const fn project_metadata_verify_rail(card: &MetadataVerifyFlightCard) -> &'static str {                         // | || [C.2] FN_RL     ||
@@ -1307,7 +1837,17 @@ pub const fn project_metadata_verify_rail(card: &MetadataVerifyFlightCard) -> &'
 /**
  * Projects [`MetadataVerifyFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
  *
- * Maps `+1 -> 246` (`Proceed`), `0 -> 245` (`Await`), `-1 -> 244` (`Rollback`), and `-2 -> 243`.
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataVerifyFlightCard`].
+ *
+ * # Returns
+ * `246` (`Proceed`), `245` (`Await`), `244` (`Rollback`), or `243` (`Halt`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` over `card.micro_si`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps directly to Track 0 Tryte5 sentinels (`243/0xF3 Halt` through `246/0xF6 Proceed`).
  */                                                                                                                  // | || [C.2] DOC_T5    ||
 #[must_use]                                                                                                          // | || [C.2] MU_T5     ||
 pub const fn project_metadata_verify_tryte5(card: &MetadataVerifyFlightCard) -> u8 {                                 // | || [C.2] FN_T5     ||
@@ -1322,6 +1862,14 @@ pub const fn project_metadata_verify_tryte5(card: &MetadataVerifyFlightCard) -> 
 // || | - - [ Group C.3.1.a: `METADATA_VERIFY_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Compile-time earned baton seal confirming Rung-6A `metadata::verify` (`0x04`) stands sealed.
+ *
+ * # Value & Invariants
+ * Fixed at `1` after Block 4 static calipers verify verifier invariants; consumed by
+ * `metadata/mod.rs` to compute `METADATA_FULL_MASK == 0x07` in O(1).
+ *
+ * # Diagnostic & DAR Codes
+ * Any non-`1` drift halts downstream compile-time assertions and
+ * `[E-META-0108 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const METADATA_VERIFY_SEALED: u32 = 1;                                                                         // ==| || [PIN] SEALED=1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1334,18 +1882,40 @@ pub const METADATA_VERIFY_SEALED: u32 = 1;                                      
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release baton `0x04`.
  *
- * Requires zero hard errors, positive `macro_cpi`, non-negative `micro_si`, and zero pad byte.
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataVerifyFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `error_count == 0`, `macro_cpi > 0`, `micro_si >= 0`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` gating [`commit_metadata_verify_baton`]; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal maps to `[E-META-0108 | Tryte5 243/0xF3 Halt]` in [`commit_metadata_verify_baton`].
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_metadata_verify(card: &MetadataVerifyFlightCard) -> bool {                                   // | || [C.4] FN_CAN    ||
     card.error_count == 0 && card.macro_cpi > 0 && card.micro_si >= 0 && card.reserved == 0                        // ==| || [C.4] CAN_RET   ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 /**
- * Atomically verifies [`can_commit_metadata_verify`] before releasing `METADATA_VERIFY_BATON_BIT`
- * (`0x04`).
+ * Atomically verifies [`can_commit_metadata_verify`] before releasing
+ * `METADATA_VERIFY_BATON_BIT` (`0x04`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataVerifyFlightCard`] seeking leaf baton release.
+ *
+ * # Returns
+ * `Ok(METADATA_VERIFY_BATON_BIT)` (`0x04`) when all Commit Law invariants pass cleanly.
  *
  * # Errors
- * Returns `Err("[E-META-0108] ...")` (`Tryte5 243/0xF3 Halt`) when Commit Law refuses release.
+ * Returns `Err("[E-META-0108] ...")` whenever [`can_commit_metadata_verify`] returns `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero side effects; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal emits `[E-META-0108 | Tryte5 243/0xF3 Halt]` (`DIAG_META_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_metadata_verify_baton(                                                                           // | || [C.4] FN_CMT    ||
     card: &MetadataVerifyFlightCard,                                                                                 // | || [C.4] FN_CMT1   ||

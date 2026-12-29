@@ -57,7 +57,7 @@
 # || | @seams         pairs: <.tablet | .frame | .slate> | out: <CONSUMERS> | doc: <DOC>[<ROOM>] | check: track_7       | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active TOML; 80 banner).   | || [M.6] INVAR 1   ||
 # || |                2. Strictly W^X passive ASCII data: zero `#!` shebangs, zero external dependencies, zero CR.      | || [M.6] INVAR 2   ||
-# || |                3. X-Hemisphere Parity: Block 1 @id/@version/@coordinate/@interface_rev align with Block 2 tables.| || [M.6] INVAR 3   ||
+# || |                3. X-Hemisphere Parity: Block 1 @tags align with Block 2; DAR: [E-LANG-0401..0404] (Tryte5).      | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||
@@ -74,8 +74,8 @@
 # ||   :   For Everyday Builders: <Plain everyday explanation of what facts, limits, or rules this TOML sheet locks.>   : || [M.8] HUMAN     ||
 # ||   :   For Intermediate Developers: <Shows how [MIN/REQ] anchors pair with [OPT/EXT] TOML tables, inline tables &   : || [M.8] INTERMED  ||
 # ||   :     dotted subclasses so you copy only the schema chambers your file genuinely needs.>                         : || [M.8] INTERMED+ ||
-# ||   :   For Senior Engineers & CPI-SI Agents: <Exact parsed table contract, `.tablet`/`.slate`/`.frame` pairing,     : || [M.8] ENGINE    ||
-# ||   :     W^X passivity, `schema_tier`, and downstream consumers enforcing Block 1..5 invariants across Tracks.>     : || [M.8] ENGINE+   ||
+# ||   :   For Senior Engineers & CPI-SI Agents: <Exact table contract, `.tablet`/`.slate`/`.frame` pairing, W^X        : || [M.8] ENGINE    ||
+# ||   :     passivity & `languages/traditional/toml` DAR `[E-LANG-0401..0404]` invariants enforced across Tracks.>     : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||

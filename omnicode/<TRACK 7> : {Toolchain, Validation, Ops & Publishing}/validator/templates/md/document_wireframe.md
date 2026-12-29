@@ -530,13 +530,13 @@ consumers and Track 7 verification waves.
 | :--- | :---: | :--- | :--- |
 | Clear (`+1`) | `+1:PROCEED` | `<=100` borders pass, Pandoc `0` | `[md_policy]` live (`+1`) |
 | Catch (`0`) | `0:AWAIT` | Structure green; V2 seal staged | Hold `OMNI-SEAL-V2` at `0:AWAIT` |
-| Throw (`-1`) | `-1:ROLLBACK` | Bad fence/link, `\|\|`, `> 100` cols | Fix defect; re-run bench |
-| Tripwire | `NULL:HALT` | Non-ASCII/CR, `.adoc` fork, fake log | Lock out; restore source |
+| Throw (`-1`) | `-1:ROLLBACK` | Bad seam/fence/link (`E-LANG-0801..0803`) | Fix; re-run bench |
+| Tripwire | `NULL:HALT` | Non-ASCII/CR, `.adoc` fork, `E-LANG-0804` | Lock out; restore |
 <!-- ----------------------------------------------------------- end::proofs-t4-verdict-matrix[] -->
 <!-- ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------- tag::proofs-contract[] -->
 
-Every Markdown pattern across `P.1..P.5` has passed delimiter, Pandoc GFM, anchor-slug, and
-safety-trap checks -- settling the proof ground for Block 5 (`Closing: Statement`).
+Every Markdown pattern across `P.1..P.5` passed delimiter, Pandoc GFM, anchor-slug, and
+DAR (`E-LANG-0801..0804`) checks -- settling the proof ground for Block 5 (`Closing: Statement`).
 
 <!-- :audit-contract: archetype=md_proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true -->
 <!-- -------------------------------------------------------------------- end::proofs-contract[] -->

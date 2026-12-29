@@ -55,7 +55,7 @@
 # || | @seams         compiles_to: <MODULE>.omni | ref: KEYWORD.md, GRAMMAR.md | audited_by: omnicheck omni             | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; L(10)=121 rail; <=100 active).         | || [M.6] INVAR 1   ||
 # || |                2. Active non-comment lines MUST open `METADATA -> HEAD -> BODY -> AUDIT -> REEL` in order.       | || [M.6] INVAR 2   ||
-# || |                3. Strictly W^X 7-bit ASCII: zero `#!` shebangs, zero CRLF, spatial borders + flow ops present.   | || [M.6] INVAR 3   ||
+# || |                3. Strictly W^X 7-bit ASCII: zero `#!`, zero CRLF, spatial borders & DAR [E-OMNI-0201..0204].     | || [M.6] INVAR 3   ||
 # || | - - [ Group M.6.1.a: Active Stage-1 METADATA Spine Envelope ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.6.1.a   ||
 METADATA [ <MODULE_TAPE> ] {                                                                                          # | || [M.6.1] SP_META ||
   [ ORIGIN ] :: { =<God>= --> [ Finite_Steward ] --> [ Ribbon ] }                                                     # | || [M.6.1] ORIGIN  ||

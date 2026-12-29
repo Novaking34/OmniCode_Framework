@@ -24,6 +24,10 @@ include(registry_reader)                                                        
 # || | DOC: HOW  - Includes `track_N/headers` (`B.2.1`) and checks all 3 lower-floor ready batons without `CTest` calls.| || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Floor 2 Header Interface Binding & Lower-Floor Body Gate ]------------------------------------------ | || [B.2.1] FL2_INC ||
 # || | - - [ Group B.2.1.a: Track Leaf Mount & Body 3rd-Rail Reduction ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+# DOC: Floor 2 Track leaf mount & lower-floor baton gate reducing into OMNI_TEMPLATE_BODY_T4.                         # | || [B.2.1] DOC_BD1 ||
+#   Outputs: OMNI_TEMPLATE_BODY_T4 (+1:CLEAR, 0:CATCH, or -1:THROW).                                                  # | || [B.2.1] DOC_BD2 ||
+#   Invariants: Checks earned *_READY batons in O(1) without re-running lower-floor audits.                           # | || [B.2.1] DOC_BD3 ||
+#   DAR: [E-LANG-0502 | Rollback] on missing lower-floor baton; [W-LANG-0503] on 0:CATCH.                             # | || [B.2.1] DOC_BD4 ||
 include(track_N/headers)                                                                                              # | || [B.2.1] INC_HDR ||
 set(OMNI_TEMPLATE_BODY_T4 "+1:CLEAR")                                                                                 # | || [B.2.1] BDY_INIT||
 if(NOT OMNI_CMAKE_TOOLCHAIN_READY OR NOT OMNI_CMAKE_PROBE_FACTORY_READY                                               # | || [B.2.1] CHK_BTNA||

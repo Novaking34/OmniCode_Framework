@@ -17,9 +17,20 @@
 /**
  * Translates [`BinStatus`] into a deterministic POSIX exit code (`0`, `1`, or `2`).
  *
+ * # Arguments
+ * - `status`: Quad-state [`BinStatus`] outcome from preflight or dispatch.
+ *
+ * # Returns
+ * `BIN_EXIT_OK` (`0`), `BIN_EXIT_ROLLBACK` (`1`), or `BIN_EXIT_HALT` (`2`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); total match over [`BinStatus`].
+ *
  * # Diagnostic & DAR Codes
- * - `Proceed`/`Await` -> `0` (`T-T7-0000`/`I-T7-0000`)
- * - `Rollback` -> `1` (`E-T7-0001`) | `Halt` -> `2` (`E-T7-0002`)
+ * - `Proceed` -> `0` (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`).
+ * - `Await` -> `0` (`[I-T7-0000 | Tryte5 245/0xF5 Await]`).
+ * - `Rollback` -> `1` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - `Halt` -> `2` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [B.1] DOC_U8    ||
 #[must_use]                                                                                                          // | || [B.1] MU_U8     ||
 pub const fn map_exit_u8(status: BinStatus) -> u8 {                                                                  // | || [B.1] FN_U8     ||
@@ -31,6 +42,19 @@ pub const fn map_exit_u8(status: BinStatus) -> u8 {                             
 }                                                                                                                    // | || [B.1] FN_U8E    ||
 /**
  * Wraps [`map_exit_u8`] into a standard [`ExitCode`] without panicking or allocating.
+ *
+ * # Arguments
+ * - `status`: Quad-state [`BinStatus`] outcome to convert into a process exit status.
+ *
+ * # Returns
+ * A standard [`ExitCode`] constructed from `map_exit_u8(status)` (`0`, `1`, or `2`).
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; thin adapter over [`map_exit_u8`].
+ *
+ * # Diagnostic & DAR Codes
+ * Preserves exact `[T-T7-0000]` / `[I-T7-0000]` (`0`), `[E-T7-0001]` (`1`), and `[E-T7-0002]`
+ * (`2`) exit semantics.
  */                                                                                                                  // | || [B.1] DOC_EC    ||
 #[must_use]                                                                                                          // | || [B.1] MU_EC     ||
 pub fn to_exit_code(status: BinStatus) -> ExitCode {                                                                 // | || [B.1] FN_EC     ||
@@ -46,9 +70,21 @@ pub fn to_exit_code(status: BinStatus) -> ExitCode {                            
 /**
  * Classifies CLI argument slice into `Proceed`, `Await` (`--help`), `Rollback`, or `Halt`.
  *
+ * # Arguments
+ * - `args`: Borrowed slice of CLI command arguments (excluding binary name `argv[0]`).
+ *
+ * # Returns
+ * [`BinStatus::Await`] on empty/help, [`BinStatus::Halt`] on blank token `""`,
+ * [`BinStatus::Rollback`] on `"--fail-probe"`, or [`BinStatus::Proceed`] otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation and zero process/environment side effects.
+ *
  * # Diagnostic & DAR Codes
- * - `None` or `--help`/`-h`/`help` -> `Await` (`I-T7-0000`)
- * - `""` -> `Halt` (`E-T7-0002`); `--fail-probe` -> `Rollback` (`E-T7-0001`)
+ * - `None` or `--help`/`-h`/`help` -> `Await` (`[I-T7-0000 | Tryte5 245/0xF5 Await]`).
+ * - `""` -> `Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
+ * - `--fail-probe` -> `Rollback` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - Valid command -> `Proceed` (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`).
  */                                                                                                                  // | || [B.2] DOC_CLS   ||
 #[must_use]                                                                                                          // | || [B.2] MU_CLS    ||
 pub fn classify_args(args: &[&str]) -> BinStatus {                                                                   // | || [B.2] FN_CLS    ||
@@ -69,6 +105,18 @@ pub fn classify_args(args: &[&str]) -> BinStatus {                              
 // || | - - [ Group B.3.1.a: Library-Facade Command Runner ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
 /**
  * Dispatches CLI arguments through the thin binary seam returning [`BinStatus`].
+ *
+ * # Arguments
+ * - `args`: Borrowed slice of CLI command tokens forwarded to [`classify_args`].
+ *
+ * # Returns
+ * Quad-state [`BinStatus`] outcome mapped downstream to POSIX exit `0`, `1`, or `2`.
+ *
+ * # Panics & Invariants
+ * Never panics; thin facade keeping heavy CLI command parsing inside the library crate.
+ *
+ * # Diagnostic & DAR Codes
+ * Inherits exact `[T-T7-0000]`..`[E-T7-0002]` verdicts from [`classify_args`].
  */                                                                                                                  // | || [B.3] DOC_DSP   ||
 #[must_use]                                                                                                          // | || [B.3] MU_DSP    ||
 pub fn dispatch_thin(args: &[&str]) -> BinStatus {                                                                   // | || [B.3] FN_DSP    ||

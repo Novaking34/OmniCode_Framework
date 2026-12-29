@@ -33,6 +33,9 @@ include(CTest)                                                                  
 # || | DOC: HOW  - Locks cache switches before Block 3 loads `OMNI_BASE_STRICT_FLAGS` (`-Wall -Wextra -Werror`).        | || [O.2] DOC_HOW   ||
 # || | ---[ O.2.1: Offline & Zero-Python Policy Locks ]---------------------------------------------------------------- | || [O.2.1] WALL    ||
 # || | - - [ Group O.2.1.a: No-Python & No-Fetch Booleans ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
+# DOC: Offline & zero-Python policy pins enforced statically by omnicheck cmake.                                      # | || [O.2] DOC_WL1   ||
+#   Invariants: OMNI_TEMPLATE_PYTHON_ALLOWED and ALLOW_FETCH remain strictly FALSE.                                   # | || [O.2] DOC_WL2   ||
+#   DAR: [E-LANG-0502 | Tryte5 244/0xF4 Rollback] on FetchContent or Python leak.                                     # | || [O.2] DOC_WL3   ||
 set(OMNI_TEMPLATE_PYTHON_ALLOWED FALSE)                                                                               # | || [O.2] NO_PYTHON ||
 set(OMNI_TEMPLATE_ALLOW_FETCH FALSE)                                                                                  # | || [O.2] NO_FETCH  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||

@@ -14,7 +14,7 @@
 # || +---[ O.1: [MIN/REQ] <CUBE> Package Identity & Workspace Bay ([ [package] ], [ [workspace] ]) | Z=0 SURFACE ]------+ || [MIN/REQ] O.1   ||
 # || | DOC: WHAT - Locks crate name, version, edition, MSRV, companion doc & isolated workspace bay in `<RECTANGLE>`.   | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding puts identity inside `O.1` while keeping 1:1 parity with `Cargo.toml`.   | || [O.1] DOC_WHY   ||
-# || | DOC: HOW  - Uses `<CUBE>` `[ [section] ]` headers + `:=`/`=>` strips audited cleanly by `auditors/slate.rs`.     | || [O.1] DOC_HOW   ||
+# || | DOC: HOW  - Uses `<CUBE>` `[ [section] ]` + `:=`/`=>` strips audited cleanly (`[E-OMNI-0601..0602]`).            | || [O.1] DOC_HOW   ||
 # || | ---[ O.1.1: Package Metadata & Workspace Bay ([ [package] ], [ [workspace] ]) ]--------------------------------- | || [O.1.1] PKG_BAY ||
 # || | - - [ Group O.1.1.a: Crate Identity, MSRV & Exclusions ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 [ [package] ]                                                                                                         # | || [O.1] PACKAGE   ||
@@ -29,7 +29,7 @@
 # || +---[ O.2: [STD] <AIRLOCK> Zero-Dependency Supply-Chain Firewall ([ [dependencies] ]) | Z=0 FIREWALL ]-------------+ || [STD] O.2 WALL  ||
 # || | DOC: WHAT - Keeps `[ [dependencies] ]` strictly empty so zero external crates can enter clean-room builds.       | || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - Air-gapped sovereignty and compiler-verified trust begin at intake t=0 with zero third-party trees.  | || [O.2] DOC_WHY   ||
-# || | DOC: HOW  - `auditors/slate.rs` & `opening.rs` trip immediately if any binding appears inside `[ [dependencies]]`| || [O.2] DOC_HOW   ||
+# || | DOC: HOW  - `languages/omnicode/slate` trips `[E-OMNI-0603]` if any binding enters `[ [dependencies] ]`.         | || [O.2] DOC_HOW   ||
 # || | ---[ O.2.1: Empty Dependencies Firewall ([ [dependencies] ]) ]-------------------------------------------------- | || [O.2.1] DEPS_0  ||
 # || | - - [ Group O.2.1.a: Zero External Crates Airlock ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 [ [dependencies] ]                                                                                                    # | || [O.2] ZERO_DEPS ||
@@ -59,7 +59,7 @@
 # ||   : For Everyday Builders: Reads like a clearly labeled circuit breaker panel -- crate identity in the first bay,  : || [O.5] HUMAN     ||
 # ||   :   an empty zero-dependency airlock below it, and a simple `std` vs `bare_metal` switch dial at the bottom.     : || [O.5] HUMAN+    ||
 # ||   : For Intermediate Developers: Pairs `<CUBE>` `[ [section] ]` bays with `<RECTANGLE>` `::` rows and `<VALVE>`    : || [O.5] INTERMED  ||
-# ||   :   `=: / |!` dials while enforcing zero bare TOML `=` assignments via `auditors/slate.rs`.                      : || [O.5] INTERMED+ ||
+# ||   :   `=: / |!` dials while enforcing zero bare TOML `=` via `languages/omnicode/slate` (`[E-OMNI-0601]`).         : || [O.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Confines package intake, empty `[ [dependencies] ]`, MSRV pins & feature : || [O.5] ENGINE    ||
 # ||   :   switches inside Static Hemisphere X (`O.0..O.4`) under `slate_opening.<cargo_manifest|cargo_config|cmake>`.  : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||

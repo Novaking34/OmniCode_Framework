@@ -54,7 +54,7 @@ retry = 0                                                                       
 # ||   : For Intermediate Developers: Separates workspace `.cargo/config.toml` (`[build]`/`[net]`) from crate           : || [O.5] INTERMED  ||
 # ||   :   `Cargo.toml` (`[package]`/`[dependencies]`) and shows which speedups belong in user-local `~/.cargo`.        : || [O.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Enforces `cargo_opening.config` fail-closed table separation with        : || [O.5] ENGINE    ||
-# ||   :   zero custom `[opening.*]` root tables and 1:1 `.cargo/config.slate` (`slate_opening.cargo_config`) parity.   : || [O.5] ENGINE+   ||
+# ||   :   zero custom `[opening.*]` root tables & 1:1 `.cargo/config.slate` parity (`[E-LANG-0401..0404]`).            : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
 # ||   : @intake_posture class=cargo_opening.config | wx_safe=true | zero_deps=true | python=false | egress=false       : || [O.6] PROMISE   ||

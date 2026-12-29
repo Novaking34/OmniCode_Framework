@@ -55,7 +55,7 @@
 # || | @seams         pairs: <Cargo.toml | config.toml | CMakeLists.txt> | frame: track.frame | doc: TRACK.adoc         | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; L(10)=121 rail; <=100 active).         | || [M.6] INVAR 1   ||
 # || |                2. Strictly <PASSIVE> <inert> W^X ASCII: zero `#!` shebangs, zero bare TOML `=`, zero CR.         | || [M.6] INVAR 2   ||
-# || |                3. [ [dependencies] ] & [ [dev-dependencies] ] remain strictly empty on Cargo manifest slates.    | || [M.6] INVAR 3   ||
+# || |                3. [ [dependencies] ] & [ [dev-dependencies] ] stay empty; DAR: [E-OMNI-0601..0604] (Tryte5).     | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||
@@ -74,7 +74,7 @@
 # ||   :   For Intermediate Developers: Uses Composite Shapes (<CUBE> `[ [sec] ]`, <RECTANGLE> `[::]`, <VALVE> dials,   : || [M.8] INTERMED  ||
 # ||   :     <BATON> `-->` lanes) so `.slate` reads like living OmniCode instead of a flat duplicate of TOML syntax.    : || [M.8] INTERMED+ ||
 # ||   :   For Senior Engineers & CPI-SI Agents: Governs `slate_<blk>.<cargo_manifest|cargo_config|cmake>` Option A     : || [M.8] ENGINE    ||
-# ||   :     143+1 LF = 144 B switchboards verified by `auditors/slate.rs` with 1:1 host-twin parity & zero-dep locks.  : || [M.8] ENGINE+   ||
+# ||   :     143+1 switchboards audited by `languages/omnicode/slate` (`[E-OMNI-0601..0604]`) with 1:1 twin parity.     : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||

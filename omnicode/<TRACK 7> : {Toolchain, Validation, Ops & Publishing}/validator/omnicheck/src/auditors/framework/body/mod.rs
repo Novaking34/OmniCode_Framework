@@ -122,11 +122,20 @@
 // || | DOC: HOW  - Explicit child `pub mod` mounts plus scalar seal constants only; zero heap imports in hub.          | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Child Leaves & Sealed Lower-Rung Interlocks ([MIN/REQ]) ]------------------------------------------ | || [O.2.1] MODS    ||
 // || | - - [ Group O.2.1.a: `types`, `scan`, `verify` & Rungs 1..6B Seals ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
-/** Rung-6C leaf 1 (`0x01`): Block 3 `BodyContractProfile`, `BodyAssessment` & `DIAG_BODY_*`. */                     // | || [O.2] DOC_TY    ||
+/**
+ * Rung-6C leaf 1 (`0x01`): Block 3 [`BodyContractProfile`], [`BodyAssessment`], fixed PODs,
+ * and re-exported `DIAG_BODY_0301..0306` DAR codes.
+ */                                                                                                                  // | || [O.2] DOC_TY    ||
 pub mod types;                                                                                                       // | || [O.2] MOD_TY    ||
-/** Rung-6C leaf 2 (`0x02`): Four-grain Block 3 cog, DAG, test-leak & `@body_contract` scanner. */                   // | || [O.2] DOC_SC    ||
+/**
+ * Rung-6C leaf 2 (`0x02`): Four-grain Block 3 cog, DAG, test-leak, and `@body_contract`
+ * scanner.
+ */                                                                                                                  // | || [O.2] DOC_SC    ||
 pub mod scan;                                                                                                        // | || [O.2] MOD_SC    ||
-/** Rung-6C leaf 3 (`0x04`): Block 3 policy verifier emitting localized `[B3:B.n]` DAR tickets. */                   // | || [O.2] DOC_VF    ||
+/**
+ * Rung-6C leaf 3 (`0x04`): Quad-state Block 3 policy verifier emitting localized `[B3:B.n]`
+ * `DarRepairTicket`s.
+ */                                                                                                                  // | || [O.2] DOC_VF    ||
 pub mod verify;                                                                                                      // | || [O.2] MOD_VF    ||
 use crate::auditors::framework::metadata::METADATA_SEALED;                                                           // | || [O.2] USE_MT    ||
 use crate::auditors::framework::opening::OPENING_SEALED;                                                             // | || [O.2] USE_OP    ||
@@ -142,30 +151,79 @@ use crate::scripture::SCRIPTURE_SEALED;                                         
 // || | - - [ Group O.3.1.a: `BODY_HUB_REV`, `BODY_BATON_BIT` (`0x04`) & `BODY_FULL_MASK` (`0x07`) ] - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for the Rung-6C Block 3 hub (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` to match Block 1 `@interface_rev Rev 5`; verified statically in Block 4.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift halts capsule synthesis with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const BODY_HUB_REV: u32 = 5;                                                                                   // ==| || [PIN] REV=5     ||
 /**
  * Capsule baton bit contributed by `auditors::framework::body` into `framework/mod.rs` (`0x04`).
+ *
+ * # Value & Invariants
+ * Bit `2` (`0x04`) of the `0x1F` 5-block framework mask; released only after `BODY_FULL_MASK`
+ * (`0x07`) certifies cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal maps to `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` or
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const BODY_BATON_BIT: u32 = 0x04;                                                                              // ==| || [PIN] BIT=0x04  ||
 /**
  * Intra-capsule leaf bit for `body::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Mirrors `types::BODY_TYPES_BATON_BIT` (`0x01`) inside `BODY_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * Missing bit prevents `BODY_FULL_MASK` (`0x07`) and raises
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BT    ||
 pub const BODY_BIT_TYPES: u32 = types::BODY_TYPES_BATON_BIT;                                                       // ==| || [PIN] B_TY=0x01 ||
 /**
  * Intra-capsule leaf bit for `body::scan` (`0x02`).
+ *
+ * # Value & Invariants
+ * Mirrors `scan::BODY_SCAN_BATON_BIT` (`0x02`) inside `BODY_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * Missing bit prevents `BODY_FULL_MASK` (`0x07`) and raises
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BS    ||
 pub const BODY_BIT_SCAN: u32 = scan::BODY_SCAN_BATON_BIT;                                                          // ==| || [PIN] B_SC=0x02 ||
 /**
  * Intra-capsule leaf bit for `body::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Mirrors `verify::BODY_VERIFY_BATON_BIT` (`0x04`) inside `BODY_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * Missing bit prevents `BODY_FULL_MASK` (`0x07`) and raises
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BV    ||
 pub const BODY_BIT_VERIFY: u32 = verify::BODY_VERIFY_BATON_BIT;                                                    // ==| || [PIN] B_VF=0x04 ||
 /**
  * Complete intra-capsule bitmask when all 3 Block 3 leaves certify cleanly (`0x07`).
+ *
+ * # Value & Invariants
+ * Bitwise union `BODY_BIT_TYPES | BODY_BIT_SCAN | BODY_BIT_VERIFY == 0x07`; locked in Block 4.
+ *
+ * # Diagnostic & DAR Codes
+ * Incomplete active mask routes through [`project_body_diag_tag`] to
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` or `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [O.3] DOC_MSK   ||
 pub const BODY_FULL_MASK: u32 = BODY_BIT_TYPES | BODY_BIT_SCAN | BODY_BIT_VERIFY;                                  // ==| || [PIN] FULL=0x07 ||
 /**
  * Ordered public submodule registry for Rung-6C Block 3 (`types`, `scan`, `verify`).
+ *
+ * # Value & Invariants
+ * Exact 3-element slice matching the downward intra-capsule order (`types -> scan -> verify`).
+ *
+ * # Diagnostic & DAR Codes
+ * Registry length mismatch trips Block 4 static calipers and
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_SUB   ||
 pub const BODY_PUBLIC_SUBMODULES: [&str; 3] = ["types", "scan", "verify"];                                         // ==| || [PIN] SUBS=3    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -178,77 +236,152 @@ pub const BODY_PUBLIC_SUBMODULES: [&str; 3] = ["types", "scan", "verify"];      
 /**
  * Quad-state T4 outcome for the Rung-6C Block 3 capsule hub (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: all 3 leaves (`0x07`) certified -> capsule baton `0x04` released.
- * - `Await (0)`: partial leaf mask resting cleanly at `0:AWAIT`.
- * - `Rollback (-1)`: zero active leaves (`E-BODY-0303`).
- * - `Halt (-2)`: zero expected mask, lower-rung seal failure, or self-audit halt (`E-BODY-0306`).
+ * # Variants
+ * - `Proceed = 1`: all 3 leaves (`0x07`) certified -> capsule baton `0x04` released.
+ * - `Await = 0`: partial leaf mask resting cleanly at `0:AWAIT`.
+ * - `Rollback = -1`: zero active leaves caught cleanly.
+ * - `Halt = -2`: zero expected mask, lower-rung seal failure, or self-audit halt.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant pinned directly into `BodyHubFlightCard`.
+ *
+ * # Invariants
+ * Discriminants map strictly to Track 0 quad-state signs (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback (-1)`: `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Halt (-2)`: `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum BodyHubStatus {                                                                                             // | || [O.4] ST_DEF    ||
-    /** All 3 Block 3 leaves certified cleanly (`0x07 -> 0x04`, `+1:PROCEED`). */                                    // | || [O.4] ST_D1     ||
+    /**
+     * All 3 Block 3 leaves certified cleanly (`0x07 -> 0x04`, `+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Partial Block 3 leaf rollup resting cleanly (`0:AWAIT`). */                                                  // | || [O.4] ST_D2     ||
+    /**
+     * Partial Block 3 leaf rollup resting cleanly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Zero active Block 3 leaves caught (`-1:ROLLBACK`, `E-BODY-0303`). */                                         // | || [O.4] ST_D3     ||
+    /**
+     * Zero active Block 3 leaves caught (`-1:ROLLBACK`, `[E-BODY-0303 | Tryte5 251/0xFB]`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Zero expected mask, lower seal break, or self-audit halt (`NULL:HALT`, `E-BODY-0306`). */                    // | || [O.4] ST_D4     ||
+    /**
+     * Zero expected mask, seal break, or self-audit halt (`[E-BODY-0306 | Tryte5 243/0xF3]`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding Block 3 capsule Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `active_mask (4B) + expected_mask (4B) + macro_cpi (1B) + micro_si (1B) + child_count (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * `active_mask`, `expected_mask`, `macro_cpi`, `micro_si`, `child_count`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u32 (4B) + i8 (1B) + i8 (1B) + u8 (1B) + u8 (1B) = 12B`.
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`body_proof_sheet`]; `reserved` must remain `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via [`project_body_diag_tag`] onto `"CLEAR"`,
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`, or `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct BodyHubFlightCard {                                                                                       // | || [O.4] FC_DEF    ||
-    /** Active bitmask earned across `types | scan | verify` (`0x00..=0x07`). */                                     // | || [O.4] FC_D1     ||
+    /**
+     * Active bitmask earned across `types`, `scan`, and `verify` (`0x00..=0x07`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
-    /** Expected full capsule bitmask (`BODY_FULL_MASK = 0x07`). */                                                  // | || [O.4] FC_D2     ||
+    /**
+     * Expected full capsule bitmask (`BODY_FULL_MASK = 0x07`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count of registered Block 3 child leaves (`3`). */                                                           // | || [O.4] FC_D5     ||
+    /**
+     * Count of registered Block 3 child leaves (`3`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub child_count: u8,                                                                                             // | || [POD] CHLD      ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Block 3 capsule Proof Sheet POD synthesized in `A.5`.
  *
- * Rolls up 3 child Proof Sheets once (`1x`) and locks `earned_baton` non-zero (`0x04` in high
+ * # Fields
+ * `earned_baton`, `criteria_mask`, `escalation_code`, `sec1_verify..sec4_emerge`, `validity`,
+ * `soundness`, `t4_verdict`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u16 (2B) + u16 (2B) + 7 * i8 (7B) + u8 (1B) = 16B`.
+ *
+ * # Invariants
+ * Rolls up 3 child Proof Sheets once (`1x`); `earned_baton` is non-zero (`0x04` in high
  * 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Encodes `escalation_code = 306` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`) on halt or `303`
+ * (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct BodyHubProofSheet {                                                                                       // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`BODY_BATON_BIT = 0x04` in high 16 bits, else `0`). */                                    // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`BODY_BATON_BIT = 0x04` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `303` rollback, `306` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `303` rollback, `306` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seal verdict (`+1` or `-2`). */                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers and downward seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 child Proof Sheet 1x rollup verdict (`+1` or `-2`). */                                             // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 child Proof Sheet 1x rollup verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 mask evaluator verdict (`+1/0/-1/-2`). */                                                          // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 mask evaluator verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -320,6 +453,16 @@ pub use verify::{                                                               
 /**
  * Computes the live 3-bit readiness mask (`0x00..=0x07`) across `body::{types, scan, verify}`.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * Bitwise union of `BODY_BIT_TYPES` (`0x01`), `BODY_BIT_SCAN` (`0x02`), and `BODY_BIT_VERIFY`
+ * (`0x04`) for each child leaf passing its readiness gate.
+ *
+ * # Panics & Invariants
+ * Probes all 3 Block 3 leaf readiness predicates cleanly without panicking.
+ *
  * # Diagnostic & DAR Codes
  * Any cleared bit (`BODY_FULL_MASK & !mask`) maps cleanly to its failing leaf (`0x01` types,
  * `0x02` scan, `0x04` verify) under `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
@@ -342,11 +485,21 @@ pub fn body_active_mask() -> u32 {                                              
 /**
  * Evaluates a live Block 3 leaf bitmask against `expected_mask` into [`BodyHubStatus`].
  *
+ * # Arguments
+ * - `active_mask`: Live 3-bit leaf mask earned across `types`, `scan`, and `verify`.
+ * - `expected_mask`: Required target bitmask (canonically `BODY_FULL_MASK = 0x07`).
+ *
+ * # Returns
+ * [`BodyHubStatus`] (`Proceed`, `Await`, `Rollback`, or `Halt`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap evaluator; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - `expected_mask == 0` -> `Halt` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`)
- * - `active_mask == 0` -> `Rollback` (`[E-BODY-0303 | Tryte5 244/0xF4 Rollback]`)
- * - `(active_mask & expected_mask) == expected_mask` -> `Proceed` (`+1:PROCEED`)
- * - Partial non-zero subset -> `Await` (`0:AWAIT`)
+ * - `expected_mask == 0` -> `Halt` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
+ * - `active_mask == 0` -> `Rollback` (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - `(active_mask & expected_mask) == expected_mask` -> `Proceed` (`+1:PROCEED`).
+ * - Partial non-zero subset -> `Await` (`0:AWAIT`).
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub const fn body_eval_status(active_mask: u32, expected_mask: u32) -> BodyHubStatus {                               // | || [B.3] FN_EV     ||
@@ -357,7 +510,21 @@ pub const fn body_eval_status(active_mask: u32, expected_mask: u32) -> BodyHubSt
     } else { BodyHubStatus::Await }                                                                                // ==| || [B.3] EV_PA     ||
 }                                                                                                                    // | || [B.3] FN_EVE    ||
 /**
- * Zero-heap hub triad gate verifying all lower-rung seals plus `body_active_mask()`.
+ * Zero-heap hub triad gate verifying all lower-rung seals plus [`body_active_mask`].
+ *
+ * # Arguments
+ * - `expected_mask`: Target leaf bitmask checked against the live [`body_active_mask`].
+ *
+ * # Returns
+ * [`BodyHubStatus`] (`Halt` if any downward or child seal breaks, else [`body_eval_status`]).
+ *
+ * # Panics & Invariants
+ * Verifies `CORE`, `RULES`, `SCRIPTURE`, `METADATA`, `OPENING`, and all 3 `BODY_*_SEALED`
+ * constants before delegating; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Broken seal or zero `expected_mask` yields `Halt` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`);
+ * zero active mask yields `Rollback` (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`).
  */                                                                                                                  // | || [B.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [B.3] MU_TG     ||
 pub fn body_triad_gate(expected_mask: u32) -> BodyHubStatus {                                                        // | || [B.3] FN_TG     ||
@@ -409,8 +576,23 @@ const _: () = assert!(METADATA_SEALED == 1 && OPENING_SEALED == 1);             
 const _: () = assert!(BODY_TYPES_SEALED == 1 && BODY_SCAN_SEALED == 1 && BODY_VERIFY_SEALED == 1);                   // | || [A.1] PIN_LEAF  ||
 const _: () = assert!(BODY_PUBLIC_SUBMODULES.len() == 3);                                                            // | || [A.1] PIN_SUBS  ||
 /**
- * Compile-time `const` proof certifying Rung-6C Block 3 hub ABI sizes, `0x07` leaf completeness,
- * `0x04` capsule baton pin, and downward seals across Rungs `1..6B`.
+ * Compile-time `const` proof certifying Rung-6C Block 3 hub ABI sizes, `0x07` leaf
+ * completeness, `0x04` capsule baton pin, and downward seals across Rungs `1..6B`.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when 12B/16B POD sizes, `Rev 5`, baton `0x04`, `BODY_FULL_MASK = 0x07`, and all
+ * downward and child seals (`CORE..BODY_VERIFY`) hold.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap static caliper paired with Block 4 compile-time asserts; never
+ * panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returning `false` drives [`body_self_audit`] and [`body_proof_sheet`] into
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn body_hub_static_proof() -> bool {                                                                       // | || [A.1] FN_SP     ||
@@ -439,8 +621,21 @@ pub const fn body_hub_static_proof() -> bool {                                  
  * Runs a zero-I/O self-audit cascading cleanly across `body::types`, `body::scan`, and
  * `body::verify`, certifying full Rung-6C Block 3 readiness.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers and all 3 Block 3 child leaf self-audits succeed cleanly.
+ *
  * # Errors
- * Returns `"E-BODY-0306"` if static calipers or any Block 3 child leaf self-audit fails.
+ * Returns `Err("E-BODY-0306")` if static calipers or any Block 3 child leaf self-audit fails.
+ *
+ * # Panics & Invariants
+ * Non-destructive fail-fast cascade with zero filesystem I/O; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Escalates any Block 3 hub or child leaf self-audit drift to
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn body_self_audit() -> Result<(), &'static str> {                                                               // | || [A.2] FN_SA     ||
     if !body_hub_static_proof() { return Err("E-BODY-0306"); }                                                       // | || [A.2] SA_SP     ||
@@ -471,6 +666,21 @@ pub fn body_self_audit() -> Result<(), &'static str> {                          
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (`Always Pass`) inline test verifying hub re-exports, mask, rail, and `0x04`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `body_flight_card`, `body_active_mask`, projectors, and commit gate clear.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if Rung-6C capsule readiness or commit regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms `+1:PROCEED` (`0x07 -> 0x04`) with zero `[E-BODY-0303]` or `[E-BODY-0306]` trips.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_body_hub_sec1_always_pass_reexports_and_baton() {                                                        // | || [A.4] SEC1_PASS ||
         let card = body_flight_card();                                                                               // | || [A.4] T1_CARD   ||
@@ -481,6 +691,22 @@ mod tests {                                                                     
         assert!(can_commit_body_hub(&card));                                                                         // | || [A.4] T1_CAN    ||
         assert_eq!(commit_body_capsule_baton(&card), Ok(BODY_BATON_BIT));                                            // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test confirming fault masks and commit refusal guards.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when zero active/expected masks and partial cards yield expected fault statuses.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if fail-closed `Rollback`/`Halt` or missing-mask logic drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Exercises `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` (`Rollback`) and
+     * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` (`Err("E-BODY-0306")`).
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_body_hub_sec2_never_fail_guards_and_fault_cards() {                                                      // | || [A.4] SEC2_FAIL ||
         assert_eq!(body_eval_status(0, BODY_FULL_MASK), BodyHubStatus::Rollback);                                    // | || [A.4] T2_RB     ||
@@ -492,6 +718,21 @@ mod tests {                                                                     
         assert_eq!(project_body_missing_mask(&bad), 0x06);                                                           // | || [A.4] T2_MSE    ||
         assert_eq!(commit_body_capsule_baton(&bad), Err("E-BODY-0306"));                                             // | || [A.4] T2_NCMT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test pinning distinct submodule names and leaf readiness.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when all 3 entries in `BODY_PUBLIC_SUBMODULES` are unique and all 3 leaves are ready.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_ne!` / `assert!` if submodule roster duplicates or a leaf drops out.
+     *
+     * # Diagnostic & DAR Codes
+     * Prevents `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` from duplicate or unready child leaves.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_body_hub_sec3_invariants_unique_submodule_ids() {                                                        // | || [A.4] SEC3_INV  ||
         assert_ne!(BODY_PUBLIC_SUBMODULES[0], BODY_PUBLIC_SUBMODULES[1]);                                            // | || [A.4] T3_1      ||
@@ -499,6 +740,22 @@ mod tests {                                                                     
         assert_ne!(BODY_PUBLIC_SUBMODULES[0], BODY_PUBLIC_SUBMODULES[2]);                                            // | || [A.4] T3_3      ||
         assert!(is_body_types_ready() && is_body_scan_ready() && is_body_verify_ready());                            // | || [A.4] T3_RDY    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying capsule Proof Sheet rollup and `0x04` baton.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `body_proof_sheet(BODY_FULL_MASK)` earns `0x04` and zero-mask suppresses baton.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if 1x Proof Sheet relay or `BODY_AUDITOR_ID` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms `0x04` release on `BODY_FULL_MASK` and fail-closed `0` baton on
+     * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_body_hub_sec4_emergence_readiness_and_proof_sheet() {                                                    // | || [A.4] SEC4_EMER ||
         let ps_ok = body_proof_sheet(BODY_FULL_MASK);                                                                // | || [A.4] T4_PSOK   ||
@@ -526,9 +783,20 @@ mod tests {                                                                     
  * Evaluates all 3 Block 3 child Proof Sheets once (`1x`) and synthesizes a 16B
  * [`BodyHubProofSheet`] releasing Capsule Baton `0x04`.
  *
+ * # Arguments
+ * - `expected_mask`: Target leaf bitmask required for Section 3 (`BODY_FULL_MASK = 0x07`).
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`BodyHubProofSheet`] packing `earned_baton`, `criteria_mask`,
+ * `escalation_code`, section verdicts, validity, soundness, and `t4_verdict`.
+ *
+ * # Panics & Invariants
+ * Single-pass rollup evaluating each child leaf Proof Sheet once (`1x`); never panics.
+ *
  * # Diagnostic & DAR Codes
  * - Packs `BODY_BATON_BIT` (`0x04`) in high 16 bits strictly when all 4 sections hold.
- * - Sets `escalation_code = 306` (`E-BODY-0306`) on halt or `303` (`E-BODY-0303`) on rollback.
+ * - Sets `escalation_code = 306` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`) on halt or `303`
+ *   (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn body_proof_sheet(expected_mask: u32) -> BodyHubProofSheet {                                                   // | || [A.5] FN_PS     ||
@@ -599,11 +867,21 @@ pub fn body_proof_sheet(expected_mask: u32) -> BodyHubProofSheet {              
 /**
  * Synthesizes a 12-byte [`BodyHubFlightCard`] from [`body_proof_sheet`] in one pass.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`BodyHubFlightCard`] packing `active_mask`,
+ * `expected_mask = 0x07`, `child_count = 3`, and both CPI-/SI rails.
+ *
+ * # Panics & Invariants
+ * Zero-heap single-pass constructor calling [`body_proof_sheet`] once (`1x`); never panics.
+ *
  * # Diagnostic & DAR Codes
- * - All 3 leaves (`0x07`) ready -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Partial leaf rollup -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Zero leaves ready -> `micro_si = -1` (`THROW:ROLLBACK`, `E-BODY-0303`)
- * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2` (`E-BODY-0306`)
+ * - All 3 leaves (`0x07`) ready -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`).
+ * - Partial leaf rollup -> `micro_si = 0` (`CLEAR:AWAIT`).
+ * - Zero leaves ready -> `micro_si = -1` (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Self-audit or registry failure -> `-2` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn body_flight_card() -> BodyHubFlightCard {                                                                     // | || [C.1] FN_FC     ||
@@ -621,6 +899,15 @@ pub fn body_flight_card() -> BodyHubFlightCard {                                
 /**
  * Returns `true` when all 3 Block 3 `body/` submodules pass self-audit cleanly.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if [`body_self_audit`] returns `Ok(())`, otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Non-destructive hub readiness probe consumed by `framework::mod`; never panics.
+ *
  * # Diagnostic & DAR Codes
  * Returns `false` whenever any Block 3 leaf trips `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
@@ -628,6 +915,18 @@ pub fn body_flight_card() -> BodyHubFlightCard {                                
 pub fn is_body_auditor_ready() -> bool { body_self_audit().is_ok() }                                               // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise hub readiness label (`"READY"` or `"UNAVAILABLE"`) for Block 3 telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_body_auditor_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Zero-heap static label projector; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `"UNAVAILABLE"` signals `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` inside the Block 3 capsule.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn body_hub_status() -> &'static str {                                                                           // | || [C.1] FN_STS    ||
@@ -647,6 +946,19 @@ pub fn body_hub_status() -> &'static str {                                      
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`BodyHubFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyHubFlightCard`] synthesized in Block 5.
+ *
+ * # Returns
+ * Static rail label `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap reverse-walk projector over `(macro_cpi, micro_si)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` aligns with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` aligns with `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_body_hub_rail(card: &BodyHubFlightCard) -> &'static str {                                       // | || [C.2] FN_PRL    ||
@@ -657,6 +969,19 @@ pub const fn project_body_hub_rail(card: &BodyHubFlightCard) -> &'static str {  
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Computes the exact missing Block 3 leaf bitmask (`expected_mask & !active_mask`).
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyHubFlightCard`] under inspection.
+ *
+ * # Returns
+ * Bitmask of missing child leaf bits (`0x01` `types`, `0x02` `scan`, `0x04` `verify`), or `0`
+ * when full `0x07` closure holds.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` bitwise difference with zero heap allocation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-zero return routes [`project_body_diag_tag`] onto `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_MIS   ||
 #[must_use]                                                                                                          // | || [C.2] MU_MIS    ||
 pub const fn project_body_missing_mask(card: &BodyHubFlightCard) -> u32 {                                            // | || [C.2] FN_MIS    ||
@@ -665,10 +990,19 @@ pub const fn project_body_missing_mask(card: &BodyHubFlightCard) -> u32 {       
 /**
  * Maps [`BodyHubFlightCard`] onto its canonical static DAR diagnostic tag string.
  *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyHubFlightCard`] under inspection.
+ *
+ * # Returns
+ * `"CLEAR"`, `"E-BODY-0303"`, or `"E-BODY-0306"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap diagnostic tag projector; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - `"E-BODY-0306"`: hub halt, zero expected mask, or partial missing leaf bits
- * - `"E-BODY-0303"`: zero active Block 3 leaves (`Rollback`)
- * - `"CLEAR"`: full `0x07` leaf closure verified cleanly
+ * - `"E-BODY-0306"` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`): halt, zero mask, or missing bits.
+ * - `"E-BODY-0303"` (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`): zero active leaves.
+ * - `"CLEAR"`: full `0x07` leaf closure verified cleanly.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_body_diag_tag(card: &BodyHubFlightCard) -> &'static str {                                       // | || [C.2] FN_TAG    ||
@@ -679,6 +1013,19 @@ pub const fn project_body_diag_tag(card: &BodyHubFlightCard) -> &'static str {  
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`BodyHubFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyHubFlightCard`] under inspection.
+ *
+ * # Returns
+ * `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246` (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` total mapping onto `crate::error::Tryte5Trunk` bytes; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Aligns hub telemetry with Track 0 Tryte5 (`243/0xF3 Halt` .. `246/0xF6 Proceed`) across
+ * `[E-BODY-0303]` and `[E-BODY-0306]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_body_hub_tryte5(card: &BodyHubFlightCard) -> u8 {                                               // | || [C.2] FN_PT5    ||
@@ -696,10 +1043,24 @@ pub const fn project_body_hub_tryte5(card: &BodyHubFlightCard) -> u8 {          
 // || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated Block 3 body hub identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Re-exported alias of `BODY_AUDITOR_ID` (`"omnicode.track7.validator.omnicheck.auditors.body"`);
+ * must remain non-empty for [`can_commit_body_hub`].
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identity refuses capsule baton release with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const BODY_MODULE_ID: &str = BODY_AUDITOR_ID;                                                                  // ==| || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Rung-6C Block 3 capsule closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Fixed at `1`; locked by Block 4 `body_proof_sheet` and checked statically by `audit`,
+ * `closing`, and `framework::mod`.
+ *
+ * # Diagnostic & DAR Codes
+ * Drift from `1` halts downstream hubs via `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const BODY_SEALED: u32 = 1;                                                                                    // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -712,6 +1073,20 @@ pub const BODY_SEALED: u32 = 1;                                                 
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Capsule Baton Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Block 3 baton `0x04`.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyHubFlightCard`] under commit review.
+ *
+ * # Returns
+ * `true` when `BODY_SEALED == 1`, `BODY_MODULE_ID` is non-empty, `expected_mask == 0x07`,
+ * zero leaf bits are missing, `macro_cpi > 0`, `micro_si == Proceed`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap gate enforcing fail-closed Commit Law; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal routes [`commit_body_capsule_baton`] through [`project_body_diag_tag`] onto
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` or `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_body_hub(card: &BodyHubFlightCard) -> bool {                                                 // | || [C.4] FN_CAN    ||
@@ -726,8 +1101,22 @@ pub const fn can_commit_body_hub(card: &BodyHubFlightCard) -> bool {            
 /**
  * Atomically verifies [`can_commit_body_hub`] before releasing Block 3 baton `0x04`.
  *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyHubFlightCard`] validated against Commit Law.
+ *
+ * # Returns
+ * `Ok(BODY_BATON_BIT)` (`0x04`) when Commit Law passes cleanly.
+ *
  * # Errors
- * Returns diagnostic tag `"E-BODY-0306"` or `"E-BODY-0303"` when Commit Law refuses release.
+ * Returns `Err("E-BODY-0306")` or `Err("E-BODY-0303")` from [`project_body_diag_tag`] when
+ * [`can_commit_body_hub`] returns `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero heap allocation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal emits `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` or
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_body_capsule_baton(                                                                              // | || [C.4] FN_CMT0   ||
     card: &BodyHubFlightCard,                                                                                        // | || [C.4] FN_CMT1   ||

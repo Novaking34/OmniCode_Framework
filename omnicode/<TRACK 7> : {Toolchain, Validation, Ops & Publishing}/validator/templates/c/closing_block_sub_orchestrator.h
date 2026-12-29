@@ -16,7 +16,11 @@
 // || | DOC: HOW  - C.1.1 builds atomic 20B Flight Card + is_ready + execute; baton_mask earns active uint16_t bits.    | || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifndef OMNICODE_TRACKN_SUB_ORCH_CLOSE_H                                                                             // | || [C.1] CLS_IF    ||
-/** @brief Once-guard locking sub-orchestrator Flight Card, readiness & execute funcs. */                            // | || [C.1] DOC_CLS   ||
+/**
+ * @brief Once-guard locking sub-orchestrator Flight Card, readiness & execute functions.
+ * @note Invariant: Ensures inline Block 5 `C.1` definitions emit once per translation unit.
+ * @note DAR: `[E-LANG-0101 | Tryte5 249/0xF9 TrapBounds]` guards Block 5 re-entry.
+ */                                                                                                                  // | || [C.1] DOC_CLS   ||
 #define OMNICODE_TRACKN_SUB_ORCH_CLOSE_H                                                                           // ==| || [PIN] CLOSE_GRD ||
 // || | ---[ C.1.1: Audited Inline 20B Flight Card, Readiness & Execution Facade ([STD]) ]----------------------------- | || [C.1.1] EXEC    ||
 // || | - - [ Group C.1.1.a: Atomic Stack POD Flight Card & Sandwich Execution ] - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
@@ -122,7 +126,11 @@ omni_sub_orch_execute(                                                          
 // || | - stop_wall     : Reverse walk stops at Block 2/1 static X ruler; Single HALT -> 0:AWAIT, Double HALT locks.    | || [C.2.2] R_WALL  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] C2_ASM_ON   ||
 #ifndef OMNICODE_TRACKN_SUB_ORCH_CLOSE_PROJ_H                                                                        // | || [C.2.2] PRJ_IF  ||
-/** @brief Once-guard locking sub-orchestrator C.2 Double-Rail & Tryte5 projector helpers. */                        // | || [C.2.2] DOC_PRJ ||
+/**
+ * @brief Once-guard locking sub-orchestrator `C.2` Double-Rail & Tryte5 projector helpers.
+ * @note Invariant: Ensures safe-stop projector helpers compile once per translation unit.
+ * @note DAR: `[E-LANG-0101 | Tryte5 249/0xF9 TrapBounds]` guards `C.2` projector re-entry.
+ */                                                                                                                  // | || [C.2.2] DOC_PRJ ||
 #define OMNICODE_TRACKN_SUB_ORCH_CLOSE_PROJ_H                                                                      // ==| || [PIN] PROJ_GRD  ||
 /**
  * @brief Project a 20B sub-orchestrator Flight Card onto its Double-Rail posture label string.
@@ -173,13 +181,21 @@ omni_sub_orch_project_tryte5(const omnicode_sub_orch_flight_card_t *card) OMNI_N
 // || | - - [ Group C.3.1.a: Proof Binding, Header ID & Re-Entrant Seal Refresh ] - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 // || | PROOF_CARD: BODY_REF=B.1..B.3 | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND) | T4_STATE=+1:PROCEED                 | || [C.3.1] PROOF   ||
 #ifndef OMNI_SUB_ORCH_HEADER_ID                                                                                      // | || [C.3.1] IF_ID   ||
-/** @brief Canonical stable identifier string sealing this Track N split-guard sub-orchestrator. */                  // | || [C.3.1] DOC_ID  ||
+/**
+ * @brief Canonical stable identifier string sealing this Track N split-guard sub-orchestrator.
+ * @note Value: Exact ASCII mirror of Block 1 `@id`; checked non-empty before baton handoff.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on empty or mismatched header identity.
+ */                                                                                                                  // | || [C.3.1] DOC_ID  ||
 #define OMNI_SUB_ORCH_HEADER_ID "omnicode.trackN.layer.sub_orch.h"                                                   // | || [C.3.1] HDR_ID  ||
 #endif /* OMNI_SUB_ORCH_HEADER_ID */                                                                                 // | || [C.3.1] EIF_ID  ||
 #ifdef OMNI_SUB_ORCH_SEALED                                                                                          // | || [C.3.1] IF_SL   ||
 #undef OMNI_SUB_ORCH_SEALED                                                                                          // | || [C.3.1] UND_SL  ||
 #endif /* OMNI_SUB_ORCH_SEALED */                                                                                    // | || [C.3.1] EIF_SL  ||
-/** @brief Re-entrant compile-time seal confirming latest pass reached Block 5 closure. */                           // | || [C.3.1] DOC_SL  ||
+/**
+ * @brief Re-entrant compile-time seal confirming latest pass reached Block 5 closure (`1`).
+ * @note Value: Fixed at `1`; required by `omni_sub_orch_can_commit` before baton release.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` blocks commit whenever unset.
+ */                                                                                                                  // | || [C.3.1] DOC_SL  ||
 #define OMNI_SUB_ORCH_SEALED 1                                                                                     // ==| || [C.3.1] SEALED  ||
 // || | ---[ C.3.2: Balanced Polyglot Extern-C & Assembler Closure (Opened in O.2) ([MIN/REQ]) ]----------------------- | || [C.3.2] CPP_ASM ||
 // || | - - [ Group C.3.2.a: Per-Entry Extern-C & Assembler Guard Pop ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.2.a   ||
@@ -197,7 +213,11 @@ omni_sub_orch_project_tryte5(const omnicode_sub_orch_flight_card_t *card) OMNI_N
 // || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Emitter ] - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] C4_ASM_ON   ||
 #ifndef OMNICODE_TRACKN_SUB_ORCH_CLOSE_COMMIT_H                                                                      // | || [C.4.1] CMT_IF  ||
-/** @brief Once-guard locking sub-orchestrator C.4 Commit Law predicate & sink emitter. */                           // | || [C.4.1] DOC_GRD ||
+/**
+ * @brief Once-guard locking sub-orchestrator `C.4` Commit Law predicate & sink emitter.
+ * @note Invariant: Guards atomic `omni_sub_orch_can_commit` & `omni_sub_orch_commit_cfg`.
+ * @note DAR: `[E-LANG-0101 | Tryte5 249/0xF9 TrapBounds]` guards `C.4` commit re-entry.
+ */                                                                                                                  // | || [C.4.1] DOC_GRD ||
 #define OMNICODE_TRACKN_SUB_ORCH_CLOSE_COMMIT_H                                                                    // ==| || [PIN] CMT_GRD   ||
 #ifdef __cplusplus                                                                                                   // | || [C.4.1] EX_IF   ||
 extern "C" {                                                                                                         // | || [C.4.1] EX_OP   ||

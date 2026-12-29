@@ -16,6 +16,10 @@
 # || | DOC: HOW  - Checks `OMNI_MK_PYTHON_ALLOWED`/`ALLOW_FETCH` == `false` and emits `[omni-make:ready] +1:PROCEED`.   | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Live Closing Readiness Probe (`makefile-ready`) ]--------------------------------------------------- | || [C.1.1] READY   ||
 # || | - - [ Group C.1.1.a: Firewall Verification & Readiness Banner ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+# DOC: Target `makefile-ready` verifies firewall pins after `makefile-audit` clears green.                            # | || [C.1.1] DOC_RD1 ||
+#   Dependencies: `makefile-audit` (Sandwich-Effect gate before declaring readiness).                                 # | || [C.1.1] DOC_RD2 ||
+#   Invariants: Exits 0 strictly when Python/Fetch locks remain `false` and audit passes.                             # | || [C.1.1] DOC_RD3 ||
+#   DAR: [E-LANG-0602 | Rollback] on firewall mutation; [E-LANG-0604 | Halt] on audit trip.                           # | || [C.1.1] DOC_RD4 ||
 makefile-ready: makefile-audit                                                                                        # | || [C.1.1] RDY_TGT ||
 > @if [ "$(OMNI_MK_PYTHON_ALLOWED)" != "false" ] || [ "$(OMNI_MK_ALLOW_FETCH)" != "false" ]; then                     # | || [C.1.1] RDY_01  ||
 >     printf "[omni-make:ready] -1:ROLLBACK firewall mutated\n"; exit 1                                               # | || [C.1.1] RDY_02  ||
@@ -29,6 +33,7 @@ makefile-ready: makefile-audit                                                  
 # || | DOC: HOW  - Wraps each `OMNI_MK_POS_*` binding in `$(eval ...)` so trailing `# | ||` pillars never add spaces.   | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Quad-State Safe-Stop Exit Positions (`OMNI_MK_POS_*`) ]--------------------------------------------- | || [C.2.1] EXITS   ||
 # || | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Positions ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+# DOC: Safe-stop T4 hub exit labels wrapped in $(eval ...) (DAR [E-LANG-0601..0604]).                                 # | || [C.2.1] DOC_EX1 ||
 $(eval OMNI_MK_POS_PROCEED := +1:PROCEED -> all verbs, 143-col Option A & V2 seal green)                              # | || [C.2.1] POS_1   ||
 $(eval OMNI_MK_POS_AWAIT := 0:AWAIT -> workbench rests armed awaiting next milestone or target)                       # | || [C.2.1] POS_2   ||
 $(eval OMNI_MK_POS_ROLLBACK := -1:ROLLBACK -> Closing <-- Audit catches tab/bslash/phony drift)                       # | || [C.2.1] POS_3   ||

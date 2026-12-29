@@ -54,7 +54,7 @@
 || | @seams          pairs: ./template.toml | out: Track 0 readers, Track 7 omnicheck | check: track_7                  | || [M.6] WIRING    ||
 || | @invariants     1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; unbroken || @ 123..124; 0 blank lines). | || [M.6] INVAR 1   ||
 || |                 2. Strictly <PASSIVE> <stone> W^X ASCII: zero `#!` shebangs, zero Python, zero CR, zero heap.      | || [M.6] INVAR 2   ||
-|| |                 3. Byte-exact ROOM 2.1 <-> sibling .toml [schema] parity via omni_data_identities_equal.           | || [M.6] INVAR 3   ||
+|| |                 3. Byte-exact ROOM 2.1 <-> sibling .toml parity & coded DAR [E-OMNI-0401..0404].                   | || [M.6] INVAR 3   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||
 ||   : @scripture_kjv <Book Chapter:Verse>                                                                              : || [Z:-1] KJV (0)  ||

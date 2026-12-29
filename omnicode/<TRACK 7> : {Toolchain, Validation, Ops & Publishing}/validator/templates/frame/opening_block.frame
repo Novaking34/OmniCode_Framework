@@ -34,7 +34,7 @@
 || +---[ O.2: [STD] <AIRLOCK> W^X Passivity & Zero-Dependency Firewall | Z=0 FIREWALL ]---------------------------------+ || [STD] O.2 WALL  ||
 || | DOC: WHAT - Locks clean-room Rust core/std, freestanding C99..C23 headers & zero external crates at intake t=0.    | || [O.2] DOC_WHAT  ||
 || | DOC: WHY  - Supply-chain and execution hazards must stop at the airlock rather than hiding deep in Block 3.        | || [O.2] DOC_WHY   ||
-|| | DOC: HOW  - Enforced via `&! < python_allowed := false >`, `auditors/frame.rs`, and `@intake_posture` pins.        | || [O.2] DOC_HOW   ||
+|| | DOC: HOW  - Enforced via `&! < python_allowed := false >`, `auditors/frame` & DAR `[E-OMNI-0501..0502]`.           | || [O.2] DOC_HOW   ||
 || | ---[ O.2.1: Zero-Dependency & Passive W^X Airlock ]--------------------------------------------------------------- | || [O.2.1] AIRLOCK ||
 || | - - [ Group O.2.1.a: Builtin vs External Dependency Walls ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 || | - <AIRLOCK> Tier 1 Builtins: Rust core/std | Freestanding C99..23 headers ( zero external deps; <PASSIVE> wall ).  | || [O.2] TIER_1    ||

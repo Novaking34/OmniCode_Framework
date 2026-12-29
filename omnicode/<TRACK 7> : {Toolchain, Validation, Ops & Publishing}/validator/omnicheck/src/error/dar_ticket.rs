@@ -122,9 +122,11 @@
 // || | - - [ Group O.2.1.a: Std Display & Sealed Rung-1A Bindings ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use std::fmt;                                                                                                        // | || [O.2] USE_FMT   ||
 use super::codes::{                                                                                                  // | || [O.2] USE_C1    ||
-    CODES_BATON_BIT, CODES_SEALED, DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk,                                 // | || [O.2] USE_C2    ||
-    codes_proof_sheet, codes_static_proof, is_valid_tryte5_trunk,                                                    // | || [O.2] USE_C3    ||
+    CODES_BATON_BIT, CODES_SEALED, OmniDiagCode, Tryte5Trunk, codes_proof_sheet,                                     // | || [O.2] USE_C2    ||
+    codes_static_proof, is_valid_tryte5_trunk,                                                                       // | || [O.2] USE_C3    ||
 };                                                                                                                 // ==| || [O.2] USE_CE    ||
+#[cfg(test)]                                                                                                         // | || [O.2] USE_CT1   ||
+use super::codes::DiagDomain;                                                                                        // | || [O.2] USE_CT2   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Block-Range, Z-Relief & Baton Pins | Z=0 PINS ]----------------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, 5-Block bounds (`1..=5`), Z-relief bounds (`-1..=+1`) & Rung-1B baton bit (`0x02`).    | || [O.3] DOC_WHAT  ||
@@ -134,34 +136,65 @@ use super::codes::{                                                             
 // || | - - [ Group O.3.1.a: Rev 5, Block 1..=5, Z -1..=+1 & Baton 0x02 ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for `error::dar_ticket` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and stamped onto every
+ *   [`DarTicketFlightCard::rev`] before Block 5 `C.4` [`can_commit_dar_card`] allows commit.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: stamped rev mismatch or self-audit trip.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const DAR_TICKET_REV: u32 = 5;                                                                                 // ==| || [PIN] REV=5     ||
 /**
  * Inclusive lower bound of OmniCode's 5-Block lifecycle index (`1` = Metadata Block).
  *
- * Block index `0` triggers `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * # Value & Invariants
+ * - Fixed at `1` (`u8`); `0` is an unlocalized/invalid block index rejected by
+ *   `is_valid_block_index` and `eval_dar_ticket_status`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: block index `0` rejected.
  */                                                                                                                  // | || [O.3] DOC_BMIN  ||
 pub const BLOCK_INDEX_MIN: u8 = 1;                                                                                   // | || [PIN] BLK_MIN   ||
 /**
  * Inclusive upper bound of OmniCode's 5-Block lifecycle index (`5` = Closing Block).
  *
- * Block indices `> 5` trigger `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * # Value & Invariants
+ * - Fixed at `5` (`u8`); strictly pairs with [`BLOCK_INDEX_MIN`] (`1..=5`) in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: block index `> 5` rejected.
  */                                                                                                                  // | || [O.3] DOC_BMAX  ||
 pub const BLOCK_INDEX_MAX: u8 = 5;                                                                                   // | || [PIN] BLK_MAX   ||
 /**
  * Inclusive minimum Option A Z-relief depth (`-1` = recessed sanctuary).
  *
- * Values `< -1` trigger `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * # Value & Invariants
+ * - Fixed at `-1` (`i8`); checked statically against [`Z_ZONE_MAX`] (`-1..=+1`) in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Z-relief `< -1` rejected.
  */                                                                                                                  // | || [O.3] DOC_ZMIN  ||
 pub const Z_ZONE_MIN: i8 = -1;                                                                                       // | || [PIN] Z_MIN     ||
 /**
  * Inclusive maximum Option A Z-relief depth (`+1` = outer vault hull).
  *
- * Values `> +1` trigger `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * # Value & Invariants
+ * - Fixed at `+1` (`i8`); strictly bounds balanced-ternary Z-relief (`-1`, `0`, `+1`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Z-relief `> +1` rejected.
  */                                                                                                                  // | || [O.3] DOC_ZMAX  ||
 pub const Z_ZONE_MAX: i8 = 1;                                                                                        // | || [PIN] Z_MAX     ||
 /**
  * Earned child baton bit assigned to `error::dar_ticket` inside `src/error/mod.rs` (`0x02`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x02` (`u32`), strictly disjoint from [`CODES_BATON_BIT`] (`0x01`) and
+ *   `LOG_MSG_BATON_BIT` (`0x04`); stamped only when [`dar_ticket_proof_sheet`] clears `>= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: baton bit collision or audit trip.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const DAR_TICKET_BATON_BIT: u32 = 0x02;                                                                          // | || [PIN] BATON=02  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -177,27 +210,62 @@ pub const DAR_TICKET_BATON_BIT: u32 = 0x02;                                     
  * Combines 5-Block index (`1..=5`), chamber/room tag (`"M.7"`, `"O.6"`, `"B.1.1"`, `"C.4"`),
  * 1-based line/column coordinates, and Z-relief depth (`-1`, `0`, `+1`).
  *
+ * # Fields
+ * - `block`: Optional 5-Block index (`1..=5`).
+ * - `room`: Optional chamber/room label (e.g. `"M.7"`, `"O.6"`, `"C.4"`).
+ * - `line`: Optional 1-based source line number.
+ * - `col`: Optional 1-based source column number.
+ * - `z_zone`: Optional Option A Z-relief depth (`-1`, `0`, `+1`).
+ *
+ * # Invariants
+ * - `block`, when `Some(b)`, must satisfy `BLOCK_INDEX_MIN <= b <= BLOCK_INDEX_MAX` (`1..=5`).
+ * - `z_zone`, when `Some(z)`, must satisfy `Z_ZONE_MIN <= z <= Z_ZONE_MAX` (`-1..=+1`).
+ *
  * # Diagnostic & DAR Codes
- * - Invalid `block` (`0` or `> 5`): `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
- * - Invalid `z_zone` (`< -1` or `> +1`): `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid `block` (`0` or `> 5`).
+ * - `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid `z_zone` (`< -1` or `> 1`).
  */                                                                                                                  // | || [O.4] DOC_CRD   ||
 #[derive(Debug, Clone, PartialEq, Eq, Default)]                                                                      // | || [O.4] CRD_DRV   ||
 pub struct DiagCoord {                                                                                               // | || [O.4] CRD_DEF   ||
-    /** OmniCode 5-Block index (`Some(1..=5)` when localized to a specific block). */                                // | || [O.4] CRD_F1    ||
+    /**
+     * OmniCode 5-Block index (`Some(1..=5)` when localized to a specific block).
+     */                                                                                                              // | || [O.4] CRD_F1    ||
     pub block: Option<u8>,                                                                                           // | || [O.4] CRD_BLK   ||
-    /** Optional chamber or room tag (e.g. `"M.7"`, `"O.6"`, `"B.1.1"`, `"A.5"`, `"C.4"`). */                        // | || [O.4] CRD_F2    ||
+    /**
+     * Optional chamber or room tag (e.g. `"M.7"`, `"O.6"`, `"B.1.1"`, `"A.5"`, `"C.4"`).
+     */                                                                                                              // | || [O.4] CRD_F2    ||
     pub room: Option<String>,                                                                                        // | || [O.4] CRD_RM    ||
-    /** Optional 1-based source line number. */                                                                      // | || [O.4] CRD_F3    ||
+    /**
+     * Optional 1-based source line number within the audited file.
+     */                                                                                                              // | || [O.4] CRD_F3    ||
     pub line: Option<usize>,                                                                                         // | || [O.4] CRD_LN    ||
-    /** Optional 1-based source column number. */                                                                    // | || [O.4] CRD_F4    ||
+    /**
+     * Optional 1-based source column number within the audited line.
+     */                                                                                                              // | || [O.4] CRD_F4    ||
     pub col: Option<usize>,                                                                                          // | || [O.4] CRD_COL   ||
-    /** Optional Z-relief depth (`+1` outer hull, `0` active floor, `-1` recessed sanctuary). */                     // | || [O.4] CRD_F5    ||
+    /**
+     * Optional Z-relief depth (`+1` outer hull, `0` active floor, `-1` recessed sanctuary).
+     */                                                                                                              // | || [O.4] CRD_F5    ||
     pub z_zone: Option<i8>,                                                                                          // | || [O.4] CRD_Z     ||
 }                                                                                                                    // | || [O.4] CRD_END   ||
 /**
  * Three-tier DAR repairability safety classification aligned with `omnicheck fmt`.
  *
- * Ordered strictly from least invasive (`Tier1Mechanical`) to immutable (`Tier3CovenantLocked`).
+ * # Variants
+ * - `Tier1Mechanical (1)`: Safe mechanical formatting eligible for `omnicheck fmt --write`.
+ * - `Tier2Semantic (2)`: Structural or semantic code issue requiring deliberate edit.
+ * - `Tier3CovenantLocked (3)`: Covenant-locked witness (`@scripture_*`, ALGO-02 seal) or ASCII.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(u8)]` single-byte POD (`1` byte, alignment `1`); strictly `Copy` and `ALLOC_ZERO_HEAP`.
+ *
+ * # Invariants
+ * - Strictly ordered `Tier1Mechanical < Tier2Semantic < Tier3CovenantLocked`.
+ * - Only `Tier1Mechanical` returns `true` from `is_auto_writable()`; Tiers 2 and 3 never mutate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0203 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: missing repair hint for any tier.
+ * - `[E-CORE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit detects auto-write drift.
  */                                                                                                                  // | || [O.4] DOC_TR    ||
 #[repr(u8)]                                                                                                          // | || [O.4] TR_REPR   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]                                                  // | || [O.4] TR_DRV    ||
@@ -224,67 +292,150 @@ pub enum DarRepairTier {                                                        
 /**
  * Actionable DAR `<Detect, Assess, Recover>` ticket attached to a structured diagnostic.
  *
+ * # Fields
+ * - `code`: Hierarchical [`OmniDiagCode`] carrying severity, domain, subcode, and Tryte5 trunk.
+ * - `coord`: Pinpointed [`DiagCoord`] inside the audited 5-Block file.
+ * - `tier`: Repair safety tier ([`DarRepairTier`]) gating mechanical vs manual vs locked recovery.
+ * - `action_hint`: Non-empty plain-ASCII recovery guidance for humans or CPI-SI agents.
+ * - `verify_cmd`: Optional exact CLI command verifying recovery after repair.
+ *
+ * # Invariants
+ * - `code.is_valid()` must hold (`Tryte5 243..=255`, `subcode 1..=9999`).
+ * - `coord.block` (if `Some`) is `1..=5`, `coord.z_zone` (if `Some`) is `-1..=+1`, and
+ *   `action_hint.trim()` is non-empty before [`commit_dar_ticket`] admits the ticket.
+ *
  * # Diagnostic & DAR Codes
- * Validated by [`eval_dar_ticket_status`] and gated in Block 5 `C.4` [`commit_dar_ticket`]:
- * rejects bad `code` (`E-CORE-0101`/`0102`), bad `block` (`E-CORE-0201`), bad `z_zone`
- * (`E-CORE-0202`), and empty `action_hint` (`E-CORE-0203`).
+ * - `[E-CORE-0101 | Tryte5 255/0xFF NullSentinel | NULL:HALT]` / `[E-CORE-0102 | Tryte5 249]`
+ * - `[E-CORE-0201 | Tryte5 249]`, `[E-CORE-0202 | Tryte5 249]`, `[E-CORE-0203 | Tryte5 244]`
  */                                                                                                                  // | || [O.4] DOC_TKT   ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] TKT_DRV   ||
 pub struct DarRepairTicket {                                                                                         // | || [O.4] TKT_DEF   ||
-    /** Hierarchical diagnostic code and Track 0 Tryte5 sentinel trunk. */                                           // | || [O.4] TKT_F1    ||
+    /**
+     * Hierarchical diagnostic code and Track 0 Tryte5 sentinel trunk.
+     */                                                                                                              // | || [O.4] TKT_F1    ||
     pub code: OmniDiagCode,                                                                                          // | || [O.4] TKT_CD    ||
-    /** Pinpointed 5-Block structural coordinate inside the audited file. */                                         // | || [O.4] TKT_F2    ||
+    /**
+     * Pinpointed 5-Block structural coordinate inside the audited file.
+     */                                                                                                              // | || [O.4] TKT_F2    ||
     pub coord: DiagCoord,                                                                                            // | || [O.4] TKT_CR    ||
-    /** Safety tier governing mechanical vs semantic vs covenant-locked recovery. */                                 // | || [O.4] TKT_F3    ||
+    /**
+     * Safety tier governing mechanical vs semantic vs covenant-locked recovery.
+     */                                                                                                              // | || [O.4] TKT_F3    ||
     pub tier: DarRepairTier,                                                                                         // | || [O.4] TKT_TR    ||
-    /** Concise plain-ASCII recovery guidance for humans or CPI-SI agents (must be non-empty). */                    // | || [O.4] TKT_F4    ||
+    /**
+     * Concise plain-ASCII recovery guidance for humans or CPI-SI agents (must be non-empty).
+     */                                                                                                              // | || [O.4] TKT_F4    ||
     pub action_hint: String,                                                                                         // | || [O.4] TKT_HNT   ||
-    /** Optional exact CLI verification command to confirm recovery after repair. */                                 // | || [O.4] TKT_F5    ||
+    /**
+     * Optional exact CLI verification command to confirm recovery after repair.
+     */                                                                                                              // | || [O.4] TKT_F5    ||
     pub verify_cmd: Option<String>,                                                                                  // | || [O.4] TKT_CMD   ||
 }                                                                                                                    // | || [O.4] TKT_END   ||
 // || | - - [ Group O.4.1.b: DarTicketStatus & 20B `DarTicketFlightCard` POD ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.b   ||
 /**
  * Quad-state T4 outcome governing `error::dar_ticket` validation and Flight Card synthesis.
+ *
+ * # Variants
+ * - `Proceed (+1)`: Code, coordinate bounds, and non-empty hint all verified.
+ * - `Await (0)`: Optional ticket absent (`None`), holding cleanly in compatible mode.
+ * - `Rollback (-1)`: Recoverable bad block, Z-zone, subcode, or empty hint fault.
+ * - `Halt (-2)`: Fail-closed invalid Tryte5 `< 243` or self-audit tripwire.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Strictly monotone: `Proceed > Await > Rollback > Halt`; only `>= 0` earns `0x02` baton.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0201 | Tryte5 249]`, `[E-CORE-0202 | Tryte5 249]`, `[E-CORE-0203 | Tryte5 244]`
+ * - `[E-CORE-0101 | Tryte5 255/0xFF NullSentinel]`, `[E-CORE-0204 | Tryte5 243/0xF3 Halt]`
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum DarTicketStatus {                                                                                           // | || [O.4] ST_DEF    ||
-    /** Nominal `+1:PROCEED`: code, coordinate bounds, and non-empty hint all verified. */                           // | || [O.4] ST_D1     ||
+    /**
+     * Nominal `+1:PROCEED`: code, coordinate bounds, and non-empty hint all verified.
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Balanced `0:AWAIT`: no DAR ticket attached (compatible uncoded finding). */                                  // | || [O.4] ST_D2     ||
+    /**
+     * Balanced `0:AWAIT`: no DAR ticket attached (compatible uncoded finding).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Recoverable `-1:ROLLBACK`: bad block (`0201`), Z-zone (`0202`), or empty hint (`0203`). */                   // | || [O.4] ST_D3     ||
+    /**
+     * Recoverable `-1:ROLLBACK`: bad block (`0201`), Z-zone (`0202`), or empty hint (`0203`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Fail-closed `NULL:HALT` (`-2`): invalid Tryte5 `< 243` (`0101`) or self-audit (`0204`). */                   // | || [O.4] ST_D4     ||
+    /**
+     * Fail-closed `NULL:HALT` (`-2`): invalid Tryte5 `< 243` (`0101`) or self-audit (`0204`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Flight Card POD emitted by Block 5 `C.1`.
+ *
+ * # Fields
+ * - `rev`, `baton_mask`, `dar_code`: Revision (`5`), Rung-1B baton (`0x02`/`0`), and fault ID.
+ * - `block_num`, `tier_id`, `tryte5_trunk`, `z_zone`: Localized block, tier, Tryte5 & Z depth.
+ * - `macro_cpi`, `micro_si`, `auto_writable`, `reserved`: Dual-rail clarity, write flag & pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero implicit padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask == DAR_TICKET_BATON_BIT` iff `macro_cpi > 0 && micro_si >= 0 && reserved == 0`.
+ * - `tryte5_trunk` always holds an in-band Track 0 sentinel byte (`243..=255`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0101 | Tryte5 255]`, `[E-CORE-0102 | Tryte5 249]` (upstream `codes` faults)
+ * - `[E-CORE-0201..0204 | Tryte5 249/244/243]` (gated in Block 5 `C.4` [`can_commit_dar_card`])
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct DarTicketFlightCard {                                                                                     // | || [O.4] FC_DEF    ||
-    /** Interface revision stamped by preflight (`DAR_TICKET_REV == 5`). */                                          // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision stamped by preflight (`DAR_TICKET_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned child baton bit (`0x02` when `>= 0:AWAIT`, `0x00` on fault). */                                       // | || [O.4] FC_F2     ||
+    /**
+     * Earned child baton bit (`0x02` when `>= 0:AWAIT`, `0x00` on fault).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Numeric DAR fault indicator (`0` clean, `201..=204` or `101`/`102`). */                                      // | || [O.4] FC_F3     ||
+    /**
+     * Numeric DAR fault indicator (`0` clean, `201..=204` or `101`/`102`).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub dar_code: u32,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Localized block number (`1..=5`, or `0` when unlocalized / faulted). */                                      // | || [O.4] FC_F4     ||
+    /**
+     * Localized block number (`1..=5`, or `0` when unlocalized / faulted).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub block_num: u8,                                                                                               // | || [POD] BLOCK     ||
-    /** Repair safety tier discriminant (`1`..=`3`, or `0` on `None`). */                                            // | || [O.4] FC_F5     ||
+    /**
+     * Repair safety tier discriminant (`1..=3`, or `0` on `None`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub tier_id: u8,                                                                                                 // | || [POD] TIER      ||
-    /** Guaranteed in-band Track 0 Tryte5 sentinel octet (`243..=255`). */                                           // | || [O.4] FC_F6     ||
+    /**
+     * Guaranteed in-band Track 0 Tryte5 sentinel octet (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** Localized Z-relief depth (`-1`, `0`, or `+1`). */                                                            // | || [O.4] FC_F7     ||
+    /**
+     * Localized Z-relief depth (`-1`, `0`, or `+1`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub z_zone: i8,                                                                                                  // | || [POD] Z_ZONE    ||
-    /** Macro `CPI-` ground clarity (`+1` self-audit clear, `-2` tripwire). */                                       // | || [O.4] FC_F8     ||
+    /**
+     * Macro `CPI-` ground clarity (`+1` self-audit clear, `-2` tripwire).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro `-SI` ticket validation verdict (`+1`, `0`, `-1`, `-2`). */                                            // | || [O.4] FC_F9     ||
+    /**
+     * Micro `-SI` ticket validation verdict (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Mechanical auto-write flag (`1` strictly on clean `Tier1Mechanical`, else `0`). */                           // | || [O.4] FC_F10    ||
+    /**
+     * Mechanical auto-write flag (`1` strictly on clean `Tier1Mechanical`, else `0`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub auto_writable: u8,                                                                                           // | || [POD] AUTO_WR   ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`). */                                    // | || [O.4] FC_F11    ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
@@ -293,71 +444,76 @@ pub struct DarTicketFlightCard {                                                
  * Interlocks downward on Rung-1A [`codes_proof_sheet`] so any bad diagnostic code short-circuits
  * fail-fast (`earned_baton == 0`) with its upstream subcode (`101`/`102`/`103`), while local
  * coordinate or hint faults stamp `201..=204`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: Baton word, `A.1..A.4` mask & fault ID.
+ * - `sec1_verify..sec4_emerge`: Four section T4 verdicts (`+1`, `0`, `-1`, `-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: Soundness/validity meet & zero tail pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero implicit padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == DAR_TICKET_BATON_BIT` iff `validity > 0 && t4_verdict >= 0 && reserved == 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0101..0103 | Tryte5 255/249/243]` (propagated from Rung 1A [`codes_proof_sheet`])
+ * - `[E-CORE-0201..0204 | Tryte5 249/244/243]` (local coordinate, hint, or self-audit faults)
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct DarTicketProofSheet {                                                                                     // | || [O.4] PS_DEF    ||
-    /** Earned Rung-1B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-1B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across `A.1..A.4` (`0x000F` when all 4 sections hold). */                                 // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across `A.1..A.4` (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`101`/`102`/`103` or `201..=204`). */                                     // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`101`/`102`/`103` or `201..=204`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 (`A.1` static seals and calipers) T4 verdict (`+1` or `-2`). */                                    // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 (`A.1` static seals and calipers) T4 verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 (`A.2` self-audit coord gate) T4 verdict (`+1` or `-2`). */                                        // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 (`A.2` self-audit coord gate) T4 verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 (`A.3` ticket and lower-baton check) T4 verdict (`+1`, `0`, `-1`, `-2`). */                        // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 (`A.3` ticket and lower-baton check) T4 verdict (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 (`A.4` emergent readiness invariant) T4 verdict (`+1`, `0`, `-1`, `-2`). */                        // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 (`A.4` emergent readiness invariant) T4 verdict (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || | ---[ O.4.2: Canonical Rung-1B DAR Ticket Diagnostic Code Presets ([STD]) ]------------------------------------- | || [O.4.2] PRESETS ||
-// || | - - [ Group O.4.2.a: Coordinate & Ticket Validation Code Constants ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.2.a   ||
-/**
- * `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Block index outside `1..=5`.
- */                                                                                                                  // | || [O.4] DOC_D201  ||
-pub const DIAG_DAR_BAD_BLOCK: OmniDiagCode = OmniDiagCode::with_trunk(                                               // | || [O.4] D201_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D201_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D201_3    ||
-    201,                                                                                                             // | || [O.4] D201_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D201_5    ||
-);                                                                                                                   // | || [O.4] D201_E    ||
-/**
- * `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Z-relief zone outside `-1..=+1`.
- */                                                                                                                  // | || [O.4] DOC_D202  ||
-pub const DIAG_DAR_BAD_ZZONE: OmniDiagCode = OmniDiagCode::with_trunk(                                               // | || [O.4] D202_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D202_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D202_3    ||
-    202,                                                                                                             // | || [O.4] D202_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D202_5    ||
-);                                                                                                                   // | || [O.4] D202_E    ||
-/**
- * `[E-CORE-0203 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty `action_hint` in DAR ticket.
- */                                                                                                                  // | || [O.4] DOC_D203  ||
-pub const DIAG_DAR_EMPTY_HINT: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] D203_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D203_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D203_3    ||
-    203,                                                                                                             // | || [O.4] D203_4    ||
-    Tryte5Trunk::Rollback,                                                                                           // | || [O.4] D203_5    ||
-);                                                                                                                   // | || [O.4] D203_E    ||
-/**
- * `[E-CORE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `error::dar_ticket` self-audit tripwire.
- */                                                                                                                  // | || [O.4] DOC_D204  ||
-pub const DIAG_DAR_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] D204_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D204_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D204_3    ||
-    204,                                                                                                             // | || [O.4] D204_4    ||
-    Tryte5Trunk::Halt,                                                                                               // | || [O.4] D204_5    ||
-);                                                                                                                   // | || [O.4] D204_E    ||
+// || | - - [ Group O.4.2.a: Coordinate & Ticket Validation Code Re-Exports ] - - - - - - - - - - - - - - - - - - - - - | || [GRP] O.4.2.a   ||
+pub use super::codes::{                                                                                              // | || [O.4] D200_U0   ||
+    DIAG_DAR_BAD_BLOCK, DIAG_DAR_BAD_ZZONE, DIAG_DAR_EMPTY_HINT, DIAG_DAR_SELF_AUDIT,                                // | || [O.4] D200_U1   ||
+};                                                                                                                 // ==| || [O.4] D200_UE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Marks exact file location and safe repair tier so nobody breaks a sealed witness.      : || [O.5] HUMAN     ||
@@ -391,8 +547,17 @@ pub const DIAG_DAR_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(         
 /**
  * Returns `true` when `block` falls inside OmniCode's canonical 5-Block range (`1..=5`).
  *
- * # Diagnostic & DAR Code
- * Out-of-range values (`0` or `> 5`) map to `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds]`.
+ * # Arguments
+ * - `block`: Candidate 1-based block index (`0..=255`).
+ *
+ * # Returns
+ * - `true` iff `1 <= block <= 5`; `false` for `0` or `> 5`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Out-of-range values (`0` or `> 5`) map to `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds]`.
  */                                                                                                                  // | || [B.1] DOC_VBLK  ||
 #[must_use]                                                                                                          // | || [B.1] MU_VBLK   ||
 pub const fn is_valid_block_index(block: u8) -> bool {                                                               // | || [B.1] FN_VBLK   ||
@@ -401,8 +566,17 @@ pub const fn is_valid_block_index(block: u8) -> bool {                          
 /**
  * Returns `true` when `z_zone` lies inside Option A's 3-plane Z-relief range (`-1..=+1`).
  *
- * # Diagnostic & DAR Code
- * Out-of-range values (`< -1` or `> +1`) map to `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds]`.
+ * # Arguments
+ * - `z_zone`: Candidate signed Z-relief plane (`-128..=127`).
+ *
+ * # Returns
+ * - `true` iff `-1 <= z_zone <= +1`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Out-of-range values (`< -1` or `> +1`) map to `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds]`.
  */                                                                                                                  // | || [B.1] DOC_VZ    ||
 #[must_use]                                                                                                          // | || [B.1] MU_VZ     ||
 pub const fn is_valid_z_zone(z_zone: i8) -> bool {                                                                   // | || [B.1] FN_VZ     ||
@@ -411,6 +585,18 @@ pub const fn is_valid_z_zone(z_zone: i8) -> bool {                              
 impl DiagCoord {                                                                                                     // | || [B.1] IMPL_CRD  ||
     /**
      * Constructs a minimal coordinate pinned strictly to a 1-based line number.
+     *
+     * # Arguments
+     * - `line`: 1-based source line number inside the audited file.
+     *
+     * # Returns
+     * - [`DiagCoord`] with `line: Some(line)` and all other optional slots set to `None`.
+     *
+     * # Panics & Invariants
+     * - Never panics; `O(1)`, `ALLOC_ZERO_HEAP`, always satisfies [`Self::is_sound`].
+     *
+     * # Diagnostic & DAR Codes
+     * - Clean global-line coordinate; avoids `[E-CORE-0201]` and `[E-CORE-0202]`.
      */                                                                                                              // | || [B.1] DOC_ATL   ||
     #[must_use]                                                                                                      // | || [B.1] MU_ATL    ||
     pub fn at_line(line: usize) -> Self {                                                                            // | || [B.1] FN_ATL    ||
@@ -421,6 +607,22 @@ impl DiagCoord {                                                                
     }                                                                                                                // | || [B.1] FN_ATLE   ||
     /**
      * Constructs a localized coordinate anchored to `(block, room, line, z_zone)`.
+     *
+     * # Arguments
+     * - `block`: 1-based block index (`1..=5` for soundness).
+     * - `room`: Chamber/room tag such as `"M.7"`, `"O.6"`, or `"B.1.1"` (`impl Into<String>`).
+     * - `line`: Optional 1-based source line number.
+     * - `z_zone`: Optional Option A Z-relief depth (`-1`, `0`, or `+1`).
+     *
+     * # Returns
+     * - Newly constructed [`DiagCoord`] with `col: None`.
+     *
+     * # Panics & Invariants
+     * - Never panics; total builder (`block`/`z_zone` validated downstream by [`Self::is_sound`]).
+     *
+     * # Diagnostic & DAR Codes
+     * - Invalid `block` triggers `[E-CORE-0201 | 249]`; invalid `z_zone` triggers
+     *   `[E-CORE-0202 | 249]`.
      */                                                                                                              // | || [B.1] DOC_IBR   ||
     #[must_use]                                                                                                      // | || [B.1] MU_IBR    ||
     pub fn in_block_room(                                                                                            // | || [B.1] FN_IBR1   ||
@@ -440,8 +642,17 @@ impl DiagCoord {                                                                
     /**
      * Returns `true` when any populated `block` (`1..=5`) and `z_zone` (`-1..=+1`) are in range.
      *
+     * # Arguments
+     * - `&self`: Reference to [`DiagCoord`] to verify.
+     *
+     * # Returns
+     * - `true` iff `block` is `None` or in `1..=5`, AND `z_zone` is `None` or in `-1..=+1`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+     *
      * # Diagnostic & DAR Codes
-     * Returns `false` on `[E-CORE-0201 | Tryte5 249]` (bad block) or `[E-CORE-0202 | Tryte5 249]`.
+     * - Returns `false` on `[E-CORE-0201 | 249]` (bad block) or `[E-CORE-0202 | 249]` (bad Z).
      */                                                                                                              // | || [B.1] DOC_SND   ||
     #[must_use]                                                                                                      // | || [B.1] MU_SND    ||
     pub const fn is_sound(&self) -> bool {                                                                           // | || [B.1] FN_SND    ||
@@ -460,6 +671,19 @@ impl DiagCoord {                                                                
      *
      * Silently returns `None` when `block` is out of `1..=5` (`E-CORE-0201`) so invalid block
      * numbers never leak into formatted ASCII or JSON logs.
+     *
+     * # Arguments
+     * - `&self`: Reference to [`DiagCoord`] to render.
+     *
+     * # Returns
+     * - `Some(String)` containing `"[B<n>:<room>]"`, `"[B<n>]"`, or `"[<room>]"`; `None` when
+     *   unlocalized or when `block` falls outside `1..=5`.
+     *
+     * # Panics & Invariants
+     * - Never panics; filters out-of-range block indices fail-closed before formatting.
+     *
+     * # Diagnostic & DAR Codes
+     * - Drops invalid block numbers (`[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds]`).
      */                                                                                                              // | || [B.1] DOC_FBR   ||
     #[must_use]                                                                                                      // | || [B.1] MU_FBR    ||
     pub fn format_block_room(&self) -> Option<String> {                                                              // | || [B.1] FN_FBR    ||
@@ -481,6 +705,18 @@ impl DiagCoord {                                                                
 impl DarRepairTier {                                                                                                 // | || [B.2] IMPL_TR   ||
     /**
      * Returns the canonical ASCII tier label (`"Tier1:Mechanical"`, etc.).
+     *
+     * # Arguments
+     * - `self`: [`DarRepairTier`] safety tier variant.
+     *
+     * # Returns
+     * - Static ASCII label: `"Tier1:Mechanical"`, `"Tier2:Semantic"`, or `"Tier3:CovenantLocked"`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+     *
+     * # Diagnostic & DAR Codes
+     * - Emitted by Rung-1C `StructuredLogRecord::format_json` and `format_ascii_with_hint`.
      */                                                                                                              // | || [B.2] DOC_STR   ||
     #[must_use]                                                                                                      // | || [B.2] MU_STR    ||
     pub const fn as_str(self) -> &'static str {                                                                      // | || [B.2] FN_STR    ||
@@ -494,6 +730,18 @@ impl DarRepairTier {                                                            
      * Returns `true` strictly for `Tier1Mechanical` (safe for `omnicheck fmt --write`).
      *
      * Always returns `false` for `Tier2Semantic` and `Tier3CovenantLocked`.
+     *
+     * # Arguments
+     * - `self`: [`DarRepairTier`] safety tier variant.
+     *
+     * # Returns
+     * - `true` iff `self == DarRepairTier::Tier1Mechanical`; `false` otherwise.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn`, `O(1)`, protects covenant witnesses from auto-mutation.
+     *
+     * # Diagnostic & DAR Codes
+     * - Audited inside [`dar_ticket_self_audit`] (`[E-CORE-0204 | Tryte5 243/0xF3 Halt]`).
      */                                                                                                              // | || [B.2] DOC_AW    ||
     #[must_use]                                                                                                      // | || [B.2] MU_AW     ||
     pub const fn allows_auto_write(self) -> bool {                                                                   // | || [B.2] FN_AW     ||
@@ -501,6 +749,18 @@ impl DarRepairTier {                                                            
     }                                                                                                                // | || [B.2] FN_AWE    ||
     /**
      * Returns the default Track 0 [`Tryte5Trunk`] syndrome associated with this repair tier.
+     *
+     * # Arguments
+     * - `self`: [`DarRepairTier`] safety tier variant.
+     *
+     * # Returns
+     * - `TrapBounds` (`Tier1`), `Rollback` (`Tier2`), or `TrapParityCrc` (`Tier3`).
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn`, `O(1)`, always returns a recoverable `Tryte5Trunk`.
+     *
+     * # Diagnostic & DAR Codes
+     * - Aligns Tier 1..3 defaults with `[E-CORE-0201..0204 | Tryte5 243..=251]`.
      */                                                                                                              // | || [B.2] DOC_DTR   ||
     #[must_use]                                                                                                      // | || [B.2] MU_DTR    ||
     pub const fn default_trunk(self) -> Tryte5Trunk {                                                                // | || [B.2] FN_DTR    ||
@@ -514,6 +774,22 @@ impl DarRepairTier {                                                            
 impl fmt::Display for DarRepairTier {                                                                                // | || [B.2] IMPL_DSP  ||
     /**
      * Formats the tier label via [`DarRepairTier::as_str`].
+     *
+     * # Arguments
+     * - `&self`: Reference to [`DarRepairTier`].
+     * - `f`: Mutable [`fmt::Formatter`] sink receiving the static tier string.
+     *
+     * # Returns
+     * - `Ok(())` on successful write; `Err(fmt::Error)` if the formatter rejects output.
+     *
+     * # Errors
+     * - Propagates `fmt::Error` from `f.write_str`.
+     *
+     * # Panics & Invariants
+     * - Never panics; `ALLOC_ZERO_HEAP`, delegates to [`DarRepairTier::as_str`].
+     *
+     * # Diagnostic & DAR Codes
+     * - Used by [`commit_dar_ticket`] summaries (`[E-CORE-0201..0204]`).
      */                                                                                                              // | || [B.2] DOC_DSP   ||
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {                                                       // | || [B.2] FN_DSP    ||
         f.write_str(self.as_str())                                                                                   // | || [B.2] DSP_RET   ||
@@ -522,6 +798,23 @@ impl fmt::Display for DarRepairTier {                                           
 impl DarRepairTicket {                                                                                               // | || [B.2] IMPL_TKT  ||
     /**
      * Constructs a new [`DarRepairTicket`] with explicit tier, hint, and optional verify command.
+     *
+     * # Arguments
+     * - `code`: Structured 6-byte [`OmniDiagCode`].
+     * - `coord`: Pinpointed 5-Block [`DiagCoord`].
+     * - `tier`: Repairability safety tier ([`DarRepairTier`]).
+     * - `action_hint`: Non-empty plain-ASCII recovery guidance (`impl Into<String>`).
+     * - `verify_cmd`: Optional CLI command confirming recovery after editing.
+     *
+     * # Returns
+     * - Newly constructed [`DarRepairTicket`].
+     *
+     * # Panics & Invariants
+     * - Never panics; total builder (bounds/hint validated by [`eval_dar_ticket_status`]).
+     *
+     * # Diagnostic & DAR Codes
+     * - Downstream validation maps faults to `[E-CORE-0101]`, `[E-CORE-0102]`, and
+     *   `[E-CORE-0201..0203]`.
      */                                                                                                              // | || [B.2] DOC_NEW   ||
     #[must_use]                                                                                                      // | || [B.2] MU_NEW    ||
     pub fn new(                                                                                                      // | || [B.2] FN_NEW1   ||
@@ -541,6 +834,20 @@ impl DarRepairTicket {                                                          
     }                                                                                                                // | || [B.2] FN_NEWE   ||
     /**
      * Convenience builder for a `Tier1Mechanical` ticket eligible for `omnicheck fmt --write`.
+     *
+     * # Arguments
+     * - `code`: Structured [`OmniDiagCode`].
+     * - `coord`: Pinpointed [`DiagCoord`].
+     * - `action_hint`: Plain-ASCII mechanical repair instruction (`impl Into<String>`).
+     *
+     * # Returns
+     * - [`DarRepairTicket`] pinned to `DarRepairTier::Tier1Mechanical` with `verify_cmd: None`.
+     *
+     * # Panics & Invariants
+     * - Never panics; delegates directly to [`Self::new`].
+     *
+     * # Diagnostic & DAR Codes
+     * - Validated against `[E-CORE-0101]` and `[E-CORE-0201..0203]`.
      */                                                                                                              // | || [B.2] DOC_MCH   ||
     #[must_use]                                                                                                      // | || [B.2] MU_MCH    ||
     pub fn mechanical(                                                                                               // | || [B.2] FN_MCH1   ||
@@ -552,6 +859,21 @@ impl DarRepairTicket {                                                          
     }                                                                                                                // | || [B.2] FN_MCHE   ||
     /**
      * Convenience builder for a `Tier2Semantic` ticket requiring human or CPI-SI code edits.
+     *
+     * # Arguments
+     * - `code`: Structured [`OmniDiagCode`].
+     * - `coord`: Pinpointed [`DiagCoord`].
+     * - `action_hint`: Plain-ASCII semantic repair guidance (`impl Into<String>`).
+     * - `verify_cmd`: Optional CLI verification command after repair.
+     *
+     * # Returns
+     * - [`DarRepairTicket`] pinned to `DarRepairTier::Tier2Semantic`.
+     *
+     * # Panics & Invariants
+     * - Never panics; delegates directly to [`Self::new`] (`allows_auto_write() == false`).
+     *
+     * # Diagnostic & DAR Codes
+     * - Validated against `[E-CORE-0101]` and `[E-CORE-0201..0203]`.
      */                                                                                                              // | || [B.2] DOC_SEM   ||
     #[must_use]                                                                                                      // | || [B.2] MU_SEM    ||
     pub fn semantic(                                                                                                 // | || [B.2] FN_SEM1   ||
@@ -564,6 +886,20 @@ impl DarRepairTicket {                                                          
     }                                                                                                                // | || [B.2] FN_SEME   ||
     /**
      * Convenience builder for a `Tier3CovenantLocked` ticket blocking automatic mutation.
+     *
+     * # Arguments
+     * - `code`: Structured [`OmniDiagCode`].
+     * - `coord`: Pinpointed [`DiagCoord`].
+     * - `action_hint`: Plain-ASCII manual verification/remint guidance (`impl Into<String>`).
+     *
+     * # Returns
+     * - [`DarRepairTicket`] pinned to `DarRepairTier::Tier3CovenantLocked` (`verify_cmd: None`).
+     *
+     * # Panics & Invariants
+     * - Never panics; delegates directly to [`Self::new`] (`allows_auto_write() == false`).
+     *
+     * # Diagnostic & DAR Codes
+     * - Protects Block 1 scripture-seal / ALGO-02 V2 seals; validated under `[E-CORE-0201..0203]`.
      */                                                                                                              // | || [B.2] DOC_COV   ||
     #[must_use]                                                                                                      // | || [B.2] MU_COV    ||
     pub fn covenant_locked(                                                                                          // | || [B.2] FN_COV1   ||
@@ -580,10 +916,25 @@ impl DarRepairTicket {                                                          
      * onto uniform `[B1:M.7]`, `[B2:O.6]`, `[B3:B.4]`, `[B4:A.6]`, and `[B5:C.4]` room
      * coordinates paired with [`DarRepairTier`] safety bounds and plain-ASCII recovery guidance.
      *
+     * # Arguments
+     * - `code`: Structured [`OmniDiagCode`] (`E-META-*` .. `E-CLOS-*`).
+     * - `block`: 1-based OmniCode block number (`1..=5`).
+     * - `room`: Chamber/room tag (`"M.1"`, `"O.6"`, `"B.4"`, `"A.6"`, `"C.4"`, etc.).
+     * - `line`: Optional 1-based source line coordinate.
+     * - `z_zone`: Optional Option A Z-relief depth (`-1`, `0`, or `+1`).
+     * - `tier`: [`DarRepairTier`] safety classification.
+     * - `action_hint`: Plain-ASCII recovery guidance (`impl Into<String>`).
+     *
+     * # Returns
+     * - Localized [`DarRepairTicket`] with `coord = DiagCoord::in_block_room(...)`.
+     *
+     * # Panics & Invariants
+     * - Never panics; total builder (`block`/`z_zone`/`action_hint` checked downstream).
+     *
      * # Diagnostic & DAR Codes
-     * - Invalid `block` (`0` or `> 5`): `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds]`
-     * - Invalid `z_zone` (`< -1` or `> +1`): `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds]`
-     * - Empty `action_hint`: `[E-CORE-0203 | Tryte5 244/0xF4 Rollback]`
+     * - Invalid `block` (`0` or `> 5`): `[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds]`.
+     * - Invalid `z_zone` (`< -1` or `> +1`): `[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds]`.
+     * - Empty `action_hint`: `[E-CORE-0203 | Tryte5 244/0xF4 Rollback]`.
      */                                                                                                              // | || [B.2] DOC_FRM   ||
     #[must_use]                                                                                                      // | || [B.2] MU_FRM    ||
     pub fn for_framework_room(                                                                                       // | || [B.2] FN_FRM1   ||
@@ -609,12 +960,21 @@ impl DarRepairTicket {                                                          
 /**
  * Evaluates an optional [`DarRepairTicket`] into its quad-state [`DarTicketStatus`].
  *
+ * # Arguments
+ * - `ticket`: Optional reference to a [`DarRepairTicket`] (`None` for unattached slot).
+ *
+ * # Returns
+ * - `DarTicketStatus::Await` (`None`), `DarTicketStatus::Halt` (Tryte5 `< 243`),
+ *   `DarTicketStatus::Rollback` (bad subcode, block, Z-zone, or blank hint), or `Proceed`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure non-allocating check (`O(L)` hint trim), inspects Tryte5 first.
+ *
  * # Diagnostic & DAR Codes
- * - `None` -> `DarTicketStatus::Await` (`0:AWAIT`)
- * - Invalid `code.tryte5_trunk < 243` -> `DarTicketStatus::Halt` (`E-CORE-0101`)
- * - Bad `code.subcode`, bad `block` (`E-CORE-0201`), bad `z_zone` (`E-CORE-0202`), or empty
- *   `action_hint` (`E-CORE-0203`) -> `DarTicketStatus::Rollback`
- * - All fields valid -> `DarTicketStatus::Proceed`
+ * - `None` -> `DarTicketStatus::Await` (`0:AWAIT`).
+ * - `code.tryte5_trunk < 243` -> `Halt` (`[E-CORE-0101 | Tryte5 255/0xFF NullSentinel]`).
+ * - Bad `subcode`, `block` (`[E-CORE-0201]`), `z_zone` (`[E-CORE-0202]`), or empty `action_hint`
+ *   (`[E-CORE-0203]`) -> `DarTicketStatus::Rollback`.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_dar_ticket_status(ticket: Option<&DarRepairTicket>) -> DarTicketStatus {                                 // | || [B.3] FN_EV     ||
@@ -682,10 +1042,20 @@ const _: () = assert!(                                                          
 /**
  * Verifies `(block, z_zone)` bounds without allocation, returning [`DarTicketStatus`].
  *
+ * # Arguments
+ * - `block`: Candidate 1-based OmniCode 5-Block index (`0..=255`).
+ * - `z_zone`: Candidate Option A Z-relief depth (`-128..=127`).
+ *
+ * # Returns
+ * - `DarTicketStatus::Rollback` if `block` is outside `1..=5` or `z_zone` is outside `-1..=+1`;
+ *   otherwise `DarTicketStatus::Proceed`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
  * # Diagnostic & DAR Codes
- * - `block` outside `1..=5` -> `DarTicketStatus::Rollback` (`E-CORE-0201`)
- * - `z_zone` outside `-1..=+1` -> `DarTicketStatus::Rollback` (`E-CORE-0202`)
- * - Both in range -> `DarTicketStatus::Proceed`
+ * - `block` outside `1..=5` -> `Rollback` (`[E-CORE-0201 | Tryte5 249/0xF9 TrapBounds]`).
+ * - `z_zone` outside `-1..=+1` -> `Rollback` (`[E-CORE-0202 | Tryte5 249/0xF9 TrapBounds]`).
  */                                                                                                                  // | || [A.2] DOC_BP    ||
 #[must_use]                                                                                                          // | || [A.2] MU_BP     ||
 pub const fn dar_coord_bounds_probe(block: u8, z_zone: i8) -> DarTicketStatus {                                      // | || [A.2] FN_BP     ||
@@ -697,9 +1067,22 @@ pub const fn dar_coord_bounds_probe(block: u8, z_zone: i8) -> DarTicketStatus { 
 /**
  * Executes non-destructive Rung-1B self-audit across coordinate bounds, tiers & room formatting.
  *
+ * # Arguments
+ * - *None* (zero-argument Rung-1B self-audit).
+ *
+ * # Returns
+ * - `Ok(())` when `1..=5` block guards, `-1..=+1` Z bounds, tier auto-write quarantine, and
+ *   `[B1:M.7]` / `[B1:M.1]` formatting all hold.
+ *
  * # Errors
- * Returns `Err("[E-CORE-0204] error::dar_ticket self-audit failed: ...")` (`Tryte5 243/0xF3 Halt`)
- * if block range, Z-zone bounds, tier auto-write safety, or `[B1:M.7]` rendering drift.
+ * - Returns `Err("[E-CORE-0204] error::dar_ticket self-audit failed: ...")` (`Tryte5 243/0xF3`)
+ *   if block range, Z-zone bounds, tier auto-write safety, or room formatting drift.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-1B coordinate or tier audit trip.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn dar_ticket_self_audit() -> Result<(), &'static str> {                                                         // | || [A.2] SELF      ||
     let coord = DiagCoord::in_block_room(1, "M.7", Some(42), Some(-1));                                              // | || [A.2] SA_CRD    ||
@@ -734,9 +1117,18 @@ pub fn dar_ticket_self_audit() -> Result<(), &'static str> {                    
 /**
  * Runs the live Signal Triad gate over `Option<&DarRepairTicket>`, returning [`DarTicketStatus`].
  *
+ * # Arguments
+ * - `ticket`: Optional reference to a [`DarRepairTicket`] (`None` for unattached standby slot).
+ *
+ * # Returns
+ * - `DarTicketStatus::Halt` (self-audit or Tryte5 `< 243`), `Rollback`, `Await`, or `Proceed`.
+ *
+ * # Panics & Invariants
+ * - Never panics; runs [`dar_ticket_self_audit`] fail-closed prior to [`eval_dar_ticket_status`].
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `DarTicketStatus::Halt` (`[E-CORE-0204 | Tryte5 243/0xF3 Halt]`)
- * - Propagates `E-CORE-0101` (`Halt`) and `E-CORE-0201..0203` (`Rollback`) from ticket eval.
+ * - Self-audit failure -> `DarTicketStatus::Halt` (`[E-CORE-0204 | Tryte5 243/0xF3 Halt]`).
+ * - Propagates `[E-CORE-0101]` (`Halt`) and `[E-CORE-0201..0203]` (`Rollback`) from ticket eval.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn dar_ticket_triad_gate(ticket: Option<&DarRepairTicket>) -> DarTicketStatus {                                  // | || [A.3] TRIAD_FN  ||
@@ -758,6 +1150,22 @@ pub fn dar_ticket_triad_gate(ticket: Option<&DarRepairTicket>) -> DarTicketStatu
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW_IT  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies nominal `DiagCoord` formatting, `DarRepairTicket::semantic`
+     * construction (`B.1`/`B.2`), `C.1`/`C.2` projection, and `C.4` `commit_dar_ticket`.
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!`/`assert!` if room formatting or semantic commit gates regress.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]` wrapped in a valid DAR ticket.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_dar_ticket_sec1_always_pass_coord_and_ticket() {                                                         // | || [A.4] SEC1_PASS ||
         let code = OmniDiagCode::error(DiagDomain::Opening, 204);                                                    // | || [A.4] T1_CD     ||
@@ -773,6 +1181,22 @@ mod tests {                                                                     
         assert_eq!(project_dar_rail_label(&card), "CLEAR:PROCEED");                                                  // | || [A.4] T1_RAIL   ||
         assert!(can_commit_dar_card(&card) && commit_dar_ticket(&card, &ticket).is_ok());                            // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): verifies out-of-range block `9` and blank `action_hint` omit invalid
+     * room tags (`B.1`/`B.3`), project exact fault codes (`C.2`), and fail `C.4` commit gates.
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!`/`assert!` if invalid coordinates or blank hints pass commit gates.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-CORE-0201 | Tryte5 249/0xF9]` and `[E-CORE-0203 | Tryte5 244/0xF4]`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_dar_ticket_sec2_never_fail_invalid_block_omitted() {                                                     // | || [A.4] SEC2_FAIL ||
         let bad = DiagCoord {                                                                                        // | || [A.4] T2_C1     ||
@@ -791,6 +1215,22 @@ mod tests {                                                                     
         assert!(!can_commit_dar_card(&card_b) && commit_dar_ticket(&card_b, &bad_tkt).is_err());                     // | || [A.4] T2_NB     ||
         assert!(!can_commit_dar_card(&card_e) && commit_dar_ticket(&card_e, &empty_tkt).is_err());                   // | || [A.4] T2_NE     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants & Limits): verifies strict `DarRepairTier` total ordering and quarantine
+     * of `allows_auto_write()` strictly to `Tier1Mechanical` (`O.4`/`B.2`).
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` if `Tier2Semantic` or `Tier3CovenantLocked` ever permits auto-write.
+     *
+     * # Diagnostic & DAR Codes
+     * - Guards covenant auto-write boundary checked by `[E-CORE-0204 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_dar_ticket_sec3_invariants_tier_ordering() {                                                             // | || [A.4] SEC3_INV  ||
         assert!(DarRepairTier::Tier1Mechanical < DarRepairTier::Tier2Semantic);                                      // | || [A.4] T3_12     ||
@@ -799,6 +1239,23 @@ mod tests {                                                                     
         assert!(!DarRepairTier::Tier2Semantic.allows_auto_write());                                                  // | || [A.4] T3_AW2    ||
         assert!(!DarRepairTier::Tier3CovenantLocked.allows_auto_write());                                            // | || [A.4] T3_AW3    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies full Rung-1B readiness across `dar_ticket_self_audit`,
+     * `dar_ticket_proof_sheet` (`A.5`), and Block 5 `C.1`/`C.3` seals.
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!`/`assert!` if Proof Sheet baton gating or `DAR_TICKET_MODULE_ID`
+     *   drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises clean `0x02` baton, `CLEAR:AWAIT`, and escalation `203` (`[E-CORE-0203]`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_dar_ticket_sec4_emergence_self_audit() {                                                                 // | || [A.4] SEC4_EMER ||
         let await_card = dar_ticket_flight_card(None);                                                               // | || [A.4] T4_AW     ||
@@ -839,6 +1296,20 @@ mod tests {                                                                     
  * Interlocks downward on Rung-1A [`codes_proof_sheet`] when `ticket` is `Some`: if the embedded
  * [`OmniDiagCode`] withholds its lower-rung baton (`earned_baton == 0`), short-circuits fail-fast
  * with the upstream `escalation_code` (`101`/`102`/`103`) instead of continuing coordinate checks.
+ *
+ * # Arguments
+ * - `ticket`: Optional reference to a [`DarRepairTicket`] (`None` yields `0:AWAIT` proof sheet).
+ *
+ * # Returns
+ * - 16-byte [`DarTicketProofSheet`] POD carrying `earned_baton`, `criteria_mask`,
+ *   `escalation_code`, per-section T4 scores, `validity`, `soundness`, and `t4_verdict`.
+ *
+ * # Panics & Invariants
+ * - Never panics; single-pass `1x` synthesis, downward DAG interlock on Rung 1A.
+ *
+ * # Diagnostic & DAR Codes
+ * - Propagates `[E-CORE-0101..0103]` or stamps `[E-CORE-0201..0204]` on coordinate/hint/audit
+ *   faults.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn dar_ticket_proof_sheet(ticket: Option<&DarRepairTicket>) -> DarTicketProofSheet {                             // | || [A.5] FN_PS     ||
@@ -944,11 +1415,20 @@ pub fn dar_ticket_proof_sheet(ticket: Option<&DarRepairTicket>) -> DarTicketProo
  *
  * Evaluates Block 4 criteria once (`1x`) without duplicate self-audit calls.
  *
+ * # Arguments
+ * - `ticket`: Optional reference to a [`DarRepairTicket`] (`None` for standby card).
+ *
+ * # Returns
+ * - 20-byte [`DarTicketFlightCard`] POD stamped with `rev = 5`, `baton_mask`, `dar_code`,
+ *   localized `block_num`, `tier_id`, `tryte5_trunk`, `z_zone`, `auto_writable`, and rails.
+ *
+ * # Panics & Invariants
+ * - Never panics; single-pass `1x` synthesis, `ALLOC_ZERO_HEAP`, `reserved == 0`.
+ *
  * # Diagnostic & DAR Codes
- * - Clean ticket -> `dar_code = 0`, `baton_mask = 0x02`, `auto_writable = 1` on `Tier1Mechanical`
- * - `None` -> `micro_si = 0`, `tryte5_trunk = 245` (`Await`), `baton_mask = 0x02`
- * - Bad block (`0`/`>5`) -> `dar_code = 201` (`E-CORE-0201`); bad Z -> `202` (`E-CORE-0202`)
- * - Empty hint -> `dar_code = 203` (`E-CORE-0203`); bad Tryte5 -> `101`; self-audit -> `204`
+ * - Clean -> `dar_code = 0`, `baton_mask = 0x02`, `auto_writable = 1` on `Tier1Mechanical`.
+ * - Faults stamp `201` (`[E-CORE-0201]`), `202` (`[E-CORE-0202]`), `203` (`[E-CORE-0203]`),
+ *   `101`/`102` (upstream), or `204` (`[E-CORE-0204]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn dar_ticket_flight_card(ticket: Option<&DarRepairTicket>) -> DarTicketFlightCard {                             // | || [C.1] FN_FC     ||
@@ -994,9 +1474,21 @@ pub fn dar_ticket_flight_card(ticket: Option<&DarRepairTicket>) -> DarTicketFlig
 /**
  * Runs Block 4 [`dar_ticket_triad_gate`] and returns a validated [`DarRepairTicket`] or status.
  *
+ * # Arguments
+ * - `ticket`: Owned [`DarRepairTicket`] to validate before emission.
+ *
+ * # Returns
+ * - `Ok(ticket)` when `dar_ticket_triad_gate` resolves to `Proceed` or `Await`.
+ *
  * # Errors
- * Returns `Err(DarTicketStatus::Rollback)` (`E-CORE-0201..0203`) or `Err(DarTicketStatus::Halt)`
- * (`E-CORE-0101` / `E-CORE-0204`) if the ticket fails validation.
+ * - Returns `Err(DarTicketStatus::Rollback)` (`E-CORE-0201..0203`) or `Err(DarTicketStatus::Halt)`
+ *   (`E-CORE-0101` / `E-CORE-0204`) if the ticket fails validation.
+ *
+ * # Panics & Invariants
+ * - Never panics; moves `ticket` cleanly with zero clone overhead.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0201..0203]` (`Rollback`) | `[E-CORE-0101]` / `[E-CORE-0204]` (`Halt`).
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 pub fn execute_dar_ticket(ticket: DarRepairTicket) -> Result<DarRepairTicket, DarTicketStatus> {                     // | || [C.1] FN_EX     ||
     match dar_ticket_triad_gate(Some(&ticket)) {                                                                     // | || [C.1] EX_M      ||
@@ -1006,6 +1498,18 @@ pub fn execute_dar_ticket(ticket: DarRepairTicket) -> Result<DarRepairTicket, Da
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when `error::dar_ticket` passes [`dar_ticket_self_audit`] without panicking.
+ *
+ * # Arguments
+ * - *None* (zero-argument Rung-1B readiness probe).
+ *
+ * # Returns
+ * - `true` iff [`dar_ticket_self_audit`] returns `Ok(())`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive readiness check consumed by `src/error/mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Returns `false` when `[E-CORE-0204 | Tryte5 243/0xF3 Halt]` trips.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_dar_ticket_ready() -> bool {                                                                               // | || [C.1] FN_RDY    ||
@@ -1013,6 +1517,18 @@ pub fn is_dar_ticket_ready() -> bool {                                          
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-1B telemetry probes.
+ *
+ * # Arguments
+ * - *None* (zero-argument telemetry label probe).
+ *
+ * # Returns
+ * - `"READY"` when [`is_dar_ticket_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; returns a `'static` ASCII slice with zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - Returns `"UNAVAILABLE"` when `[E-CORE-0204 | Tryte5 243/0xF3 Halt]` trips.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn dar_ticket_status() -> &'static str {                                                                         // | || [C.1] FN_STS    ||
@@ -1033,10 +1549,18 @@ pub fn dar_ticket_status() -> &'static str {                                    
 /**
  * Projects a [`DarTicketFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture string.
  *
- * # Diagnostic & DAR Mapping
- * - `macro_cpi <= 0` or `micro_si <= -2` -> `"TRIP:HALT"` (`E-CORE-0101` / `E-CORE-0204`)
- * - `micro_si == -1` -> `"THROW:ROLLBACK"` (`E-CORE-0201..0203`)
- * - `micro_si == 0` -> `"CLEAR:AWAIT"` | `micro_si > 0` -> `"CLEAR:PROCEED"`
+ * # Arguments
+ * - `card`: Reference to a [`DarTicketFlightCard`] synthesized by [`dar_ticket_flight_card`].
+ *
+ * # Returns
+ * - `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` (`[E-CORE-0101]`/`[E-CORE-0204]`), `"THROW:ROLLBACK"` (`[E-CORE-0201..0203]`),
+ *   `"CLEAR:AWAIT"` (`0:AWAIT`), `"CLEAR:PROCEED"` (`+1:PROCEED`).
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_dar_rail_label(card: &DarTicketFlightCard) -> &'static str {                                    // | || [C.2] FN_PRL    ||
@@ -1052,6 +1576,19 @@ pub const fn project_dar_rail_label(card: &DarTicketFlightCard) -> &'static str 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`DarTicketFlightCard`] onto its guaranteed in-band Tryte5 sentinel (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a [`DarTicketFlightCard`] synthesized by [`dar_ticket_flight_card`].
+ *
+ * # Returns
+ * - In-band Track 0 Tryte5 sentinel byte (`243..=255`): `243` on macro trip, `card.tryte5_trunk`
+ *   when valid, or `255` (`NullSentinel`) fallback.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`, output always in `243..=255`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Macro trip -> `243` (`[E-CORE-0204]`); corrupt byte -> `255` (`[E-CORE-0101]`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_dar_tryte5(card: &DarTicketFlightCard) -> u8 {                                                  // | || [C.2] FN_PT5    ||
@@ -1066,10 +1603,18 @@ pub const fn project_dar_tryte5(card: &DarTicketFlightCard) -> u8 {             
 /**
  * Projects a [`DarTicketFlightCard`] onto its canonical module-level DAR diagnostic tag string.
  *
+ * # Arguments
+ * - `card`: Reference to a [`DarTicketFlightCard`] synthesized by [`dar_ticket_flight_card`].
+ *
+ * # Returns
+ * - Static ASCII tag: `"E-CORE-0201"`..`"E-CORE-0204"`, `"E-CORE-0101"`, `"E-CORE-0102"`,
+ *   `"I-CORE-0200"`, or `"T-CORE-0200"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
  * # Diagnostic & DAR Codes
- * - `204` -> `"E-CORE-0204"` | `201` -> `"E-CORE-0201"` | `202` -> `"E-CORE-0202"`
- * - `203` -> `"E-CORE-0203"` | `101` -> `"E-CORE-0101"` | `102` -> `"E-CORE-0102"`
- * - Clean `Await` -> `"I-CORE-0200"` | Clean `Proceed` -> `"T-CORE-0200"`
+ * - Maps `201..=204` -> `[E-CORE-0201..0204]`, `101`/`102` -> upstream, clean -> `I/T-CORE-0200`.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_dar_diag_tag(card: &DarTicketFlightCard) -> &'static str {                                      // | || [C.2] FN_PDT    ||
@@ -1096,10 +1641,23 @@ pub const fn project_dar_diag_tag(card: &DarTicketFlightCard) -> &'static str { 
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity constant for `error::dar_ticket` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * - Fixed ASCII path `"omnicode.track7.validator.omnicheck.error.dar_ticket"`, checked non-empty
+ *   by [`can_commit_dar_card`] and mounted in `error::ERROR_SUBMODULES[1]`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0004 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: submodule roster ID drift.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const DAR_TICKET_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.error.dar_ticket";                       // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Block 1..5 closure for `error::dar_ticket` (`1`).
+ *
+ * # Value & Invariants
+ * - Fixed at `1` (`u32`), checked statically in `log_msg.rs` and `error/mod.rs` Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: unsealed latch blocks commit gates.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const DAR_TICKET_SEALED: u32 = 1;                                                                              // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -1113,9 +1671,19 @@ pub const DAR_TICKET_SEALED: u32 = 1;                                           
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit a DAR repair ticket.
  *
- * Returns `true` strictly when `DAR_TICKET_SEALED == 1`, `card.rev == DAR_TICKET_REV`,
- * `card.baton_mask == DAR_TICKET_BATON_BIT`, `card.macro_cpi > 0`, `card.micro_si >= 0`,
- * `card.dar_code == 0`, `card.reserved == 0`, and `card.tryte5_trunk` is in `243..=255`.
+ * # Arguments
+ * - `card`: Reference to a [`DarTicketFlightCard`] to verify prior to ticket emission.
+ *
+ * # Returns
+ * - `true` strictly when `DAR_TICKET_SEALED == 1`, `card.rev == 5`, `card.baton_mask == 0x02`,
+ *   `card.macro_cpi > 0`, `card.micro_si >= 0`, `card.dar_code == 0`, `card.reserved == 0`, and
+ *   `card.tryte5_trunk` is in `243..=255`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Returns `false` on `[E-CORE-0101]`/`[E-CORE-0102]` or `[E-CORE-0201..0204]` cards.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_dar_card(card: &DarTicketFlightCard) -> bool {                                               // | || [C.4] FN_CAN    ||
@@ -1132,9 +1700,23 @@ pub const fn can_commit_dar_card(card: &DarTicketFlightCard) -> bool {          
 /**
  * Atomically verifies [`can_commit_dar_card`] + ticket soundness before emitting a DAR summary.
  *
+ * # Arguments
+ * - `card`: Preflight [`DarTicketFlightCard`] returned by [`dar_ticket_flight_card`].
+ * - `ticket`: Candidate [`DarRepairTicket`] to format on approval.
+ *
+ * # Returns
+ * - `Ok(String)` formatted as `"<code> <loc> <tier> -- <action_hint>"` when both `card` and
+ *   `ticket` pass validation.
+ *
  * # Errors
- * Returns `Err(project_dar_diag_tag(card))` (`"E-CORE-0201"`..`"E-CORE-0204"` or `"E-CORE-0101"`)
- * when the Flight Card or repair ticket fails commit verification.
+ * - Returns `Err(project_dar_diag_tag(card))` (`"E-CORE-0201"`..`"E-CORE-0204"` or
+ *   `"E-CORE-0101"`) when the Flight Card or repair ticket fails commit verification.
+ *
+ * # Panics & Invariants
+ * - Never panics; refuses malformed tickets atomically prior to string allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - Refuses commit with `[E-CORE-0201..0204]` or `[E-CORE-0101]`/`[E-CORE-0102]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_dar_ticket(                                                                                            // | || [C.4] FN_CMT1   ||
     card: &DarTicketFlightCard,                                                                                      // | || [C.4] FN_CMT2   ||

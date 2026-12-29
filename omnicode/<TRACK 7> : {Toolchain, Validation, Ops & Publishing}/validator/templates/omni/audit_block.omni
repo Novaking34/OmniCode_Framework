@@ -55,10 +55,10 @@
 [ quad : NULL ] := { NULL:TRIPWIRE --> [ wx_shebang_or_seal_fracture_escalated_to_operator ] }                        # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Coordinates ]---------------------------------------------------------------- | || [A.4.3] DAR_HDR ||
 # || | - - [ Group A.4.3.a: O(1) Assembly Repair Pointers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
-[ dar : A.1 ] := { [ target : rulers_wx ] & [ res : R20 ] & [ restore : strip_shebang_pad_143 ] }                     # | || [A.4.3] DAR_VFY ||
-[ dar : A.2 ] := { [ target : omni_tape ] & [ res : R10 ] & [ restore : add_borders_and_flow ] }                      # | || [A.4.3] DAR_VAL ||
-[ dar : A.3 ] := { [ target : pair_tape ] & [ res : R15 ] & [ restore : align_omni_tape_pair ] }                      # | || [A.4.3] DAR_ASR ||
-[ dar : A.4 ] := { [ target : v2_seal ]   & [ res : R5 ]  & [ restore : remint_v2_or_halt ] }                         # | || [A.4.3] DAR_EMR ||
+[ dar : A.1 ] := { [ code : E-OMNI-0102 ] & [ res : R20 ] & [ restore : strip_shebang_pad_143 ] }                     # | || [A.4.3] DAR_VFY ||
+[ dar : A.2 ] := { [ code : E-OMNI-0101 ] & [ res : R10 ] & [ restore : add_borders_and_flow ] }                      # | || [A.4.3] DAR_VAL ||
+[ dar : A.3 ] := { [ code : W-OMNI-0103 ] & [ res : R15 ] & [ restore : align_omni_tape_0301 ] }                      # | || [A.4.3] DAR_ASR ||
+[ dar : A.4 ] := { [ code : E-OMNI-0104 ] & [ res : R5 ]  & [ restore : remint_v2_or_halt ] }                         # | || [A.4.3] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]--------------------------------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Summarizes A.1..A.4 verdicts into one Proof Sheet cell gating entry into Block 5 Closing.            | || [A.5] DOC_WHAT  ||

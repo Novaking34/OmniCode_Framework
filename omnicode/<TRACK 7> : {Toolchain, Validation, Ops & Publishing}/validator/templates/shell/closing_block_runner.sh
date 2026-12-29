@@ -16,6 +16,11 @@
 # || | DOC: HOW  - Thin readiness gate invoked by `runner_main` ahead of `runner_needs_build` and `exec`.               | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Pre-Exec Readiness Predicate (`runner_is_ready`) ]-------------------------------------------------- | || [C.1.1] READY   ||
 # || | - - [ Group C.1.1.a: `runner_is_ready` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+# DOC: runner_is_ready gates cache builds and exec handoff on runner_self_audit.                                      # | || [C.1] DOC_RD1   ||
+#   Parameters: none.                                                                                                 # | || [C.1] DOC_RD2   ||
+#   Returns / Exit Codes: 0 on ready, 1 on layout fault, 127 if Go is absent.                                         # | || [C.1] DOC_RD3   ||
+#   Invariants: Read-only readiness gate invoked prior to any cache build.                                            # | || [C.1] DOC_RD4   ||
+#   DAR: [E-LANG-0902 | Rollback] / [E-LANG-0904 | Halt] propagate verbatim.                                          # | || [C.1] DOC_RD5   ||
 runner_is_ready() {                                                                                                   # | || [C.1] FN_RDY    ||
     runner_self_audit                                                                                                 # | || [C.1] RDY_SA    ||
 }                                                                                                                     # | || [C.1] FN_RDYE   ||
@@ -26,6 +31,11 @@ runner_is_ready() {                                                             
 # || | DOC: HOW  - Pure `case` function mapping `0 -> +1:PROCEED`, `1 -> -1:ROLLBACK`, `127/* -> NULL:HALT`.            | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Exit-Code to T4 Verdict Projector (`runner_project_verdict`) ]-------------------------------------- | || [C.2.1] PROJ    ||
 # || | - - [ Group C.2.1.a: `runner_project_verdict` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+# DOC: runner_project_verdict maps runner exit codes (0/1/127) onto T4 verdict strings.                               # | || [C.2] DOC_PV1   ||
+#   Parameters: $1 - numeric runner exit code (defaults to 127 when omitted).                                         # | || [C.2] DOC_PV2   ||
+#   Returns / Exit Codes: prints `+1:PROCEED`, `-1:ROLLBACK`, or `NULL:HALT` (exit 0).                                # | || [C.2] DOC_PV3   ||
+#   Invariants: Pure total case mapping aligned across Linux/Darwin runners.                                          # | || [C.2] DOC_PV4   ||
+#   DAR: 1 -> [E-LANG-0902 | Rollback]; 127/* -> [E-LANG-0904 | Halt].                                                # | || [C.2] DOC_PV5   ||
 runner_project_verdict() {                                                                                            # | || [C.2] FN_PV     ||
     case "${1:-127}" in                                                                                               # | || [C.2] PV_CS     ||
         0) printf '+1:PROCEED\n' ;;                                                                                   # | || [C.2] PV_0      ||
@@ -49,6 +59,11 @@ readonly SHELL_RUNNER_SEALED=1                                                  
 # || | DOC: HOW  - Guarded by `[ "${BASH_SOURCE[0]}" = "$0" ]` so verification harnesses can source functions safely.   | || [C.4] DOC_HOW   ||
 # || | ---[ C.4.1: Runner Dispatch & `exec "$BIN_PATH" "$@"` Handoff ]------------------------------------------------- | || [C.4.1] MAIN    ||
 # || | - - [ Group C.4.1.a: `runner_main` & Direct-Execution Guard ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
+# DOC: runner_main handles `--audit-only`, rebuilds cache if stale, and execs `$BIN_PATH`.                            # | || [C.4] DOC_MN1   ||
+#   Parameters: $@ - forwarded CLI flags or `--audit-only` dry probe.                                                 # | || [C.4] DOC_MN2   ||
+#   Returns / Exit Codes: replaces process via `exec` on live run, or returns 0/1/127.                                # | || [C.4] DOC_MN3   ||
+#   Invariants: Source-safe when sourced; zero resident shell wrapper on `exec`.                                      # | || [C.4] DOC_MN4   ||
+#   DAR: [E-LANG-0902 | Rollback] -> 1; [E-LANG-0904 | Halt] -> 127.                                                  # | || [C.4] DOC_MN5   ||
 runner_main() {                                                                                                       # | || [C.4] FN_MN     ||
     if [ "${1:-}" = "--audit-only" ]; then                                                                            # | || [C.4] MN_AUD    ||
         runner_proof_sheet                                                                                            # | || [C.4] MN_PS     ||

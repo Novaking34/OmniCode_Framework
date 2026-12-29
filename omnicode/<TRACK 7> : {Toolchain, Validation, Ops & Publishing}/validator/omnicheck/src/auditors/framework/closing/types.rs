@@ -142,23 +142,58 @@ pub use crate::error::{                                                         
 // || | - - [ Group O.3.1.a: Closing Types Identity, Rev 5, Baton `0x01` & Code Count ] - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Canonical module identifier registered inside `ACTIVE_AUDITORS` for Block 5 Closing.
+ *
+ * # Value & Invariants
+ * Fixed ASCII path `"omnicode.track7.validator.omnicheck.auditors.closing"`, matching
+ * `closing/mod.rs` Block 1 `@id` and verified non-empty in `closing_types_static_proof`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty or drifted ID trips `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_AID   ||
 pub const CLOSING_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.closing";                       // ==| || [PIN] AUD_ID    ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Fixed ASCII path `"omnicode.track7.validator.omnicheck.auditors.framework.closing.types"`,
+ * re-exported as Block 5 `C.3` `CLOSING_TYPES_CLOSING_ID`.
+ *
+ * # Diagnostic & DAR Codes
+ * Missing or empty ID fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_MOD   ||
 pub const CLOSING_TYPES_MODULE_ID: &str =                                                                            // | || [O.3] MOD_0     ||
     "omnicode.track7.validator.omnicheck.auditors.framework.closing.types";                                        // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `closing::types` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed scalar `5`, locked statically in Block 4 `A.1` calipers and packed into
+ * [`ClosingTypesFlightCard::rev_pin`].
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift fails `closing_types_static_proof` under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CLOSING_TYPES_REV: u32 = 5;                                                                              // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `closing::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x01` inside Block 5 `CLOSING_FULL_MASK` (`0x01 | 0x02 | 0x04 == 0x07`),
+ * packed into high 16 bits of [`ClosingTypesProofSheet::earned_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Released strictly by `commit_closing_types_baton`; refused under
+ * `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CLOSING_TYPES_BATON_BIT: u32 = 0x01;                                                                     // ==| || [PIN] BIT=0x01  ||
 /**
  * Count of canonical `DIAG_CLOS_0501..0506` diagnostic presets registered in `crate::error`.
+ *
+ * # Value & Invariants
+ * Fixed scalar `6`, pinned statically in Block 4 `A.1` alongside every `DIAG_CLOS_*` subcode.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatch with `ClosingTypesFlightCard::diag_count` trips `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_CNT   ||
 pub const CLOSING_DIAG_CODE_COUNT: u8 = 6;                                                                         // ==| || [PIN] DIAGS=6   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -171,6 +206,20 @@ pub const CLOSING_DIAG_CODE_COUNT: u8 = 6;                                      
 /**
  * Deterministic Block 5 vector extracted from `C.0..C.N` output ports, `T4` switch positions,
  * profiles, Shell/JSON/JSONC closing gates, and 3rd-key witnesses for `@closing_contract`.
+ *
+ * # Fields
+ * Tracks declared contract key-values, `C.0..C.N` rooms, `Z` relief markers, quad-state `T4`
+ * positions, Cargo/TOML closing tables, reverse-walk rails, Proof Sheet binding, witness states,
+ * C/C++/Rust/Go/Shell/JSON/JSONC signals, geometry faults, and honesty contradictions.
+ *
+ * # Invariants
+ * `Default` initializes a zero-fault, zero-leak empty profile; populated strictly by
+ * `closing::scan` and consumed read-only by `closing::verify`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `frame_geometry_errors` -> `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `contradictions` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or `[E-CLOS-0505]`.
+ * - `has_block_leakage` -> `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [O.4] DOC_CCP   ||
 #[derive(Debug, Clone, Default, PartialEq, Eq)]                                                                      // | || [O.4] CCP_DRV   ||
 pub struct ClosingContractProfile {                                                                                  // | || [O.4] CCP_DEF   ||
@@ -178,217 +227,436 @@ pub struct ClosingContractProfile {                                             
      * Declared `@closing_contract` or JSON `"closing_contract"` key-value promises (lowercased).
      */                                                                                                              // | || [O.4] CCP_D01   ||
     pub declared_contract: BTreeMap<String, String>,                                                                 // | || [O.4] CCP_F01   ||
-    /** Detected `C.1..C.N` closing room declarations inside Block 5 (`C.<N>`). */                                   // | || [O.4] CCP_D02   ||
+    /**
+     * Detected `C.1..C.N` closing room declarations inside Block 5 (`C.<N>`).
+     */                                                                                                              // | || [O.4] CCP_D02   ||
     pub rooms_found: Vec<String>,                                                                                    // | || [O.4] CCP_F02   ||
-    /** Numeric `C.1..C.N` chamber indices in declaration order (`1..=N`). */                                        // | || [O.4] CCP_D03   ||
+    /**
+     * Numeric `C.1..C.N` chamber indices in declaration order (`1..=N`).
+     */                                                                                                              // | || [O.4] CCP_D03   ||
     pub room_numbers: Vec<usize>,                                                                                    // | || [O.4] CCP_F03   ||
-    /** Chamber indices listed inside the `C.0` Closing Index box. */                                                // | || [O.4] CCP_D04   ||
+    /**
+     * Chamber indices listed inside the `C.0` Closing Index box.
+     */                                                                                                              // | || [O.4] CCP_D04   ||
     pub closing_index_rooms: Vec<usize>,                                                                             // | || [O.4] CCP_F04   ||
-    /** Detected `Z=+1`, `Z=0`, `Z=-1` structural relief markers inside Block 5. */                                  // | || [O.4] CCP_D05   ||
+    /**
+     * Detected `Z=+1`, `Z=0`, `Z=-1` structural relief markers inside Block 5.
+     */                                                                                                              // | || [O.4] CCP_D05   ||
     pub z_markers_found: Vec<String>,                                                                                // | || [O.4] CCP_F05   ||
-    /** Detected quad-state `T4` switch roles (`proceed`, `await`, `rollback`, `halt`). */                           // | || [O.4] CCP_D06   ||
+    /**
+     * Detected quad-state `T4` switch roles (`proceed`, `await`, `rollback`, `halt`).
+     */                                                                                                              // | || [O.4] CCP_D06   ||
     pub observed_t4_positions: BTreeSet<&'static str>,                                                               // | || [O.4] CCP_F06   ||
-    /** True when a `BLOCK 5:` banner line or JSON `"block_5_closing"` root key exists. */                           // | || [O.4] CCP_D07   ||
+    /**
+     * True when a `BLOCK 5:` banner line or JSON `"block_5_closing"` root key exists.
+     */                                                                                                              // | || [O.4] CCP_D07   ||
     pub has_block5_banner: bool,                                                                                     // | || [O.4] CCP_F07   ||
     /**
      * True when Block 5 opens a Sovereign Closing Frame (`143`/`140`) or Open-Border (`100`).
      */                                                                                                              // | || [O.4] CCP_D08   ||
     pub has_140_frame: bool,                                                                                         // | || [O.4] CCP_F08   ||
-    /** Detected width of the Block 5 Closing Frame (`143`, `140`, `100`, or `0`). */                                // | || [O.4] CCP_D09   ||
+    /**
+     * Detected width of the Block 5 Closing Frame (`143`, `140`, `100`, or `0`).
+     */                                                                                                              // | || [O.4] CCP_D09   ||
     pub detected_vault_cols: usize,                                                                                  // | || [O.4] CCP_F09   ||
-    /** True when the file declares `@archetype ... skeleton` or `@closing_skeleton`. */                             // | || [O.4] CCP_D10   ||
+    /**
+     * True when the file declares `@archetype ... skeleton` or `@closing_skeleton`.
+     */                                                                                                              // | || [O.4] CCP_D10   ||
     pub has_skeleton_marker: bool,                                                                                   // | || [O.4] CCP_F10   ||
-    /** True when unframed Block 5 contains legacy Rev 5 directives/sections/code. */                                // | || [O.4] CCP_D11   ||
+    /**
+     * True when unframed Block 5 contains legacy Rev 5 directives/sections/code.
+     */                                                                                                              // | || [O.4] CCP_D11   ||
     pub has_legacy_active_code: bool,                                                                                // | || [O.4] CCP_F11   ||
-    /** True when Block 5 explicitly marks an optional chamber as `[OMITTED]` / `[RESERVED]`. */                     // | || [O.4] CCP_D12   ||
+    /**
+     * True when Block 5 explicitly marks an optional chamber as `[OMITTED]` / `[RESERVED]`.
+     */                                                                                                              // | || [O.4] CCP_D12   ||
     pub has_omitted_marker: bool,                                                                                    // | || [O.4] CCP_F12   ||
-    /** True when Block 5 declares `C.0` (`Closing Index`) or JSON `"c0_closing_ledger"`. */                         // | || [O.4] CCP_D13   ||
+    /**
+     * True when Block 5 declares `C.0` (`Closing Index`) or JSON `"c0_closing_ledger"`.
+     */                                                                                                              // | || [O.4] CCP_D13   ||
     pub has_closing_map: bool,                                                                                       // | || [O.4] CCP_F13   ||
-    /** True when Block 5 contains non-empty rooms or active output code. */                                         // | || [O.4] CCP_D14   ||
+    /**
+     * True when Block 5 contains non-empty rooms or active output code.
+     */                                                                                                              // | || [O.4] CCP_D14   ||
     pub has_content: bool,                                                                                           // | || [O.4] CCP_F14   ||
-    /** True when Block 5 flow markers (`AUDIT`, `CLOSING`, `T4`, `-->`) appear. */                                  // | || [O.4] CCP_D15   ||
+    /**
+     * True when Block 5 flow markers (`AUDIT`, `CLOSING`, `T4`, `-->`) appear.
+     */                                                                                                              // | || [O.4] CCP_D15   ||
     pub has_flow_gate: bool,                                                                                         // | || [O.4] CCP_F15   ||
-    /** True when dual-audience Block 5 WHY rationale appears (`Everyday` + `Systems`). */                           // | || [O.4] CCP_D16   ||
+    /**
+     * True when dual-audience Block 5 WHY rationale appears (`Everyday` + `Systems`).
+     */                                                                                                              // | || [O.4] CCP_D16   ||
     pub has_dual_audience: bool,                                                                                     // | || [O.4] CCP_F16   ||
-    /** True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears. */                   // | || [O.4] CCP_D17   ||
+    /**
+     * True when tri-audience (`Everyday` + `Intermediate` + `Senior/Systems/CPI-SI`) appears.
+     */                                                                                                              // | || [O.4] CCP_D17   ||
     pub has_tri_audience: bool,                                                                                      // | || [O.4] CCP_F17   ||
-    /** True when upstream Block 1-4 tables or build defs leaked into Block 5. */                                    // | || [O.4] CCP_D18   ||
+    /**
+     * True when upstream Block 1-4 tables or build defs leaked into Block 5.
+     */                                                                                                              // | || [O.4] CCP_D18   ||
     pub has_block_leakage: bool,                                                                                     // | || [O.4] CCP_F18   ||
-    /** True when `[profile.dev]` or `[[profile.dev]]` is declared in Block 5. */                                    // | || [O.4] CCP_D19   ||
+    /**
+     * True when `[profile.dev]` or `[[profile.dev]]` is declared in Block 5.
+     */                                                                                                              // | || [O.4] CCP_D19   ||
     pub has_profile_dev: bool,                                                                                       // | || [O.4] CCP_F19   ||
-    /** True when `[profile.release]` or `[[profile.release]]` appears in Block 5. */                                // | || [O.4] CCP_D20   ||
+    /**
+     * True when `[profile.release]` or `[[profile.release]]` appears in Block 5.
+     */                                                                                                              // | || [O.4] CCP_D20   ||
     pub has_profile_release: bool,                                                                                   // | || [O.4] CCP_F20   ||
-    /** True when `[profile.bench]` or `[[profile.bench]]` appears in Block 5. */                                    // | || [O.4] CCP_D21   ||
+    /**
+     * True when `[profile.bench]` or `[[profile.bench]]` appears in Block 5.
+     */                                                                                                              // | || [O.4] CCP_D21   ||
     pub has_profile_bench: bool,                                                                                     // | || [O.4] CCP_F21   ||
-    /** True when a `[closing]` or `[closing.*]` TOML table appears in Block 5. */                                   // | || [O.4] CCP_D22   ||
+    /**
+     * True when a `[closing]` or `[closing.*]` TOML table appears in Block 5.
+     */                                                                                                              // | || [O.4] CCP_D22   ||
     pub has_closing_table: bool,                                                                                     // | || [O.4] CCP_F22   ||
-    /** True when `[package.metadata.closing]` or `[package.metadata.closing.*]` appears. */                         // | || [O.4] CCP_D23   ||
+    /**
+     * True when `[package.metadata.closing]` or `[package.metadata.closing.*]` appears.
+     */                                                                                                              // | || [O.4] CCP_D23   ||
     pub has_pkg_closing_table: bool,                                                                                 // | || [O.4] CCP_F23   ||
-    /** True when a Cargo `[term]` table appears in Block 5. */                                                      // | || [O.4] CCP_D24   ||
+    /**
+     * True when a Cargo `[term]` table appears in Block 5.
+     */                                                                                                              // | || [O.4] CCP_D24   ||
     pub has_cargo_term_table: bool,                                                                                  // | || [O.4] CCP_F24   ||
-    /** True when Double-Rail reverse walk evidence (`double_rail`/`reverse_walk`/`<--`) appears. */                 // | || [O.4] CCP_D25   ||
+    /**
+     * True when Double-Rail reverse walk evidence (`double_rail`/`reverse_walk`/`<--`) appears.
+     */                                                                                                              // | || [O.4] CCP_D25   ||
     pub has_double_rail_reverse_walk: bool,                                                                          // | || [O.4] CCP_F25   ||
-    /** True when Triple-Rail reverse walk evidence (`triple_rail`/`<--Body`) appears. */                            // | || [O.4] CCP_D26   ||
+    /**
+     * True when Triple-Rail reverse walk evidence (`triple_rail`/`<--Body`) appears.
+     */                                                                                                              // | || [O.4] CCP_D26   ||
     pub has_triple_rail_reverse_walk: bool,                                                                          // | || [O.4] CCP_F26   ||
-    /** True when Block 5 explicitly binds to Block 4 Proof Sheet (`proof_sheet` / `[PROOF]`). */                    // | || [O.4] CCP_D27   ||
+    /**
+     * True when Block 5 explicitly binds to Block 4 Proof Sheet (`proof_sheet` / `[PROOF]`).
+     */                                                                                                              // | || [O.4] CCP_D27   ||
     pub has_proof_sheet_binding: bool,                                                                               // | || [O.4] CCP_F27   ||
-    /** Observed `t4_verdict` from Block 4 Proof Sheet (`lines[..b5_idx]`) when present. */                          // | || [O.4] CCP_D28   ||
+    /**
+     * Observed `t4_verdict` from Block 4 Proof Sheet (`lines[..b5_idx]`) when present.
+     */                                                                                                              // | || [O.4] CCP_D28   ||
     pub block4_t4_verdict: Option<String>,                                                                           // | || [O.4] CCP_F28   ||
-    /** Observed C.5 state witness identifiers (`proceed`, `await`, `rollback`, `halt`). */                          // | || [O.4] CCP_D29   ||
+    /**
+     * Observed C.5 state witness identifiers (`proceed`, `await`, `rollback`, `halt`).
+     */                                                                                                              // | || [O.4] CCP_D29   ||
     pub observed_witness_states: BTreeSet<&'static str>,                                                             // | || [O.4] CCP_F29   ||
-    /** Count of downstream consumers in `baton_consumers` when declared. */                                         // | || [O.4] CCP_D30   ||
+    /**
+     * Count of downstream consumers in `baton_consumers` when declared.
+     */                                                                                                              // | || [O.4] CCP_D30   ||
     pub observed_baton_consumers: Option<usize>,                                                                     // | || [O.4] CCP_F30   ||
-    /** Observed `t4_state` string value when declared inside Block 5. */                                            // | || [O.4] CCP_D31   ||
+    /**
+     * Observed `t4_state` string value when declared inside Block 5.
+     */                                                                                                              // | || [O.4] CCP_D31   ||
     pub observed_t4_state: Option<String>,                                                                           // | || [O.4] CCP_F31   ||
-    /** Observed `role` scalar inside `[closing.handoff]` or `[package.metadata.closing]`. */                        // | || [O.4] CCP_D32   ||
+    /**
+     * Observed `role` scalar inside `[closing.handoff]` or `[package.metadata.closing]`.
+     */                                                                                                              // | || [O.4] CCP_D32   ||
     pub observed_closing_role: Option<String>,                                                                       // | || [O.4] CCP_F32   ||
-    /** True when Block 5 carries legacy `@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`. */                          // | || [O.4] CCP_D33   ||
+    /**
+     * True when Block 5 carries legacy `@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`.
+     */                                                                                                              // | || [O.4] CCP_D33   ||
     pub has_web_echo: bool,                                                                                          // | || [O.4] CCP_F33   ||
-    /** True when Block 5 carries triadic V2 `@scripture_third_key` / `[SCRIPTURE:THIRD:KEY]`. */                    // | || [O.4] CCP_D34   ||
+    /**
+     * True when Block 5 carries triadic V2 `@scripture_third_key` / `[SCRIPTURE:THIRD:KEY]`.
+     */                                                                                                              // | || [O.4] CCP_D34   ||
     pub has_third_key: bool,                                                                                         // | || [O.4] CCP_F34   ||
-    /** True when active C Block 5 defines an `OMNI_` or `OMNICODE_` seal macro. */                                  // | || [O.4] CCP_D35   ||
+    /**
+     * True when active C Block 5 defines an `OMNI_` or `OMNICODE_` seal macro.
+     */                                                                                                              // | || [O.4] CCP_D35   ||
     pub observed_c_seal_macro: bool,                                                                                 // | || [O.4] CCP_F35   ||
-    /** True when active C Block 5 closes a header guard (`#endif`). */                                              // | || [O.4] CCP_D36   ||
+    /**
+     * True when active C Block 5 closes a header guard (`#endif`).
+     */                                                                                                              // | || [O.4] CCP_D36   ||
     pub observed_c_guard_close: bool,                                                                                // | || [O.4] CCP_F36   ||
-    /** True when active C Block 5 closes `extern "C"` (`#ifdef __cplusplus` + `}`). */                              // | || [O.4] CCP_D37   ||
+    /**
+     * True when active C Block 5 closes `extern "C"` (`#ifdef __cplusplus` + `}`).
+     */                                                                                                              // | || [O.4] CCP_D37   ||
     pub observed_c_extern_c_close: bool,                                                                             // | || [O.4] CCP_F37   ||
-    /** True when active C/C++ Block 5 exposes `is_ready()` / `*_is_ready()`. */                                     // | || [O.4] CCP_D38   ||
+    /**
+     * True when active C/C++ Block 5 exposes `is_ready()` / `*_is_ready()`.
+     */                                                                                                              // | || [O.4] CCP_D38   ||
     pub observed_c_readiness_probe: bool,                                                                            // | || [O.4] CCP_F38   ||
-    /** True when Block 5 synthesizes or declares a live Flight Card (`*_flight_card`). */                           // | || [O.4] CCP_D39   ||
+    /**
+     * True when Block 5 synthesizes or declares a live Flight Card (`*_flight_card`).
+     */                                                                                                              // | || [O.4] CCP_D39   ||
     pub observed_flight_card: bool,                                                                                  // | || [O.4] CCP_F39   ||
-    /** True when active C++ Block 5 closes an outer Block 2 namespace (`}` > `{`). */                               // | || [O.4] CCP_D40   ||
+    /**
+     * True when active C++ Block 5 closes an outer Block 2 namespace (`}` > `{`).
+     */                                                                                                              // | || [O.4] CCP_D40   ||
     pub observed_cpp_namespace_close: bool,                                                                          // | || [O.4] CCP_F40   ||
-    /** True when active C++ Block 5 defines a `constexpr` module/unit ID constant. */                               // | || [O.4] CCP_D41   ||
+    /**
+     * True when active C++ Block 5 defines a `constexpr` module/unit ID constant.
+     */                                                                                                              // | || [O.4] CCP_D41   ||
     pub observed_cpp_module_id: bool,                                                                                // | || [O.4] CCP_F41   ||
-    /** True when active C Block 5 uses raw `NULL` instead of `OMNI_NULL`. */                                        // | || [O.4] CCP_D42   ||
+    /**
+     * True when active C Block 5 uses raw `NULL` instead of `OMNI_NULL`.
+     */                                                                                                              // | || [O.4] CCP_D42   ||
     pub observed_c_raw_null: bool,                                                                                   // | || [O.4] CCP_F42   ||
-    /** True when active C++ Block 5 uses forbidden exceptions or RTTI tokens. */                                    // | || [O.4] CCP_D43   ||
+    /**
+     * True when active C++ Block 5 uses forbidden exceptions or RTTI tokens.
+     */                                                                                                              // | || [O.4] CCP_D43   ||
     pub observed_cpp_exception_or_rtti: bool,                                                                        // | || [O.4] CCP_F43   ||
-    /** Count of Option A `143`-col lines ending with an empty right-rail gutter. */                                 // | || [O.4] CCP_D44   ||
+    /**
+     * Count of Option A `143`-col lines ending with an empty right-rail gutter.
+     */                                                                                                              // | || [O.4] CCP_D44   ||
     pub blank_gutter_lines: usize,                                                                                   // | || [O.4] CCP_F44   ||
-    /** True when Block 5 uses legacy detached `+ - [ DOC:` sub-boxes. */                                            // | || [O.4] CCP_D45   ||
+    /**
+     * True when Block 5 uses legacy detached `+ - [ DOC:` sub-boxes.
+     */                                                                                                              // | || [O.4] CCP_D45   ||
     pub has_detached_doc_box: bool,                                                                                  // | || [O.4] CCP_F45   ||
-    /** True when Block 5 working chambers carry welded `DOC: WHAT/WHY/HOW` lines. */                                // | || [O.4] CCP_D46   ||
+    /**
+     * True when Block 5 working chambers carry welded `DOC: WHAT/WHY/HOW` lines.
+     */                                                                                                              // | || [O.4] CCP_D46   ||
     pub has_room_doc: bool,                                                                                          // | || [O.4] CCP_F46   ||
-    /** Count of `---[ C.x.y:` sub-room dividers observed inside Block 5. */                                         // | || [O.4] CCP_D47   ||
+    /**
+     * Count of `---[ C.x.y:` sub-room dividers observed inside Block 5.
+     */                                                                                                              // | || [O.4] CCP_D47   ||
     pub subroom_count: usize,                                                                                        // | || [O.4] CCP_F47   ||
-    /** Extracted 3-level `Subsection` coordinates (`---[ C.y.z: ... ]---`) inside Block 5. */                       // | || [O.4] CCP_D48   ||
+    /**
+     * Extracted 3-level `Subsection` coordinates (`---[ C.y.z: ... ]---`) inside Block 5.
+     */                                                                                                              // | || [O.4] CCP_D48   ||
     pub subsections_found: Vec<SubsectionCoord>,                                                                     // | || [O.4] CCP_F48   ||
     /**
      * Extracted 4-level `Group` coordinates (`- - [ Group C.y.z.<g>: ... ] - -`) inside Block 5.
      */                                                                                                              // | || [O.4] CCP_D49   ||
     pub groups_found: Vec<GroupCoord>,                                                                               // | || [O.4] CCP_F49   ||
-    /** True when forbidden heap allocator calls appear in active Block 5 code. */                                   // | || [O.4] CCP_D50   ||
+    /**
+     * True when forbidden heap allocator calls appear in active Block 5 code.
+     */                                                                                                              // | || [O.4] CCP_D50   ||
     pub observed_has_heap_alloc: bool,                                                                               // | || [O.4] CCP_F50   ||
-    /** True when active Rust Block 5 exposes `is_*_ready()` and `*_status()`. */                                    // | || [O.4] CCP_D51   ||
+    /**
+     * True when active Rust Block 5 exposes `is_*_ready()` and `*_status()`.
+     */                                                                                                              // | || [O.4] CCP_D51   ||
     pub observed_rust_readiness_probe: bool,                                                                         // | || [O.4] CCP_F51   ||
-    /** True when active Rust Block 5 declares a `pub const *_MODULE_ID` / `*_ID`. */                                // | || [O.4] CCP_D52   ||
+    /**
+     * True when active Rust Block 5 declares a `pub const *_MODULE_ID` / `*_ID`.
+     */                                                                                                              // | || [O.4] CCP_D52   ||
     pub observed_rust_module_id: bool,                                                                               // | || [O.4] CCP_F52   ||
-    /** True when active Go Block 5 exposes `Is*Ready()` and `*Status*()`. */                                        // | || [O.4] CCP_D53   ||
+    /**
+     * True when active Go Block 5 exposes `Is*Ready()` and `*Status*()`.
+     */                                                                                                              // | || [O.4] CCP_D53   ||
     pub observed_go_readiness_probe: bool,                                                                           // | || [O.4] CCP_F53   ||
-    /** True when active Go Block 5 declares a `const *ModuleID` / `*_ID`. */                                        // | || [O.4] CCP_D54   ||
+    /**
+     * True when active Go Block 5 declares a `const *ModuleID` / `*_ID`.
+     */                                                                                                              // | || [O.4] CCP_D54   ||
     pub observed_go_module_id: bool,                                                                                 // | || [O.4] CCP_F54   ||
-    /** Hard geometry faults observed inside a declared Closing Frame or JSON/JSONC. */                              // | || [O.4] CCP_D55   ||
+    /**
+     * Hard geometry faults observed inside a declared Closing Frame or JSON/JSONC.
+     */                                                                                                              // | || [O.4] CCP_D55   ||
     pub frame_geometry_errors: Vec<(usize, String)>,                                                                 // | || [O.4] CCP_F55   ||
-    /** Direct contradictions between `@closing_contract` and live Block 5 code. */                                  // | || [O.4] CCP_D56   ||
+    /**
+     * Direct contradictions between `@closing_contract` and live Block 5 code.
+     */                                                                                                              // | || [O.4] CCP_D56   ||
     pub contradictions: Vec<String>,                                                                                 // | || [O.4] CCP_F56   ||
-    /** True when Block 5 uses modern `100`-col tagged open-border ceilings/floors. */                               // | || [O.4] CCP_D57   ||
+    /**
+     * True when Block 5 uses modern `100`-col tagged open-border ceilings/floors.
+     */                                                                                                              // | || [O.4] CCP_D57   ||
     pub is_open_border_doc: bool,                                                                                    // | || [O.4] CCP_F57   ||
-    /** True when Block 5 was extracted from a pure RFC-8259 `"block_5_closing"` JSON object. */                     // | || [O.4] CCP_D58   ||
+    /**
+     * True when Block 5 was extracted from a pure RFC-8259 `"block_5_closing"` JSON object.
+     */                                                                                                              // | || [O.4] CCP_D58   ||
     pub is_structured_json: bool,                                                                                    // | || [O.4] CCP_F58   ||
-    /** True when Block 5 uses inside-root `100`-col `//` open-border JSONC beams. */                                // | || [O.4] CCP_D59   ||
+    /**
+     * True when Block 5 uses inside-root `100`-col `//` open-border JSONC beams.
+     */                                                                                                              // | || [O.4] CCP_D59   ||
     pub observed_jsonc_open_border: bool,                                                                            // | || [O.4] CCP_F59   ||
-    /** True when active Shell Block 5 defines a `*_is_ready()` readiness gate. */                                   // | || [O.4] CCP_D60   ||
+    /**
+     * True when active Shell Block 5 defines a `*_is_ready()` readiness gate.
+     */                                                                                                              // | || [O.4] CCP_D60   ||
     pub observed_shell_readiness_probe: bool,                                                                        // | || [O.4] CCP_F60   ||
-    /** True when active Shell Block 5 hosts `main`, `runner_main`, or `exec` dispatch. */                           // | || [O.4] CCP_D61   ||
+    /**
+     * True when active Shell Block 5 hosts `main`, `runner_main`, or `exec` dispatch.
+     */                                                                                                              // | || [O.4] CCP_D61   ||
     pub observed_shell_main_or_exec: bool,                                                                           // | || [O.4] CCP_F61   ||
 }                                                                                                                    // | || [O.4] CCP_END   ||
 /**
  * Complete quad-state Block 5 Closing assessment outcome for a single audited file.
+ *
+ * # Fields
+ * - `tier`: final [`ClosingTier`] (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
+ * - `profile`: extracted [`ClosingContractProfile`] truth vector.
+ * - `gaps`: itemized non-blocking upgrade debt descriptions (`empty` when `Standard`).
+ *
+ * # Invariants
+ * `is_standard()` requires both `tier == ClosingTier::Standard` and `gaps.is_empty()`.
+ *
+ * # Diagnostic & DAR Codes
+ * `ClosingTier::Misaligned` corresponds to one or more `[E-CLOS-0501..0505]` DAR tickets
+ * pushed onto `CheckReport`.
  */                                                                                                                  // | || [O.4] DOC_CA    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] CA_DRV    ||
 pub struct ClosingAssessment {                                                                                       // | || [O.4] CA_DEF    ||
-    /** Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`). */                 // | || [O.4] CA_D1     ||
+    /**
+     * Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
+     */                                                                                                              // | || [O.4] CA_D1     ||
     pub tier: ClosingTier,                                                                                           // | || [O.4] CA_F1     ||
-    /** Extracted Block 5 output rooms, `T4` positions, and contract honesty profile. */                             // | || [O.4] CA_D2     ||
+    /**
+     * Extracted Block 5 output rooms, `T4` positions, and contract honesty profile.
+     */                                                                                                              // | || [O.4] CA_D2     ||
     pub profile: ClosingContractProfile,                                                                             // | || [O.4] CA_F2     ||
-    /** Itemized upgrade debt gaps when `tier != Standard`. */                                                       // | || [O.4] CA_D3     ||
+    /**
+     * Itemized upgrade debt gaps when `tier != Standard`.
+     */                                                                                                              // | || [O.4] CA_D3     ||
     pub gaps: Vec<String>,                                                                                           // | || [O.4] CA_F3     ||
 }                                                                                                                    // | || [O.4] CA_END    ||
 /**
  * Quad-state T4 outcome for `closing::types` taxonomy evaluation (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: dedicated Block 5 format kind maps deterministically.
  * - `Await (0)`: `Generic` fallback or standby `None` probe resting cleanly.
- * - `Rollback (-1)`: Block 5 contract or witness taxonomy anomaly (`E-CLOS-0503`).
- * - `Halt (-2)`: Rung-3/6D interlock or self-audit trip (`E-CLOS-0506`).
+ * - `Rollback (-1)`: Block 5 contract or witness taxonomy anomaly.
+ * - `Halt (-2)`: Rung-3/6D interlock or self-audit trip.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte scalar matching Track 0 T4 ordering (`1, 0, -1, -2`).
+ *
+ * # Invariants
+ * Non-negative values (`>= 0`) satisfy Commit Law; negative values refuse leaf baton `0x01`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)` -> `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)` -> `[Tryte5 245/0xF5 Await]` (`CLEAR`).
+ * - `Rollback (-1)` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Halt (-2)` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum ClosingTypesStatus {                                                                                        // | || [O.4] ST_DEF    ||
-    /** Block 5 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`). */                                  // | || [O.4] ST_D1     ||
+    /**
+     * Block 5 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Generic fallback or standby probe resting cleanly (`0:AWAIT`). */                                            // | || [O.4] ST_D2     ||
+    /**
+     * Generic fallback or standby probe resting cleanly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Block 5 contract or taxonomy anomaly caught (`-1:ROLLBACK`). */                                              // | || [O.4] ST_D3     ||
+    /**
+     * Block 5 contract or taxonomy anomaly caught (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-rung interlock or self-audit failure stops closed (`NULL:HALT`). */                                    // | || [O.4] ST_D4     ||
+    /**
+     * Lower-rung interlock or self-audit failure stops closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `closing::types` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `diag_count (4B) + witness_slots (4B) + macro_cpi (1B) + micro_si (1B) + rev_pin (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `diag_count`: active `DIAG_CLOS_*` preset count (`6`).
+ * - `witness_slots`: canonical quad-state witness slot count (`4`: proceed..halt).
+ * - `macro_cpi`: Macro CPI- ground clarity (`+1` clear, `-2` trip).
+ * - `micro_si`: Micro -SI verdict (`+1/0/-1/-2`).
+ * - `rev_pin`: pinned interface revision (`5`).
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * `can_commit_closing_types` requires `diag_count == 6`, `rev_pin == 5`, `macro_cpi > 0`,
+ * `micro_si >= 0`, and `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via `project_closing_types_diag_tag` onto `"E-CLOS-0506"`, `"E-CLOS-0503"`,
+ * or `"CLEAR"`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct ClosingTypesFlightCard {                                                                                  // | || [O.4] FC_DEF    ||
-    /** Active `DIAG_CLOS_*` preset count (`6`). */                                                                  // | || [O.4] FC_D1     ||
+    /**
+     * Active `DIAG_CLOS_*` preset count (`6`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub diag_count: u32,                                                                                             // | || [POD] DIAGS     ||
-    /** Canonical quad-state witness slot count (`4`: proceed..halt). */                                             // | || [O.4] FC_D2     ||
+    /**
+     * Canonical quad-state witness slot count (`4`: proceed..halt).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub witness_slots: u32,                                                                                          // | || [POD] WITS      ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Pinned interface revision (`5`). */                                                                          // | || [O.4] FC_D5     ||
+    /**
+     * Pinned interface revision (`5`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub rev_pin: u8,                                                                                                 // | || [POD] REV       ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `closing::types` Proof Sheet POD synthesized in `A.5`.
  *
- * Interlocks downward on `CORE_SEALED..AUDIT_SEALED`, locking `earned_baton` non-zero (`0x01`
- * in high 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ * # Fields
+ * - `earned_baton`: packs `CLOSING_TYPES_BATON_BIT` (`0x01`) in high 16 bits when valid, else `0`.
+ * - `criteria_mask`: 4-bit pass mask across Sec 1..Sec 4 (`0x000F` full pass).
+ * - `escalation_code`: DAR subcode (`0` clear, `503` rollback, `506` halt).
+ * - `sec1_verify..sec4_emerge`: per-section T4 verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`: monotone meet-semilattice rollups.
+ * - `reserved`: explicit zero tail byte (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * Interlocks downward on `CORE_SEALED..AUDIT_SEALED`; `earned_baton` is non-zero strictly
+ * when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 503`: `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `escalation_code == 506`: `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct ClosingTypesProofSheet {                                                                                  // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`CLOSING_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`). */                           // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`CLOSING_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `503` rollback, `506` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `503` rollback, `506` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -426,10 +694,19 @@ impl ClosingContractProfile {                                                   
      * Returns `true` when extraction recorded any Block 5 geometry fault, Block 1..4 leakage,
      * C++ exception/RTTI violation, or `@closing_contract` contradiction.
      *
+     * # Arguments
+     * - `&self`: Borrowed [`ClosingContractProfile`] produced by `closing::scan`.
+     *
+     * # Returns
+     * `true` if any hard scan fault vector or hazard flag is set, else `false`.
+     *
+     * # Panics & Invariants
+     * Never panics; pure read-only predicate with zero allocation or I/O.
+     *
      * # Diagnostic & DAR Codes
-     * - `frame_geometry_errors` maps to `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`
-     * - `contradictions` maps to `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`
-     * - `has_block_leakage` maps to `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`
+     * - `frame_geometry_errors` maps to `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`.
+     * - `contradictions` maps to `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+     * - `has_block_leakage` maps to `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
      */                                                                                                              // | || [B.1] DOC_HF    ||
     #[must_use]                                                                                                      // | || [B.1] MU_HF     ||
     pub fn has_hard_scan_faults(&self) -> bool {                                                                     // | || [B.1] FN_HF     ||
@@ -441,6 +718,19 @@ impl ClosingContractProfile {                                                   
     /**
      * Returns `true` when Block 5 declared a non-empty `@closing_contract` or JSON
      * `"closing_contract"` map with zero contradictions and zero Block 1..4 leakage.
+     *
+     * # Arguments
+     * - `&self`: Borrowed [`ClosingContractProfile`] under inspection.
+     *
+     * # Returns
+     * `true` when contract keys exist and both `contradictions` and `has_block_leakage` are clear.
+     *
+     * # Panics & Invariants
+     * Never panics; pure read-only check.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` whenever `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or
+     * `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]` faults exist or the contract is absent.
      */                                                                                                              // | || [B.1] DOC_CC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_CC     ||
     pub fn has_complete_contract(&self) -> bool {                                                                    // | || [B.1] FN_CC     ||
@@ -451,6 +741,18 @@ impl ClosingContractProfile {                                                   
     /**
      * Returns the lowercased `class` token declared inside `@closing_contract` or JSON
      * `"closing_contract"`, if present (e.g., `"rust_closing.lib"`, `"shell_closing.script"`).
+     *
+     * # Arguments
+     * - `&self`: Borrowed [`ClosingContractProfile`] holding declared contract keys.
+     *
+     * # Returns
+     * `Some(&str)` for the `"class"` key when present, otherwise `None`.
+     *
+     * # Panics & Invariants
+     * Never panics; O(log N) lookup inside `BTreeMap`.
+     *
+     * # Diagnostic & DAR Codes
+     * Validated downstream against `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]` for class drift.
      */                                                                                                              // | || [B.1] DOC_DC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_DC     ||
     pub fn declared_class(&self) -> Option<&str> {                                                                   // | || [B.1] FN_DC     ||
@@ -468,6 +770,18 @@ impl ClosingAssessment {                                                        
     /**
      * Returns `true` when this Block 5 assessment cleared with zero hard errors
      * (`Standard`, `Minimal`, or `AlignedOutdated`).
+     *
+     * # Arguments
+     * - `&self`: Borrowed [`ClosingAssessment`] produced by `closing::verify`.
+     *
+     * # Returns
+     * `true` for every tier except [`ClosingTier::Misaligned`].
+     *
+     * # Panics & Invariants
+     * Never panics; pure zero-heap `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` strictly when `[E-CLOS-0501..0505]` hard errors forced `Misaligned`.
      */                                                                                                              // | || [B.2] DOC_PT    ||
     #[must_use]                                                                                                      // | || [B.2] MU_PT     ||
     pub const fn is_passing_tier(&self) -> bool {                                                                    // | || [B.2] FN_PT     ||
@@ -476,6 +790,18 @@ impl ClosingAssessment {                                                        
     /**
      * Returns `true` strictly when this file achieved full `+1:STANDARD` Block 5 compliance
      * with zero upgrade debt gaps.
+     *
+     * # Arguments
+     * - `&self`: Borrowed [`ClosingAssessment`] produced by `closing::verify`.
+     *
+     * # Returns
+     * `true` iff `self.tier == ClosingTier::Standard && self.gaps.is_empty()`.
+     *
+     * # Panics & Invariants
+     * Never panics; enforces both tier and zero-gap invariants simultaneously.
+     *
+     * # Diagnostic & DAR Codes
+     * `true` corresponds to `[Tryte5 246/0xF6 Proceed]` (`CLEAR`, zero `[E-CLOS-0501..0505]`).
      */                                                                                                              // | || [B.2] DOC_ST    ||
     #[must_use]                                                                                                      // | || [B.2] MU_ST     ||
     pub fn is_standard(&self) -> bool {                                                                              // | || [B.2] FN_ST     ||
@@ -492,9 +818,21 @@ impl ClosingAssessment {                                                        
 /**
  * Evaluates an optional [`MetadataFileKind`] into its quad-state [`ClosingTypesStatus`].
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] to classify (`None` for standby).
+ *
+ * # Returns
+ * [`ClosingTypesStatus::Proceed`] for dedicated format kinds and [`ClosingTypesStatus::Await`]
+ * for `None` or [`MetadataFileKind::Generic`].
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kinds (`Adoc..Jsonc`) -> `ClosingTypesStatus::Proceed` (`+1:PROCEED`)
- * - `None` or [`MetadataFileKind::Generic`] -> `ClosingTypesStatus::Await` (`0:AWAIT`)
+ * - Dedicated format kinds (`Adoc..Jsonc`) -> `ClosingTypesStatus::Proceed`
+ *   (`[Tryte5 246/0xF6 Proceed]`).
+ * - `None` or [`MetadataFileKind::Generic`] -> `ClosingTypesStatus::Await`
+ *   (`[Tryte5 245/0xF5 Await]`).
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub const fn eval_closing_types_status(kind: Option<MetadataFileKind>) -> ClosingTypesStatus {                       // | || [B.3] FN_EV     ||
@@ -556,6 +894,19 @@ const _: () = assert!(                                                          
 /**
  * Compile-time `const` proof certifying Rung-6E (`0x01`) `closing::types` ABI sizes, downward
  * seals (`CORE_SEALED..AUDIT_SEALED`), and all 6 `DIAG_CLOS_0501..0506` presets.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `ClosingTypesFlightCard` (`12` B), `ClosingTypesProofSheet` (`16` B), Rev `5`,
+ * baton `0x01`, downward seals, non-empty `CLOSING_AUDITOR_ID`, and `6` DAR codes all hold.
+ *
+ * # Panics & Invariants
+ * Never panics; pure `const fn` backed by compile-time `const _: () = assert!(...)` pins.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` return trips `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]` inside `closing_types_self_audit`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn closing_types_static_proof() -> bool {                                                                  // | || [A.1] FN_SP     ||
@@ -582,8 +933,21 @@ pub const fn closing_types_static_proof() -> bool {                             
  * Runs a zero-I/O self-audit over `closing::types` ABI calipers, `DIAG_CLOS_0501..0506` codes,
  * and [`eval_closing_types_status`] routing across dedicated and generic file kinds.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, empty-profile invariants, and kind routing all hold.
+ *
  * # Errors
- * Returns `"E-CLOS-0506"` if any ABI invariant, seal, or taxonomy probe fails.
+ * Returns `Err("E-CLOS-0506")` if any ABI invariant, seal, or taxonomy probe fails.
+ *
+ * # Panics & Invariants
+ * Never panics; executes strictly in memory over stack values with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`: broken caliper or taxonomy self-audit failure.
+ * - Pins `[E-CLOS-0501..0506]` subcode integrity before `closing::scan` and `closing::verify`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn closing_types_self_audit() -> Result<(), &'static str> {                                                      // | || [A.2] FN_SA     ||
     if !closing_types_static_proof() { return Err("E-CLOS-0506"); }                                                  // | || [A.2] SA_SP     ||
@@ -617,6 +981,22 @@ pub fn closing_types_self_audit() -> Result<(), &'static str> {                 
 /**
  * Stack-only `const` triad gate pairing [`closing_types_static_proof`] with
  * [`eval_closing_types_status`].
+ *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] to classify (`None` for standby).
+ *
+ * # Returns
+ * [`ClosingTypesStatus::Halt`] when static calipers fail; otherwise the
+ * [`eval_closing_types_status`] verdict (`Proceed` for dedicated kinds, `Await` for standby).
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)`: `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)`: `[Tryte5 245/0xF5 Await]` (`CLEAR`, standby `None`/`Generic`).
+ * - `Rollback (-1)`: `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` (contract anomaly).
+ * - `Halt (-2)`: `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]` (broken caliper/seal).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub const fn closing_types_triad_gate(kind: Option<MetadataFileKind>) -> ClosingTypesStatus {                        // | || [A.3] FN_TG     ||
@@ -634,6 +1014,21 @@ pub const fn closing_types_triad_gate(kind: Option<MetadataFileKind>) -> Closing
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (Always Pass) inline unit test checking clean profile and `Standard` helpers.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `declared_class`, `has_complete_contract`, and `ClosingAssessment` pass cleanly.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if clean taxonomy predicates drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Proves clean profile yields zero `[E-CLOS-0501..0506]` faults (`Tryte5 246/0xF6`).
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_closing_types_sec1_always_pass_profile_and_assessment() {                                                // | || [A.4] SEC1_PASS ||
         let mut p = ClosingContractProfile::default();                                                               // | || [A.4] T1_P      ||
@@ -643,6 +1038,21 @@ mod tests {                                                                     
         let a = ClosingAssessment { tier: ClosingTier::Standard, profile: p, gaps: Vec::new() };                     // | || [A.4] T1_A      ||
         assert!(a.is_passing_tier() && a.is_standard());                                                             // | || [A.4] T1_OK     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (Never Fail) inline unit test verifying Block 1..4 leakage & `Misaligned` checks.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `has_block_leakage` flags hard faults and `Misaligned` fails tier helpers.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if leakage or `Misaligned` predicates fail to trip.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]` leakage classification on profiles.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_closing_types_sec2_never_fail_leakage_and_misaligned() {                                                 // | || [A.4] SEC2_FAIL ||
         let p = ClosingContractProfile { has_block_leakage: true, ..Default::default() };                            // | || [A.4] T2_P      ||
@@ -652,6 +1062,22 @@ mod tests {                                                                     
         };                                                                                                           // | || [A.4] T2_A1     ||
         assert!(!a.is_passing_tier() && !a.is_standard());                                                           // | || [A.4] T2_BAD    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (Invariants) inline unit test verifying triad routing and `DIAG_CLOS_*` pins.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when `Json`/`Jsonc` route to `Proceed`, `Generic` to `Await`, and subcodes match.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if triad routing or subcodes `501`/`506` shift.
+     *
+     * # Diagnostic & DAR Codes
+     * Pins `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]` and
+     * `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]` subcode invariants.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_closing_types_sec3_invariants_triad_and_diag_codes() {                                                   // | || [A.4] SEC3_INV  ||
         assert_eq!(                                                                                                  // | || [A.4] T3_JSA    ||
@@ -669,6 +1095,21 @@ mod tests {                                                                     
         assert_eq!(DIAG_CLOS_BANNER_MISSING.subcode, 501);                                                           // | || [A.4] T3_D1     ||
         assert_eq!(DIAG_CLOS_SELF_AUDIT_HALT.subcode, 506);                                                          // | || [A.4] T3_D6     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (Emergence) inline unit test verifying 16B ProofSheet, FlightCard, and commit.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when self-audit passes, ProofSheet is valid/sound, and baton `0x01` commits cleanly.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if ProofSheet synthesis or Commit Law regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Certifies zero `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]` failures on leaf baton `0x01`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_closing_types_sec4_emergence_proof_sheet_and_commit() {                                                  // | || [A.4] SEC4_EMER ||
         let ps = closing_types_proof_sheet(Some(MetadataFileKind::Shell));                                           // | || [A.4] T4_PS     ||
@@ -692,6 +1133,21 @@ mod tests {                                                                     
 /**
  * Evaluates Rung-6E (`0x01`) `closing::types` calipers and self-audit once (`1x`), returning a
  * fixed 16-byte [`ClosingTypesProofSheet`] packing `CLOSING_TYPES_BATON_BIT` (`0x01`).
+ *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] passed into Section 3 [`closing_types_triad_gate`].
+ *
+ * # Returns
+ * A 16-byte `#[repr(C)]` [`ClosingTypesProofSheet`] with monotone meet `t4_verdict`, validity,
+ * soundness, escalation subcode, and `earned_baton` (`0x01 << 16` when valid and `t4 >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; deterministic single-pass (`1x`) synthesizer consumed by Block 5 FlightCard.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 0`: clean (`[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`).
+ * - `escalation_code == 503`: rollback (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - `escalation_code == 506`: halt (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn closing_types_proof_sheet(kind: Option<MetadataFileKind>) -> ClosingTypesProofSheet {                         // | || [A.5] FN_PS     ||
@@ -754,10 +1210,21 @@ pub fn closing_types_proof_sheet(kind: Option<MetadataFileKind>) -> ClosingTypes
 /**
  * Synthesizes a 12-byte [`ClosingTypesFlightCard`] from [`closing_types_proof_sheet`] once (`1x`).
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] forwarded once to [`closing_types_proof_sheet`].
+ *
+ * # Returns
+ * A fixed 12-byte [`ClosingTypesFlightCard`] packing `diag_count = 6`, `witness_slots = 4`,
+ * `macro_cpi`, `micro_si`, `rev_pin = 5`, and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; invokes [`closing_types_proof_sheet`] strictly once (`1x`).
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kind -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Standby `None` or `Generic` -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Broken ABI caliper or self-audit -> `macro_cpi = -2`, `micro_si = -2` (`E-CLOS-0506`)
+ * - Dedicated format kind -> `macro_cpi = +1`, `micro_si = +1` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Standby `None` or `Generic` -> `micro_si = 0` (`[Tryte5 245/0xF5 Await]`).
+ * - Broken ABI caliper or self-audit -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn closing_types_flight_card(kind: Option<MetadataFileKind>) -> ClosingTypesFlightCard {                         // | || [C.1] FN_FC     ||
@@ -773,11 +1240,37 @@ pub fn closing_types_flight_card(kind: Option<MetadataFileKind>) -> ClosingTypes
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `closing::types` passes its ABI caliper and taxonomy self-audit cleanly.
+ *
+ * # Arguments
+ * Takes no arguments; delegates directly to [`closing_types_self_audit`].
+ *
+ * # Returns
+ * `true` when [`closing_types_self_audit`] yields `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation and zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_closing_types_ready() -> bool { closing_types_self_audit().is_ok() }                                     // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6E `closing::types` leaf readiness telemetry.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_closing_types_ready`].
+ *
+ * # Returns
+ * Static ASCII status label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn closing_types_status() -> &'static str {                                                                      // | || [C.1] FN_STS    ||
@@ -797,6 +1290,22 @@ pub fn closing_types_status() -> &'static str {                                 
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`ClosingTypesFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingTypesFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); evaluates safe-stop Halt precedence first.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR:PROCEED"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"CLEAR:AWAIT"` -> `[Tryte5 245/0xF5 Await]`.
+ * - `"THROW:ROLLBACK"` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"TRIP:HALT"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_closing_types_rail(card: &ClosingTypesFlightCard) -> &'static str {                             // | || [C.2] FN_PRL    ||
@@ -807,6 +1316,20 @@ pub const fn project_closing_types_rail(card: &ClosingTypesFlightCard) -> &'stat
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`ClosingTypesFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingTypesFlightCard`].
+ *
+ * # Returns
+ * `"E-CLOS-0506"` on halt or `diag_count != 6`, `"E-CLOS-0503"` on rollback, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); mirrors `project_closing_types_rail` safe-stop order.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR"` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+ * - `"E-CLOS-0503"` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"E-CLOS-0506"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_closing_types_diag_tag(card: &ClosingTypesFlightCard) -> &'static str {                         // | || [C.2] FN_TAG    ||
@@ -816,6 +1339,21 @@ pub const fn project_closing_types_diag_tag(card: &ClosingTypesFlightCard) -> &'
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`ClosingTypesFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingTypesFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); return value is strictly bounded in `243..=246`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` (`0xF6`) -> `Proceed` | `245` (`0xF5`) -> `Await`.
+ * - `244` (`0xF4`) -> `Rollback`.
+ * - `243` (`0xF3`) -> `Halt` (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_closing_types_tryte5(card: &ClosingTypesFlightCard) -> u8 {                                     // | || [C.2] FN_PT5    ||
@@ -833,10 +1371,25 @@ pub const fn project_closing_types_tryte5(card: &ClosingTypesFlightCard) -> u8 {
 // || | - - [ Group C.3.1.a: `CLOSING_TYPES_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6E leaf 1 (`closing::types`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1`; asserted at compile time by `closing::scan`, `closing::verify`, and
+ * `closing/mod.rs` before higher Block 5 rooms compile.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CLOSING_TYPES_SEALED: u32 = 1;                                                                           // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `CLOSING_TYPES_MODULE_ID` for `@closing_contract` `module_id=true`.
+ *
+ * # Value & Invariants
+ * Aliases [`CLOSING_TYPES_MODULE_ID`]
+ * (`"omnicode.track7.validator.omnicheck.auditors.framework.closing.types"`)
+ * cleanly so Block 5 `[C.3]` identity checks stay synchronized with Block 2 `[O.3]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const CLOSING_TYPES_CLOSING_ID: &str = CLOSING_TYPES_MODULE_ID;                                                // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -849,6 +1402,22 @@ pub const CLOSING_TYPES_CLOSING_ID: &str = CLOSING_TYPES_MODULE_ID;             
 // || | - - [ Group C.4.1.a: `can_commit_closing_types` & `commit_closing_types_baton` ] - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x01`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingTypesFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `CLOSING_TYPES_SEALED == 1`, `diag_count == 6`, `rev_pin == 5`,
+ * `macro_cpi > 0`, `micro_si >= Await`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); enforces Commit Law refusal for `-1:ROLLBACK` and
+ * `NULL:HALT` cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> baton `0x01` eligible under `[Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`.
+ * - `false` -> rejected under `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or
+ *   `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_closing_types(card: &ClosingTypesFlightCard) -> bool {                                       // | || [C.4] FN_CAN    ||
@@ -863,8 +1432,23 @@ pub const fn can_commit_closing_types(card: &ClosingTypesFlightCard) -> bool {  
 /**
  * Atomically verifies [`can_commit_closing_types`] before releasing leaf baton `0x01`.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingTypesFlightCard`].
+ *
+ * # Returns
+ * `Ok(CLOSING_TYPES_BATON_BIT)` (`0x01`) when [`can_commit_closing_types`] holds.
+ *
  * # Errors
- * Returns `"E-CLOS-0506"` or `"E-CLOS-0503"` whenever Commit Law refuses baton release.
+ * Returns `Err("E-CLOS-0506")` or `Err("E-CLOS-0503")` from [`project_closing_types_diag_tag`]
+ * whenever Commit Law refuses baton release.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject gate with no partial release.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(0x01)` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+ * - `Err("E-CLOS-0503")` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Err("E-CLOS-0506")` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_closing_types_baton(                                                                             // | || [C.4] FN_CMT    ||
     card: &ClosingTypesFlightCard,                                                                                   // | || [C.4] FN_CMT1   ||

@@ -122,7 +122,7 @@
 // || | - - [ Group O.2.1.a: Std Path & Rung-1 Diagnostic Bindings ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use std::path::{Component, Path};                                                                                    // | || [O.2] USE_PTH   ||
 use crate::error::{                                                                                                  // | || [O.2] USE_E1    ||
-    DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk, codes_static_proof,                              // | || [O.2] USE_E2    ||
+    ERROR_SEALED, Tryte5Trunk, codes_static_proof,                                                                   // | || [O.2] USE_E2    ||
 };                                                                                                                 // ==| || [O.2] USE_EE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Revision, Path Depth & Baton Pins | Z=0 PINS ]-----------------------------------------------+ || [REQ] O.3 PINS  ||
@@ -133,104 +133,217 @@ use crate::error::{                                                             
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x02 & 64-Component Path Depth Ceiling ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for `common::paths` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and stamped onto every
+ *   [`PathsFlightCard::rev`] before Block 5 `C.4` [`can_commit_paths_card`] clears commit.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: stamped rev drift or self-audit trip.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const PATHS_REV: u32 = 5;                                                                                      // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit assigned to Rung-2B `common::paths` inside `src/common/mod.rs` (`0x02`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask (`0x02`), disjoint from sibling Rung-2A/2C..2E leaf bits
+ *   and released only when [`PathsProofSheet`] certifies validity.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on self-audit fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const PATHS_BATON_BIT: u32 = 0x02;                                                                             // ==| || [PIN] BATON=02  ||
 /**
- * Maximum permitted path component count before tripping `[E-CORE-0603 | Tryte5 249 TrapBounds]`.
+ * Maximum permitted path component count before tripping depth-overflow rollback (`64`).
+ *
+ * # Value & Invariants
+ * - Fixed at `64` (`usize`), strictly `>= 1`; enforced in [`eval_path_target_status`] to
+ *   prevent pathological or cyclic symlink paths from exhausting recursive tooling.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: path depth exceeds `64`.
  */                                                                                                                  // | || [O.3] DOC_DEP   ||
 pub const PATHS_MAX_REL_DEPTH: usize = 64;                                                                         // ==| || [PIN] DEP=64    ||
 /**
  * Bitflag (`0x01`) set on [`PathsFlightCard::kind_flags`] for Cargo-strict TOML manifests.
+ *
+ * # Value & Invariants
+ * - Single-bit flag (`1 << 0`), disjoint from `PATHS_FLAG_CMAKE..PATHS_FLAG_JSONC`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: verified in `paths_self_audit`.
  */                                                                                                                  // | || [O.3] DOC_F01   ||
 pub const PATHS_FLAG_CARGO: u8 = 0x01;                                                                               // | || [PIN] FLG_01    ||
 /**
  * Bitflag (`0x02`) set on [`PathsFlightCard::kind_flags`] for reusable `*.cmake` modules.
+ *
+ * # Value & Invariants
+ * - Single-bit flag (`1 << 1`), disjoint from sibling `PATHS_FLAG_*` bit positions.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: verified in `paths_self_audit`.
  */                                                                                                                  // | || [O.3] DOC_F02   ||
 pub const PATHS_FLAG_CMAKE: u8 = 0x02;                                                                               // | || [PIN] FLG_02    ||
 /**
  * Bitflag (`0x04`) set on [`PathsFlightCard::kind_flags`] for `validator/templates/` paths.
+ *
+ * # Value & Invariants
+ * - Single-bit flag (`1 << 2`), set whenever [`is_templates_dir_path`] returns `true`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: verified in `paths_self_audit`.
  */                                                                                                                  // | || [O.3] DOC_F04   ||
 pub const PATHS_FLAG_TEMPLATES: u8 = 0x04;                                                                           // | || [PIN] FLG_04    ||
 /**
  * Bitflag (`0x08`) set on [`PathsFlightCard::kind_flags`] for C/C++ sub-orchestrator headers.
+ *
+ * # Value & Invariants
+ * - Single-bit flag (`1 << 3`), set whenever [`is_c_sub_orchestrator_path`] returns `true`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: verified in `paths_self_audit`.
  */                                                                                                                  // | || [O.3] DOC_F08   ||
 pub const PATHS_FLAG_C_SUB_ORCH: u8 = 0x08;                                                                          // | || [PIN] FLG_08    ||
 /**
  * Bitflag (`0x10`) set on [`PathsFlightCard::kind_flags`] for POSIX/Bash `.sh`/`.bash` scripts.
+ *
+ * # Value & Invariants
+ * - Single-bit flag (`1 << 4`), set whenever [`is_shell_script_path`] returns `true`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: verified in `paths_self_audit`.
  */                                                                                                                  // | || [O.3] DOC_F10   ||
 pub const PATHS_FLAG_SHELL: u8 = 0x10;                                                                               // | || [PIN] FLG_10    ||
 /**
  * Bitflag (`0x20`) set on [`PathsFlightCard::kind_flags`] for strict RFC-8259 `.json` files.
+ *
+ * # Value & Invariants
+ * - Single-bit flag (`1 << 5`), set whenever [`is_json_path`] returns `true`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: verified in `paths_self_audit`.
  */                                                                                                                  // | || [O.3] DOC_F20   ||
 pub const PATHS_FLAG_JSON: u8 = 0x20;                                                                                // | || [PIN] FLG_20    ||
 /**
  * Bitflag (`0x40`) set on [`PathsFlightCard::kind_flags`] for JSONC configuration targets.
+ *
+ * # Value & Invariants
+ * - Single-bit flag (`1 << 6`), set whenever [`is_jsonc_path`] returns `true`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: verified in `paths_self_audit`.
  */                                                                                                                  // | || [O.3] DOC_F40   ||
 pub const PATHS_FLAG_JSONC: u8 = 0x40;                                                                             // ==| || [PIN] FLG_40    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quad-State Status, 20B Flight Card, 16B Proof Sheet & Diagnostic Presets | Z=0 ONTOLOGY ]--------------+ || [O.4] ONTOLOGY  ||
-// || | DOC: WHAT - Defines `PathsStatus`, 20B `PathsFlightCard`, 16B `PathsProofSheet` & `DIAG_PATHS_*` presets.       | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Defines `PathsStatus`, 20B `PathsFlightCard`, 16B `PathsProofSheet` & `DIAG_PATHS_*` re-exports.    | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Binds deterministic path-kind flags and traversal rejection onto fixed stack PODs & DAR codes.      | || [O.4] DOC_WHY   ||
-// || | DOC: HOW  - `O.4.1` defines enum & 20B/16B PODs; `O.4.2` declares `E-CORE-0601..0604` presets.                  | || [O.4] DOC_HOW   ||
+// || | DOC: HOW  - `O.4.1` defines enum & 20B/16B PODs; `O.4.2` re-exports `E-CORE-0601..0604` from `crate::error`.    | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Quad-State PathsStatus, 20B Flight Card & 16B Proof Sheet ([MIN/REQ]) ]---------------------------- | || [O.4.1] PODS    ||
 // || | - - [ Group O.4.1.a: PathsStatus Enum & 20B PathsFlightCard POD ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome governing `common::paths` classification and safety guards.
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: well-formed path within depth bounds and zero parent `..` traversal.
  * - `Await (0)`: optional path absent (`None`) resting calmly at `Tryte5 245`.
- * - `Rollback (-1)`: empty path (`E-CORE-0602`) or depth `> 64` (`E-CORE-0603`).
- * - `Halt (-2)`: parent `..` traversal (`E-CORE-0601`) or self-audit trip (`E-CORE-0604`).
+ * - `Rollback (-1)`: empty path or component depth exceeding `64`.
+ * - `Halt (-2)`: parent `..` traversal or downward seal/self-audit trip.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(i8)]`, exact size `1` byte, alignment `1` (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - Discriminants match the universal Track 0 T4 lattice (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: parent `..` traversal.
+ * - `[E-CORE-0602 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: empty path target string.
+ * - `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: depth exceeds `64`.
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-1 seal or self-audit trip.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum PathsStatus {                                                                                               // | || [O.4] ST_DEF    ||
-    /** Well-formed path cleared for downstream auditing (`+1:PROCEED`). */                                          // | || [O.4] ST_D1     ||
+    /**
+     * Well-formed path cleared for downstream auditing (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Optional path slot absent at standby (`0:AWAIT`). */                                                         // | || [O.4] ST_D2     ||
+    /**
+     * Optional path slot absent resting calmly at standby (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Empty path (`0602`) or component depth overflow (`0603`) (`-1:ROLLBACK`). */                                 // | || [O.4] ST_D3     ||
+    /**
+     * Empty path (`0602`) or component depth overflow (`0603`) (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Parent `..` traversal (`0601`) or self-audit trip (`0604`) (`NULL:HALT`). */                                 // | || [O.4] ST_D4     ||
+    /**
+     * Parent `..` traversal (`0601`) or self-audit trip (`0604`) (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Flight Card POD emitted by Block 5 `C.1`.
  *
- * # ABI Layout (`20` bytes, alignment `4`, zero hidden padding)
- * `rev (4B) + baton_mask (4B) + comp_count (4B) + dar_code (2B) + kind_flags (1B) +`
- * `tryte5_trunk (1B) + macro_cpi (1B) + micro_si (1B) + has_ext (1B) + reserved (1B) = 20B`.
+ * # Fields
+ * - `rev`, `baton_mask`, `comp_count`: ABI rev (`5`), earned baton (`0x02`), component count.
+ * - `dar_code`, `kind_flags`, `tryte5_trunk`: DAR subcode (`0 | 601..=604`), class bitmask, tag.
+ * - `macro_cpi`, `micro_si`, `has_ext`, `reserved`: dual-rail T4 verdicts, extension flag, pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `20` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 4 + 4 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 20` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask == PATHS_BATON_BIT` iff `macro_cpi == 1 && micro_si >= 0 && dar_code == 0`.
+ * - `reserved` is always `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601..0604 | Tryte5 243..255]`: carried in `dar_code` and `tryte5_trunk`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct PathsFlightCard {                                                                                         // | || [O.4] FC_DEF    ||
-    /** Interface revision stamped by preflight (`PATHS_REV == 5`). */                                               // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision stamped by preflight (`PATHS_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-2B baton (`PATHS_BATON_BIT = 0x02`) when `>= 0:AWAIT`, else `0x00`. */                           // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-2B baton (`PATHS_BATON_BIT = 0x02`) when `>= 0:AWAIT`, else `0x00`.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Observed path component count (`0` when absent or empty). */                                                 // | || [O.4] FC_F3     ||
+    /**
+     * Observed path component count (`0` when absent or empty).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub comp_count: u32,                                                                                             // | || [POD] COMPS     ||
-    /** Module DAR subcode (`0` clean, or `601..=604` matching `E-CORE-0601..0604`). */                              // | || [O.4] FC_F4     ||
+    /**
+     * Module DAR subcode (`0` when clean, or `601..=604` matching `E-CORE-0601..0604`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
     /**
      * Bitmask of matched path classes (`0x01` Cargo, `0x02` CMake, `0x04` Templates,
      * `0x08` CSubOrch, `0x10` Shell, `0x20` Json, `0x40` Jsonc).
      */                                                                                                              // | || [O.4] FC_F5     ||
     pub kind_flags: u8,                                                                                              // | || [POD] FLAGS     ||
-    /** Active Track 0 Tryte5 sentinel trunk byte (`243..=255`). */                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Active Track 0 Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire). */                                                  // | || [O.4] FC_F7     ||
+    /**
+     * Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro `-SI` verdict (`+1/0/-1/-2` matching [`PathsStatus`]). */                                              // | || [O.4] FC_F8     ||
+    /**
+     * Micro `-SI` verdict (`+1/0/-1/-2` matching [`PathsStatus`]).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when the path carries a non-empty file extension, else `0`. */                                           // | || [O.4] FC_F9     ||
+    /**
+     * Extension presence indicator (`1` when path carries a non-empty extension, else `0`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub has_ext: u8,                                                                                                 // | || [POD] HAS_EXT   ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`). */                                    // | || [O.4] FC_F10    ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 // || | - - [ Group O.4.1.b: 16-Byte Zero-Padding Rung-2B Proof Sheet POD ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.b   ||
@@ -239,71 +352,85 @@ pub struct PathsFlightCard {                                                    
  *
  * Interlocks downward on sealed Rung 1 (`ERROR_SEALED == 1 && codes_static_proof()`) and
  * synthesizes Sec 1..Sec 4 verdicts once (`1x`) to release or withhold `earned_baton`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone lattice summary and zero pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 2 + 2 + 8*1 = 16` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601..0604 | Tryte5 243..255]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct PathsProofSheet {                                                                                         // | || [O.4] PS_DEF    ||
-    /** Earned Rung-2B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-2B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-2B DAR subcode (`601`, `602`, `603`, or `604`). */                                // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-2B DAR subcode (`601`, `602`, `603`, or `604`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static caliper and Rung-1 baton verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static caliper and Rung-1 baton verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 non-destructive self-audit verdict (`+1` or `-2`). */                                              // | || [O.4] PS_F5     ||
-    pub sec2_validate: i8,                                                                                           // | || [O.4] PS_S2     ||
-    /** Section 3 live path guard verdict (`+1`, `0`, `-1`, or `-2`). */                                             // | || [O.4] PS_F6     ||
+    /**
+     * Section 2 non-destructive self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
+    pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
+    /**
+     * Section 3 live path guard verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
-// || | ---[ O.4.2: Canonical Rung-2B Diagnostic Code Presets ([STD]) ]------------------------------------------------ | || [O.4.2] PRESETS ||
+// || | ---[ O.4.2: Canonical Rung-2B Diagnostic Code Re-Exports ([STD]) ]--------------------------------------------  | || [O.4.2] PRESETS ||
 // || | - - [ Group O.4.2.a: Traversal, Empty-Path, Depth & Self-Audit Diagnostic Constants ] - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
 /**
- * `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: Parent `..` traversal component.
+ * Re-exports the canonical Rung-2B `common::paths` diagnostic codes from Rung 1 `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_PATHS_TRAVERSAL`: `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`
+ * - `DIAG_PATHS_EMPTY`: `[E-CORE-0602 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ * - `DIAG_PATHS_DEPTH_OVER`: `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_PATHS_SELF_AUDIT`: `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.4] DOC_601   ||
-pub const DIAG_PATHS_TRAVERSAL: OmniDiagCode = OmniDiagCode::with_trunk(                                             // | || [O.4] D601_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D601_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D601_3    ||
-    601,                                                                                                             // | || [O.4] D601_4    ||
-    Tryte5Trunk::NullSentinel,                                                                                       // | || [O.4] D601_5    ||
-);                                                                                                                   // | || [O.4] D601_E    ||
-/**
- * `[E-CORE-0602 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Empty path target string.
- */                                                                                                                  // | || [O.4] DOC_602   ||
-pub const DIAG_PATHS_EMPTY: OmniDiagCode = OmniDiagCode::with_trunk(                                                 // | || [O.4] D602_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D602_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D602_3    ||
-    602,                                                                                                             // | || [O.4] D602_4    ||
-    Tryte5Trunk::TrapBus,                                                                                            // | || [O.4] D602_5    ||
-);                                                                                                                   // | || [O.4] D602_E    ||
-/**
- * `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Path depth exceeds `64` components.
- */                                                                                                                  // | || [O.4] DOC_603   ||
-pub const DIAG_PATHS_DEPTH_OVER: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] D603_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D603_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D603_3    ||
-    603,                                                                                                             // | || [O.4] D603_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D603_5    ||
-);                                                                                                                   // | || [O.4] D603_E    ||
-/**
- * `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-1 baton or `paths_self_audit` trip.
- */                                                                                                                  // | || [O.4] DOC_604   ||
-pub const DIAG_PATHS_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] D604_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D604_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D604_3    ||
-    604,                                                                                                             // | || [O.4] D604_4    ||
-    Tryte5Trunk::Halt,                                                                                               // | || [O.4] D604_5    ||
-);                                                                                                                   // | || [O.4] D604_E    ||
+pub use crate::error::{                                                                                              // | || [O.4] D601_1    ||
+    DIAG_PATHS_DEPTH_OVER, DIAG_PATHS_EMPTY, DIAG_PATHS_SELF_AUDIT, DIAG_PATHS_TRAVERSAL,                            // | || [O.4] D601_2    ||
+};                                                                                                                 // ==| || [O.4] D604_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Keeps file-kind detection uniform so tools never confuse manifests with code modules.  : || [O.5] HUMAN     ||
@@ -336,6 +463,19 @@ pub const DIAG_PATHS_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(       
 // || | - - [ Group B.1.1.a: Lowercase Extension, ParentDir Guard & Living Template Rules ] - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Returns the lowercase file extension (without leading dot), or `""` when absent.
+ *
+ * # Arguments
+ * - `path`: Filesystem path whose trailing extension is normalized.
+ *
+ * # Returns
+ * - Owned ASCII-lowercased extension `String`, or an empty `String` if `path` has no UTF-8
+ *   extension.
+ *
+ * # Panics & Invariants
+ * - Never panics; performs zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: normalization verified in self-audit.
  */                                                                                                                  // | || [B.1] DOC_EXT   ||
 #[must_use]                                                                                                          // | || [B.1] MU_EXT    ||
 pub fn lower_extension(path: &Path) -> String {                                                                      // | || [B.1] FN_EXT    ||
@@ -347,9 +487,17 @@ pub fn lower_extension(path: &Path) -> String {                                 
 /**
  * Returns `true` when `path` contains a `..` (`Component::ParentDir`) traversal segment.
  *
- * # Diagnostic & DAR Code
- * Returning `true` triggers `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]` in
- * [`eval_path_target_status`].
+ * # Arguments
+ * - `path`: Candidate relative or absolute filesystem path to inspect.
+ *
+ * # Returns
+ * - `true` iff any path component equals `Component::ParentDir`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O, linear over `path.components()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: `true` triggers traversal halt.
  */                                                                                                                  // | || [B.1] DOC_TRV   ||
 #[must_use]                                                                                                          // | || [B.1] MU_TRV    ||
 pub fn has_parent_traversal(path: &Path) -> bool {                                                                   // | || [B.1] FN_TRV    ||
@@ -357,6 +505,18 @@ pub fn has_parent_traversal(path: &Path) -> bool {                              
 }                                                                                                                    // | || [B.1] FN_TRVE   ||
 /**
  * Returns `true` when `path` resides inside a `validator/templates/` directory tree.
+ *
+ * # Arguments
+ * - `path`: Target path checked for ordered `validator` followed by `templates` components.
+ *
+ * # Returns
+ * - `true` when case-insensitive `"validator"` precedes `"templates"` in `path`; else `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure in-memory component scan setting [`PATHS_FLAG_TEMPLATES`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: template routing checked in self-audit.
  */                                                                                                                  // | || [B.1] DOC_TPL   ||
 #[must_use]                                                                                                          // | || [B.1] MU_TPL    ||
 pub fn is_templates_dir_path(path: &Path) -> bool {                                                                  // | || [B.1] FN_TPL    ||
@@ -373,6 +533,20 @@ pub fn is_templates_dir_path(path: &Path) -> bool {                             
 }                                                                                                                    // | || [B.1] FN_TPLE   ||
 /**
  * Returns `true` when `path` or `text` identifies a living `v0.2.0` template schema buffer.
+ *
+ * # Arguments
+ * - `path`: Target file path checked via [`is_templates_dir_path`].
+ * - `text`: Raw file text inspected for `schema_tier=template_schema`.
+ *
+ * # Returns
+ * - `true` when either `text` declares `schema_tier=template_schema` or `path` sits inside
+ *   `validator/templates/`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: template detection checked in audit.
  */                                                                                                                  // | || [B.1] DOC_TSB   ||
 #[must_use]                                                                                                          // | || [B.1] MU_TSB    ||
 pub fn is_template_schema_buffer(path: &Path, text: &str) -> bool {                                                  // | || [B.1] FN_TSB    ||
@@ -387,6 +561,18 @@ pub fn is_template_schema_buffer(path: &Path, text: &str) -> bool {             
 // || | - - [ Group B.2.1.a: Cargo, CMake, Makefile Forwarder & C/C++ Sub-Orchestrator Rules ] - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 /**
  * Returns `true` for a Cargo workspace configuration manifest (`.cargo/config.toml` or templates).
+ *
+ * # Arguments
+ * - `path`: Target path inspected for `.cargo/config.toml` or `*_cargo_config.toml` templates.
+ *
+ * # Returns
+ * - `true` when `path` matches a Cargo workspace configuration manifest; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; case-insensitive ASCII filename and component check with zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Cargo config match verified in audit.
  */                                                                                                                  // | || [B.2] DOC_CFG   ||
 #[must_use]                                                                                                          // | || [B.2] MU_CFG    ||
 pub fn is_cargo_config_toml_path(path: &Path) -> bool {                                                              // | || [B.2] FN_CFG    ||
@@ -407,6 +593,18 @@ pub fn is_cargo_config_toml_path(path: &Path) -> bool {                         
 }                                                                                                                    // | || [B.2] FN_CFGE   ||
 /**
  * Returns `true` for a Cargo crate manifest (`Cargo.toml` or Cargo manifest templates).
+ *
+ * # Arguments
+ * - `path`: Target path whose filename is checked against `Cargo.toml` and `*_cargo.toml`.
+ *
+ * # Returns
+ * - `true` for Cargo crate manifests and their living templates; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, case-insensitive ASCII filename match.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Cargo manifest check verified in audit.
  */                                                                                                                  // | || [B.2] DOC_MAN   ||
 #[must_use]                                                                                                          // | || [B.2] MU_MAN    ||
 pub fn is_cargo_manifest_toml_path(path: &Path) -> bool {                                                            // | || [B.2] FN_MAN    ||
@@ -419,6 +617,19 @@ pub fn is_cargo_manifest_toml_path(path: &Path) -> bool {                       
 }                                                                                                                    // | || [B.2] FN_MANE   ||
 /**
  * Returns `true` when `path` uses Cargo-strict manifest or workspace config TOML syntax.
+ *
+ * # Arguments
+ * - `path`: Target path checked via [`is_cargo_manifest_toml_path`] and
+ *   [`is_cargo_config_toml_path`].
+ *
+ * # Returns
+ * - `true` if `path` is any Cargo-strict TOML file (`PATHS_FLAG_CARGO`); otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure boolean disjunction over in-memory path checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Cargo strict routing checked in audit.
  */                                                                                                                  // | || [B.2] DOC_STR   ||
 #[must_use]                                                                                                          // | || [B.2] MU_STR    ||
 pub fn is_cargo_strict_toml_path(path: &Path) -> bool {                                                              // | || [B.2] FN_STR    ||
@@ -426,6 +637,19 @@ pub fn is_cargo_strict_toml_path(path: &Path) -> bool {                         
 }                                                                                                                    // | || [B.2] FN_STRE   ||
 /**
  * Returns `true` for reusable CMake modules (`*.cmake`, excluding root orchestrator templates).
+ *
+ * # Arguments
+ * - `path`: Target path inspected for reusable `.cmake` module filenames.
+ *
+ * # Returns
+ * - `true` for reusable `*.cmake` modules (`PATHS_FLAG_CMAKE`); `false` for `CMakeLists.txt`,
+ *   `cmake.slate`, and root single-block `.cmake` orchestrator templates.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, case-insensitive ASCII check.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: CMake module routing checked in audit.
  */                                                                                                                  // | || [B.2] DOC_CMK   ||
 #[must_use]                                                                                                          // | || [B.2] MU_CMK    ||
 pub fn is_cmake_module_path(path: &Path) -> bool {                                                                   // | || [B.2] FN_CMK    ||
@@ -446,6 +670,19 @@ pub fn is_cmake_module_path(path: &Path) -> bool {                              
 }                                                                                                                    // | || [B.2] FN_CMKE   ||
 /**
  * Returns `true` when `path` or `text` represents a Class B root Makefile forwarder.
+ *
+ * # Arguments
+ * - `path`: Target Makefile path checked for `"forwarder"` in its filename.
+ * - `text`: Raw file content checked for `makefile_*.forwarder` or `gnu_makefile_forwarder`.
+ *
+ * # Returns
+ * - `true` when `path` or `text` identifies a root Makefile forwarder; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Makefile forwarder checked in audit.
  */                                                                                                                  // | || [B.2] DOC_MK    ||
 #[must_use]                                                                                                          // | || [B.2] MU_MK     ||
 pub fn is_makefile_forwarder_path(path: &Path, text: &str) -> bool {                                                 // | || [B.2] FN_MK     ||
@@ -462,6 +699,20 @@ pub fn is_makefile_forwarder_path(path: &Path, text: &str) -> bool {            
  *
  * Matches `*_sub_orchestrator.{h,hpp}` filenames and `c_*.sub_orchestrator` /
  * `cpp_*.sub_orchestrator` / `class=c_sub_orchestrator` contract declarations.
+ *
+ * # Arguments
+ * - `path`: Target header path checked for `_sub_orchestrator.` in its filename.
+ * - `text`: Raw header content checked for C/C++ sub-orchestrator class contracts.
+ *
+ * # Returns
+ * - `true` when `path` or `text` denotes a C/C++ sub-orchestrator (`PATHS_FLAG_C_SUB_ORCH`);
+ *   otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure in-memory ASCII substring inspection.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: sub-orchestrator checked in audit.
  */                                                                                                                  // | || [B.2] DOC_CSO   ||
 #[must_use]                                                                                                          // | || [B.2] MU_CSO    ||
 pub fn is_c_sub_orchestrator_path(path: &Path, text: &str) -> bool {                                                 // | || [B.2] FN_CSO    ||
@@ -482,14 +733,21 @@ pub fn is_c_sub_orchestrator_path(path: &Path, text: &str) -> bool {            
 /**
  * Returns `true` when `path` uses a POSIX/Bash shell script extension (`.sh` or `.bash`).
  *
- * # Grain & Subclass Routing
  * Routes executable shell scripts to `MetadataFileKind::Shell` (`ClosedOptionAVault` with bare
- * Line-1 `#!/usr/bin/env bash` shebang support) and sets [`PATHS_FLAG_SHELL`] (`0x10`) inside
- * [`eval_path_target_status`].
+ * Line-1 `#!/usr/bin/env bash` shebang support) and sets [`PATHS_FLAG_SHELL`] (`0x10`).
+ *
+ * # Arguments
+ * - `path`: Target path whose lowercase extension is tested against `"sh"` and `"bash"`.
+ *
+ * # Returns
+ * - `true` iff `lower_extension(path)` equals `"sh"` or `"bash"`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O.
  *
  * # Diagnostic & DAR Codes
- * - Parent `..` traversal in shell paths still trips `[E-CORE-0601 | Tryte5 255/0xFF]`
- * - Shell files bypass passive W^X `#!` lockout (`[E-META-0104 | Tryte5 243/0xF3 Halt]`)
+ * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: parent `..` still halts.
+ * - `[E-META-0104 | Tryte5 243/0xF3 Halt | NULL:HALT]`: shell files bypass passive W^X `#!`.
  */                                                                                                                  // | || [B.2] DOC_SH    ||
 #[must_use]                                                                                                          // | || [B.2] MU_SH     ||
 pub fn is_shell_script_path(path: &Path) -> bool {                                                                   // | || [B.2] FN_SH     ||
@@ -499,13 +757,20 @@ pub fn is_shell_script_path(path: &Path) -> bool {                              
  * Returns `true` when `path` targets a JSONC configuration file (`.jsonc`, `devcontainer.json`,
  * `tsconfig.json`, `jsconfig.json`, or `.vscode/<file>.json`).
  *
- * # Grain & Subclass Routing
  * Routes comment-bearing JSON configurations to `MetadataFileKind::Jsonc` (`OpenTaggedBorder`
- * using inside-root `100`-col `//` beams with zero C-style block comments) and sets
- * [`PATHS_FLAG_JSONC`] (`0x40`) inside [`eval_path_target_status`].
+ * using inside-root `100`-col `//` beams) and sets [`PATHS_FLAG_JSONC`] (`0x40`).
+ *
+ * # Arguments
+ * - `path`: Target path inspected for `.jsonc` or known JSONC configuration filenames/folders.
+ *
+ * # Returns
+ * - `true` when `path` is classified as JSONC; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; mutually exclusive with [`is_json_path`].
  *
  * # Diagnostic & DAR Codes
- * - Pre-root or C-style block comments in JSONC trip `[E-META-0102 | Tryte5 249/0xF9]`
+ * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: pre-root or block comments.
  */                                                                                                                  // | || [B.2] DOC_JC    ||
 #[must_use]                                                                                                          // | || [B.2] MU_JC     ||
 pub fn is_jsonc_path(path: &Path) -> bool {                                                                          // | || [B.2] FN_JC     ||
@@ -525,14 +790,22 @@ pub fn is_jsonc_path(path: &Path) -> bool {                                     
 /**
  * Returns `true` when `path` targets a strict RFC-8259 `.json` file (excluding JSONC targets).
  *
- * # Grain & Subclass Routing
- * Routes pure commentless JSON contracts and SSOT registries to `MetadataFileKind::Json`
- * (`StructuredJsonObject` using `"block_1_metadata".."block_5_closing"` keys) and sets
- * [`PATHS_FLAG_JSON`] (`0x20`) inside [`eval_path_target_status`].
+ * Routes commentless JSON contracts and SSOT registries to `MetadataFileKind::Json`
+ * (`StructuredJsonObject` with `"block_1_metadata".."block_5_closing"`) and sets
+ * [`PATHS_FLAG_JSON`] (`0x20`).
+ *
+ * # Arguments
+ * - `path`: Target path checked for `.json` extension with `!is_jsonc_path(path)`.
+ *
+ * # Returns
+ * - `true` iff `path` is a strict RFC-8259 `.json` file; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly disjoint from [`is_jsonc_path`].
  *
  * # Diagnostic & DAR Codes
- * - Any `//`, C-style block, or `#` comment in pure JSON trips `[E-META-0102 | Tryte5 249/0xF9]`
- * - Executable `#!` on Line 1 of pure JSON trips `[E-META-0104 | Tryte5 243/0xF3 Halt]`
+ * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: comments inside pure JSON.
+ * - `[E-META-0104 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `#!` shebang on pure JSON Line 1.
  */                                                                                                                  // | || [B.2] DOC_JS    ||
 #[must_use]                                                                                                          // | || [B.2] MU_JS     ||
 pub fn is_json_path(path: &Path) -> bool {                                                                           // | || [B.2] FN_JS     ||
@@ -548,12 +821,23 @@ pub fn is_json_path(path: &Path) -> bool {                                      
 /**
  * Evaluates an optional [`Path`] into `(PathsStatus, comp_count, kind_flags, dar_code)`.
  *
+ * # Arguments
+ * - `path`: Optional target path (`None` enters calm standby `0:AWAIT`).
+ *
+ * # Returns
+ * - `(PathsStatus::Await, 0, 0, 0)` on `None`.
+ * - `(PathsStatus::Rollback, 0, 0, 602)` on empty path.
+ * - `(PathsStatus::Halt, count, 0, 601)` on parent `..` traversal component.
+ * - `(PathsStatus::Rollback, count, 0, 603)` when `count > PATHS_MAX_REL_DEPTH` (`64`).
+ * - `(PathsStatus::Proceed, count, kind_flags, 0)` on clean paths with matched class flags.
+ *
+ * # Panics & Invariants
+ * - Never panics; clamps component counts via `u32::try_from(...).unwrap_or(u32::MAX)`.
+ *
  * # Diagnostic & DAR Codes
- * - `None` -> `(PathsStatus::Await, 0, 0, 0)`
- * - Empty path -> `(PathsStatus::Rollback, 0, 0, 602)` (`E-CORE-0602`)
- * - Parent `..` component -> `(PathsStatus::Halt, count, 0, 601)` (`E-CORE-0601`)
- * - Depth `> 64` -> `(PathsStatus::Rollback, count, 0, 603)` (`E-CORE-0603`)
- * - Clean path -> `(PathsStatus::Proceed, count, flags, 0)`
+ * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: parent `..` traversal.
+ * - `[E-CORE-0602 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: empty path target string.
+ * - `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: component depth `> 64`.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_path_target_status(path: Option<&Path>) -> (PathsStatus, u32, u8, u16) {                                 // | || [B.3] FN_EV     ||
@@ -633,9 +917,21 @@ const _: () = assert!(                                                          
 /**
  * Executes a non-destructive self-audit verifying path classifiers and traversal guards.
  *
+ * # Arguments
+ * - None; exercises Cargo, CMake, Makefile forwarder, sub-orchestrator, template, shell, JSON,
+ *   JSONC, empty-path, and `..` traversal checks purely in memory.
+ *
+ * # Returns
+ * - `Ok(())` when every Rung-2B classifier and guard holds cleanly.
+ *
  * # Errors
- * Returns `Err("[E-CORE-0604] ...")` (`Tryte5 243/0xF3 Halt`) if any manifest, template,
- * sub-orchestrator, or traversal predicate drifts.
+ * - Returns `Err(&'static str)` tagged `[E-CORE-0604]` if any path predicate drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: path classifier self-audit trip.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn paths_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] SELF      ||
     if ERROR_SEALED != 1                                                                                             // | || [A.2] SA_R1     ||
@@ -673,10 +969,21 @@ pub fn paths_self_audit() -> Result<(), &'static str> {                         
 /**
  * Runs the live Signal Triad gate over `Option<&Path>`, returning [`PathsStatus`].
  *
+ * # Arguments
+ * - `path`: Optional target path (`None` yields `PathsStatus::Await`).
+ *
+ * # Returns
+ * - [`PathsStatus::Halt`] on self-audit failure or `..` traversal, else
+ *   [`eval_path_target_status`] verdict.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed (`Halt`) when [`paths_self_audit`] fails ahead of path checks.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `PathsStatus::Halt` (`[E-CORE-0604 | Tryte5 243/0xF3 Halt]`)
- * - Parent `..` traversal -> `PathsStatus::Halt` (`[E-CORE-0601 | Tryte5 255/0xFF]`)
- * - Empty path or depth `> 64` -> `PathsStatus::Rollback` (`E-CORE-0602`/`0603`)
+ * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: parent `..` traversal.
+ * - `[E-CORE-0602 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: empty path target string.
+ * - `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: component depth `> 64`.
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: preflight self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn paths_triad_gate(path: Option<&Path>) -> PathsStatus {                                                        // | || [A.3] TRIAD_FN  ||
@@ -698,6 +1005,22 @@ pub fn paths_triad_gate(path: Option<&Path>) -> PathsStatus {                   
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW_IT  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies extension normalization, template/sub-orchestrator
+     * recognition, Flight Card clearance, and C.4 ext commit (`B.1`/`B.2`/`C.1`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if clean template paths fail recognition or C.4 commit.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0601..0604 | Tryte5 243..255]`: verifies clean `+1:PROCEED` (`0` faults).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_paths_sec1_always_pass_manifests_and_templates() {                                                       // | || [A.4] SEC1_PASS ||
         let p = Path::new("validator/templates/rust/body_block.rs");                                                 // | || [A.4] T1_P      ||
@@ -709,6 +1032,23 @@ mod tests {                                                                     
         assert!(can_commit_paths_card(&card));                                                                       // | || [A.4] T1_CAN    ||
         assert_eq!(commit_normalized_ext(&card, p).as_deref(), Ok("rs"));                                            // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): proves `..` traversal halts (`E-CORE-0601`, Tryte5 `255`), empty path
+     * rolls back (`E-CORE-0602`), and C.4 refuses commit on both (`B.1`/`B.3`/`C.2`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if unsafe traversal or empty targets slip past commit refusal.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: `"src/../secret.rs"`.
+     * - `[E-CORE-0602 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: empty `""` path.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_paths_sec2_never_fail_rejects_traversal_and_empty() {                                                    // | || [A.4] SEC2_FAIL ||
         let bad_trv = Path::new("src/../secret.rs");                                                                 // | || [A.4] T2_TRV    ||
@@ -723,6 +1063,22 @@ mod tests {                                                                     
         assert!(!can_commit_paths_card(&card_emp));                                                                  // | || [A.4] T2_NE1    ||
         assert!(commit_normalized_ext(&card_emp, bad_emp).is_err());                                                 // | || [A.4] T2_NE2    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants): proves `PATHS_MAX_REL_DEPTH` (`64`) overflow maps to `E-CORE-0603` and
+     * verifies Cargo, CMake, Makefile forwarder, and template buffer predicates (`O.3`/`B.2`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` on depth ceiling drift or manifest/template misclassification.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: 66-component path rejected.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_paths_sec3_invariants_depth_and_subclasses() {                                                           // | || [A.4] SEC3_INV  ||
         let deep = format!("{}/leaf.rs", vec!["d"; PATHS_MAX_REL_DEPTH + 1].join("/"));                              // | || [A.4] T3_DEEP   ||
@@ -734,6 +1090,23 @@ mod tests {                                                                     
         assert!(is_makefile_forwarder_path(Path::new("Makefile.forwarder"), ""));                                    // | || [A.4] T3_MK     ||
         assert!(is_template_schema_buffer(Path::new("x.toml"), "schema_tier=template_schema"));                      // | || [A.4] T3_TSB    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies `paths_static_proof`, `paths_self_audit`, `is_paths_ready`,
+     * `CLEAR:AWAIT` standby commit, and 16B `paths_proof_sheet` baton issuance (`A.5`/`C.1`/`C.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if `paths_proof_sheet` fails on `"Cargo.toml"` or fails to withhold
+     *   baton (`601`) on `"../bad.rs"`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: `ps_bad.escalation_code`.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_paths_sec4_emergence_proof_sheet_and_readiness() {                                                       // | || [A.4] SEC4_EMER ||
         let await_card = paths_flight_card(None);                                                                    // | || [A.4] T4_AW     ||
@@ -763,7 +1136,19 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Compile-time `const` proof certifying Rung-1 seal, Rev 5, depth ceiling & 20B/16B POD sizes.
+ * Compile-time `const` proof certifying Rung-1 seal, Rev 5, depth ceiling, and 20B/16B POD sizes.
+ *
+ * # Arguments
+ * - None; pure compile-time verification over `O.3`, `O.4`, and downward `ERROR_SEALED` pins.
+ *
+ * # Returns
+ * - `true` iff all Rung-2B static calipers and Rung-1 seals hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `sec1_verify = -2`.
  */                                                                                                                  // | || [A.5] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.5] MU_SP     ||
 pub const fn paths_static_proof() -> bool {                                                                          // | || [A.5] FN_SP     ||
@@ -779,8 +1164,23 @@ pub const fn paths_static_proof() -> bool {                                     
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`PathsProofSheet`].
  *
  * Combines compile-time [`paths_static_proof`] (Sec 1), [`paths_self_audit`] (Sec 2),
- * [`eval_path_target_status`] (Sec 3), and emergent readiness (Sec 4) in one pass. Releases a
- * non-zero `earned_baton` strictly when `validity > 0` and `t4_verdict >= 0`.
+ * [`eval_path_target_status`] (Sec 3), and emergent readiness (Sec 4) in one pass.
+ *
+ * # Arguments
+ * - `path`: Optional target [`Path`] (`None` yields calm standby `t4_verdict = 0`).
+ *
+ * # Returns
+ * - Fixed 16-byte [`PathsProofSheet`] releasing `PATHS_BATON_BIT` (`0x02`) in the upper 16 bits
+ *   of `earned_baton` strictly when `validity > 0 && t4_verdict >= 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; monotone meet `t4_verdict = min(sec1..4)`, fails closed on Sec 1/2 drift.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: `escalation_code = 601`.
+ * - `[E-CORE-0602 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `escalation_code = 602`.
+ * - `[E-CORE-0603 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `escalation_code = 603`.
+ * - `[E-CORE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `escalation_code = 604` on audit trip.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn paths_proof_sheet(path: Option<&Path>) -> PathsProofSheet {                                                   // | || [A.5] FN_PS     ||
@@ -878,12 +1278,24 @@ pub fn paths_proof_sheet(path: Option<&Path>) -> PathsProofSheet {              
 /**
  * Populates a 20-byte stack [`PathsFlightCard`] from Block 4 `A.5` [`paths_proof_sheet`] (`1x`).
  *
+ * # Arguments
+ * - `path` - Optional filesystem path evaluated through Block 4 `A.5`.
+ *
+ * # Returns
+ * A stack-allocated [`PathsFlightCard`] carrying earned baton bit `0x02`, component count, kind
+ * bitflags, Tryte5 trunk byte, and Double-Rail Macro/Micro posture.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes [`paths_proof_sheet`] once (`1x`) and zeroes `baton_mask` whenever
+ * `earned_baton == 0`.
+ *
  * # Diagnostic & DAR Codes
- * - Valid path -> `micro_si = +1`, `dar_code = 0`, `baton_mask = 0x02`
- * - `None` -> `micro_si = 0`, `dar_code = 0`, `tryte5_trunk = 245`, `baton_mask = 0x02`
- * - Traversal `..` -> `micro_si = -2`, `dar_code = 601` (`E-CORE-0601`), `baton_mask = 0`
- * - Empty path / depth > 64 -> `micro_si = -1`, `dar_code = 602/603`, `baton_mask = 0`
- * - Self-audit trip -> `macro_cpi = -2`, `dar_code = 604` (`E-CORE-0604`), `baton_mask = 0`
+ * - `[T-CORE-0600 | Tryte5 246 Proceed]` - Safe path classified (`baton_mask = 0x02`).
+ * - `[I-CORE-0600 | Tryte5 245 Await]` - `None` path resting cleanly (`baton_mask = 0x02`).
+ * - `[E-CORE-0601 | Tryte5 255 NullSentinel]` - Parent `..` traversal (`dar_code = 601`).
+ * - `[E-CORE-0602 | Tryte5 248 TrapBus]` - Empty path (`dar_code = 602`).
+ * - `[E-CORE-0603 | Tryte5 249 TrapBounds]` - Depth `> 64` (`dar_code = 603`).
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Preflight self-audit trip (`dar_code = 604`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn paths_flight_card(path: Option<&Path>) -> PathsFlightCard {                                                   // | || [C.1] FN_FC     ||
@@ -919,9 +1331,24 @@ pub fn paths_flight_card(path: Option<&Path>) -> PathsFlightCard {              
 /**
  * Runs Block 4 [`paths_triad_gate`] on `path` and returns `Ok(())` or its [`PathsStatus`] fault.
  *
+ * # Arguments
+ * - `path` - Filesystem path checked for traversal, emptiness, and component depth ceiling.
+ *
+ * # Returns
+ * `Ok(())` when the Signal Triad evaluates to `Proceed` or `Await`.
+ *
  * # Errors
- * Returns `Err(PathsStatus::Rollback)` (`E-CORE-0602`/`0603`) or `Err(PathsStatus::Halt)`
- * (`E-CORE-0601`/`0604`) when the path fails safety validation.
+ * Returns `Err(PathsStatus::Rollback)` on empty or over-deep paths, or `Err(PathsStatus::Halt)`
+ * on parent `..` traversal or preflight self-audit failure.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure lexical path check with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601 | Tryte5 255 NullSentinel]` - Parent `..` traversal (`PathsStatus::Halt`).
+ * - `[E-CORE-0602 | Tryte5 248 TrapBus]` - Empty path (`PathsStatus::Rollback`).
+ * - `[E-CORE-0603 | Tryte5 249 TrapBounds]` - Depth `> 64` (`PathsStatus::Rollback`).
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Self-audit or seal trip (`PathsStatus::Halt`).
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 pub fn execute_path_check(path: &Path) -> Result<(), PathsStatus> {                                                  // | || [C.1] FN_EX     ||
     match paths_triad_gate(Some(path)) {                                                                             // | || [C.1] EX_M      ||
@@ -931,6 +1358,19 @@ pub fn execute_path_check(path: &Path) -> Result<(), PathsStatus> {             
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when `common::paths` earns a non-zero baton via [`paths_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when Block 4 `A.5` emits a non-zero `earned_baton` on `None`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes a single `1x` preflight proof-sheet pass without filesystem access.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0600 | Tryte5 245 Await]` - `true` (Rung-2B leaf ready on standby).
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - `false` (preflight self-audit or seal trip).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_paths_ready() -> bool {                                                                                    // | || [C.1] FN_RDY    ||
@@ -938,6 +1378,19 @@ pub fn is_paths_ready() -> bool {                                               
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-2B telemetry probes.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_paths_ready`] succeeds; otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Always returns a static 7-bit ASCII uppercase telemetry token.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0600 | Tryte5 245 Await]` - `"READY"` telemetry status.
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - `"UNAVAILABLE"` telemetry status.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn paths_status() -> &'static str {                                                                              // | || [C.1] FN_STS    ||
@@ -957,6 +1410,21 @@ pub fn paths_status() -> &'static str {                                         
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`PathsFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`PathsFlightCard`] emitted by [`paths_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` checking `macro_cpi <= 0` fail-closed before micro checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0600 | Tryte5 246 Proceed]` - `"CLEAR:PROCEED"` posture.
+ * - `[I-CORE-0600 | Tryte5 245 Await]` - `"CLEAR:AWAIT"` posture.
+ * - `[E-CORE-0602 | Tryte5 248 TrapBus]` - `"THROW:ROLLBACK"` posture (also `0603`).
+ * - `[E-CORE-0601 | Tryte5 255 NullSentinel]` - `"TRIP:HALT"` posture (also `0604`).
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_paths_rail_label(card: &PathsFlightCard) -> &'static str {                                      // | || [C.2] FN_PRL    ||
@@ -972,6 +1440,21 @@ pub const fn project_paths_rail_label(card: &PathsFlightCard) -> &'static str { 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`PathsFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card` - Reference to the [`PathsFlightCard`] to project.
+ *
+ * # Returns
+ * A byte guaranteed to lie in `243..=255` (`Tryte5Trunk::Halt` when `macro_cpi <= 0`,
+ * `card.tryte5_trunk` when `>= 243`, or `Tryte5Trunk::NullSentinel` otherwise).
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` clamping out-of-band values to `255` (`NullSentinel`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Forced when `card.macro_cpi <= 0`.
+ * - `[E-CORE-0601 | Tryte5 255 NullSentinel]` - Passed through for traversal faults.
+ * - `[E-CORE-0602 | Tryte5 248 TrapBus]` - Passed through for empty paths (`0603` -> `249`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_paths_tryte5(card: &PathsFlightCard) -> u8 {                                                    // | || [C.2] FN_PT5    ||
@@ -985,6 +1468,22 @@ pub const fn project_paths_tryte5(card: &PathsFlightCard) -> u8 {               
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`PathsFlightCard`] onto its canonical Rung-2B diagnostic tag string.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`PathsFlightCard`] to map.
+ *
+ * # Returns
+ * Static tag `"E-CORE-0601"`, `"E-CORE-0602"`, `"E-CORE-0603"`, `"E-CORE-0604"`,
+ * `"I-CORE-0600"`, or `"T-CORE-0600"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn`; `macro_cpi <= 0` always resolves to `"E-CORE-0604"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601 | Tryte5 255 NullSentinel]` - Parent `..` traversal tag.
+ * - `[E-CORE-0602 | Tryte5 248 TrapBus]` - Empty path tag.
+ * - `[E-CORE-0603 | Tryte5 249 TrapBounds]` - Excessive path depth tag.
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Self-audit or seal trip tag.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_paths_diag_tag(card: &PathsFlightCard) -> &'static str {                                        // | || [C.2] FN_PDT    ||
@@ -1009,10 +1508,24 @@ pub const fn project_paths_diag_tag(card: &PathsFlightCard) -> &'static str {   
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity constant for `common::paths` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.common.paths"`. Non-empty 7-bit ASCII string checked at
+ * compile time in [`can_commit_paths_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Empty or mismatched identity fails Rung-2B commit gates.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const PATHS_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.common.paths";                                // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Block 1..5 closure for `common::paths` (`1`).
+ *
+ * # Value & Invariants
+ * `1u32`. Read downward by `common::mod` in `const` assertions to confirm parallel Leaf-2B
+ * closure in `O(1)` without re-climbing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Zero seal halts Rung-2B and Rung-2 hub assembly.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const PATHS_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -1025,6 +1538,22 @@ pub const PATHS_SEALED: u32 = 1;                                                
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & Normalized Extension Emitter ] - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit path routing output.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`PathsFlightCard`] evaluated under Commit Law pins.
+ *
+ * # Returns
+ * `true` only when `PATHS_SEALED == 1`, [`paths_static_proof`] holds, `rev == PATHS_REV`,
+ * `baton_mask == PATHS_BATON_BIT`, `macro_cpi > 0`, `micro_si >= Await`, `dar_code == 0`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` rejecting `-1:ROLLBACK` and `NULL:HALT` cards unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0600 | Tryte5 246 Proceed]` - Commit permitted (`true`).
+ * - `[E-CORE-0601 | Tryte5 255 NullSentinel]` - Refused on traversal or non-zero `dar_code`.
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Refused when `macro_cpi <= 0` or seal invalid (`false`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_paths_card(card: &PathsFlightCard) -> bool {                                                 // | || [C.4] FN_CAN    ||
@@ -1041,9 +1570,24 @@ pub const fn can_commit_paths_card(card: &PathsFlightCard) -> bool {            
 /**
  * Atomically verifies [`can_commit_paths_card`] + path safety before returning `lower_extension`.
  *
+ * # Arguments
+ * - `card` - Precomputed [`PathsFlightCard`] proving Rung-2B clearance.
+ * - `path` - Filesystem path re-checked for `PathsStatus::Proceed` before extension extraction.
+ *
+ * # Returns
+ * `Ok(String)` containing the lowercase ASCII extension (or empty string if extensionless).
+ *
  * # Errors
- * Returns `Err(project_paths_diag_tag(card))` (`"E-CORE-0601"`..`"E-CORE-0604"`) when the Flight
- * Card or path fails commit verification.
+ * Returns `Err(project_paths_diag_tag(card))` when the Flight Card or path fails commit checks.
+ *
+ * # Panics & Invariants
+ * Never panics. Blocks traversal, empty, and over-deep paths before extension dispatch.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0601 | Tryte5 255 NullSentinel]` - Parent `..` traversal refusal tag.
+ * - `[E-CORE-0602 | Tryte5 248 TrapBus]` - Empty path refusal tag.
+ * - `[E-CORE-0603 | Tryte5 249 TrapBounds]` - Excessive depth refusal tag.
+ * - `[E-CORE-0604 | Tryte5 243 Halt]` - Self-audit or unsealed card refusal tag.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_normalized_ext(card: &PathsFlightCard, path: &Path) -> Result<String, &'static str> {                  // | || [C.4] FN_CMT    ||
     if !can_commit_paths_card(card)                                                                                  // | || [C.4] CMT_C1    ||

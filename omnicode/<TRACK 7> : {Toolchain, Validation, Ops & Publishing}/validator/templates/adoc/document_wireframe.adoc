@@ -860,18 +860,18 @@ a| *Hold & Name Loudly:* Keep caveats visible and pin open items at `0:AWAIT`.
 
 | *Throw (`-1`)*
 | `-1:ROLLBACK`
-a| Stray `\|\|` walls, broken `+footnote:[...]+`, dead `xref:`, or line `> 100`.
+a| Stray `\|\|` walls, dead `xref:`, render fault, or `> 100` (`E-LANG-0701..0703`).
 a| *Repair Immediately:* Undo formatting drift and re-run the Three-Lens bench.
 
 | *Tripwire (`NULL`)*
 | `NULL:HALT`
-a| Non-ASCII/CR corruption, unsafe host cmd, or tampered `OMNI-SEAL-V2`.
+a| Non-ASCII/CR corruption, self-audit halt (`E-LANG-0704`), or tampered `OMNI-SEAL-V2`.
 a| *Hard Lock:* Halt publishing at once and verify source integrity first.
 |===
 // ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
 // ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
-Every claim across `P.1..P.5` has now faced real parsers, known syntax traps, accessibility
-checks, and ternary T~4~ grading -- so Block 5 only states what survived the bench.
+Every claim across `P.1..P.5` has faced real parsers, DAR codes (`E-LANG-0701..0704`), and T~4~
+grading -- so Block 5 only states what survived the bench cleanly.
 
 // :audit-contract: archetype=proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
 // -------------------------------------------------------------------------- end::proofs-contract[]

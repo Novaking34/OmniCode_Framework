@@ -14,6 +14,11 @@
 # || | DOC: HOW  - Defines `omnicode_template_bind_std(target_name std_val)` emitting `OMNI_TEMPLATE_MOD_LAST_T4`.      | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Domain Guard, Language Standard & Extensions-OFF Lock ]--------------------------------------------- | || [B.1.1] DIALECT ||
 # || | - - [ Group B.1.1.a: Standard Guard & Target Properties ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+# DOC: omnicode_template_bind_std locks ISO C standard (99|11|17|23) & strict -Werror wall.                           # | || [B.1] DOC_FN1   ||
+#   Parameters: target_name - existing CMake target; std_val - ISO C standard (99|11|17|23).                          # | || [B.1] DOC_FN2   ||
+#   Outputs: PARENT_SCOPE OMNI_TEMPLATE_MOD_LAST_T4 & OMNI_TEMPLATE_MOD_LAST_DAR.                                     # | || [B.1] DOC_FN3   ||
+#   Invariants: Never calls FATAL_ERROR directly; sets C_EXTENSIONS OFF & links interface.                            # | || [B.1] DOC_FN4   ||
+#   DAR: [E-LANG-0504 | Halt] on bogus dialect; [E-LANG-0502 | Rollback] on missing target.                           # | || [B.1] DOC_FN5   ||
 function(omnicode_template_bind_std target_name std_val)                                                              # | || [B.1] FN_BIND   ||
     if(NOT "${std_val}" MATCHES "^(99|11|17|23)$")                                                                    # | || [B.1.1] CHK_STD ||
         set(OMNI_TEMPLATE_MOD_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                   # | || [B.1.1] TRP_STD ||
@@ -48,6 +53,11 @@ endfunction()                                                                   
 # || | DOC: HOW  - Validates source path & `[B.1]` signal inside `B.2.1`, keeping `OMNI_TEMPLATE_MOD_BODY_T4` current.  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Source Check, Target Assembly & CTest Binding ]----------------------------------------------------- | || [B.2.1] ASSEMBLE||
 # || | - - [ Group B.2.1.a: Probe Executable & CTest Registration ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+# DOC: omnicode_template_add_probe creates a C probe executable, binds std, and adds CTest.                           # | || [B.2.1] DOC_PR1 ||
+#   Parameters: probe_name - target/test name; probe_src - rel source path; std_val - ISO C std.                      # | || [B.2.1] DOC_PR2 ||
+#   Outputs: PARENT_SCOPE OMNI_TEMPLATE_MOD_LAST_T4 & OMNI_TEMPLATE_MOD_LAST_DAR.                                     # | || [B.2.1] DOC_PR3 ||
+#   Invariants: Guards empty args & missing source paths before calling add_executable/add_test.                      # | || [B.2.1] DOC_PR4 ||
+#   DAR: [E-LANG-0504 | Halt] on empty args; [E-LANG-0502 | Rollback] on missing probe source.                        # | || [B.2.1] DOC_PR5 ||
 function(omnicode_template_add_probe probe_name probe_src std_val)                                                    # | || [B.2.1] FN_PRB  ||
     if(NOT probe_name OR NOT probe_src)                                                                               # | || [B.2.1] CHK_ARG ||
         set(OMNI_TEMPLATE_MOD_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                   # | || [B.2.1] TRP_ARG ||

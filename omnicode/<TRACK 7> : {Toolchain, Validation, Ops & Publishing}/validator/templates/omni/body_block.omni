@@ -37,6 +37,8 @@
 # || | DOC: HOW  - Level 1 `[!X]` -> Level 2 `[X!]` -> Level 3 `![X]` -> Level 4 `[X]!` cleanly routed into T4 states.  | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Graduated Modal Bang Escalation Ladder ]------------------------------------------------------------ | || [B.3.1] MODAL4  ||
 # || | - - [ Group B.3.1.a: Advisory, Alarm, Outer Shield & Live Breakout ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+# DOC: Four-tier modal bang guards mapping advisory, rollback, shield & halt onto DAR codes.                          # | || [B.3] DOC_MB1   ||
+#   DAR: [!X] -> [W-OMNI-0103]; [X!] -> [E-OMNI-0101/0102]; [X]! -> [E-OMNI-0104 | Halt].                             # | || [B.3] DOC_MB2   ||
 [!advisory_drift] --> [ 0 : AWAIT ]                                                                                   # | || [B.3.1] LVL1_GD ||
 [boundary_alarm!] --> [ -1 : ROLLBACK ]                                                                               # | || [B.3.1] LVL2_AL ||
 ![interrupt_shield] <=> [ protected : vault ]                                                                         # | || [B.3.1] LVL3_SH ||

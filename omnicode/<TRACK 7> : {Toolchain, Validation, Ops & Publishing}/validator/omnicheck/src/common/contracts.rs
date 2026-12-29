@@ -121,7 +121,7 @@
 // || | ---[ O.2.1: Standard Collections & Downward Rung-1/2D Imports ([MIN/REQ]) ]------------------------------------ | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: BTree Collections, Error Trunks & Rung-2D Vault Bindings ] - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 use std::collections::{BTreeMap, BTreeSet};                                                                          // | || [O.2] USE_STD   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                  // | || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, Tryte5Trunk};                                                                       // | || [O.2] USE_ERR   ||
 use super::vault::{VAULT_SEALED, strip_vault_comment_prefix, vault_static_proof};                                  // ==| || [O.2] USE_VLT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Revision, Block Letters, Schema Tiers & Baton Pins | Z=0 PINS ]------------------------------+ || [REQ] O.3 PINS  ||
@@ -132,172 +132,300 @@ use super::vault::{VAULT_SEALED, strip_vault_comment_prefix, vault_static_proof}
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x10, 5 Block Letters & 4 Living Schema Tiers ] - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for `common::contracts` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and stamped onto every
+ *   [`ContractsFlightCard::rev`] before Block 5 `C.4` [`can_commit_contracts_card`] commits.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: stamped rev drift or self-audit trip.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CONTRACTS_REV: u32 = 5;                                                                                  // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit assigned to Rung-2E `common::contracts` (`0x10`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask (`0x10`), completing the 5-leaf `COMMON_FULL_MASK` (`0x1F`)
+ *   alongside `0x01 | 0x02 | 0x04 | 0x08`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on self-audit fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CONTRACTS_BATON_BIT: u32 = 0x10;                                                                         // ==| || [PIN] BATON=10  ||
 /**
  * Ordered 5-Block coordinate prefix letters (`M` Metadata .. `C` Closing).
+ *
+ * # Value & Invariants
+ * - Fixed 5-element ASCII array `['M', 'O', 'B', 'A', 'C']` matching Blocks `1..=5`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: wrong block letter prefix.
  */                                                                                                                  // | || [O.3] DOC_BLK   ||
 pub const CONTRACT_BLOCK_LETTERS: [char; 5] = ['M', 'O', 'B', 'A', 'C'];                                           // ==| || [PIN] BLKS=5    ||
 /**
  * Canonical `v0.2.0` living-schema tier identifiers accepted by [`is_valid_schema_tier`].
+ *
+ * # Value & Invariants
+ * - Fixed 4-element table `["minimum", "standard", "extended", "template_schema"]`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: invalid `schema_tier=` value.
  */                                                                                                                  // | || [O.3] DOC_TRS   ||
 pub const SCHEMA_TIERS: [&str; 4] = ["minimum", "standard", "extended", "template_schema"];                        // ==| || [PIN] TIERS=4   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Hierarchy Coordinates, 20B Flight Card, 16B Proof Sheet & Diagnostic Presets | Z=0 ONTOLOGY ]----------+ || [O.4] ONTOLOGY  ||
-// || | DOC: WHAT - Defines `SubsectionCoord`, `GroupCoord`, `ContractsStatus`, 20B/16B PODs & `E-CORE-0901..0904`.     | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Defines `SubsectionCoord`, `GroupCoord`, `ContractsStatus`, PODs & `E-CORE-0901..0904` re-exports.  | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Shares exact 4-level structural coordinate structs between `core.rs` and every Block auditor.       | || [O.4] DOC_WHY   ||
-// || | DOC: HOW  - `O.4.1` defines coordinate structs; `O.4.2` locks T4 enum, 20B/16B PODs & `E-CORE-0901..0904`.      | || [O.4] DOC_HOW   ||
+// || | DOC: HOW  - `O.4.1` defines coordinate structs; `O.4.2` locks T4 enum, PODs & `crate::error` `0901..0904`.      | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Subsection & Semantic Group Coordinate Types ([MIN/REQ]) ]----------------------------------------- | || [O.4.1] COORDS  ||
 // || | - - [ Group O.4.1.a: `SubsectionCoord` (Level 3) & `GroupCoord` (Level 4) ] - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Parsed 3-level Subsection coordinate (`---[ <B>.<S>.<U>: <Title> ]---`).
+ *
+ * # Fields
+ * - `block`: Enclosing block letter (`M`, `O`, `B`, `A`, or `C`).
+ * - `section`: Enclosing section number (`Y` in `X.Y.Z`).
+ * - `subsection`: Monotonic 1-based subsection index (`Z` in `X.Y.Z`, `>= 1`).
+ *
+ * # Invariants
+ * - Produced exclusively by [`detect_subsection_coord`] with `subsection >= 1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: wrong block or non-monotonic.
  */                                                                                                                  // | || [O.4] DOC_SUB   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] SUB_DRV   ||
 pub struct SubsectionCoord {                                                                                         // | || [O.4] SUB_DEF   ||
-    /** Enclosing block letter (`M`, `O`, `B`, `A`, or `C`). */                                                      // | || [O.4] SUB_F1    ||
+    /**
+     * Enclosing block letter (`M`, `O`, `B`, `A`, or `C`).
+     */                                                                                                              // | || [O.4] SUB_F1    ||
     pub block: char,                                                                                                 // | || [O.4] SUB_V1    ||
-    /** Enclosing section number (`Y` in `X.Y.Z`). */                                                                // | || [O.4] SUB_F2    ||
+    /**
+     * Enclosing section number (`Y` in `X.Y.Z`).
+     */                                                                                                              // | || [O.4] SUB_F2    ||
     pub section: usize,                                                                                              // | || [O.4] SUB_V2    ||
-    /** Monotonic subsection index within the section (`Z` in `X.Y.Z`, `>= 1`). */                                   // | || [O.4] SUB_F3    ||
+    /**
+     * Monotonic subsection index within the section (`Z` in `X.Y.Z`, `>= 1`).
+     */                                                                                                              // | || [O.4] SUB_F3    ||
     pub subsection: usize,                                                                                           // | || [O.4] SUB_V3    ||
 }                                                                                                                    // | || [O.4] SUB_END   ||
 /**
  * Parsed 4-level Semantic Group coordinate (`- - [ Group <B>.<S>.<U>.<g>: <Title> ] - -`).
+ *
+ * # Fields
+ * - `block`, `section`, `subsection`: Enclosing 3-level subsection coordinate.
+ * - `group`: Monotonic lowercase ASCII group letter (`'a'..='z'`).
+ *
+ * # Invariants
+ * - Produced by [`detect_group_coord`] with `subsection >= 1` and lowercase ASCII `group`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: orphan or out-of-order group.
  */                                                                                                                  // | || [O.4] DOC_GRP   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] GRP_DRV   ||
 pub struct GroupCoord {                                                                                              // | || [O.4] GRP_DEF   ||
-    /** Enclosing block letter (`M`, `O`, `B`, `A`, or `C`). */                                                      // | || [O.4] GRP_F1    ||
+    /**
+     * Enclosing block letter (`M`, `O`, `B`, `A`, or `C`).
+     */                                                                                                              // | || [O.4] GRP_F1    ||
     pub block: char,                                                                                                 // | || [O.4] GRP_V1    ||
-    /** Enclosing section number (`Y` in `X.Y.Z.<g>`). */                                                            // | || [O.4] GRP_F2    ||
+    /**
+     * Enclosing section number (`Y` in `X.Y.Z.<g>`).
+     */                                                                                                              // | || [O.4] GRP_F2    ||
     pub section: usize,                                                                                              // | || [O.4] GRP_V2    ||
-    /** Enclosing subsection number (`Z` in `X.Y.Z.<g>`). */                                                         // | || [O.4] GRP_F3    ||
+    /**
+     * Enclosing subsection number (`Z` in `X.Y.Z.<g>`).
+     */                                                                                                              // | || [O.4] GRP_F3    ||
     pub subsection: usize,                                                                                           // | || [O.4] GRP_V3    ||
-    /** Monotonic lowercase semantic group letter (`a..=z`). */                                                      // | || [O.4] GRP_F4    ||
+    /**
+     * Monotonic lowercase semantic group letter (`a..=z`).
+     */                                                                                                              // | || [O.4] GRP_F4    ||
     pub group: char,                                                                                                 // | || [O.4] GRP_V4    ||
 }                                                                                                                    // | || [O.4] GRP_END   ||
-// || | ---[ O.4.2: Quad-State ContractsStatus, 20B/16B PODs & Diagnostic Presets ([STD]) ]---------------------------- | || [O.4.2] PODS    ||
+// || | ---[ O.4.2: Quad-State ContractsStatus, 20B/16B PODs & Diagnostic Re-Exports ([STD]) ]------------------------  | || [O.4.2] PODS    ||
 // || | - - [ Group O.4.2.a: Status Enum, 20B/16B PODs & `E-CORE-0901..0904` Presets ] - - - - - - - - - - - - - - - -  | || [GRP] O.4.2.a   ||
 /**
  * Quad-state T4 outcome governing `common::contracts` class/KV/hierarchy verification.
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: valid dotted class token or monotonic contract payload.
  * - `Await (0)`: optional contract token absent (`None`) at `Tryte5 245`.
- * - `Rollback (-1)`: malformed class (`0901`), KV (`0902`), or hierarchy (`0903`).
- * - `Halt (-2)`: downward seal or self-audit trip (`E-CORE-0904`).
+ * - `Rollback (-1)`: malformed class, pipe KV syntax, or 4-level hierarchy drift.
+ * - `Halt (-2)`: downward seal or self-audit invariant tripped closed.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(i8)]`, exact size `1` byte, alignment `1` (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - Discriminants match the universal Track 0 T4 lattice (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed dotted class token.
+ * - `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed pipe `key=value` line.
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: orphan/non-monotonic group.
+ * - `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: downward seal or self-audit trip.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum ContractsStatus {                                                                                           // | || [O.4] ST_DEF    ||
-    /** Valid dotted class / contract payload (`+1:PROCEED`). */                                                     // | || [O.4] ST_D1     ||
+    /**
+     * Valid dotted class or contract payload (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Optional contract token absent at standby (`0:AWAIT`). */                                                    // | || [O.4] ST_D2     ||
+    /**
+     * Optional contract token absent resting calmly at standby (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Malformed class (`0901`), KV (`0902`), or hierarchy (`0903`) (`-1:ROLLBACK`). */                             // | || [O.4] ST_D3     ||
+    /**
+     * Malformed class (`0901`), KV (`0902`), or hierarchy (`0903`) (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Downward seal or self-audit invariant tripped fail-closed (`0904`, `NULL:HALT`). */                          // | || [O.4] ST_D4     ||
+    /**
+     * Downward seal or self-audit invariant tripped fail-closed (`0904`, `NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Flight Card POD emitted by Block 5 `C.1`.
  *
- * # ABI Layout (`20` bytes, alignment `4`, zero hidden padding)
- * `rev (4B) + baton_mask (4B) + pair_count (4B) + dar_code (2B) + has_subclass (1B) +`
- * `tryte5_trunk (1B) + macro_cpi (1B) + micro_si (1B) + tier_valid (1B) + reserved (1B) = 20B`.
+ * # Fields
+ * - `rev`, `baton_mask`, `pair_count`: ABI rev (`5`), earned baton (`0x10`), segment count.
+ * - `dar_code`, `has_subclass`, `tryte5_trunk`: DAR subcode (`0 | 901..=904`), sub flag, tag.
+ * - `macro_cpi`, `micro_si`, `tier_valid`, `reserved`: dual-rail T4 verdicts, valid flag, pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `20` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 4 + 4 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 20` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask == CONTRACTS_BATON_BIT` iff `macro_cpi == 1 && micro_si >= 0 && dar_code == 0`.
+ * - `reserved` is always `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901..0904 | Tryte5 243..249]`: carried in `dar_code` and `tryte5_trunk`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct ContractsFlightCard {                                                                                     // | || [O.4] FC_DEF    ||
-    /** Interface revision stamped by preflight (`CONTRACTS_REV == 5`). */                                           // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision stamped by preflight (`CONTRACTS_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-2E baton (`CONTRACTS_BATON_BIT = 0x10`) when `>= 0:AWAIT`, else `0x00`. */                       // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-2E baton (`CONTRACTS_BATON_BIT = 0x10`) when `>= 0:AWAIT`, else `0x00`.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Observed key-value or token segment count (`1` for valid class token, `0` if absent). */                     // | || [O.4] FC_F3     ||
+    /**
+     * Observed key-value or token segment count (`1` for valid class token, `0` if absent).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub pair_count: u32,                                                                                             // | || [POD] PAIRS     ||
-    /** Module DAR subcode (`0` clean, or `901..=904` matching `E-CORE-0901..0904`). */                              // | || [O.4] FC_F4     ||
+    /**
+     * Module DAR subcode (`0` when clean, or `901..=904` matching `E-CORE-0901..0904`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
-    /** `1` when dotted `<root>.<subclass>` carries an explicit subclass, else `0`. */                               // | || [O.4] FC_F5     ||
+    /**
+     * Dotted subclass indicator (`1` when `<root>.<subclass>` carries a subclass, else `0`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub has_subclass: u8,                                                                                            // | || [POD] SUBCLS    ||
-    /** Active Track 0 Tryte5 sentinel trunk byte (`243..=255`). */                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Active Track 0 Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire). */                                                  // | || [O.4] FC_F7     ||
+    /**
+     * Macro `CPI-` ground clarity (`+1` clear, `-2` tripwire).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro `-SI` verdict (`+1/0/-1/-2` matching [`ContractsStatus`]). */                                          // | || [O.4] FC_F8     ||
+    /**
+     * Micro `-SI` verdict (`+1/0/-1/-2` matching [`ContractsStatus`]).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when class/tier validation succeeded cleanly, else `0`. */                                               // | || [O.4] FC_F9     ||
+    /**
+     * Validation pass flag (`1` when class/tier validation succeeded cleanly, else `0`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub tier_valid: u8,                                                                                              // | || [POD] VALID     ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`). */                                    // | || [O.4] FC_F10    ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Rung-2E Proof Sheet POD synthesized in Block 4 `A.5`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone lattice summary and zero pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 2 + 2 + 8*1 = 16` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901..0904 | Tryte5 243..249]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct ContractsProofSheet {                                                                                     // | || [O.4] PS_DEF    ||
-    /** Earned Rung-2E baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-2E baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-2E DAR subcode (`901`, `902`, `903`, or `904`). */                                // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-2E DAR subcode (`901`, `902`, `903`, or `904`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static caliper and downward baton verdict (`+1` or `-2`). */                                       // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static caliper and downward baton verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 non-destructive self-audit verdict (`+1` or `-2`). */                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 non-destructive self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live contract-token verdict (`+1`, `0`, `-1`, or `-2`). */                                         // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live contract-token verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 /**
- * `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Malformed dotted class identifier.
+ * Re-exports canonical Rung-2E `common::contracts` diagnostic codes from Rung 1 `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_CONTRACT_BAD_CLASS`: `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ * - `DIAG_CONTRACT_BAD_KV`: `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ * - `DIAG_CONTRACT_BAD_HIERARCHY`: `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_CONTRACT_SELF_AUDIT`: `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.4] DOC_901   ||
-pub const DIAG_CONTRACT_BAD_CLASS: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] D901_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D901_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D901_3    ||
-    901,                                                                                                             // | || [O.4] D901_4    ||
-    Tryte5Trunk::TrapBus,                                                                                            // | || [O.4] D901_5    ||
-);                                                                                                                   // | || [O.4] D901_E    ||
-/**
- * `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Malformed pipe `key=value` token.
- */                                                                                                                  // | || [O.4] DOC_902   ||
-pub const DIAG_CONTRACT_BAD_KV: OmniDiagCode = OmniDiagCode::with_trunk(                                             // | || [O.4] D902_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D902_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D902_3    ||
-    902,                                                                                                             // | || [O.4] D902_4    ||
-    Tryte5Trunk::TrapBus,                                                                                            // | || [O.4] D902_5    ||
-);                                                                                                                   // | || [O.4] D902_E    ||
-/**
- * `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Orphan or non-monotonic hierarchy.
- */                                                                                                                  // | || [O.4] DOC_903   ||
-pub const DIAG_CONTRACT_BAD_HIERARCHY: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] D903_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D903_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D903_3    ||
-    903,                                                                                                             // | || [O.4] D903_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D903_5    ||
-);                                                                                                                   // | || [O.4] D903_E    ||
-/**
- * `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Downward seal or contracts self-audit trip.
- */                                                                                                                  // | || [O.4] DOC_904   ||
-pub const DIAG_CONTRACT_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] D904_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D904_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D904_3    ||
-    904,                                                                                                             // | || [O.4] D904_4    ||
-    Tryte5Trunk::Halt,                                                                                               // | || [O.4] D904_5    ||
-);                                                                                                                 // ==| || [O.4] D904_E    ||
+pub use crate::error::{                                                                                              // | || [O.4] D901_1    ||
+    DIAG_CONTRACT_BAD_CLASS, DIAG_CONTRACT_BAD_HIERARCHY, DIAG_CONTRACT_BAD_KV,                                      // | || [O.4] D901_2    ||
+    DIAG_CONTRACT_SELF_AUDIT,                                                                                        // | || [O.4] D901_3    ||
+};                                                                                                                 // ==| || [O.4] D904_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Keeps contract lines and numbered subsection/group outlines strict and consistent.     : || [O.5] HUMAN     ||
@@ -330,6 +458,18 @@ pub const DIAG_CONTRACT_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(    
 // || | - - [ Group B.1.1.a: `is_valid_schema_tier`, `split_dotted_class` & `split_class_and_subclass` ] - - - - - - -  | || [GRP] B.1.1.a   ||
 /**
  * Returns `true` when `val` matches a canonical `v0.2.0` living-schema tier.
+ *
+ * # Arguments
+ * - `val`: Candidate `schema_tier=` value extracted from a Block contract line.
+ *
+ * # Returns
+ * - `true` iff `val` is one of `"minimum"`, `"standard"`, `"extended"`, or `"template_schema"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `O(1)` exact string match synchronized with [`SCHEMA_TIERS`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: invalid `schema_tier=` value.
  */                                                                                                                  // | || [B.1] DOC_ST    ||
 #[must_use]                                                                                                          // | || [B.1] MU_ST     ||
 pub fn is_valid_schema_tier(val: &str) -> bool {                                                                     // | || [B.1] FN_ST     ||
@@ -337,6 +477,20 @@ pub fn is_valid_schema_tier(val: &str) -> bool {                                
 }                                                                                                                    // | || [B.1] FN_STE    ||
 /**
  * Splits a dotted class token (`"rust_body.lib"`) into `("rust_body", Some("lib"))`.
+ *
+ * # Arguments
+ * - `raw`: Raw class identifier token (bare or dotted).
+ *
+ * # Returns
+ * - `(root, Some(sub))` when `raw` splits at its first `.` into two non-empty segments;
+ *   otherwise `(raw, None)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, non-validating convenience split (use
+ *   [`split_class_and_subclass`] for strict validation).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: strict peer rejects bad syntax.
  */                                                                                                                  // | || [B.1] DOC_SDC   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SDC    ||
 pub fn split_dotted_class(raw: &str) -> (&str, Option<&str>) {                                                       // | || [B.1] FN_SDC    ||
@@ -351,8 +505,22 @@ pub fn split_dotted_class(raw: &str) -> (&str, Option<&str>) {                  
  * Accepts either a bare root class (`"toml_opening"`) or a single dotted subclass
  * (`"rust_body.lib"`). Rejects empty segments, multiple dots, or characters outside `[a-z0-9_]`.
  *
+ * # Arguments
+ * - `raw`: Raw `class=` value slice (trimmed internally before identifier checks).
+ *
+ * # Returns
+ * - `Ok((root, Some(subclass)))` for valid dotted identifiers, or `Ok((root, None))` for valid
+ *   bare root classes.
+ *
  * # Errors
- * Returns a concise diagnostic (`E-CORE-0901`) when the class identifier syntax is malformed.
+ * - Returns `Err(String)` describing the malformed token when any segment is empty, contains
+ *   more than one dot, or includes bytes outside `[a-z0-9_]`.
+ *
+ * # Panics & Invariants
+ * - Never panics; borrowed `&str` slices tie directly to `raw` on `Ok`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed dotted class identifier.
  */                                                                                                                  // | || [B.1] DOC_SCS   ||
 pub fn split_class_and_subclass(raw: &str) -> Result<(&str, Option<&str>), String> {                                 // | || [B.1] FN_SCS    ||
     let t = raw.trim();                                                                                              // | || [B.1] SCS_TR    ||
@@ -382,6 +550,19 @@ pub fn split_class_and_subclass(raw: &str) -> Result<(&str, Option<&str>), Strin
 // || | - - [ Group B.2.1.a: `parse_pipe_kv_pairs`, `parse_contract_kv_tokens` & `eval_class_token_status` ] - - - - -  | || [GRP] B.2.1.a   ||
 /**
  * Parses pipe-separated `key=value` pairs from a contract line into owned `(key, value)` pairs.
+ *
+ * # Arguments
+ * - `raw`: Contract line payload containing `|`-delimited `key=value` entries.
+ *
+ * # Returns
+ * - `Vec<(String, String)>` of trimmed non-empty keys paired with their trimmed values; segments
+ *   without `=` or with empty keys are skipped cleanly.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves encounter order across `raw.split('|')`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: strict peer rejects malformed KV.
  */                                                                                                                  // | || [B.2] DOC_PKV   ||
 #[must_use]                                                                                                          // | || [B.2] MU_PKV    ||
 pub fn parse_pipe_kv_pairs(raw: &str) -> Vec<(String, String)> {                                                     // | || [B.2] FN_PKV    ||
@@ -397,8 +578,20 @@ pub fn parse_pipe_kv_pairs(raw: &str) -> Vec<(String, String)> {                
     out                                                                                                            // ==| || [B.2] PKV_RET   ||
 }                                                                                                                    // | || [B.2] FN_PKVE   ||
 /**
- * Strictly parses pipe-and-whitespace-separated `key=value` tokens, returning `None` on empty
- * pipe segments, missing `=`, empty keys/values, or duplicate `=` inside a token (`E-CORE-0902`).
+ * Strictly parses pipe-and-whitespace-separated `key=value` tokens into borrowed pairs.
+ *
+ * # Arguments
+ * - `raw`: Contract payload slice split on `|` segments and internal ASCII whitespace.
+ *
+ * # Returns
+ * - `Some(Vec<(&str, &str)>)` when every pipe segment is non-empty and every whitespace token
+ *   contains exactly one `=` with non-empty key and value; otherwise `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero string cloning (borrowed `&str` slices), rejects empty result sets.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `None` on malformed pipe KV token.
  */                                                                                                                  // | || [B.2] DOC_CKV   ||
 #[must_use]                                                                                                          // | || [B.2] MU_CKV    ||
 pub fn parse_contract_kv_tokens(raw: &str) -> Option<Vec<(&str, &str)>> {                                            // | || [B.2] FN_CKV    ||
@@ -417,10 +610,19 @@ pub fn parse_contract_kv_tokens(raw: &str) -> Option<Vec<(&str, &str)>> {       
 /**
  * Evaluates an optional dotted class token into `(ContractsStatus, has_subclass, dar_code)`.
  *
+ * # Arguments
+ * - `raw`: Optional `class=` token slice (`None` enters calm standby `0:AWAIT`).
+ *
+ * # Returns
+ * - `(ContractsStatus::Await, 0, 0)` on `None`.
+ * - `(ContractsStatus::Proceed, has_sub, 0)` on valid `<root>` (`0`) or `<root>.<sub>` (`1`).
+ * - `(ContractsStatus::Rollback, 0, 901)` when [`split_class_and_subclass`] rejects `tok`.
+ *
+ * # Panics & Invariants
+ * - Never panics; maps every invalid class string cleanly onto DAR subcode `901`.
+ *
  * # Diagnostic & DAR Codes
- * - `None` -> `(ContractsStatus::Await, 0, 0)` (`Tryte5 245`)
- * - Valid `<root>` or `<root>.<sub`> -> `(ContractsStatus::Proceed, has_sub, 0)`
- * - Malformed syntax -> `(ContractsStatus::Rollback, 0, 901)` (`E-CORE-0901`)
+ * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed dotted class syntax.
  */                                                                                                                  // | || [B.2] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.2] MU_EV     ||
 pub fn eval_class_token_status(raw: Option<&str>) -> (ContractsStatus, u8, u16) {                                    // | || [B.2] FN_EV     ||
@@ -439,7 +641,20 @@ pub fn eval_class_token_status(raw: Option<&str>) -> (ContractsStatus, u8, u16) 
 // || | - - [ Group B.3.1.a: `detect_subsection_coord`, `detect_group_coord` & `audit_subsection_group_hierarchy` ] -   | || [GRP] B.3.1.a   ||
 /**
  * Strips Option A comment prefixes, outer double-pipe walls, inner rails, and trailing gutter
- * gutter payloads so Subsection (`---[`) and Group (`- - [`) headers parse uniformly.
+ * payloads so Subsection (`---[`) and Group (`- - [`) headers parse uniformly.
+ *
+ * # Arguments
+ * - `line`: Raw line slice inside a Block `1..5` chamber.
+ *
+ * # Returns
+ * - `Some(&str)` containing the stripped inner divider prefix, or `None` when `line` ends with
+ *   `\` or begins with non-divider prose (`DOC:`, `For ...`, or `@` metadata tags).
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, delegates comment stripping to `super::vault`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: feeds hierarchy detectors.
  */                                                                                                                  // | || [B.3] DOC_SHH   ||
 fn strip_hierarchy_header_inner(line: &str) -> Option<&str> {                                                        // | || [B.3] FN_SHH    ||
     if line.trim_end().ends_with('\\') { return None; }                                                              // | || [B.3] SHH_BS    ||
@@ -468,6 +683,19 @@ fn strip_hierarchy_header_inner(line: &str) -> Option<&str> {                   
 }                                                                                                                    // | || [B.3] FN_SHHE   ||
 /**
  * Parses an explicit 3-level Subsection divider (`---[ <B>.<S>.<U>: <Title> ]---`).
+ *
+ * # Arguments
+ * - `line`: Raw line slice inspected for a Level-3 Subsection banner.
+ *
+ * # Returns
+ * - `Some(SubsectionCoord)` when `line` carries a valid block letter (`M/O/B/A/C`), numeric
+ *   section, and non-zero numeric subsection index; otherwise `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; rejects `subsection == 0`, unknown block letters, and non-ASCII digits.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: wrong block or non-monotonic.
  */                                                                                                                  // | || [B.3] DOC_DSC   ||
 #[must_use]                                                                                                          // | || [B.3] MU_DSC    ||
 pub fn detect_subsection_coord(line: &str) -> Option<SubsectionCoord> {                                              // | || [B.3] FN_DSC    ||
@@ -494,6 +722,20 @@ pub fn detect_subsection_coord(line: &str) -> Option<SubsectionCoord> {         
 }                                                                                                                    // | || [B.3] FN_DSCE   ||
 /**
  * Parses an explicit 4-level Semantic Group divider (`- - [ Group <B>.<S>.<U>.<g>: ... ] - -`).
+ *
+ * # Arguments
+ * - `line`: Raw line slice inspected for a Level-4 Semantic Group banner.
+ *
+ * # Returns
+ * - `Some(GroupCoord)` when `line` carries `Group`/`GROUP`/`group`, valid block letter
+ *   (`M/O/B/A/C`), numeric section, non-zero subsection, and lowercase `'a'..='z'` group letter;
+ *   otherwise `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; rejects uppercase group tags, zero subsections, and truncated coordinates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: orphan or out-of-order group.
  */                                                                                                                  // | || [B.3] DOC_DGC   ||
 #[must_use]                                                                                                          // | || [B.3] MU_DGC    ||
 pub fn detect_group_coord(line: &str) -> Option<GroupCoord> {                                                        // | || [B.3] FN_DGC    ||
@@ -528,6 +770,22 @@ pub fn detect_group_coord(line: &str) -> Option<GroupCoord> {                   
 /**
  * Scans one block slice for 3-level `Subsection` (`X.Y.Z`) and 4-level `Group` (`X.Y.Z.<g>`)
  * coordinates, enforcing block ownership, monotonic numbering, and parent-subsection containment.
+ *
+ * # Arguments
+ * - `expected_block`: Expected enclosing block letter (`'M'`, `'O'`, `'B'`, `'A'`, or `'C'`).
+ * - `lines`: Ordered slice of lines belonging to that single block.
+ * - `start_line`: 1-based source line number of `lines[0]` for accurate error localization.
+ *
+ * # Returns
+ * - `(subsections, groups, errors)` holding every accepted [`SubsectionCoord`], every accepted
+ *   [`GroupCoord`], and `(line_no, message)` entries for every hierarchy violation detected.
+ *
+ * # Panics & Invariants
+ * - Never panics; single pass `O(lines.len())`, reports cross-block drift, non-monotonic indices,
+ *   orphan groups, and groups placed outside their active parent subsection.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: non-empty `errors` vector.
  */                                                                                                                  // | || [B.3] DOC_ASH   ||
 #[must_use]                                                                                                          // | || [B.3] MU_ASH    ||
 pub fn audit_subsection_group_hierarchy(                                                                             // | || [B.3] FN_ASH    ||
@@ -666,8 +924,21 @@ const _: () = assert!(core::mem::size_of::<ContractsProofSheet>() == 16);       
 /**
  * Runs a non-destructive self-audit verifying `common::contracts` parsers and hierarchy checks.
  *
+ * # Arguments
+ * - None; probes schema-tier matching, dotted-class splitting, strict/owned pipe-KV parsing,
+ *   and 4-level subsection/group hierarchy enforcement purely in memory.
+ *
+ * # Returns
+ * - `Ok(())` when all nominal and adversarial contract checks hold cleanly.
+ *
  * # Errors
- * Returns a static diagnostic string tagged `E-CORE-0904` if any contract parser drifts.
+ * - Returns `Err(&'static str)` tagged `E-CORE-0904` if any contract parser invariant drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: contract self-audit trip.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn contracts_self_audit() -> Result<(), &'static str> {                                                          // | || [A.2] FN_SA     ||
     let pairs = parse_pipe_kv_pairs("class=rust_body.bin | no_leak=true");                                           // | || [A.2] SA_P      ||
@@ -702,10 +973,18 @@ pub fn contracts_self_audit() -> Result<(), &'static str> {                     
 /**
  * Runs the `common::contracts` Signal Triad gate over `raw`, returning [`ContractsStatus`].
  *
+ * # Arguments
+ * - `raw`: Optional dotted `class=` token slice (`None` yields `ContractsStatus::Await`).
+ *
+ * # Returns
+ * - [`ContractsStatus::Halt`] on self-audit failure, else [`eval_class_token_status`] verdict.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed (`Halt`) when [`contracts_self_audit`] fails ahead of parsing.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `ContractsStatus::Halt` (`E-CORE-0904`)
- * - Malformed class token -> `ContractsStatus::Rollback` (`E-CORE-0901`)
- * - `None` -> `ContractsStatus::Await` (`Tryte5 245`)
+ * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: malformed dotted class syntax.
+ * - `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: preflight self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn contracts_triad_gate(raw: Option<&str>) -> ContractsStatus {                                                  // | || [A.3] FN_TG     ||
@@ -727,6 +1006,22 @@ pub fn contracts_triad_gate(raw: Option<&str>) -> ContractsStatus {             
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies nominal dotted class splitting, Flight Card clearance, and
+     * C.4 `commit_split_class` acceptance (`B.1`/`B.2`/`C.1`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if `"rust_body.lib"` fails to commit `("rust_body", Some("lib"))`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0901..0904 | Tryte5 243..249]`: verifies clean `+1:PROCEED` (`0` faults).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_contracts_sec1_always_pass_class_and_commit() {                                                          // | || [A.4] SEC1_PASS ||
         let card = contracts_flight_card(Some("rust_body.lib"));                                                     // | || [A.4] T1_CARD   ||
@@ -735,6 +1030,23 @@ mod tests {                                                                     
         assert!(can_commit_contracts_card(&card));                                                                   // | || [A.4] T1_CAN    ||
         assert_eq!(commit_split_class(&card, "rust_body.lib"), Ok(("rust_body", Some("lib"))));                      // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): proves malformed dotted class tokens map to `E-CORE-0901` rollback and
+     * empty pipe KV segments reject cleanly (`B.1`/`B.2`/`C.2`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if malformed class or empty pipe KV tokens slip past validation.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: rejected `"BAD..CLASS"`.
+     * - `[E-CORE-0902 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: rejected `"k=v | | a=b"`.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_contracts_sec2_never_fail_bad_class_and_kv() {                                                           // | || [A.4] SEC2_FAIL ||
         let bad = contracts_flight_card(Some("BAD..CLASS"));                                                         // | || [A.4] T2_BAD    ||
@@ -743,6 +1055,22 @@ mod tests {                                                                     
         assert_eq!(commit_split_class(&bad, "BAD..CLASS"), Err("E-CORE-0901"));                                      // | || [A.4] T2_ERR    ||
         assert!(parse_contract_kv_tokens("k=v | | a=b").is_none());                                                  // | || [A.4] T2_KV     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants): proves `audit_subsection_group_hierarchy` catches orphan groups and
+     * cross-block subsection coordinates (`B.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if either the orphan group or wrong-block subsection is missed.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0903 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: orphan/cross-block errors.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_contracts_sec3_invariants_orphan_and_wrong_block() {                                                     // | || [A.4] SEC3_INV  ||
         let lines = [                                                                                                // | || [A.4] T3_L0     ||
@@ -754,6 +1082,23 @@ mod tests {                                                                     
         assert!(errs[0].1.contains("Orphan Group"));                                                                 // | || [A.4] T3_E0     ||
         assert!(errs[1].1.contains("belongs to block 'M'"));                                                         // | || [A.4] T3_E1     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies `is_contracts_ready`, `contracts_status`, `CONTRACTS_MODULE_ID`,
+     * and 16-byte `contracts_proof_sheet` baton issuance vs. withholding (`A.5`/`C.1`/`C.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if `contracts_proof_sheet` fails to emit `0x10` on valid tokens or
+     *   fails to withhold `earned_baton` (`escalation_code = 901`) on `"UPPER"`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `ps_bad.escalation_code == 901`.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_contracts_sec4_emergence_proof_sheet_and_readiness() {                                                   // | || [A.4] SEC4_EMER ||
         let ps_ok = contracts_proof_sheet(Some("rust_closing.mod_hub"));                                             // | || [A.4] T4_OK     ||
@@ -778,7 +1123,20 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Compile-time `const` proof certifying Rung-1/2D seals, tables, baton `0x10` & 20B/16B POD sizes.
+ * Compile-time `const` proof certifying Rung-1/2D seals, tables, baton `0x10`, and POD sizes.
+ *
+ * # Arguments
+ * - None; pure compile-time verification over `O.3`, `O.4`, and downward `ERROR_SEALED` /
+ *   `VAULT_SEALED` constants.
+ *
+ * # Returns
+ * - `true` iff all Rung-2E static calipers and downward Rung-1/2D seals hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `sec1_verify = -2`.
  */                                                                                                                  // | || [A.5] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.5] MU_SP     ||
 pub const fn contracts_static_proof() -> bool {                                                                      // | || [A.5] FN_SP     ||
@@ -796,8 +1154,21 @@ pub const fn contracts_static_proof() -> bool {                                 
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`ContractsProofSheet`].
  *
  * Combines compile-time [`contracts_static_proof`] (Sec 1), [`contracts_self_audit`] (Sec 2),
- * [`eval_class_token_status`] (Sec 3), and emergent readiness (Sec 4) in one pass. Releases a
- * non-zero `earned_baton` strictly when `validity > 0` and `t4_verdict >= 0`.
+ * [`eval_class_token_status`] (Sec 3), and emergent readiness (Sec 4) in one pass.
+ *
+ * # Arguments
+ * - `raw`: Optional dotted `class=` token slice (`None` yields `t4_verdict = 0`, valid baton).
+ *
+ * # Returns
+ * - Fixed 16-byte [`ContractsProofSheet`] releasing `CONTRACTS_BATON_BIT` (`0x10`) in the upper
+ *   16 bits of `earned_baton` strictly when `validity > 0 && t4_verdict >= 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; monotone meet `t4_verdict = min(sec1..4)`, fails closed on Sec 1/2 drift.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `escalation_code = 901`.
+ * - `[E-CORE-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `escalation_code = 904` on audit trip.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn contracts_proof_sheet(raw: Option<&str>) -> ContractsProofSheet {                                             // | || [A.5] FN_PS     ||
@@ -895,11 +1266,21 @@ pub fn contracts_proof_sheet(raw: Option<&str>) -> ContractsProofSheet {        
 /**
  * Populates a 20-byte stack [`ContractsFlightCard`] from Block 4 `A.5` [`contracts_proof_sheet`].
  *
+ * # Arguments
+ * - `raw` - Optional dotted class string evaluated through Block 4 `A.5`.
+ *
+ * # Returns
+ * A stack-allocated [`ContractsFlightCard`] carrying earned baton bit `0x10`, pair count,
+ * subclass flag, Tryte5 trunk byte, and Double-Rail Macro/Micro posture.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes [`contracts_proof_sheet`] once (`1x`) and zeroes `baton_mask` on fault.
+ *
  * # Diagnostic & DAR Codes
- * - Valid class -> `micro_si = +1`, `dar_code = 0`, `baton_mask = 0x10`
- * - `None` -> `micro_si = 0`, `dar_code = 0`, `tryte5_trunk = 245`, `baton_mask = 0x10`
- * - Malformed class -> `micro_si = -1`, `dar_code = 901` (`E-CORE-0901`), `baton_mask = 0`
- * - Self-audit trip -> `macro_cpi = -2`, `dar_code = 904` (`E-CORE-0904`), `baton_mask = 0`
+ * - `[T-CORE-0900 | Tryte5 246 Proceed]` - Valid dotted class (`baton_mask = 0x10`).
+ * - `[I-CORE-0900 | Tryte5 245 Await]` - `None` input resting calmly (`baton_mask = 0x10`).
+ * - `[E-CORE-0901 | Tryte5 248 TrapBus]` - Malformed class token (`dar_code = 901`).
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Preflight self-audit trip (`dar_code = 904`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn contracts_flight_card(raw: Option<&str>) -> ContractsFlightCard {                                             // | || [C.1] FN_FC     ||
@@ -934,8 +1315,22 @@ pub fn contracts_flight_card(raw: Option<&str>) -> ContractsFlightCard {        
 /**
  * Runs Block 4 [`contracts_triad_gate`] on `raw` and returns `Ok(())` or its [`ContractsStatus`].
  *
+ * # Arguments
+ * - `raw` - Candidate dotted `<root>` or `<root>.<subclass>` contract class string.
+ *
+ * # Returns
+ * `Ok(())` when the Signal Triad evaluates to `Proceed` or `Await`.
+ *
  * # Errors
- * Returns `Err(ContractsStatus::Rollback)` (`0901`) or `Err(ContractsStatus::Halt)` (`0904`).
+ * Returns `Err(ContractsStatus::Rollback)` on malformed class syntax, or
+ * `Err(ContractsStatus::Halt)` if preflight self-audit fails.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; delegates directly to Block 4 `A.3` [`contracts_triad_gate`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901 | Tryte5 248 TrapBus]` - Malformed class syntax (`ContractsStatus::Rollback`).
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Self-audit or seal trip (`ContractsStatus::Halt`).
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 pub fn execute_class_check(raw: &str) -> Result<(), ContractsStatus> {                                               // | || [C.1] FN_EX     ||
     match contracts_triad_gate(Some(raw)) {                                                                          // | || [C.1] EX_M      ||
@@ -945,6 +1340,19 @@ pub fn execute_class_check(raw: &str) -> Result<(), ContractsStatus> {          
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when `common::contracts` earns a non-zero baton via [`contracts_proof_sheet`].
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when Block 4 `A.5` emits a non-zero `earned_baton` on `None`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes a single `1x` preflight proof-sheet pass with zero allocations.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0900 | Tryte5 245 Await]` - `true` (Rung-2E leaf ready on standby).
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - `false` (preflight self-audit or seal trip).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_contracts_ready() -> bool {                                                                                // | || [C.1] FN_RDY    ||
@@ -952,6 +1360,19 @@ pub fn is_contracts_ready() -> bool {                                           
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-2E telemetry probes.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_contracts_ready`] succeeds; otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Always returns a static 7-bit ASCII uppercase telemetry token.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0900 | Tryte5 245 Await]` - `"READY"` telemetry status.
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - `"UNAVAILABLE"` telemetry status.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn contracts_status() -> &'static str {                                                                          // | || [C.1] FN_STS    ||
@@ -971,6 +1392,21 @@ pub fn contracts_status() -> &'static str {                                     
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`ContractsFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`ContractsFlightCard`] emitted by [`contracts_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` prioritizing `macro_cpi <= 0` fail-closed before micro checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0900 | Tryte5 246 Proceed]` - `"CLEAR:PROCEED"` posture.
+ * - `[I-CORE-0900 | Tryte5 245 Await]` - `"CLEAR:AWAIT"` posture.
+ * - `[E-CORE-0901 | Tryte5 248 TrapBus]` - `"THROW:ROLLBACK"` posture (also `0902`/`0903`).
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - `"TRIP:HALT"` posture.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_contracts_rail_label(card: &ContractsFlightCard) -> &'static str {                              // | || [C.2] FN_PRL    ||
@@ -986,6 +1422,21 @@ pub const fn project_contracts_rail_label(card: &ContractsFlightCard) -> &'stati
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`ContractsFlightCard`] onto its in-band Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card` - Reference to the [`ContractsFlightCard`] to project.
+ *
+ * # Returns
+ * A byte guaranteed to lie in `243..=255` (`Tryte5Trunk::Halt` when `macro_cpi <= 0`,
+ * `card.tryte5_trunk` when `>= 243`, or `Tryte5Trunk::NullSentinel` otherwise).
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` clamping out-of-band values to `255` (`NullSentinel`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Forced when `card.macro_cpi <= 0`.
+ * - `[E-CORE-0901 | Tryte5 248 TrapBus]` - Passed through for class/KV faults (`0902`).
+ * - `[E-CORE-0903 | Tryte5 249 TrapBounds]` - Passed through for hierarchy faults.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_contracts_tryte5(card: &ContractsFlightCard) -> u8 {                                            // | || [C.2] FN_PT5    ||
@@ -999,6 +1450,22 @@ pub const fn project_contracts_tryte5(card: &ContractsFlightCard) -> u8 {       
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`ContractsFlightCard`] onto its canonical Rung-2E diagnostic tag string.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`ContractsFlightCard`] to map.
+ *
+ * # Returns
+ * Static tag `"E-CORE-0901"`, `"E-CORE-0902"`, `"E-CORE-0903"`, `"E-CORE-0904"`,
+ * `"I-CORE-0900"`, or `"T-CORE-0900"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn`; `macro_cpi <= 0` always resolves to `"E-CORE-0904"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901 | Tryte5 248 TrapBus]` - Malformed class syntax tag.
+ * - `[E-CORE-0902 | Tryte5 248 TrapBus]` - Malformed KV contract line tag.
+ * - `[E-CORE-0903 | Tryte5 249 TrapBounds]` - Hierarchy outline fault tag.
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Self-audit or seal trip tag.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_contracts_diag_tag(card: &ContractsFlightCard) -> &'static str {                                // | || [C.2] FN_PDT    ||
@@ -1023,10 +1490,24 @@ pub const fn project_contracts_diag_tag(card: &ContractsFlightCard) -> &'static 
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity constant for `common::contracts` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.common.contracts"`. Non-empty 7-bit ASCII string checked
+ * at compile time in [`can_commit_contracts_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Empty or mismatched identity fails Rung-2E commit gates.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const CONTRACTS_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.common.contracts";                        // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Block 1..5 closure for `common::contracts` (`1`).
+ *
+ * # Value & Invariants
+ * `1u32`. Read downward by `common::mod` in `const` assertions to confirm Rung-2E closure in
+ * `O(1)` without re-climbing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Zero seal halts Rung-2E and Rung-2 hub assembly.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CONTRACTS_SEALED: u32 = 1;                                                                               // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -1039,6 +1520,22 @@ pub const CONTRACTS_SEALED: u32 = 1;                                            
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & Dotted-Class Emitter ] - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit contract parser outputs.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`ContractsFlightCard`] evaluated under Commit Law pins.
+ *
+ * # Returns
+ * `true` only when `CONTRACTS_SEALED == 1`, [`contracts_static_proof`] holds,
+ * `rev == CONTRACTS_REV`, `baton_mask == CONTRACTS_BATON_BIT`, `macro_cpi > 0`,
+ * `micro_si >= Await`, `dar_code == 0`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` rejecting `-1:ROLLBACK` and `NULL:HALT` cards unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0900 | Tryte5 246 Proceed]` - Commit permitted (`true`).
+ * - `[E-CORE-0901 | Tryte5 248 TrapBus]` - Refused when `dar_code != 0` (`false`).
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Refused when `macro_cpi <= 0` or seal invalid (`false`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_contracts_card(card: &ContractsFlightCard) -> bool {                                         // | || [C.4] FN_CAN    ||
@@ -1055,8 +1552,28 @@ pub const fn can_commit_contracts_card(card: &ContractsFlightCard) -> bool {    
 /**
  * Atomically verifies [`can_commit_contracts_card`] + syntax before emitting `(root, subclass)`.
  *
+ * # Type Parameters
+ * - `'a` - Borrow lifetime tying the emitted `(root, subclass)` slices directly to `raw`.
+ *
+ * # Arguments
+ * - `card` - Precomputed [`ContractsFlightCard`] proving Rung-2E clearance.
+ * - `raw` - Candidate dotted `<root>` or `<root>.<subclass>` contract class string.
+ *
+ * # Returns
+ * `Ok((&'a str, Option<&'a str>))` containing the validated root class and optional subclass.
+ *
  * # Errors
- * Returns `Err(project_contracts_diag_tag(card))` or `"E-CORE-0901"` on malformed class syntax.
+ * Returns `Err(project_contracts_diag_tag(card))` if [`can_commit_contracts_card`] fails, or
+ * `Err("E-CORE-0901")` when `raw` violates dotted class grammar.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; borrows slices directly from `raw`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0901 | Tryte5 248 TrapBus]` - Malformed class syntax refusal tag.
+ * - `[E-CORE-0902 | Tryte5 248 TrapBus]` - Malformed KV card refusal tag.
+ * - `[E-CORE-0903 | Tryte5 249 TrapBounds]` - Hierarchy card refusal tag.
+ * - `[E-CORE-0904 | Tryte5 243 Halt]` - Self-audit or unsealed card refusal tag.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_split_class<'a>(                                                                                       // | || [C.4] FN_CMT    ||
     card: &ContractsFlightCard,                                                                                      // | || [C.4] CMT_A1    ||

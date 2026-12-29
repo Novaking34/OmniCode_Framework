@@ -29,6 +29,9 @@ $(eval .ONESHELL:)                                                              
 # || | DOC: HOW  - Defines immutable `OMNI_ROOT_MK_*` policy constants and overridable knobs via `$(eval ...)`.         | || [O.2] DOC_HOW   ||
 # || | ---[ O.2.1: Forwarder Policy Constants & Override Defaults ]---------------------------------------------------- | || [O.2.1] WALL    ||
 # || | - - [ Group O.2.1.a: Passivity & Target Quota Pins ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
+# DOC: Forwarder policy pins enforcing zero-Python, zero-Fetch & Option A 143-col hygiene.                            # | || [O.2] DOC_WL1   ||
+#   Invariants: Evaluated via $(eval ...) so right-hand `# | ||` rails never pad values.                              # | || [O.2] DOC_WL2   ||
+#   DAR: [E-LANG-0601 | Rollback] on tab/bslash; [E-LANG-0602] on duplicated root recipe.                             # | || [O.2] DOC_WL3   ||
 $(eval OMNI_ROOT_MK_PYTHON_ALLOWED := false)                                                                          # | || [O.2] NO_PYTHON ||
 $(eval OMNI_ROOT_MK_ALLOW_FETCH := false)                                                                             # | || [O.2] NO_FETCH  ||
 $(eval OMNI_ROOT_MK_VAULT_COLS := 143)                                                                                # | || [O.2] VAULT_143 ||

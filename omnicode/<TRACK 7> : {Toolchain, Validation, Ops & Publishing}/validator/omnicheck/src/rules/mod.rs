@@ -124,18 +124,29 @@
 // || | ---[ O.2.1: Sealed Downward Imports & Six Mounted Child Leaves ([MIN/REQ]) ]----------------------------------- | || [O.2.1] MOD_LIST||
 // || | - - [ Group O.2.1.a: Rung 1/3 Interlock Imports & Ordered Rung-4A..4F Submodules ] - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use crate::core::{CORE_CUMULATIVE_BATON, CORE_SEALED, core_proof_sheet};                                             // | || [O.2] USE_CORE  ||
-use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};                                                // | || [O.2] USE_ERR   ||
-/** Rung-4A (`0x01`) data-driven `RuleSet`, `RuleSource` & `HygieneRulers` schema leaf. */                           // | || [O.2] DOC_SC    ||
+/**
+ * Rung-4A (`0x01`) data-driven [`RuleSet`], [`RuleSource`], and `HygieneRulers` schema leaf.
+ */                                                                                                                  // | || [O.2] DOC_SC    ||
 pub mod schema;                                                                                                      // | || [O.2] MOD_SC    ||
-/** Rung-4B (`0x02`) offline compiled Rev-5 fallback ruleset leaf. */                                                // | || [O.2] DOC_BL    ||
+/**
+ * Rung-4B (`0x02`) offline compiled Rev-5 fallback ruleset leaf.
+ */                                                                                                                  // | || [O.2] DOC_BL    ||
 pub mod builtin;                                                                                                     // | || [O.2] MOD_BL    ||
-/** Rung-4C (`0x04`) zero-dep `.toml` rule capsule parser leaf. */                                                   // | || [O.2] DOC_TM    ||
+/**
+ * Rung-4C (`0x04`) zero-dep `.toml` rule capsule parser leaf.
+ */                                                                                                                  // | || [O.2] DOC_TM    ||
 pub mod toml_loader;                                                                                                 // | || [O.2] MOD_TM    ||
-/** Rung-4D (`0x08`) passive `.tablet` twin rule parser leaf. */                                                     // | || [O.2] DOC_TB    ||
+/**
+ * Rung-4D (`0x08`) passive `.tablet` twin rule parser leaf.
+ */                                                                                                                  // | || [O.2] DOC_TB    ||
 pub mod tablet_loader;                                                                                               // | || [O.2] MOD_TB    ||
-/** Rung-4E (`0x10`) per-Track `TrackLayer` & `TrackPolicy` parser leaf. */                                          // | || [O.2] DOC_TP    ||
+/**
+ * Rung-4E (`0x10`) per-Track [`TrackLayer`] and [`TrackPolicy`] parser leaf.
+ */                                                                                                                  // | || [O.2] DOC_TP    ||
 pub mod track_policy;                                                                                                // | || [O.2] MOD_TP    ||
-/** Rung-4F (`0x20`) disk rule capsule discovery, pre-audit callback & 1:1 parity loader leaf. */                    // | || [O.2] DOC_PR    ||
+/**
+ * Rung-4F (`0x20`) disk rule capsule discovery, pre-audit callback, and 1:1 parity loader leaf.
+ */                                                                                                                  // | || [O.2] DOC_PR    ||
 pub mod parity;                                                                                                    // ==| || [O.2] MOD_PR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Hub Revision, Baton Bitmasks, Roster & Codes | Z=0 PINS ]------------------------------------+ || [REQ] O.3 PINS  ||
@@ -144,32 +155,120 @@ pub mod parity;                                                                 
 // || | DOC: HOW  - Pinned statically in Block 4 `A.1` const assertions (`0x01|...|0x20 == 0x3F`).                      | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Hub ABI, Leaf Baton Masks, Submodule Roster & Diagnostic Codes ([MIN/REQ]) ]----------------------- | || [O.3.1] MASKS   ||
 // || | - - [ Group O.3.1.a: Six Leaf Bits, Full Mask 0x3F, Rung-4 Baton 0x0010 & E-RULE-0001..0004 ] - - - - - - - -   | || [GRP] O.3.1.a   ||
-/** Hub interface ABI revision pin (`Rev 5`). */                                                                     // | || [O.3] DOC_REV   ||
+/**
+ * Hub interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Locked to `5` (`RULES_INTERFACE_REV == 5`) by Block 4 `A.1` compile-time calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001 | Tryte5 243/0xF3 Halt | NULL:HALT]`: tripped if hub revision drifts.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const RULES_INTERFACE_REV: u32 = 5;                                                                            // ==| || [PIN] REV=5     ||
-/** Earned intra-folder baton bit assigned to Rung-4A `schema` (`0x01`). */                                          // | || [O.3] DOC_B1    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-4A `schema` (`0x01`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask disjoint from sibling bits `0x02..0x20`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
+ */                                                                                                                  // | || [O.3] DOC_B1    ||
 pub const RULES_BIT_SCHEMA: u32 = schema::SCHEMA_BATON_BIT;                                                          // | || [PIN] BIT_01    ||
-/** Earned intra-folder baton bit assigned to Rung-4B `builtin` (`0x02`). */                                         // | || [O.3] DOC_B2    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-4B `builtin` (`0x02`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask disjoint from sibling bits `0x01`, `0x04..0x20`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
+ */                                                                                                                  // | || [O.3] DOC_B2    ||
 pub const RULES_BIT_BUILTIN: u32 = builtin::BUILTIN_BATON_BIT;                                                       // | || [PIN] BIT_02    ||
-/** Earned intra-folder baton bit assigned to Rung-4C `toml_loader` (`0x04`). */                                     // | || [O.3] DOC_B3    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-4C `toml_loader` (`0x04`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask disjoint from sibling bits `0x01..0x02`, `0x08..0x20`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
+ */                                                                                                                  // | || [O.3] DOC_B3    ||
 pub const RULES_BIT_TOML_LOADER: u32 = toml_loader::TOML_LOADER_BATON_BIT;                                           // | || [PIN] BIT_04    ||
-/** Earned intra-folder baton bit assigned to Rung-4D `tablet_loader` (`0x08`). */                                   // | || [O.3] DOC_B4    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-4D `tablet_loader` (`0x08`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask disjoint from sibling bits `0x01..0x04`, `0x10..0x20`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
+ */                                                                                                                  // | || [O.3] DOC_B4    ||
 pub const RULES_BIT_TABLET_LOADER: u32 = tablet_loader::TABLET_LOADER_BATON_BIT;                                     // | || [PIN] BIT_08    ||
-/** Earned intra-folder baton bit assigned to Rung-4E `track_policy` (`0x10`). */                                    // | || [O.3] DOC_B5    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-4E `track_policy` (`0x10`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask disjoint from sibling bits `0x01..0x08`, `0x20`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
+ */                                                                                                                  // | || [O.3] DOC_B5    ||
 pub const RULES_BIT_TRACK_POLICY: u32 = track_policy::TRACK_POLICY_BATON_BIT;                                        // | || [PIN] BIT_10    ||
-/** Earned intra-folder baton bit assigned to Rung-4F `parity` (`0x20`). */                                          // | || [O.3] DOC_B6    ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-4F `parity` (`0x20`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask disjoint from sibling bits `0x01..0x10`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: missing bit yields partial hub mask.
+ */                                                                                                                  // | || [O.3] DOC_B6    ||
 pub const RULES_BIT_PARITY: u32 = parity::PARITY_BATON_BIT;                                                          // | || [PIN] BIT_20    ||
-/** Complete cumulative intra-folder baton mask certifying all 6 rules leaves (`0x3F`). */                           // | || [O.3] DOC_FULL  ||
+/**
+ * Complete cumulative intra-folder baton mask certifying all 6 rules leaves (`0x3F`).
+ *
+ * # Value & Invariants
+ * - Bitwise union of `RULES_BIT_SCHEMA..RULES_BIT_PARITY`, locked to `0x3F` in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001..0003 | Tryte5 243..245]`: expected mask comparator for [`rules_eval_status`].
+ */                                                                                                                  // | || [O.3] DOC_FULL  ||
 pub const RULES_FULL_MASK: u32 = RULES_BIT_SCHEMA                                                                    // | || [PIN] MSK_0     ||
     | RULES_BIT_BUILTIN                                                                                              // | || [PIN] MSK_1     ||
     | RULES_BIT_TOML_LOADER                                                                                          // | || [PIN] MSK_2     ||
     | RULES_BIT_TABLET_LOADER                                                                                        // | || [PIN] MSK_3     ||
     | RULES_BIT_TRACK_POLICY                                                                                         // | || [PIN] MSK_4     ||
     | RULES_BIT_PARITY;                                                                                            // ==| || [PIN] MASK=0x3F ||
-/** Crate-level Rung-4 baton bit released to `src/registry.toml` on commit (`0x0010`). */                            // | || [O.3] DOC_CRB   ||
+/**
+ * Crate-level Rung-4 baton bit released to `src/registry.toml` on commit (`0x0010`).
+ *
+ * # Value & Invariants
+ * - Released by [`commit_rules_rung_baton`] strictly when `active_mask == RULES_FULL_MASK`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001..0003 | Tryte5 243..245]`: withheld on any incomplete or faulted hub card.
+ */                                                                                                                  // | || [O.3] DOC_CRB   ||
 pub const RULES_CRATE_BATON_RUNG4: u32 = 0x0010;                                                                   // ==| || [PIN] R4=0x0010 ||
-/** Cumulative foundation baton spanning Rungs `0..4` (`0x000F | 0x0010 = 0x001F`). */                               // | || [O.3] DOC_CUM   ||
+/**
+ * Cumulative foundation baton spanning Rungs `0..4` (`0x000F | 0x0010 = 0x001F`).
+ *
+ * # Value & Invariants
+ * - Locked to `0x001F` by Block 4 `A.1` extending `CORE_CUMULATIVE_BATON` (`0x000F`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001 | Tryte5 243/0xF3 Halt | NULL:HALT]`: tripped if cumulative baton drifts.
+ */                                                                                                                  // | || [O.3] DOC_CUM   ||
 pub const RULES_CUMULATIVE_BATON: u32 = CORE_CUMULATIVE_BATON | RULES_CRATE_BATON_RUNG4;                           // ==| || [PIN] CUM=001F  ||
-/** Ordered list of active Rung-4 rules submodule identifiers (`schema..parity`). */                                 // | || [O.3] DOC_SUB   ||
+/**
+ * Ordered list of active Rung-4 rules submodule identifiers (`schema..parity`).
+ *
+ * # Value & Invariants
+ * - Contains exactly `6` distinct dot-separated module IDs matching `src/registry.toml`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0004 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: registry length or ID drift.
+ */                                                                                                                  // | || [O.3] DOC_SUB   ||
 pub const RULES_SUBMODULES: [&str; 6] = [                                                                            // | || [O.3] SUB_DEF   ||
     schema::RULES_SCHEMA_MODULE_ID,                                                                                  // | || [O.3] SUB_0     ||
     builtin::BUILTIN_MODULE_ID,                                                                                      // | || [O.3] SUB_1     ||
@@ -178,18 +277,9 @@ pub const RULES_SUBMODULES: [&str; 6] = [                                       
     track_policy::TRACK_POLICY_MODULE_ID,                                                                            // | || [O.3] SUB_4     ||
     parity::PARITY_MODULE_ID,                                                                                        // | || [O.3] SUB_5     ||
 ];                                                                                                                 // ==| || [O.3] SUB_END   ||
-/** Diagnostic code `[E-RULE-0001 | Tryte5 243/0xF3 Halt | NULL:HALT]` for hub halt/self-audit. */                   // | || [O.3] DOC_D1    ||
-pub const DIAG_RULES_HUB_HALT: OmniDiagCode =                                                                        // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 1, Tryte5Trunk::Halt);                             // | || [PIN] E_0001    ||
-/** Diagnostic code `[E-RULE-0002 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for zero active. */                     // | || [O.3] DOC_D2    ||
-pub const DIAG_RULES_HUB_EMPTY: OmniDiagCode =                                                                       // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 2, Tryte5Trunk::Rollback);                         // | || [PIN] E_0002    ||
-/** Diagnostic code `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]` for partial rollup. */                         // | || [O.3] DOC_D3    ||
-pub const DIAG_RULES_HUB_PARTIAL: OmniDiagCode =                                                                     // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Warn, DiagDomain::Rules, 3, Tryte5Trunk::Await);                             // | || [PIN] E_0003    ||
-/** Diagnostic code `[E-RULE-0004 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]` for reg drift. */                    // | || [O.3] DOC_D4    ||
-pub const DIAG_RULES_HUB_REGISTRY: OmniDiagCode =                                                                    // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 4, Tryte5Trunk::TrapParityCrc);                  // ==| || [PIN] E_0004    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_RULES_HUB_EMPTY, DIAG_RULES_HUB_HALT, DIAG_RULES_HUB_PARTIAL, DIAG_RULES_HUB_REGISTRY,                      // | || [O.3] REX_D1    ||
+};                                                                                                                 // ==| || [PIN] E_0004    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]-----------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `RulesHubStatus` (`+1/0/-1/-2`), 12B `RulesHubFlightCard` & 16B `RulesHubProofSheet`.       | || [O.4] DOC_WHAT  ||
@@ -199,65 +289,152 @@ pub const DIAG_RULES_HUB_REGISTRY: OmniDiagCode =                               
 // || | - - [ Group O.4.1.a: RulesHubStatus, RulesHubFlightCard (12B) & RulesHubProofSheet (16B) ] - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome for `src/rules/` module-hub baton aggregation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (+1)`: all 6 rules leaves passed and earned full `RULES_FULL_MASK` (`0x3F`).
+ * - `Await (0)`: partial leaf readiness holding calmly at `0:AWAIT`.
+ * - `Rollback (-1)`: zero active rules leaves passed readiness checks.
+ * - `Halt (-2)`: expected mask zero or hub self-audit invariant tripped fail-closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]`, exact `1`-byte signed discriminant (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Ordered monotonically (`Halt < Rollback < Await < Proceed`) for meet (`min`) folds.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Halt` state.
+ * - `[E-RULE-0002 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `Rollback` state.
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `Await` state.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum RulesHubStatus {                                                                                            // | || [O.4] ST_DEF    ||
-    /** All 6 rules leaves passed and earned full `RULES_FULL_MASK` (`0x3F`). */                                     // | || [O.4] ST_D1     ||
+    /**
+     * All 6 rules leaves passed and earned full `RULES_FULL_MASK` (`0x3F`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Partial leaf readiness holding calmly at `0:AWAIT` (`E-RULE-0003`). */                                       // | || [O.4] ST_D2     ||
+    /**
+     * Partial leaf readiness holding calmly at `0:AWAIT` (`E-RULE-0003`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Zero active rules leaves passed readiness checks (`E-RULE-0002`). */                                         // | || [O.4] ST_D3     ||
+    /**
+     * Zero active rules leaves passed readiness checks (`E-RULE-0002`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Expected mask zero or hub self-audit invariant tripped fail-closed (`E-RULE-0001`). */                       // | || [O.4] ST_D4     ||
+    /**
+     * Expected mask zero or hub self-audit invariant tripped fail-closed (`E-RULE-0001`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding Rules Hub Flight Card POD.
+ *
+ * # Fields
+ * - `active_mask`, `expected_mask`: observed ready-leaf bitmask and required target mask (`0x3F`).
+ * - `macro_cpi`, `micro_si`: dual-rail T4 clarity and hub verdict (`+1/0/-1/-2`).
+ * - `child_count`, `reserved`: mounted leaf count (`6`) and explicit zero alignment tail.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding (`4 + 4 + 4*1 = 12B`).
+ *
+ * # Invariants
+ * - `reserved == 0` unconditionally; missing bits computed via [`project_rules_missing_mask`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001..0003 | Tryte5 243..245]`: projected via [`project_rules_diag_tag`].
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct RulesHubFlightCard {                                                                                      // | || [O.4] FC_DEF    ||
-    /** Observed bitmask of ready child leaves (`0x00..=RULES_FULL_MASK`). */                                        // | || [O.4] FC_F1     ||
+    /**
+     * Observed bitmask of ready child leaves (`0x00..=RULES_FULL_MASK`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
-    /** Expected full bitmask required for `+1:PROCEED` (`RULES_FULL_MASK = 0x3F`). */                               // | || [O.4] FC_F2     ||
+    /**
+     * Expected full bitmask required for `+1:PROCEED` (`RULES_FULL_MASK = 0x3F`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`RulesHubStatus`]). */                                    // | || [O.4] FC_F4     ||
+    /**
+     * Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`RulesHubStatus`]).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count of mounted child leaves audited by this hub (`6`). */                                                  // | || [O.4] FC_F5     ||
+    /**
+     * Count of mounted child leaves audited by this hub (`6`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub child_count: u8,                                                                                             // | || [POD] CHILDREN  ||
-    /** Explicit zero alignment pad byte locking exact 12-byte ABI size. */                                          // | || [O.4] FC_F6     ||
+    /**
+     * Explicit zero alignment pad byte locking exact 12-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Rules Hub Proof Sheet POD synthesized in Block 4 `A.5`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone summary and zero alignment pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (`4 + 2 + 2 + 8*1 = 16B`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001..0004 | Tryte5 243..251]`: surfaced in `escalation_code` (`1..=4`) on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct RulesHubProofSheet {                                                                                      // | || [O.4] PS_DEF    ||
-    /** Earned Rung-4 crate baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                        // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-4 crate baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else hub DAR subcode (`1..=4` matching `E-RULE-0001..0004`). */                             // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else hub DAR subcode (`1..=4` matching `E-RULE-0001..0004`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static child seals and registry verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static child seals and registry verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 Rung-3 interlock + 6-leaf Proof Sheet rollup verdict (`+1` or `-2`). */                            // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 Rung-3 interlock + 6-leaf Proof Sheet rollup verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -350,6 +527,19 @@ pub use self::parity::{                                                         
 // || | - - [ Group B.2.1.a: Single-Pass Bitmask Rollup ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
  * Aggregates all six Rung-4 rules leaves into one `u32` bitmask (`0x00..=0x3F`).
+ *
+ * # Arguments
+ * - None; polls `is_*_ready()` once across all six mounted Rung-4A..4F child modules.
+ *
+ * # Returns
+ * Bitmask in `0x00..=RULES_FULL_MASK` (`0x3F`) with each child bit set iff that leaf is ready.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside the hub; preserves disjoint bits `0x01..0x20`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0002 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: returned mask `0x00`.
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial mask `0x01..0x3E`.
  */                                                                                                                  // | || [B.2] DOC_MSK   ||
 #[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
 pub fn rules_active_mask() -> u32 {                                                                                  // | || [B.2] FN_MSK    ||
@@ -372,10 +562,20 @@ pub fn rules_active_mask() -> u32 {                                             
 /**
  * Classifies an observed child baton mask against `expected` into [`RulesHubStatus`].
  *
+ * # Arguments
+ * - `active`: Observed ready-leaf bitmask (`0x00..=0x3F`).
+ * - `expected`: Required target bitmask (nominally `RULES_FULL_MASK = 0x3F`).
+ *
+ * # Returns
+ * Quad-state [`RulesHubStatus`] (`Halt`, `Proceed`, `Rollback`, or `Await`).
+ *
+ * # Panics & Invariants
+ * - Pure `const fn`; never panics; checks fail-closed `expected == 0` before any other branch.
+ *
  * # Diagnostic & DAR Codes
- * - `expected == 0` -> `RulesHubStatus::Halt` (`[E-RULE-0001 | Tryte5 243/0xF3 Halt]`)
- * - `(active & expected) == expected` -> `RulesHubStatus::Proceed`
- * - `active == 0` -> `RulesHubStatus::Rollback` (`E-RULE-0002`); else `Await` (`E-RULE-0003`)
+ * - `[E-RULE-0001 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `expected == 0`.
+ * - `[E-RULE-0002 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `active == 0`.
+ * - `[E-RULE-0003 | Tryte5 245/0xF5 Await | 0:AWAIT]`: partial active leaf mask.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] EV_MU     ||
 pub const fn rules_eval_status(active: u32, expected: u32) -> RulesHubStatus {                                       // | || [B.3] FN_EV     ||
@@ -453,8 +653,24 @@ const _: () = assert!(core::mem::size_of::<RulesHubProofSheet>() == 16);        
 /**
  * Cascades non-destructive Rung-4 self-audits across all six `rules` leaf modules.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when `CORE_SEALED == 1`, all six leaf self-audits pass, and [`rules_eval_status`]
+ * classifies all four mask polarities accurately.
+ *
  * # Errors
- * Returns the first invariant violation tagged `E-RULE-0001..0604` from the hub or any child leaf.
+ * Returns `Err(&'static str)` carrying the first invariant failure (`E-RULE-0001`, `E-RULE-0004`,
+ * or a child leaf `E-RULE-0104..0604` tag).
+ *
+ * # Panics & Invariants
+ * Never panics. Short-circuits on first child fault with zero heap allocation in the hub itself.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `Ok(())` when hub and all 6 child leaves clear.
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Returned if `rules_eval_status` polarity mapping drifts.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Returned if `CORE_SEALED`, submodule count, or ID drifts.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn rules_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] SELF      ||
     if CORE_SEALED != 1 || RULES_SUBMODULES.len() != 6 || RULES_MODULE_ID.is_empty() {                               // | || [A.2] SA_REG    ||
@@ -485,10 +701,20 @@ pub fn rules_self_audit() -> Result<(), &'static str> {                         
 /**
  * Runs the `src/rules/` Signal Triad gate against `expected_mask`, returning [`RulesHubStatus`].
  *
+ * # Arguments
+ * - `expected_mask`: Required bitmask of active Rung-4 leaf modules (nominal `RULES_FULL_MASK`).
+ *
+ * # Returns
+ * A [`RulesHubStatus`] quad-state verdict (`Proceed`, `Await`, `Rollback`, or `Halt`).
+ *
+ * # Panics & Invariants
+ * Never panics. Fails closed to `RulesHubStatus::Halt` whenever [`rules_self_audit`] fails.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure or `expected_mask == 0` -> `RulesHubStatus::Halt` (`E-RULE-0001`)
- * - Zero active leaves -> `RulesHubStatus::Rollback` (`E-RULE-0002`)
- * - Partial leaf mask -> `RulesHubStatus::Await` (`E-RULE-0003`)
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Active leaf mask covers `expected_mask`.
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Self-audit failure or `expected_mask == 0`.
+ * - `[E-RULE-0002 | Tryte5 Rollback (244)]`: Zero active leaves (`active_mask == 0`).
+ * - `[E-RULE-0003 | Tryte5 Await (245)]`: Partial leaf mask awaiting remaining leaves.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn rules_triad_gate(expected_mask: u32) -> RulesHubStatus {                                                      // | || [A.3] TRIAD_FN  ||
@@ -510,6 +736,23 @@ pub fn rules_triad_gate(expected_mask: u32) -> RulesHubStatus {                 
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`Always Pass`): verifies all 6 leaf re-exports, `0x3F` mask, and `0x0010` commit.
+     *
+     * Traceability: Block 3 `[B.1]`/`[B.2]` and Block 5 `[C.1]`/`[C.2]`/`[C.4]` hub ports.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting `RULES_FULL_MASK`, `"CLEAR:PROCEED"`, `0` missing bits, and `0x0010`.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if any leaf seal drops or baton commit regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Verified full 6-leaf `0x3F -> 0x0010` baton relay.
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_rules_hub_sec1_always_pass_reexports_and_baton() {                                                       // | || [A.4] SEC1_PASS ||
         let card = rules_flight_card();                                                                              // | || [A.4] T1_CARD   ||
@@ -520,6 +763,26 @@ mod tests {                                                                     
         assert!(can_commit_rules_hub(&card));                                                                        // | || [A.4] T1_CAN    ||
         assert_eq!(commit_rules_rung_baton(&card), Ok(RULES_CRATE_BATON_RUNG4));                                     // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`Never Fail`): verifies zero-mask rollback, zero-expected halt, and missing-bit mask.
+     *
+     * Traceability: Block 3 `[B.2]` `rules_eval_status`, Block 4 `[A.3]` `rules_triad_gate`, and
+     * Block 5 `[C.2]`/`[C.4]` fault projection and refusal.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting `Rollback`, `Halt`, exact missing leaf bitmask, and `"E-RULE-0003"`.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if fault masks or commit refusal drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Verified on `rules_triad_gate(0)`.
+     * - `[E-RULE-0002 | Tryte5 Rollback (244)]`: Verified on `rules_eval_status(0, 0x3F)`.
+     * - `[E-RULE-0003 | Tryte5 Await (245)]`: Verified on partial card projection and commit block.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_rules_hub_sec2_never_fail_guards_and_fault_cards() {                                                     // | || [A.4] SEC2_FAIL ||
         assert_eq!(rules_eval_status(0, RULES_FULL_MASK), RulesHubStatus::Rollback);                                 // | || [A.4] T2_RB     ||
@@ -540,6 +803,24 @@ mod tests {                                                                     
         assert_eq!(project_rules_diag_tag(&bad), "E-RULE-0003");                                                     // | || [A.4] T2_TAG    ||
         assert_eq!(commit_rules_rung_baton(&bad), Err("E-RULE-0003"));                                               // | || [A.4] T2_NCMT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`Invariants`): verifies all 6 `RULES_SUBMODULES` names are pairwise unique and ready.
+     *
+     * Traceability: Block 2 `[O.3]` `RULES_SUBMODULES` and all 6 leaf `is_*_ready()` probes.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting pairwise uniqueness and readiness across all six Rung-4 leaves.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if duplicate submodule slugs or unready leaves appear.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Confirms all six child readiness gates pass.
+     * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Guards against registry name collisions.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_rules_hub_sec3_invariants_unique_submodule_ids() {                                                       // | || [A.4] SEC3_INV  ||
         let mut i = 0usize;                                                                                          // | || [A.4] T3_I      ||
@@ -554,6 +835,25 @@ mod tests {                                                                     
         assert!(is_schema_ready() && is_builtin_ready() && is_toml_loader_ready());                                  // | || [A.4] T3_RDY1   ||
         assert!(is_tablet_loader_ready() && is_track_policy_ready() && is_parity_ready());                           // | || [A.4] T3_RDY2   ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`Emergence`): verifies hub readiness, `"READY"` status, and 16B Proof Sheet relay.
+     *
+     * Traceability: Block 4 `[A.2]`/`[A.5]` and Block 5 `[C.1]`/`[C.3]` `RULES_MODULE_ID`.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting `ps_ok` carries `0x0010`, `ps_zero` fails closed with code `1`, and
+     * `RULES_MODULE_ID` matches Block 1 `@id`.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if Rung-4 hub Proof Sheet synthesis regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Verified `ps_ok` (`validity == 1`, `0x0010`).
+     * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Verified `ps_zero` (`earned_baton == 0`, code `1`).
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_rules_hub_sec4_emergence_readiness_and_proof_sheet() {                                                   // | || [A.4] SEC4_EMER ||
         let ps_ok = rules_proof_sheet(RULES_FULL_MASK);                                                              // | || [A.4] T4_PSOK   ||
@@ -582,10 +882,26 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Evaluates Rung 3 + all 6 child Proof Sheets once (`1x`) and synthesizes [`RulesHubProofSheet`].
+ * Evaluates Rung 3 plus all six child Proof Sheets once (`1x`) to build [`RulesHubProofSheet`].
  *
- * Interlocks downward on `CORE_SEALED == 1` and `core_proof_sheet(true)` baton and collects child
- * `earned_baton` proofs across all 6 `rules` leaves in a single pass, carrying `0x0010` upward.
+ * # Arguments
+ * - `expected_mask`: Target bitmask of active Rung-4 leaf modules (nominal `RULES_FULL_MASK`).
+ *
+ * # Returns
+ * A fixed 16-byte `#[repr(C)]` [`RulesHubProofSheet`] carrying `earned_baton` (`0x0010 << 16`
+ * strictly when `validity > 0` and `t4_verdict >= 0`), `criteria_mask`, `escalation_code`, and
+ * per-section verdicts.
+ *
+ * # Panics & Invariants
+ * Never panics. Interlocks downward on `CORE_SEALED == 1` and `core_proof_sheet(true)` plus all
+ * six child leaf Proof Sheets once (`1x`) without exponential re-climbs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `escalation_code == 0` with `0x0010` baton earned.
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: `escalation_code == 1` on zero expected mask or trip.
+ * - `[E-RULE-0002 | Tryte5 Rollback (244)]`: `escalation_code == 2` on zero active leaves.
+ * - `[E-RULE-0003 | Tryte5 Await (245)]`: `escalation_code == 3` on partial leaf coverage.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: `escalation_code == 4` on submodule registry drift.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn rules_proof_sheet(expected_mask: u32) -> RulesHubProofSheet {                                                 // | || [A.5] FN_PS     ||
@@ -710,7 +1026,23 @@ pub fn rules_proof_sheet(expected_mask: u32) -> RulesHubProofSheet {            
 // || | ---[ C.1.1: Hub Rollup Flight Card & Readiness Handshake ([MIN/REQ]) ]----------------------------------------- | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich Rollup & Non-Panicking Status Port ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
- * Populates a 12-byte stack [`RulesHubFlightCard`] from [`rules_proof_sheet`] (`1x`).
+ * Populates a 12-byte stack [`RulesHubFlightCard`] from [`rules_proof_sheet`] once (`1x`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * A fixed 12-byte `#[repr(C)]` [`RulesHubFlightCard`] carrying the active six-leaf bitmask,
+ * `expected_mask = RULES_FULL_MASK` (`0x3F`), rails, and `child_count = 6`.
+ *
+ * # Panics & Invariants
+ * Never panics. Delegates evaluation strictly once (`1x`) to Block 4 [`rules_proof_sheet`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Full 6-leaf `0x3F` rollup green.
+ * - `[E-RULE-0003 | Tryte5 Await (245)]`: Partial leaf readiness (`0 < active < 0x3F`).
+ * - `[E-RULE-0002 | Tryte5 Rollback (244)]`: Zero active Rung-4 leaves (`active == 0`).
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Hub self-audit or mask trip locks fail-closed.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn rules_flight_card() -> RulesHubFlightCard {                                                                   // | || [C.1] FN_FC     ||
@@ -730,14 +1062,40 @@ pub fn rules_flight_card() -> RulesHubFlightCard {                              
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
- * Returns `true` when all 6 Rung-4 rules leaves pass [`rules_self_audit`] without panicking.
+ * Reports whether all six Rung-4 rules leaves pass [`rules_self_audit`] cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`rules_self_audit`] returns `Ok(())`; `false` if the hub or any child leaf fails.
+ *
+ * # Panics & Invariants
+ * Never panics. Cascades in-memory self-audits across all six leaves with zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `true` when all six Rung-4 leaves clear self-audit.
+ * - `[E-RULE-0001..0604 | Tryte5 Halt (243)]`: `false` on any hub or child self-audit failure.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_rules_ready() -> bool {                                                                                    // | || [C.1] FN_RDY    ||
     rules_self_audit().is_ok()                                                                                       // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
- * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-4 rules-hub diagnostics.
+ * Returns a human-readable readiness label for Rung-4 rules-hub diagnostics.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_rules_ready`] returns `true`, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Allocates zero heap memory and returns a static string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `"READY"` when the Rung-4 rules hub is operational.
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: `"UNAVAILABLE"` when hub self-audit fails closed.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn rules_status() -> &'static str {                                                                              // | || [C.1] FN_STS    ||
@@ -757,6 +1115,21 @@ pub fn rules_status() -> &'static str {                                         
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`RulesHubFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`RulesHubFlightCard`] synthesized by [`rules_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Checks fail-closed halt states before rollback, await, proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `"CLEAR:PROCEED"` when all 6 leaves clear `0x3F`.
+ * - `[E-RULE-0003 | Tryte5 Await (245)]`: `"CLEAR:AWAIT"` on partial leaf mask coverage.
+ * - `[E-RULE-0002 | Tryte5 Rollback (244)]`: `"THROW:ROLLBACK"` on zero active leaves.
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: `"TRIP:HALT"` when macro rail or micro rail trips closed.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_rules_hub_rail(card: &RulesHubFlightCard) -> &'static str {                                     // | || [C.2] FN_PRL    ||
@@ -771,14 +1144,42 @@ pub const fn project_rules_hub_rail(card: &RulesHubFlightCard) -> &'static str {
     }                                                                                                                // | || [C.2] PRL_END   ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
- * Returns the exact bitmask of expected Rung-4 child leaves missing from `card.active_mask`.
+ * Computes the bitmask of expected Rung-4 child leaves missing from `card.active_mask`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`RulesHubFlightCard`] holding expected and active masks.
+ *
+ * # Returns
+ * Bitwise `card.expected_mask & !card.active_mask` (`0` when all expected leaves are active).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Each set bit pinpoints an exact missing leaf in `0x01..=0x20`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `0` when all six expected leaves report ready.
+ * - `[E-RULE-0003 | Tryte5 Await (245)]`: Non-zero subset mask identifies missing child leaves.
  */                                                                                                                  // | || [C.2] DOC_PMM   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PMM    ||
 pub const fn project_rules_missing_mask(card: &RulesHubFlightCard) -> u32 {                                          // | || [C.2] FN_PMM    ||
     card.expected_mask & !card.active_mask                                                                         // ==| || [C.2] PMM_RET   ||
 }                                                                                                                    // | || [C.2] FN_PMME   ||
 /**
- * Projects a [`RulesHubFlightCard`] onto its Rung-4G diagnostic code tag (`E-RULE-0001..0003`).
+ * Projects a [`RulesHubFlightCard`] onto its Rung-4G diagnostic code tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`RulesHubFlightCard`] carrying rails and leaf masks.
+ *
+ * # Returns
+ * A static tag string among `"E-RULE-0001"`, `"E-RULE-0002"`, `"E-RULE-0003"`, or `"T-RULE-0000"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Evaluates fail-closed halt before rollback, await, and proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Returned when macro rail `<= 0` or micro rail `<= Halt`.
+ * - `[E-RULE-0002 | Tryte5 Rollback (244)]`: Returned when `micro_si == Rollback`.
+ * - `[E-RULE-0003 | Tryte5 Await (245)]`: Returned when `micro_si == Await` (partial leaves).
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Returned when all six Rung-4 leaves clear `0x3F`.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_rules_diag_tag(card: &RulesHubFlightCard) -> &'static str {                                     // | || [C.2] FN_PDT    ||
@@ -799,9 +1200,29 @@ pub const fn project_rules_diag_tag(card: &RulesHubFlightCard) -> &'static str {
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Hub Identity Constant & Joint Baton ([MIN/REQ]) ]-------------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated rules hub identity constant matching Block 1 `@id`. */                                   // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated rules hub identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Fixed to `"omnicode.track7.validator.omnicheck.rules"`. Never empty; checked at compile time by
+ * [`can_commit_rules_hub`] and at runtime by [`rules_self_audit`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Stable telemetry identifier for Rung-4 hub logs.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Self-audit rejects an empty module identity string.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const RULES_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.rules";                                     // ==| || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Rung-4 rules folder closure cleanly (`1`). */                         // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Rung-4 rules folder closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Compile-time constant `1u32` consumed upward by `src/scripture/`, `src/auditors/framework/`,
+ * `src/fmt/`, and `src/lib.rs` to verify Rung-4 closure in O(1) without redundant re-climbs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `1` certifies Rung-4 `0x0010` joint seal is active.
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Upper rungs trip fail-closed if `RULES_SEALED != 1`.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const RULES_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -813,6 +1234,21 @@ pub const RULES_SEALED: u32 = 1;                                                
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Crate Baton Gate ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-4 baton `0x0010`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`RulesHubFlightCard`] requesting Rung-4 crate baton release.
+ *
+ * # Returns
+ * `true` strictly when `RULES_SEALED == 1`, `RULES_MODULE_ID` is non-empty, `expected_mask ==
+ * RULES_FULL_MASK`, zero leaf bits are missing, `macro_cpi > 0`, `micro_si == Proceed`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Refuses partial (`0:AWAIT`), rollback, and halt cards cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `true` strictly when all 6 leaves clear `0x3F`.
+ * - `[E-RULE-0001..0003 | Tryte5 243..=245]`: `false` when any leaf bit or rail fails to clear.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_rules_hub(card: &RulesHubFlightCard) -> bool {                                               // | || [C.4] FN_CAN    ||
@@ -825,10 +1261,26 @@ pub const fn can_commit_rules_hub(card: &RulesHubFlightCard) -> bool {          
         && card.reserved == 0                                                                                      // ==| || [C.4] CAN_PAD   ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 /**
- * Atomically verifies [`can_commit_rules_hub`] before releasing `0x0010`.
+ * Atomically verifies [`can_commit_rules_hub`] before releasing Rung-4 crate baton `0x0010`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`RulesHubFlightCard`] under atomic commit verification.
+ *
+ * # Returns
+ * `Ok(RULES_CRATE_BATON_RUNG4)` (`0x0010`) strictly when [`can_commit_rules_hub`] clears.
  *
  * # Errors
- * Returns diagnostic tag `"E-RULE-0001"`, `"E-RULE-0002"`, or `"E-RULE-0003"` when blocked.
+ * Returns `Err(&'static str)` carrying `"E-RULE-0001"`, `"E-RULE-0002"`, or `"E-RULE-0003"` from
+ * [`project_rules_diag_tag`] whenever any leaf bit or hub rail blocks release.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and allocates zero heap memory.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `Ok(0x0010)` emitted on complete 6-leaf closure.
+ * - `[E-RULE-0003 | Tryte5 Await (245)]`: Partial leaf coverage refused cleanly.
+ * - `[E-RULE-0002 | Tryte5 Rollback (244)]`: Zero active leaves refused cleanly.
+ * - `[E-RULE-0001 | Tryte5 Halt (243)]`: Self-audit or expected mask trip refused fail-closed.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_rules_rung_baton(card: &RulesHubFlightCard) -> Result<u32, &'static str> {                       // | || [C.4] FN_CMT    ||
     if !can_commit_rules_hub(card) {                                                                                 // | || [C.4] CMT_CHK   ||

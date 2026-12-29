@@ -121,7 +121,7 @@
 // || | ---[ O.2.1: Sealed Rung-1 Diagnostic Imports ([MIN/REQ]) ]----------------------------------------------------- | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: Tryte5 Trunks, Diagnostic Codes & Rung-1 Baton Bindings ] - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use crate::error::{                                                                                                  // | || [O.2] USE_E1    ||
-    DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk, codes_static_proof,                              // | || [O.2] USE_E2    ||
+    ERROR_SEALED, Tryte5Trunk, codes_static_proof,                                                                   // | || [O.2] USE_E2    ||
 };                                                                                                                 // ==| || [O.2] USE_EE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Byte-Floor, Line-Ending, Column & Baton Pins | Z=0 PINS ]------------------------------------+ || [REQ] O.3 PINS  ||
@@ -132,101 +132,201 @@ use crate::error::{                                                             
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x01, 7-Bit Ceiling, LF/CR & [80, 100] Rulers ] - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Module interface ABI revision pin for `common::ascii` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and stamped onto every
+ *   [`AsciiFlightCard::rev`] before Block 5 `C.4` [`can_commit_ascii_card`] clears commit.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: stamped rev drift or self-audit trip.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const ASCII_INTERFACE_REV: u32 = 5;                                                                            // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit assigned to Rung-2A `common::ascii` inside `src/common/mod.rs` (`0x01`).
+ *
+ * # Value & Invariants
+ * - Single-bit power-of-two mask (`0x01`), disjoint from sibling Rung-2B..2E batons
+ *   (`0x02 | 0x04 | 0x08 | 0x10`) and released only when `AsciiProofSheet` holds valid.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on self-audit fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const ASCII_BATON_BIT: u32 = 0x01;                                                                             // ==| || [PIN] BATON=01  ||
 /**
  * Inclusive 7-bit ASCII octet ceiling (`0x7F` / `127`).
  *
- * Any octet strictly greater than `ASCII_PRINTABLE_MAX` violates the plain-ASCII floor
- * (`[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`).
+ * # Value & Invariants
+ * - Fixed at `0x7F` (`u8`); every octet `<= 0x7F` passes [`is_plain_ascii_byte`], while any
+ *   octet `>= 0x80` (smart quotes, UTF-8 glyphs, raw binary) fails closed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: octet exceeds `0x7F`.
  */                                                                                                                  // | || [O.3] DOC_MAX   ||
 pub const ASCII_PRINTABLE_MAX: u8 = 0x7F;                                                                          // ==| || [PIN] MAX=0x7F  ||
 /**
  * Canonical Unix newline terminator octet (`0x0A` / `'\n'`) required by Option A `143+1 LF`.
+ *
+ * # Value & Invariants
+ * - Fixed at `b'\n'` (`0x0A`); increments 1-based line counters inside [`find_non_ascii`]
+ *   and [`find_carriage_return`] without heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: paired with forbidden `0x0D`.
  */                                                                                                                  // | || [O.3] DOC_LF    ||
 pub const ASCII_LF_BYTE: u8 = b'\n';                                                                                 // | || [PIN] LF=0x0A   ||
 /**
  * Forbidden carriage-return octet (`0x0D` / `'\r'`) violating Unix `143+1 LF = 144 B` records.
  *
- * Detected by [`find_carriage_return`] under `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds]`.
+ * # Value & Invariants
+ * - Fixed at `b'\r'` (`0x0D`), distinct from [`ASCII_LF_BYTE`] (`0x0A`) and strictly banned
+ *   across tracked source, schemas, and documentation buffers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: emitted on `0x0D` hit.
  */                                                                                                                  // | || [O.3] DOC_CR    ||
 pub const ASCII_CR_BYTE: u8 = b'\r';                                                                                 // | || [PIN] CR=0x0D   ||
 /**
  * Canonical width of structural `====` comment banners (`80` columns, `[STANDARD BEDROCK]`).
  *
- * Kept at 80 columns so block dividers align cleanly in split panes, rescue serial TTYs, and
- * Sovereign Vellum vault walls while body prose and deep paths share [`MAX_LINE_COLS`].
+ * # Value & Invariants
+ * - Fixed at `80` (`usize`), strictly `<= MAX_LINE_COLS` (`100`) so block dividers align
+ *   cleanly in split panes, rescue serial TTYs, and Sovereign Vellum vault walls.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: unframed banner exceeds `80`.
  */                                                                                                                  // | || [O.3] DOC_BNR   ||
 pub const BANNER_COLS: usize = 80;                                                                                 // ==| || [PIN] BNR=80    ||
 /**
  * Maximum permitted column width for normal code, TOML lines, and comment prose (`100` cols).
+ *
+ * # Value & Invariants
+ * - Fixed at `100` (`usize`), strictly `>= BANNER_COLS` (`80`), shared by `lex.rs`, `vault.rs`,
+ *   `core.rs`, and all Block `1..5` auditors.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: prose/banner line width breach.
  */                                                                                                                  // | || [O.3] DOC_MLC   ||
 pub const MAX_LINE_COLS: usize = 100;                                                                              // ==| || [PIN] MAX=100   ||
 /**
  * Minimum consecutive `=` characters classifying a comment line as a structural divider banner.
+ *
+ * # Value & Invariants
+ * - Fixed at `16` (`usize`), checked by [`banner_line_over_limit_with`] so ordinary `==`
+ *   operators inside prose comments never trigger false divider-width alerts.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: banner run over ceiling.
  */                                                                                                                  // | || [O.3] DOC_RUN   ||
 pub const BANNER_MIN_EQ_RUN: usize = 16;                                                                             // | || [PIN] RUN=16    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quad-State Status, 20B Flight Card, 16B Proof Sheet & Diagnostic Presets | Z=0 ONTOLOGY ]--------------+ || [O.4] ONTOLOGY  ||
-// || | DOC: WHAT - Defines `AsciiStatus`, 20B `AsciiFlightCard`, 16B `AsciiProofSheet` & `DIAG_ASCII_*` constants.     | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Defines `AsciiStatus`, 20B `AsciiFlightCard`, 16B `AsciiProofSheet` & `DIAG_ASCII_*` re-exports.    | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Pairs zero-padding stack PODs with Tryte5-aligned DAR tags for deterministic Rung-2A reporting.     | || [O.4] DOC_WHY   ||
-// || | DOC: HOW  - `O.4.1` locks enum/POD layouts; `O.4.2` declares `E-CORE-0501..0504` via `OmniDiagCode::with_trunk`.| || [O.4] DOC_HOW   ||
+// || | DOC: HOW  - `O.4.1` locks enum/POD layouts; `O.4.2` re-exports `E-CORE-0501..0504` from `crate::error`.         | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Quad-State AsciiStatus, 20B Flight Card & 16B Proof Sheet ([MIN/REQ]) ]---------------------------- | || [O.4.1] PODS    ||
 // || | - - [ Group O.4.1.a: AsciiStatus Enum & 20B AsciiFlightCard POD ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome governing `common::ascii` buffer hygiene and Flight Card synthesis.
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: buffer holds pure 7-bit ASCII with Unix LF endings.
  * - `Await (0)`: optional buffer absent (`None`) or empty standby slice.
- * - `Rollback (-1)`: non-ASCII octet (`E-CORE-0501`), CR `0x0D` (`E-CORE-0502`), or banner over.
- * - `Halt (-2)`: Rung-1 `ERROR_SEALED` or Block 4 self-audit tripped (`E-CORE-0504`).
+ * - `Rollback (-1)`: non-ASCII octet, CR `0x0D`, or divider banner width overflow.
+ * - `Halt (-2)`: Rung-1 `ERROR_SEALED` or Block 4 self-audit invariant tripped closed.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(i8)]`, exact size `1` byte, alignment `1` (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - Discriminants match the universal Track 0 T4 lattice (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: non-ASCII octet `> 0x7F`.
+ * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: carriage return `0x0D`.
+ * - `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `====` banner exceeds limit.
+ * - `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-1 seal or self-audit trip.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum AsciiStatus {                                                                                               // | || [O.4] ST_DEF    ||
-    /** Pure 7-bit ASCII with zero carriage returns (`+1:PROCEED`). */                                               // | || [O.4] ST_D1     ||
+    /**
+     * Pure 7-bit ASCII buffer with zero carriage returns (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Optional buffer absent or resting calmly at standby (`0:AWAIT`). */                                          // | || [O.4] ST_D2     ||
+    /**
+     * Optional buffer absent (`None`) or resting calmly as empty standby (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Non-ASCII byte (`0501`), CR `0x0D` (`0502`), or banner overflow (`0503`) (`-1:ROLLBACK`). */                 // | || [O.4] ST_D3     ||
+    /**
+     * Non-ASCII byte (`0501`), CR `0x0D` (`0502`), or banner overflow (`0503`) (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Rung-1 baton missing or self-audit invariant failed closed (`E-CORE-0504`, `NULL:HALT`). */                  // | || [O.4] ST_D4     ||
+    /**
+     * Rung-1 baton missing or self-audit invariant failed closed (`E-CORE-0504`, `NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Flight Card POD emitted by Block 5 `C.1`.
  *
- * # ABI Layout (`20` bytes, alignment `4`, zero hidden padding)
- * `rev (4B) + baton_mask (4B) + fault_line (4B) + dar_code (2B) + bad_byte (1B) +`
- * `tryte5_trunk (1B) + macro_cpi (1B) + micro_si (1B) + empty_buf (1B) + reserved (1B) = 20B`.
+ * # Fields
+ * - `rev`, `baton_mask`, `fault_line`: ABI rev (`5`), earned baton (`0x01`), 1-based fault line.
+ * - `dar_code`, `bad_byte`, `tryte5_trunk`: DAR subcode (`0 | 501..=504`), bad byte, Tryte5 tag.
+ * - `macro_cpi`, `micro_si`, `empty_buf`, `reserved`: dual-rail T4 verdicts, empty flag, pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `20` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 4 + 4 + 2 + 1 + 1 + 1 + 1 + 1 + 1 = 20` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask` is non-zero (`0x01`) iff `macro_cpi == 1 && micro_si >= 0 && dar_code == 0`.
+ * - `reserved` is always `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501..0504 | Tryte5 243..251]`: carried in `dar_code` and `tryte5_trunk`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct AsciiFlightCard {                                                                                         // | || [O.4] FC_DEF    ||
-    /** Interface revision stamped by preflight (`ASCII_INTERFACE_REV == 5`). */                                     // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision stamped by preflight (`ASCII_INTERFACE_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-2A baton (`ASCII_BATON_BIT = 0x01`) when `>= 0:AWAIT`, else `0x00`. */                           // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-2A baton (`ASCII_BATON_BIT = 0x01`) when `>= 0:AWAIT`, else `0x00`.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** 1-based line number of first ASCII or CRLF violation (`0` when clean or absent). */                          // | || [O.4] FC_F3     ||
+    /**
+     * 1-based line number of the first ASCII or CRLF violation (`0` when clean or absent).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub fault_line: u32,                                                                                             // | || [POD] LINE      ||
-    /** Module DAR subcode (`0` clean, or `501..=504` matching `E-CORE-0501..0504`). */                              // | || [O.4] FC_F4     ||
+    /**
+     * Module DAR subcode (`0` when clean, or `501..=504` matching `E-CORE-0501..0504`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Offending byte value (`> 0x7F` or `0x0D`), or `0` when clean. */                                             // | || [O.4] FC_F5     ||
+    /**
+     * Offending byte value (`> 0x7F` or `0x0D`), or `0` when clean or absent.
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub bad_byte: u8,                                                                                                // | || [POD] BAD_BYTE  ||
-    /** Active Track 0 Tryte5 sentinel trunk byte (`243..=255`). */                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Active Track 0 Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** Macro `CPI-` rail ground clarity (`+1` self-audit clear, `-2` tripwire). */                                  // | || [O.4] FC_F7     ||
+    /**
+     * Macro `CPI-` rail ground clarity (`+1` self-audit clear, `-2` tripwire).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro `-SI` rail verdict (`+1/0/-1/-2` matching [`AsciiStatus`]). */                                         // | || [O.4] FC_F8     ||
+    /**
+     * Micro `-SI` rail verdict (`+1/0/-1/-2` matching [`AsciiStatus`]).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when input was `None` or empty `&[]`, else `0`. */                                                       // | || [O.4] FC_F9     ||
+    /**
+     * Standby indicator (`1` when input was `None` or empty `&[]`, else `0`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub empty_buf: u8,                                                                                               // | || [POD] EMPTY     ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size (`0`). */                                    // | || [O.4] FC_F10    ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 // || | - - [ Group O.4.1.b: 16-Byte Zero-Padding Rung-2A Proof Sheet POD ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.b   ||
@@ -235,71 +335,85 @@ pub struct AsciiFlightCard {                                                    
  *
  * Interlocks downward on sealed Rung 1 (`ERROR_SEALED == 1 && codes_static_proof()`) before
  * evaluating Block 4 criteria once (`1x`) and releasing or withholding `earned_baton`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone lattice summary and zero pad.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding:
+ *   `4 + 2 + 2 + 8*1 = 16` bytes (pinned statically in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501..0504 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct AsciiProofSheet {                                                                                         // | || [O.4] PS_DEF    ||
-    /** Earned Rung-2A baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-2A baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-2A DAR subcode (`501`, `502`, `503`, or `504`). */                                // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-2A DAR subcode (`501`, `502`, `503`, or `504`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static caliper and Rung-1 baton verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static caliper and Rung-1 baton verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 non-destructive self-audit verdict (`+1` or `-2`). */                                              // | || [O.4] PS_F5     ||
-    pub sec2_validate: i8,                                                                                           // | || [O.4] PS_S2     ||
-    /** Section 3 live buffer hygiene verdict (`+1`, `0`, `-1`, or `-2`). */                                         // | || [O.4] PS_F6     ||
+    /**
+     * Section 2 non-destructive self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
+    pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
+    /**
+     * Section 3 live buffer hygiene verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
-// || | ---[ O.4.2: Canonical Rung-2A Diagnostic Code Presets ([STD]) ]------------------------------------------------ | || [O.4.2] PRESETS ||
+// || | ---[ O.4.2: Canonical Rung-2A Diagnostic Code Re-Exports ([STD]) ]--------------------------------------------  | || [O.4.2] PRESETS ||
 // || | - - [ Group O.4.2.a: ASCII, CRLF, Banner & Self-Audit Diagnostic Constants ] - - - - - - - - - - - - - - - - -  | || [GRP] O.4.2.a   ||
 /**
- * `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Non-ASCII octet `> 0x7F`.
+ * Re-exports the canonical Rung-2A `common::ascii` diagnostic codes from Rung 1 `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_ASCII_NON_ASCII`: `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`
+ * - `DIAG_ASCII_CRLF`: `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_ASCII_BANNER_OVER`: `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_ASCII_SELF_AUDIT`: `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.4] DOC_501   ||
-pub const DIAG_ASCII_NON_ASCII: OmniDiagCode = OmniDiagCode::with_trunk(                                             // | || [O.4] D501_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D501_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D501_3    ||
-    501,                                                                                                             // | || [O.4] D501_4    ||
-    Tryte5Trunk::TrapParityCrc,                                                                                      // | || [O.4] D501_5    ||
-);                                                                                                                   // | || [O.4] D501_E    ||
-/**
- * `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Carriage return `0x0D` (`\r`).
- */                                                                                                                  // | || [O.4] DOC_502   ||
-pub const DIAG_ASCII_CRLF: OmniDiagCode = OmniDiagCode::with_trunk(                                                  // | || [O.4] D502_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D502_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D502_3    ||
-    502,                                                                                                             // | || [O.4] D502_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D502_5    ||
-);                                                                                                                   // | || [O.4] D502_E    ||
-/**
- * `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `====` banner exceeds column limit.
- */                                                                                                                  // | || [O.4] DOC_503   ||
-pub const DIAG_ASCII_BANNER_OVER: OmniDiagCode = OmniDiagCode::with_trunk(                                           // | || [O.4] D503_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D503_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D503_3    ||
-    503,                                                                                                             // | || [O.4] D503_4    ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D503_5    ||
-);                                                                                                                   // | || [O.4] D503_E    ||
-/**
- * `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-1 baton or `ascii_self_audit` trip.
- */                                                                                                                  // | || [O.4] DOC_504   ||
-pub const DIAG_ASCII_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] D504_1    ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D504_2    ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D504_3    ||
-    504,                                                                                                             // | || [O.4] D504_4    ||
-    Tryte5Trunk::Halt,                                                                                               // | || [O.4] D504_5    ||
-);                                                                                                                   // | || [O.4] D504_E    ||
+pub use crate::error::{                                                                                              // | || [O.4] D501_1    ||
+    DIAG_ASCII_BANNER_OVER, DIAG_ASCII_CRLF, DIAG_ASCII_NON_ASCII, DIAG_ASCII_SELF_AUDIT,                            // | || [O.4] D501_2    ||
+};                                                                                                                 // ==| || [O.4] D504_E    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Keeps files plain 7-bit text with clean Unix line endings and 80-column dividers.      : || [O.5] HUMAN     ||
@@ -333,9 +447,17 @@ pub const DIAG_ASCII_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(       
 /**
  * Returns `true` when `b` falls within the 7-bit ASCII byte corridor (`0x00..=0x7F`).
  *
- * # Diagnostic & DAR Code
- * Values returning `false` (`b > 127`) map to
- * `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`.
+ * # Arguments
+ * - `b`: Raw byte octet to inspect against [`ASCII_PRINTABLE_MAX`] (`0x7F`).
+ *
+ * # Returns
+ * - `true` when `b <= 0x7F`; `false` for any high-bit byte (`0x80..=0xFF`).
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)` byte comparison.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `false` flags non-ASCII.
  */                                                                                                                  // | || [B.1] DOC_ASC   ||
 #[must_use]                                                                                                          // | || [B.1] MU_ASC    ||
 pub const fn is_plain_ascii_byte(b: u8) -> bool {                                                                    // | || [B.1] FN_ASC    ||
@@ -347,8 +469,17 @@ pub const fn is_plain_ascii_byte(b: u8) -> bool {                               
  * Returns `Some((line_number, byte_value))` using 1-based line counting so editors jump straight
  * to accidental smart quotes, em-dashes, or UTF-8 glyphs.
  *
- * # Diagnostic & DAR Code
- * `Some((line, byte))` maps to `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`.
+ * # Arguments
+ * - `bytes`: Raw file or buffer byte slice to scan linearly.
+ *
+ * # Returns
+ * - `Some((line, byte))` on the first octet `> 0x7F` (1-based line index); `None` when clean.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, single-pass `O(bytes.len())`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `Some((line, byte))` hit.
  */                                                                                                                  // | || [B.1] DOC_FNA   ||
 #[must_use]                                                                                                          // | || [B.1] MU_FNA    ||
 pub fn find_non_ascii(bytes: &[u8]) -> Option<(usize, u8)> {                                                         // | || [B.1] FN_FNA    ||
@@ -365,8 +496,17 @@ pub fn find_non_ascii(bytes: &[u8]) -> Option<(usize, u8)> {                    
 /**
  * Scans raw bytes for carriage return (`0x0D` / `\r`), returning the 1-based line number.
  *
- * # Diagnostic & DAR Code
- * `Some(line)` maps to `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * # Arguments
+ * - `bytes`: Raw file or buffer byte slice checked for Windows CRLF endings.
+ *
+ * # Returns
+ * - `Some(line)` on the first `0x0D` byte (1-based line index); `None` when Unix LF-clean.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, single-pass `O(bytes.len())`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `Some(line)` carriage return.
  */                                                                                                                  // | || [B.1] DOC_FCR   ||
 #[must_use]                                                                                                          // | || [B.1] MU_FCR    ||
 pub fn find_carriage_return(bytes: &[u8]) -> Option<usize> {                                                         // | || [B.1] FN_FCR    ||
@@ -391,7 +531,20 @@ pub fn find_carriage_return(bytes: &[u8]) -> Option<usize> {                    
  * Decodes `%XX` ASCII escape sequences inside local AsciiDoc or Markdown file links.
  *
  * High bytes (`val > 127`) remain percent-encoded verbatim so link resolution never introduces
- * non-ASCII bytes (`E-CORE-0501`) into checked filesystem paths.
+ * non-ASCII bytes into checked filesystem paths.
+ *
+ * # Arguments
+ * - `raw`: Raw URL or link target slice potentially containing `%XX` hex escapes.
+ *
+ * # Returns
+ * - Owned `String` with valid 7-bit `%00..%7F` escapes decoded and high-bit or malformed `%`
+ *   sequences preserved verbatim.
+ *
+ * # Panics & Invariants
+ * - Never panics; `O(raw.len())` single pass guaranteeing pure 7-bit output for ASCII inputs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: blocks `%80..%FF` smuggling.
  */                                                                                                                  // | || [B.2] DOC_URL   ||
 #[must_use]                                                                                                          // | || [B.2] MU_URL    ||
 pub fn url_decode_ascii(raw: &str) -> String {                                                                       // | || [B.2] FN_URL    ||
@@ -417,8 +570,19 @@ pub fn url_decode_ascii(raw: &str) -> String {                                  
 /**
  * Returns `Some(len)` if a comment `====` structural banner exceeds `banner_cols`.
  *
- * # Diagnostic & DAR Code
- * `Some(len)` corresponds to `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * # Arguments
+ * - `line`: Single source or documentation line slice inspected for `====` comment banners.
+ * - `banner_cols`: Inclusive column limit for unframed structural divider banners.
+ *
+ * # Returns
+ * - `Some(line.len())` when `line` strips to `>= 16` pure `=` characters and exceeds
+ *   `banner_cols`; otherwise `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation, `O(line.len())` scan against [`BANNER_MIN_EQ_RUN`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `Some(len)` banner overflow.
  */                                                                                                                  // | || [B.2] DOC_BNW   ||
 #[must_use]                                                                                                          // | || [B.2] MU_BNW    ||
 pub fn banner_line_over_limit_with(line: &str, banner_cols: usize) -> Option<usize> {                                // | || [B.2] FN_BNW    ||
@@ -434,8 +598,17 @@ pub fn banner_line_over_limit_with(line: &str, banner_cols: usize) -> Option<usi
 /**
  * Returns `Some(len)` if a comment `====` structural banner exceeds [`BANNER_COLS`] (`80`).
  *
- * # Diagnostic & DAR Code
- * `Some(len)` corresponds to `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * # Arguments
+ * - `line`: Single source or documentation line slice inspected against default `80` cols.
+ *
+ * # Returns
+ * - `Some(line.len())` when `line` is an `====` divider exceeding `80` cols; else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; thin zero-allocation wrapper delegating to [`banner_line_over_limit_with`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `Some(len)` banner overflow.
  */                                                                                                                  // | || [B.2] DOC_BNR   ||
 #[must_use]                                                                                                          // | || [B.2] MU_BNR    ||
 pub fn banner_line_over_limit(line: &str) -> Option<usize> {                                                         // | || [B.2] FN_BNR    ||
@@ -451,11 +624,21 @@ pub fn banner_line_over_limit(line: &str) -> Option<usize> {                    
 /**
  * Evaluates an optional byte buffer into `(AsciiStatus, fault_line, bad_byte, dar_code)`.
  *
+ * # Arguments
+ * - `bytes`: Optional byte slice (`None` yields calm standby `0:AWAIT`).
+ *
+ * # Returns
+ * - `(AsciiStatus::Await, 0, 0, 0)` on `None`.
+ * - `(AsciiStatus::Rollback, line, byte, 501)` on first non-ASCII octet (`> 0x7F`).
+ * - `(AsciiStatus::Rollback, line, 0x0D, 502)` on first carriage return (`\r`).
+ * - `(AsciiStatus::Proceed, 0, 0, 0)` on pure 7-bit ASCII with Unix LF endings.
+ *
+ * # Panics & Invariants
+ * - Never panics; clamps 1-based line indices via `u32::try_from(...).unwrap_or(u32::MAX)`.
+ *
  * # Diagnostic & DAR Codes
- * - `None` -> `(AsciiStatus::Await, 0, 0, 0)` (clean standby slot)
- * - Byte `> 0x7F` -> `(AsciiStatus::Rollback, line, byte, 501)` (`E-CORE-0501`)
- * - Byte `0x0D` (`\r`) -> `(AsciiStatus::Rollback, line, 0x0D, 502)` (`E-CORE-0502`)
- * - Pure 7-bit ASCII with Unix LF -> `(AsciiStatus::Proceed, 0, 0, 0)`
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: non-ASCII octet hit.
+ * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: carriage return `0x0D` hit.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_ascii_buffer_status(bytes: Option<&[u8]>) -> (AsciiStatus, u32, u8, u16) {                               // | || [B.3] FN_EV     ||
@@ -525,9 +708,21 @@ const _: () = assert!(                                                          
 /**
  * Executes a non-destructive self-audit verifying ASCII, CRLF, URL decode, and banner guards.
  *
+ * # Arguments
+ * - None; exercises nominal ASCII, high-byte `0xFF`, CRLF `\r\n`, `%XX` clamping, 80/81-col
+ *   banners, and `DIAG_ASCII_*` subcode invariants purely in memory.
+ *
+ * # Returns
+ * - `Ok(())` when every Rung-2A byte-floor and banner invariant holds cleanly.
+ *
  * # Errors
- * Returns `Err("[E-CORE-0504] ...")` (`Tryte5 243/0xF3 Halt`) if any nominal or negative byte
- * invariant has drifted.
+ * - Returns `Err(&'static str)` tagged `[E-CORE-0504]` if any nominal or negative guard drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: byte or banner self-audit trip.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn ascii_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] SELF      ||
     let b80 = format!("// {}", "=".repeat(77));                                                                      // | || [A.2] SA_B80    ||
@@ -560,10 +755,19 @@ pub fn ascii_self_audit() -> Result<(), &'static str> {                         
 /**
  * Runs the live Signal Triad gate over `Option<&[u8]>`, returning [`AsciiStatus`].
  *
+ * # Arguments
+ * - `bytes`: Optional raw byte slice (`None` yields `AsciiStatus::Await`).
+ *
+ * # Returns
+ * - [`AsciiStatus::Halt`] on self-audit failure, else [`eval_ascii_buffer_status`] verdict.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed (`Halt`) when [`ascii_self_audit`] fails before inspecting input.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `AsciiStatus::Halt` (`[E-CORE-0504 | Tryte5 243/0xF3 Halt]`)
- * - Non-ASCII octet `> 0x7F` or CR `0x0D` -> `AsciiStatus::Rollback` (`E-CORE-0501`/`0502`)
- * - `None` -> `AsciiStatus::Await`; pure 7-bit LF buffer -> `AsciiStatus::Proceed`
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: non-ASCII octet `> 0x7F`.
+ * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: carriage return `0x0D`.
+ * - `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: preflight self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn ascii_triad_gate(bytes: Option<&[u8]>) -> AsciiStatus {                                                       // | || [A.3] TRIAD_FN  ||
@@ -585,6 +789,22 @@ pub fn ascii_triad_gate(bytes: Option<&[u8]>) -> AsciiStatus {                  
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW_IT  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies clean 7-bit ASCII/LF scanning, `%XX` decoding, C.1 Flight
+     * Card clearance, C.2 projectors, and C.4 commit (`B.1`/`B.2`/`C.1`/`C.2`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if clean ASCII bytes fail scanning, projection, or commit.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0501..0504 | Tryte5 243..251]`: verifies clean `+1:PROCEED` (`Tryte5 246`).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_ascii_sec1_always_pass_clean_scan_and_decode() {                                                         // | || [A.4] SEC1_PASS ||
         let buf = b"// BLOCK 1:\nok\n";                                                                              // | || [A.4] T1_BUF    ||
@@ -597,6 +817,23 @@ mod tests {                                                                     
         assert!(can_commit_ascii_card(&card));                                                                       // | || [A.4] T1_CAN    ||
         assert_eq!(commit_ascii_clean(&card, buf), Ok(buf.len()));                                                   // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): proves non-ASCII UTF-8 bytes map to `E-CORE-0501` and Windows CRLF
+     * maps to `E-CORE-0502`, with C.4 commit refused on both (`B.1`/`B.3`/`C.2`/`C.4`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if dirty buffers bypass `E-CORE-0501`/`0502` or pass commit gates.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: high-bit octet `0xE2`.
+     * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: carriage return `\r`.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_ascii_sec2_never_fail_rejects_high_bytes_and_crlf() {                                                    // | || [A.4] SEC2_FAIL ||
         let bad_hi = b"line1\n\xE2\x80\x94\n";                                                                       // | || [A.4] T2_HI     ||
@@ -610,6 +847,23 @@ mod tests {                                                                     
         assert!(!can_commit_ascii_card(&card_hi) && commit_ascii_clean(&card_hi, bad_hi).is_err());                  // | || [A.4] T2_NHI    ||
         assert!(!can_commit_ascii_card(&card_cr) && commit_ascii_clean(&card_cr, bad_cr).is_err());                  // | || [A.4] T2_NCR    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants): proves `%80..%FF` URL clamping, truncated `%` preservation, `80`/`100`
+     * banner limits, and exact `0x7F`/`0x80` 7-bit boundary (`O.3`/`B.1`/`B.2`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` on any off-by-one boundary error at `80`, `81`, `0x7F`, or `0x80`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `0x7F`/`0x80` & `%80`.
+     * - `[E-CORE-0503 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `80`/`81` banner threshold.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_ascii_sec3_invariants_url_clamp_and_banner_limits() {                                                    // | || [A.4] SEC3_INV  ||
         let b80 = format!("// {}", "=".repeat(77));                                                                  // | || [A.4] T3_80     ||
@@ -621,6 +875,23 @@ mod tests {                                                                     
         assert_eq!(banner_line_over_limit_with(&b81, 100), None);                                                    // | || [A.4] T3_CUST   ||
         assert!(is_plain_ascii_byte(0x7F) && !is_plain_ascii_byte(0x80));                                            // | || [A.4] T3_BND    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies `ascii_static_proof`, `ascii_self_audit`, `is_ascii_ready`,
+     * `CLEAR:AWAIT` standby commit, and 16B `ascii_proof_sheet` baton issuance (`A.5`/`C.1`/`C.3`).
+     *
+     * # Arguments
+     * - None (`#[test]` harness entry point).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert*!` if Proof Sheet fails on clean LF or fails to withhold baton (`502`)
+     *   on CRLF input.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `ps_bad.escalation_code`.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_ascii_sec4_emergence_proof_sheet_and_readiness() {                                                       // | || [A.4] SEC4_EMER ||
         let await_card = ascii_flight_card(None);                                                                    // | || [A.4] T4_AW     ||
@@ -650,9 +921,21 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Compile-time `const` proof certifying Rung-1 seal, byte limits, column rulers & POD sizes.
+ * Compile-time `const` proof certifying Rung-1 seal, byte limits, column rulers, and POD sizes.
  *
  * Evaluated at zero runtime cost by [`ascii_proof_sheet`] and downstream Rung-2C/2D/2F modules.
+ *
+ * # Arguments
+ * - None; pure compile-time check over `O.3`, `O.4`, and downward `ERROR_SEALED` constants.
+ *
+ * # Returns
+ * - `true` iff all Rung-2A byte/column calipers and Rung-1 seals hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `sec1_verify = -2`.
  */                                                                                                                  // | || [A.5] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.5] MU_SP     ||
 pub const fn ascii_static_proof() -> bool {                                                                          // | || [A.5] FN_SP     ||
@@ -670,8 +953,22 @@ pub const fn ascii_static_proof() -> bool {                                     
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`AsciiProofSheet`].
  *
  * Combines compile-time [`ascii_static_proof`] (Sec 1), [`ascii_self_audit`] (Sec 2),
- * [`eval_ascii_buffer_status`] (Sec 3), and emergent readiness (Sec 4) in one pass. Releases a
- * non-zero `earned_baton` strictly when `validity > 0` and `t4_verdict >= 0`.
+ * [`eval_ascii_buffer_status`] (Sec 3), and emergent readiness (Sec 4) in one pass.
+ *
+ * # Arguments
+ * - `bytes`: Optional raw byte slice (`None` yields calm standby `t4_verdict = 0`).
+ *
+ * # Returns
+ * - Fixed 16-byte [`AsciiProofSheet`] releasing `ASCII_BATON_BIT` (`0x01`) in the upper 16 bits
+ *   of `earned_baton` strictly when `validity > 0 && t4_verdict >= 0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; monotone meet `t4_verdict = min(sec1..4)`, fails closed on Sec 1/2 drift.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `escalation_code = 501`.
+ * - `[E-CORE-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `escalation_code = 502`.
+ * - `[E-CORE-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `escalation_code = 504` on audit trip.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn ascii_proof_sheet(bytes: Option<&[u8]>) -> AsciiProofSheet {                                                  // | || [A.5] FN_PS     ||
@@ -769,12 +1066,23 @@ pub fn ascii_proof_sheet(bytes: Option<&[u8]>) -> AsciiProofSheet {             
 /**
  * Populates a 20-byte stack [`AsciiFlightCard`] from Block 4 `A.5` [`ascii_proof_sheet`] (`1x`).
  *
+ * # Arguments
+ * - `bytes` - Optional raw source byte slice evaluated through Block 4 `A.5`.
+ *
+ * # Returns
+ * A stack-allocated [`AsciiFlightCard`] carrying earned baton bit `0x01`, fault coordinates,
+ * Tryte5 trunk byte, and Double-Rail Macro/Micro posture.
+ *
+ * # Panics & Invariants
+ * Never panics. Executes [`ascii_proof_sheet`] once (`1x`) and locks `baton_mask = 0` whenever
+ * `earned_baton == 0`.
+ *
  * # Diagnostic & DAR Codes
- * - Pure ASCII LF buffer -> `micro_si = +1`, `dar_code = 0`, `baton_mask = 0x01`
- * - `None` -> `micro_si = 0`, `dar_code = 0`, `tryte5_trunk = 245`, `baton_mask = 0x01`
- * - Non-ASCII octet -> `micro_si = -1`, `dar_code = 501` (`E-CORE-0501`), `baton_mask = 0`
- * - CR `0x0D` -> `micro_si = -1`, `dar_code = 502` (`E-CORE-0502`), `baton_mask = 0`
- * - Self-audit trip -> `macro_cpi = -2`, `dar_code = 504` (`E-CORE-0504`), `baton_mask = 0`
+ * - `[T-CORE-0500 | Tryte5 246 Proceed]` - Clean ASCII LF buffer (`baton_mask = 0x01`).
+ * - `[I-CORE-0500 | Tryte5 245 Await]` - `None` input resting cleanly (`baton_mask = 0x01`).
+ * - `[E-CORE-0501 | Tryte5 251 TrapParityCrc]` - Non-ASCII octet (`dar_code = 501`).
+ * - `[E-CORE-0502 | Tryte5 249 TrapBounds]` - CR `0x0D` line ending (`dar_code = 502`).
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Preflight self-audit trip (`dar_code = 504`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn ascii_flight_card(bytes: Option<&[u8]>) -> AsciiFlightCard {                                                  // | || [C.1] FN_FC     ||
@@ -811,9 +1119,23 @@ pub fn ascii_flight_card(bytes: Option<&[u8]>) -> AsciiFlightCard {             
 /**
  * Runs Block 4 [`ascii_triad_gate`] on `bytes` and returns `Ok(())` or its [`AsciiStatus`] fault.
  *
+ * # Arguments
+ * - `bytes` - Raw source byte slice checked for 7-bit ASCII and Unix LF hygiene.
+ *
+ * # Returns
+ * `Ok(())` when the Signal Triad evaluates to `Proceed` or `Await`.
+ *
  * # Errors
- * Returns `Err(AsciiStatus::Rollback)` (`E-CORE-0501`/`0502`) on non-ASCII or CR bytes, or
- * `Err(AsciiStatus::Halt)` (`E-CORE-0504`) if preflight self-audit fails.
+ * Returns `Err(AsciiStatus::Rollback)` on non-ASCII or CR bytes, or `Err(AsciiStatus::Halt)` if
+ * preflight self-audit fails.
+ *
+ * # Panics & Invariants
+ * Never panics. Non-destructive read-only scan delegating directly to Block 4 `A.3`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251 TrapParityCrc]` - Non-ASCII octet (`AsciiStatus::Rollback`).
+ * - `[E-CORE-0502 | Tryte5 249 TrapBounds]` - CR `0x0D` line ending (`AsciiStatus::Rollback`).
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Self-audit or seal trip (`AsciiStatus::Halt`).
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 pub fn execute_ascii_scan(bytes: &[u8]) -> Result<(), AsciiStatus> {                                                 // | || [C.1] FN_EX     ||
     match ascii_triad_gate(Some(bytes)) {                                                                            // | || [C.1] EX_M      ||
@@ -823,6 +1145,19 @@ pub fn execute_ascii_scan(bytes: &[u8]) -> Result<(), AsciiStatus> {            
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when `common::ascii` earns a non-zero baton via [`ascii_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when Block 4 `A.5` emits a non-zero `earned_baton` on `None`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Never panics. Zero allocations; executes a single `1x` preflight proof-sheet pass.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0500 | Tryte5 245 Await]` - `true` (Rung-2A leaf ready on standby).
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - `false` (preflight self-audit or seal trip).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_ascii_ready() -> bool {                                                                                    // | || [C.1] FN_RDY    ||
@@ -830,6 +1165,19 @@ pub fn is_ascii_ready() -> bool {                                               
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-2A telemetry probes.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_ascii_ready`] succeeds; otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Always returns a static 7-bit ASCII uppercase telemetry token.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-CORE-0500 | Tryte5 245 Await]` - `"READY"` telemetry status.
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - `"UNAVAILABLE"` telemetry status.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn ascii_status() -> &'static str {                                                                              // | || [C.1] FN_STS    ||
@@ -849,6 +1197,21 @@ pub fn ascii_status() -> &'static str {                                         
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects an [`AsciiFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`AsciiFlightCard`] emitted by [`ascii_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` prioritizing `macro_cpi <= 0` fail-closed before micro checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0500 | Tryte5 246 Proceed]` - `"CLEAR:PROCEED"` posture.
+ * - `[I-CORE-0500 | Tryte5 245 Await]` - `"CLEAR:AWAIT"` posture.
+ * - `[E-CORE-0501 | Tryte5 251 TrapParityCrc]` - `"THROW:ROLLBACK"` posture (also `0502`).
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - `"TRIP:HALT"` posture.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_ascii_rail_label(card: &AsciiFlightCard) -> &'static str {                                      // | || [C.2] FN_PRL    ||
@@ -864,6 +1227,21 @@ pub const fn project_ascii_rail_label(card: &AsciiFlightCard) -> &'static str { 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects an [`AsciiFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card` - Reference to the [`AsciiFlightCard`] to project.
+ *
+ * # Returns
+ * A byte guaranteed to lie in `243..=255` (`Tryte5Trunk::Halt` when `macro_cpi <= 0`,
+ * `card.tryte5_trunk` when `>= 243`, or `Tryte5Trunk::NullSentinel` otherwise).
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` clamping out-of-band values to `255` (`NullSentinel`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Forced when `card.macro_cpi <= 0`.
+ * - `[E-CORE-0501 | Tryte5 251 TrapParityCrc]` - Passed through for non-ASCII faults.
+ * - `[E-CORE-0502 | Tryte5 249 TrapBounds]` - Passed through for CR/banner faults (`0503`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_ascii_tryte5(card: &AsciiFlightCard) -> u8 {                                                    // | || [C.2] FN_PT5    ||
@@ -877,6 +1255,22 @@ pub const fn project_ascii_tryte5(card: &AsciiFlightCard) -> u8 {               
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects an [`AsciiFlightCard`] onto its canonical Rung-2A diagnostic tag string.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`AsciiFlightCard`] to map.
+ *
+ * # Returns
+ * Static tag `"E-CORE-0501"`, `"E-CORE-0502"`, `"E-CORE-0503"`, `"E-CORE-0504"`,
+ * `"I-CORE-0500"`, or `"T-CORE-0500"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn`; `macro_cpi <= 0` always resolves to `"E-CORE-0504"`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251 TrapParityCrc]` - Non-ASCII octet fault tag.
+ * - `[E-CORE-0502 | Tryte5 249 TrapBounds]` - CR `0x0D` fault tag.
+ * - `[E-CORE-0503 | Tryte5 249 TrapBounds]` - Banner overflow fault tag.
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Self-audit or seal trip fault tag.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_ascii_diag_tag(card: &AsciiFlightCard) -> &'static str {                                        // | || [C.2] FN_PDT    ||
@@ -901,10 +1295,24 @@ pub const fn project_ascii_diag_tag(card: &AsciiFlightCard) -> &'static str {   
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity constant for `common::ascii` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.common.ascii"`. Non-empty 7-bit ASCII string checked at
+ * compile time in [`can_commit_ascii_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Empty or mismatched identity fails Rung-2A commit gates.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const ASCII_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.common.ascii";                                // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Block 1..5 closure for `common::ascii` (`1`).
+ *
+ * # Value & Invariants
+ * `1u32`. Read downward by `common::lex`, `common::vault`, and `common::mod` in `const` assertions
+ * to confirm Rung-2A closure in `O(1)` without re-climbing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Zero seal halts Rung-2A and dependent leaves.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const ASCII_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -917,6 +1325,22 @@ pub const ASCII_SEALED: u32 = 1;                                                
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & Clean-Length Emitter ] - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit a clean ASCII buffer.
+ *
+ * # Arguments
+ * - `card` - Reference to the [`AsciiFlightCard`] evaluated under Commit Law pins.
+ *
+ * # Returns
+ * `true` only when `ASCII_SEALED == 1`, [`ascii_static_proof`] holds, `rev == ASCII_INTERFACE_REV`,
+ * `baton_mask == ASCII_BATON_BIT`, `macro_cpi > 0`, `micro_si >= Await`, `dar_code == 0`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure `const fn` rejecting `-1:ROLLBACK` and `NULL:HALT` cards unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-CORE-0500 | Tryte5 246 Proceed]` - Commit permitted (`true`).
+ * - `[E-CORE-0501 | Tryte5 251 TrapParityCrc]` - Refused when `dar_code != 0` (`false`).
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Refused when `macro_cpi <= 0` or seal invalid (`false`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_ascii_card(card: &AsciiFlightCard) -> bool {                                                 // | || [C.4] FN_CAN    ||
@@ -933,9 +1357,24 @@ pub const fn can_commit_ascii_card(card: &AsciiFlightCard) -> bool {            
 /**
  * Atomically verifies [`can_commit_ascii_card`] + buffer hygiene before returning its byte count.
  *
+ * # Arguments
+ * - `card` - Precomputed [`AsciiFlightCard`] proving Rung-2A clearance.
+ * - `bytes` - Raw source byte slice re-checked for clean `AsciiStatus::Proceed` hygiene.
+ *
+ * # Returns
+ * `Ok(bytes.len())` when both [`can_commit_ascii_card`] and live buffer hygiene succeed.
+ *
  * # Errors
- * Returns `Err(project_ascii_diag_tag(card))` (`"E-CORE-0501"`, `"E-CORE-0502"`, or
- * `"E-CORE-0504"`) when the Flight Card or byte slice fails commit verification.
+ * Returns `Err(project_ascii_diag_tag(card))` when the Flight Card or byte slice fails commit
+ * verification.
+ *
+ * # Panics & Invariants
+ * Never panics. Enforces atomic Commit Law so dirty UTF-8 or CRLF payloads never pass upward.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0501 | Tryte5 251 TrapParityCrc]` - Non-ASCII octet fault tag on refusal.
+ * - `[E-CORE-0502 | Tryte5 249 TrapBounds]` - CR `0x0D` fault tag on refusal.
+ * - `[E-CORE-0504 | Tryte5 243 Halt]` - Self-audit or unsealed card fault tag on refusal.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_ascii_clean(card: &AsciiFlightCard, bytes: &[u8]) -> Result<usize, &'static str> {                     // | || [C.4] FN_CMT    ||
     if !can_commit_ascii_card(card)                                                                                  // | || [C.4] CMT_C1    ||

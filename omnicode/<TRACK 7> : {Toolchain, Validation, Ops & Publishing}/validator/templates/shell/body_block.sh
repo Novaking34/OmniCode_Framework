@@ -14,9 +14,19 @@
 # || | DOC: HOW  - Uses POSIX `command -v` and `uname -s` strictly within `<= 100` active columns inside `B.1.1`.       | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Non-Mutating Command & Host Summary Helpers ]------------------------------------------------------- | || [B.1.1] PROBES  ||
 # || | - - [ Group B.1.1.a: `shell_has_cmd` & `shell_probe_host_summary` ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+# DOC: shell_has_cmd checks whether a POSIX command exists on PATH without executing it.                              # | || [B.1] DOC_HC1   ||
+#   Parameters: $1 - command name to look up via `command -v`.                                                        # | || [B.1] DOC_HC2   ||
+#   Returns / Exit Codes: 0 when found, non-zero when missing.                                                        # | || [B.1] DOC_HC3   ||
+#   Invariants: Pure read-only lookup; suppresses stdout/stderr cleanly.                                              # | || [B.1] DOC_HC4   ||
+#   DAR: [E-LANG-0902 | Tryte5 244/0xF4 Rollback] when required POSIX bin is absent.                                  # | || [B.1] DOC_HC5   ||
 shell_has_cmd() {                                                                                                     # | || [B.1] FN_HC     ||
     command -v "$1" >/dev/null 2>&1                                                                                   # | || [B.1] HC_CMD    ||
 }                                                                                                                     # | || [B.1] FN_HCE    ||
+# DOC: shell_probe_host_summary prints a one-line read-only host and revision summary.                                # | || [B.1] DOC_HS1   ||
+#   Parameters: none (reads readonly SHELL_INTERFACE_REV and SHELL_SCRIPT_DIR).                                       # | || [B.1] DOC_HS2   ||
+#   Returns / Exit Codes: 0 on stdout print; never mutates disk or environment.                                       # | || [B.1] DOC_HS3   ||
+#   Invariants: Pure POSIX `uname -s` + `printf`; zero Python or external deps.                                       # | || [B.1] DOC_HS4   ||
+#   DAR: [E-LANG-0904 | Tryte5 243/0xF3 Halt] if empty output fails A.4 emergence check.                              # | || [B.1] DOC_HS5   ||
 shell_probe_host_summary() {                                                                                          # | || [B.1] FN_HS     ||
     local os_name                                                                                                     # | || [B.1] HS_LOC    ||
     os_name="$(uname -s 2>/dev/null || printf 'unknown')"                                                             # | || [B.1] HS_OS     ||
@@ -29,11 +39,21 @@ shell_probe_host_summary() {                                                    
 # || | DOC: HOW  - Pure functions returning `T4_EXIT_*` codes with zero top-level side effects when sourced for tests.  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Status Reporter & Bounded Action Function ]--------------------------------------------------------- | || [B.2.1] WORK    ||
 # || | - - [ Group B.2.1.a: `shell_run_status` & `shell_run_action` ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+# DOC: shell_run_status prints the read-only `[shell:status]` banner and host summary.                                # | || [B.2] DOC_ST1   ||
+#   Parameters: none.                                                                                                 # | || [B.2] DOC_ST2   ||
+#   Returns / Exit Codes: $T4_EXIT_PROCEED (0) after printing status line.                                            # | || [B.2] DOC_ST3   ||
+#   Invariants: Strictly read-only inspection safe to invoke anywhere.                                                # | || [B.2] DOC_ST4   ||
+#   DAR: [W-LANG-0903 | Tryte5 245/0xF5 Await] confirms healthy standby inspection.                                   # | || [B.2] DOC_ST5   ||
 shell_run_status() {                                                                                                  # | || [B.2] FN_ST     ||
     printf '[shell:status] '                                                                                          # | || [B.2] ST_PFX    ||
     shell_probe_host_summary                                                                                          # | || [B.2] ST_CALL   ||
     return "$T4_EXIT_PROCEED"                                                                                         # | || [B.2] ST_RET    ||
 }                                                                                                                     # | || [B.2] FN_STE    ||
+# DOC: shell_run_action dispatches `--status` or `--self-audit` and rejects unknown flags.                            # | || [B.2] DOC_AC1   ||
+#   Parameters: $1 - optional CLI mode flag (defaults to $SHELL_DEFAULT_MODE).                                        # | || [B.2] DOC_AC2   ||
+#   Returns / Exit Codes: 0 on success, $T4_EXIT_ROLLBACK (1) on unknown mode.                                        # | || [B.2] DOC_AC3   ||
+#   Invariants: Closed `case` table; zero unquoted eval or arbitrary command execution.                               # | || [B.2] DOC_AC4   ||
+#   DAR: [E-LANG-0902 | Tryte5 244/0xF4 Rollback] on unsupported CLI mode flag.                                       # | || [B.2] DOC_AC5   ||
 shell_run_action() {                                                                                                  # | || [B.2] FN_ACT    ||
     local mode="${1:-$SHELL_DEFAULT_MODE}"                                                                            # | || [B.2] ACT_MOD   ||
     case "$mode" in                                                                                                   # | || [B.2] ACT_CS    ||

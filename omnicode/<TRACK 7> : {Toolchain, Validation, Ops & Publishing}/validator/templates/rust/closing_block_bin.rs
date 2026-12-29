@@ -18,7 +18,20 @@
 /**
  * Populates a 12-byte stack [`BinFlightCard`] from Block 4 `A.5` [`bin_proof_sheet`] (`1x`).
  *
- * Evaluates Block 4 criteria once (`1x`) without duplicate `bin_self_audit()` calls.
+ * # Arguments
+ * - `args`: Borrowed CLI argument slice forwarded once to [`bin_proof_sheet`].
+ *
+ * # Returns
+ * A fixed 12-byte [`BinFlightCard`] packing `rev = 5`, `baton_mask`, `macro_cpi`, `micro_si`,
+ * `exit_code` (`0`, `1`, or `2`), and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; evaluates Block 4 criteria strictly once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `exit_code == 0` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `[I-T7-0000 | Tryte5 245]`.
+ * - `exit_code == 1` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `exit_code == 2` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn bin_flight_card(args: &[&str]) -> BinFlightCard {                                                             // | || [C.1] FN_FC     ||
@@ -39,6 +52,19 @@ pub fn bin_flight_card(args: &[&str]) -> BinFlightCard {                        
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when this CLI binary earns a non-zero baton via [`bin_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * Takes no arguments; runs [`bin_proof_sheet`] against read-only `&["--help"]` once.
+ *
+ * # Returns
+ * `true` when `earned_baton != 0`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `[I-T7-0000 | Tryte5 245/0xF5 Await]` (`exit 0`).
+ * - `false` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]` (`exit 2`).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_bin_ready() -> bool {                                                                                      // | || [C.1] FN_RDY    ||
@@ -46,6 +72,19 @@ pub fn is_bin_ready() -> bool {                                                 
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight CLI startup diagnostics.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_bin_ready`].
+ *
+ * # Returns
+ * Static ASCII status label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn bin_status() -> &'static str {                                                                                // | || [C.1] FN_STS    ||
@@ -53,6 +92,20 @@ pub fn bin_status() -> &'static str {                                           
 }                                                                                                                    // | || [C.1] FN_STSE   ||
 /**
  * Process entrypoint executing `PLAY -> PROJECT -> RECORD -> COMMIT` via `C.4` gate.
+ *
+ * # Arguments
+ * Takes no arguments; constructs a preflight [`BinFlightCard`] and commits its POSIX exit code.
+ *
+ * # Returns
+ * [`ExitCode`] wrapping `0` (`Proceed`/`Await`), `1` (`Rollback`), or `2` (`Halt`).
+ *
+ * # Panics & Invariants
+ * Never panics; delegates exclusively through [`bin_flight_card`] and [`commit_bin_exit_u8`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `ExitCode(0)` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `[I-T7-0000 | Tryte5 245]`.
+ * - `ExitCode(1)` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `ExitCode(2)` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_MAIN  ||
 fn main() -> ExitCode {                                                                                              // | || [C.1] FN_MAIN   ||
     let card = bin_flight_card(&["--help"]);                                                                         // | || [C.1] MAIN_CARD ||
@@ -75,6 +128,21 @@ fn main() -> ExitCode {                                                         
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`BinFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture string.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`BinFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt precedence first.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `"CLEAR:AWAIT"` -> `[I-T7-0000 | Tryte5 245/0xF5 Await]` | `"CLEAR:PROCEED"` -> `246`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_bin_rail_label(card: &BinFlightCard) -> &'static str {                                          // | || [C.2] FN_PRL    ||
@@ -90,6 +158,20 @@ pub const fn project_bin_rail_label(card: &BinFlightCard) -> &'static str {     
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`BinFlightCard`] onto its Track 0 aligned Tryte5 sentinel octet (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`BinFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); return value is strictly bounded in `243..=246`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` | `245` -> `[I-T7-0000 | Tryte5 245]`.
+ * - `244` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]` | `243` -> `[E-T7-0002 | Tryte5 243]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_bin_tryte5(card: &BinFlightCard) -> u8 {                                                        // | || [C.2] FN_PT5    ||
@@ -110,9 +192,25 @@ pub const fn project_bin_tryte5(card: &BinFlightCard) -> u8 {                   
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Binary Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Binary ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated binary identity constant matching Block 1 `@id`. */                                      // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated binary identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Guaranteed non-empty ASCII binary identifier verified by [`can_commit_bin`].
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const BIN_MODULE_ID: &str = "omnicode.trackN.bin.template_cli";                                                  // | || [C.3] SEAL_ID   ||
-/** Earned compile-time baton certifying Block 1..5 binary closure cleanly (`1`). */                                 // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time baton certifying Block 1..5 binary closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1` and verified at compile time before `main()` commits exit `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const BIN_SEALED: u32 = 1;                                                                                     // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -124,6 +222,20 @@ pub const BIN_SEALED: u32 = 1;                                                  
 // || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Exit Gate ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit a clean `exit 0`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`BinFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `BIN_SEALED == 1`, `rev == BIN_INTERFACE_REV`, `baton_mask != 0`,
+ * `macro_cpi > 0`, `micro_si >= Await`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); refuses `-1:ROLLBACK` and `NULL:HALT` cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `exit 0` eligible (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`).
+ * - `false` -> rejected (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]` or `243/0xF3 Halt`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_bin(card: &BinFlightCard) -> bool {                                                          // | || [C.4] FN_CAN    ||
@@ -138,8 +250,22 @@ pub const fn can_commit_bin(card: &BinFlightCard) -> bool {                     
 /**
  * Atomically verifies [`can_commit_bin`] before releasing POSIX exit `0` or fault `1`/`2`.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`BinFlightCard`].
+ *
+ * # Returns
+ * `Ok(card.exit_code)` (`0`) when [`can_commit_bin`] holds.
+ *
  * # Errors
- * Returns `Err(BIN_EXIT_ROLLBACK)` (`1`) or `Err(BIN_EXIT_HALT)` (`2`) on refusal.
+ * Returns `Err(BIN_EXIT_HALT)` (`2`) on Halt or `Err(BIN_EXIT_ROLLBACK)` (`1`) on Rollback.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject CLI exit gate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(0)` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `[I-T7-0000 | Tryte5 245/0xF5 Await]`.
+ * - `Err(1)` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `Err(2)` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_bin_exit_u8(card: &BinFlightCard) -> Result<u8, u8> {                                            // | || [C.4] FN_CMT    ||
     if !can_commit_bin(card) {                                                                                       // | || [C.4] CMT_CHK   ||

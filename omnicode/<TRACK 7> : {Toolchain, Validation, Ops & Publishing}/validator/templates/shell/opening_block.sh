@@ -45,6 +45,9 @@ readonly SHELL_DEFAULT_MODE="--status"                                          
 # || | DOC: HOW  - Readonly integer exit codes and verdict labels consumed by Block 4 proofs and Block 5 closing gate.  | || [O.4] DOC_HOW   ||
 # || | ---[ O.4.1: Quad-State Exit Code Constants ]-------------------------------------------------------------------- | || [O.4.1] EXITS   ||
 # || | - - [ Group O.4.1.a: T4 Exit Code Mapping ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+# DOC: T4_EXIT_* maps Quad-State verdicts to deterministic POSIX exit codes (0/0/1/2).                                # | || [O.4] DOC_EX1   ||
+#   Invariants: Readonly scalars; 0=Proceed/Await, 1=Rollback, 2=Halt (zero overlap).                                 # | || [O.4] DOC_EX2   ||
+#   DAR: [E-LANG-0901/0902 | Rollback] -> 1; [E-LANG-0904 | Halt] -> 2; [W-LANG-0903] -> 0.                           # | || [O.4] DOC_EX3   ||
 readonly T4_EXIT_PROCEED=0                                                                                            # | || [O.4] EX_P1     ||
 readonly T4_EXIT_AWAIT=0                                                                                              # | || [O.4] EX_0      ||
 readonly T4_EXIT_ROLLBACK=1                                                                                           # | || [O.4] EX_N1     ||

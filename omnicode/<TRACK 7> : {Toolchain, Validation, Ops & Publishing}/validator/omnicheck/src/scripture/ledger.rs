@@ -141,7 +141,7 @@ use super::store::{                                                             
     discover_default_ledger_path, normalize_citation_set, parse_single_citation,                                     // | || [O.2] USE_ST2   ||
     validate_distinct_witness_refs,                                                                                  // | || [O.2] USE_ST3   ||
 };                                                                                                                   // | || [O.2] USE_STE   ||
-use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};                                                // | || [O.2] USE_ERR   ||
+use crate::error::{OmniDiagCode, Tryte5Trunk};                                                                       // | || [O.2] USE_ERR   ||
 pub use super::crypto::{                                                                                             // | || [O.2] REX_C0    ||
     CRYPTO_SEALED, PUBLIC_SEAL_V2_PREFIX, SEAL_MATURITY, SEAL_PREFIX, SEAL_PREFIX_V1,                                // | || [O.2] REX_C1    ||
     SEAL_PREFIX_V2, SEAL_TOKEN_LEN, SEAL_TOKEN_LEN_V1, SEAL_TOKEN_LEN_V2, SealMode, SealVersion,                     // | || [O.2] REX_C2    ||
@@ -156,31 +156,41 @@ pub use super::crypto::{                                                        
 // || | DOC: HOW  - Pinned statically in Block 4 `A.1` calipers (`0x20` disjoint inside `0x00FF`).                      | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ABI Revision, Baton Bit, Genesis Pin & Diagnostic Codes ([MIN/REQ]) ]------------------------------ | || [O.3.1] PINS    ||
 // || | - - [ Group O.3.1.a: Rung-5F Constants & E-SEAL-0511..0516 Diagnostic Pins ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** ALGO-02 ledger engine interface ABI revision pin (`Rev 5`). */                                                   // | || [O.3] DOC_REV   ||
+/**
+ * ALGO-02 ledger engine interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5F commit gates closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const LEDGER_INTERFACE_REV: u32 = 5;                                                                           // ==| || [PIN] REV=5     ||
-/** Intra-folder baton bit assigned to Rung-5F `ledger` (`0x20`). */                                                 // | || [O.3] DOC_BIT   ||
+/**
+ * Intra-folder baton bit assigned to Rung-5F `ledger` (`0x20`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x20u32` inside Rung-5 `SCRIPTURE_FULL_MASK` (`0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt]`: Withheld (`0`) whenever Proof Sheet checks fail.
+ */                                                                                                                  // | || [O.3] DOC_BIT   ||
 pub const LEDGER_BATON_BIT: u32 = 0x20;                                                                            // ==| || [PIN] BIT=0x20  ||
-/** Canonical 64-hex all-zero genesis chain hash anchoring sequence 1. */                                            // | || [O.3] DOC_GEN   ||
+/**
+ * Canonical 64-hex all-zero genesis chain hash anchoring sequence 1.
+ *
+ * # Value & Invariants
+ * Fixed to 64 ASCII `'0'` characters; serves as `prev_chain` for the first entry (`seq = 1`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback]`: Chain verification starts from this genesis pin.
+ */                                                                                                                  // | || [O.3] DOC_GEN   ||
 pub const LEDGER_GENESIS_CHAIN_HASH: &str =                                                                          // | || [O.3] GEN_DEF   ||
     "0000000000000000000000000000000000000000000000000000000000000000";                                              // | || [PIN] GENESIS   ||
-/** Diagnostic `[E-SEAL-0511 | Tryte5 244/0xF4 Rollback]` for identical KJV & WEB witnesses. */                      // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_LEDGER_SAME_WITNESS: OmniDiagCode =                                                              // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 511, Tryte5Trunk::Rollback);                   // | || [PIN] E_0511    ||
-/** Diagnostic `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback]` for barred 243..255 KJV/WEB slot. */                       // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_LEDGER_BARRED_SLOT: OmniDiagCode =                                                               // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 512, Tryte5Trunk::Rollback);                   // | || [PIN] E_0512    ||
-/** Diagnostic `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback]` for KJV/WEB combinator role clash. */                      // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_LEDGER_ROLE_CLASH: OmniDiagCode =                                                                // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 513, Tryte5Trunk::Rollback);                   // | || [PIN] E_0513    ||
-/** Diagnostic `[E-SEAL-0514 | Tryte5 244/0xF4 Rollback]` for duplicate (KJV, WEB, 3rd) triad. */                    // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_LEDGER_DUP_TRIAD: OmniDiagCode =                                                                 // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 514, Tryte5Trunk::Rollback);                   // | || [PIN] E_0514    ||
-/** Diagnostic `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback]` for broken SHA-256 running chain. */                       // | || [O.3] DOC_D5    ||
-pub const DIAG_SEAL_LEDGER_CHAIN_DRIFT: OmniDiagCode =                                                               // | || [O.3] D5_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 515, Tryte5Trunk::Rollback);                   // | || [PIN] E_0515    ||
-/** Diagnostic `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]` for ledger self-audit halt. */                     // | || [O.3] DOC_D6    ||
-pub const DIAG_SEAL_LEDGER_HALT: OmniDiagCode =                                                                      // | || [O.3] D6_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 516, Tryte5Trunk::Halt);                     // ==| || [PIN] E_0516    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SEAL_LEDGER_BARRED_SLOT, DIAG_SEAL_LEDGER_CHAIN_DRIFT, DIAG_SEAL_LEDGER_DUP_TRIAD,                          // | || [O.3] REX_D1    ||
+    DIAG_SEAL_LEDGER_HALT, DIAG_SEAL_LEDGER_ROLE_CLASH, DIAG_SEAL_LEDGER_SAME_WITNESS,                               // | || [O.3] REX_D2    ||
+};                                                                                                                 // ==| || [PIN] E_0516    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Ledger Records, Combinator Roles, Cache & ABI PODs | Z=0 ONTOLOGY ]------------------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `LedgerEntry`, `LearnedGroup`, `ScriptureLedger`, `VerseCombinatorRole`, cache & PODs.      | || [O.4] DOC_WHAT  ||
@@ -190,183 +200,416 @@ pub const DIAG_SEAL_LEDGER_HALT: OmniDiagCode =                                 
 // || | - - [ Group O.4.1.a: LedgerEntry, LearnedGroup, ScriptureLedger, Roles, Cache & 20B/16B PODs ] - - - - - - - -  | || [GRP] O.4.1.a   ||
 /**
  * Single append-only seal record persisted inside `scripture_hash_ledger.toml`.
+ *
+ * # Fields
+ * Stores `19` canonical ledger attributes spanning sequence/file identity (`seq`, `file_id`,
+ * `file_path`, `group_tag`), dual witnesses (`kjv_ref`, `web_ref`, `kjv_coord`, `web_coord`,
+ * `principle`), cryptographic chain state (`pair_hash`, `chain_hash`, `seal`), and V2 triadic
+ * extensions (`seal_mode`, `third_ref`, `third_coord`, `variant_sentinel`, `seal_version`,
+ * `shape_digest`, `t4_mint`).
+ *
+ * # Invariants
+ * `chain_hash` equals `SHA256(prev_chain + "|" + pair_hash)` monotonically from genesis.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0511..0515 | Tryte5 244/0xF4 Rollback]`: Enforced on append and chain verification.
  */                                                                                                                  // | || [O.4] DOC_LE    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] LE_DRV    ||
 pub struct LedgerEntry {                                                                                             // | || [O.4] LE_DEF    ||
-    /** 1-based monotonic sequence index. */                                                                         // | || [O.4] LE_D1     ||
+    /**
+     * 1-based monotonic sequence index.
+     */                                                                                                              // | || [O.4] LE_D1     ||
     pub seq: usize,                                                                                                  // | || [O.4] LE_F1     ||
-    /** Canonical file ID (`omnicode.trackN...`). */                                                                 // | || [O.4] LE_D2     ||
+    /**
+     * Canonical file ID (`omnicode.trackN...`).
+     */                                                                                                              // | || [O.4] LE_D2     ||
     pub file_id: String,                                                                                             // | || [O.4] LE_F2     ||
-    /** Workspace-relative file path. */                                                                             // | || [O.4] LE_D3     ||
+    /**
+     * Workspace-relative file path.
+     */                                                                                                              // | || [O.4] LE_D3     ||
     pub file_path: String,                                                                                           // | || [O.4] LE_F3     ||
-    /** Architectural grouping tag (`track0.root.contract`, etc.). */                                                // | || [O.4] LE_D4     ||
+    /**
+     * Architectural grouping tag (`track0.root.contract`, etc.).
+     */                                                                                                              // | || [O.4] LE_D4     ||
     pub group_tag: String,                                                                                           // | || [O.4] LE_F4     ||
-    /** KJV Anchor (`0`) citation or chord. */                                                                       // | || [O.4] LE_D5     ||
+    /**
+     * KJV Anchor (`0`) citation or chord.
+     */                                                                                                              // | || [O.4] LE_D5     ||
     pub kjv_ref: String,                                                                                             // | || [O.4] LE_F5     ||
-    /** WEB Light (`+1`) citation or chord. */                                                                       // | || [O.4] LE_D6     ||
+    /**
+     * WEB Light (`+1`) citation or chord.
+     */                                                                                                              // | || [O.4] LE_D6     ||
     pub web_ref: String,                                                                                             // | || [O.4] LE_F6     ||
-    /** KJV hypercube label. */                                                                                      // | || [O.4] LE_D7     ||
+    /**
+     * KJV hypercube label.
+     */                                                                                                              // | || [O.4] LE_D7     ||
     pub kjv_coord: String,                                                                                           // | || [O.4] LE_F7     ||
-    /** WEB hypercube label. */                                                                                      // | || [O.4] LE_D8     ||
+    /**
+     * WEB hypercube label.
+     */                                                                                                              // | || [O.4] LE_D8     ||
     pub web_coord: String,                                                                                           // | || [O.4] LE_F8     ||
-    /** Governing engineering principle bridging both witnesses. */                                                  // | || [O.4] LE_D9     ||
+    /**
+     * Governing engineering principle bridging both witnesses.
+     */                                                                                                              // | || [O.4] LE_D9     ||
     pub principle: String,                                                                                           // | || [O.4] LE_F9     ||
-    /** 64-hex `H_pair` digest. */                                                                                   // | || [O.4] LE_D10    ||
+    /**
+     * 64-hex `H_pair` digest.
+     */                                                                                                              // | || [O.4] LE_D10    ||
     pub pair_hash: String,                                                                                           // | || [O.4] LE_F10    ||
-    /** 64-hex running Merkle `chain_hash = SHA256(prev_chain || "|" || pair_hash)`. */                              // | || [O.4] LE_D11    ||
+    /**
+     * 64-hex running Merkle `chain_hash` over `prev_chain`, `"|"`, and `pair_hash`.
+     */                                                                                                              // | || [O.4] LE_D11    ||
     pub chain_hash: String,                                                                                          // | || [O.4] LE_F11    ||
-    /** Authenticated `OMNI-SEAL-V2:...` (or legacy V1) capsule token. */                                            // | || [O.4] LE_D12    ||
+    /**
+     * Authenticated `OMNI-SEAL-V2:...` (or legacy V1) capsule token.
+     */                                                                                                              // | || [O.4] LE_D12    ||
     pub seal: String,                                                                                                // | || [O.4] LE_F12    ||
-    /** Optional triadic seal mode (`""` legacy V1, `"open"`, `"close"`, or `"cross"`). */                           // | || [O.4] LE_D13    ||
+    /**
+     * Optional triadic seal mode (`""` legacy V1, `"open"`, `"close"`, or `"cross"`).
+     */                                                                                                              // | || [O.4] LE_D13    ||
     pub seal_mode: String,                                                                                           // | || [O.4] LE_F13    ||
-    /** Optional resolved 3rd combined key citation on WEB (`--open`) or KJV (`--close`). */                         // | || [O.4] LE_D14    ||
+    /**
+     * Optional resolved 3rd combined key citation on WEB (`--open`) or KJV (`--close`).
+     */                                                                                                              // | || [O.4] LE_D14    ||
     pub third_ref: String,                                                                                           // | || [O.4] LE_F14    ||
-    /** Optional resolved 3rd combined key hypercube coordinate label. */                                            // | || [O.4] LE_D15    ||
+    /**
+     * Optional resolved 3rd combined key hypercube coordinate label.
+     */                                                                                                              // | || [O.4] LE_D15    ||
     pub third_coord: String,                                                                                         // | || [O.4] LE_F15    ||
-    /** Optional WEB variant sentinel tryte (`243..=255`) when 3rd key hits variant band. */                         // | || [O.4] LE_D16    ||
+    /**
+     * Optional WEB variant sentinel tryte (`243..=255`) when 3rd key hits variant band.
+     */                                                                                                              // | || [O.4] LE_D16    ||
     pub variant_sentinel: Option<u8>,                                                                                // | || [O.4] LE_F16    ||
-    /** Seal format generation (`"V1"` or `"V2"`). */                                                                // | || [O.4] LE_D17    ||
+    /**
+     * Seal format generation (`"V1"` or `"V2"`).
+     */                                                                                                              // | || [O.4] LE_D17    ||
     pub seal_version: String,                                                                                        // | || [O.4] LE_F17    ||
-    /** Short 16-hex canonical file-shape commitment bound into V2 seal. */                                          // | || [O.4] LE_D18    ||
+    /**
+     * Short 16-hex canonical file-shape commitment bound into V2 seal.
+     */                                                                                                              // | || [O.4] LE_D18    ||
     pub shape_digest: String,                                                                                        // | || [O.4] LE_F18    ||
-    /** Evaluation verdict recorded at minting (`"+1:PROCEED"` or `"0:AWAIT"` bootstrap). */                         // | || [O.4] LE_D19    ||
+    /**
+     * Evaluation verdict recorded at minting (`"+1:PROCEED"` or `"0:AWAIT"` bootstrap).
+     */                                                                                                              // | || [O.4] LE_D19    ||
     pub t4_mint: String,                                                                                             // | || [O.4] LE_F19    ||
 }                                                                                                                    // | || [O.4] LE_END    ||
 /**
  * Learned architectural group summary aggregated across [`LedgerEntry`] rows.
+ *
+ * # Fields
+ * - `name`: Group tag name (`track0.root.contract`, etc.).
+ * - `member_count`: Number of sealed member files in this cluster.
+ * - `group_chain_hash`: Cumulative SHA-256 chain across group members.
+ * - `books`: Distinct Bible books anchoring this code group.
+ * - `files`: Member `file_id` values belonging to this cluster.
+ * - `cube_span`: Minimum/maximum hypercube index span across group witnesses.
+ *
+ * # Invariants
+ * Recomputed deterministically by `ScriptureLedger::recompute_groups` in canonical domain order.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt]`: Verified during ledger self-audit.
  */                                                                                                                  // | || [O.4] DOC_LG    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] LG_DRV    ||
 pub struct LearnedGroup {                                                                                            // | || [O.4] LG_DEF    ||
-    /** Group tag name. */                                                                                           // | || [O.4] LG_D1     ||
+    /**
+     * Group tag name.
+     */                                                                                                              // | || [O.4] LG_D1     ||
     pub name: String,                                                                                                // | || [O.4] LG_F1     ||
-    /** Number of sealed member files in this cluster. */                                                            // | || [O.4] LG_D2     ||
+    /**
+     * Number of sealed member files in this cluster.
+     */                                                                                                              // | || [O.4] LG_D2     ||
     pub member_count: usize,                                                                                         // | || [O.4] LG_F2     ||
-    /** Cumulative SHA-256 chain across group members. */                                                            // | || [O.4] LG_D3     ||
+    /**
+     * Cumulative SHA-256 chain across group members.
+     */                                                                                                              // | || [O.4] LG_D3     ||
     pub group_chain_hash: String,                                                                                    // | || [O.4] LG_F3     ||
-    /** Distinct Bible books anchoring this code group. */                                                           // | || [O.4] LG_D4     ||
+    /**
+     * Distinct Bible books anchoring this code group.
+     */                                                                                                              // | || [O.4] LG_D4     ||
     pub books: Vec<String>,                                                                                          // | || [O.4] LG_F4     ||
-    /** Member `file_id` values belonging to this cluster. */                                                        // | || [O.4] LG_D5     ||
+    /**
+     * Member `file_id` values belonging to this cluster.
+     */                                                                                                              // | || [O.4] LG_D5     ||
     pub files: Vec<String>,                                                                                          // | || [O.4] LG_F5     ||
-    /** Minimum/maximum hypercube index span across group witnesses. */                                              // | || [O.4] LG_D6     ||
+    /**
+     * Minimum/maximum hypercube index span across group witnesses.
+     */                                                                                                              // | || [O.4] LG_D6     ||
     pub cube_span: String,                                                                                           // | || [O.4] LG_F6     ||
 }                                                                                                                    // | || [O.4] LG_END    ||
 /**
  * Persistent ALGO-02 hash ledger and code-group affinity state.
+ *
+ * # Fields
+ * - `algorithm`: Schema/algorithm revision (`"ALGO-02"`).
+ * - `chain_head`: Latest chain digest (all-zero genesis when empty).
+ * - `entries`: Ordered append-only [`LedgerEntry`] seal records.
+ * - `groups`: Derived [`LearnedGroup`] clusters sorted deterministically by domain and name.
+ *
+ * # Invariants
+ * `chain_head` equals the final entry's `chain_hash` (or [`LEDGER_GENESIS_CHAIN_HASH`] if empty).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0511..0515 | Tryte5 244/0xF4 Rollback]`: Checked by `verify_chain_integrity`.
  */                                                                                                                  // | || [O.4] DOC_SL    ||
 #[derive(Debug, Clone, Default, PartialEq, Eq)]                                                                      // | || [O.4] SL_DRV    ||
 pub struct ScriptureLedger {                                                                                         // | || [O.4] SL_DEF    ||
-    /** Schema/algorithm revision (`ALGO-02`). */                                                                    // | || [O.4] SL_D1     ||
+    /**
+     * Schema/algorithm revision (`ALGO-02`).
+     */                                                                                                              // | || [O.4] SL_D1     ||
     pub algorithm: String,                                                                                           // | || [O.4] SL_F1     ||
-    /** Latest chain digest (all-zero genesis when empty). */                                                        // | || [O.4] SL_D2     ||
+    /**
+     * Latest chain digest (all-zero genesis when empty).
+     */                                                                                                              // | || [O.4] SL_D2     ||
     pub chain_head: String,                                                                                          // | || [O.4] SL_F2     ||
-    /** Ordered append-only seal records. */                                                                         // | || [O.4] SL_D3     ||
+    /**
+     * Ordered append-only seal records.
+     */                                                                                                              // | || [O.4] SL_D3     ||
     pub entries: Vec<LedgerEntry>,                                                                                   // | || [O.4] SL_F3     ||
-    /** Derived learned group clusters sorted deterministically by domain & group name. */                           // | || [O.4] SL_D4     ||
+    /**
+     * Derived learned group clusters sorted deterministically by domain and group name.
+     */                                                                                                              // | || [O.4] SL_D4     ||
     pub groups: Vec<LearnedGroup>,                                                                                   // | || [O.4] SL_F4     ||
 }                                                                                                                    // | || [O.4] SL_END    ||
 /**
  * Combinator partition role of a verse inside the active ALGO-02 ledger.
+ *
+ * # Variants
+ * - `Open`: Virgin verse unused in either slot; eligible for KJV anchor or WEB link.
+ * - `KjvAnchor`: Claimed as KJV Anchor (`0`); reusable with unused WEB links, barred as WEB.
+ * - `WebLink`: Claimed as WEB Light (`+1`); reusable on other KJV anchors, barred as KJV.
+ * - `LegacyDualRole`: Pre-`v0.2.0` legacy verse overlapping KJV and WEB roles.
+ * - `BarredCrossLockSentinel`: One of the 13 barred `243..=255` WEB Cross-Lock invariants.
+ *
+ * # Invariants
+ * Separates KJV anchors and WEB links cleanly to enforce unique `(KJV, WEB)` witness pairing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback]`: `BarredCrossLockSentinel` refused for normal slots.
+ * - `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback]`: Crossing KJV/WEB roles triggers role clash.
  */                                                                                                                  // | || [O.4] DOC_VR    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] VR_DRV    ||
 pub enum VerseCombinatorRole {                                                                                       // | || [O.4] VR_DEF    ||
-    /** Virgin verse unused in either slot; eligible for KJV anchor or WEB link. */                                  // | || [O.4] VR_D1     ||
+    /**
+     * Virgin verse unused in either slot; eligible for KJV anchor or WEB link.
+     */                                                                                                              // | || [O.4] VR_D1     ||
     Open,                                                                                                            // | || [O.4] VR_V1     ||
-    /** Claimed as KJV Anchor (`0`); reusable with unused WEB links, barred as WEB. */                               // | || [O.4] VR_D2     ||
+    /**
+     * Claimed as KJV Anchor (`0`); reusable with unused WEB links, barred as WEB.
+     */                                                                                                              // | || [O.4] VR_D2     ||
     KjvAnchor {                                                                                                      // | || [O.4] VR_V2     ||
-        /** Number of distinct WEB links already paired with this KJV anchor. */                                     // | || [O.4] VR_V2A    ||
+        /**
+         * Number of distinct WEB links already paired with this KJV anchor.
+         */                                                                                                          // | || [O.4] VR_V2A    ||
         used_web_links: usize,                                                                                       // | || [O.4] VR_V2B    ||
-        /** Remaining canonical WEB verses available to pair with this KJV anchor. */                                // | || [O.4] VR_V2C    ||
+        /**
+         * Remaining canonical WEB verses available to pair with this KJV anchor.
+         */                                                                                                          // | || [O.4] VR_V2C    ||
         remaining_web_links: usize,                                                                                  // | || [O.4] VR_V2D    ||
     },                                                                                                               // | || [O.4] VR_V2E    ||
-    /** Claimed as WEB Light (`+1`); reusable on other KJV anchors, barred as KJV. */                                // | || [O.4] VR_D3     ||
+    /**
+     * Claimed as WEB Light (`+1`); reusable on other KJV anchors, barred as KJV.
+     */                                                                                                              // | || [O.4] VR_D3     ||
     WebLink {                                                                                                        // | || [O.4] VR_V3     ||
-        /** Number of distinct KJV anchors already pointing to this WEB link. */                                     // | || [O.4] VR_V3A    ||
+        /**
+         * Number of distinct KJV anchors already pointing to this WEB link.
+         */                                                                                                          // | || [O.4] VR_V3A    ||
         linked_kjv_anchors: usize,                                                                                   // | || [O.4] VR_V3B    ||
     },                                                                                                               // | || [O.4] VR_V3E    ||
-    /** Pre-`v0.2.0` legacy verse overlapping KJV & WEB roles (honest `-1:OUTDATED` marker). */                      // | || [O.4] VR_D4     ||
+    /**
+     * Pre-`v0.2.0` legacy verse overlapping KJV and WEB roles (honest `-1:OUTDATED` marker).
+     */                                                                                                              // | || [O.4] VR_D4     ||
     LegacyDualRole {                                                                                                 // | || [O.4] VR_V4     ||
-        /** Legacy KJV anchor claim count. */                                                                        // | || [O.4] VR_V4A    ||
+        /**
+         * Legacy KJV anchor claim count.
+         */                                                                                                          // | || [O.4] VR_V4A    ||
         kjv_uses: usize,                                                                                             // | || [O.4] VR_V4B    ||
-        /** Legacy WEB link claim count. */                                                                          // | || [O.4] VR_V4C    ||
+        /**
+         * Legacy WEB link claim count.
+         */                                                                                                          // | || [O.4] VR_V4C    ||
         web_uses: usize,                                                                                             // | || [O.4] VR_V4D    ||
     },                                                                                                               // | || [O.4] VR_V4E    ||
-    /** One of the 13 barred `243..=255` WEB invariants reserved for Split 3 Cross-Lock. */                          // | || [O.4] VR_D5     ||
+    /**
+     * One of the 13 barred `243..=255` WEB invariants reserved for Split 3 Cross-Lock.
+     */                                                                                                              // | || [O.4] VR_D5     ||
     BarredCrossLockSentinel {                                                                                        // | || [O.4] VR_V5     ||
-        /** Tryte5 sentinel byte (`243..=255`). */                                                                   // | || [O.4] VR_V5A    ||
+        /**
+         * Tryte5 sentinel byte (`243..=255`).
+         */                                                                                                          // | || [O.4] VR_V5A    ||
         trite: u8,                                                                                                   // | || [O.4] VR_V5B    ||
-        /** Track 0 ABI sentinel symbol. */                                                                          // | || [O.4] VR_V5C    ||
+        /**
+         * Track 0 ABI sentinel symbol.
+         */                                                                                                          // | || [O.4] VR_V5C    ||
         symbol: &'static str,                                                                                        // | || [O.4] VR_V5D    ||
-        /** Quad-State T4 posture. */                                                                                // | || [O.4] VR_V5E    ||
+        /**
+         * Quad-State T4 posture.
+         */                                                                                                          // | || [O.4] VR_V5E    ||
         t4_state: &'static str,                                                                                      // | || [O.4] VR_V5F    ||
     },                                                                                                               // | || [O.4] VR_V5G    ||
 }                                                                                                                    // | || [O.4] VR_END    ||
 type CachedLedgerSlot = Option<(PathBuf, u64, Option<SystemTime>, ScriptureLedger)>;                                 // | || [O.4] CACHE_T   ||
 static DEFAULT_LEDGER_CACHE: OnceLock<Mutex<CachedLedgerSlot>> = OnceLock::new();                                    // | || [O.4] CACHE_S   ||
 /**
- * Quad-state T4 outcome for `scripture::ledger` chain & state verification (`+1/0/-1/-2`).
+ * Quad-state T4 outcome for `scripture::ledger` chain and state verification (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: Ledger chain, combinator rules, and TOML codec passed with zero drift.
+ * - `Await (0)`: Empty genesis ledger standing calmly awaiting its first seal.
+ * - `Rollback (-1)`: Chain drift, role clash, barred slot, or duplicate triad caught.
+ * - `Halt (-2)`: Ledger self-audit invariant failed closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Monotone T4 ordering (`-2 < -1 < 0 < +1`) for Proof Sheet aggregation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0511..0515 | Tryte5 244/0xF4 Rollback]`: Mapped to `Rollback`.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt]`: Mapped to `Halt`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum LedgerStatus {                                                                                              // | || [O.4] ST_DEF    ||
-    /** Ledger chain, combinator rules & TOML codec passed with zero drift (`+1:PROCEED`). */                        // | || [O.4] ST_D1     ||
+    /**
+     * Ledger chain, combinator rules and TOML codec passed with zero drift (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Empty genesis ledger standing calmly awaiting its first seal (`0:AWAIT`). */                                 // | || [O.4] ST_D2     ||
+    /**
+     * Empty genesis ledger standing calmly awaiting its first seal (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Chain drift, role clash, barred slot or duplicate triad caught (`E-SEAL-0511..0515`). */                     // | || [O.4] ST_D3     ||
+    /**
+     * Chain drift, role clash, barred slot or duplicate triad caught (`E-SEAL-0511..0515`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Ledger self-audit invariant failed closed (`E-SEAL-0516 | NULL:HALT`). */                                    // | || [O.4] ST_D4     ||
+    /**
+     * Ledger self-audit invariant failed closed (`E-SEAL-0516 | NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding ALGO-02 Ledger Flight Card POD.
+ *
+ * # Fields
+ * - `entry_count`: Total seal entries inspected in the ledger.
+ * - `group_count`: Total learned group clusters derived from the ledger.
+ * - `chain_verified_rows`: Count of consecutive chain-hash links verified from genesis.
+ * - `macro_cpi`, `micro_si`, `t4_verdict`: Rails and combined quad-state T4 verdict.
+ * - `tryte5_code`: Mapped Track 0 Tryte5 sentinel byte (`243..=255`).
+ * - `baton_bit`: Earned Rung-5F baton bit (`0x20` on valid pass, `0` when blocked).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes (`4 + 4 + 4 + 4 * 1 + 4`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `baton_bit == 0` on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0511..0516 | Tryte5 243/244]`: Encoded via `t4_verdict` and `tryte5_code`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct LedgerFlightCard {                                                                                        // | || [O.4] FC_DEF    ||
-    /** Total seal entries inspected in the ledger. */                                                               // | || [O.4] FC_F1     ||
+    /**
+     * Total seal entries inspected in the ledger.
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub entry_count: u32,                                                                                            // | || [POD] ENTRIES   ||
-    /** Total learned group clusters derived from the ledger. */                                                     // | || [O.4] FC_F2     ||
+    /**
+     * Total learned group clusters derived from the ledger.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub group_count: u32,                                                                                            // | || [POD] GROUPS    ||
-    /** Count of consecutive chain-hash links verified cleanly from genesis. */                                      // | || [O.4] FC_F3     ||
+    /**
+     * Count of consecutive chain-hash links verified cleanly from genesis.
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub chain_verified_rows: u32,                                                                                    // | || [POD] VERIFIED  ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F4     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2` matching [`LedgerStatus`]). */                                          // | || [O.4] FC_F5     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2` matching [`LedgerStatus`]).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Combined Quad-State T4 verdict (`+1/0/-1/-2`). */                                                            // | || [O.4] FC_F6     ||
+    /**
+     * Combined Quad-State T4 verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub t4_verdict: i8,                                                                                              // | || [POD] T4        ||
-    /** Mapped Track 0 Tryte5 sentinel byte (`243..=255`). */                                                        // | || [O.4] FC_F7     ||
+    /**
+     * Mapped Track 0 Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_code: u8,                                                                                             // | || [POD] TRYTE5    ||
-    /** Earned Rung-5F baton bit (`0x20` on valid pass, `0` when blocked). */                                        // | || [O.4] FC_F8     ||
+    /**
+     * Earned Rung-5F baton bit (`0x20` on valid pass, `0` when blocked).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding ALGO-02 Ledger Proof Sheet POD synthesized in Block 4.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5F baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero when clean, else DAR subcode (`511..=516`).
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0511..0516 | Tryte5 243/244]`: Encoded in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct LedgerProofSheet {                                                                                        // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5F baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5F baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`511..=516`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`511..=516`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit & chain integrity probe verdict (`+1` or `-2`). */                                      // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit and chain integrity probe verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 target ledger evaluation verdict (`+1/0/-1/-2`). */                                                // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 target ledger evaluation verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent combinator invariant verdict (`+1/0/-1/-2`). */                                           // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent combinator invariant verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -402,6 +645,19 @@ pub struct LedgerProofSheet {                                                   
 impl VerseCombinatorRole {                                                                                           // | || [B.1] IMP_VR    ||
     /**
      * Returns concise bracket tag emitted by `omnicheck seal --study` for this combinator role.
+     *
+     * # Arguments
+     * - `self`: Reference to `VerseCombinatorRole` variant.
+     *
+     * # Returns
+     * - Human-readable uppercase status badge (`OPEN`, `KJV_MINT ...`, `WEB_LINK ...`, etc.).
+     *
+     * # Panics & Invariants
+     * - Never panics; deterministic formatting across all 5 combinator states.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Tags barred `CROSS_LOCK` slots.
+     * - `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Tags `LEGACY_OVERLAP` drift.
      */                                                                                                              // | || [B.1] DOC_TAG   ||
     #[must_use]                                                                                                      // | || [B.1] MU_TAG    ||
     pub fn display_tag(&self) -> String {                                                                            // | || [B.1] FN_TAG    ||
@@ -424,6 +680,18 @@ impl VerseCombinatorRole {                                                      
 }                                                                                                                    // | || [B.1] IMP_VRE   ||
 /**
  * Maps a `group_tag` to `(canonical_domain_rank, domain_banner_label)` for static ledger order.
+ *
+ * # Arguments
+ * - `group_tag`: Hierarchical group identifier (for example `"track7.validator.omnicheck"`).
+ *
+ * # Returns
+ * - `(u8, String)` pairing deterministic domain rank (`0`, `1`, `10..19`, `99`) and banner title.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure ASCII lowercase prefix match with `99` fallback for auxiliary tags.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Domain ordering verified in Block 4.
  */                                                                                                                  // | || [B.1] DOC_DOM   ||
 #[must_use]                                                                                                          // | || [B.1] MU_DOM    ||
 pub fn canonical_domain_rank_and_label(group_tag: &str) -> (u8, String) {                                            // | || [B.1] FN_DOM    ||
@@ -451,11 +719,39 @@ pub fn canonical_domain_rank_and_label(group_tag: &str) -> (u8, String) {       
 }                                                                                                                    // | || [B.1] FN_DOME   ||
 /**
  * Returns the canonical domain section title for `group_tag`.
+ *
+ * # Arguments
+ * - `group_tag`: Hierarchical group identifier from Block 1 metadata or ledger rows.
+ *
+ * # Returns
+ * - Owned uppercase domain banner title matching `canonical_domain_rank_and_label(group_tag).1`.
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates directly to `canonical_domain_rank_and_label`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Anchors deterministic TOML banners.
  */                                                                                                                  // | || [B.1] DOC_DL    ||
 #[must_use]                                                                                                          // | || [B.1] MU_DL     ||
 pub fn canonical_domain_label(group_tag: &str) -> String {                                                           // | || [B.1] FN_DL     ||
     canonical_domain_rank_and_label(group_tag).1                                                                     // | || [B.1] DL_RET    ||
 }                                                                                                                    // | || [B.1] FN_DLE    ||
+/**
+ * Assigns an intra-domain sublayer sort rank (`1..=90`) from `(group_tag, file_path)`.
+ *
+ * # Arguments
+ * - `group_tag`: Hierarchical artifact group tag.
+ * - `file_path`: Repository-relative file path.
+ *
+ * # Returns
+ * - Deterministic `u8` sublayer rank ordering manifests, specs, bedrock, validator, and tests.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure ASCII substring classification with `90` fallback.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Pins canonical `[[seals]]` order.
+ */                                                                                                                  // | || [B.1] DOC_SUB   ||
 fn canonical_sublayer_rank(group_tag: &str, file_path: &str) -> u8 {                                                 // | || [B.1] FN_SUB    ||
     let g = group_tag.to_ascii_lowercase();                                                                          // | || [B.1] SUB_G     ||
     let p = file_path.to_ascii_lowercase();                                                                          // | || [B.1] SUB_P     ||
@@ -491,6 +787,20 @@ fn canonical_sublayer_rank(group_tag: &str, file_path: &str) -> u8 {            
 }                                                                                                                    // | || [B.1] FN_SUBE   ||
 /**
  * Deterministic architectural sort key `(domain, sublayer, group, path, file_id)`.
+ *
+ * # Arguments
+ * - `group_tag`: Hierarchical artifact group identifier.
+ * - `file_id`: Unique dot-separated `@doc-id` / `@file-id` token.
+ * - `file_path`: Repository-relative path string.
+ *
+ * # Returns
+ * - 5-tuple sort key locking stable `[[seals]]` sequence order across remints.
+ *
+ * # Panics & Invariants
+ * - Never panics; total strict ordering over `(domain_rank, sublayer_rank, group, path, id)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Prevents chain reorder drift.
  */                                                                                                                  // | || [B.1] DOC_SK    ||
 #[must_use]                                                                                                          // | || [B.1] MU_SK     ||
 pub fn canonical_hard_file_sort_key(                                                                                 // | || [B.1] FN_SK     ||
@@ -502,6 +812,21 @@ pub fn canonical_hard_file_sort_key(                                            
     let sublayer_rank = canonical_sublayer_rank(group_tag, file_path);                                               // | || [B.1] SK_SR     ||
     (domain_rank, sublayer_rank, group_tag.to_string(), file_path.to_string(), file_id.to_string())                // ==| || [B.1] SK_TUP    ||
 }                                                                                                                    // | || [B.1] FN_SKE    ||
+/**
+ * Extracts the macro cube high index from a formatted coordinate label (`"C<high>.<low>[...]"`).
+ *
+ * # Arguments
+ * - `label`: Formatted 5D cube coordinate string stored on a `LedgerEntry`.
+ *
+ * # Returns
+ * - `Some(high)` when `label` begins with `C<digits>.`, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap prefix slice parse.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Feeds `LearnedGroup::cube_span`.
+ */                                                                                                                  // | || [B.1] DOC_PCI   ||
 fn parse_cube_index(label: &str) -> Option<usize> {                                                                  // | || [B.1] FN_PCI    ||
     let rest = label.strip_prefix('C')?;                                                                             // | || [B.1] PCI_1     ||
     let (high_s, _) = rest.split_once('.')?;                                                                         // | || [B.1] PCI_2     ||
@@ -517,6 +842,18 @@ fn parse_cube_index(label: &str) -> Option<usize> {                             
 impl ScriptureLedger {                                                                                               // | || [B.2] IMP_SL    ||
     /**
      * Creates an empty ledger initialized with the 64-zero genesis `chain_head`.
+     *
+     * # Arguments
+     * - None.
+     *
+     * # Returns
+     * - Fresh `ScriptureLedger` with `algorithm == "ALGO-02"`, genesis hash, and zero entries.
+     *
+     * # Panics & Invariants
+     * - Never panics; passes `verify_chain_integrity()` with `Ok(0)`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Anchors genesis chain head.
      */                                                                                                              // | || [B.2] DOC_EMP   ||
     #[must_use]                                                                                                      // | || [B.2] MU_EMP    ||
     pub fn empty() -> Self {                                                                                         // | || [B.2] FN_EMP    ||
@@ -529,6 +866,19 @@ impl ScriptureLedger {                                                          
     }                                                                                                                // | || [B.2] FN_EMPE   ||
     /**
      * Resolves known `group_tag` for `file_id` from ledger entries, if present.
+     *
+     * # Arguments
+     * - `self`: Reference to loaded `ScriptureLedger`.
+     * - `file_id`: Target artifact `@doc-id` / `@file-id` string.
+     *
+     * # Returns
+     * - `Some(&str)` borrowing the entry's `group_tag` on exact `file_id` match, else `None`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure read-only linear scan over `self.entries`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Feeds group affinity lookups.
      */                                                                                                              // | || [B.2] DOC_GFF   ||
     #[must_use]                                                                                                      // | || [B.2] MU_GFF    ||
     pub fn group_for_file_id(&self, file_id: &str) -> Option<&str> {                                                 // | || [B.2] FN_GFF    ||
@@ -536,6 +886,21 @@ impl ScriptureLedger {                                                          
     }                                                                                                                // | || [B.2] FN_GFFE   ||
     /**
      * Classifies `reference` into its exact ALGO-02 combinator role across this ledger.
+     *
+     * # Arguments
+     * - `self`: Reference to loaded `ScriptureLedger`.
+     * - `reference`: Single or `+`-joined Scripture citation string (`"Book C:V"`).
+     *
+     * # Returns
+     * - `VerseCombinatorRole` (`BarredCrossLockSentinel`, `Open`, `KjvAnchor`, `WebLink`, or
+     *   `LegacyDualRole`).
+     *
+     * # Panics & Invariants
+     * - Never panics; checks barred 243..=255 sentinels first and normalizes citation chords.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Flags barred sentinel refs.
+     * - `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Flags legacy role overlap.
      */                                                                                                              // | || [B.2] DOC_CLS   ||
     #[must_use]                                                                                                      // | || [B.2] MU_CLS    ||
     pub fn classify_verse_role(&self, reference: &str) -> VerseCombinatorRole {                                      // | || [B.2] FN_CLS    ||
@@ -581,6 +946,21 @@ impl ScriptureLedger {                                                          
     }                                                                                                                // | || [B.2] FN_CLSE   ||
     /**
      * Surfaces honest pre-`v0.2.0` legacy ALGO-02 combinator gaps for an existing ledger entry.
+     *
+     * # Arguments
+     * - `self`: Reference to loaded `ScriptureLedger`.
+     * - `file_id` / `kjv_ref` / `web_ref`: Target artifact identity and witness pair.
+     * - `mode` / `third_ref`: Optional V2 seal mode and Block 5 3rd-key reference.
+     *
+     * # Returns
+     * - `Vec<String>` of human-readable legacy advisory notes (empty when cleanly v0.2.0-aligned).
+     *
+     * # Panics & Invariants
+     * - Never panics; strictly read-only inspection skipping self-matches on `file_id`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Surfaces pre-v0.2.0 barred hit.
+     * - `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Surfaces legacy role overlap.
      */                                                                                                              // | || [B.2] DOC_GAP   ||
     #[must_use]                                                                                                      // | || [B.2] MU_GAP    ||
     pub fn legacy_combinator_gaps_for(                                                                               // | || [B.2] FN_GAP    ||
@@ -635,9 +1015,26 @@ impl ScriptureLedger {                                                          
     /**
      * Appends or updates a legacy V1 seal record while blocking duplicate `(kjv, web)` pairs.
      *
+     * # Arguments
+     * - `self`: Mutable `ScriptureLedger` instance.
+     * - `file_id` / `file_path` / `group_tag`: Target artifact identity and architectural group.
+     * - `kjv` / `web`: Loaded KJV Anchor and WEB Light witnesses.
+     * - `principle`: Single-line Scripture principle binding the artifact.
+     *
+     * # Returns
+     * - `Ok(LedgerEntry)` of the newly sequenced and chain-hashed ledger entry, or `Err(String)`.
+     *
      * # Errors
-     * Returns an error in Mode B (`W-SEAL-0701`), on same-verse pairs (`E-SEAL-0511`), or on
-     * duplicate witness pairs (`E-SEAL-0514`).
+     * - Local cipher absent in Mode B (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+     * - Same-verse witnesses (`[E-SEAL-0511 | Tryte5 244/0xF4 Rollback]`).
+     * - Duplicate `(kjv, web)` pair (`[E-SEAL-0514 | Tryte5 244/0xF4 Rollback]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; delegates directly to `mint_or_update_triadic`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0511 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Identical KJV/WEB witness.
+     * - `[E-SEAL-0514 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Duplicate pair claimed.
      */                                                                                                              // | || [B.2] DOC_M1    ||
     pub fn mint_or_update(                                                                                           // | || [B.2] FN_M1     ||
         &mut self,                                                                                                   // | || [B.2] M1_A0     ||
@@ -653,8 +1050,27 @@ impl ScriptureLedger {                                                          
     /**
      * Appends or updates a triadic V1 compatibility record with optional mode & 3rd witness.
      *
+     * # Arguments
+     * - `self`: Mutable `ScriptureLedger` instance.
+     * - `file_id` / `file_path` / `group_tag`: Target artifact identity and architectural group.
+     * - `kjv` / `web`: Loaded KJV Anchor and WEB Light witnesses.
+     * - `principle`: Single-line Scripture principle binding the artifact.
+     * - `mode` / `third`: Optional seal mode and 3rd witness metadata.
+     *
+     * # Returns
+     * - `Ok(LedgerEntry)` sequenced and hashed via `recompute_chains_and_groups`, or `Err(String)`.
+     *
      * # Errors
-     * Returns an error in Mode B or on identical/duplicate witness pairs (`E-SEAL-0511`/`0514`).
+     * - Mode B public build (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+     * - Identical witnesses (`[E-SEAL-0511 | Tryte5 244/0xF4 Rollback]`).
+     * - Duplicate `(kjv, web)` claim (`[E-SEAL-0514 | Tryte5 244/0xF4 Rollback]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; preserves deterministic sort and chain head on every update.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0511 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Identical KJV/WEB witness.
+     * - `[E-SEAL-0514 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Duplicate witness pair.
      */                                                                                                              // | || [B.2] DOC_MT    ||
     #[allow(clippy::too_many_arguments)]                                                                             // | || [B.2] MT_ALW    ||
     pub fn mint_or_update_triadic(                                                                                   // | || [B.2] FN_MT     ||
@@ -718,9 +1134,30 @@ impl ScriptureLedger {                                                          
     /**
      * Mints or updates a hardened `OMNI-SEAL-V2` triadic seal enforcing 3-regime exclusivity.
      *
+     * # Arguments
+     * - `self`: Mutable `ScriptureLedger` instance.
+     * - `file_id` / `file_path` / `group_tag`: Target artifact identity and architectural group.
+     * - `kjv` / `web` / `third`: Loaded KJV, WEB, and Block 5 3rd-key witnesses.
+     * - `third_text` / `principle` / `shape_digest` / `t4_mint`: Text, principle, shape & T4 badge.
+     *
+     * # Returns
+     * - `Ok(LedgerEntry)` carrying the hardened V2 seal token and recomputed Merkle chain hash.
+     *
      * # Errors
-     * Rejects same-verse pairs (`E-SEAL-0511`), barred slots (`E-SEAL-0512`), role clashes
-     * (`E-SEAL-0513`), duplicate triads (`E-SEAL-0514`), or Mode B local-cipher absence.
+     * - Same-verse witnesses (`[E-SEAL-0511 | Tryte5 244/0xF4 Rollback]`).
+     * - Barred 243..=255 slot misuse (`[E-SEAL-0512 | Tryte5 244/0xF4 Rollback]`).
+     * - KJV/WEB role clash (`[E-SEAL-0513 | Tryte5 244/0xF4 Rollback]`).
+     * - Duplicate triadic claim (`[E-SEAL-0514 | Tryte5 244/0xF4 Rollback]`).
+     * - Mode B cipher refusal (`[W-SEAL-0701 | Tryte5 245/0xF5 Await]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; verifies all 3-regime guards before mutating `self.entries`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0511 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Identical KJV/WEB pair.
+     * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Barred sentinel misuse.
+     * - `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Role-disjoint violation.
+     * - `[E-SEAL-0514 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Duplicate triad claim.
      */                                                                                                              // | || [B.2] DOC_M2    ||
     #[allow(clippy::too_many_arguments)]                                                                             // | || [B.2] M2_ALW    ||
     pub fn mint_or_update_v2(                                                                                        // | || [B.2] FN_M2     ||
@@ -838,6 +1275,18 @@ impl ScriptureLedger {                                                          
     }                                                                                                                // | || [B.2] FN_M2E    ||
     /**
      * Sorts entries deterministically by domain/sublayer and recomputes SHA-256 chain & groups.
+     *
+     * # Arguments
+     * - `self`: Mutable `ScriptureLedger` whose `entries`, `groups`, and `chain_head` are updated.
+     *
+     * # Returns
+     * - `()` after re-sequencing `seq = 1..=N`, updating every `chain_hash`, and rebuilding groups.
+     *
+     * # Panics & Invariants
+     * - Never panics; resulting ledger strictly satisfies `self.verify_chain_integrity().is_ok()`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Maintains Merkle chain parity.
      */                                                                                                              // | || [B.2] DOC_REC   ||
     pub fn recompute_chains_and_groups(&mut self) {                                                                  // | || [B.2] FN_REC    ||
         self.algorithm = "ALGO-02".to_string();                                                                      // | || [B.2] REC_ALG   ||
@@ -906,8 +1355,20 @@ impl ScriptureLedger {                                                          
     /**
      * Verifies the running SHA-256 chain from genesis across every entry without local keys.
      *
+     * # Arguments
+     * - `self`: Reference to loaded `ScriptureLedger`.
+     *
+     * # Returns
+     * - `Ok(usize)` entry count when every `seq`, `chain_hash`, and `chain_head` verifies cleanly.
+     *
      * # Errors
-     * Returns `[E-SEAL-0515 | DIAG_SEAL_LEDGER_CHAIN_DRIFT]` on sequence, link, or head drift.
+     * - `DIAG_SEAL_LEDGER_CHAIN_DRIFT` (`[E-SEAL-0515 | Tryte5 244/0xF4 Rollback]`): chain tamper.
+     *
+     * # Panics & Invariants
+     * - Never panics; compares every 64-hex hash via `crypto::constant_time_eq`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Sequence, link, or head drift.
      */                                                                                                              // | || [B.2] DOC_VCI   ||
     pub fn verify_chain_integrity(&self) -> Result<usize, OmniDiagCode> {                                            // | || [B.2] FN_VCI    ||
         let mut prev = LEDGER_GENESIS_CHAIN_HASH.to_string();                                                        // | || [B.2] VCI_PRV   ||
@@ -935,8 +1396,20 @@ impl ScriptureLedger {                                                          
     /**
      * Parses passive Option A `scripture_hash_ledger.toml` bytes via `scripture::ledger_toml`.
      *
+     * # Arguments
+     * - `raw`: Raw UTF-8 TOML ledger bytes read from disk or embedded fixture.
+     *
+     * # Returns
+     * - `Ok(ScriptureLedger)` with recomputed Merkle chains and learned group tables.
+     *
      * # Errors
-     * Returns an error string on invalid UTF-8 (`E-SEAL-0501`) or malformed TOML (`E-SEAL-0502`).
+     * - Invalid UTF-8 (`[E-SEAL-0501 | Tryte5 244/0xF4 Rollback]`) or syntax (`[E-SEAL-0502]`).
+     *
+     * # Panics & Invariants
+     * - Never panics; delegates parsing strictly to Rung-5E `parse_ledger_toml_entries_str`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Rebuilds verified chain head.
      */                                                                                                              // | || [B.2] DOC_FTB   ||
     pub fn from_toml_bytes(raw: &[u8]) -> Result<Self, String> {                                                     // | || [B.2] FN_FTB    ||
         let mut ledger = Self::empty();                                                                              // | || [B.2] FTB_EMP   ||
@@ -946,6 +1419,18 @@ impl ScriptureLedger {                                                          
     }                                                                                                                // | || [B.2] FN_FTBE   ||
     /**
      * Serializes the ledger byte-identically via `ledger_toml::render_ledger_toml_string`.
+     *
+     * # Arguments
+     * - `self`: Reference to `ScriptureLedger` to serialize.
+     *
+     * # Returns
+     * - Canonical Option A `143+1` framed TOML ledger `String`.
+     *
+     * # Panics & Invariants
+     * - Never panics; round-trips identically through `from_toml_bytes`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Round-trip proved in Block 4.
      */                                                                                                              // | || [B.2] DOC_TTS   ||
     #[must_use]                                                                                                      // | || [B.2] MU_TTS    ||
     pub fn to_toml_string(&self) -> String {                                                                         // | || [B.2] FN_TTS    ||
@@ -959,6 +1444,24 @@ impl ScriptureLedger {                                                          
 // || | DOC: HOW  - Uses `OnceLock<Mutex<CachedLedgerSlot>>` + `verify_chain_integrity()` -> `LedgerStatus`.            | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Default Ledger Cache Helpers & Status Classifier ([STD]) ]----------------------------------------  | || [B.3.1] CACHE_S ||
 // || | - - [ Group B.3.1.a: Mtime Cache Queries & `eval_ledger_integrity_status` ] - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+/**
+ * Executes read-only closure `f` against the `(path, len, mtime)`-cached default ledger.
+ *
+ * # Type Parameters
+ * - `R`: Return type produced by closure `f`.
+ *
+ * # Arguments
+ * - `f`: Closure borrowing the cached `ScriptureLedger` reference.
+ *
+ * # Returns
+ * - `Some(R)` when the default ledger is found, valid, and lockable, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; reloads from disk automatically whenever path, length, or mtime changes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid TOML returns `None`.
+ */                                                                                                                  // | || [B.3] DOC_WCD   ||
 fn with_cached_default_ledger<R>(f: impl FnOnce(&ScriptureLedger) -> R) -> Option<R> {                               // | || [B.3] FN_WCD    ||
     let lp = discover_default_ledger_path()?;                                                                        // | || [B.3] WCD_LP    ||
     let meta = fs::metadata(&lp).ok()?;                                                                              // | || [B.3] WCD_MT    ||
@@ -979,6 +1482,18 @@ fn with_cached_default_ledger<R>(f: impl FnOnce(&ScriptureLedger) -> R) -> Optio
 }                                                                                                                    // | || [B.3] FN_WCDE   ||
 /**
  * Resolves known `group_tag` for `file_id` from the mtime/size-cached default ledger.
+ *
+ * # Arguments
+ * - `file_id`: Target artifact `@doc-id` / `@file-id` string.
+ *
+ * # Returns
+ * - `Some(String)` owning the matching `group_tag` if present in the default ledger, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero redundant disk reads while the default ledger file stamp is unchanged.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Read-only default ledger helper.
  */                                                                                                                  // | || [B.3] DOC_GFD   ||
 #[must_use]                                                                                                          // | || [B.3] MU_GFD    ||
 pub fn group_for_file_id_from_default_ledger(file_id: &str) -> Option<String> {                                      // | || [B.3] FN_GFD    ||
@@ -987,6 +1502,20 @@ pub fn group_for_file_id_from_default_ledger(file_id: &str) -> Option<String> { 
 }                                                                                                                    // | || [B.3] FN_GFDE   ||
 /**
  * Queries the cached default ledger for honest `-1:OUTDATED` pre-`v0.2.0` combinator gaps.
+ *
+ * # Arguments
+ * - `file_id` / `kjv_ref` / `web_ref`: Target artifact identity and witness pair.
+ * - `mode` / `third_ref`: Optional V2 seal mode and Block 5 3rd-key reference.
+ *
+ * # Returns
+ * - `Vec<String>` of legacy advisory findings (falls back to local barred check if ledger absent).
+ *
+ * # Panics & Invariants
+ * - Never panics; only runs full cross-entry check when cached entry matches `(kjv_ref, web_ref)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Reports barred open-seal gap.
+ * - `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Reports legacy role overlap.
  */                                                                                                                  // | || [B.3] DOC_LGD   ||
 #[must_use]                                                                                                          // | || [B.3] MU_LGD    ||
 pub fn legacy_combinator_gaps_from_default_ledger(                                                                   // | || [B.3] FN_LGD    ||
@@ -1023,12 +1552,20 @@ pub fn legacy_combinator_gaps_from_default_ledger(                              
     .unwrap_or(local_only)                                                                                         // ==| || [B.3] LGD_RET   ||
 }                                                                                                                    // | || [B.3] FN_LGDE   ||
 /**
- * Classifies an optional [`ScriptureLedger`] into [`LedgerStatus`] via `verify_chain_integrity`.
+ * Classifies an optional `ScriptureLedger` into `LedgerStatus` via `verify_chain_integrity`.
+ *
+ * # Arguments
+ * - `ledger`: Optional ledger reference (`None` validates baseline genesis readiness).
+ *
+ * # Returns
+ * - `Proceed` for `None` or valid populated ledger, `Await` for valid empty, `Rollback` on drift.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly read-only verification requiring zero local cipher keys.
  *
  * # Diagnostic & DAR Codes
- * - `None` -> `LedgerStatus::Proceed` (baseline genesis invariant verified)
- * - `Some(l)` valid empty -> `LedgerStatus::Await`; valid populated -> `Proceed`
- * - `Some(l)` broken chain -> `LedgerStatus::Rollback` (`E-SEAL-0515`)
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Broken chain -> `Rollback`.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Feeds Block 4 triad verification.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_ledger_integrity_status(ledger: Option<&ScriptureLedger>) -> LedgerStatus {                              // | || [B.3] FN_EV     ||
@@ -1084,6 +1621,20 @@ const _: () = assert!(core::mem::size_of::<LedgerFlightCard>() == 20);          
 const _: () = assert!(core::mem::size_of::<LedgerProofSheet>() == 16);                                             // ==| || [A.1] PS_SIZE   ||
 /**
  * Compile-time proof returning `true` when all Rung-5F `ledger` static calipers hold cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when revision `5`, baton `0x20`, lower seals (`crypto`, `canon`, `cube`, `store`,
+ * `ledger_toml`), and 64-hex genesis chain length all verify identically.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and mirrors compile-time assertions for Block 4 Proof Sheets.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5F calipers hold.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Caliper drift blocks ledger commit.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn ledger_static_proof() -> bool {                                                                         // | || [A.1] FN_SP     ||
@@ -1104,10 +1655,25 @@ pub const fn ledger_static_proof() -> bool {                                    
 // || | ---[ A.2.1: Non-Destructive Ledger & Chain Self-Audit ([MIN/REQ]) ]-------------------------------------------  | || [A.2.1] PROBES  ||
 // || | - - [ Group A.2.1.a: Crypto Vector Re-Export, Chain Verification & Domain Sort Checks ] - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
 /**
- * Verifies FIPS SHA-256/HMAC re-exports, Merkle chain checks & domain ranking for `ledger`.
+ * Verifies FIPS SHA-256/HMAC re-exports, Merkle chain checks, and domain ranking for `ledger`.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, NIST SHA-256(`"abc"`), RFC 4231 HMAC-SHA256, empty genesis
+ * verification, tampered `chain_head` rejection (`E-SEAL-0515`), and domain rank ordering pass.
  *
  * # Errors
- * Returns a static diagnostic reason tagged `E-SEAL-0516` if any ledger invariant drifts.
+ * Returns `Err(&'static str)` tagged `E-SEAL-0516` if any ledger or crypto re-export drifts.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero filesystem access; executes deterministically in Mode A and B.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ledger self-audit verified clean.
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Tampered chain probe caught.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Ledger self-audit tripwire triggered.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn ledger_self_audit() -> Result<(), &'static str> {                                                             // | || [A.2] SELF      ||
     if !ledger_static_proof() || LEDGER_MODULE_ID.is_empty() {                                                       // | || [A.2] SA_P0     ||
@@ -1144,10 +1710,22 @@ pub fn ledger_self_audit() -> Result<(), &'static str> {                        
 /**
  * Runs the `scripture::ledger` Signal Triad gate over an optional [`ScriptureLedger`].
  *
+ * # Arguments
+ * - `ledger`: Optional reference to a [`ScriptureLedger`] verified after self-audit.
+ *
+ * # Returns
+ * [`LedgerStatus::Halt`] on self-audit failure, [`LedgerStatus::Rollback`] on Merkle chain drift,
+ * [`LedgerStatus::Await`] on a valid empty genesis ledger, or [`LedgerStatus::Proceed`] when valid
+ * and populated (or `None`).
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; fails closed to `Halt` when self-audit breaks.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `LedgerStatus::Halt` (`E-SEAL-0516`)
- * - Chain/head drift -> `LedgerStatus::Rollback` (`E-SEAL-0515`)
- * - Valid empty -> `Await`; valid populated or `None` -> `Proceed`
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid populated ledger or standby.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Valid empty genesis ledger.
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Merkle chain/head drift caught.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Ledger self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn ledger_triad_gate(ledger: Option<&ScriptureLedger>) -> LedgerStatus {                                         // | || [A.3] FN_TG     ||
@@ -1167,6 +1745,24 @@ pub fn ledger_triad_gate(ledger: Option<&ScriptureLedger>) -> LedgerStatus {    
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Builds a deterministic in-memory [`LedgerEntry`] fixture for Rung-5F ledger unit tests.
+     *
+     * # Arguments
+     * - `fid`: Canonical dot-separated `file_id` string for the synthetic entry.
+     * - `grp`: Domain `group_tag` controlling canonical sort order.
+     * - `kjv`: Synthetic KJV anchor reference string.
+     * - `web`: Synthetic WEB link reference string.
+     *
+     * # Returns
+     * A populated V2 [`LedgerEntry`] ready for chain recomputation and role classification tests.
+     *
+     * # Panics & Invariants
+     * Pure in-memory fixture builder with zero disk I/O; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Fixture entry ready for tests.
+     */                                                                                                              // | || [A.4] DOC_MK    ||
     fn sample_entry(fid: &str, grp: &str, kjv: &str, web: &str) -> LedgerEntry {                                     // | || [A.4] MK_ENT    ||
         LedgerEntry {                                                                                                // | || [A.4] MK_0      ||
             seq: 0,                                                                                                  // | || [A.4] MK_1A     ||
@@ -1189,6 +1785,21 @@ mod tests {                                                                     
             shape_digest: "0123456789abcdef".to_string(), t4_mint: "+1:PROCEED".to_string(),                         // | || [A.4] MK_8      ||
         }                                                                                                            // | || [A.4] MK_E      ||
     }                                                                                                                // | || [A.4] MK_ENTE   ||
+    /**
+     * Sec 1 Always-Pass unit test verifying chain recomputation, domain sorting, and TOML parity.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if chain recomputation, domain sort order, or TOML `chain_head` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ledger chain roundtrip clean.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_ledger_sec1_always_pass_chain_recompute_verify_and_toml_roundtrip() {                                    // | || [A.4] SEC1_PASS ||
         let mut ldg = ScriptureLedger::empty();                                                                      // | || [A.4] T1_L0     ||
@@ -1203,6 +1814,22 @@ mod tests {                                                                     
         let back = ScriptureLedger::from_toml_bytes(text.as_bytes()).unwrap();                                       // | || [A.4] T1_BACK   ||
         assert_eq!(back.chain_head, ldg.chain_head);                                                                 // | || [A.4] T1_HD     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never-Fail unit test verifying detection of tampered chain links and head drift.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if a modified entry `chain_hash` bypasses `verify_chain_integrity` or
+     * fails to route to `LedgerStatus::Rollback`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Tampered chain link caught.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_ledger_sec2_never_fail_catches_tampered_chain_link_and_head() {                                          // | || [A.4] SEC2_FAIL ||
         let mut ldg = ScriptureLedger::empty();                                                                      // | || [A.4] T2_L0     ||
@@ -1214,6 +1841,23 @@ mod tests {                                                                     
         assert_eq!(bad_link.verify_chain_integrity(), Err(DIAG_SEAL_LEDGER_CHAIN_DRIFT));                            // | || [A.4] T2_BLE    ||
         assert_eq!(eval_ledger_integrity_status(Some(&bad_link)), LedgerStatus::Rollback);                           // | || [A.4] T2_BRB    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariant unit test verifying verse combinator roles and canonical domain rank order.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if `KjvAnchor`, `WebLink`, `Open` role classification or Track 0 rank
+     * (`10`) drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Role partition invariants hold.
+     * - `[E-SEAL-0513 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Role-disjoint guard verified.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_ledger_sec3_invariants_combinator_roles_and_domain_ranks() {                                             // | || [A.4] SEC3_INV  ||
         let mut ldg = ScriptureLedger::empty();                                                                      // | || [A.4] T3_L0     ||
@@ -1226,6 +1870,22 @@ mod tests {                                                                     
         assert_eq!(ldg.classify_verse_role("Psalms 23:1"), VerseCombinatorRole::Open);                               // | || [A.4] T3_OP     ||
         assert_eq!(canonical_domain_rank_and_label("track0.bedrock.headers").0, 10);                                 // | || [A.4] T3_DOM    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence unit test verifying Proof Sheet, Flight Card, rails, and `0x20` baton gate.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if `ledger_proof_sheet`, readiness telemetry, Double-Rail label, or
+     * atomic `commit_ledger_baton` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ledger commits baton `0x20`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_ledger_sec4_emergence_proof_sheet_flight_card_and_baton() {                                              // | || [A.4] SEC4_EMER ||
         let ps = ledger_proof_sheet(None);                                                                           // | || [A.4] T4_PS     ||
@@ -1252,6 +1912,23 @@ mod tests {                                                                     
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
  * Synthesizes [`LedgerProofSheet`] in one pass (`1x`) for Rung-5F `scripture::ledger`.
+ *
+ * # Arguments
+ * - `ledger`: Optional [`ScriptureLedger`] evaluated alongside static calipers and self-audit.
+ *
+ * # Returns
+ * A 16-byte [`LedgerProofSheet`] packing `earned_baton` (`0x20 << 16` when valid), `criteria_mask`,
+ * exact `escalation_code` (`0`, `515`, or `516`), section verdicts, and T4 verdict.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; releases baton `0x20` only when `validity > 0` and
+ * `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Releases baton `0x20`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Valid empty ledger releases at `0`.
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Chain drift escalates `515`.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit halt escalates `516`.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn ledger_proof_sheet(ledger: Option<&ScriptureLedger>) -> LedgerProofSheet {                                    // | || [A.5] FN_PS     ||
@@ -1331,6 +2008,22 @@ pub fn ledger_proof_sheet(ledger: Option<&ScriptureLedger>) -> LedgerProofSheet 
 // || | - - [ Group C.1.1.a: `ledger_flight_card`, `is_ledger_ready` & `ledger_status` ] - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
  * Synthesizes a 20-byte [`LedgerFlightCard`] from [`ledger_proof_sheet`] in one pass (`1x`).
+ *
+ * # Arguments
+ * - `ledger`: Optional [`ScriptureLedger`] probed for entry, group, and verified-chain row counts.
+ *
+ * # Returns
+ * A 20-byte [`LedgerFlightCard`] carrying entry/group/chain counts, macro/micro verdicts, Tryte5
+ * sentinel byte, and Rung-5F baton bit (`0x20` when valid).
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; invokes [`ledger_proof_sheet`] once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid ledger chain (`0x20`).
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Valid empty genesis ledger (`0x20`).
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Merkle chain/head drift caught.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Ledger self-audit failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn ledger_flight_card(ledger: Option<&ScriptureLedger>) -> LedgerFlightCard {                                    // | || [C.1] FN_FC     ||
@@ -1362,11 +2055,37 @@ pub fn ledger_flight_card(ledger: Option<&ScriptureLedger>) -> LedgerFlightCard 
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `scripture::ledger` passes all Block 4 self-audit invariants.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`ledger_self_audit`] returns `Ok(())`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero filesystem access.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5F ledger engine ready.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_ledger_ready() -> bool { ledger_self_audit().is_ok() }                                                   // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise readiness label (`"READY"` or `"UNAVAILABLE"`) for Rung-5F telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_ledger_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates; delegates directly to [`is_ledger_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn ledger_status() -> &'static str { if is_ledger_ready() { "READY" } else { "UNAVAILABLE" } }                 // ==| || [C.1] FN_STS    ||
@@ -1384,6 +2103,21 @@ pub fn ledger_status() -> &'static str { if is_ledger_ready() { "READY" } else {
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`LedgerFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerFlightCard`] produced by [`ledger_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed to `"TRIP:HALT"` when `macro_cpi <= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0511..0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_ledger_rail_label(card: &LedgerFlightCard) -> &'static str {                                    // | || [C.2] FN_PRL    ||
@@ -1394,6 +2128,20 @@ pub const fn project_ledger_rail_label(card: &LedgerFlightCard) -> &'static str 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Extracts the Track 0 Tryte5 sentinel code (`243..=255`) recorded on `card`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerFlightCard`] produced by [`ledger_flight_card`].
+ *
+ * # Returns
+ * The `u8` Tryte5 sentinel byte stored in `card.tryte5_code` (`243`, `244`, `245`, or `246`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and reads directly from the C-ABI struct field.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ready sentinel `246`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Empty genesis sentinel `245`.
+ * - `[E-SEAL-0515..0516 | Tryte5 244/243 | -1/NULL]`: Rollback `244` or Halt `243`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_ledger_tryte5(card: &LedgerFlightCard) -> u8 { card.tryte5_code }                             // ==| || [C.2] FN_PT5    ||
@@ -1404,9 +2152,27 @@ pub const fn project_ledger_tryte5(card: &LedgerFlightCard) -> u8 { card.tryte5_
 // || | DOC: HOW  - Public string constant matching Block 1 `@id` + `u32` seal pin verified in Block 4 calipers.        | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module ID & Joint Seal Constant ([MIN/REQ]) ]-----------------------------------------------------  | || [C.3.1] REC_PIN ||
 // || | - - [ Group C.3.1.a: `LEDGER_MODULE_ID` & `LEDGER_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::ledger`. */                                              // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::ledger` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.ledger"` and verified non-empty inside
+ * [`can_commit_ledger`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5F commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const LEDGER_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.ledger";                         // ==| || [C.3] SEAL_ID   ||
-/** Compile-time joint baton certifying Rung-5F `ledger` closure cleanly (`1`). */                                   // | || [C.3] DOC_SLD   ||
+/**
+ * Compile-time joint baton certifying Rung-5F `ledger` closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once Merkle chain verification, combinator role partition, and closing ports verify
+ * cleanly; checked at compile time by `study.rs`, `cipher.rs`, `cipher_seam.rs`, and `mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const LEDGER_SEALED: u32 = 1;                                                                                  // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1418,6 +2184,20 @@ pub const LEDGER_SEALED: u32 = 1;                                               
 // || | - - [ Group C.4.1.a: `can_commit_ledger` & `commit_ledger_baton` ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5F baton `0x20`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerFlightCard`] evaluated by [`ledger_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, `macro_cpi > 0`, `t4_verdict >= 0`, and `baton_bit == 0x20`; `false` on any
+ * chain drift or missing baton pin.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed on negative verdicts.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `true` for clear cards.
+ * - `[E-SEAL-0511..0516 | Tryte5 244/243 | -1/NULL]`: Returns `false` on fault cards.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_ledger(card: &LedgerFlightCard) -> bool {                                                    // | || [C.4] FN_CAN    ||
@@ -1430,8 +2210,23 @@ pub const fn can_commit_ledger(card: &LedgerFlightCard) -> bool {               
 /**
  * Atomically verifies [`can_commit_ledger`] before releasing `LEDGER_BATON_BIT` (`0x20`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(LEDGER_BATON_BIT)` (`0x20`) when [`can_commit_ledger`] holds.
+ *
  * # Errors
- * Returns `LedgerStatus::Rollback` or `LedgerStatus::Halt` when blocked.
+ * - `Err(LedgerStatus::Rollback)`: Returned when `t4_verdict == -1` (`E-SEAL-0511..0515`).
+ * - `Err(LedgerStatus::Halt)`: Returned on self-audit halt or broken card pins (`0516`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x20` when `can_commit_ledger(card)` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Commits `Ok(0x20)`.
+ * - `[E-SEAL-0511..0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0516 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_ledger_baton(card: &LedgerFlightCard) -> Result<u32, LedgerStatus> {                             // | || [C.4] FN_CMT    ||
     if !can_commit_ledger(card) {                                                                                    // | || [C.4] CMT_CHK   ||

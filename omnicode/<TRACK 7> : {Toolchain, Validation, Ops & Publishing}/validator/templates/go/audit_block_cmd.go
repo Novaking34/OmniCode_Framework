@@ -19,7 +19,10 @@
 // || | ---[ A.1.1: Static CLI Caliper Predicate ([MIN/REQ]) ]--------------------------------------------------------- | || [A.1.1] CAL_FN  ||
 // || | - - [ Group A.1.1.a: Exit Codes, Limit Corridor & T4 Pins ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 // VerifyCmdCalipers returns true iff all immutable Block 2 CLI bounds remain consistent.                            // | || [A.1] DOC_CAL   ||
-// Drift halts Block 4 preflight fail-closed under CmdErrTripwire [E-T7-0002].                                       // | || [A.1] DOC_CAL2  ||
+//   Parameters: none (inspects compile-time Block 2 O.3 CLI constants).                                             // | || [A.1] DOC_CAL2  ||
+//   Returns: true when Rev 5, POSIX exit codes, limit corridor & T4 pins all hold.                                  // | || [A.1] DOC_CAL3  ||
+//   Invariants: Pure non-mutating predicate executed first by PreflightCmd.                                         // | || [A.1] DOC_CAL4  ||
+//   DAR: [E-LANG-0304 | Tryte5 243/0xF3 Halt] trips fail-closed on any caliper drift.                               // | || [A.1] DOC_CAL5  ||
 func VerifyCmdCalipers() bool {                                                                                      // | || [A.1] FN_CAL    ||
     return CmdInterfaceRev == 5 &&                                                                                   // | || [A.1] REV_PIN   ||
         CmdExitProceed == 0 && CmdExitAwait == 0 && CmdExitRollback == 1 && CmdExitHalt == 2 &&                      // | || [A.1] EXIT_PIN  ||
@@ -35,7 +38,10 @@ func VerifyCmdCalipers() bool {                                                 
 // || | ---[ A.2.1: Non-Destructive CLI Preflight Probe ([MIN/REQ]) ]-------------------------------------------------- | || [A.2.1] PROBE   ||
 // || | - - [ Group A.2.1.a: Nominal, Dry-Run & Fault Inversion Checks ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 // PreflightCmd runs non-destructive nominal and adversarial CLI flag checks in memory.                              // | || [A.2] DOC_SA    ||
-// Returns nil on pass or a diagnostic error mapping to CmdErrTripwire [E-T7-0002].                                  // | || [A.2] DOC_SA2   ||
+//   Parameters: none (probes in-memory nominal, dry-run, bad-flag & over-limit slices).                             // | || [A.2] DOC_SA2   ||
+//   Returns: nil on pass, or diagnostic error mapping to CmdErrTripwire.                                            // | || [A.2] DOC_SA3   ||
+//   Invariants: Read-only, io.Discard-isolated, 100% -race-safe preflight probe.                                    // | || [A.2] DOC_SA4   ||
+//   DAR: [E-LANG-0304 | Tryte5 243/0xF3 Halt] on caliper or fault-inversion drift.                                  // | || [A.2] DOC_SA5   ||
 func PreflightCmd() error {                                                                                          // | || [A.2] SELF      ||
     if !VerifyCmdCalipers() {                                                                                        // | || [A.2] CAL_CHK   ||
         return errors.New("cli preflight failed: static exit or limit calipers drifted")                             // | || [A.2] CAL_ERR   ||
@@ -60,7 +66,10 @@ func PreflightCmd() error {                                                     
 // || | ---[ A.3.1: Live CLI Signal Triad Gate & DAR Coordinates ([STD]) ]--------------------------------------------- | || [A.3.1] TRIAD_FN||
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 // CmdTriadGate runs the live CLI Signal Triad returning Proceed, Await, Rollback, or Halt.                          // | || [A.3] DOC_TG    ||
-// Fails closed to CmdHalt [E-T7-0002] on preflight failure or CmdRollback [E-T7-0001].                              // | || [A.3] DOC_TG2   ||
+//   Parameters: cfg - parsed CmdFlags record to gate ahead of Block 5 dispatch.                                     // | || [A.3] DOC_TG2   ||
+//   Returns: CmdProceed (+1), CmdAwait (0), CmdRollback (-1), or CmdHalt (-2).                                      // | || [A.3] DOC_TG3   ||
+//   Invariants: Runs PreflightCmd first and fails closed on any broken invariant.                                   // | || [A.3] DOC_TG4   ||
+//   DAR: [E-LANG-0304 | Halt] on preflight fail; [E-LANG-0302 | Rollback] on bad limit.                             // | || [A.3] DOC_TG5   ||
 func CmdTriadGate(cfg CmdFlags) CmdStatus {                                                                          // | || [A.3] TRIAD_FN  ||
     if PreflightCmd() != nil {                                                                                       // | || [A.3] GATE_WIRE ||
         return CmdHalt                                                                                               // | || [A.3] HALT_RET  ||
@@ -93,8 +102,10 @@ func CmdTriadGate(cfg CmdFlags) CmdStatus {                                     
 // || | ---[ A.5.1: Executable 16B CLI Proof Sheet & Earned Baton Synthesizer ([STD]) ]-------------------------------- | || [A.5.1] PROOF   ||
 // || | - - [ Group A.5.1.a: 1x CLI Criterion Synthesis & Earned Baton Release ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
 // BuildCmdProofSheet synthesizes a 16-byte CmdProofSheet once (1x) across Sec 1..Sec 4.                             // | || [A.5] DOC_PS1   ||
-// Releases a non-zero EarnedBaton strictly when Validity > 0 and T4Verdict >= CmdAwait (0),                         // | || [A.5] DOC_PS2   ||
-// mapping faults to CmdErrFault [E-T7-0001] or CmdErrTripwire [E-T7-0002].                                          // | || [A.5] DOC_PS3   ||
+//   Parameters: cfg - normalized CmdFlags record evaluated through CmdTriadGate.                                    // | || [A.5] DOC_PS2   ||
+//   Returns: 16B CmdProofSheet with non-zero EarnedBaton iff Validity > 0 && T4 >= 0.                               // | || [A.5] DOC_PS3   ||
+//   Invariants: Single-pass O(1) Proof Sheet consumed once by Block 5 C.1/C.4.                                      // | || [A.5] DOC_PS4   ||
+//   DAR: Maps faults to [E-LANG-0302 | Rollback] or [E-LANG-0304 | Halt] cleanly.                                   // | || [A.5] DOC_PS5   ||
 func BuildCmdProofSheet(cfg CmdFlags) CmdProofSheet {                                                                // | || [A.5] FN_PS     ||
     s1 := int8(CmdRollback)                                                                                          // | || [A.5] PS_S1A    ||
     if VerifyCmdCalipers() {                                                                                         // | || [A.5] PS_S1B    ||

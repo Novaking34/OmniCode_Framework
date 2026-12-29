@@ -39,7 +39,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-12-19
-@doc-updated:       2026-12-26
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -256,10 +256,10 @@ A Proof Sheet is an **executable interlocking switch**, not decorative prose:
   `earned_baton` strictly when `validity > 0 && t4_verdict >= 0:AWAIT`, withholding `0` on
   `-1:ROLLBACK` or `-2:HALT`.
 * **Single-Pass Closing & Fail-Fast Interlocks:** Block 5 `C.1 [PLAY]` and `C.4 [COMMIT]` consume
-  that single `A.5` Proof Sheet (`1x`). Across Track 7 rungs (`Rung 0` `build.rs` `0x0001` ->
-  `Rung 1` `error/` `0x0002` -> `Rung 2` `common/` `0x0004` -> `Rung 3` `core.rs` `0x0008` ->
-  `Rung 4` `rules/` `0x0010` -> `Rung 5` `scripture/` `0x0020`, cumulative `0x003F`, paired with
-  Stage-1 Clean Water Filter `0x003E`), upper rungs check child `earned_baton != 0` in `O(1)` first.
+  that single `A.5` Proof Sheet (`1x`). Across Track 7 rungs (`Rung 0` `build.rs` `0x0001` ..
+  `Rung 8` `auditors/` + Wings `7A..7C` `0x07FF`, paired with 4-Stage Clean Water Filter `0x07FE`),
+  upper rungs check child `earned_baton != 0` in `O(1)` first while `fmt::profiles` memoizes all
+  `24` profiles (`108` templates) in-process via `OnceLock` and `(len, mtime)` disk stamps.
 <!-- ------------------------------------------------------------------ end::theorem-mechanics[] -->
 <!-- ---[ T.3: FIELD LAWS & SEAMS ]---------------------------------------- tag::theorem-seams[] -->
 
@@ -290,10 +290,14 @@ Inside Track 7 `infra/omni` (`baton.go` + `runner.go`), split verification into 
 ladders rather than one coarse baton:
 
 1. **Ladder A (Rust `validator/omnicheck`):** `rust_lib` -> `rust_bins` -> `rust_unit` ->
-   `rust_functional` -> `rust_integrated` -> `rust_doc` -> `rust_sys_fast` -> `rust_sys_auditors`.
+   `rust_functional` -> `rust_integrated` -> `rust_doc` -> `rust_sys_fast` -> `rust_sys_auditors`,
+   backed by **9 downward-DAG per-domain slice batons** (`t7:slice:<rung>:<slice>` over `error`,
+   `common_core`/`common`+`core`, `rules`, `scripture`, `fmt`, `framework`/`auditors`, `languages`,
+   `track`, `cli_lib`/`cli`+`runner`) so upper-rung edits (`src/cli/`) never rerun lower-rung tests.
 2. **Ladder B (Go `infra/omni`):** `go_vet` -> `go_race` (editing Rust never invalidates Go).
-3. **Stratified Lint (`lint t7`):** `rust_clippy`, shared `go_vet` (`0ms` reuse in `gate t7`),
-   and `self_audit`.
+3. **Stratified Lint & Content-SHA256 Tool Stamps (`lint t7` / `fmt` / `seal`):** `rust_clippy`,
+   shared `go_vet` (`0ms` reuse in `gate t7`), and `self_audit`; tool binaries hash by content
+   SHA-256 (`RawFileDigest`) so `cargo build --release` timestamp touches never wipe warm batons.
 4. **Immediate Per-Rung Persistence & Multi-Seat Interlocking:** Save each rung's SHA-256 baton
    immediately on pass. Under Operator-cleared `cpi-si family --brief` multi-seat delegation,
    assign strictly disjoint owned paths with Coordinator-only ALGO-02 ledger sealing, and run

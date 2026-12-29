@@ -69,9 +69,9 @@ const TemplateProvExplicit uint8 = 2                                            
 const TemplateProvOverride uint8 = 3                                                                               // ==| || [PROV] OVERRIDE ||
 // TemplateErrOk marks a clean zero-error Track 7 diagnostic code (0).                                               // | || [O.3] DOC_E0    ||
 const TemplateErrOk uint16 = 0                                                                                       // | || [ERR] OK=0      ||
-// TemplateErrFault marks a recoverable validation or bounds fault [E-T7-0001] (1).                                  // | || [O.3] DOC_E1    ||
+// TemplateErrFault marks a recoverable validation or bounds fault [E-LANG-0302] (1).                                // | || [O.3] DOC_E1    ||
 const TemplateErrFault uint16 = 1                                                                                    // | || [ERR] FAULT=1   ||
-// TemplateErrTripwire marks a fail-closed preflight tripwire halt [E-T7-0002] (2).                                  // | || [O.3] DOC_E2    ||
+// TemplateErrTripwire marks a fail-closed preflight tripwire halt [E-LANG-0304] (2).                                // | || [O.3] DOC_E2    ||
 const TemplateErrTripwire uint16 = 2                                                                               // ==| || [ERR] TRIP=2    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Domain Ontology, Quad-State T4 Type & Flight Card Struct | Z=0 ONTOLOGY ]------------------------------+ || [O.4] ONTOLOGY  ||
@@ -126,7 +126,7 @@ type TemplateProofSheet struct {                                                
     EarnedBaton uint32                                                                                               // | || [POD] PS_BATON  ||
     // CriteriaMask holds the 4-bit section pass bitmask (0x000F clean; bytes 4..5).                                 // | || [O.4] PS_F2     ||
     CriteriaMask uint16                                                                                              // | || [POD] PS_MASK   ||
-    // EscalationCode maps faults to TemplateErrOk/Fault/Tripwire [E-T7-0001..0002] (6..7).                          // | || [O.4] PS_F3     ||
+    // EscalationCode maps faults to TemplateErrOk/Fault/Tripwire [E-LANG-0302..0304] (6..7).                        // | || [O.4] PS_F3     ||
     EscalationCode uint16                                                                                            // | || [POD] PS_ESC    ||
     // Sec1Verify records Section 1 Always-Pass caliper verdict (+1/-1/-2; byte 8).                                  // | || [O.4] PS_F4     ||
     Sec1Verify int8                                                                                                  // | || [POD] PS_SEC1   ||
@@ -146,6 +146,10 @@ type TemplateProofSheet struct {                                                
     Reserved uint8                                                                                                   // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // DefaultTemplateCfg returns a nominal TemplateCfg seeded with O.3 defaults.                                        // | || [O.4] DOC_DF    ||
+//   Parameters: none (reads immutable Block 2 O.3 constants).                                                       // | || [O.4] DOC_DF2   ||
+//   Returns: TemplateCfg with VersionTag=TemplateInterfaceRev and Flags=TemplateBufferCap.                          // | || [O.4] DOC_DF3   ||
+//   Invariants: Pure zero-allocation value constructor; never panics.                                               // | || [O.4] DOC_DF4   ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] if mutated outside MIN..MAX corridor.                             // | || [O.4] DOC_DF5   ||
 func DefaultTemplateCfg() TemplateCfg {                                                                              // | || [O.4] FN_DF     ||
     return TemplateCfg{VersionTag: TemplateInterfaceRev, Flags: TemplateBufferCap}                                   // | || [O.4] DF_RET    ||
 }                                                                                                                    // | || [O.4] DF_END    ||

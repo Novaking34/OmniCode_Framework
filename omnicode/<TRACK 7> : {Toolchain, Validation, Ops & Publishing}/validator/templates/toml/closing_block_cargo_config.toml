@@ -54,8 +54,8 @@ progress = { when = "auto", width = 80 }                                        
 # ||   : For Senior Engineers & CPI-SI Agents: Closes `cargo_closing.config` cleanly (`[term]` active, zero warnings).  : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Colon-free target, offline firewall, aliases & ASCII `[term]` active.       : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Shared Cargo routing rests armed until crate build or check invokes it.     : || [C.5] WIT_0     ||
-# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags colon drift, host path leak, or alias skew pre-halt.     : || [C.5] WIT_N1    ||
-# ||   : - witness_halt     (NULL:HALT)   : Unknown custom table, CRLF, or broken ALGO-02 seal locks Cargo config.      : || [C.5] WIT_NULL  ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags `[E-LANG-0401..0403]` colon/policy/class drift pre-halt. : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : `[E-LANG-0404]` self-audit halt, custom table, CRLF, or broken seal locks.  : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
 # ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||

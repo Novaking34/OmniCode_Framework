@@ -32,8 +32,8 @@ go 1.26                                                                         
 // || | DOC: HOW  - Pure comment firewall enforced statically by `audit_go_mod_content_scoped` (`go_max_external=0`).   | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Zero-External-Dep Policy Summary ([MIN/REQ]) ]----------------------------------------------------- | || [O.3.1] ZERO_DEP||
 // || | - - [ Group O.3.1.a: Stdlib-Only Supply-Chain Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-// || | policy.external_deps : 0 (stdlib-only; `go.sum` MUST NOT be generated or committed)                             | || [O.3] NO_DEPS   ||
-// || | policy.directives    : `module` + `go 1.26` ONLY (zero `require`, zero `replace`, zero `exclude`)               | || [O.3] NO_REQ    ||
+// || | policy.external_deps : 0 (stdlib-only; `go.sum` MUST NOT be generated; [E-LANG-0301 | Tryte5 244/0xF4])         | || [O.3] NO_DEPS   ||
+// || | policy.directives    : `module` + `go 1.26` ONLY (zero `require`/`replace`; [E-LANG-0302 | Tryte5 244/0xF4])    | || [O.3] NO_REQ    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Offline Static Build & Hygiene Posture | Z=0 POSTURE ]-------------------------------------------------+ || [O.4] POSTURE   ||
 // || | DOC: WHAT - Locks `CGO_ENABLED=0`, `GOPROXY=off`, 7-bit ASCII, Unix LF, and 4-space (`0` hard-tab) framing.     | || [O.4] DOC_WHAT  ||

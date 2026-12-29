@@ -27,8 +27,8 @@
 // || | DOC: HOW  - Checked by `omnicheck` unit tests (`go_src.rs`) without mutating workspace files.                   | || [A.2] DOC_HOW   ||
 // || | ---[ A.2.1: Negative Fault Vectors ([MIN/REQ]) ]--------------------------------------------------------------- | || [A.2.1] FAULTS  ||
 // || | - - [ Group A.2.1.a: Never Fail Rejection Boundaries ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
-// || | reject.require   : Any `require` / `replace` line triggers `go.mod violates zero-external-dep law`              | || [A.2] REJ_REQ   ||
-// || | reject.version   : Any `go 1.25` or missing `module` / `go` directive fails closed before build                 | || [A.2] REJ_VER   ||
+// || | reject.require   : Any `require`/`replace` line triggers [E-LANG-0301 | Tryte5 244/0xF4 Rollback]               | || [A.2] REJ_REQ   ||
+// || | reject.version   : Any `go 1.25`, hard tab, or missing directive triggers [E-LANG-0302 | Tryte5 244/0xF4]       | || [A.2] REJ_VER   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Assertions, Signal Triad & DAR Map | AUDIT --> CLOSING ]----------------------+ || [A.3] TRIAD     ||
 // || | DOC: WHAT - Pins Catch/Throw/Tripwire semantics, 4-Signal Quad & O(1) `DAR_MAP` fault pointers for `go.mod`.    | || [A.3] DOC_WHAT  ||
@@ -40,7 +40,7 @@
 // || | Throw (-1)       : Rollback on stale `go` version, missing `module`, or hard-tab framing drift                  | || [A.3] THROW     ||
 // || | Tripwire (NULL)  : Halt fail-closed if `require`, `replace`, or `import "C"` enters module scope                | || [A.3] TRIPWIRE  ||
 // || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Manifest Signal Semantics                           | || [A.3] SIG_QUAD  ||
-// || | DAR_MAP  : A.1=O.1_O.2_pins@R20 | A.2=O.3_zero_dep@R10 | A.3=go_list_triad@R15 | A.4=go_vet_build@R5            | || [A.3] DAR_MAP   ||
+// || | DAR_MAP  : A.1=O.1_O.2[E-LANG-0302]@R20 | A.2=O.3[E-LANG-0301]@R10 | A.3=triad[0303]@R15 | A.4=vet[0304]@R5     | || [A.3] DAR_MAP   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Reproducible Offline Build & Race Bench | Z=0 EMERGENCE ]-------------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Specifies exact non-destructive Go commands verifying full module closure offline.                  | || [A.4] DOC_WHAT  ||

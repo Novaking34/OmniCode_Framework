@@ -16,7 +16,12 @@
 // || | DOC: HOW  - Leaf headers lock #ifndef/#define here; split-guard sub-orchestrators use opening_block_sub_orch.h. | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Hoverable File Brief & Canonical Once-Guard ([MIN/REQ]) ]------------------------------------------ | || [O.1.1] GUARD   ||
 // || | - - [ Group O.1.1.a: File Docstring & Include Guard Latch ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
-/** @file @brief Track N C99..C23 and C++11..C++23 axiom, config, and fallback intake manifold. */                   // | || [O.1] FILE_DOC  ||
+/**
+ * @file
+ * @brief Track N C99..C23 and C++11..C++23 axiom, config, and fallback intake manifold.
+ * @note Invariant: Freestanding, zero-heap, ASM-safe polyglot header under Option A 143+1 framing.
+ * @note DAR: `[E-LANG-0101 | Tryte5 244/0xF4 Rollback]` if once-guard or extern-C envelope drifts.
+ */                                                                                                                  // | || [O.1] FILE_DOC  ||
 #ifndef OMNICODE_TRACKN_MODULE_TEMPLATE_H                                                                            // | || [O.1] GUARD_IF  ||
 #define OMNICODE_TRACKN_MODULE_TEMPLATE_H                                                                          // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -44,43 +49,107 @@ extern "C" {                                                                    
 // || | DOC: HOW  - O.3.1 pins ASM-safe axioms + Rank-0 error band; O.3.2 mirrors host probes + hoverable enum pins.    | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ASM-Safe Immutable ABI, Bit-Trit Ladder, Walls & Rank-0 Error Band ([MIN/REQ]) ]------------------- | || [O.3.1] AXIOMS  ||
 // || | - - [ Group O.3.1.a: Immutable ABI Revision, Width Ladder & Corridor Walls ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** @brief Immutable module interface ABI revision pin (Rev 5). */                                                   // | || [O.3.1] DOC_REV ||
+/**
+ * @brief Immutable module interface ABI revision pin (`Rev 5`).
+ * @note Value: Fixed at `5`; validated at compile time in Block 4 `A.1`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on ABI revision drift.
+ */                                                                                                                  // | || [O.3.1] DOC_REV ||
 #define OMNI_TEMPLATE_INTERFACE_REV OMNI_U_CONST(5)                                                                // ==| || [PIN] REV=5     ||
-/** @brief Immutable survival word minimum bits (16-bit rung). */                                                    // | || [O.3.1] DOC_WMN ||
+/**
+ * @brief Immutable survival word minimum bits (`16`-bit rung).
+ * @note Invariant: Must equal `2 * OMNI_TEMPLATE_TRIT_MIN_LANES`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on bit/trit ladder skew.
+ */                                                                                                                  // | || [O.3.1] DOC_WMN ||
 #define OMNI_TEMPLATE_WORD_MIN_BITS OMNI_U_CONST(16)                                                                 // | || [PIN] W_MIN=16  ||
-/** @brief Immutable ceiling word width bits (64-bit rung). */                                                       // | || [O.3.1] DOC_WMX ||
+/**
+ * @brief Immutable ceiling word width bits (`64`-bit rung).
+ * @note Invariant: Must equal `2 * OMNI_TEMPLATE_TRIT_MAX_LANES`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on bit/trit ladder skew.
+ */                                                                                                                  // | || [O.3.1] DOC_WMX ||
 #define OMNI_TEMPLATE_WORD_MAX_BITS OMNI_U_CONST(64)                                                                 // | || [PIN] W_MAX=64  ||
-/** @brief Immutable survival dual-rail trit minimum lanes (8-trit rung). */                                         // | || [O.3.1] DOC_TMN ||
+/**
+ * @brief Immutable survival dual-rail trit minimum lanes (`8`-trit rung).
+ * @note Invariant: Paired 1:2 with `OMNI_TEMPLATE_WORD_MIN_BITS`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on trit-floor skew.
+ */                                                                                                                  // | || [O.3.1] DOC_TMN ||
 #define OMNI_TEMPLATE_TRIT_MIN_LANES OMNI_U_CONST(8)                                                                 // | || [PIN] T_MIN=8   ||
-/** @brief Immutable ceiling dual-rail trit lanes (32-trit rung). */                                                 // | || [O.3.1] DOC_TMX ||
+/**
+ * @brief Immutable ceiling dual-rail trit lanes (`32`-trit rung).
+ * @note Invariant: Paired 1:2 with `OMNI_TEMPLATE_WORD_MAX_BITS`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on trit-ceiling skew.
+ */                                                                                                                  // | || [O.3.1] DOC_TMX ||
 #define OMNI_TEMPLATE_TRIT_MAX_LANES OMNI_U_CONST(32)                                                                // | || [PIN] T_MAX=32  ||
-/** @brief Unoverrideable physical floor wall bounding O.4 MIN_CAP overrides (8). */                                 // | || [O.3.1] DOC_AMN ||
+/**
+ * @brief Unoverrideable physical floor wall bounding fallback `MIN_CAP` overrides (`8`).
+ * @note Invariant: Checked statically by fallback `#error` corridor clamps.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` if build override breaches floor.
+ */                                                                                                                  // | || [O.3.1] DOC_AMN ||
 #define OMNI_TEMPLATE_ABS_MIN_CAP OMNI_U_CONST(8)                                                                    // | || [PIN] ABS_MIN=8 ||
-/** @brief Unoverrideable zero-heap stack ceiling wall bounding O.4 MAX_CAP overrides (1024). */                     // | || [O.3.1] DOC_AMX ||
+/**
+ * @brief Unoverrideable zero-heap stack ceiling wall bounding fallback `MAX_CAP` (`1024`).
+ * @note Invariant: Protects stack frames under `ALLOC_ZERO_HEAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if capacity exceeds stack cap.
+ */                                                                                                                  // | || [O.3.1] DOC_AMX ||
 #define OMNI_TEMPLATE_ABS_MAX_CAP OMNI_U_CONST(1024)                                                                 // | || [PIN] ABS_MAX   ||
 // || | - - [ Group O.3.1.b: Rank-0 Module Error Code Band (16-Bit Atomic Pins) ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
-/** @brief Rank-0 clear error code (0x0000: zero error condition). */                                                // | || [O.3.1] DOC_E0  ||
+/**
+ * @brief Rank-0 clear error code (`0x0000`: zero error condition).
+ * @note Value: `0x0000` certifies nominal `+1:PROCEED` or resting `0:AWAIT` posture.
+ * @note DAR: Clear baseline paired with `[E-LANG-0101..0104]`.
+ */                                                                                                                  // | || [O.3.1] DOC_E0  ||
 #define OMNI_TEMPLATE_ERR_OK OMNI_U_CONST(0x0000)                                                                    // | || [ERR] OK=0x0000 ||
-/** @brief Rank-0 error code: null pointer or missing caller sink (0x0F01). */                                       // | || [O.3.1] DOC_E1  ||
+/**
+ * @brief Rank-0 error code: null pointer or missing caller sink (`0x0F01`).
+ * @note Invariant: Returned whenever an output sink is `OMNI_NULL`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on null pointer violation.
+ */                                                                                                                  // | || [O.3.1] DOC_E1  ||
 #define OMNI_TEMPLATE_ERR_NULL_PTR OMNI_U_CONST(0x0F01)                                                              // | || [ERR] NULL_PTR  ||
-/** @brief Rank-0 error code: caller ABI revision pin mismatch (0x0F02). */                                          // | || [O.3.1] DOC_E2  ||
+/**
+ * @brief Rank-0 error code: caller ABI revision pin mismatch (`0x0F02`).
+ * @note Invariant: Emitted by Block 3 `B.1` when `version_tag != OMNI_TEMPLATE_INTERFACE_REV`.
+ * @note DAR: `[E-LANG-0101 | Tryte5 244/0xF4 Rollback]` on stale ABI revision.
+ */                                                                                                                  // | || [O.3.1] DOC_E2  ||
 #define OMNI_TEMPLATE_ERR_REV_MISMATCH OMNI_U_CONST(0x0F02)                                                          // | || [ERR] REV_BAD   ||
-/** @brief Rank-0 error code: requested capacity breached MIN..MAX corridor (0x0F03). */                             // | || [O.3.1] DOC_E3  ||
+/**
+ * @brief Rank-0 error code: requested capacity breached `MIN..MAX` corridor (`0x0F03`).
+ * @note Invariant: Emitted when `flags < MIN_CAP` or `flags > MAX_CAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on corridor breach.
+ */                                                                                                                  // | || [O.3.1] DOC_E3  ||
 #define OMNI_TEMPLATE_ERR_CORRIDOR OMNI_U_CONST(0x0F03)                                                              // | || [ERR] CORRIDOR  ||
-/** @brief Rank-0 error code: Block 4 self-audit or triad tripwire halted (0x0F04). */                               // | || [O.3.1] DOC_E4  ||
+/**
+ * @brief Rank-0 error code: Block 4 self-audit or triad tripwire halted (`0x0F04`).
+ * @note Invariant: Locks Block 5 commit gate closed until Operator repair.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on preflight tripwire.
+ */                                                                                                                  // | || [O.3.1] DOC_E4  ||
 #define OMNI_TEMPLATE_ERR_TRIPWIRE OMNI_U_CONST(0x0F04)                                                              // | || [ERR] TRIPWIRE  ||
 // || | ---[ O.3.2: Static Host Width/Trit Probes & Hoverable Axiom Enum Mirrors ([STD]) ]----------------------------- | || [O.3.2] HOST    ||
 // || | - - [ Group O.3.2.a: Host Width Probes, OMNI_ENUM_U32 Guard & Axiom Enum ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.2.a   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 #ifndef OMNI_ENUM_U32                                                                                                // | || [O.3.2] IF_EU32 ||
-/** @brief Portable C99..C23 / C++11..23 enum underlying-type specifier fallback. */                                 // | || [O.3.2] DOC_EU  ||
+/**
+ * @brief Portable C99..C23 / C++11..23 enum underlying-type specifier fallback.
+ * @note Invariant: Expands empty on C99..C17 when Floor 0 prelude did not override it.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` on dialect compatibility drift.
+ */                                                                                                                  // | || [O.3.2] DOC_EU  ||
 #define OMNI_ENUM_U32                                                                                                // | || [O.3.2] DEF_EU  ||
 #endif /* OMNI_ENUM_U32 */                                                                                           // | || [O.3.2] END_EU  ||
-/** @brief Static host binary word width resolved cleanly from Floor 0 prelude. */                                   // | || [O.3.2] DOC_HBT ||
+/**
+ * @brief Static host binary word width resolved cleanly from Floor 0 prelude.
+ * @note Invariant: Bounded inside `[OMNI_TEMPLATE_WORD_MIN_BITS..OMNI_TEMPLATE_WORD_MAX_BITS]`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on unsupported host word width.
+ */                                                                                                                  // | || [O.3.2] DOC_HBT ||
 #define OMNI_TEMPLATE_HOST_BITS OMNI_HOST_WORD_BITS                                                                  // | || [HOST] BITS     ||
-/** @brief Static host dual-rail trit lane count (host word bits / 2). */                                            // | || [O.3.2] DOC_HTR ||
+/**
+ * @brief Static host dual-rail trit lane count (`host word bits / 2`).
+ * @note Invariant: Mirrors `OMNI_HOST_TRIT_LANES` from Floor 0 prelude.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on host trit-lane mismatch.
+ */                                                                                                                  // | || [O.3.2] DOC_HTR ||
 #define OMNI_TEMPLATE_HOST_TRITS OMNI_HOST_TRIT_LANES                                                                // | || [HOST] TRITS    ||
-/** @brief Typed compile-time mirror of O.3.1 axioms for first-class IDE/clangd hover tooltips. */                   // | || [O.3.2] DOC_AXE ||
+/**
+ * @brief Typed compile-time mirror of `O.3.1` axioms for first-class IDE/clangd hover tooltips.
+ * @note Invariant: Enumerators equal `OMNI_TEMPLATE_INTERFACE_REV`, `ABS_MIN_CAP`, `ABS_MAX_CAP`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` if typed mirror drifts from macro pins.
+ */                                                                                                                  // | || [O.3.2] DOC_AXE ||
 enum omnicode_template_axiom_pins OMNI_ENUM_U32 {                                                                    // | || [O.3.2] AX_ENUM ||
   OMNI_TMPL_AXIOM_REV = 5,       /**< Immutable Rev 5 ABI pin (OMNI_TEMPLATE_INTERFACE_REV). */                      // | || [O.3.2] AX_REV  ||
   OMNI_TMPL_AXIOM_ABS_MIN = 8,   /**< Absolute physical floor (OMNI_TEMPLATE_ABS_MIN_CAP). */                        // | || [O.3.2] AX_MIN  ||
@@ -97,44 +166,84 @@ enum omnicode_template_axiom_pins OMNI_ENUM_U32 {                               
 #if defined(__has_include)                                                                                           // | || [O.4.1] HAS_INC ||
 #if __has_include("omni_template_config.gen.h")                                                                      // | || [O.4.1] PROBE_H ||
 #include "omni_template_config.gen.h"                                                                                // | || [O.4.1] LOAD_H  ||
-/** @brief Latch set to 1 when generated external config header was loaded at compile time. */                       // | || [O.4.1] DOC_GN1 ||
+/**
+ * @brief Latch set to `1` when generated external config header was loaded at compile time.
+ * @note Invariant: Feeds `OMNI_TEMPLATE_CFG_INJECTED` provenance tracking cleanly.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` distinguishes injected vs fallback build.
+ */                                                                                                                  // | || [O.4.1] DOC_GN1 ||
 #define OMNI_TEMPLATE_HAS_GEN_CONFIG 1                                                                               // | || [O.4.1] GEN_ON  ||
 #endif                                                                                                               // | || [O.4.1] END_PRB ||
 #endif                                                                                                               // | || [O.4.1] END_HAS ||
 #ifndef OMNI_TEMPLATE_HAS_GEN_CONFIG                                                                                 // | || [O.4.1] CHK_GEN ||
-/** @brief Latch set to 0 when no generated external config header was present at compile time. */                   // | || [O.4.1] DOC_GN0 ||
+/**
+ * @brief Latch set to `0` when no generated external config header was present at compile time.
+ * @note Invariant: Routes module calmly onto quarantined `O.4.2` fallback rungs.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` marks fallback provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_GN0 ||
 #define OMNI_TEMPLATE_HAS_GEN_CONFIG 0                                                                               // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
 #if (OMNI_TEMPLATE_HAS_GEN_CONFIG > 0) || defined(OMNI_TEMPLATE_IDEAL_CAP)                                           // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated config header or -D flag supplied values. */                    // | || [O.4.1] DOC_IN1 ||
+/**
+ * @brief Compile-time provenance: `1` when generated config header or `-D` flag supplied values.
+ * @note Invariant: Selects `OMNI_TMPL_SRC_CONFIG` / `CONFIG_DATA` provenance in Block 3.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if injected values breach `O.4.2` clamps.
+ */                                                                                                                  // | || [O.4.1] DOC_IN1 ||
 #define OMNI_TEMPLATE_CFG_INJECTED 1                                                                                 // | || [O.4.1] INJ_ON  ||
 #elif defined(OMNI_TEMPLATE_BUFFER_CAP) || defined(OMNI_TEMPLATE_MAX_CAP)                                            // | || [O.4.1] CHK_IN2 ||
-/** @brief Compile-time provenance: 1 when -D buffer or max cap override supplied build values. */                   // | || [O.4.1] DOC_IN2 ||
+/**
+ * @brief Compile-time provenance: `1` when `-D` buffer or max cap override supplied build values.
+ * @note Invariant: Selects `OMNI_TMPL_SRC_CONFIG` provenance in Block 3 `B.2`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if overrides breach `O.4.2` clamps.
+ */                                                                                                                  // | || [O.4.1] DOC_IN2 ||
 #define OMNI_TEMPLATE_CFG_INJECTED 1                                                                                 // | || [O.4.1] INJ_ON2 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
-/** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 survival fallback rungs apply. */                      // | || [O.4.1] DOC_IN0 ||
+/**
+ * @brief Compile-time provenance: `0` when pure Block 2 `O.4.2` survival fallback rungs apply.
+ * @note Invariant: Routes default config resolution calmly to `OMNI_TMPL_SRC_FALLBACK`.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` signals standing survival fallback.
+ */                                                                                                                  // | || [O.4.1] DOC_IN0 ||
 #define OMNI_TEMPLATE_CFG_INJECTED 0                                                                                 // | || [O.4.1] INJ_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
 // || | ---[ O.4.2: Quarantined Hardcoded Fallback Rungs (MIN / IDEAL / MAX) & O.3 Axiom Clamp ([MIN/REQ]) ]----------- | || [O.4.2] RUNGS   ||
 // || | - - [ Group O.4.2.a: Elastic Fallback Defaults & Preprocessor Corridor Clamps ] - - - - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
 #ifndef OMNI_TEMPLATE_FALLBACK_MIN_CAP                                                                               // | || [O.4.2] IF_MIN  ||
-/** @brief Quarantined survival floor capacity fallback (default 16; bounded by O.3 ABS_MIN_CAP). */                 // | || [O.4.2] DOC_MIN ||
+/**
+ * @brief Quarantined survival floor capacity fallback (default `16`; bounded by `ABS_MIN_CAP`).
+ * @note Invariant: `ABS_MIN_CAP <= FALLBACK_MIN_CAP <= IDEAL_CAP`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on preprocessor corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_MIN ||
 #define OMNI_TEMPLATE_FALLBACK_MIN_CAP OMNI_U_CONST(16)                                                              // | || [PIN] MIN_CAP   ||
 #endif /* OMNI_TEMPLATE_FALLBACK_MIN_CAP */                                                                          // | || [O.4.2] END_MIN ||
 #ifndef OMNI_TEMPLATE_IDEAL_CAP                                                                                      // | || [O.4.2] IF_IDL  ||
-/** @brief Quarantined ideal target capacity fallback (default 64; overridable by config/build). */                  // | || [O.4.2] DOC_IDL ||
+/**
+ * @brief Quarantined ideal target capacity fallback (default `64`; overridable by config/build).
+ * @note Invariant: `FALLBACK_MIN_CAP <= IDEAL_CAP <= MAX_CAP`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on preprocessor corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_IDL ||
 #define OMNI_TEMPLATE_IDEAL_CAP OMNI_U_CONST(64)                                                                     // | || [DFLT] IDEAL=64 ||
 #endif /* OMNI_TEMPLATE_IDEAL_CAP */                                                                                 // | || [O.4.2] END_IDL ||
 #ifndef OMNI_TEMPLATE_MAX_CAP                                                                                        // | || [O.4.2] IF_MAX  ||
-/** @brief Quarantined upper capacity ceiling fallback (default 256; clamped by O.3 ABS_MAX_CAP). */                 // | || [O.4.2] DOC_MAX ||
+/**
+ * @brief Quarantined upper capacity ceiling fallback (default `256`; clamped by `ABS_MAX_CAP`).
+ * @note Invariant: `IDEAL_CAP <= MAX_CAP <= ABS_MAX_CAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on stack ceiling breach.
+ */                                                                                                                  // | || [O.4.2] DOC_MAX ||
 #define OMNI_TEMPLATE_MAX_CAP OMNI_U_CONST(256)                                                                      // | || [PIN] MAX_CAP   ||
 #endif /* OMNI_TEMPLATE_MAX_CAP */                                                                                   // | || [O.4.2] END_MAX ||
 #ifndef OMNI_TEMPLATE_BUFFER_CAP                                                                                     // | || [O.4.2] IF_BUF  ||
-/** @brief Quarantined stack buffer capacity fallback bound to IDEAL_CAP unless overridden. */                       // | || [O.4.2] DOC_BUF ||
+/**
+ * @brief Quarantined stack buffer capacity fallback bound to `IDEAL_CAP` unless overridden.
+ * @note Invariant: Bounded inside `[FALLBACK_MIN_CAP..MAX_CAP]`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on buffer corridor breach.
+ */                                                                                                                  // | || [O.4.2] DOC_BUF ||
 #define OMNI_TEMPLATE_BUFFER_CAP OMNI_TEMPLATE_IDEAL_CAP                                                             // | || [DFLT] BUF_CAP  ||
 #endif /* OMNI_TEMPLATE_BUFFER_CAP */                                                                                // | || [O.4.2] END_BUF ||
 #ifndef OMNI_TEMPLATE_ELASTIC_TIER                                                                                   // | || [O.4.2] IF_TIER ||
-/** @brief Elastic scaling tier latch (1 = nominal IDEAL tier, 0 = degraded MIN survival tier). */                   // | || [O.4.2] DOC_TR  ||
+/**
+ * @brief Elastic scaling tier latch (`1` = nominal `IDEAL` tier, `0` = degraded `MIN` tier).
+ * @note Invariant: Degraded tier holds calmly at `OMNI_TMPL_AWAIT` (`0`).
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` on degraded survival tier.
+ */                                                                                                                  // | || [O.4.2] DOC_TR  ||
 #define OMNI_TEMPLATE_ELASTIC_TIER 1                                                                                 // | || [DFLT] TIER=1   ||
 #endif /* OMNI_TEMPLATE_ELASTIC_TIER */                                                                              // | || [O.4.2] END_TR  ||
 #if (OMNI_TEMPLATE_FALLBACK_MIN_CAP < OMNI_TEMPLATE_ABS_MIN_CAP)                                                     // | || [O.4.2] CLM_AMN ||
@@ -158,21 +267,33 @@ enum omnicode_template_axiom_pins OMNI_ENUM_U32 {                               
 // || | ---[ O.4.3: 4-State Provenance, Double-Rail Enums, 8B Config & 20B Flight Card ([STD]) ]----------------------- | || [O.4.3] ONTOLOGY||
 // || | - - [ Group O.4.3.a: Uniform 2-Bit Provenance, Micro -SI & Macro CPI- Rail Enums ] - - - - - - - - - - - - - -  | || [GRP] O.4.3.a   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
-/** @brief Uniform 2-bit provenance tag (0=FALLBACK, 1=CONFIG, 2=DATA, 3=CONFIG_DATA). */                            // | || [O.4.3] DOC_SRC ||
+/**
+ * @brief Uniform 2-bit provenance tag (`0`=FALLBACK, `1`=CONFIG, `2`=DATA, `3`=CONFIG_DATA).
+ * @note Invariant: Stored in `omnicode_template_flight_card_t::provenance` (`0..3`).
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` tracks fallback provenance cleanly.
+ */                                                                                                                  // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_template_source {                                                                              // | || [O.4.3] SRC_ENM ||
   OMNI_TMPL_SRC_FALLBACK = 0,    /**< Pure Block 2 O.4.2 survival fallback rung (0:AWAIT). */                        // | || [O.4.3] SRC_FLB ||
   OMNI_TMPL_SRC_CONFIG = 1,      /**< Compile-time config injected via O.4.1 header or -D flag. */                   // | || [O.4.3] SRC_CFG ||
   OMNI_TMPL_SRC_DATA = 2,        /**< Live external .tablet/.toml data verified at runtime (+1). */                  // | || [O.4.3] SRC_DAT ||
   OMNI_TMPL_SRC_CONFIG_DATA = 3  /**< Compile-time config & live runtime data active (+1). */                        // | || [O.4.3] SRC_CD  ||
 } omnicode_template_source_t;                                                                                        // | || [O.4.3] SRC_END ||
-/** @brief Micro -SI quad-state T4 outcome across validation and triad gates (+1/0/-1/-2). */                        // | || [O.4.3] DOC_ST  ||
+/**
+ * @brief Micro `-SI` quad-state T4 outcome across validation and triad gates (`+1/0/-1/-2`).
+ * @note Invariant: Discriminants align 1:1 with Rust/Go `T4Verdict` (`+1/0/-1/-2`).
+ * @note DAR: `-1` -> `[E-LANG-0102 | Tryte5 244 Rollback]`, `-2` -> `[E-LANG-0104 | Halt]`.
+ */                                                                                                                  // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_template_status {                                                                              // | || [O.4.3] ST_ENUM ||
   OMNI_TMPL_PROCEED = 1,   /**< Nominal +1:PROCEED: explicit state and bounds verified cleanly. */                   // | || [+1] PROCEED    ||
   OMNI_TMPL_AWAIT = 0,     /**< Balanced 0:AWAIT: survival fallback or degraded MIN mode active. */                  // | || [0] AWAIT       ||
   OMNI_TMPL_ROLLBACK = -1, /**< Reject -1:ROLLBACK: stale revision or corridor breach detected. */                   // | || [-1] ROLLBACK   ||
   OMNI_TMPL_HALT = -2      /**< Fail-closed NULL:HALT (-2): hard tripwire safety gate fired. */                      // | || [NULL] HALT     ||
 } omnicode_template_status_t;                                                                                        // | || [O.4.3] ST_END  ||
-/** @brief Macro CPI- governance rail paired 1:1 with Micro -SI status inside Flight Cards. */                       // | || [O.4.3] DOC_CPI ||
+/**
+ * @brief Macro `CPI-` governance rail paired 1:1 with Micro `-SI` status inside Flight Cards.
+ * @note Invariant: Discriminants mirror `omnicode_template_status_t` (`+1/0/-1/-2`).
+ * @note DAR: Maps `-2` (`TRIP`) to `[E-LANG-0104 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_template_cpi_rail {                                                                            // | || [O.4.3] CPI_ENM ||
   OMNI_TMPL_CPI_CLEAR = 1, /**< +1:CLEAR: macro governance aligns with verified micro state. */                      // | || [+1] CLEAR      ||
   OMNI_TMPL_CPI_AWAIT = 0, /**< 0:AWAIT: resting at survival fallback or paused review gate. */                      // | || [0] AWAIT       ||
@@ -229,7 +350,11 @@ typedef struct omnicode_template_proof_sheet {                                  
   int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                             // | || [POD] PS_T4     ||
   uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                                // | || [POD] PS_PAD    ||
 } omnicode_template_proof_sheet_t;                                                                                 // ==| || [POD] END_PS    ||
-/** @brief Survival fallback POD initializer built strictly from O.3 rev and O.4 buffer cap. */                      // | || [O.4.3] DOC_INI ||
+/**
+ * @brief Survival fallback POD initializer built strictly from `O.3` rev and `O.4` buffer cap.
+ * @note Invariant: Zero-heap brace initializer valid in both C99..C23 and C++11..C++23.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if mutated out of corridor bounds.
+ */                                                                                                                  // | || [O.4.3] DOC_INI ||
 #define OMNI_TEMPLATE_DEFAULT_CFG { OMNI_TEMPLATE_INTERFACE_REV, OMNI_TEMPLATE_BUFFER_CAP }                          // | || [O.4.3] DFLT_CF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||

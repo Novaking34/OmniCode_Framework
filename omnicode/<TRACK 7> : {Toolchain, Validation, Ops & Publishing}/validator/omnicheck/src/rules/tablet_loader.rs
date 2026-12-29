@@ -127,7 +127,7 @@ use crate::common::vault::{                                                     
     LEGACY_VAULT_COLS, SOVEREIGN_VAULT_COLS, VAULT_SEALED, vault_pillar_idx_for_width,                               // | || [O.2] USE_VL1   ||
     vault_room_right_idx_for_width,                                                                                  // | || [O.2] USE_VL2   ||
 };                                                                                                                   // | || [O.2] USE_VLE   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Tablet Loader Revision, Baton Bit & Diagnostic Pins | Z=0 PINS ]-----------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x08` & `DIAG_RULE_TABLET_*` (`E-RULE-0401..0404`).                             | || [O.3] DOC_WHAT  ||
@@ -137,32 +137,37 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x08 & E-RULE-0401..0404 Presets ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Tablet rule loader revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and runtime in commit gates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: revision mismatch halts Rung 4D.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const TABLET_LOADER_REV: u32 = 5;                                                                              // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit for Rung-4D `rules::tablet_loader` (`0x08`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x08` (`u32`), bitwise-disjoint from sibling Rung-4 leaves (`0x01..0x20`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on preflight fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const TABLET_LOADER_BATON_BIT: u32 = 0x08;                                                                     // ==| || [PIN] BATON=08  ||
 /**
- * Diagnostic code `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]` for bad UTF-8.
+ * Re-exports the 4 canonical Rung-4D `rules::tablet_loader` diagnostic codes from `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_RULE_TABLET_INVALID_UTF8`: `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc]`
+ * - `DIAG_RULE_TABLET_BAD_PILLAR`: `[E-RULE-0402 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_RULE_TABLET_BAD_SCALAR`: `[E-RULE-0403 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`
+ * - `DIAG_RULE_TABLET_SELF_AUDIT`: `[E-RULE-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.3] DOC_D1    ||
-pub const DIAG_RULE_TABLET_INVALID_UTF8: OmniDiagCode =                                                              // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 401, Tryte5Trunk::TrapParityCrc);                  // | || [PIN] E_0401    ||
-/**
- * Diagnostic code `[E-RULE-0402 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]` for bad pillar row.
- */                                                                                                                  // | || [O.3] DOC_D2    ||
-pub const DIAG_RULE_TABLET_BAD_PILLAR: OmniDiagCode =                                                                // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 402, Tryte5Trunk::TrapBounds);                     // | || [PIN] E_0402    ||
-/**
- * Diagnostic code `[E-RULE-0403 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for bad scalar field.
- */                                                                                                                  // | || [O.3] DOC_D3    ||
-pub const DIAG_RULE_TABLET_BAD_SCALAR: OmniDiagCode =                                                                // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 403, Tryte5Trunk::Rollback);                       // | || [PIN] E_0403    ||
-/**
- * Diagnostic code `[E-RULE-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]` for tablet self-audit trip.
- */                                                                                                                  // | || [O.3] DOC_D4    ||
-pub const DIAG_RULE_TABLET_SELF_AUDIT: OmniDiagCode =                                                                // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 404, Tryte5Trunk::Halt);                         // ==| || [PIN] E_0404    ||
+pub use crate::error::{                                                                                              // | || [O.3] D1_DEF    ||
+    DIAG_RULE_TABLET_BAD_PILLAR, DIAG_RULE_TABLET_BAD_SCALAR, DIAG_RULE_TABLET_INVALID_UTF8,                         // | || [O.3] D2_DEF    ||
+    DIAG_RULE_TABLET_SELF_AUDIT,                                                                                     // | || [O.3] D3_DEF    ||
+};                                                                                                                 // ==| || [PIN] E_0404    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quad-State Status, 20B Flight Card & 16B Proof Sheet PODs | Z=0 ONTOLOGY ]-----------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `TabletLoaderStatus`, 20B `TabletLoaderFlightCard` & 16B `TabletLoaderProofSheet` PODs.     | || [O.4] DOC_WHAT  ||
@@ -172,69 +177,158 @@ pub const DIAG_RULE_TABLET_SELF_AUDIT: OmniDiagCode =                           
 // || | - - [ Group O.4.1.a: TabletLoaderStatus, TabletLoaderFlightCard (20B) & ProofSheet (16B) ] - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome for Rung-4D `rules::tablet_loader` buffer scanning (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (+1)`: `.tablet` buffer decoded cleanly with one or more KV pairs.
+ * - `Await (0)`: valid `.tablet` text containing zero KV rule rows.
+ * - `Rollback (-1)`: invalid UTF-8, misaligned pillar, or scalar conversion failure.
+ * - `Halt (-2)`: revision pin or self-audit invariant tripped fail-closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Discriminants are pinned compile-time in Block 4 `A.1` static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401..0403 | Tryte5 244/249/251]` (`Rollback`), `[E-RULE-0404 | Tryte5 243]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum TabletLoaderStatus {                                                                                        // | || [O.4] ST_DEF    ||
-    /** `.tablet` buffer decoded cleanly with one or more KV pairs (`+1:PROCEED`). */                                // | || [O.4] ST_D1     ||
+    /**
+     * `.tablet` buffer decoded cleanly with one or more KV pairs (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Valid `.tablet` text containing zero KV rule rows (`0:AWAIT`). */                                            // | || [O.4] ST_D2     ||
+    /**
+     * Valid `.tablet` text containing zero KV rule rows (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Invalid UTF-8, misaligned pillar, or scalar conversion failure (`-1:ROLLBACK`). */                           // | || [O.4] ST_D3     ||
+    /**
+     * Invalid UTF-8, misaligned pillar, or scalar conversion failure (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Revision pin or self-audit invariant tripped fail-closed (`NULL:HALT`). */                                   // | || [O.4] ST_D4     ||
+    /**
+     * Revision pin or self-audit invariant tripped fail-closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Tablet Loader Flight Card POD.
+ *
+ * # Fields
+ * - `interface_rev`, `baton_bit`: ABI rev (`5`) and earned Rung-4D baton (`0x08` or `0`).
+ * - `pair_count`, `byte_len`: decoded KV pair count and scanned byte length.
+ * - `macro_cpi`, `micro_si`, `tryte5_trunk`, `reserved`: dual-rail T4, sentinel byte, zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero hidden padding (`4*4 + 4*1 = 20B`).
+ *
+ * # Invariants
+ * - `baton_bit == TABLET_LOADER_BATON_BIT` iff preflight passed; `reserved == 0` unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401..0404 | Tryte5 243..251]`: mapped via [`project_tablet_loader_diag_tag`].
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct TabletLoaderFlightCard {                                                                                  // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`TABLET_LOADER_REV = 5`). */                                                         // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`TABLET_LOADER_REV = 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub interface_rev: u32,                                                                                          // | || [POD] REV       ||
-    /** Earned Rung-4D baton bit (`TABLET_LOADER_BATON_BIT = 0x08`, or `0`). */                                      // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-4D baton bit (`TABLET_LOADER_BATON_BIT = 0x08`, or `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
-    /** Count of decoded KV pairs in the inspected `.tablet` buffer. */                                              // | || [O.4] FC_F3     ||
+    /**
+     * Count of decoded KV pairs in the inspected `.tablet` buffer.
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub pair_count: u32,                                                                                             // | || [POD] PAIRS     ||
-    /** Count of bytes scanned in the inspected `.tablet` buffer. */                                                 // | || [O.4] FC_F4     ||
+    /**
+     * Count of bytes scanned in the inspected `.tablet` buffer.
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub byte_len: u32,                                                                                               // | || [POD] BYTES     ||
-    /** Macro CPI- ground clarity (`+1` clear, `-2` trip). */                                                        // | || [O.4] FC_F5     ||
+    /**
+     * Macro CPI- ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI loader verdict (`+1/0/-1/-2`). */                                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Micro -SI loader verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Projected Tryte5 sentinel byte (`243..=255`). */                                                             // | || [O.4] FC_F7     ||
+    /**
+     * Projected Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Explicit zero alignment tail locking exact 20-byte ABI size (`0`). */                                        // | || [O.4] FC_F8     ||
+    /**
+     * Explicit zero alignment tail locking exact 20-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Tablet Loader Proof Sheet POD synthesized in `A.5`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone summary and zero alignment pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (`4 + 2 + 2 + 8*1 = 16B`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401..0404 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct TabletLoaderProofSheet {                                                                                  // | || [O.4] PS_DEF    ||
-    /** Earned Rung-4D baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-4D baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-4D DAR subcode (`401..=404`). */                                                  // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-4D DAR subcode (`401..=404`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seal verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers & downward seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 buffer parse triad verdict (`+1`, `0`, `-1`, or `-2`). */                                          // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 buffer parse triad verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent pipe-list invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent pipe-list invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte ABI size (`0`). */                                        // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -269,6 +363,18 @@ pub struct TabletLoaderProofSheet {                                             
 // || | - - [ Group B.1.1.a: split_tablet_pipe_list & parse_tablet_kv_pairs ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Splits a pipe-delimited `.tablet` list string (`"a | b | c"`) into trimmed items.
+ *
+ * # Arguments
+ * - `raw`: Raw `.tablet` value string containing zero or more single-pipe separators.
+ *
+ * # Returns
+ * `Vec<String>` of non-empty trimmed items preserving left-to-right source order.
+ *
+ * # Panics & Invariants
+ * - Never panics; empty segments produced by leading, trailing, or empty spans are omitted.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; feeds list fields in all seven `parse_*_tablet` loaders.
  */                                                                                                                  // | || [B.1] DOC_SPL   ||
 #[must_use]                                                                                                          // | || [B.1] MU_SPL    ||
 pub fn split_tablet_pipe_list(raw: &str) -> Vec<String> {                                                            // | || [B.1] FN_SPL    ||
@@ -281,8 +387,21 @@ pub fn split_tablet_pipe_list(raw: &str) -> Vec<String> {                       
 /**
  * Extracts `snake_case_key : value` pairs from `.tablet` Inner Room content lines.
  *
- * Supports legacy `100`-col `| | ... |` rows plus transitional `140`-col and Option A `143`-col
- * rows inside Blocks 2 & 3 using `crate::common::vault` pillar/wall geometry.
+ * # Arguments
+ * - `raw`: Raw UTF-8 `.tablet` rule stone bytes across `100`, `140`, or `143`-col layouts.
+ *
+ * # Returns
+ * `Ok(Vec<(String, String)>)` of validated lowercase `snake_case` key and trimmed value pairs.
+ *
+ * # Errors
+ * Returns `Err(String)` when `raw` is not valid UTF-8 (`E-RULE-0401`).
+ *
+ * # Panics & Invariants
+ * - Never panics; uses `crate::common::vault` pillar/wall indices and tracks `BLOCK 1..5`.
+ * - Skips rows outside Blocks 2 and 3 or rows missing the central double-pipe pillar safely.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 input.
  */                                                                                                                  // | || [B.1] DOC_KV    ||
 fn parse_tablet_kv_pairs(raw: &[u8]) -> Result<Vec<(String, String)>, String> {                                      // | || [B.1] FN_KV     ||
     let text = std::str::from_utf8(raw).map_err(|e| format!("Invalid UTF-8 .tablet: {e}"))?;                         // | || [B.1] KV_0      ||
@@ -336,8 +455,22 @@ fn parse_tablet_kv_pairs(raw: &[u8]) -> Result<Vec<(String, String)>, String> { 
 /**
  * Parses `structural_rulers.tablet` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `structural_rulers.tablet`.
+ * - `out`: Mutable [`RuleSet`] updated in place with ruler, envelope, and verdict fields.
+ *
+ * # Returns
+ * `Ok(())` when every extracted ruler/verdict key parses cleanly into `out`.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8 or integer/boolean parse failures.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0401`) or integer/boolean failures (`0403`).
+ *
+ * # Panics & Invariants
+ * - Never panics; mirrors `parse_structural_rulers_toml` 1:1 for parity checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 `.tablet`.
+ * - `[E-RULE-0403 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid scalar conversion.
  */                                                                                                                  // | || [B.2] DOC_SR    ||
 pub fn parse_structural_rulers_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                         // | || [B.2] FN_SR     ||
     for (k, v) in parse_tablet_kv_pairs(raw)? {                                                                      // | || [B.2] SR_LP     ||
@@ -370,8 +503,22 @@ pub fn parse_structural_rulers_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
 /**
  * Parses `language_policies.tablet` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `language_policies.tablet`.
+ * - `out`: Mutable [`RuleSet`] updated in place with per-language guardrail fields.
+ *
+ * # Returns
+ * `Ok(())` when every extracted language policy key parses cleanly into `out`.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8 or integer/boolean parse failures.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0401`) or integer/boolean failures (`0403`).
+ *
+ * # Panics & Invariants
+ * - Never panics; mirrors `parse_language_policies_toml` 1:1 for parity checks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 `.tablet`.
+ * - `[E-RULE-0403 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid scalar conversion.
  */                                                                                                                  // | || [B.2] DOC_LP    ||
 pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                         // | || [B.2] FN_LP     ||
     for (k, v) in parse_tablet_kv_pairs(raw)? {                                                                      // | || [B.2] LP_LP     ||
@@ -451,8 +598,22 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
 /**
  * Parses `metadata_standard.tablet` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `metadata_standard.tablet`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 1 metadata conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all extracted Block 1 keys and continuation rows parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8 or integer/boolean parse failures.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0401`) or integer/boolean failures (`0403`).
+ *
+ * # Panics & Invariants
+ * - Never panics; appends `*_ext` and `*_cpp` continuation rows preserving exact list order.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 `.tablet`.
+ * - `[E-RULE-0403 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid scalar conversion.
  */                                                                                                                  // | || [B.3] DOC_MT    ||
 pub fn parse_metadata_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                         // | || [B.3] FN_MT     ||
     for (k, v) in parse_tablet_kv_pairs(raw)? {                                                                      // | || [B.3] MT_LP     ||
@@ -511,8 +672,22 @@ pub fn parse_metadata_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
 /**
  * Parses `opening_standard.tablet` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `opening_standard.tablet`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 2 opening conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all extracted Block 2 keys and continuation rows parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8 or integer/boolean parse failures.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0401`) or integer/boolean failures (`0403`).
+ *
+ * # Panics & Invariants
+ * - Never panics; appends `*_more`, `*_ext`, and `*_tail` continuation rows verbatim.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 `.tablet`.
+ * - `[E-RULE-0403 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid scalar conversion.
  */                                                                                                                  // | || [B.3] DOC_OP    ||
 pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                          // | || [B.3] FN_OP     ||
     for (k, v) in parse_tablet_kv_pairs(raw)? {                                                                      // | || [B.3] OP_LP     ||
@@ -583,8 +758,22 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
 /**
  * Parses `body_standard.tablet` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `body_standard.tablet`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 3 body conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all extracted Block 3 keys and continuation rows parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8 or integer/boolean parse failures.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0401`) or integer/boolean failures (`0403`).
+ *
+ * # Panics & Invariants
+ * - Never panics; appends `*_more`, `*_ext`, and `*_tail` continuation rows verbatim.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 `.tablet`.
+ * - `[E-RULE-0403 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid scalar conversion.
  */                                                                                                                  // | || [B.3] DOC_BD    ||
 pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                             // | || [B.3] FN_BD     ||
     for (k, v) in parse_tablet_kv_pairs(raw)? {                                                                      // | || [B.3] BD_LP     ||
@@ -657,8 +846,22 @@ pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), S
 /**
  * Parses `audit_standard.tablet` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `audit_standard.tablet`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 4 audit conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all extracted Block 4 keys and continuation rows parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8 or integer/boolean parse failures.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0401`) or integer/boolean failures (`0403`).
+ *
+ * # Panics & Invariants
+ * - Never panics; appends `*_more`, `*_ext`, `*_tail`, and `*_sys` continuation rows verbatim.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 `.tablet`.
+ * - `[E-RULE-0403 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid scalar conversion.
  */                                                                                                                  // | || [B.3] DOC_AU    ||
 pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                            // | || [B.3] FN_AU     ||
     for (k, v) in parse_tablet_kv_pairs(raw)? {                                                                      // | || [B.3] AU_LP     ||
@@ -742,8 +945,22 @@ pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), 
 /**
  * Parses `closing_standard.tablet` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `closing_standard.tablet`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 5 closing conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all extracted Block 5 keys and continuation rows parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8 or integer/boolean parse failures.
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0401`) or integer/boolean failures (`0403`).
+ *
+ * # Panics & Invariants
+ * - Never panics; appends `*_more`, `*_code`, `*_ext`, and `*_tail` continuation rows verbatim.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 `.tablet`.
+ * - `[E-RULE-0403 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid scalar conversion.
  */                                                                                                                  // | || [B.3] DOC_CL    ||
 pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                          // | || [B.3] FN_CL     ||
     for (k, v) in parse_tablet_kv_pairs(raw)? {                                                                      // | || [B.3] CL_LP     ||
@@ -843,11 +1060,19 @@ pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
 /**
  * Evaluates a raw `.tablet` buffer onto `(TabletLoaderStatus, usize, Option<OmniDiagCode>)`.
  *
+ * # Arguments
+ * - `raw`: Raw input byte slice inspected for UTF-8, pillar alignment, and KV pairs.
+ *
+ * # Returns
+ * Tuple `(status, pair_count, diag_code)` classifying the buffer into quad-state T4 form.
+ *
+ * # Panics & Invariants
+ * - Never panics; checks central double-pipe pillar on every `143`-col and `140`-col vault row.
+ * - Returns `Await` with count `0` on valid UTF-8 buffers containing zero `snake_case` KV rows.
+ *
  * # Diagnostic & DAR Codes
- * - Invalid UTF-8 -> `DIAG_RULE_TABLET_INVALID_UTF8` (`E-RULE-0401`)
- * - Malformed 143/140-col vault row missing central pillar -> `DIAG_RULE_TABLET_BAD_PILLAR`
- *   (`E-RULE-0402`)
- * - Zero KV pairs in valid UTF-8 -> `TabletLoaderStatus::Await` | Pairs found -> `Proceed`
+ * - `[E-RULE-0401 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 input.
+ * - `[E-RULE-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed central vault pillar.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_tablet_loader_status(raw: &[u8]) -> (TabletLoaderStatus, usize, Option<OmniDiagCode>) {                  // | || [B.3] FN_EV     ||
@@ -911,6 +1136,18 @@ const _: () = assert!(core::mem::size_of::<TabletLoaderFlightCard>() == 20);    
 const _: () = assert!(core::mem::size_of::<TabletLoaderProofSheet>() == 16);                                       // ==| || [A.1] SA_PS16   ||
 /**
  * Compile-time proof gate returning `true` when `rules::tablet_loader` calipers hold.
+ *
+ * # Arguments
+ * - None; inspects Rev 5, baton `0x08`, and downward `ERROR`/`VAULT`/`SCHEMA`/`TOML_LOADER`.
+ *
+ * # Returns
+ * `true` iff every compile-time caliper for Rung-4D `rules::tablet_loader` holds.
+ *
+ * # Panics & Invariants
+ * - Pure `const fn`; never panics; matches the 7 Block 4 `A.1` static assertions.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: tripped if `false`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn tablet_loader_static_proof() -> bool {                                                                  // | || [A.1] FN_SP     ||
@@ -927,8 +1164,20 @@ pub const fn tablet_loader_static_proof() -> bool {                             
 /**
  * Verifies pipe-list splitting and KV row extraction for `rules::tablet_loader`.
  *
+ * # Arguments
+ * - None; runs pure in-memory probes over `split_tablet_pipe_list` and structural `.tablet` row.
+ *
+ * # Returns
+ * `Ok(())` when all Rung-4D `.tablet` loader invariants pass cleanly.
+ *
  * # Errors
- * Returns a static diagnostic string (`E-RULE-0404`) if pipe-list or KV parsing drifts.
+ * Returns `Err(&'static str)` tagged `E-RULE-0404` if static proof, pipe split, or KV drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly non-destructive with zero filesystem I/O or global mutation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit probe failure.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn tablet_loader_self_audit() -> Result<(), &'static str> {                                                      // | || [A.2] FN_SA     ||
     let tab_row = concat!(                                                                                           // | || [A.2] SA_R0     ||
@@ -955,6 +1204,19 @@ pub fn tablet_loader_self_audit() -> Result<(), &'static str> {                 
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
  * Runs the `rules::tablet_loader` Signal Triad gate over an optional raw `.tablet` slice.
+ *
+ * # Arguments
+ * - `raw`: Optional raw `.tablet` byte slice evaluated after `tablet_loader_self_audit` clears.
+ *
+ * # Returns
+ * Quad-state [`TabletLoaderStatus`] (`Halt`, `Rollback`, `Await`, or `Proceed`).
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed to `Halt` when `tablet_loader_self_audit` fails.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401..0402 | Tryte5 244..251]`: UTF-8 or pillar fault yields `Rollback`.
+ * - `[E-RULE-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit failure yields `Halt`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn tablet_loader_triad_gate(raw: Option<&[u8]>) -> TabletLoaderStatus {                                          // | || [A.3] FN_TG     ||
@@ -979,6 +1241,21 @@ pub fn tablet_loader_triad_gate(raw: Option<&[u8]>) -> TabletLoaderStatus {     
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always Pass (`B.1`/`B.2`): verifies `143`-col Option A `.tablet` KV extraction.
+     *
+     * # Arguments
+     * - None; constructs a canonical `143`-col Block 3 row and parses it into a [`RuleSet`].
+     *
+     * # Returns
+     * `()` when Option A row length and extracted `md_max_line_cols` equal `143` and `100`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if `143`-col vault pillar extraction regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * - Verifies clean `+1:PROCEED` extraction (`0` faults across `[E-RULE-0401..0404]`).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_tablet_loader_sec1_always_pass_legacy_and_option_a_rows() {                                              // | || [A.4] SEC1_PASS ||
         let row_143 = format!(                                                                                       // | || [A.4] T1_F0     ||
@@ -991,6 +1268,21 @@ mod tests {                                                                     
         assert!(parse_language_policies_tablet(row_143.as_bytes(), &mut r).is_ok());                                 // | || [A.4] T1_OK     ||
         assert_eq!(r.md_max_line_cols, 100);                                                                         // | || [A.4] T1_MD     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail (`B.1`..`B.3`): verifies rejection of bad UTF-8, pillars, and scalars.
+     *
+     * # Arguments
+     * - None; probes invalid UTF-8, fractured `143`-col vault pillar, and bad integer value.
+     *
+     * # Returns
+     * `()` when every fault path yields `Rollback` with exact DAR code or `Err`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if malformed `.tablet` input bypasses validation.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-RULE-0401..0403 | Tryte5 244..251]` fault localization directly.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_tablet_loader_sec2_never_fail_rejects_utf8_and_bad_pillar() {                                            // | || [A.4] SEC2_FAIL ||
         let (st_u, _, code_u) = eval_tablet_loader_status(&[0xFF, 0xFE]);                                            // | || [A.4] T2_U1     ||
@@ -1008,12 +1300,42 @@ mod tests {                                                                     
         let mut r = RuleSet::builtin_rev5();                                                                         // | || [A.4] T2_N1     ||
         assert!(parse_structural_rulers_tablet(bad_num.as_bytes(), &mut r).is_err());                                // | || [A.4] T2_N2     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants (`B.1`/`B.3`): verifies pipe-list trimming and zero-KV `Await` rest.
+     *
+     * # Arguments
+     * - None; checks `split_tablet_pipe_list` empty filtering and `BLOCK 1:` header-only buffer.
+     *
+     * # Returns
+     * `()` when empty segments drop cleanly and zero-KV valid UTF-8 returns `Await`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if pipe-list or empty-buffer invariants regress.
+     *
+     * # Diagnostic & DAR Codes
+     * - Confirms `0:AWAIT` rest state (`[I-RULE-0400]`) with zero spurious errors.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_tablet_loader_sec3_invariants_pipe_split_and_empty_await() {                                             // | || [A.4] SEC3_INV  ||
         assert_eq!(split_tablet_pipe_list(" a | | b | c "), vec!["a", "b", "c"]);                                    // | || [A.4] T3_SPL    ||
         assert!(split_tablet_pipe_list(" | | ").is_empty());                                                         // | || [A.4] T3_EMP    ||
         assert_eq!(eval_tablet_loader_status(b"BLOCK 1:\n").0, TabletLoaderStatus::Await);                           // | || [A.4] T3_AW     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence (`A.5`/`C.1`..`C.4`): verifies 16B Proof Sheet, 20B card, and commit gate.
+     *
+     * # Arguments
+     * - None; exercises `tablet_loader_proof_sheet`, flight card, projectors, and pipe commit.
+     *
+     * # Returns
+     * `()` when baton `0x08` and `"CLEAR:PROCEED"` emerge end to end across Blocks 4 and 5.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if Proof Sheet, rail label, or commit gate invariants break.
+     *
+     * # Diagnostic & DAR Codes
+     * - Confirms `0` escalations (`[T-RULE-0400]`) and full baton relay (`0x08`).
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_tablet_loader_sec4_emergence_proof_sheet_and_commit_gate() {                                             // | || [A.4] SEC4_EMER ||
         let row = concat!(                                                                                           // | || [A.4] T4_R0     ||
@@ -1043,6 +1365,18 @@ mod tests {                                                                     
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
  * Evaluates all 4 proof sections once (`1x`) and synthesizes [`TabletLoaderProofSheet`].
+ *
+ * # Arguments
+ * - `raw`: Optional raw `.tablet` byte slice probed in Sec 3 (`None` runs nominal baseline).
+ *
+ * # Returns
+ * 16-byte [`TabletLoaderProofSheet`] carrying `TABLET_LOADER_BATON_BIT` (`0x08`) when sound.
+ *
+ * # Panics & Invariants
+ * - Never panics; withholds `earned_baton = 0` and stamps `escalation_code` (`401..=404`) on err.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0401..0404 | Tryte5 243..251]`: encoded in `escalation_code` on fault.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn tablet_loader_proof_sheet(raw: Option<&[u8]>) -> TabletLoaderProofSheet {                                     // | || [A.5] FN_PS     ||
@@ -1139,6 +1473,24 @@ pub fn tablet_loader_proof_sheet(raw: Option<&[u8]>) -> TabletLoaderProofSheet {
 // || | - - [ Group C.1.1.a: 20B Flight Card Synthesis & Readiness Probes ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
  * Populates a 20-byte stack [`TabletLoaderFlightCard`] by running [`tablet_loader_proof_sheet`].
+ *
+ * # Arguments
+ * - `raw`: Optional `.tablet` byte slice evaluated once to count decoded KV pairs and byte length.
+ *
+ * # Returns
+ * A fixed 20-byte `#[repr(C)]` [`TabletLoaderFlightCard`] holding Rev 5, `TABLET_LOADER_BATON_BIT`
+ * (`0x08`) when earned, pair/byte telemetry, rails, and projected Tryte5 sentinel trunk.
+ *
+ * # Panics & Invariants
+ * Never panics. Delegates evaluation strictly once (`1x`) to Block 4 [`tablet_loader_proof_sheet`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: Clean `.tablet` decode with `>= 1` pairs (`0x08`).
+ * - `[I-RULE-0400 | Tryte5 Await (245)]`: Valid zero-pair `.tablet` buffer or `None` (`0x08`).
+ * - `[E-RULE-0401 | Tryte5 TrapParityCrc (251)]`: Non-UTF-8 byte sequence (`subcode = 401`).
+ * - `[E-RULE-0402 | Tryte5 TrapBounds (249)]`: Vault pillar fracture (`subcode = 402`).
+ * - `[E-RULE-0403 | Tryte5 Rollback (244)]`: Malformed scalar or integer (`subcode = 403`).
+ * - `[E-RULE-0404 | Tryte5 Halt (243)]`: Rev pin or self-audit trip (`subcode = 404`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn tablet_loader_flight_card(raw: Option<&[u8]>) -> TabletLoaderFlightCard {                                     // | || [C.1] FN_FC     ||
@@ -1167,14 +1519,40 @@ pub fn tablet_loader_flight_card(raw: Option<&[u8]>) -> TabletLoaderFlightCard {
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
- * Returns `true` when `rules::tablet_loader` passes [`tablet_loader_self_audit`] without panicking.
+ * Reports whether `rules::tablet_loader` passes [`tablet_loader_self_audit`] cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`tablet_loader_self_audit`] returns `Ok(())`; `false` on any self-audit failure.
+ *
+ * # Panics & Invariants
+ * Never panics. Non-destructive in-memory probe with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: `true` when Rung-4D tablet loader self-audit clears.
+ * - `[E-RULE-0404 | Tryte5 Halt (243)]`: `false` when self-audit detects pillar or parser drift.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_tablet_loader_ready() -> bool {                                                                            // | || [C.1] FN_RDY    ||
     tablet_loader_self_audit().is_ok()                                                                               // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
- * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-4D tablet loader diagnostics.
+ * Returns a human-readable readiness label for Rung-4D tablet loader diagnostics.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_tablet_loader_ready`] returns `true`, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Allocates zero heap memory and returns a static string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: `"READY"` when Rung-4D tablet loader is operational.
+ * - `[E-RULE-0404 | Tryte5 Halt (243)]`: `"UNAVAILABLE"` when self-audit fails closed.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn tablet_loader_status() -> &'static str {                                                                      // | || [C.1] FN_STS    ||
@@ -1194,6 +1572,21 @@ pub fn tablet_loader_status() -> &'static str {                                 
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`TabletLoaderFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TabletLoaderFlightCard`] synthesized by Block 5 `[C.1]`.
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Checks fail-closed halt states before rollback, await, proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: `"CLEAR:PROCEED"` when macro and micro rails clear.
+ * - `[I-RULE-0400 | Tryte5 Await (245)]`: `"CLEAR:AWAIT"` on valid zero-pair `.tablet` buffers.
+ * - `[E-RULE-0401..0403 | Tryte5 Rollback (244)]`: `"THROW:ROLLBACK"` on UTF-8/pillar/scalar fault.
+ * - `[E-RULE-0404 | Tryte5 Halt (243)]`: `"TRIP:HALT"` when macro rail or micro rail trips closed.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_tablet_loader_rail_label(card: &TabletLoaderFlightCard) -> &'static str {                       // | || [C.2] FN_PRL    ||
@@ -1209,6 +1602,20 @@ pub const fn project_tablet_loader_rail_label(card: &TabletLoaderFlightCard) -> 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`TabletLoaderFlightCard`] onto its Tryte5 sentinel trunk byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TabletLoaderFlightCard`] produced by Rung-4D closing probes.
+ *
+ * # Returns
+ * The raw `u8` Tryte5 trunk value stored in `card.tryte5_trunk` (`243..=255`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and performs zero side effects.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: `246` on clean `.tablet` twin decode.
+ * - `[I-RULE-0400 | Tryte5 Await (245)]`: `245` on valid zero-pair input.
+ * - `[E-RULE-0401..0404 | Tryte5 243..=251]`: Fault trunk matching UTF-8, pillar, scalar, or halt.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_tablet_loader_tryte5(card: &TabletLoaderFlightCard) -> u8 {                                     // | || [C.2] FN_PT5    ||
@@ -1216,6 +1623,24 @@ pub const fn project_tablet_loader_tryte5(card: &TabletLoaderFlightCard) -> u8 {
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`TabletLoaderFlightCard`] onto its canonical Rung-4D diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TabletLoaderFlightCard`] carrying rails and Tryte5 trunk.
+ *
+ * # Returns
+ * A static tag string among `"E-RULE-0404"`, `"E-RULE-0401"`, `"E-RULE-0402"`, `"E-RULE-0403"`,
+ * `"I-RULE-0400"`, or `"T-RULE-0400"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Prioritizes fail-closed halt (`E-RULE-0404`) before fault trunks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0404 | Tryte5 Halt (243)]`: Returned when macro rail `<= 0` or micro rail `<= Halt`.
+ * - `[E-RULE-0401 | Tryte5 TrapParityCrc (251)]`: Returned for invalid UTF-8 input.
+ * - `[E-RULE-0402 | Tryte5 TrapBounds (249)]`: Returned for fractured vault pillars.
+ * - `[E-RULE-0403 | Tryte5 Rollback (244)]`: Returned for malformed scalar or integer values.
+ * - `[I-RULE-0400 | Tryte5 Await (245)]`: Returned when `micro_si == Await`.
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: Returned when all Rung-4D tablet gates clear.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_tablet_loader_diag_tag(card: &TabletLoaderFlightCard) -> &'static str {                         // | || [C.2] FN_PDT    ||
@@ -1242,10 +1667,25 @@ pub const fn project_tablet_loader_diag_tag(card: &TabletLoaderFlightCard) -> &'
 // || | - - [ Group C.3.1.a: Identity Seal, Earned Flag & Proof Sheet Anchor ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity for `rules::tablet_loader`.
+ *
+ * # Value & Invariants
+ * Fixed to `"omnicode.track7.validator.omnicheck.rules.tablet_loader"` matching Block 1 `@id`.
+ * Never empty; bound at compile time to Block 5 `[C.3]` identity sealing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: Stable telemetry identifier for Rung-4D tablet logs.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const TABLET_LOADER_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.rules.tablet_loader";               // ==| || [C.3] SEAL_ID   ||
 /**
- * O(1) earned joint seal flag for Rung-4D `rules::tablet_loader` (`1`).
+ * O(1) earned joint seal flag certifying Rung-4D `rules::tablet_loader` closure (`1`).
+ *
+ * # Value & Invariants
+ * Compile-time constant `1u32` consumed downward by `rules::parity` and `rules/mod.rs` to verify
+ * Rung-4D closure in O(1) without redundant re-climbs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: `1` certifies Rung-4D `0x08` joint seal is active.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Hub compile-time caliper fails if this seal is not `1`.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const TABLET_LOADER_SEALED: u32 = 1;                                                                           // ==| || [C.3] SEALED=1  ||
 // || | proof_sheet_ref : Block 4 A.5 `tablet_loader_proof_sheet` (16B POD; earned_baton >> 16 == 0x08)                 | || [C.3] PROOF_REF ||
@@ -1257,7 +1697,22 @@ pub const TABLET_LOADER_SEALED: u32 = 1;                                        
 // || | ---[ C.4.1: Atomic Tablet Loader Commit Predicates & Contract ([STD]) ]---------------------------------------- | || [C.4.1] COMMIT  ||
 // || | - - [ Group C.4.1.a: Non-Faulted Pipe-List Commit & Closing Contract ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
- * Returns `true` when `card` carries Rev 5, `TABLET_LOADER_BATON_BIT`, clear macro, and `>= 0`.
+ * Verifies whether `card` satisfies the Rung-4D Commit Law before releasing `0x08`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TabletLoaderFlightCard`] under commit evaluation.
+ *
+ * # Returns
+ * `true` strictly when `interface_rev == TABLET_LOADER_REV`, `baton_bit == 0x08`, `macro_cpi > 0`,
+ * and `micro_si >= 0`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Refuses both `-1:ROLLBACK` and `NULL:HALT` cards fail-closed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: `true` on `+1:PROCEED` (`micro_si == 1`).
+ * - `[I-RULE-0400 | Tryte5 Await (245)]`: `true` on calm `0:AWAIT` (`micro_si == 0`).
+ * - `[E-RULE-0401..0404 | Tryte5 243..=251]`: `false` on any rollback or halt card.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_tablet_loader_card(card: &TabletLoaderFlightCard) -> bool {                                  // | || [C.4] FN_CAN    ||
@@ -1267,10 +1722,26 @@ pub const fn can_commit_tablet_loader_card(card: &TabletLoaderFlightCard) -> boo
         && card.micro_si >= 0                                                                                      // ==| || [C.4] CAN_4     ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 /**
- * Splits a non-empty `.tablet` pipe list strictly when the Rung-4D commit gate clears.
+ * Splits a non-empty `.tablet` pipe-delimited list strictly when the Rung-4D commit gate clears.
+ *
+ * # Arguments
+ * - `raw`: Raw `.tablet` value string containing pipe-separated list items.
+ *
+ * # Returns
+ * `Ok(Vec<String>)` holding the trimmed non-empty list items when the Rung-4D commit gate clears
+ * and at least one item is present.
  *
  * # Errors
- * Returns `"E-RULE-0403"` if no items remain or `"E-RULE-0404"` if loader self-audit trips.
+ * - Returns `Err("E-RULE-0404")` (or projected fault tag) if `can_commit_tablet_loader_card` trips.
+ * - Returns `Err("E-RULE-0403")` when `raw` splits into zero non-empty items.
+ *
+ * # Panics & Invariants
+ * Never panics. Checks the Rung-4D Commit Law gate prior to calling [`split_tablet_pipe_list`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0400 | Tryte5 Proceed (246)]`: `Ok(items)` emitted when commit gate and split clear.
+ * - `[E-RULE-0403 | Tryte5 Rollback (244)]`: Empty pipe list rejected cleanly.
+ * - `[E-RULE-0404 | Tryte5 Halt (243)]`: Self-audit trip blocks pipe splitting fail-closed.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_tablet_pipe_list(raw: &str) -> Result<Vec<String>, &'static str> {                                     // | || [C.4] FN_CMT    ||
     let card = tablet_loader_flight_card(None);                                                                      // | || [C.4] CMT_C     ||

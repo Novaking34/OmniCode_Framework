@@ -14,7 +14,7 @@
 # || +---[ O.1: [MIN/REQ] <CUBE> CMake Project & CTest Floor ([ [project] ]) | Z=0 SURFACE ]----------------------------+ || [MIN/REQ] O.1   ||
 # || | DOC: WHAT - Locks minimum CMake floor, project identity, C/C++/ASM languages & single `CTest` intake.            | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding mirrors `CMakeLists.txt` `O.1` 1:1 while remaining W^X passive.          | || [O.1] DOC_WHY   ||
-# || | DOC: HOW  - `<CUBE>` `[ [project] ]` bay paired with `<RECTANGLE>` `::` cells (`slate.rs` audited).              | || [O.1] DOC_HOW   ||
+# || | DOC: HOW  - `<CUBE>` `[ [project] ]` bay + `<RECTANGLE>` `::` cells (`languages/omnicode/slate`, `E-OMNI-0601`). | || [O.1] DOC_HOW   ||
 # || | ---[ O.1.1: CMake Minimum Floor, Project & Languages ([ [project] ]) ]------------------------------------------ | || [O.1.1] PROJ    ||
 # || | - - [ Group O.1.1.a: Project Metadata & Language Roster ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.a   ||
 [ [project] ]                                                                                                         # | || [O.1] PROJ_BAY  ||
@@ -59,7 +59,7 @@
 # ||   : For Intermediate Developers: Pairs `<CUBE>`, `<AIRLOCK>`, `<HOUSE>` and `<VALVE>` containers with `:=`/`=>`    : || [O.5] INTERMED  ||
 # ||   :   operators so `cmake.slate` mirrors `CMakeLists.txt` cleanly without inventing an extra file extension.       : || [O.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Confines CMake intake axioms, offline `-Werror` lock & `CMAKE_MODULE_    : || [O.5] ENGINE    ||
-# ||   :   PATH` House realpath inside Static Hemisphere X under `slate_opening.cmake` (`1:1` twin of `CMakeLists.txt`).: || [O.5] ENGINE+   ||
+# ||   :   PATH` House realpath inside Static Hemisphere X under `slate_opening.cmake` (`[E-OMNI-0601..0604]` twin).    : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
 # ||   : @intake_posture class=slate_opening.cmake | wx_safe=true | zero_deps=true | strict_warnings=true               : || [O.6] PROMISE   ||

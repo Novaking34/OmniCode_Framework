@@ -35,8 +35,8 @@
 |   <FIGURE_EIGHT> =: { Macro CPI- } <=> { Micro -SI }                                                                  | || [C.2.1] FIG8_HD ||
 |   proceed_pos1  := "+1:PROCEED -> 5/5 +1:STANDARD + track.toml == track.frame"                                        | || [C.2.1] POS_1   ||
 |   await_0       := "0:AWAIT -> Healthy standby settled cleanly for next Track wave"                                   | || [C.2.1] POS_2   ||
-|   rollback_neg1 := "-1:ROLLBACK -> Closing <-- Audit walk localizes beam/DAG skew"                                    | || [C.2.1] POS_3   ||
-|   halt_null     := "NULL:HALT -> Single HALT -> 0:AWAIT; Double HALT locks gate"                                      | || [C.2.1] POS_4   ||
+|   rollback_neg1 := "-1:ROLLBACK -> [E-OMNI-0501/0502] Closing <-- Audit localizes beam/DAG skew"                      | || [C.2.1] POS_3   ||
+|   halt_null     := "NULL:HALT -> [E-OMNI-0504] Single HALT -> 0:AWAIT; Double HALT locks gate"                        | || [C.2.1] POS_4   ||
 || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics (+==[ closing.rails ]==+) ]------------------------------ | || [C.2.2] RAIL_HD ||
 || | - - [ Group C.2.2.a: Double-Rail Reverse Walk & Halt Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
 +==[ closing.rails ]======================================================================================================+===================+

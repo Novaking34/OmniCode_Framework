@@ -50,6 +50,9 @@ readonly BIN_PATH="$CACHE_ROOT/tool-bin"                                        
 # || | DOC: HOW  - Readonly scalars checked by Block 3 `--audit-only` and Block 4 toolchain guard.                      | || [O.4] DOC_HOW   ||
 # || | ---[ O.4.1: Runner Policy & Exit Codes ]------------------------------------------------------------------------ | || [O.4.1] EXITS   ||
 # || | - - [ Group O.4.1.a: Exit Codes & Zero-Repo-Bin Flag ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
+# DOC: RUNNER_EXIT_* locks zero_repo_bins policy and deterministic runner exit codes.                                 # | || [O.4] DOC_EX1   ||
+#   Invariants: 0=OK, 1=layout/cache fault, 127=missing Go compiler on PATH.                                          # | || [O.4] DOC_EX2   ||
+#   DAR: [E-LANG-0902 | Rollback] -> 1; [E-LANG-0904 | Halt] -> 127; [W-LANG-0903] -> 0.                              # | || [O.4] DOC_EX3   ||
 readonly RUNNER_ZERO_REPO_BINS="true"                                                                                 # | || [O.4] NO_RBIN   ||
 readonly RUNNER_EXIT_OK=0                                                                                             # | || [O.4] EX_OK     ||
 readonly RUNNER_EXIT_FAIL=1                                                                                           # | || [O.4] EX_FAIL   ||

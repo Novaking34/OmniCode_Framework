@@ -13,7 +13,11 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifndef OMNICODE_TRACKN_SUB_ORCH_AUDIT_H                                                                             // | || [A.1] AUD_IF    ||
-/** @brief Once-guard locking sub-orchestrator static assertions and O(frontier) audit routines. */                  // | || [A.1] DOC_AUD   ||
+/**
+ * @brief Once-guard locking sub-orchestrator static assertions and O(frontier) audit routines.
+ * @note Invariant: Prevents duplicate `OMNI_STATIC_ASSERT` evaluation on re-entrant `#include`.
+ * @note DAR: `[E-LANG-0101 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]` on missing guard.
+ */                                                                                                                  // | || [A.1] DOC_AUD   ||
 #define OMNICODE_TRACKN_SUB_ORCH_AUDIT_H                                                                           // ==| || [PIN] AUDIT_GRD ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (uint16_t Mask, 8B Cfg & 20B Card Pins) | Z=0 ALWAYS_PASS ]-----------+ || [A.1] VERIFY    ||
 // || | DOC: WHAT - Locks 9 zero-cost OMNI_STATIC_ASSERT calipers over uint16_t masks, walls, 8B/20B/16B PODs & T4.     | || [A.1] DOC_WHAT  ||

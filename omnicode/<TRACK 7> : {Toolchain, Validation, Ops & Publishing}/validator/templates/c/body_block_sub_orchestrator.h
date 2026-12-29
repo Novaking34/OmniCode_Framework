@@ -22,7 +22,11 @@
 #endif                                                                                                               // | || [B.1.1] EPRB_0  ||
 #endif                                                                                                               // | || [B.1.1] EHIN_0  ||
 #ifndef OMNI_SUB_ORCH_HAVE_LEAF0                                                                                     // | || [B.1.1] IF_HV0  ||
-/** @brief Compile-time latch confirming concrete leaf 0 was routed into this translation unit. */                   // | || [B.1.1] DOC_HV0 ||
+/**
+ * @brief Compile-time latch confirming concrete leaf 0 was routed into this translation unit.
+ * @note Invariant: Set strictly to `OMNI_SUB_ORCH_BIT_LEAF0` once leaf 0 is included.
+ * @note DAR: `[E-LANG-0101 | Tryte5 249/0xF9 TrapBounds]` tracks missing leaf latch bits.
+ */                                                                                                                  // | || [B.1.1] DOC_HV0 ||
 #define OMNI_SUB_ORCH_HAVE_LEAF0 OMNI_SUB_ORCH_BIT_LEAF0                                                             // | || [B.1.1] HV_0    ||
 #endif /* OMNI_SUB_ORCH_HAVE_LEAF0 */                                                                                // | || [B.1.1] EHV_0   ||
 #endif /* LEAF0 requested */                                                                                         // | || [B.1.1] ENEED_0 ||
@@ -33,7 +37,11 @@
 #endif                                                                                                               // | || [B.1.1] EPRB_1  ||
 #endif                                                                                                               // | || [B.1.1] EHIN_1  ||
 #ifndef OMNI_SUB_ORCH_HAVE_LEAF1                                                                                     // | || [B.1.1] IF_HV1  ||
-/** @brief Compile-time latch confirming concrete leaf 1 was routed into this translation unit. */                   // | || [B.1.1] DOC_HV1 ||
+/**
+ * @brief Compile-time latch confirming concrete leaf 1 was routed into this translation unit.
+ * @note Invariant: Set strictly to `OMNI_SUB_ORCH_BIT_LEAF1` once leaf 1 is included.
+ * @note DAR: `[E-LANG-0101 | Tryte5 249/0xF9 TrapBounds]` tracks missing leaf latch bits.
+ */                                                                                                                  // | || [B.1.1] DOC_HV1 ||
 #define OMNI_SUB_ORCH_HAVE_LEAF1 OMNI_SUB_ORCH_BIT_LEAF1                                                             // | || [B.1.1] HV_1    ||
 #endif /* OMNI_SUB_ORCH_HAVE_LEAF1 */                                                                                // | || [B.1.1] EHV_1   ||
 #endif /* LEAF1 requested */                                                                                         // | || [B.1.1] ENEED_1 ||
@@ -43,23 +51,43 @@
 #undef OMNI_SUB_ORCH_ACTIVE_MASK                                                                                     // | || [B.1.2] UND_ACT ||
 #endif /* OMNI_SUB_ORCH_ACTIVE_MASK */                                                                               // | || [B.1.2] EIF_ACT ||
 #if defined(OMNI_SUB_ORCH_HAVE_LEAF0) && defined(OMNI_SUB_ORCH_HAVE_LEAF1)                                           // | || [B.1.2] BOTH_HV ||
-/** @brief Cumulative uint16_t mask of all leaves active in this TU (LEAF0 | LEAF1). */                              // | || [B.1.2] DOC_A11 ||
+/**
+ * @brief Cumulative `uint16_t` mask of all leaves active in this TU (`LEAF0 | LEAF1`).
+ * @note Invariant: Recomputed re-entrantly on every include pass; zero alien high bits.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on mask divergence from `MASK_ALL`.
+ */                                                                                                                  // | || [B.1.2] DOC_A11 ||
 #define OMNI_SUB_ORCH_ACTIVE_MASK (OMNI_SUB_ORCH_BIT_LEAF0 | OMNI_SUB_ORCH_BIT_LEAF1)                              // ==| || [PIN] ACT_ALL   ||
 #elif defined(OMNI_SUB_ORCH_HAVE_LEAF0)                                                                              // | || [B.1.2] ONLY_0  ||
-/** @brief Cumulative uint16_t mask of leaves active in this TU (LEAF0 only). */                                     // | || [B.1.2] DOC_A01 ||
+/**
+ * @brief Cumulative `uint16_t` mask of leaves active in this TU (`LEAF0` only).
+ * @note Invariant: Valid downward-DAG selective subset resting cleanly at `0:AWAIT`.
+ * @note DAR: `[I-LANG-0104 | Tryte5 245/0xF5 Await]` on coherent partial-leaf activation.
+ */                                                                                                                  // | || [B.1.2] DOC_A01 ||
 #define OMNI_SUB_ORCH_ACTIVE_MASK OMNI_SUB_ORCH_BIT_LEAF0                                                            // | || [PIN] ACT_0     ||
 #elif defined(OMNI_SUB_ORCH_HAVE_LEAF1)                                                                              // | || [B.1.2] ONLY_1  ||
-/** @brief Cumulative uint16_t mask of leaves active in this TU (LEAF1 only). */                                     // | || [B.1.2] DOC_A10 ||
+/**
+ * @brief Cumulative `uint16_t` mask of leaves active in this TU (`LEAF1` only).
+ * @note Invariant: Rejected by `omni_sub_orch_mask_coherent` unless `LEAF0` is active.
+ * @note DAR: `[E-LANG-0104 | Tryte5 249/0xF9 TrapBounds]` flags orphan leaf dependency.
+ */                                                                                                                  // | || [B.1.2] DOC_A10 ||
 #define OMNI_SUB_ORCH_ACTIVE_MASK OMNI_SUB_ORCH_BIT_LEAF1                                                            // | || [PIN] ACT_1     ||
 #else                                                                                                                // | || [B.1.2] NONE_HV ||
-/** @brief Cumulative uint16_t mask of leaves active in this TU (empty subset). */                                   // | || [B.1.2] DOC_A00 ||
+/**
+ * @brief Cumulative `uint16_t` mask of leaves active in this TU (empty subset `0`).
+ * @note Invariant: Zero leaves activated; fails closed when callers demand active leaves.
+ * @note DAR: `[E-LANG-0104 | Tryte5 244/0xF4 Rollback]` on unexpected empty mask.
+ */                                                                                                                  // | || [B.1.2] DOC_A00 ||
 #define OMNI_SUB_ORCH_ACTIVE_MASK OMNI_U_CONST(0)                                                                    // | || [PIN] ACT_00    ||
 #endif /* active mask synthesis */                                                                                   // | || [B.1.2] EACT    ||
 #undef OMNI_SUB_ORCH_NEED_MASK                                                                                       // | || [B.1.2] RST_ND  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifndef OMNICODE_TRACKN_SUB_ORCH_BODY_H                                                                              // | || [B.2] BODY_IF   ||
-/** @brief Once-guard locking sub-orchestrator inline DAG validator & resolver defs. */                              // | || [B.2] DOC_BDY   ||
+/**
+ * @brief Once-guard locking sub-orchestrator inline DAG validator & resolver definitions.
+ * @note Invariant: Prevents duplicate inline definitions across re-entrant `#include` passes.
+ * @note DAR: `[E-LANG-0101 | Tryte5 249/0xF9 TrapBounds]` guards header inclusion hygiene.
+ */                                                                                                                  // | || [B.2] DOC_BDY   ||
 #define OMNICODE_TRACKN_SUB_ORCH_BODY_H                                                                            // ==| || [PIN] BODY_GRD  ||
 // || +---[ B.2: <Triangle> Coherent DAG Mask Validator & 4-State Config Resolver | Z=0 FALLBACK FLOOR ]----------------+ || [B.2] DAG_CFG   ||
 // || | DOC: WHAT - Verifies downward DAG mask closure (B.2.1) and resolves config + 4-state provenance safely (B.2.2). | || [B.2] DOC_WHAT  ||

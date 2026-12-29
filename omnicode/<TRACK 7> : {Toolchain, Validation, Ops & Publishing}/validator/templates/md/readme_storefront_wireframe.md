@@ -275,8 +275,8 @@ MD="${MD}validator/templates/md/readme_storefront_wireframe.md"
 | :--- | :---: | :--- | :--- |
 | `+1:CLEAR` | `+1:PROCEED` | Beams `100`, `0` dead links, V2 seal green | Ship storefront live |
 | `0:CATCH` | `0:AWAIT` | Structure green; waiting on `.adoc` twin sync | Hold cleanly at rest |
-| `-1:THROW` | `-1:ROLLBACK` | Dead link, >100 cols, or stale command | Fix defect; re-verify |
-| `NULL:TRIPWIRE` | `NULL:HALT` | Forged seal or non-ASCII/CR corruption | Lock out; restore |
+| `-1:THROW` | `-1:ROLLBACK` | Dead link, >100, fence (`E-LANG-0801..0803`) | Fix; re-verify |
+| `NULL:TRIPWIRE` | `NULL:HALT` | Forged seal, `E-LANG-0804`, or CR/non-ASCII | Lock; restore |
 <!-- ----------------------------------------------------------- end::proofs-t4-verdict-matrix[] -->
 <!-- ---[ P.6: PROOFS CONTRACT ]----------------------------------------- tag::proofs-contract[] -->
 

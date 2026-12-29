@@ -141,8 +141,7 @@ use crate::core::{                                                              
     CORE_SEALED, CheckReport, Severity, audit_common_hygiene_with_rules,                                             // | || [O.2] USE_CR1   ||
 };                                                                                                                   // | || [O.2] USE_CORE  ||
 use crate::error::{                                                                                                  // | || [O.2] USE_ER0   ||
-    DarRepairTicket, DarRepairTier, DiagCoord, DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode,                    // | || [O.2] USE_ER1   ||
-    Tryte5Trunk,                                                                                                     // | || [O.2] USE_ER2   ||
+    DarRepairTicket, DarRepairTier, DiagCoord, ERROR_SEALED, OmniDiagCode, Tryte5Trunk,                              // | || [O.2] USE_ER1   ||
 };                                                                                                                 // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Parity Revision, Baton Bit, Capsule Roster & Codes | Z=0 PINS ]------------------------------+ || [REQ] O.3 PINS  ||
@@ -153,14 +152,33 @@ use crate::error::{                                                             
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x20, Capsule Stems & E-RULE-0601..0604 ] - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Rules disk parity leaf interface revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and runtime in commit gates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: revision mismatch halts Rung 4F.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const PARITY_REV: u32 = 5;                                                                                     // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit for Rung-4F `rules::parity` (`0x20`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x20` (`u32`), bitwise-disjoint from sibling Rung-4 leaves (`0x01..0x10`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on preflight fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const PARITY_BATON_BIT: u32 = 0x20;                                                                            // ==| || [PIN] BATON=20  ||
 /**
  * Canonical 7 paired rule capsule stems resolved under `validator/rules/`.
+ *
+ * # Value & Invariants
+ * - Exact 7-entry roster covering structural rulers, language policies, and all 5 Block
+ *   standards (`structural_rulers`..`closing_standard`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: missing capsule `.toml`/`.tablet`.
  */                                                                                                                  // | || [O.3] DOC_STM   ||
 pub const RULE_CAPSULE_STEMS: [&str; 7] = [                                                                          // | || [O.3] STM_0     ||
     "structural_rulers",                                                                                             // | || [O.3] STM_1     ||
@@ -172,25 +190,18 @@ pub const RULE_CAPSULE_STEMS: [&str; 7] = [                                     
     "closing_standard",                                                                                              // | || [O.3] STM_7     ||
 ];                                                                                                                 // ==| || [PIN] STEMS=7   ||
 /**
- * Diagnostic code `[E-RULE-0601 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]` for IO read failure.
+ * Re-exports the 4 canonical Rung-4F `rules::parity` diagnostic codes from `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_RULE_PARITY_IO_MISSING`: `[E-RULE-0601 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`
+ * - `DIAG_RULE_PARITY_PARSE_FAIL`: `[E-RULE-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`
+ * - `DIAG_RULE_PARITY_MISMATCH`: `[E-RULE-0603 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`
+ * - `DIAG_RULE_PARITY_SELF_AUDIT`: `[E-RULE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.3] DOC_D1    ||
-pub const DIAG_RULE_PARITY_IO_MISSING: OmniDiagCode =                                                                // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 601, Tryte5Trunk::TrapBus);                        // | || [PIN] E_0601    ||
-/**
- * Diagnostic code `[E-RULE-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for parse failure.
- */                                                                                                                  // | || [O.3] DOC_D2    ||
-pub const DIAG_RULE_PARITY_PARSE_FAIL: OmniDiagCode =                                                                // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 602, Tryte5Trunk::Rollback);                       // | || [PIN] E_0602    ||
-/**
- * Diagnostic code `[E-RULE-0603 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]` for mismatch.
- */                                                                                                                  // | || [O.3] DOC_D3    ||
-pub const DIAG_RULE_PARITY_MISMATCH: OmniDiagCode =                                                                  // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 603, Tryte5Trunk::TrapParityCrc);                  // | || [PIN] E_0603    ||
-/**
- * Diagnostic code `[E-RULE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]` for parity self-audit trip.
- */                                                                                                                  // | || [O.3] DOC_D4    ||
-pub const DIAG_RULE_PARITY_SELF_AUDIT: OmniDiagCode =                                                                // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 604, Tryte5Trunk::Halt);                         // ==| || [PIN] E_0604    ||
+pub use crate::error::{                                                                                              // | || [O.3] D1_DEF    ||
+    DIAG_RULE_PARITY_IO_MISSING, DIAG_RULE_PARITY_MISMATCH, DIAG_RULE_PARITY_PARSE_FAIL,                             // | || [O.3] D2_DEF    ||
+    DIAG_RULE_PARITY_SELF_AUDIT,                                                                                     // | || [O.3] D3_DEF    ||
+};                                                                                                                 // ==| || [PIN] E_0604    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Pre-Audit Callback Type, ParityStatus, 20B Flight Card & 16B Proof Sheet | Z=0 ONTOLOGY ]--------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `RuleFilePreAuditor`, `ParityStatus`, 20B `ParityFlightCard` & 16B `ParityProofSheet`.      | || [O.4] DOC_WHAT  ||
@@ -208,69 +219,158 @@ pub const DIAG_RULE_PARITY_SELF_AUDIT: OmniDiagCode =                           
 pub type RuleFilePreAuditor = fn(&Path, &[u8], bool, &RuleSet, &mut CheckReport);                                    // | || [O.4] TYPE_CB   ||
 /**
  * Quad-state T4 outcome for Rung-4F `rules::parity` verification (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (+1)`: both `.toml` and `.tablet` witnesses agree 1:1 with builtin Rev 5.
+ * - `Await (0)`: custom matched `.toml == .tablet` override or builtin standby.
+ * - `Rollback (-1)`: IO read failure, parse failure, or parity mismatch.
+ * - `Halt (-2)`: revision pin or self-audit invariant tripped fail-closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Discriminants are pinned compile-time in Block 4 `A.1` static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601..0603 | Tryte5 244/248/251]` (`Rollback`), `[E-RULE-0604 | Tryte5 243]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum ParityStatus {                                                                                              // | || [O.4] ST_DEF    ||
-    /** Both `.toml` and `.tablet` witnesses agree 1:1 (`+1:PROCEED`). */                                            // | || [O.4] ST_D1     ||
+    /**
+     * Both `.toml` and `.tablet` witnesses agree 1:1 (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Custom matched `.toml == .tablet` override or builtin standby (`0:AWAIT`). */                                // | || [O.4] ST_D2     ||
+    /**
+     * Custom matched `.toml == .tablet` override or builtin standby (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** IO read failure, parse failure, or parity mismatch (`-1:ROLLBACK`). */                                       // | || [O.4] ST_D3     ||
+    /**
+     * IO read failure, parse failure, or parity mismatch (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Revision pin or self-audit invariant tripped fail-closed (`NULL:HALT`). */                                   // | || [O.4] ST_D4     ||
+    /**
+     * Revision pin or self-audit invariant tripped fail-closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Block 5 Flight Card POD for `rules::parity`.
+ *
+ * # Fields
+ * - `interface_rev`, `baton_bit`: ABI rev (`5`) and earned Rung-4F baton (`0x20` or `0`).
+ * - `capsule_count`, `matched_pairs`: registered capsule count (`7`) and matched pair count.
+ * - `macro_cpi`, `micro_si`, `tryte5_trunk`, `reserved`: dual-rail T4, sentinel byte, zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero hidden padding (`4*4 + 4*1 = 20B`).
+ *
+ * # Invariants
+ * - `baton_bit == PARITY_BATON_BIT` iff preflight passed; `reserved == 0` unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601..0604 | Tryte5 243..251]`: mapped via [`project_parity_diag_tag`].
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct ParityFlightCard {                                                                                        // | || [O.4] FC_DEF    ||
-    /** Interface revision tag (`PARITY_REV == 5`). */                                                               // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision tag (`PARITY_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub interface_rev: u32,                                                                                          // | || [POD] REV       ||
-    /** Earned child baton bit (`PARITY_BATON_BIT == 0x20` when ready, else `0`). */                                 // | || [O.4] FC_F2     ||
+    /**
+     * Earned child baton bit (`PARITY_BATON_BIT == 0x20` when ready, else `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
-    /** Count of registered rule capsule stems (`7`). */                                                             // | || [O.4] FC_F3     ||
+    /**
+     * Count of registered rule capsule stems (`7`).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub capsule_count: u32,                                                                                          // | || [POD] CAPSULES  ||
-    /** Count of matched pairs observed during evaluation (`0..=7`). */                                              // | || [O.4] FC_F4     ||
+    /**
+     * Count of matched pairs observed during evaluation (`0..=7`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub matched_pairs: u32,                                                                                          // | || [POD] MATCHED   ||
-    /** Macro CPI- rail ground clarity (`+1`, `0`, `-1`, `-2`). */                                                   // | || [O.4] FC_F5     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail parity disposition (`+1`, `0`, `-1`, `-2`). */                                                // | || [O.4] FC_F6     ||
+    /**
+     * Micro -SI rail parity disposition (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`). */                                                 // | || [O.4] FC_F7     ||
+    /**
+     * Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Explicit zero alignment pad byte locking exact 20-byte ABI size. */                                          // | || [O.4] FC_F8     ||
+    /**
+     * Explicit zero alignment pad byte locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Proof Sheet POD synthesized in Block 4.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone summary and zero alignment pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (`4 + 2 + 2 + 8*1 = 16B`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601..0604 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct ParityProofSheet {                                                                                        // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                                     // | || [O.4] PS_F1     ||
+    /**
+     * Earned baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`601..=604`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`601..=604`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live parity verdict (`+1`, `0`, `-1`, or `-2`). */                                                 // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live parity verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant (`+1`, `0`, `-1`, or `-2`). */                                        // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -308,7 +408,19 @@ pub struct ParityProofSheet {                                                   
 /**
  * Resolves a rule contract path inside `rules_dir`, preferring `<stem>/<stem>.<ext>` capsules.
  *
- * Falls back cleanly to flat `<stem>.<ext>` when present or when no capsule subdirectory exists.
+ * # Arguments
+ * - `rules_dir`: Root directory containing nested capsule subdirectories or flat rule files.
+ * - `stem`: Canonical rule capsule stem (`"structural_rulers"`, etc.).
+ * - `ext`: File extension without leading dot (`"toml"` or `"tablet"`).
+ *
+ * # Returns
+ * Resolved [`PathBuf`], falling back to flat `<stem>.<ext>` when nested file/dir is absent.
+ *
+ * # Panics & Invariants
+ * - Never panics; performs read-only filesystem metadata checks only.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; missing paths surface `[E-RULE-0601]` on subsequent read.
  */                                                                                                                  // | || [B.1] DOC_RRF   ||
 #[must_use]                                                                                                          // | || [B.1] MU_RRF    ||
 pub fn resolve_rule_file(rules_dir: &Path, stem: &str, ext: &str) -> PathBuf {                                       // | || [B.1] FN_RRF    ||
@@ -324,6 +436,18 @@ pub fn resolve_rule_file(rules_dir: &Path, stem: &str, ext: &str) -> PathBuf {  
 }                                                                                                                    // | || [B.1] FN_RRFE   ||
 /**
  * Returns `true` when all 7 canonical rule stems have both `.toml` and `.tablet` files on disk.
+ *
+ * # Arguments
+ * - `rules_dir`: Candidate rules directory to inspect across `RULE_CAPSULE_STEMS`.
+ *
+ * # Returns
+ * `true` iff all 14 paired `.toml` and `.tablet` rule files exist as regular files.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly read-only metadata probe across all 7 stems.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; caller may surface `[E-RULE-0601]` when `false`.
  */                                                                                                                  // | || [B.1] DOC_HAR   ||
 #[must_use]                                                                                                          // | || [B.1] MU_HAR    ||
 pub fn has_all_rule_files(rules_dir: &Path) -> bool {                                                                // | || [B.1] FN_HAR    ||
@@ -334,6 +458,18 @@ pub fn has_all_rule_files(rules_dir: &Path) -> bool {                           
 }                                                                                                                    // | || [B.1] FN_HARE   ||
 /**
  * Discovers `<TRACK 7>/validator/rules` automatically from `CARGO_MANIFEST_DIR` or workspace cwd.
+ *
+ * # Arguments
+ * - None; resolves relative to compile-time `CARGO_MANIFEST_DIR` and current working directory.
+ *
+ * # Returns
+ * `Some(PathBuf)` pointing at the located rules directory, or `None` when running offline.
+ *
+ * # Panics & Invariants
+ * - Never panics; gracefully falls back to uncanonicalized path if `fs::canonicalize` fails.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; `None` lets callers fall back cleanly to `RuleSource::BuiltinRev5`.
  */                                                                                                                  // | || [B.1] DOC_DDR   ||
 #[must_use]                                                                                                          // | || [B.1] MU_DDR    ||
 pub fn discover_default_rules_dir() -> Option<PathBuf> {                                                             // | || [B.1] FN_DDR    ||
@@ -359,8 +495,21 @@ pub fn discover_default_rules_dir() -> Option<PathBuf> {                        
 /**
  * Default [`RuleFilePreAuditor`] running Rung-3 universal hygiene against `bootstrap` rulers.
  *
- * Uses strictly downward [`audit_common_hygiene_with_rules`] and increments `report.items_checked`
- * so direct `load_ruleset_from_dir` calls stay completely acyclic with zero upward dependencies.
+ * # Arguments
+ * - `path`: Rule file path recorded on any hygiene finding.
+ * - `bytes`: Raw rule file bytes inspected for ASCII, UTF-8, and 5-Block hygiene.
+ * - `_is_tablet`: Unused tablet indicator (reserved for richer caller-injected pre-auditors).
+ * - `bootstrap`: Compiled Rev-5 [`RuleSet`] governing baseline hygiene rulers.
+ * - `report`: Mutable [`CheckReport`] accumulating findings and `items_checked` count.
+ *
+ * # Returns
+ * `()` after running downward `audit_common_hygiene_with_rules` and incrementing `items_checked`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly downward-DAG with zero upward imports into format auditors.
+ *
+ * # Diagnostic & DAR Codes
+ * - Delegates universal hygiene findings (`[E-CORE-1001..1009]`) to Rung 3 `core`.
  */                                                                                                                  // | || [B.2] DOC_DHP   ||
 pub fn default_hygiene_rule_preaudit(                                                                                // | || [B.2] FN_DHP1   ||
     path: &Path,                                                                                                     // | || [B.2] FN_DHP2   ||
@@ -375,8 +524,21 @@ pub fn default_hygiene_rule_preaudit(                                           
 /**
  * Compares independent `.toml` and `.tablet` [`RuleSet`] parses for exact 1:1 structural parity.
  *
+ * # Arguments
+ * - `from_toml`: [`RuleSet`] hydrated from disk `.toml` rule contracts.
+ * - `from_tablet`: [`RuleSet`] hydrated independently from paired `.tablet` twin stones.
+ *
+ * # Returns
+ * `Ok(())` when `from_toml == from_tablet` across all 227 schema fields.
+ *
  * # Errors
- * Returns `[E-RULE-0603 | Tryte5 251/0xFB TrapParityCrc]` diagnostic text when witnesses diverge.
+ * Returns `Err(&'static str)` describing the divergence whenever the two rule sets differ.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure structural equality comparison with zero side effects.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0603 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: witness mismatch error.
  */                                                                                                                  // | || [B.2] DOC_DRP   ||
 pub fn diff_ruleset_parity(from_toml: &RuleSet, from_tablet: &RuleSet) -> Result<(), &'static str> {                 // | || [B.2] FN_DRP    ||
     if from_toml == from_tablet {                                                                                    // | || [B.2] DRP_EQ    ||
@@ -388,10 +550,21 @@ pub fn diff_ruleset_parity(from_toml: &RuleSet, from_tablet: &RuleSet) -> Result
 /**
  * Classifies observed capsule parity metrics into quad-state [`ParityStatus`].
  *
+ * # Arguments
+ * - `matched_pairs`: Count of matched `.toml` / `.tablet` capsule pairs (`7` full, `2..=6` min).
+ * - `io_or_parse_err`: `true` if any rule file failed disk I/O or syntax parsing.
+ * - `parity_mismatch`: `true` if independent `.toml` and `.tablet` parses diverged.
+ * - `rev_ok`: `true` when `PARITY_REV == 5` and static downward seals hold.
+ *
+ * # Returns
+ * Quad-state [`ParityStatus`] (`Halt`, `Rollback`, `Await`, or `Proceed`).
+ *
+ * # Panics & Invariants
+ * - Pure `const fn`; never panics; checks fail-closed `rev_ok` halt before rollback or await.
+ *
  * # Diagnostic & DAR Codes
- * - `!rev_ok` -> `ParityStatus::Halt` (`[E-RULE-0604 | Tryte5 243/0xF3 Halt]`)
- * - `io_or_parse_err` or `parity_mismatch` or `matched_pairs < 2` -> `Rollback` (`E-RULE-0601..03`)
- * - `matched_pairs >= 7` -> `Proceed`; `2..=6` -> `Await`
+ * - `[E-RULE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `!rev_ok` -> `ParityStatus::Halt`.
+ * - `[E-RULE-0601..0603 | Tryte5 244..251]`: I/O, parse, parity, or `< 2` pairs -> `Rollback`.
  */                                                                                                                  // | || [B.2] DOC_EPS   ||
 #[must_use]                                                                                                          // | || [B.2] MU_EPS    ||
 pub const fn eval_parity_status(                                                                                     // | || [B.2] FN_EPS1   ||
@@ -419,10 +592,45 @@ pub const fn eval_parity_status(                                                
 // || | DOC: HOW  - `load_ruleset_from_dir_with` accepts any `RuleFilePreAuditor`; `load_ruleset_from_dir` uses default.| || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Coded Dual-Witness Loader & Default Wrapper ([STD]) ]---------------------------------------------- | || [B.3.1] LDR_FNS ||
 // || | - - [ Group B.3.1.a: DAR Ticket Helper, Callback Loader & Default Loader ] - - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+/**
+ * Constructs a Block-3 `Tier2Semantic` [`DarRepairTicket`] anchored at room `B.3.1`.
+ *
+ * # Arguments
+ * - `code`: Structured [`OmniDiagCode`] (`E-RULE-0601..0603`) identifying the parity fault.
+ * - `action_hint`: Static DAR remediation tag (`"RULES_IO_READ"`, `"RULES_PAIR_SYNC"`, etc.).
+ *
+ * # Returns
+ * Populated [`DarRepairTicket`] ready for `CheckReport::push_dar_issue`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation inside ticket construction.
+ *
+ * # Diagnostic & DAR Codes
+ * - Wraps `[E-RULE-0601..0603 | Tryte5 244..251]` passed in via `code`.
+ */                                                                                                                  // | || [B.3] DOC_TKT   ||
 fn make_parity_ticket(code: OmniDiagCode, action_hint: &'static str) -> DarRepairTicket {                            // | || [B.3] FN_TKT    ||
     let coord = DiagCoord::in_block_room(3, "B.3.1", None, Some(0));                                                 // | || [B.3] TKT_CRD   ||
     DarRepairTicket::new(code, coord, DarRepairTier::Tier2Semantic, action_hint, None)                               // | || [B.3] TKT_NEW   ||
 }                                                                                                                    // | || [B.3] FN_TKTE   ||
+/**
+ * Reads a rule capsule file from disk and runs `pre_audit`, emitting `E-RULE-0601` on I/O error.
+ *
+ * # Arguments
+ * - `path`: Rule file path to read from disk.
+ * - `is_tablet`: `true` when reading a `.tablet` stone, `false` for `.toml`.
+ * - `bootstrap`: Compiled Rev-5 [`RuleSet`] forwarded into `pre_audit`.
+ * - `pre_audit`: Caller-supplied [`RuleFilePreAuditor`] callback executed on raw bytes.
+ * - `report`: Mutable [`CheckReport`] recording pre-audit or I/O findings.
+ *
+ * # Returns
+ * `Some(Vec<u8>)` with the file bytes on success, or `None` after pushing an `E-RULE-0601` issue.
+ *
+ * # Panics & Invariants
+ * - Never panics; handles missing or unreadable files cleanly without aborting parity discovery.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: pushed when `fs::read` fails.
+ */                                                                                                                  // | || [B.3] DOC_RCR   ||
 fn read_checked_rule_file(                                                                                           // | || [B.3] FN_RCR1   ||
     path: &Path,                                                                                                     // | || [B.3] FN_RCR2   ||
     is_tablet: bool,                                                                                                 // | || [B.3] FN_RCR3   ||
@@ -443,6 +651,29 @@ fn read_checked_rule_file(                                                      
         }                                                                                                            // | || [B.3] RCR_ERE   ||
     }                                                                                                                // | || [B.3] RCR_ME    ||
 }                                                                                                                    // | || [B.3] FN_RCRE   ||
+/**
+ * Invokes `parser` on optional rule capsule bytes when present, returning `Ok(())` when `None`.
+ *
+ * # Type Parameters
+ * - `F`: Parser closure or function pointer `FnOnce(&[u8], &mut RuleSet) -> Result<(), String>`.
+ *
+ * # Arguments
+ * - `bytes`: Optional raw bytes of an optional 5-Block rule capsule.
+ * - `out`: Mutable [`RuleSet`] updated in place when `bytes` is `Some`.
+ * - `parser`: Capsule parser invoked on `raw` when present.
+ *
+ * # Returns
+ * `Ok(())` if `bytes` is `None` or `parser` succeeds.
+ *
+ * # Errors
+ * Propagates `Err(String)` verbatim when `parser` fails.
+ *
+ * # Panics & Invariants
+ * - Never panics; invokes `parser` at most once.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: propagated to caller on `Err`.
+ */                                                                                                                  // | || [B.3] DOC_POP   ||
 fn parse_optional_pair<F>(                                                                                           // | || [B.3] FN_POP1   ||
     bytes: Option<&[u8]>,                                                                                            // | || [B.3] FN_POP2   ||
     out: &mut RuleSet,                                                                                               // | || [B.3] FN_POP3   ||
@@ -456,10 +687,22 @@ where                                                                           
 /**
  * Audits and loads paired `.toml`/`.tablet` rule contracts using an injected `pre_audit` callback.
  *
- * # Diagnostic & DAR Codes Emitted
- * - `E-RULE-0601` (`TrapBus`): Any required or active rule capsule file cannot be read from disk.
- * - `E-RULE-0602` (`Rollback`): TOML or `.tablet` parser rejects malformed rule syntax or values.
- * - `E-RULE-0603` (`TrapParityCrc`): Independent `.toml` and `.tablet` parses diverge structurally.
+ * # Arguments
+ * - `rules_dir`: Directory holding the `2` mandatory + `5` optional rule capsule pairs.
+ * - `pre_audit`: Caller-supplied [`RuleFilePreAuditor`] invoked on every read rule file.
+ * - `report`: Mutable [`CheckReport`] recording pre-audit issues, DAR tickets, and trace lines.
+ *
+ * # Returns
+ * Tuple `(RuleSet, RuleSource)` yielding `DiskParity` on success or `BuiltinRev5` on fallback.
+ *
+ * # Panics & Invariants
+ * - Never panics; falls back safely to `RuleSet::builtin_rev5()` if any read or parse fails.
+ * - Proves `from_toml == from_tablet` before reporting clean disk parity.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: missing or unreadable capsule file.
+ * - `[E-RULE-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: TOML or `.tablet` parse error.
+ * - `[E-RULE-0603 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `.toml`/`.tablet` mismatch.
  */                                                                                                                  // | || [B.3] DOC_LRW   ||
 pub fn load_ruleset_from_dir_with(                                                                                   // | || [B.3] FN_LRW1   ||
     rules_dir: &Path,                                                                                                // | || [B.3] FN_LRW2   ||
@@ -599,8 +842,18 @@ pub fn load_ruleset_from_dir_with(                                              
 /**
  * Loads and audits paired rule contracts using downward [`default_hygiene_rule_preaudit`].
  *
- * Callers that want full format-specific pre-audits pass a custom callback into
- * [`load_ruleset_from_dir_with`].
+ * # Arguments
+ * - `rules_dir`: Directory holding the paired `.toml` and `.tablet` rule contracts.
+ * - `report`: Mutable [`CheckReport`] recording hygiene findings, DAR tickets, and traces.
+ *
+ * # Returns
+ * Tuple `(RuleSet, RuleSource)` yielding `DiskParity` on success or `BuiltinRev5` on fallback.
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates directly to [`load_ruleset_from_dir_with`] with zero upward coupling.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601..0603 | Tryte5 244..251]`: emitted via `load_ruleset_from_dir_with`.
  */                                                                                                                  // | || [B.3] DOC_LRD   ||
 pub fn load_ruleset_from_dir(rules_dir: &Path, report: &mut CheckReport) -> (RuleSet, RuleSource) {                  // | || [B.3] FN_LRD    ||
     load_ruleset_from_dir_with(rules_dir, default_hygiene_rule_preaudit, report)                                     // | || [B.3] LRD_RET   ||
@@ -668,8 +921,20 @@ const _: () = assert!(                                                          
 /**
  * Executes non-destructive in-memory self-audit across parity diffing and T4 status evaluation.
  *
+ * # Arguments
+ * - None; tests equal/diverged `RuleSet` pairs and all 5 quad-state `eval_parity_status` paths.
+ *
+ * # Returns
+ * `Ok(())` when all Rung-4F parity invariants hold cleanly.
+ *
  * # Errors
- * Returns `Err("[E-RULE-0604] ...")` (`Tryte5 243/0xF3 Halt`) if parity detection drifts.
+ * Returns `Err(&'static str)` tagged `E-RULE-0604` if revision, stems, diff, or status drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; purely in-memory with zero filesystem I/O or global mutation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit probe failure.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn parity_self_audit() -> Result<(), &'static str> {                                                             // | || [A.2] FN_SA     ||
     let base = RuleSet::builtin_rev5();                                                                              // | || [A.2] SA_BASE   ||
@@ -699,10 +964,20 @@ pub fn parity_self_audit() -> Result<(), &'static str> {                        
 /**
  * Runs the `rules::parity` Signal Triad gate returning [`ParityStatus`].
  *
+ * # Arguments
+ * - `matched_pairs`: Count of matched `.toml` / `.tablet` rule capsule pairs (`0..=7`).
+ * - `io_or_parse_err`: `true` if any rule file failed disk read or syntax parsing.
+ * - `parity_mismatch`: `true` if independent `.toml` and `.tablet` parses diverged.
+ *
+ * # Returns
+ * Quad-state [`ParityStatus`] (`Halt`, `Rollback`, `Await`, or `Proceed`).
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed to `Halt` when `parity_self_audit` fails.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `ParityStatus::Halt` (`[E-RULE-0604 | Tryte5 243/0xF3 Halt]`)
- * - IO/parse error -> `ParityStatus::Rollback` (`[E-RULE-0601..0602]`)
- * - Witness divergence -> `ParityStatus::Rollback` (`[E-RULE-0603 | Tryte5 251/0xFB]`)
+ * - `[E-RULE-0601..0603 | Tryte5 244..251]`: IO, parse, or mismatch yields `Rollback`.
+ * - `[E-RULE-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit failure yields `Halt`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn parity_triad_gate(                                                                                            // | || [A.3] FN_TG1    ||
@@ -729,6 +1004,22 @@ pub fn parity_triad_gate(                                                       
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
     use crate::core::T4Verdict;                                                                                      // | || [A.4] USE_T4    ||
+    /**
+     * Test-only [`RuleFilePreAuditor`] stub counting invoked rule files without running checks.
+     *
+     * # Arguments
+     * - `_path`, `_bytes`, `_is_tablet`, `_bootstrap`: Ignored callback arguments.
+     * - `report`: Mutable [`CheckReport`] whose `items_checked` counter is incremented by `1`.
+     *
+     * # Returns
+     * `()` after incrementing `report.items_checked`.
+     *
+     * # Panics & Invariants
+     * - Never panics; isolates callback injection tests from hygiene check output.
+     *
+     * # Diagnostic & DAR Codes
+     * - None emitted directly; validates callback dispatch inside `test_parity_sec3_*`.
+     */                                                                                                              // | || [A.4] CB_DOC    ||
     fn noop_counting_preaudit(                                                                                       // | || [A.4] CB_FN1    ||
         _path: &Path,                                                                                                // | || [A.4] CB_FN2    ||
         _bytes: &[u8],                                                                                               // | || [A.4] CB_FN3    ||
@@ -738,6 +1029,21 @@ mod tests {                                                                     
     ) {                                                                                                              // | || [A.4] CB_FN7    ||
         report.items_checked += 1;                                                                                   // | || [A.4] CB_INC    ||
     }                                                                                                                // | || [A.4] CB_FNE    ||
+    /**
+     * Sec 1 Always Pass (`B.1`..`B.3`): proves live `validator/rules/` 7-pair disk parity.
+     *
+     * # Arguments
+     * - None; discovers `validator/rules/` and loads all 14 paired `.toml`/`.tablet` files.
+     *
+     * # Returns
+     * `()` when loaded rules equal `RuleSet::builtin_rev5()` with `14` items checked cleanly.
+     *
+     * # Panics & Invariants
+     * - Panics via `expect`/`assert!` only if disk rule capsules drift from `builtin_rev5()`.
+     *
+     * # Diagnostic & DAR Codes
+     * - Verifies `+1:PROCEED` (`0` issues across `[E-RULE-0601..0604]`).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_parity_sec1_always_pass_default_disk_rules() {                                                           // | || [A.4] SEC1_PASS ||
         let dir = discover_default_rules_dir().expect("default validator/rules dir must exist");                     // | || [A.4] T1_DIR    ||
@@ -750,6 +1056,21 @@ mod tests {                                                                     
         assert_eq!(r.items_checked, 14);                                                                             // | || [A.4] T1_CNT    ||
         assert!(!r.traces.is_empty());                                                                               // | || [A.4] T1_TR     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail (`B.3`): verifies missing rules directory falls back with `E-RULE-0601`.
+     *
+     * # Arguments
+     * - None; loads `/nonexistent/rules` and inspects fallback source and DAR issue codes.
+     *
+     * # Returns
+     * `()` when `BuiltinRev5` fallback and 4 `DIAG_RULE_PARITY_IO_MISSING` errors are recorded.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if missing rule files fail to emit `E-RULE-0601` cleanly.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-RULE-0601 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]` directly.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_parity_sec2_never_fail_missing_dir_emits_e_rule_0601() {                                                 // | || [A.4] SEC2_FAIL ||
         let mut r = CheckReport::default();                                                                          // | || [A.4] T2_REP    ||
@@ -760,6 +1081,21 @@ mod tests {                                                                     
         assert_eq!(r.error_count(), 4);                                                                              // | || [A.4] T2_CNT    ||
         assert!(r.issues.iter().all(|iss| iss.diag_code == Some(DIAG_RULE_PARITY_IO_MISSING)));                      // | || [A.4] T2_CODE   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants (Block 3 B.2/B.3 & triad gate): verifies diffing, callback & `Await`.
+     *
+     * # Arguments
+     * - None; checks `diff_ruleset_parity`, `noop_counting_preaudit`, and 2-pair `Await` gate.
+     *
+     * # Returns
+     * `()` when parity divergence errors, custom callback runs 14x, and 2-pair yields `Await`.
+     *
+     * # Panics & Invariants
+     * - Panics via `expect`/`assert!` only if diffing or callback injection regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-RULE-0603 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]` diff path.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_parity_sec3_invariants_diff_and_custom_callback() {                                                      // | || [A.4] SEC3_INV  ||
         let base = RuleSet::builtin_rev5();                                                                          // | || [A.4] T3_BASE   ||
@@ -774,6 +1110,21 @@ mod tests {                                                                     
         assert_eq!(r.items_checked, 14);                                                                             // | || [A.4] T3_CNT    ||
         assert_eq!(parity_triad_gate(2, false, false), ParityStatus::Await);                                         // | || [A.4] T3_AW     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence (`A.5`/`C.1`..`C.4`): verifies 16B Proof Sheet, 20B card, and `0x20` commit.
+     *
+     * # Arguments
+     * - None; probes nominal (`7` pairs) and mismatch Proof Sheets plus flight card commit gate.
+     *
+     * # Returns
+     * `()` when nominal earns `0x20` and mismatch withholds baton with `escalation_code == 603`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if Proof Sheet, rail label, or commit gate invariants break.
+     *
+     * # Diagnostic & DAR Codes
+     * - Confirms `0` escalations on nominal and `[E-RULE-0603]` (`603`) on mismatch.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_parity_sec4_emergence_proof_sheet_and_commit_gate() {                                                    // | || [A.4] SEC4_EMER ||
         let ps_ok = parity_proof_sheet(7, false, false);                                                             // | || [A.4] T4_PSOK   ||
@@ -805,9 +1156,20 @@ mod tests {                                                                     
 /**
  * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`ParityProofSheet`].
  *
- * Releases `earned_baton != 0` (carrying `PARITY_BATON_BIT = 0x20` in the high 16 bits) strictly
- * when `validity > 0` and `t4_verdict >= 0`. Withholds `0` and stamps `escalation_code` (`601`,
- * `603`, or `604`) on any IO, parity mismatch, or self-audit failure.
+ * # Arguments
+ * - `matched_pairs`: Count of matched `.toml` / `.tablet` rule capsule pairs (`0..=7`).
+ * - `io_or_parse_err`: `true` if any rule capsule failed disk read or parsing.
+ * - `parity_mismatch`: `true` if `.toml` and `.tablet` rule parses diverged.
+ *
+ * # Returns
+ * 16-byte [`ParityProofSheet`] carrying `PARITY_BATON_BIT` (`0x20`) when `validity > 0` and
+ * `t4_verdict >= 0`, or `earned_baton = 0` with `escalation_code` (`601`, `603`, `604`) on fault.
+ *
+ * # Panics & Invariants
+ * - Never panics; interlocks on all downward Rung 1..3 and Rung 4A..4E `*_SEALED == 1` flags.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0601..0604 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn parity_proof_sheet(                                                                                           // | || [A.5] FN_PS1    ||
@@ -923,9 +1285,26 @@ pub fn parity_proof_sheet(                                                      
 // || | ---[ C.1.1: Live Flight Card & Audit-Gated Readiness Port ([MIN/REQ]) ]---------------------------------------  | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich Execution & Non-Panicking Status Handshake ] - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
- * Populates a 20-byte stack [`ParityFlightCard`] from Block 4 [`parity_proof_sheet`] (`1x`).
+ * Populates a 20-byte stack [`ParityFlightCard`] from Block 4 [`parity_proof_sheet`] once (`1x`).
  *
- * Sets `baton_bit = PARITY_BATON_BIT` (`0x20`) strictly when `ps.earned_baton != 0`.
+ * # Arguments
+ * - `matched_pairs`: Count of `.toml`/`.tablet` rule pairs that agreed 1:1 (`7` nominal).
+ * - `io_or_parse_err`: `true` if any disk read or parser failure occurred while loading pairs.
+ * - `parity_mismatch`: `true` if any `.toml` record diverged from its `.tablet` twin.
+ *
+ * # Returns
+ * A fixed 20-byte `#[repr(C)]` [`ParityFlightCard`] carrying Rev 5, `PARITY_BATON_BIT` (`0x20`)
+ * strictly when `ps.earned_baton != 0`, capsule counts, rails, and Tryte5 sentinel trunk.
+ *
+ * # Panics & Invariants
+ * Never panics. Delegates evaluation strictly once (`1x`) to Block 4 [`parity_proof_sheet`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: All 7 pairs agree 1:1 with `0x20` earned.
+ * - `[I-RULE-0000 | Tryte5 Await (245)]`: Minimal 2..6 pair custom ruleset held calmly at rest.
+ * - `[E-RULE-0601 | Tryte5 TrapBus (248)]`: Disk read or parse rollback (`io_or_parse_err`).
+ * - `[E-RULE-0603 | Tryte5 TrapParityCrc (251)]`: `.toml != .tablet` divergence caught.
+ * - `[E-RULE-0604 | Tryte5 Halt (243)]`: Self-audit trip or broken Rev 5 pin locks fail-closed.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn parity_flight_card(                                                                                           // | || [C.1] FN_FC1    ||
@@ -958,14 +1337,40 @@ pub fn parity_flight_card(                                                      
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
- * Returns `true` when Rung-4F `rules::parity` earns a non-zero baton via [`parity_proof_sheet`].
+ * Reports whether Rung-4F `rules::parity` earns a non-zero baton via [`parity_proof_sheet`].
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `parity_proof_sheet(7, false, false).earned_baton != 0`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Never panics. Runs a zero-I/O in-memory Proof Sheet check over the nominal 7-pair baseline.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `true` when Rung-4F parity leaf is ready.
+ * - `[E-RULE-0604 | Tryte5 Halt (243)]`: `false` when self-audit or downward seal checks fail.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_parity_ready() -> bool {                                                                                   // | || [C.1] FN_RDY    ||
     parity_proof_sheet(7, false, false).earned_baton != 0                                                            // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
- * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-4F parity leaf health checks.
+ * Returns a human-readable readiness label for Rung-4F parity leaf health checks.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_parity_ready`] returns `true`, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Allocates zero heap memory and returns a static string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `"READY"` when Rung-4F parity leaf is operational.
+ * - `[E-RULE-0604 | Tryte5 Halt (243)]`: `"UNAVAILABLE"` when parity self-audit trips closed.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn parity_status() -> &'static str {                                                                             // | || [C.1] FN_STS    ||
@@ -985,6 +1390,21 @@ pub fn parity_status() -> &'static str {                                        
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`ParityFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`ParityFlightCard`] synthesized by [`parity_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Checks fail-closed halt states before rollback, await, proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `"CLEAR:PROCEED"` when all 7 pairs agree 1:1.
+ * - `[I-RULE-0000 | Tryte5 Await (245)]`: `"CLEAR:AWAIT"` on minimal 2..6 pair custom rulesets.
+ * - `[E-RULE-0601..0603 | Tryte5 Rollback (244)]`: `"THROW:ROLLBACK"` on I/O, parse, or mismatch.
+ * - `[E-RULE-0604 | Tryte5 Halt (243)]`: `"TRIP:HALT"` on broken Rev 5 pin or self-audit trip.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_parity_rail_label(card: &ParityFlightCard) -> &'static str {                                    // | || [C.2] FN_PRL    ||
@@ -999,14 +1419,45 @@ pub const fn project_parity_rail_label(card: &ParityFlightCard) -> &'static str 
     }                                                                                                                // | || [C.2] PRL_END   ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
- * Projects a [`ParityFlightCard`] onto its Track 0 aligned Tryte5 sentinel octet (`243..=251`).
+ * Projects a [`ParityFlightCard`] onto its Track 0 aligned Tryte5 sentinel octet (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`ParityFlightCard`] produced by Rung-4F closing probes.
+ *
+ * # Returns
+ * The raw `u8` Tryte5 trunk value stored in `card.tryte5_trunk`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and performs zero side effects.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `246` on 7/7 1:1 parity closure.
+ * - `[I-RULE-0000 | Tryte5 Await (245)]`: `245` on partial valid custom rulesets.
+ * - `[E-RULE-0601..0604 | Tryte5 243..=251]`: Fault trunk (`TrapBus`, `TrapParityCrc`, or `Halt`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_parity_tryte5(card: &ParityFlightCard) -> u8 {                                                  // | || [C.2] FN_PT5    ||
     card.tryte5_trunk                                                                                              // ==| || [C.2] PT5_RET   ||
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
- * Projects a [`ParityFlightCard`] onto its canonical diagnostic code tag (`E-RULE-0601..0604`).
+ * Projects a [`ParityFlightCard`] onto its canonical diagnostic code tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`ParityFlightCard`] carrying rails and Tryte5 trunk.
+ *
+ * # Returns
+ * A static tag string among `"E-RULE-0604"`, `"E-RULE-0603"`, `"E-RULE-0601"`, `"I-RULE-0000"`,
+ * or `"T-RULE-0000"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Prioritizes fail-closed halt (`E-RULE-0604`) before parity/IO.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0604 | Tryte5 Halt (243)]`: Returned when macro rail `<= 0` or micro rail `<= Halt`.
+ * - `[E-RULE-0603 | Tryte5 TrapParityCrc (251)]`: Returned when `.toml != .tablet` divergence hits.
+ * - `[E-RULE-0601 | Tryte5 TrapBus (248)]`: Returned on I/O or parse rollback.
+ * - `[I-RULE-0000 | Tryte5 Await (245)]`: Returned on calm `0:AWAIT` partial rulesets.
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Returned when all 7 pairs clear 1:1.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_parity_diag_tag(card: &ParityFlightCard) -> &'static str {                                      // | || [C.2] FN_PDT    ||
@@ -1029,9 +1480,28 @@ pub const fn project_parity_diag_tag(card: &ParityFlightCard) -> &'static str { 
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity constant matching Block 1 `@id`. */                                      // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Fixed to `"omnicode.track7.validator.omnicheck.rules.parity"`. Never empty; checked at compile
+ * time by [`can_commit_parity_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: Stable telemetry identifier for Rung-4F parity logs.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const PARITY_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.rules.parity";                             // ==| || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Rung-4F parity leaf closure cleanly (`1`). */                         // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Rung-4F parity leaf closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Compile-time constant `1u32` verified by `rules/mod.rs` and [`can_commit_parity_card`] to lock
+ * Rung-4F closure in O(1) without redundant re-climbs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `1` certifies Rung-4F `0x20` joint seal is active.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Hub compile-time caliper fails if this seal is not `1`.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const PARITY_SEALED: u32 = 1;                                                                                  // ==| || [C.3] SEALED=1  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1043,6 +1513,21 @@ pub const PARITY_SEALED: u32 = 1;                                               
 // || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit Rung-4F baton `0x20`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`ParityFlightCard`] under atomic commit verification.
+ *
+ * # Returns
+ * `true` strictly when `PARITY_SEALED == 1`, `PARITY_MODULE_ID` is non-empty, `interface_rev == 5`,
+ * `baton_bit == PARITY_BATON_BIT`, `macro_cpi > 0`, `micro_si >= Await`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Refuses `-1:ROLLBACK`, `NULL:HALT`, and non-zero padding cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `true` on clean `+1:PROCEED` parity cards.
+ * - `[I-RULE-0000 | Tryte5 Await (245)]`: `true` on calm `0:AWAIT` partial ruleset cards.
+ * - `[E-RULE-0601..0604 | Tryte5 243..=251]`: `false` on any rollback, mismatch, or halt card.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_parity_card(card: &ParityFlightCard) -> bool {                                               // | || [C.4] FN_CAN    ||
@@ -1057,8 +1542,23 @@ pub const fn can_commit_parity_card(card: &ParityFlightCard) -> bool {          
 /**
  * Atomically verifies [`can_commit_parity_card`] before releasing Rung-4F baton bit (`0x20`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`ParityFlightCard`] requesting Rung-4F baton release.
+ *
+ * # Returns
+ * `Ok(PARITY_BATON_BIT)` (`0x20`) when [`can_commit_parity_card`] clears cleanly.
+ *
  * # Errors
- * Returns `Err(ParityStatus::Halt)` (`E-RULE-0604`) or `Err(ParityStatus::Rollback)` (`0601..03`).
+ * - Returns `Err(ParityStatus::Halt)` when `macro_cpi <= 0` or `micro_si <= ParityStatus::Halt`.
+ * - Returns `Err(ParityStatus::Rollback)` for all other non-committable fault or mismatch cards.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Enforces fail-closed halt before rollback.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0000 | Tryte5 Proceed (246)]`: `Ok(0x20)` on verified 7/7 parity closure.
+ * - `[E-RULE-0601..0603 | Tryte5 Rollback (244)]`: `Err(ParityStatus::Rollback)` on IO/mismatch.
+ * - `[E-RULE-0604 | Tryte5 Halt (243)]`: `Err(ParityStatus::Halt)` on self-audit or pin trip.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_parity_baton(card: &ParityFlightCard) -> Result<u32, ParityStatus> {                             // | || [C.4] FN_CMT    ||
     if !can_commit_parity_card(card) {                                                                               // | || [C.4] CMT_CHK   ||

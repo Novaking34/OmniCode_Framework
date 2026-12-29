@@ -55,7 +55,7 @@
 # || | @seams         in: <../Makefile | terminal> | out: <target/release/omni | omnicode/Makefile> | check: track_7    | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active Make/bash lane).    | || [M.6] INVAR 1   ||
 # || |                2. Zero literal `\t` (`$(eval .RECIPEPREFIX := >)`), zero `\` splits, zero active Python.         | || [M.6] INVAR 2   ||
-# || |                3. Never put colon-bearing `<TRACK N> : {...}` paths in Make prereqs; wrap vars in `$(eval ...)`. | || [M.6] INVAR 3   ||
+# || |                3. Never put `<TRACK N> :` in prereqs; use `$(eval ...)` & `# DOC:` DAR [E-LANG-0601..0604].      | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||

@@ -17,6 +17,11 @@
 # || | DOC: HOW  - Pure read-only filesystem checks returning `RUNNER_EXIT_FAIL` (`1`) on any layout violation.         | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Source Layout & Zero-Repo-Bin Isolation Check (`runner_verify_layout`) ]---------------------------- | || [A.1.1] LAYOUT  ||
 # || | - - [ Group A.1.1.a: `runner_verify_layout` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+# DOC: runner_verify_layout verifies rev pin, go.mod presence, and external cache isolation.                          # | || [A.1] DOC_VL1   ||
+#   Parameters: none (checks readonly Block 2 path & policy pins).                                                    # | || [A.1] DOC_VL2   ||
+#   Returns / Exit Codes: 0 on clean layout, $RUNNER_EXIT_FAIL (1) on any drift.                                      # | || [A.1] DOC_VL3   ||
+#   Invariants: Read-only check enforcing CACHE_ROOT != TOOL_ROOT (zero_repo_bins).                                   # | || [A.1] DOC_VL4   ||
+#   DAR: [E-LANG-0902 | Tryte5 244/0xF4 Rollback] on missing go.mod or repo cache leak.                               # | || [A.1] DOC_VL5   ||
 runner_verify_layout() {                                                                                              # | || [A.1] FN_VL     ||
     [ "$RUNNER_INTERFACE_REV" -eq 5 ] || return "$RUNNER_EXIT_FAIL"                                                   # | || [A.1] VL_REV    ||
     [ "$RUNNER_ZERO_REPO_BINS" = "true" ] || return "$RUNNER_EXIT_FAIL"                                               # | || [A.1] VL_ZRB    ||
@@ -31,6 +36,11 @@ runner_verify_layout() {                                                        
 # || | DOC: HOW  - Chains `runner_verify_layout` and `command -v go >/dev/null 2>&1`.                                   | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Toolchain Presence & Layout Guard (`runner_self_audit`) ]------------------------------------------- | || [A.2.1] AUDIT   ||
 # || | - - [ Group A.2.1.a: `runner_self_audit` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+# DOC: runner_self_audit validates layout and confirms the `go` toolchain exists on PATH.                             # | || [A.2] DOC_SA1   ||
+#   Parameters: none.                                                                                                 # | || [A.2] DOC_SA2   ||
+#   Returns / Exit Codes: 0 on ready, 1 on layout fault, 127 if `go` is absent.                                       # | || [A.2] DOC_SA3   ||
+#   Invariants: Zero filesystem writes; safe under `--audit-only`.                                                    # | || [A.2] DOC_SA4   ||
+#   DAR: [E-LANG-0902 | Rollback] -> 1; [E-LANG-0904 | Halt] -> 127.                                                  # | || [A.2] DOC_SA5   ||
 runner_self_audit() {                                                                                                 # | || [A.2] FN_SA     ||
     runner_verify_layout || return "$RUNNER_EXIT_FAIL"                                                                # | || [A.2] SA_VL     ||
     if ! command -v go >/dev/null 2>&1; then                                                                          # | || [A.2] SA_GO     ||
@@ -47,10 +57,10 @@ runner_self_audit() {                                                           
 # || | ---[ A.3.1: Four-Signal Quad & O(1) Runner DAR_MAP ]------------------------------------------------------------ | || [A.3.1] DAR_MAP ||
 # || | - - [ Group A.3.1.a: Signal Semantics & Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
 # || | SIGNALS  : +1:CLEAR (exec/pass 0) | 0:CATCH (--audit-only 0) | -1:THROW (layout 1) | NULL:TRIPWIRE (no go 127)   | || [A.3] SIG_QUAD  ||
-# || | DAR_MAP 1: sec=A.1 | target=missing_go_mod  | res=R20 | restore=check TOOL_ROOT & go.mod presence | halt=1       | || [A.3] DAR_1     ||
-# || | DAR_MAP 2: sec=A.2 | target=missing_go_bin  | res=R10 | restore=install Go 1.26+ onto PATH        | halt=127     | || [A.3] DAR_2     ||
-# || | DAR_MAP 3: sec=A.3 | target=cache_in_repo   | res=R15 | restore=point CACHE_ROOT to XDG/Library   | halt=1       | || [A.3] DAR_3     ||
-# || | DAR_MAP 4: sec=A.4 | target=atomic_swap_err | res=R5  | restore=check write perms on CACHE_ROOT   | halt=1       | || [A.3] DAR_4     ||
+# || | DAR_MAP 1: sec=A.1 | code=E-LANG-0902 | target=missing_go_mod | res=R20 | restore=check TOOL_ROOT/go.mod| halt=1 | || [A.3] DAR_1     ||
+# || | DAR_MAP 2: sec=A.2 | code=E-LANG-0904 | target=missing_go_bin | res=R10 | restore=install Go 1.26+ PATH | hlt=127| || [A.3] DAR_2     ||
+# || | DAR_MAP 3: sec=A.3 | code=E-LANG-0901 | target=cache_in_repo  | res=R15 | restore=use XDG/Library cache | halt=1 | || [A.3] DAR_3     ||
+# || | DAR_MAP 4: sec=A.4 | code=W-LANG-0903 | target=atomic_swap    | res=R5  | restore=check CACHE_ROOT perm | halt=1 | || [A.3] DAR_4     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [STD] [EMERGE] Section 4 - Non-Mutating Audit-Only Probe (`--audit-only`) | Z=0 EMERGENCE ]-------------+ || [STD] A.4 EMRG  ||
 # || | DOC: WHAT - Verifies runner layout and `go` toolchain cleanly without creating cache directories or compiling.   | || [A.4] DOC_WHAT  ||
@@ -60,10 +70,15 @@ runner_self_audit() {                                                           
 # || | - - [ Group A.4.1.a: `runner_proof_sheet` (A.4 + A.5 Combined 1x Eval) ] - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Executable Runner Proof Sheet (`runner_proof_sheet`) | Z=0 PROOF_SHEET ]--------------+ || [MIN/REQ] A.5   ||
+# DOC: runner_proof_sheet runs runner_self_audit once (1x) and emits the T4 receipt.                                  # | || [A.5] DOC_PS1   ||
+#   Parameters: none.                                                                                                 # | || [A.5] DOC_PS2   ||
+#   Returns / Exit Codes: 0 on VALID+SOUND proof, else propagates 1 or 127.                                           # | || [A.5] DOC_PS3   ||
+#   Invariants: Strictly zero-write proof invoked by `--audit-only`.                                                  # | || [A.5] DOC_PS4   ||
+#   DAR: [E-LANG-0902 | Rollback] -> 1; [E-LANG-0904 | Halt] -> 127.                                                  # | || [A.5] DOC_PS5   ||
 runner_proof_sheet() {                                                                                                # | || [A.5] FN_PS     ||
     runner_self_audit || return $?                                                                                    # | || [A.5] PS_SA     ||
     printf '[PASS] runner audit OK (tool_root=%s, cache_bin=%s)\n' "$TOOL_ROOT" "$BIN_PATH"                           # | || [A.5] PS_PASS   ||
-    printf 'PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED\n'               # | || [A.5] PS_OUT    ||
+    printf 'PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED\n'                                  # | || [A.5] PS_OUT    ||
     return "$RUNNER_EXIT_OK"                                                                                          # | || [A.5] PS_OK     ||
 }                                                                                                                     # | || [A.5] FN_PSE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||

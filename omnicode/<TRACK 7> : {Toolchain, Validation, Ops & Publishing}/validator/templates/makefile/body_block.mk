@@ -14,11 +14,19 @@
 # || | DOC: HOW  - Uses `>` recipe prefix (zero `\t`) + `.ONESHELL:` bash blocks strictly `<= 100` active cols.         | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Default Workbench Help Menu (`help`) ]-------------------------------------------------------------- | || [B.1.1] HELP    ||
 # || | - - [ Group B.1.1.a: Operator Command Menu ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
+# DOC: Target `help` prints the concise workbench verb menu (default `.DEFAULT_GOAL`).                                # | || [B.1.1] DOC_HL1 ||
+#   Dependencies: none (always safe offline without building conductors).                                             # | || [B.1.1] DOC_HL2 ||
+#   Invariants: Zero-tab `>` prefix, <=100 active cols, `.PHONY` registered in O.4.                                   # | || [B.1.1] DOC_HL3 ||
+#   DAR: [W-LANG-0603 | Tryte5 245/0xF5 Await] on missing `.PHONY` parity.                                            # | || [B.1.1] DOC_HL4 ||
 help:                                                                                                                 # | || [B.1.1] HLP_TGT ||
 > @printf "OmniCode Workspace Command Base (template)\n"                                                              # | || [B.1.1] HLP_01  ||
 > printf "  status / test / makefile-audit / makefile-ready\n"                                                        # | || [B.1.1] HLP_02  ||
 # || | ---[ B.1.2: Atomic Conductor Freshness Guard (`omni-bin`) ]----------------------------------------------------- | || [B.1.2] OMNI    ||
 # || | - - [ Group B.1.2.a: Zero-Stale Conductor Check ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.a   ||
+# DOC: Target `omni-bin` verifies or rebuilds the compiled 0-dep Go conductor at `$(OMNI)`.                           # | || [B.1.2] DOC_OM1 ||
+#   Dependencies: none (inspects `-x "$(OMNI)"` cleanly).                                                             # | || [B.1.2] DOC_OM2 ||
+#   Invariants: Keeps compiled outputs strictly under `omnicode/target/` (zero source-tree writes).                   # | || [B.1.2] DOC_OM3 ||
+#   DAR: [E-LANG-0602 | Tryte5 244/0xF4 Rollback] on missing or stale conductor binary.                               # | || [B.1.2] DOC_OM4 ||
 omni-bin:                                                                                                             # | || [B.1.2] OMN_TGT ||
 > @if [ ! -x "$(OMNI)" ]; then printf "[make] build conductor -> %s\n" "$(OMNI)"; fi                                  # | || [B.1.2] OMN_01  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -28,6 +36,10 @@ omni-bin:                                                                       
 # || | DOC: HOW  - Declares clean `.PHONY` targets depending on `omni-bin` and quoting `"$(OMNI)"` safely.              | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Workspace Status & Verification Dispatch ]---------------------------------------------------------- | || [B.2.1] DISPATCH||
 # || | - - [ Group B.2.1.a: Status & Test Delegators ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+# DOC: Targets `status` and `test` delegate workspace verification cleanly to `"$(OMNI)"`.                            # | || [B.2.1] DOC_ST1 ||
+#   Dependencies: `omni-bin` (guarantees fresh compiled conductor before dispatch).                                   # | || [B.2.1] DOC_ST2 ||
+#   Invariants: Quoted `"$(OMNI)"` paths; zero raw colon-bearing Track prerequisites.                                 # | || [B.2.1] DOC_ST3 ||
+#   DAR: [E-LANG-0602 | Rollback] on colon prereq leak; [E-LANG-0604 | Halt] on conductor fail.                       # | || [B.2.1] DOC_ST4 ||
 status: omni-bin                                                                                                      # | || [B.2.1] STATUS  ||
 > @"$(OMNI)" status                                                                                                   # | || [B.2.1] ST_CMD  ||
 test: omni-bin                                                                                                        # | || [B.2.1] TEST    ||

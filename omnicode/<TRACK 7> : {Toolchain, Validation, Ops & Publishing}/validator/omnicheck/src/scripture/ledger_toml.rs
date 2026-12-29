@@ -126,7 +126,7 @@ use super::crypto::CRYPTO_SEALED;                                               
 use super::cube::CUBE_SEALED;                                                                                        // | || [O.2] USE_CUB   ||
 use super::ledger::{LearnedGroup, LedgerEntry, canonical_domain_rank_and_label};                                     // | || [O.2] USE_LED   ||
 use super::store::STORE_SEALED;                                                                                      // | || [O.2] USE_STR   ||
-use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};                                              // ==| || [O.2] USE_ERR   ||
+use crate::error::{OmniDiagCode, Tryte5Trunk};                                                                     // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Codec Revision, Geometry & Diagnostic Pins | Z=0 PINS ]--------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x10`, Option A ledger frame geometry (`100`/`143`) & `DIAG_SEAL_LTOML_*`.      | || [O.3] DOC_WHAT  ||
@@ -134,26 +134,49 @@ use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};           
 // || | DOC: HOW  - Pinned statically in Block 4 `A.1` const assertions (`0x10` disjoint within `0x00FF`).              | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ABI Revision, Baton Bit, Frame Widths & Diagnostic Codes ([MIN/REQ]) ]----------------------------- | || [O.3.1] PINS    ||
 // || | - - [ Group O.3.1.a: Rung-5E Constants & E-SEAL-0501..0504 Diagnostic Pins ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** Ledger TOML codec interface ABI revision pin (`Rev 5`). */                                                       // | || [O.3] DOC_REV   ||
+/**
+ * Ledger TOML codec interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5E commit gates closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const LEDGER_TOML_INTERFACE_REV: u32 = 5;                                                                      // ==| || [PIN] REV=5     ||
-/** Intra-folder baton bit assigned to Rung-5E `ledger_toml` (`0x10`). */                                            // | || [O.3] DOC_BIT   ||
+/**
+ * Intra-folder baton bit assigned to Rung-5E `ledger_toml` (`0x10`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x10u32` inside Rung-5 `SCRIPTURE_FULL_MASK` (`0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt]`: Withheld (`0`) whenever Proof Sheet checks fail.
+ */                                                                                                                  // | || [O.3] DOC_BIT   ||
 pub const LEDGER_TOML_BATON_BIT: u32 = 0x10;                                                                       // ==| || [PIN] BIT=0x10  ||
-/** Maximum active key/value line column width inside ledger `[[seals]]` (`100`). */                                 // | || [O.3] DOC_W100  ||
+/**
+ * Maximum active key/value line column width inside ledger `[[seals]]` (`100`).
+ *
+ * # Value & Invariants
+ * Fixed to `100usize`; governs Option A TOML line wrapping inside rendered ledgers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt]`: Locked compile-time against Option A frame drift.
+ */                                                                                                                  // | || [O.3] DOC_W100  ||
 pub const LEDGER_TOML_WIDTH_CEILING: usize = 100;                                                                    // | || [PIN] COL=100   ||
-/** Visible Option A frame width emitted on ledger Block 1..5 walls (`143`). */                                      // | || [O.3] DOC_W143  ||
+/**
+ * Visible Option A frame width emitted on ledger Block 1..5 walls (`143`).
+ *
+ * # Value & Invariants
+ * Fixed to `143usize` (`143` visible ASCII cols + `1` LF = `144` bytes per framed line).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt]`: Locked compile-time against Option A wall drift.
+ */                                                                                                                  // | || [O.3] DOC_W143  ||
 pub const LEDGER_TOML_FRAME_COLS: usize = 143;                                                                       // | || [PIN] FRM=143   ||
-/** Diagnostic `[E-SEAL-0501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for invalid UTF-8 bytes. */                  // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_LTOML_UTF8: OmniDiagCode =                                                                       // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 501, Tryte5Trunk::Rollback);                   // | || [PIN] E_0501    ||
-/** Diagnostic `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for malformed TOML row. */                   // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_LTOML_SYNTAX: OmniDiagCode =                                                                     // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 502, Tryte5Trunk::Rollback);                   // | || [PIN] E_0502    ||
-/** Diagnostic `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]` for empty ledger TOML stream. */                    // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_LTOML_EMPTY: OmniDiagCode =                                                                      // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Warn, DiagDomain::Scripture, 503, Tryte5Trunk::Await);                       // | || [PIN] W_0503    ||
-/** Diagnostic `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]` for codec self-audit failure. */                   // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_LTOML_HALT: OmniDiagCode =                                                                       // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 504, Tryte5Trunk::Halt);                     // ==| || [PIN] E_0504    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SEAL_LTOML_EMPTY, DIAG_SEAL_LTOML_HALT, DIAG_SEAL_LTOML_SYNTAX, DIAG_SEAL_LTOML_UTF8,                       // | || [O.3] REX_D1    ||
+};                                                                                                                 // ==| || [PIN] E_0504    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quad-State Status, 20B Flight Card & 16B Proof Sheet PODs | Z=0 ONTOLOGY ]-----------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `LedgerTomlStatus`, 20B `LedgerTomlFlightCard` & 16B `LedgerTomlProofSheet`.                | || [O.4] DOC_WHAT  ||
@@ -163,69 +186,166 @@ pub const DIAG_SEAL_LTOML_HALT: OmniDiagCode =                                  
 // || | - - [ Group O.4.1.a: LedgerTomlStatus, LedgerTomlFlightCard (20B) & LedgerTomlProofSheet (16B) ] - - - - - - -  | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome for `scripture::ledger_toml` parse/render evaluation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: Ledger TOML stream parsed and round-tripped cleanly at Option A `143+1`.
+ * - `Await (0)`: Empty or zero-entry ledger stream resting calmly (`W-SEAL-0503`).
+ * - `Rollback (-1)`: Invalid UTF-8 or malformed TOML syntax caught safely (`E-SEAL-0501..0502`).
+ * - `Halt (-2)`: Codec self-audit or Option A frame contract violated (`E-SEAL-0504`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Monotone T4 ordering (`-2 < -1 < 0 < +1`) for Proof Sheet aggregation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await]`: Mapped to `Await`.
+ * - `[E-SEAL-0501..0502 | Tryte5 244/0xF4 Rollback]`: Mapped to `Rollback`.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt]`: Mapped to `Halt`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum LedgerTomlStatus {                                                                                          // | || [O.4] ST_DEF    ||
-    /** Ledger TOML stream parsed and round-tripped cleanly at Option A `143+1` parity. */                           // | || [O.4] ST_D1     ||
+    /**
+     * Ledger TOML stream parsed and round-tripped cleanly at Option A `143+1` parity.
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Empty or zero-entry ledger stream resting calmly (`W-SEAL-0503 | 0:AWAIT`). */                               // | || [O.4] ST_D2     ||
+    /**
+     * Empty or zero-entry ledger stream resting calmly (`W-SEAL-0503 | 0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Invalid UTF-8 or malformed TOML syntax caught safely (`E-SEAL-0501`/`0502`). */                              // | || [O.4] ST_D3     ||
+    /**
+     * Invalid UTF-8 or malformed TOML syntax caught safely (`E-SEAL-0501`/`0502`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Codec self-audit or Option A frame contract violated (`E-SEAL-0504 | NULL:HALT`). */                         // | || [O.4] ST_D4     ||
+    /**
+     * Codec self-audit or Option A frame contract violated (`E-SEAL-0504 | NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Ledger TOML Codec Flight Card POD.
+ *
+ * # Fields
+ * - `entry_count`: Count of parsed or rendered `[[seals]]` entries.
+ * - `group_count`: Count of learned `[groups.*]` clusters represented.
+ * - `rendered_bytes`: Rendered byte length of the serialized Option A ledger payload.
+ * - `macro_cpi`, `micro_si`, `t4_verdict`: Rails and combined quad-state T4 verdict.
+ * - `tryte5_code`: Mapped Track 0 Tryte5 sentinel byte (`243..=255`).
+ * - `baton_bit`: Earned Rung-5E baton bit (`0x10` on valid pass, `0` when blocked).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes (`4 + 4 + 4 + 4 * 1 + 4`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `baton_bit == 0` on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0501..0504 | Tryte5 243..=245]`: Encoded via `t4_verdict` and `tryte5_code`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct LedgerTomlFlightCard {                                                                                    // | || [O.4] FC_DEF    ||
-    /** Count of parsed or rendered `[[seals]]` entries. */                                                          // | || [O.4] FC_F1     ||
+    /**
+     * Count of parsed or rendered `[[seals]]` entries.
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub entry_count: u32,                                                                                            // | || [POD] ENTRIES   ||
-    /** Count of learned `[groups.*]` clusters represented. */                                                       // | || [O.4] FC_F2     ||
+    /**
+     * Count of learned `[groups.*]` clusters represented.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub group_count: u32,                                                                                            // | || [POD] GROUPS    ||
-    /** Rendered byte length of the serialized Option A ledger payload. */                                           // | || [O.4] FC_F3     ||
+    /**
+     * Rendered byte length of the serialized Option A ledger payload.
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub rendered_bytes: u32,                                                                                         // | || [POD] BYTES     ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F4     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2` matching [`LedgerTomlStatus`]). */                                      // | || [O.4] FC_F5     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2` matching [`LedgerTomlStatus`]).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Combined Quad-State T4 verdict (`+1/0/-1/-2`). */                                                            // | || [O.4] FC_F6     ||
+    /**
+     * Combined Quad-State T4 verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub t4_verdict: i8,                                                                                              // | || [POD] T4        ||
-    /** Mapped Track 0 Tryte5 sentinel byte (`243..=255`). */                                                        // | || [O.4] FC_F7     ||
+    /**
+     * Mapped Track 0 Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_code: u8,                                                                                             // | || [POD] TRYTE5    ||
-    /** Earned Rung-5E baton bit (`0x10` on valid pass, `0` when blocked). */                                        // | || [O.4] FC_F8     ||
+    /**
+     * Earned Rung-5E baton bit (`0x10` on valid pass, `0` when blocked).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Ledger TOML Proof Sheet POD synthesized in Block 4.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5E baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero when clean, else DAR subcode (`501..=504`).
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0501..0504 | Tryte5 243..=245]`: Encoded in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct LedgerTomlProofSheet {                                                                                    // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5E baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5E baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`501..=504`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`501..=504`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit & round-trip probe verdict (`+1` or `-2`). */                                           // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit and round-trip probe verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 input TOML stream verdict (`+1/0/-1/-2`). */                                                       // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 input TOML stream verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent parity invariant verdict (`+1/0/-1/-2`). */                                               // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent parity invariant verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -260,6 +380,18 @@ pub struct LedgerTomlProofSheet {                                               
 // || | - - [ Group B.1.1.a: String Escapers & Structured Ledger Entry Deserializer ] - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Escapes backslashes and double quotes for single-line or multiline TOML basic strings.
+ *
+ * # Arguments
+ * - `s`: Raw UTF-8 string slice destined for a TOML double-quoted value.
+ *
+ * # Returns
+ * - Escaped `String` with `\` doubled to `\\` and `"` escaped to `\"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; inverse of `unescape_toml_str` for standard ledger strings.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escape round-trip verified in Block 4.
  */                                                                                                                  // | || [B.1] DOC_ESC   ||
 #[must_use]                                                                                                          // | || [B.1] MU_ESC    ||
 pub fn escape_toml_str(s: &str) -> String {                                                                          // | || [B.1] FN_ESC    ||
@@ -267,6 +399,18 @@ pub fn escape_toml_str(s: &str) -> String {                                     
 }                                                                                                                    // | || [B.1] FN_ESCE   ||
 /**
  * Unescapes standard TOML basic-string escape sequences (`\"`, `\\`, `\n`) without panicking.
+ *
+ * # Arguments
+ * - `s`: Escaped interior text extracted from a TOML single-line or multiline string.
+ *
+ * # Returns
+ * - Unescaped `String` preserving unrecognized `\x` pairs verbatim without panicking.
+ *
+ * # Panics & Invariants
+ * - Never panics; handles trailing lone `\` safely at end-of-slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Drives `parse_ledger_toml_entries`.
  */                                                                                                                  // | || [B.1] DOC_UN    ||
 #[must_use]                                                                                                          // | || [B.1] MU_UN     ||
 pub fn unescape_toml_str(s: &str) -> String {                                                                        // | || [B.1] FN_UN     ||
@@ -289,6 +433,18 @@ pub fn unescape_toml_str(s: &str) -> String {                                   
 }                                                                                                                    // | || [B.1] FN_UNE    ||
 /**
  * Strips matching outer TOML double quotes (if present) and unescapes the interior text.
+ *
+ * # Arguments
+ * - `s`: Trimmed TOML right-hand-side scalar value slice.
+ *
+ * # Returns
+ * - Unescaped interior string when wrapped in `"..."`, otherwise owned copy of `s`.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves unquoted integer values such as `seq` or `variant_sentinel`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Decodes single-line ledger values.
  */                                                                                                                  // | || [B.1] DOC_UQ    ||
 #[must_use]                                                                                                          // | || [B.1] MU_UQ     ||
 pub fn unquote_toml_str(s: &str) -> String {                                                                         // | || [B.1] FN_UQ     ||
@@ -298,6 +454,21 @@ pub fn unquote_toml_str(s: &str) -> String {                                    
         s.to_string()                                                                                                // | || [B.1] UQ_RAW    ||
     }                                                                                                                // | || [B.1] UQ_END    ||
 }                                                                                                                    // | || [B.1] FN_UQE    ||
+/**
+ * Allocates a blank `LedgerEntry` record initialized to zero `seq` and empty string fields.
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - Fresh zeroed `LedgerEntry` populated incrementally as `[[seals]]` key-value lines parse.
+ *
+ * # Panics & Invariants
+ * - Never panics; `variant_sentinel` defaults to `None`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Seeds each `[[seals]]` accumulator.
+ */                                                                                                                  // | || [B.1] DOC_BLK   ||
 fn blank_ledger_entry() -> LedgerEntry {                                                                             // | || [B.1] FN_BLK    ||
     LedgerEntry {                                                                                                    // | || [B.1] BLK_0     ||
         seq: 0, file_id: String::new(), file_path: String::new(), group_tag: String::new(),                          // | || [B.1] BLK_1     ||
@@ -308,6 +479,23 @@ fn blank_ledger_entry() -> LedgerEntry {                                        
         seal_version: String::new(), shape_digest: String::new(), t4_mint: String::new(),                            // | || [B.1] BLK_6     ||
     }                                                                                                                // | || [B.1] BLK_E     ||
 }                                                                                                                    // | || [B.1] FN_BLKE   ||
+/**
+ * Applies one parsed `key = value` pair from a `[[seals]]` block onto `LedgerEntry` `e`.
+ *
+ * # Arguments
+ * - `e`: Mutable target `LedgerEntry` currently being deserialized.
+ * - `key`: Trimmed TOML key identifier (`seq`, `file_id`, `kjv_ref`, `seal`, etc.).
+ * - `val`: Unescaped string value assigned to the matching struct field.
+ *
+ * # Returns
+ * - `()` after updating the matching field (unknown keys are ignored cleanly).
+ *
+ * # Panics & Invariants
+ * - Never panics; numeric fields (`seq`, `variant_sentinel`) degrade safely on parse miss.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Hydrates every parsed seal entry.
+ */                                                                                                                  // | || [B.1] DOC_AKV   ||
 fn apply_seal_kv(e: &mut LedgerEntry, key: &str, val: String) {                                                      // | || [B.1] FN_AKV    ||
     match key {                                                                                                      // | || [B.1] AKV_M     ||
         "seq" => e.seq = val.parse().unwrap_or(0),                                                                   // | || [B.1] AKV_1     ||
@@ -335,9 +523,22 @@ fn apply_seal_kv(e: &mut LedgerEntry, key: &str, val: String) {                 
 /**
  * Parses `[[seals]]` records from raw Option A `scripture_hash_ledger.toml` UTF-8 bytes.
  *
+ * # Arguments
+ * - `raw`: Raw byte slice containing a TOML ledger document (`\n` or `\r\n` endings).
+ *
+ * # Returns
+ * - `Ok(Vec<LedgerEntry>)` with inferred `V1`/`V2` `seal_version` on every entry.
+ *
  * # Errors
- * - `[E-SEAL-0501 | DIAG_SEAL_LTOML_UTF8]`: Input slice is not valid UTF-8.
- * - `[E-SEAL-0502 | DIAG_SEAL_LTOML_SYNTAX]`: Unclosed triple-quoted multiline string.
+ * - `DIAG_SEAL_LTOML_UTF8` (`[E-SEAL-0501 | Tryte5 244/0xF4 Rollback]`): invalid UTF-8 input.
+ * - `DIAG_SEAL_LTOML_SYNTAX` (`[E-SEAL-0502 | Tryte5 244/0xF4 Rollback]`): unclosed `"""`.
+ *
+ * # Panics & Invariants
+ * - Never panics; handles `"""\` line-ending backslash continuations per TOML 1.0 rules.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Non-UTF-8 byte stream.
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unclosed multiline literal.
  */                                                                                                                  // | || [B.1] DOC_PRS   ||
 pub fn parse_ledger_toml_entries(raw: &[u8]) -> Result<Vec<LedgerEntry>, OmniDiagCode> {                             // | || [B.1] FN_PRS    ||
     let text = std::str::from_utf8(raw).map_err(|_| DIAG_SEAL_LTOML_UTF8)?;                                          // | || [B.1] PRS_UTF   ||
@@ -408,10 +609,24 @@ pub fn parse_ledger_toml_entries(raw: &[u8]) -> Result<Vec<LedgerEntry>, OmniDia
     Ok(entries)                                                                                                    // ==| || [B.1] PRS_OK    ||
 }                                                                                                                    // | || [B.1] FN_PRSE   ||
 /**
- * Convenience string-error wrapper around [`parse_ledger_toml_entries`] for CLI & ledger callers.
+ * Convenience string-error wrapper around `parse_ledger_toml_entries` for CLI & ledger callers.
+ *
+ * # Arguments
+ * - `raw`: Raw byte slice containing a TOML ledger document.
+ *
+ * # Returns
+ * - `Ok(Vec<LedgerEntry>)` on valid TOML, or `Err(String)` carrying the `OmniDiagCode` tag.
  *
  * # Errors
- * Returns a human-readable string tagged with `E-SEAL-0501` or `E-SEAL-0502` on parse failure.
+ * - Invalid UTF-8 (`[E-SEAL-0501 | Tryte5 244/0xF4 Rollback]`).
+ * - Malformed multiline syntax (`[E-SEAL-0502 | Tryte5 244/0xF4 Rollback]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; thin formatting wrapper over `parse_ledger_toml_entries`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid UTF-8 stream.
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unclosed multiline syntax.
  */                                                                                                                  // | || [B.1] DOC_PRSS  ||
 pub fn parse_ledger_toml_entries_str(raw: &[u8]) -> Result<Vec<LedgerEntry>, String> {                               // | || [B.1] FN_PRSS   ||
     parse_ledger_toml_entries(raw).map_err(|code| match code.subcode {                                               // | || [B.1] PRSS_MAP  ||
@@ -428,6 +643,20 @@ pub fn parse_ledger_toml_entries_str(raw: &[u8]) -> Result<Vec<LedgerEntry>, Str
 // || | - - [ Group B.2.1.a: `append_toml_kv_100` & `render_ledger_toml_string` ] - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
  * Appends `key = "val"` onto `out`, wrapping into `<= 100`-col TOML `"""\` multiline blocks.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `key`: TOML field identifier (for example `"principle"` or `"file_path"`).
+ * - `val`: Unescaped string value to serialize within `LEDGER_TOML_WIDTH_CEILING` (`100`).
+ *
+ * # Returns
+ * - `()` after appending one or more LF-terminated lines all strictly `<= 100` columns.
+ *
+ * # Panics & Invariants
+ * - Never panics; avoids splitting escape pairs (`\\` / `\"`) across line-continuation breaks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Wrapping parity proved in Block 4.
  */                                                                                                                  // | || [B.2] DOC_KV    ||
 pub fn append_toml_kv_100(out: &mut String, key: &str, val: &str) {                                                  // | || [B.2] FN_KV     ||
     let esc = escape_toml_str(val);                                                                                  // | || [B.2] KV_ESC    ||
@@ -462,6 +691,21 @@ pub fn append_toml_kv_100(out: &mut String, key: &str, val: &str) {             
 }                                                                                                                    // | || [B.2] FN_KVE    ||
 /**
  * Serializes the full Option A 143+1 5-Block `scripture_hash_ledger.toml` document cleanly.
+ *
+ * # Arguments
+ * - `algorithm`: Protocol label (`"ALGO-02"`).
+ * - `entries`: Deterministically sorted `[[seals]]` slice.
+ * - `groups`: Derived `[groups.*]` domain summary slice.
+ * - `chain_head`: 64-hex cumulative SHA-256 chain head digest.
+ *
+ * # Returns
+ * - Complete Option A `143+1` framed TOML ledger `String` preserving exact self-seal byte parity.
+ *
+ * # Panics & Invariants
+ * - Never panics; emits all 5 blocks (`B1..B5`) with LF endings and `<= 100`-col TOML rows.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Byte parity verified in Block 4.
  */                                                                                                                  // | || [B.2] DOC_RND   ||
 #[must_use]                                                                                                          // | || [B.2] MU_RND    ||
 pub fn render_ledger_toml_string(                                                                                    // | || [B.2] FN_RND    ||
@@ -489,6 +733,21 @@ pub fn render_ledger_toml_string(                                               
     push_ledger_block5_closing(&mut out, close_status);                                                              // | || [B.2] RND_B5    ||
     out                                                                                                            // ==| || [B.2] RND_RET   ||
 }                                                                                                                    // | || [B.2] FN_RNDE   ||
+/**
+ * Appends a 143-column Option A TOML horizontal border cap (`# +===...===+===...===+`) to `out`.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ *
+ * # Returns
+ * - `()` after writing exactly `143` visible ASCII columns plus `\n`.
+ *
+ * # Panics & Invariants
+ * - Never panics; exact `2 + 119 + 1 + 19 + 1 = 143` geometry.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Locks `143`-col frame geometry.
+ */                                                                                                                  // | || [B.2] DOC_CAP   ||
 fn push_opt_a_cap(out: &mut String) {                                                                                // | || [B.2] OA_CAP    ||
     out.push_str("# +");                                                                                             // | || [B.2] OA_C1     ||
     for _ in 0..119 { out.push('='); }                                                                               // | || [B.2] OA_C2     ||
@@ -496,6 +755,23 @@ fn push_opt_a_cap(out: &mut String) {                                           
     for _ in 0..19 { out.push('='); }                                                                                // | || [B.2] OA_C4     ||
     out.push_str("+\n");                                                                                             // | || [B.2] OA_C5     ||
 }                                                                                                                    // | || [B.2] OA_CAPE   ||
+/**
+ * Appends one padded 143-column Option A TOML comment row framed with left/right rails to `out`.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `left`: Primary left-pane content padded to `117` columns.
+ * - `right`: Right-rail coordinate tag padded to `16` columns.
+ *
+ * # Returns
+ * - `()` after appending one LF-terminated Option A frame row.
+ *
+ * # Panics & Invariants
+ * - Never panics; callers keep `left.len() <= 117` and `right.len() <= 16`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Anchors 143-col ledger row width.
+ */                                                                                                                  // | || [B.2] DOC_ROW   ||
 fn push_opt_a_row(out: &mut String, left: &str, right: &str) {                                                       // | || [B.2] OA_ROW    ||
     out.push_str("# || ");                                                                                           // | || [B.2] OA_R1     ||
     out.push_str(left);                                                                                              // | || [B.2] OA_R2     ||
@@ -505,18 +781,68 @@ fn push_opt_a_row(out: &mut String, left: &str, right: &str) {                  
     for _ in right.len()..16 { out.push(' '); }                                                                      // | || [B.2] OA_R6     ||
     out.push_str("||\n");                                                                                            // | || [B.2] OA_R7     ||
 }                                                                                                                    // | || [B.2] OA_ROWE   ||
+/**
+ * Appends an Option A Level-2 chamber roof (`+---[ <title> ]---+`) inside a 143-col TOML row.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `title`: Chamber header label embedded inside `[ ... ]`.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after writing the padded chamber roof row.
+ *
+ * # Panics & Invariants
+ * - Never panics; fills dashes up to column `115` before closing `+`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Maintains Option A chamber framing.
+ */                                                                                                                  // | || [B.2] DOC_BR    ||
 fn push_opt_a_box_roof(out: &mut String, title: &str, right: &str) {                                                 // | || [B.2] OA_BR     ||
     let mut left = format!("+---[ {title} ]");                                                                       // | || [B.2] OA_BR1    ||
     while left.len() < 115 { left.push('-'); }                                                                       // | || [B.2] OA_BR2    ||
     left.push('+');                                                                                                  // | || [B.2] OA_BR3    ||
     push_opt_a_row(out, &left, right);                                                                               // | || [B.2] OA_BR4    ||
 }                                                                                                                    // | || [B.2] OA_BRE    ||
+/**
+ * Appends an Option A Level-2 chamber floor (`+---...---+`) inside a 143-col TOML row.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after writing the 116-column dashed chamber floor.
+ *
+ * # Panics & Invariants
+ * - Never panics; exact `114` dashes bounded by `+`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Closes Option A chamber boxes cleanly.
+ */                                                                                                                  // | || [B.2] DOC_BF    ||
 fn push_opt_a_box_floor(out: &mut String, right: &str) {                                                             // | || [B.2] OA_BF     ||
     let mut left = String::from("+");                                                                                // | || [B.2] OA_BF1    ||
     for _ in 0..114 { left.push('-'); }                                                                              // | || [B.2] OA_BF2    ||
     left.push('+');                                                                                                  // | || [B.2] OA_BF3    ||
     push_opt_a_row(out, &left, right);                                                                               // | || [B.2] OA_BF4    ||
 }                                                                                                                    // | || [B.2] OA_BFE    ||
+/**
+ * Appends one bordered prose line (`| <text>   |`) inside an Option A Level-2 chamber.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `text`: Chamber interior text padded to column `115`.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after writing the padded box line.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves exact Option A vertical wall alignment.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Preserves ledger box alignment.
+ */                                                                                                                  // | || [B.2] DOC_BL    ||
 fn push_opt_a_box_line(out: &mut String, text: &str, right: &str) {                                                  // | || [B.2] OA_BL     ||
     let mut left = String::from("| ");                                                                               // | || [B.2] OA_BL1    ||
     left.push_str(text);                                                                                             // | || [B.2] OA_BL2    ||
@@ -524,12 +850,45 @@ fn push_opt_a_box_line(out: &mut String, text: &str, right: &str) {             
     left.push('|');                                                                                                  // | || [B.2] OA_BL4    ||
     push_opt_a_row(out, &left, right);                                                                               // | || [B.2] OA_BL5    ||
 }                                                                                                                    // | || [B.2] OA_BLE    ||
+/**
+ * Appends a dashed horizontal sub-divider (`| - - ... -  |`) inside an Option A chamber.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after writing the dashed interior separator row.
+ *
+ * # Panics & Invariants
+ * - Never panics; exact 56 repeating `" -"` pairs inside vertical walls.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Separates chamber subsections.
+ */                                                                                                                  // | || [B.2] DOC_SD    ||
 fn push_opt_a_sub_div(out: &mut String, right: &str) {                                                               // | || [B.2] OA_SD     ||
     let mut left = String::from("|");                                                                                // | || [B.2] OA_SD1    ||
     for _ in 0..56 { left.push_str(" -"); }                                                                          // | || [B.2] OA_SD2    ||
     left.push_str("  |");                                                                                            // | || [B.2] OA_SD3    ||
     push_opt_a_row(out, &left, right);                                                                               // | || [B.2] OA_SD4    ||
 }                                                                                                                    // | || [B.2] OA_SDE    ||
+/**
+ * Appends a recessed `Z=-1` sanctuary roof (`  + - [ <title> ] - - +`) inside a TOML frame row.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `title`: Recessed sanctuary heading text.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after writing the recessed sanctuary roof row.
+ *
+ * # Panics & Invariants
+ * - Never panics; pads alternating `" -"` rhythm cleanly to column `115`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Frames `Z=-1` contract sanctuaries.
+ */                                                                                                                  // | || [B.2] DOC_AR    ||
 fn push_opt_a_aside_roof(out: &mut String, title: &str, right: &str) {                                               // | || [B.2] OA_AR     ||
     let mut left = format!("  + - [ {title} ]");                                                                     // | || [B.2] OA_AR1    ||
     while left.len() + 2 <= 115 { left.push_str(" -"); }                                                             // | || [B.2] OA_AR2    ||
@@ -537,12 +896,45 @@ fn push_opt_a_aside_roof(out: &mut String, title: &str, right: &str) {          
     left.push('+');                                                                                                  // | || [B.2] OA_AR4    ||
     push_opt_a_row(out, &left, right);                                                                               // | || [B.2] OA_AR5    ||
 }                                                                                                                    // | || [B.2] OA_ARE    ||
+/**
+ * Appends a recessed `Z=-1` sanctuary floor (`  + - - ... - +`) inside a TOML frame row.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after writing the recessed sanctuary floor row.
+ *
+ * # Panics & Invariants
+ * - Never panics; exact 56 `" -"` pairs bounded by `+`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Closes `Z=-1` sanctuaries cleanly.
+ */                                                                                                                  // | || [B.2] DOC_AF    ||
 fn push_opt_a_aside_floor(out: &mut String, right: &str) {                                                           // | || [B.2] OA_AF     ||
     let mut left = String::from("  +");                                                                              // | || [B.2] OA_AF1    ||
     for _ in 0..56 { left.push_str(" -"); }                                                                          // | || [B.2] OA_AF2    ||
     left.push('+');                                                                                                  // | || [B.2] OA_AF3    ||
     push_opt_a_row(out, &left, right);                                                                               // | || [B.2] OA_AF4    ||
 }                                                                                                                    // | || [B.2] OA_AFE    ||
+/**
+ * Appends one recessed `Z=-1` sanctuary interior line (`  : <text>   :`) to `out`.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `text`: Recessed prose or contract line padded to column `115`.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after writing the recessed sanctuary row.
+ *
+ * # Panics & Invariants
+ * - Never panics; matches colon-walled sanctuary framing used across Option A TOML schemas.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Keeps contract metadata framed.
+ */                                                                                                                  // | || [B.2] DOC_AL    ||
 fn push_opt_a_aside_line(out: &mut String, text: &str, right: &str) {                                                // | || [B.2] OA_AL     ||
     let mut left = String::from("  : ");                                                                             // | || [B.2] OA_AL1    ||
     left.push_str(text);                                                                                             // | || [B.2] OA_AL2    ||
@@ -550,6 +942,23 @@ fn push_opt_a_aside_line(out: &mut String, text: &str, right: &str) {           
     left.push(':');                                                                                                  // | || [B.2] OA_AL4    ||
     push_opt_a_row(out, &left, right);                                                                               // | || [B.2] OA_AL5    ||
 }                                                                                                                    // | || [B.2] OA_ALE    ||
+/**
+ * Appends an active TOML statement followed by a right-aligned rail tag ending at column `143`.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `active`: Active TOML table/key line (`<= 100` cols before padding).
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after emitting the padded active TOML line with trailing rail.
+ *
+ * # Panics & Invariants
+ * - Never panics; uses `saturating_sub` for both active and right-rail padding.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Preserves exact 143-col TOML lines.
+ */                                                                                                                  // | || [B.2] DOC_CL    ||
 fn push_opt_a_code_line(out: &mut String, active: &str, right: &str) {                                               // | || [B.2] OA_CL     ||
     out.push_str(active);                                                                                            // | || [B.2] OA_CL1    ||
     let pad = 118usize.saturating_sub(active.len());                                                                 // | || [B.2] OA_CL2    ||
@@ -560,11 +969,43 @@ fn push_opt_a_code_line(out: &mut String, active: &str, right: &str) {          
     for _ in 0..rpad { out.push(' '); }                                                                              // | || [B.2] OA_CL7    ||
     out.push_str("||\n");                                                                                            // | || [B.2] OA_CL8    ||
 }                                                                                                                    // | || [B.2] OA_CLE    ||
+/**
+ * Appends a Level-3 subsection banner (`---[ <title> ]---`) inside an Option A chamber box.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `title`: Subsection banner label.
+ * - `right`: Right-rail coordinate tag (`<= 16` chars).
+ *
+ * # Returns
+ * - `()` after delegating the padded 112-char banner to `push_opt_a_box_line`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pads trailing dashes to `112` characters cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Emits subsection headers cleanly.
+ */                                                                                                                  // | || [B.2] DOC_SB    ||
 fn push_opt_a_sub_bar(out: &mut String, title: &str, right: &str) {                                                  // | || [B.2] OA_SB     ||
     let mut text = format!("---[ {title} ]");                                                                        // | || [B.2] OA_SB1    ||
     while text.len() < 112 { text.push('-'); }                                                                       // | || [B.2] OA_SB2    ||
     push_opt_a_box_line(out, &text, right);                                                                          // | || [B.2] OA_SB3    ||
 }                                                                                                                    // | || [B.2] OA_SBE    ||
+/**
+ * Renders Block 1 (`METADATA VAULT`) of `scripture_hash_ledger.toml` in exact Option A geometry.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ *
+ * # Returns
+ * - `()` after appending the complete Block 1 metadata vault (`M.0..M.9`).
+ *
+ * # Panics & Invariants
+ * - Never panics; keeps the ledger's own ALGO-02 V2 self-seal metadata byte-identical.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Guards Block 1 self-seal parity.
+ */                                                                                                                  // | || [B.2] DOC_B1    ||
 fn push_ledger_block1_vault(out: &mut String) {                                                                      // | || [B.2] B1_FN     ||
     push_opt_a_cap(out);                                                                                             // | || [B.2] B1_01     ||
     push_opt_a_row(                                                                                                  // | || [B.2] B1_02     ||
@@ -885,6 +1326,24 @@ fn push_ledger_block1_vault(out: &mut String) {                                 
     push_opt_a_aside_floor(out, "[Z:-1] FLOOR");                                                                     // | || [B.2] B1_75     ||
     push_opt_a_cap(out);                                                                                             // | || [B.2] B1_76     ||
 }                                                                                                                    // | || [B.2] B1_FNE    ||
+/**
+ * Renders Block 2 (`OPENING BLOCK`) of `scripture_hash_ledger.toml` with live `[ledger]` summary.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `algorithm` / `mat_str`: Protocol (`"ALGO-02"`) and seal maturity badge string.
+ * - `entry_count` / `group_count`: Active `[[seals]]` and `[groups.*]` record counts.
+ * - `chain_head`: 64-hex cumulative SHA-256 Merkle chain head digest.
+ *
+ * # Returns
+ * - `()` after emitting Option A Block 2 (`O.0..O.6`) and `[ledger]` fields.
+ *
+ * # Panics & Invariants
+ * - Never panics; keeps `[ledger]` metadata synchronized with Block 3 and Block 4 counts.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Guards Block 2 vestibule parity.
+ */                                                                                                                  // | || [B.2] DOC_B2    ||
 fn push_ledger_block2_vestibule(                                                                                     // | || [B.2] B2_FN     ||
     out: &mut String,                                                                                                // | || [B.2] B2_A1     ||
     algorithm: &str,                                                                                                 // | || [B.2] B2_A2     ||
@@ -1142,6 +1601,23 @@ fn push_ledger_block2_vestibule(                                                
     push_opt_a_aside_floor(out, "[O.6] FLOOR");                                                                      // | || [B.2] B2_48     ||
     push_opt_a_cap(out);                                                                                             // | || [B.2] B2_49     ||
 }                                                                                                                    // | || [B.2] B2_FNE    ||
+/**
+ * Renders Block 3 (`BODY BLOCK`) containing domain-grouped `[[seals]]` and `[groups.*]` tables.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `entries`: Sorted `[[seals]]` records wrapped via `append_toml_kv_100`.
+ * - `groups`: Derived `[groups.*]` summary records.
+ *
+ * # Returns
+ * - `()` after appending the complete Option A Block 3 body chamber.
+ *
+ * # Panics & Invariants
+ * - Never panics; emits every TOML field strictly `<= 100` active columns.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Guarantees clean TOML round-trips.
+ */                                                                                                                  // | || [B.2] DOC_B3    ||
 fn push_ledger_block3_body(out: &mut String, entries: &[LedgerEntry], groups: &[LearnedGroup]) {                     // | || [B.2] B3_FN     ||
     push_opt_a_cap(out);                                                                                             // | || [B.2] B3_01     ||
     push_opt_a_row(                                                                                                  // | || [B.2] B3_02     ||
@@ -1414,6 +1890,23 @@ fn push_ledger_block3_body(out: &mut String, entries: &[LedgerEntry], groups: &[
     push_opt_a_cap(out);                                                                                             // | || [B.2] B3_W10    ||
     out.push('\n');                                                                                                  // | || [B.2] B3_W11    ||
 }                                                                                                                    // | || [B.2] B3_FNE    ||
+/**
+ * Renders Block 4 (`AUDIT PROCEDURES BLOCK`) locking expected entry/group counts in `[audit]`.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `expected_entries`: Active count of `[[seals]]` entries pinned into `[audit]`.
+ * - `expected_groups`: Active count of `[groups.*]` entries pinned into `[audit]`.
+ *
+ * # Returns
+ * - `()` after appending Option A Block 4 (`A.0..A.6`) with `4x4` verification clauses.
+ *
+ * # Panics & Invariants
+ * - Never panics; maintains exact Option A `143+1` frame width across every audit line.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Pins ledger self-audit expectations.
+ */                                                                                                                  // | || [B.2] DOC_B4    ||
 fn push_ledger_block4_audit(out: &mut String, expected_entries: usize, expected_groups: usize) {                     // | || [B.2] B4_FN     ||
     push_opt_a_cap(out);                                                                                             // | || [B.2] B4_01     ||
     push_opt_a_row(                                                                                                  // | || [B.2] B4_02     ||
@@ -1802,6 +2295,22 @@ fn push_ledger_block4_audit(out: &mut String, expected_entries: usize, expected_
     push_opt_a_cap(out);                                                                                             // | || [B.2] B4_87     ||
     out.push('\n');                                                                                                  // | || [B.2] B4_88     ||
 }                                                                                                                    // | || [B.2] B4_FNE    ||
+/**
+ * Renders Block 5 (`CLOSING BLOCK`) with `[closing]` status and derived 3rd-key witness seam.
+ *
+ * # Arguments
+ * - `out`: Mutable destination TOML output buffer.
+ * - `close_status`: Closing protocol badge (`ALGO02_V2_TRIADIC_ACTIVE` or transition badge).
+ *
+ * # Returns
+ * - `()` after appending Option A Block 5 (`C.0..C.4`) and closing frame cap.
+ *
+ * # Panics & Invariants
+ * - Never panics; keeps the ledger's Block 5 3rd-key witness declaration intact.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Preserves Block 5 closing witness.
+ */                                                                                                                  // | || [B.2] DOC_B5    ||
 fn push_ledger_block5_closing(out: &mut String, close_status: &str) {                                                // | || [B.2] B5_FN     ||
     push_opt_a_cap(out);                                                                                             // | || [B.2] B5_01     ||
     push_opt_a_row(                                                                                                  // | || [B.2] B5_02     ||
@@ -2218,12 +2727,21 @@ fn push_ledger_block5_closing(out: &mut String, close_status: &str) {           
 // || | ---[ B.3.1: Stream-to-T4 Status Classifier ([STD]) ]----------------------------------------------------------  | || [B.3.1] EVAL_FN ||
 // || | - - [ Group B.3.1.a: Non-Destructive TOML Codec Evaluator ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 /**
- * Evaluates an optional raw TOML byte slice into [`LedgerTomlStatus`].
+ * Evaluates an optional raw TOML byte slice into `LedgerTomlStatus`.
+ *
+ * # Arguments
+ * - `raw`: Optional raw byte slice (`None` checks baseline readiness, `Some` parses TOML).
+ *
+ * # Returns
+ * - `Proceed` for `None` or populated valid TOML, `Await` for empty/0 seals, `Rollback` on error.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly read-only parse via `parse_ledger_toml_entries`.
  *
  * # Diagnostic & DAR Codes
- * - `None` -> `LedgerTomlStatus::Proceed` (baseline codec verified)
- * - `Some(b)` empty/zero seals -> `LedgerTomlStatus::Await` (`W-SEAL-0503`)
- * - `Some(b)` non-UTF-8 or unclosed `"""` -> `LedgerTomlStatus::Rollback` (`E-SEAL-0501..0502`)
+ * - `[E-SEAL-0501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid UTF-8 -> `Rollback`.
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Malformed TOML -> `Rollback`.
+ * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Empty stream or 0 seals -> `Await`.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_ledger_toml_status(raw: Option<&[u8]>) -> LedgerTomlStatus {                                             // | || [B.3] FN_EV     ||
@@ -2279,6 +2797,20 @@ const _: () = assert!(core::mem::size_of::<LedgerTomlFlightCard>() == 20);      
 const _: () = assert!(core::mem::size_of::<LedgerTomlProofSheet>() == 16);                                         // ==| || [A.1] PS_SIZE   ||
 /**
  * Compile-time proof returning `true` when all Rung-5E `ledger_toml` static calipers hold.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when revision `5`, baton `0x10`, lower seals (`crypto`, `canon`, `cube`, `store`),
+ * 100-col content ceiling, and 143-col Option A frame geometry all verify identically.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and mirrors compile-time assertions for Block 4 Proof Sheets.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5E calipers verified clear.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Caliper drift blocks codec commit.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn ledger_toml_static_proof() -> bool {                                                                    // | || [A.1] FN_SP     ||
@@ -2299,10 +2831,25 @@ pub const fn ledger_toml_static_proof() -> bool {                               
 // || | ---[ A.2.1: Non-Destructive Codec Self-Audit ([MIN/REQ]) ]----------------------------------------------------  | || [A.2.1] PROBES  ||
 // || | - - [ Group A.2.1.a: Escaper, Wrapper, Option A Frame & Negative-Path Checks ] - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 /**
- * Runs non-destructive self-audit checks across `scripture::ledger_toml` parse & render paths.
+ * Runs non-destructive self-audit checks across `scripture::ledger_toml` parse and render paths.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, TOML string escape/unescape roundtrip, empty ledger render/parse,
+ * invalid UTF-8 rejection (`E-SEAL-0501`), and unclosed multiline rejection (`E-SEAL-0502`) pass.
  *
  * # Errors
- * Returns a static diagnostic reason tagged `E-SEAL-0504` if any codec invariant drifts.
+ * Returns `Err(&'static str)` tagged `E-SEAL-0504` if any codec invariant drifts.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk writes; executes strictly in memory.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Codec self-audit passed clean.
+ * - `[E-SEAL-0501..0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Negative probes verified.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Codec self-audit tripwire triggered.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn ledger_toml_self_audit() -> Result<(), &'static str> {                                                        // | || [A.2] SELF      ||
     if !ledger_toml_static_proof() || LEDGER_TOML_MODULE_ID.is_empty() {                                             // | || [A.2] SA_P0     ||
@@ -2340,10 +2887,22 @@ pub fn ledger_toml_self_audit() -> Result<(), &'static str> {                   
 /**
  * Runs the `scripture::ledger_toml` Signal Triad gate over optional raw TOML bytes.
  *
+ * # Arguments
+ * - `raw`: Optional raw byte slice of a ledger TOML document evaluated after self-audit.
+ *
+ * # Returns
+ * [`LedgerTomlStatus::Halt`] on self-audit failure, [`LedgerTomlStatus::Rollback`] on UTF-8 or
+ * syntax errors, [`LedgerTomlStatus::Await`] on empty bytes, or [`LedgerTomlStatus::Proceed`]
+ * when valid (or `None`).
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero filesystem access; fails closed to `Halt` when self-audit breaks.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `LedgerTomlStatus::Halt` (`E-SEAL-0504`)
- * - Malformed UTF-8 or unclosed multiline TOML -> `Rollback` (`E-SEAL-0501..0502`)
- * - Empty ledger bytes -> `Await` (`W-SEAL-0503`); valid -> `Proceed`
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid ledger TOML stream.
+ * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Empty ledger stream rests calmly.
+ * - `[E-SEAL-0501..0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: UTF-8 or syntax fault.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Codec self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn ledger_toml_triad_gate(raw: Option<&[u8]>) -> LedgerTomlStatus {                                              // | || [A.3] FN_TG     ||
@@ -2363,6 +2922,21 @@ pub fn ledger_toml_triad_gate(raw: Option<&[u8]>) -> LedgerTomlStatus {         
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always-Pass unit test verifying TOML render-and-parse entry roundtrip fidelity.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if rendered V2 ledger entry fields fail to roundtrip losslessly.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Roundtrip serialization clean.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_ledger_toml_sec1_always_pass_render_parse_roundtrip() {                                                  // | || [A.4] SEC1_PASS ||
         let mut e = blank_ledger_entry();                                                                            // | || [A.4] T1_E0     ||
@@ -2384,6 +2958,23 @@ mod tests {                                                                     
         assert_eq!(back[0].file_id, e.file_id);                                                                      // | || [A.4] T1_FID    ||
         assert_eq!(back[0].principle, e.principle);                                                                  // | || [A.4] T1_PRI    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never-Fail unit test verifying rejection of invalid UTF-8 and unclosed multiline TOML.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if malformed UTF-8, unclosed `"""` values, or empty bytes misroute.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid UTF-8 rejected.
+     * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Unclosed multiline rejected.
+     * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Empty stream yields `Await`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_ledger_toml_sec2_never_fail_rejects_bad_utf8_and_unclosed_multiline() {                                  // | || [A.4] SEC2_FAIL ||
         assert_eq!(parse_ledger_toml_entries(&[0xFF]), Err(DIAG_SEAL_LTOML_UTF8));                                   // | || [A.4] T2_UTF    ||
@@ -2394,6 +2985,22 @@ mod tests {                                                                     
         assert_eq!(eval_ledger_toml_status(Some(b"")), LedgerTomlStatus::Await);                                     // | || [A.4] T2_EMP    ||
         assert_eq!(eval_ledger_toml_status(Some(&[0xFF])), LedgerTomlStatus::Rollback);                              // | || [A.4] T2_RB     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariant unit test verifying 100-col value wrapping and exact 143-col frame walls.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if wrapped key/value lines exceed 100 columns or frame walls drift from
+     * exact 143 visible columns.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Option A codec geometry holds.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_ledger_toml_sec3_invariants_100_col_wrap_and_143_col_frame_walls() {                                     // | || [A.4] SEC3_INV  ||
         let mut buf = String::new();                                                                                 // | || [A.4] T3_BUF    ||
@@ -2404,6 +3011,22 @@ mod tests {                                                                     
         assert!(doc.lines().filter(|l| l.starts_with("# ||") || l.starts_with("# +"))                                // | || [A.4] T3_W143A  ||
             .all(|l| l.len() == LEDGER_TOML_FRAME_COLS));                                                            // | || [A.4] T3_W143B  ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence unit test verifying Proof Sheet, Flight Card, rails, and `0x10` baton gate.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if `ledger_toml_proof_sheet`, readiness status, Double-Rail label, or
+     * atomic `commit_ledger_toml_baton` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Codec commits baton `0x10`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_ledger_toml_sec4_emergence_proof_sheet_flight_card_and_baton() {                                         // | || [A.4] SEC4_EMER ||
         let ps = ledger_toml_proof_sheet(None);                                                                      // | || [A.4] T4_PS     ||
@@ -2430,6 +3053,24 @@ mod tests {                                                                     
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
  * Synthesizes [`LedgerTomlProofSheet`] in one pass (`1x`) for Rung-5E `scripture::ledger_toml`.
+ *
+ * # Arguments
+ * - `raw`: Optional raw ledger TOML bytes evaluated alongside static calipers and self-audit.
+ *
+ * # Returns
+ * A 16-byte [`LedgerTomlProofSheet`] packing `earned_baton` (`0x10 << 16` when valid),
+ * `criteria_mask`, exact `escalation_code` (`0` or `501..=504`), section verdicts, and T4 state.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero filesystem access; releases baton `0x10` only when `validity > 0`
+ * and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Releases baton `0x10`.
+ * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Empty stream escalates `503`.
+ * - `[E-SEAL-0501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid UTF-8 escalates `501`.
+ * - `[E-SEAL-0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Syntax error escalates `502`.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit halt escalates `504`.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn ledger_toml_proof_sheet(raw: Option<&[u8]>) -> LedgerTomlProofSheet {                                         // | || [A.5] FN_PS     ||
@@ -2511,6 +3152,22 @@ pub fn ledger_toml_proof_sheet(raw: Option<&[u8]>) -> LedgerTomlProofSheet {    
 // || | - - [ Group C.1.1.a: `ledger_toml_flight_card`, `is_ledger_toml_ready` & `ledger_toml_status` ] - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
  * Synthesizes a 20-byte [`LedgerTomlFlightCard`] from [`ledger_toml_proof_sheet`] in one pass.
+ *
+ * # Arguments
+ * - `raw`: Optional raw ledger TOML bytes parsed for entry count and byte-length telemetry.
+ *
+ * # Returns
+ * A 20-byte [`LedgerTomlFlightCard`] carrying entry count, byte count, macro/micro verdicts,
+ * Tryte5 sentinel byte, and Rung-5E baton bit (`0x10` when valid).
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; invokes [`ledger_toml_proof_sheet`] once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid ledger TOML stream (`0x10`).
+ * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Empty stream rests calmly (`0x10`).
+ * - `[E-SEAL-0501..0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: UTF-8 or syntax fault.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Codec self-audit failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn ledger_toml_flight_card(raw: Option<&[u8]>) -> LedgerTomlFlightCard {                                         // | || [C.1] FN_FC     ||
@@ -2541,11 +3198,37 @@ pub fn ledger_toml_flight_card(raw: Option<&[u8]>) -> LedgerTomlFlightCard {    
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `scripture::ledger_toml` passes all Block 4 self-audit invariants.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`ledger_toml_self_audit`] returns `Ok(())`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5E codec stands ready.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_ledger_toml_ready() -> bool { ledger_toml_self_audit().is_ok() }                                         // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise readiness label (`"READY"` or `"UNAVAILABLE"`) for Rung-5E telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_ledger_toml_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates; delegates directly to [`is_ledger_toml_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn ledger_toml_status() -> &'static str {                                                                        // | || [C.1] FN_STS0   ||
@@ -2565,6 +3248,21 @@ pub fn ledger_toml_status() -> &'static str {                                   
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`LedgerTomlFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerTomlFlightCard`] from [`ledger_toml_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed to `"TRIP:HALT"` when `macro_cpi <= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0501..0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_ledger_toml_rail_label(card: &LedgerTomlFlightCard) -> &'static str {                           // | || [C.2] FN_PRL    ||
@@ -2575,6 +3273,20 @@ pub const fn project_ledger_toml_rail_label(card: &LedgerTomlFlightCard) -> &'st
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Extracts the Track 0 Tryte5 sentinel code (`243..=255`) recorded on `card`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerTomlFlightCard`] from [`ledger_toml_flight_card`].
+ *
+ * # Returns
+ * The `u8` Tryte5 sentinel byte stored in `card.tryte5_code` (`243`, `244`, `245`, or `246`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and reads directly from the C-ABI struct field.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ready sentinel `246`.
+ * - `[W-SEAL-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Empty stream sentinel `245`.
+ * - `[E-SEAL-0501..0504 | Tryte5 244/243 | -1/NULL]`: Rollback `244` or Halt `243`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_ledger_toml_tryte5(card: &LedgerTomlFlightCard) -> u8 { card.tryte5_code }                    // ==| || [C.2] FN_PT5    ||
@@ -2585,9 +3297,27 @@ pub const fn project_ledger_toml_tryte5(card: &LedgerTomlFlightCard) -> u8 { car
 // || | DOC: HOW  - Public string constant matching Block 1 `@id` + `u32` seal pin verified in Block 4 calipers.        | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module ID & Joint Seal Constant ([MIN/REQ]) ]-----------------------------------------------------  | || [C.3.1] REC_PIN ||
 // || | - - [ Group C.3.1.a: `LEDGER_TOML_MODULE_ID` & `LEDGER_TOML_SEALED` ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::ledger_toml`. */                                         // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::ledger_toml` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.ledger_toml"` and verified non-empty
+ * inside [`can_commit_ledger_toml`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5E commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const LEDGER_TOML_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.ledger_toml";               // ==| || [C.3] SEAL_ID   ||
-/** Compile-time joint baton certifying Rung-5E `ledger_toml` closure cleanly (`1`). */                              // | || [C.3] DOC_SLD   ||
+/**
+ * Compile-time joint baton certifying Rung-5E `ledger_toml` closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once Option A 143+1 TOML codec invariants and closing ports verify cleanly; checked
+ * at compile time by `ledger.rs`, `cipher_seam.rs`, and `scripture/mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const LEDGER_TOML_SEALED: u32 = 1;                                                                             // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -2599,6 +3329,20 @@ pub const LEDGER_TOML_SEALED: u32 = 1;                                          
 // || | - - [ Group C.4.1.a: `can_commit_ledger_toml` & `commit_ledger_toml_baton` ] - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5E baton `0x10`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerTomlFlightCard`] from [`ledger_toml_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, `macro_cpi > 0`, `t4_verdict >= 0`, and `baton_bit == 0x10`; `false` on any
+ * codec fault or missing baton pin.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed on negative verdicts.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `true` for clear cards.
+ * - `[E-SEAL-0501..0504 | Tryte5 244/243 | -1/NULL]`: Returns `false` on fault cards.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_ledger_toml(card: &LedgerTomlFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
@@ -2611,8 +3355,23 @@ pub const fn can_commit_ledger_toml(card: &LedgerTomlFlightCard) -> bool {      
 /**
  * Atomically verifies [`can_commit_ledger_toml`] before releasing `LEDGER_TOML_BATON_BIT` (`0x10`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`LedgerTomlFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(LEDGER_TOML_BATON_BIT)` (`0x10`) when [`can_commit_ledger_toml`] holds.
+ *
  * # Errors
- * Returns `LedgerTomlStatus::Rollback` or `LedgerTomlStatus::Halt` when blocked.
+ * - `Err(LedgerTomlStatus::Rollback)`: Returned when `t4_verdict == -1` (`E-SEAL-0501..0502`).
+ * - `Err(LedgerTomlStatus::Halt)`: Returned on self-audit halt or broken card pins (`0504`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x10` when `can_commit_ledger_toml` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Commits `Ok(0x10)`.
+ * - `[E-SEAL-0501..0502 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_ledger_toml_baton(                                                                               // | || [C.4] FN_CMT0   ||
     card: &LedgerTomlFlightCard,                                                                                     // | || [C.4] FN_CMT1   ||

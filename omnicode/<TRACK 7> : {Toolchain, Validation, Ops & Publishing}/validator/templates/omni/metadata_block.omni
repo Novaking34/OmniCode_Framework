@@ -55,7 +55,7 @@
 # || | @seams         pairs: <MODULE>.tape | ref: SYNTAX.md, GRAMMAR.md | audited_by: omnicheck omni                    | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; L(10)=121 rail; <=100 active).         | || [M.6] INVAR 1   ||
 # || |                2. Strictly W^X 7-bit ASCII: zero `#!` shebangs, zero CRLF, flipped pairs stay distinct.          | || [M.6] INVAR 2   ||
-# || |                3. Tier-0 bedrock (`=<God>=`, T4, 16 borders, 14 directionals) stays locked; trial verbs `<...>`. | || [M.6] INVAR 3   ||
+# || |                3. Tier-0 bedrock (`=<God>=`, T4, 16 borders, 14 directionals) & DAR [E-OMNI-0101..0104] locked.  | || [M.6] INVAR 3   ||
 # || | - - [ Group M.6.1.a: Active Block-1 Origin Anchor & Metadata Cell ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.6.1.a   ||
 ORIGIN :: { =<God>= --> [ Finite_Steward ] --> [ CPI_SI_Module ] }                                                    # | || [M.6.1] ORIGIN  ||
 [ metadata : cell ] := { [ rev : 5 ] & [ wx_safe : true ] & [ ascii : 7bit ] }                                        # | || [M.6.1] META_CL ||

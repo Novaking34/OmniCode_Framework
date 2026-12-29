@@ -18,7 +18,19 @@
 /**
  * Populates a 12-byte stack [`SuiteFlightCard`] from Block 4 `A.5` [`suite_proof_sheet`] (`1x`).
  *
- * Evaluates Block 4 criteria once (`1x`) without duplicate `suite_self_audit()` calls.
+ * # Arguments
+ * Takes no arguments; evaluates [`suite_proof_sheet`] against [`fixture_nominal`] once (`1x`).
+ *
+ * # Returns
+ * A fixed 12-byte [`SuiteFlightCard`] packing `static_asserts = 5`, `unit_tests = 4`,
+ * `macro_cpi`, `micro_si`, `sections = 4`, and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; evaluates Block 4 criteria strictly once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - All 4 sections green -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Rollback -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]` | Halt -> `243/0xF3 Halt`.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn suite_flight_card() -> SuiteFlightCard {                                                                      // | || [C.1] FN_FC     ||
@@ -34,6 +46,19 @@ pub fn suite_flight_card() -> SuiteFlightCard {                                 
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when this unit suite earns a non-zero baton via [`suite_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * Takes no arguments; inspects `suite_proof_sheet(fixture_nominal()).earned_baton`.
+ *
+ * # Returns
+ * `true` when `earned_baton != 0`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_suite_ready() -> bool {                                                                                    // | || [C.1] FN_RDY    ||
@@ -41,6 +66,19 @@ pub fn is_suite_ready() -> bool {                                               
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight test-harness diagnostics.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_suite_ready`].
+ *
+ * # Returns
+ * Static ASCII readiness label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn suite_status() -> &'static str {                                                                              // | || [C.1] FN_STS    ||
@@ -61,6 +99,21 @@ pub fn suite_status() -> &'static str {                                         
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`SuiteFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture string.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`SuiteFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt precedence first.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `"CLEAR:AWAIT"` -> `[I-T7-0000 | Tryte5 245/0xF5 Await]` | `"CLEAR:PROCEED"` -> `246`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_suite_rail_label(card: &SuiteFlightCard) -> &'static str {                                      // | || [C.2] FN_PRL    ||
@@ -76,6 +129,20 @@ pub const fn project_suite_rail_label(card: &SuiteFlightCard) -> &'static str { 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`SuiteFlightCard`] onto its Track 0 aligned Tryte5 sentinel octet (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`SuiteFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); return value is strictly bounded in `243..=246`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` | `245` -> `[I-T7-0000 | Tryte5 245]`.
+ * - `244` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]` | `243` -> `[E-T7-0002 | Tryte5 243]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_suite_tryte5(card: &SuiteFlightCard) -> u8 {                                                    // | || [C.2] FN_PT5    ||
@@ -96,9 +163,25 @@ pub const fn project_suite_tryte5(card: &SuiteFlightCard) -> u8 {               
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of final commit lock.      | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Suite Identity Constant & Verification Baton ([MIN/REQ]) ]----------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Suite ID & Baton Constant ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated unit-suite identity constant matching Block 1 `@id`. */                                  // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated unit-suite identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Guaranteed non-empty ASCII suite identifier verified by [`can_commit_suite`].
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const SUITE_MODULE_ID: &str = "omnicode.trackN.tests.unit.template_unit";                                        // | || [C.3] SEAL_ID   ||
-/** Earned compile-time baton certifying Block 1..5 suite closure cleanly (`1`). */                                  // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time baton certifying Block 1..5 suite closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1` and returned by [`commit_suite_verdict`] when all 4 sections hold.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const SUITE_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -110,6 +193,20 @@ pub const SUITE_SEALED: u32 = 1;                                                
 // || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Verification Baton Emitter ] - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release `SUITE_SEALED`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`SuiteFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `SUITE_SEALED == 1`, `static_asserts >= 5`, `unit_tests >= 4`,
+ * `sections == 4`, `macro_cpi > 0`, `micro_si >= Await`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); refuses `-1:ROLLBACK` and `NULL:HALT` suite cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `SUITE_SEALED` eligible (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `245`).
+ * - `false` -> rejected (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]` or `243/0xF3 Halt`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_suite(card: &SuiteFlightCard) -> bool {                                                      // | || [C.4] FN_CAN    ||
@@ -125,8 +222,23 @@ pub const fn can_commit_suite(card: &SuiteFlightCard) -> bool {                 
 /**
  * Atomically verifies [`can_commit_suite`] before releasing `SUITE_SEALED`.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`SuiteFlightCard`].
+ *
+ * # Returns
+ * `Ok(SUITE_SEALED)` (`1`) when [`can_commit_suite`] holds.
+ *
  * # Errors
- * Returns `Err(SuiteStatus::Halt)` (`E-T7-0002`) or `Err(SuiteStatus::Rollback)` (`E-T7-0001`).
+ * Returns `Err(SuiteStatus::Halt)` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`) or
+ * `Err(SuiteStatus::Rollback)` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject verification baton gate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(1)` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `[I-T7-0000 | Tryte5 245/0xF5 Await]`.
+ * - `Err(Rollback)` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `Err(Halt)` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_suite_verdict(card: &SuiteFlightCard) -> Result<u32, SuiteStatus> {                              // | || [C.4] FN_CMT    ||
     if !can_commit_suite(card) {                                                                                     // | || [C.4] CMT_CHK   ||

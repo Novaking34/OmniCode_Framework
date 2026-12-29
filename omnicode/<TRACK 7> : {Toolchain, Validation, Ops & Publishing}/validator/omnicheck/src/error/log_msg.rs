@@ -120,9 +120,11 @@
 // || | ---[ O.2.1: Sealed Rung-1A & Rung-1B Imports ([MIN/REQ]) ]----------------------------------------------------- | || [O.2.1] IMPORTS ||
 // || | - - [ Group O.2.1.a: Sibling Code & DAR Ticket Seams ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use super::codes::{                                                                                                  // | || [O.2] USE_C1    ||
-    CODES_BATON_BIT, CODES_SEALED, DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk,                                 // | || [O.2] USE_C2    ||
-    codes_proof_sheet, codes_static_proof, is_valid_tryte5_trunk,                                                    // | || [O.2] USE_C3    ||
+    CODES_BATON_BIT, CODES_SEALED, DiagLevel, OmniDiagCode, Tryte5Trunk, codes_proof_sheet,                          // | || [O.2] USE_C2    ||
+    codes_static_proof, is_valid_tryte5_trunk,                                                                       // | || [O.2] USE_C3    ||
 };                                                                                                                   // | || [O.2] USE_CE    ||
+#[cfg(test)]                                                                                                         // | || [O.2] USE_CT1   ||
+use super::codes::DiagDomain;                                                                                        // | || [O.2] USE_CT2   ||
 use super::dar_ticket::{                                                                                             // | || [O.2] USE_D1    ||
     DAR_TICKET_BATON_BIT, DAR_TICKET_SEALED, DarRepairTicket, DarTicketStatus,                                       // | || [O.2] USE_D2    ||
     dar_ticket_proof_sheet, eval_dar_ticket_status,                                                                  // | || [O.2] USE_D3    ||
@@ -136,14 +138,35 @@ use super::dar_ticket::{                                                        
 // || | - - [ Group O.3.1.a: Rev 5, RFC 8259 Control Ceiling & Rung-1C Baton ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Structured log messaging schema revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and stamped onto every
+ *   [`LogMsgFlightCard::rev`] ahead of Block 5 `C.4` [`can_commit_log_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: stamped rev mismatch or self-audit trip.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const LOG_MSG_REV: u32 = 5;                                                                                    // ==| || [PIN] REV=5     ||
 /**
  * Earned Rung-1C leaf baton bit for `error::log_msg` (`0x04`, disjoint from `0x01` and `0x02`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x04` (`u32`), bitwise-disjoint from [`CODES_BATON_BIT`] and
+ *   [`DAR_TICKET_BATON_BIT`]; stamped onto [`LogMsgProofSheet`] strictly when `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: baton overlap or self-audit failure.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const LOG_MSG_BATON_BIT: u32 = 0x04;                                                                           // ==| || [PIN] BATON=04  ||
 /**
  * Exclusive upper bound of ASCII control characters escaped as `\u00XX` per RFC 8259 (`0x20`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x20` (`u32`, ASCII space); every code point `< 0x20` is emitted as an RFC 8259
+ *   control escape (`\n`, `\r`, `\t`, or `\u00XX`) by `escape_json_ascii`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: JSON control-escape self-audit drift.
  */                                                                                                                  // | || [O.3] DOC_CTL   ||
 pub const JSON_CTRL_CEILING: u32 = 0x20;                                                                           // ==| || [PIN] CTL=0x20  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -156,46 +179,87 @@ pub const JSON_CTRL_CEILING: u32 = 0x20;                                        
 /**
  * Deterministic structured log record uniting level, target, line, message, code, and DAR ticket.
  *
- * # Diagnostic & DAR Invariants
- * - `target` must be non-empty when committed (`E-CORE-0301 | Tryte5 248 TrapBus`).
- * - `message` must be non-empty when committed (`E-CORE-0302 | Tryte5 249 TrapBounds`).
- * - Attached `code` (if present) must match `level` and be valid (`E-CORE-0303 | Tryte5 251`).
- * - Attached `dar_ticket` (if present) must pass `eval_dar_ticket_status` (`E-CORE-0303`).
+ * # Fields
+ * - `level`: Diagnostic severity ([`DiagLevel`]).
+ * - `target`: Logical target path or subsystem label (must be non-whitespace on commit).
+ * - `line`: Optional 1-based line number inside `target`.
+ * - `message`: Human-readable plain-ASCII diagnostic message (must be non-whitespace on commit).
+ * - `code`: Optional [`OmniDiagCode`] carrying hierarchical ID and Tryte5 trunk.
+ * - `dar_ticket`: Optional [`DarRepairTicket`] carrying block/room coordinates and repair tier.
+ *
+ * # Invariants
+ * - Committed records have non-empty trimmed `target` and `message`, valid `code` matching
+ *   `level`, and (if `dar_ticket` is attached) a `Proceed` DAR ticket sharing the same `code`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0301 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: empty or whitespace-only `target`.
+ * - `[E-CORE-0302 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: empty or whitespace-only `message`.
+ * - `[E-CORE-0303 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: code/level or DAR mismatch.
  */                                                                                                                  // | || [O.4] DOC_REC   ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] REC_DRV   ||
 pub struct StructuredLogRecord {                                                                                     // | || [O.4] REC_DEF   ||
-    /** Diagnostic severity level (`Error`, `Warn`, `Info`, `Trace`). */                                             // | || [O.4] REC_F1    ||
+    /**
+     * Diagnostic severity level (`Error`, `Warn`, `Info`, `Trace`).
+     */                                                                                                              // | || [O.4] REC_F1    ||
     pub level: DiagLevel,                                                                                            // | || [O.4] REC_LVL   ||
-    /** Logical target path or subsystem label. */                                                                   // | || [O.4] REC_F2    ||
+    /**
+     * Logical target path or subsystem label (must be non-empty before commit).
+     */                                                                                                              // | || [O.4] REC_F2    ||
     pub target: String,                                                                                              // | || [O.4] REC_TGT   ||
-    /** Optional 1-based line number within `target`. */                                                             // | || [O.4] REC_F3    ||
+    /**
+     * Optional 1-based line number within `target`.
+     */                                                                                                              // | || [O.4] REC_F3    ||
     pub line: Option<usize>,                                                                                         // | || [O.4] REC_LN    ||
-    /** Human-readable plain-ASCII diagnostic message. */                                                            // | || [O.4] REC_F4    ||
+    /**
+     * Human-readable plain-ASCII diagnostic message (must be non-empty before commit).
+     */                                                                                                              // | || [O.4] REC_F4    ||
     pub message: String,                                                                                             // | || [O.4] REC_MSG   ||
-    /** Optional structured hierarchical code and Tryte5 sentinel trunk. */                                          // | || [O.4] REC_F5    ||
+    /**
+     * Optional structured hierarchical code and Tryte5 sentinel trunk.
+     */                                                                                                              // | || [O.4] REC_F5    ||
     pub code: Option<OmniDiagCode>,                                                                                  // | || [O.4] REC_CD    ||
-    /** Optional actionable DAR localization and repair ticket. */                                                   // | || [O.4] REC_F6    ||
+    /**
+     * Optional actionable DAR localization and repair ticket.
+     */                                                                                                              // | || [O.4] REC_F6    ||
     pub dar_ticket: Option<DarRepairTicket>,                                                                         // | || [O.4] REC_DAR   ||
 }                                                                                                                    // | || [O.4] REC_END   ||
 /**
  * Quad-state T4 outcome for `error::log_msg` validation and commit gates (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: record fields, optional code, and optional DAR ticket all cleared cleanly.
- * - `Await (0)`: optional log slot absent (`None`) resting cleanly at `Tryte5 245`.
- * - `Rollback (-1)`: empty target (`0301`), empty msg (`0302`), or code/DAR drift (`0303`).
- * - `Halt (-2)`: out-of-band Tryte5 (`0101`) or self-audit drift (`0304`).
+ * # Variants
+ * - `Proceed (+1)`: Record fields, optional code, and optional DAR ticket all cleared cleanly.
+ * - `Await (0)`: Optional log slot absent (`None`) resting cleanly at `Tryte5 245`.
+ * - `Rollback (-1)`: Empty target (`0301`), empty msg (`0302`), or code/DAR drift (`0303`).
+ * - `Halt (-2)`: Out-of-band Tryte5 (`0101`) or self-audit drift (`0304`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Strictly ordered `Proceed > Await > Rollback > Halt`; only `>= 0` earns `LOG_MSG_BATON_BIT`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0301..0303 | Tryte5 248/249/251 | -1:ROLLBACK]`
+ * - `[E-CORE-0101 | Tryte5 255/0xFF NullSentinel]`, `[E-CORE-0304 | Tryte5 243/0xF3 Halt]`
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum LogMsgStatus {                                                                                              // | || [O.4] ST_DEF    ||
-    /** Log record validated cleanly and may emit ASCII or JSON (`+1:PROCEED`). */                                   // | || [O.4] ST_D1     ||
+    /**
+     * Log record validated cleanly and may emit ASCII or JSON (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Optional log record slot is empty and rests cleanly (`0:AWAIT`). */                                          // | || [O.4] ST_D2     ||
+    /**
+     * Optional log record slot is empty and rests cleanly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Target, message, code level, or DAR ticket failed validation (`-1:ROLLBACK`). */                             // | || [O.4] ST_D3     ||
+    /**
+     * Target, message, code level, or DAR ticket failed validation (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Invalid Tryte5 sentinel or self-audit invariant tripped fail-closed (`NULL:HALT`). */                        // | || [O.4] ST_D4     ||
+    /**
+     * Invalid Tryte5 sentinel or self-audit invariant tripped fail-closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 // || | ---[ O.4.2: 20B LogMsgFlightCard POD & Rung-1C Diagnostic Presets ([STD]) ]------------------------------------ | || [O.4.2] POD_PRS ||
@@ -203,35 +267,68 @@ pub enum LogMsgStatus {                                                         
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Flight Card POD for `error::log_msg`.
  *
- * # ABI Layout (`20` bytes, alignment `4`, zero hidden padding)
- * `rev (4B) + baton_mask (4B) + dar_code (2B) + level_code (1B) + tryte5_trunk (1B) +`
- * `has_code (1B) + has_dar (1B) + macro_cpi (1B) + micro_si (1B) + line_present (1B) +`
- * `reserved (3B) = 20B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `rev`, `baton_mask`, `dar_code`: Schema rev (`5`), baton (`0x04`/`0`), and DAR subcode.
+ * - `level_code`, `tryte5_trunk`, `has_code`, `has_dar`: Severity, Tryte5 byte & slot flags.
+ * - `macro_cpi`, `micro_si`, `line_present`, `reserved`: Dual-rail clarity, line flag & 3B pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero implicit padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `baton_mask == LOG_MSG_BATON_BIT` iff `macro_cpi > 0 && micro_si >= 0 && reserved == [0; 3]`.
+ * - `tryte5_trunk` is guaranteed inside `243..=255` on every card synthesized by Block 5 `C.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0101 | Tryte5 255/0xFF NullSentinel | NULL:HALT]` (upstream Tryte5 lockout)
+ * - `[E-CORE-0301..0304 | Tryte5 248/249/251/243]` (gated in Block 5 `C.4` [`can_commit_log_card`])
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct LogMsgFlightCard {                                                                                        // | || [O.4] FC_DEF    ||
-    /** Log schema revision (`LOG_MSG_REV == 5`). */                                                                 // | || [O.4] FC_F1     ||
+    /**
+     * Log schema revision (`LOG_MSG_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-1C baton (`LOG_MSG_BATON_BIT = 0x04`) when clear, else `0x00`. */                                // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-1C baton (`LOG_MSG_BATON_BIT = 0x04`) when clear, else `0x00`.
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Module DAR sub-code (`0` clear, `101`, or `301..=304` on fault). */                                          // | || [O.4] FC_F3     ||
+    /**
+     * Module DAR sub-code (`0` clear, `101`, or `301..=304` on fault).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR_CODE  ||
-    /** Numeric `DiagLevel` discriminant (`0..=3`), or `0` when absent/faulted. */                                   // | || [O.4] FC_F4     ||
+    /**
+     * Numeric `DiagLevel` discriminant (`0..=3`), or `0` when absent/faulted.
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub level_code: u8,                                                                                              // | || [POD] LEVEL     ||
-    /** Active Track 0 Tryte5 sentinel byte (`243..=255`). */                                                        // | || [O.4] FC_F5     ||
+    /**
+     * Active Track 0 Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRYTE5    ||
-    /** `1` when an `OmniDiagCode` is attached to the record, else `0`. */                                           // | || [O.4] FC_F6     ||
+    /**
+     * `1` when an `OmniDiagCode` is attached to the record, else `0`.
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub has_code: u8,                                                                                                // | || [POD] HAS_CD    ||
-    /** `1` when a `DarRepairTicket` is attached to the record, else `0`. */                                         // | || [O.4] FC_F7     ||
+    /**
+     * `1` when a `DarRepairTicket` is attached to the record, else `0`.
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub has_dar: u8,                                                                                                 // | || [POD] HAS_DAR   ||
-    /** Macro CPI- rail clarity (`+1` clear, `-2` trip on self-audit failure). */                                    // | || [O.4] FC_F8     ||
+    /**
+     * Macro CPI- rail clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2` matching `LogMsgStatus`). */                                            // | || [O.4] FC_F9     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2` matching `LogMsgStatus`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when a 1-based line number is attached, else `0`. */                                                     // | || [O.4] FC_F10    ||
+    /**
+     * `1` when a 1-based line number is attached, else `0`.
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub line_present: u8,                                                                                            // | || [POD] HAS_LN    ||
-    /** Explicit zero alignment pad bytes locking exact 20-byte ABI size. */                                         // | || [O.4] FC_F11    ||
+    /**
+     * Explicit zero alignment pad bytes locking exact 20-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F11    ||
     pub reserved: [u8; 3],                                                                                           // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
@@ -239,77 +336,74 @@ pub struct LogMsgFlightCard {                                                   
  *
  * Interlocks downward on Rung-1A [`codes_proof_sheet`] and Rung-1B [`dar_ticket_proof_sheet`]
  * before checking `target`, `message`, and severity alignment in a single `1x` pass.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: Baton word, `A.1..A.4` mask & fault ID.
+ * - `sec1_verify..sec4_emerge`: Four section T4 verdicts (`+1`, `0`, `-1`, `-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: Soundness/validity meet & zero tail pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero implicit padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * - `earned_baton == LOG_MSG_BATON_BIT` iff `validity > 0 && t4_verdict >= 0 && reserved == 0`.
+ * - `t4_verdict == min(sec1_verify, sec2_validate, sec3_triad, sec4_emerge)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0101 | Tryte5 255/0xFF NullSentinel | NULL:HALT]` (upstream code lockout)
+ * - `[E-CORE-0301..0304 | Tryte5 248/249/251/243]` (local target, msg, mismatch, or audit fault)
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct LogMsgProofSheet {                                                                                        // | || [O.4] PS_DEF    ||
-    /** Earned Rung-1C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-1C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across `A.1..A.4` (`0x000F` when all 4 sections hold). */                                 // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across `A.1..A.4` (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`101` or `301..=304`). */                                                 // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`101` or `301..=304`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 (`A.1` static seals and calipers) T4 verdict (`+1` or `-2`). */                                    // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 (`A.1` static seals and calipers) T4 verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 (`A.2` self-audit escape gate) T4 verdict (`+1` or `-2`). */                                       // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 (`A.2` self-audit escape gate) T4 verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 (`A.3` record and lower-baton check) T4 verdict (`+1`, `0`, `-1`, `-2`). */                        // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 (`A.3` record and lower-baton check) T4 verdict (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 (`A.4` emergent readiness invariant) T4 verdict (`+1`, `0`, `-1`, `-2`). */                        // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 (`A.4` emergent readiness invariant) T4 verdict (`+1`, `0`, `-1`, `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
-/**
- * `[E-CORE-0301 | Tryte5 248 / 0xF8 TrapBus | -1:ROLLBACK]`
- *
- * Emitted when a [`StructuredLogRecord`] has an empty or whitespace-only `target`.
- */                                                                                                                  // | || [O.4] DOC_D301  ||
-pub const DIAG_LOG_EMPTY_TARGET: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] D301_DEF  ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D301_LVL  ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D301_DOM  ||
-    301,                                                                                                             // | || [O.4] D301_SUB  ||
-    Tryte5Trunk::TrapBus,                                                                                            // | || [O.4] D301_T5   ||
-);                                                                                                                 // ==| || [O.4] D301_END  ||
-/**
- * `[E-CORE-0302 | Tryte5 249 / 0xF9 TrapBounds | -1:ROLLBACK]`
- *
- * Emitted when a [`StructuredLogRecord`] has an empty or whitespace-only `message`.
- */                                                                                                                  // | || [O.4] DOC_D302  ||
-pub const DIAG_LOG_EMPTY_MSG: OmniDiagCode = OmniDiagCode::with_trunk(                                               // | || [O.4] D302_DEF  ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D302_LVL  ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D302_DOM  ||
-    302,                                                                                                             // | || [O.4] D302_SUB  ||
-    Tryte5Trunk::TrapBounds,                                                                                         // | || [O.4] D302_T5   ||
-);                                                                                                                 // ==| || [O.4] D302_END  ||
-/**
- * `[E-CORE-0303 | Tryte5 251 / 0xFB TrapParityCrc | -1:ROLLBACK]`
- *
- * Emitted when an attached `OmniDiagCode` disagrees with `record.level` or DAR ticket fails.
- */                                                                                                                  // | || [O.4] DOC_D303  ||
-pub const DIAG_LOG_CODE_MISMATCH: OmniDiagCode = OmniDiagCode::with_trunk(                                           // | || [O.4] D303_DEF  ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D303_LVL  ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D303_DOM  ||
-    303,                                                                                                             // | || [O.4] D303_SUB  ||
-    Tryte5Trunk::TrapParityCrc,                                                                                      // | || [O.4] D303_T5   ||
-);                                                                                                                 // ==| || [O.4] D303_END  ||
-/**
- * `[E-CORE-0304 | Tryte5 243 / 0xF3 Halt | NULL:HALT]`
- *
- * Emitted when `log_msg_self_audit()` fails its JSON escape or ASCII format sanity check.
- */                                                                                                                  // | || [O.4] DOC_D304  ||
-pub const DIAG_LOG_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] D304_DEF  ||
-    DiagLevel::Error,                                                                                                // | || [O.4] D304_LVL  ||
-    DiagDomain::Core,                                                                                                // | || [O.4] D304_DOM  ||
-    304,                                                                                                             // | || [O.4] D304_SUB  ||
-    Tryte5Trunk::Halt,                                                                                               // | || [O.4] D304_T5   ||
-);                                                                                                                 // ==| || [O.4] D304_END  ||
+pub use super::codes::{                                                                                              // | || [O.4] D300_U0   ||
+    DIAG_LOG_CODE_MISMATCH, DIAG_LOG_EMPTY_MSG, DIAG_LOG_EMPTY_TARGET, DIAG_LOG_SELF_AUDIT,                          // | || [O.4] D300_U1   ||
+};                                                                                                                 // ==| || [O.4] D300_UE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Defines one tidy record shape so every error prints clearly in text and JSON.          : || [O.5] HUMAN     ||
@@ -343,8 +437,17 @@ pub const DIAG_LOG_SELF_AUDIT: OmniDiagCode = OmniDiagCode::with_trunk(         
 /**
  * Escapes quotes, backslashes, and control bytes (`< 0x20`) for strict RFC 8259 JSON strings.
  *
- * # Diagnostic & DAR Invariant
- * Exercised by `log_escape_probe()` and `log_msg_self_audit()` (`E-CORE-0304 | Tryte5 243`).
+ * # Arguments
+ * - `raw`: Arbitrary UTF-8/ASCII text slice to escape for embedding inside JSON double quotes.
+ *
+ * # Returns
+ * - Escaped owned `String` safe for direct inclusion inside `"..."` JSON string literals.
+ *
+ * # Panics & Invariants
+ * - Never panics; single linear pass `O(L)`; encodes every byte `< JSON_CTRL_CEILING` (`0x20`).
+ *
+ * # Diagnostic & DAR Codes
+ * - Exercised by [`log_escape_probe`] and [`log_msg_self_audit`] (`[E-CORE-0304 | Tryte5 243]`).
  */                                                                                                                  // | || [B.1] DOC_ESC   ||
 #[must_use]                                                                                                          // | || [B.1] MU_ESC    ||
 pub fn escape_json_ascii(raw: &str) -> String {                                                                      // | || [B.1] FN_ESC    ||
@@ -374,6 +477,23 @@ pub fn escape_json_ascii(raw: &str) -> String {                                 
 impl StructuredLogRecord {                                                                                           // | || [B.2] IMPL_REC  ||
     /**
      * Constructs a base [`StructuredLogRecord`] with `code: None` and `dar_ticket: None`.
+     *
+     * # Arguments
+     * - `level`: Diagnostic severity ([`DiagLevel`]).
+     * - `target`: File path or logical subsystem target (`impl Into<String>`).
+     * - `line`: Optional 1-based line coordinate inside `target`.
+     * - `message`: Human-readable plain-ASCII diagnostic prose (`impl Into<String>`).
+     *
+     * # Returns
+     * - Newly constructed [`StructuredLogRecord`] ready for `.with_code()` / `.with_dar()`.
+     *
+     * # Panics & Invariants
+     * - Never panics; total builder (`target`/`message` emptiness checked by
+     *   [`eval_log_record_status`]).
+     *
+     * # Diagnostic & DAR Codes
+     * - Blank `target` trips `[E-CORE-0301 | Tryte5 248]`; blank `message` trips
+     *   `[E-CORE-0302 | Tryte5 249]`.
      */                                                                                                              // | || [B.2] DOC_NEW   ||
     #[must_use]                                                                                                      // | || [B.2] MU_NEW    ||
     pub fn new(                                                                                                      // | || [B.2] FN_NEW1   ||
@@ -393,6 +513,20 @@ impl StructuredLogRecord {                                                      
     }                                                                                                                // | || [B.2] FN_NEWE   ||
     /**
      * Attaches a structured [`OmniDiagCode`] to this log record cleanly.
+     *
+     * # Arguments
+     * - `self`: Owned [`StructuredLogRecord`] being enriched.
+     * - `code`: Structured 6-byte [`OmniDiagCode`] whose `level` should match `self.level`.
+     *
+     * # Returns
+     * - Updated [`StructuredLogRecord`] with `self.code == Some(code)`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn`, `O(1)`, zero allocation.
+     *
+     * # Diagnostic & DAR Codes
+     * - `code.level != self.level` or invalid subcode trips `[E-CORE-0303 | Tryte5 251]`;
+     *   Tryte5 `< 243` trips `[E-CORE-0101 | Tryte5 255]`.
      */                                                                                                              // | || [B.2] DOC_WC    ||
     #[must_use]                                                                                                      // | || [B.2] MU_WC     ||
     pub const fn with_code(mut self, code: OmniDiagCode) -> Self {                                                   // | || [B.2] FN_WC     ||
@@ -401,6 +535,19 @@ impl StructuredLogRecord {                                                      
     }                                                                                                                // | || [B.2] FN_WCE    ||
     /**
      * Attaches a [`DarRepairTicket`] to this log record cleanly.
+     *
+     * # Arguments
+     * - `self`: Owned [`StructuredLogRecord`] being enriched.
+     * - `ticket`: Actionable [`DarRepairTicket`] localizing the fault and repair tier.
+     *
+     * # Returns
+     * - Updated [`StructuredLogRecord`] with `self.dar_ticket == Some(ticket)`.
+     *
+     * # Panics & Invariants
+     * - Never panics; `O(1)` move, zero cloning.
+     *
+     * # Diagnostic & DAR Codes
+     * - Unsound ticket trips `[E-CORE-0303 | Tryte5 251]` (or `[E-CORE-0101 | 255]` on bad trunk).
      */                                                                                                              // | || [B.2] DOC_WD    ||
     #[must_use]                                                                                                      // | || [B.2] MU_WD     ||
     pub fn with_dar(mut self, ticket: DarRepairTicket) -> Self {                                                     // | || [B.2] FN_WD     ||
@@ -412,6 +559,18 @@ impl StructuredLogRecord {                                                      
      *
      * Copies `ticket.code` and `ticket.coord.line` automatically so code, line coordinate, room
      * tag, repair tier, and recovery hint stay synchronized in one call.
+     *
+     * # Arguments
+     * - `level`: Diagnostic severity ([`DiagLevel`], should match `ticket.code.level`).
+     * - `target`: File path or subsystem target (`impl Into<String>`).
+     * - `message`: Plain-ASCII diagnostic explanation (`impl Into<String>`).
+     * - `ticket`: Localized [`DarRepairTicket`] supplying `code`, `line`, and DAR guidance.
+     *
+     * # Returns
+     * - Synchronized [`StructuredLogRecord`] carrying both `code` and `dar_ticket`.
+     *
+     * # Panics & Invariants
+     * - Never panics; synchronizes `record.code` and `record.line` directly from `ticket`.
      *
      * # Diagnostic & DAR Codes
      * - Mismatched `ticket.code.level != level` trips `[E-CORE-0303 | Tryte5 251 TrapParityCrc]`
@@ -433,6 +592,18 @@ impl StructuredLogRecord {                                                      
      *
      * Preserves exact [`StructuredLogRecord::format_ascii`] prefix and appends
      * `" [DAR <tier> -> <action_hint>]"` whenever a [`DarRepairTicket`] is attached.
+     *
+     * # Arguments
+     * - `&self`: Reference to [`StructuredLogRecord`] to format.
+     *
+     * # Returns
+     * - Owned single-line plain-ASCII `String` with DAR hint suffix when non-empty.
+     *
+     * # Panics & Invariants
+     * - Never panics; `O(L)` formatting; skips DAR suffix if `action_hint.trim().is_empty()`.
+     *
+     * # Diagnostic & DAR Codes
+     * - Emits attached [`OmniDiagCode`] tag and DAR tier; gated by `[E-CORE-0301..0304]` on commit.
      */                                                                                                              // | || [B.2] DOC_ASH   ||
     #[must_use]                                                                                                      // | || [B.2] MU_ASH    ||
     pub fn format_ascii_with_hint(&self) -> String {                                                                 // | || [B.2] FN_ASH    ||
@@ -447,9 +618,20 @@ impl StructuredLogRecord {                                                      
     /**
      * Renders a deterministic single-line plain-ASCII log message.
      *
-     * # Output Grammar
-     * - Coded: `"[<LVL> <TAG>] <target>[:<line>][ [B<n>:<room>]]: <message>"`
-     * - Uncoded: `"[<BRACKET_4>] <target>[:<line>][ [B<n>:<room>]]: <message>"`
+     * Coded grammar: `"[<LVL> <TAG>] <target>[:<line>][ [B<n>:<room>]]: <message>"`.
+     * Uncoded grammar: `"[<BRACKET_4>] <target>[:<line>][ [B<n>:<room>]]: <message>"`.
+     *
+     * # Arguments
+     * - `&self`: Reference to [`StructuredLogRecord`] to render.
+     *
+     * # Returns
+     * - Owned deterministic plain-ASCII CLI line `String`.
+     *
+     * # Panics & Invariants
+     * - Never panics; `O(L)` formatting; drops invalid block indices (`0`/`>5`) cleanly.
+     *
+     * # Diagnostic & DAR Codes
+     * - Formats `[<LVL>-<DOM>-<NNNN>]` tags and `[B<n>:<room>]`; audited by `[E-CORE-0304]`.
      */                                                                                                              // | || [B.2] DOC_ASC   ||
     #[must_use]                                                                                                      // | || [B.2] MU_ASC    ||
     pub fn format_ascii(&self) -> String {                                                                           // | || [B.2] FN_ASC    ||
@@ -475,9 +657,21 @@ impl StructuredLogRecord {                                                      
     /**
      * Renders a deterministic compact RFC 8259 JSON object string.
      *
-     * # JSON Fields
      * Emits exact keys `level`, `target`, `line`, `code` (`{tag,tryte5}` or `null`),
      * `dar` (`{tier,room,hint}` or `null`), and `msg`.
+     *
+     * # Arguments
+     * - `&self`: Reference to [`StructuredLogRecord`] to serialize.
+     *
+     * # Returns
+     * - Compact single-line RFC 8259 JSON object `String` with all string values escaped.
+     *
+     * # Panics & Invariants
+     * - Never panics; zero external JSON crate dependencies; escapes every string via
+     *   [`escape_json_ascii`].
+     *
+     * # Diagnostic & DAR Codes
+     * - Serializes `code.tag` + `code.tryte5`; escaping verified by `[E-CORE-0304 | Tryte5 243]`.
      */                                                                                                              // | || [B.2] DOC_JSN   ||
     #[must_use]                                                                                                      // | || [B.2] MU_JSN    ||
     pub fn format_json(&self) -> String {                                                                            // | || [B.2] FN_JSN    ||
@@ -534,15 +728,23 @@ impl StructuredLogRecord {                                                      
 /**
  * Evaluates an optional [`StructuredLogRecord`] into its quad-state [`LogMsgStatus`].
  *
+ * # Arguments
+ * - `record`: Optional reference to a [`StructuredLogRecord`] (`None` for empty standby slot).
+ *
+ * # Returns
+ * - `LogMsgStatus::Await` (`None`), `LogMsgStatus::Halt` (Tryte5 `< 243`),
+ *   `LogMsgStatus::Rollback` (blank target/message, mismatched level, or bad DAR), or `Proceed`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure non-allocating inspection (`O(L)` trim), checks Tryte5 before fields.
+ *
  * # Diagnostic & DAR Codes
- * - `None` -> `LogMsgStatus::Await` (`0:AWAIT`)
- * - Attached `code` or `dar_ticket.code` with `tryte5_trunk < 243` -> `LogMsgStatus::Halt`
- *   (`E-CORE-0101`)
- * - Blank `target` -> `LogMsgStatus::Rollback` (`E-CORE-0301`)
- * - Blank `message` -> `LogMsgStatus::Rollback` (`E-CORE-0302`)
- * - Invalid `code`, `code.level != record.level`, or unsound `dar_ticket` -> `Rollback`
- *   (`E-CORE-0303`)
- * - All fields valid -> `LogMsgStatus::Proceed`
+ * - `None` -> `LogMsgStatus::Await` (`0:AWAIT`).
+ * - Tryte5 `< 243` on `code` or `dar_ticket.code` -> `[E-CORE-0101 | Tryte5 255/0xFF Halt]`.
+ * - Blank `target` -> `[E-CORE-0301 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`.
+ * - Blank `message` -> `[E-CORE-0302 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`.
+ * - Invalid `code`, `code.level != record.level`, or unsound `dar_ticket` ->
+ *   `[E-CORE-0303 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_log_record_status(record: Option<&StructuredLogRecord>) -> LogMsgStatus {                                // | || [B.3] FN_EV     ||
@@ -621,8 +823,17 @@ const _: () = assert!(                                                          
 /**
  * Verifies RFC 8259 escaping on quotes, backslashes, and control bytes, returning [`LogMsgStatus`].
  *
- * # Diagnostic & DAR Code
- * Returns `LogMsgStatus::Halt` (`E-CORE-0304 | Tryte5 243`) if escaping ever drifts.
+ * # Arguments
+ * - *None* (zero-argument deterministic escaping probe).
+ *
+ * # Returns
+ * - `LogMsgStatus::Proceed` when escaping matches `"a\\\"b\\\\c\\n\\u0001"`, else `Halt`.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive, tests quotes, backslashes, LF, and control byte `0x01`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Returns `LogMsgStatus::Halt` (`[E-CORE-0304 | Tryte5 243/0xF3 Halt]`) on escape drift.
  */                                                                                                                  // | || [A.2] DOC_EP    ||
 #[must_use]                                                                                                          // | || [A.2] MU_EP     ||
 pub fn log_escape_probe() -> LogMsgStatus {                                                                          // | || [A.2] FN_EP     ||
@@ -634,9 +845,21 @@ pub fn log_escape_probe() -> LogMsgStatus {                                     
 /**
  * Verifies JSON escaping, plain-ASCII formatting, and record fault inversion for `error::log_msg`.
  *
+ * # Arguments
+ * - *None* (zero-argument Rung-1C self-audit).
+ *
+ * # Returns
+ * - `Ok(())` when escaping, ASCII formatting, DAR hint suffix, and blank-record rejection hold.
+ *
  * # Errors
- * Returns a static diagnostic reason (`E-CORE-0304 | Tryte5 243 / 0xF3 Halt`) if RFC 8259
- * escaping, plain-ASCII formatting, or empty-field fault rejection drifts.
+ * - Returns `Err("error::log_msg self-audit failed: ... (E-CORE-0304)")` (`Tryte5 243/0xF3 Halt`)
+ *   if RFC 8259 escaping, plain-ASCII formatting, or empty-field fault rejection drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive pure runtime check.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-1C self-audit tripwire.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn log_msg_self_audit() -> Result<(), &'static str> {                                                            // | || [A.2] SELF      ||
     if !matches!(log_escape_probe(), LogMsgStatus::Proceed) {                                                        // | || [A.2] SA_ESC    ||
@@ -671,9 +894,19 @@ pub fn log_msg_self_audit() -> Result<(), &'static str> {                       
 /**
  * Runs the `error::log_msg` Signal Triad gate over `record`, returning [`LogMsgStatus`].
  *
+ * # Arguments
+ * - `record`: Optional reference to a [`StructuredLogRecord`] to validate.
+ *
+ * # Returns
+ * - `LogMsgStatus::Halt` (self-audit or Tryte5 `< 243`), `Rollback`, `Await` (`None`), or
+ *   `Proceed`.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed on [`log_msg_self_audit`] before [`eval_log_record_status`].
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `LogMsgStatus::Halt` (`E-CORE-0304`)
- * - Otherwise delegates to [`eval_log_record_status`] (`E-CORE-0301..0303` / `E-CORE-0101`).
+ * - Self-audit failure -> `LogMsgStatus::Halt` (`[E-CORE-0304 | Tryte5 243/0xF3 Halt]`).
+ * - Delegates `[E-CORE-0301..0303]` (`Rollback`) and `[E-CORE-0101]` (`Halt`).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn log_msg_triad_gate(record: Option<&StructuredLogRecord>) -> LogMsgStatus {                                    // | || [A.3] TRIAD_FN  ||
@@ -696,6 +929,22 @@ pub fn log_msg_triad_gate(record: Option<&StructuredLogRecord>) -> LogMsgStatus 
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::super::dar_ticket::{DarRepairTier, DiagCoord};                                                        // | || [A.4] USE_DT    ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (Always Pass): verifies coded + DAR `StructuredLogRecord` ASCII and RFC 8259 JSON
+     * emission (`B.1`/`B.2`), `C.1`/`C.2` projection, and `C.4` `commit_log_{ascii,json}`.
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!`/`assert!` if coded ASCII, JSON fields, or Tryte5 `251` drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-META-0101 | Tryte5 251/0xFB TrapParityCrc]` with `Tier3:CovenantLocked`.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_log_msg_sec1_always_pass_coded_ascii_and_json() {                                                        // | || [A.4] SEC1_PASS ||
         let code = OmniDiagCode::error(DiagDomain::Metadata, 101);                                                   // | || [A.4] T1_CODE   ||
@@ -716,6 +965,22 @@ mod tests {                                                                     
         assert_eq!(commit_log_ascii(&card, &rec), Ok(rec.format_ascii()));                                           // | || [A.4] T1_CA     ||
         assert_eq!(commit_log_json(&card, &rec), Ok(json));                                                          // | || [A.4] T1_CJ     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (Never Fail): verifies RFC 8259 control escaping and fail-closed rejection of blank
+     * target, blank message, and mismatched severity across `B.1`/`B.3`/`C.2`/`C.4`.
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!`/`assert!` if malformed records commit or escape bytes drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-CORE-0301 | 248]`, `[E-CORE-0302 | 249]`, and `[E-CORE-0303 | 251]`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_log_msg_sec2_never_fail_escapes_and_rejects_malformed() {                                                // | || [A.4] SEC2_FAIL ||
         assert_eq!(escape_json_ascii("\x01\t\r\n\"\\"), "\\u0001\\t\\r\\n\\\"\\\\");                                 // | || [A.4] T2_ESC    ||
@@ -733,6 +998,22 @@ mod tests {                                                                     
         assert!(!can_commit_log_card(&c2) && commit_log_json(&c2, &no_msg).is_err());                                // | || [A.4] T2_R2     ||
         assert!(!can_commit_log_card(&c3) && commit_log_ascii(&c3, &bad_lvl).is_err());                              // | || [A.4] T2_R3     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (Invariants & Limits): verifies uncoded compatibility rendering (`[ERR ] ...`, JSON
+     * `"code":null,"dar":null`) and `DarRepairTier` label parity (`O.4`/`B.2`).
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!`/`assert!` if uncoded ASCII or JSON compatibility formats drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - Verifies backward-compatible uncoded records guarded by `[E-CORE-0304 | Tryte5 243]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_log_msg_sec3_invariants_uncoded_compat_format() {                                                        // | || [A.4] SEC3_INV  ||
         let rec = StructuredLogRecord::new(DiagLevel::Error, "src/lib.rs", None, "missing block");                   // | || [A.4] T3_REC    ||
@@ -740,6 +1021,23 @@ mod tests {                                                                     
         assert!(rec.format_json().contains("\"code\":null,\"dar\":null"));                                           // | || [A.4] T3_JSN    ||
         assert_eq!(DarRepairTier::Tier1Mechanical.as_str(), "Tier1:Mechanical");                                     // | || [A.4] T3_TIER   ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (Emergence): verifies full Rung-1C readiness across `log_msg_self_audit`,
+     * `log_msg_proof_sheet` (`A.5`), and Block 5 `C.1`/`C.3` seals.
+     *
+     * # Arguments
+     * - *None* (inline `#[test]` harness).
+     *
+     * # Returns
+     * - `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!`/`assert!` if Proof Sheet baton gating or `LOG_MSG_MODULE_ID`
+     *   drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises clean `0x04` baton, `CLEAR:AWAIT`, and escalation `301` (`[E-CORE-0301]`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_log_msg_sec4_emergence_self_audit() {                                                                    // | || [A.4] SEC4_EMER ||
         let await_card = log_msg_flight_card(None);                                                                  // | || [A.4] T4_AW     ||
@@ -776,6 +1074,19 @@ mod tests {                                                                     
  * Interlocks downward on Rung-1A [`codes_proof_sheet`] and Rung-1B [`dar_ticket_proof_sheet`]
  * when optional `code` or `dar_ticket` fields are attached. Releases `earned_baton != 0` strictly
  * when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Arguments
+ * - `record`: Optional [`StructuredLogRecord`] (`None` yields a clean `0:AWAIT` proof sheet).
+ *
+ * # Returns
+ * - 16-byte [`LogMsgProofSheet`] POD with `earned_baton`, `criteria_mask`, `escalation_code`,
+ *   per-section T4 scores, `validity`, `soundness`, and monotone meet `t4_verdict`.
+ *
+ * # Panics & Invariants
+ * - Never panics; single-pass `1x` synthesis, downward DAG interlock on Rungs 1A/1B.
+ *
+ * # Diagnostic & DAR Codes
+ * - Stamps `escalation_code` matching `[E-CORE-0101 | 255]` or `[E-CORE-0301..0304]`.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn log_msg_proof_sheet(record: Option<&StructuredLogRecord>) -> LogMsgProofSheet {                               // | || [A.5] FN_PS     ||
@@ -889,11 +1200,20 @@ pub fn log_msg_proof_sheet(record: Option<&StructuredLogRecord>) -> LogMsgProofS
 /**
  * Populates a 20B stack [`LogMsgFlightCard`] from Block 4 `A.5` [`log_msg_proof_sheet`] (`1x`).
  *
+ * # Arguments
+ * - `record`: Optional reference to a [`StructuredLogRecord`] (`None` for standby card).
+ *
+ * # Returns
+ * - 20-byte [`LogMsgFlightCard`] POD stamped with `rev = 5`, `baton_mask`, `dar_code`,
+ *   `tryte5_trunk`, and Double-Rail `(macro_cpi, micro_si)` state.
+ *
+ * # Panics & Invariants
+ * - Never panics; single-pass `1x` synthesis, `ALLOC_ZERO_HEAP`, `reserved == [0; 3]`.
+ *
  * # Diagnostic & DAR Codes
- * - Clean record -> `dar_code = 0`, `baton_mask = 0x04`
- * - `None` -> `micro_si = 0`, `tryte5_trunk = 245` (`Await`), `baton_mask = 0x04`
- * - Blank target -> `301` (`E-CORE-0301`); blank msg -> `302` (`E-CORE-0302`)
- * - Code/DAR drift -> `303` (`E-CORE-0303`); bad Tryte5 -> `101`; self-audit -> `304`
+ * - Clean -> `dar_code = 0`, `baton_mask = 0x04`; `None` -> `Tryte5 245` (`Await`).
+ * - Faults stamp `301` (`[E-CORE-0301]`), `302` (`[E-CORE-0302]`), `303` (`[E-CORE-0303]`),
+ *   `101` (`[E-CORE-0101]`), or `304` (`[E-CORE-0304]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn log_msg_flight_card(record: Option<&StructuredLogRecord>) -> LogMsgFlightCard {                               // | || [C.1] FN_FC     ||
@@ -945,9 +1265,22 @@ pub fn log_msg_flight_card(record: Option<&StructuredLogRecord>) -> LogMsgFlight
 /**
  * Runs Block 4 [`log_msg_triad_gate`] and returns a validated [`StructuredLogRecord`] or status.
  *
+ * # Arguments
+ * - `record`: Owned [`StructuredLogRecord`] to validate before emission.
+ *
+ * # Returns
+ * - `Ok(record)` when `log_msg_triad_gate` resolves to `Proceed` or `Await`.
+ *
  * # Errors
- * Returns `Err(LogMsgStatus::Rollback)` (`E-CORE-0301..0303`) or `Err(LogMsgStatus::Halt)`
- * (`E-CORE-0101` / `E-CORE-0304`) if the log record fails validation.
+ * - Returns `Err(LogMsgStatus::Rollback)` (`E-CORE-0301..0303`) or `Err(LogMsgStatus::Halt)`
+ *   (`E-CORE-0101` / `E-CORE-0304`) if the log record fails validation.
+ *
+ * # Panics & Invariants
+ * - Never panics; moves `record` cleanly with zero clone overhead.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0301..0303 | Tryte5 248/249/251]` (`Rollback`) | `[E-CORE-0101]`/`[E-CORE-0304]`
+ *   (`Halt`).
  */                                                                                                                  // | || [C.1] DOC_EX    ||
 pub fn execute_log_record(                                                                                           // | || [C.1] FN_EX1    ||
     record: StructuredLogRecord,                                                                                     // | || [C.1] FN_EX2    ||
@@ -959,6 +1292,18 @@ pub fn execute_log_record(                                                      
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 /**
  * Returns `true` when `error::log_msg` passes [`log_msg_self_audit`] without panicking.
+ *
+ * # Arguments
+ * - *None* (zero-argument Rung-1C readiness probe).
+ *
+ * # Returns
+ * - `true` iff [`log_msg_self_audit`] returns `Ok(())`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive readiness check consumed by `src/error/mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Returns `false` when `[E-CORE-0304 | Tryte5 243/0xF3 Halt]` trips.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_log_msg_ready() -> bool {                                                                                  // | || [C.1] FN_RDY    ||
@@ -966,6 +1311,18 @@ pub fn is_log_msg_ready() -> bool {                                             
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-1C telemetry probes.
+ *
+ * # Arguments
+ * - *None* (zero-argument telemetry label probe).
+ *
+ * # Returns
+ * - `"READY"` when [`is_log_msg_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; returns a `'static` ASCII slice with zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - Returns `"UNAVAILABLE"` when `[E-CORE-0304 | Tryte5 243/0xF3 Halt]` trips.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn log_msg_status() -> &'static str {                                                                            // | || [C.1] FN_STS    ||
@@ -986,10 +1343,18 @@ pub fn log_msg_status() -> &'static str {                                       
 /**
  * Projects a [`LogMsgFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture string.
  *
- * # Diagnostic & DAR Mapping
- * - `macro_cpi <= 0` or `micro_si <= -2` -> `"TRIP:HALT"` (`E-CORE-0101` / `E-CORE-0304`)
- * - `micro_si == -1` -> `"THROW:ROLLBACK"` (`E-CORE-0301..0303`)
- * - `micro_si == 0` -> `"CLEAR:AWAIT"` | `micro_si > 0` -> `"CLEAR:PROCEED"`
+ * # Arguments
+ * - `card`: Reference to a [`LogMsgFlightCard`] synthesized by [`log_msg_flight_card`].
+ *
+ * # Returns
+ * - `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` (`[E-CORE-0101]`/`[E-CORE-0304]`), `"THROW:ROLLBACK"` (`[E-CORE-0301..0303]`),
+ *   `"CLEAR:AWAIT"` (`0:AWAIT`), `"CLEAR:PROCEED"` (`+1:PROCEED`).
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_log_rail_label(card: &LogMsgFlightCard) -> &'static str {                                       // | || [C.2] FN_PRL    ||
@@ -1005,6 +1370,19 @@ pub const fn project_log_rail_label(card: &LogMsgFlightCard) -> &'static str {  
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`LogMsgFlightCard`] onto its guaranteed in-band Tryte5 sentinel (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a [`LogMsgFlightCard`] synthesized by [`log_msg_flight_card`].
+ *
+ * # Returns
+ * - In-band Track 0 Tryte5 sentinel byte (`243..=255`): `243` on macro trip, `card.tryte5_trunk`
+ *   when valid, or `255` (`NullSentinel`) fallback.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`, output always in `243..=255`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Macro trip -> `243` (`[E-CORE-0304]`); corrupt byte -> `255` (`[E-CORE-0101]`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_log_tryte5(card: &LogMsgFlightCard) -> u8 {                                                     // | || [C.2] FN_PT5    ||
@@ -1019,10 +1397,18 @@ pub const fn project_log_tryte5(card: &LogMsgFlightCard) -> u8 {                
 /**
  * Projects a [`LogMsgFlightCard`] onto its canonical module-level DAR diagnostic tag string.
  *
+ * # Arguments
+ * - `card`: Reference to a [`LogMsgFlightCard`] synthesized by [`log_msg_flight_card`].
+ *
+ * # Returns
+ * - Static ASCII tag: `"E-CORE-0301"`..`"E-CORE-0304"`, `"E-CORE-0101"`, `"I-CORE-0300"`, or
+ *   `"T-CORE-0300"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
  * # Diagnostic & DAR Codes
- * - `304` -> `"E-CORE-0304"` | `301` -> `"E-CORE-0301"` | `302` -> `"E-CORE-0302"`
- * - `303` -> `"E-CORE-0303"` | `101` -> `"E-CORE-0101"`
- * - Clean `Await` -> `"I-CORE-0300"` | Clean `Proceed` -> `"T-CORE-0300"`
+ * - Maps `301..=304` -> `[E-CORE-0301..0304]`, `101` -> `[E-CORE-0101]`, clean -> `I/T-CORE-0300`.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_log_diag_tag(card: &LogMsgFlightCard) -> &'static str {                                         // | || [C.2] FN_PDT    ||
@@ -1048,10 +1434,23 @@ pub const fn project_log_diag_tag(card: &LogMsgFlightCard) -> &'static str {    
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity constant for `error::log_msg` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * - Fixed ASCII path `"omnicode.track7.validator.omnicheck.error.log_msg"`, checked non-empty
+ *   by [`can_commit_log_card`] and mounted in `error::ERROR_SUBMODULES[2]`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0004 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: submodule roster ID drift.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const LOG_MSG_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.error.log_msg";                             // | || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Block 1..5 closure for `error::log_msg` (`1`).
+ *
+ * # Value & Invariants
+ * - Fixed at `1` (`u32`), checked statically in `src/error/mod.rs` Block 4 `A.1` (`O(1)` seal).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: unsealed latch blocks commit gates.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const LOG_MSG_SEALED: u32 = 1;                                                                                 // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -1065,9 +1464,19 @@ pub const LOG_MSG_SEALED: u32 = 1;                                              
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may commit a structured log record.
  *
- * Returns `true` strictly when `LOG_MSG_SEALED == 1`, `card.rev == LOG_MSG_REV`,
- * `card.baton_mask == LOG_MSG_BATON_BIT`, `card.macro_cpi > 0`, `card.micro_si >= 0`,
- * `card.dar_code == 0`, `card.reserved == [0; 3]`, and `card.tryte5_trunk` is in `243..=255`.
+ * # Arguments
+ * - `card`: Reference to a [`LogMsgFlightCard`] to verify prior to stdout/JSON emission.
+ *
+ * # Returns
+ * - `true` strictly when `LOG_MSG_SEALED == 1`, `card.rev == 5`, `card.baton_mask == 0x04`,
+ *   `card.macro_cpi > 0`, `card.micro_si >= 0`, `card.dar_code == 0`, `card.reserved == [0; 3]`,
+ *   and `card.tryte5_trunk` is in `243..=255`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Returns `false` on `[E-CORE-0101]` or `[E-CORE-0301..0304]` cards.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_log_card(card: &LogMsgFlightCard) -> bool {                                                  // | || [C.4] FN_CAN    ||
@@ -1086,9 +1495,22 @@ pub const fn can_commit_log_card(card: &LogMsgFlightCard) -> bool {             
 /**
  * Atomically verifies [`can_commit_log_card`] + record soundness before rendering plain ASCII.
  *
+ * # Arguments
+ * - `card`: Preflight [`LogMsgFlightCard`] returned by [`log_msg_flight_card`].
+ * - `record`: Candidate [`StructuredLogRecord`] to render on approval.
+ *
+ * # Returns
+ * - `Ok(String)` containing `record.format_ascii()` when both `card` and `record` pass.
+ *
  * # Errors
- * Returns `Err(project_log_diag_tag(card))` (`"E-CORE-0301"`..`"E-CORE-0304"` or `"E-CORE-0101"`)
- * when the Flight Card or log record fails commit verification.
+ * - Returns `Err(project_log_diag_tag(card))` (`"E-CORE-0301"`..`"E-CORE-0304"` or
+ *   `"E-CORE-0101"`) when the Flight Card or log record fails commit verification.
+ *
+ * # Panics & Invariants
+ * - Never panics; refuses malformed records atomically before allocating output text.
+ *
+ * # Diagnostic & DAR Codes
+ * - Refuses commit with `[E-CORE-0301..0304]` or `[E-CORE-0101]`.
  */                                                                                                                  // | || [C.4] DOC_CA    ||
 pub fn commit_log_ascii(                                                                                             // | || [C.4] FN_CA1    ||
     card: &LogMsgFlightCard,                                                                                         // | || [C.4] FN_CA2    ||
@@ -1104,9 +1526,22 @@ pub fn commit_log_ascii(                                                        
 /**
  * Atomically verifies [`can_commit_log_card`] + record soundness before rendering compact JSON.
  *
+ * # Arguments
+ * - `card`: Preflight [`LogMsgFlightCard`] returned by [`log_msg_flight_card`].
+ * - `record`: Candidate [`StructuredLogRecord`] to render on approval.
+ *
+ * # Returns
+ * - `Ok(String)` containing `record.format_json()` when both `card` and `record` pass.
+ *
  * # Errors
- * Returns `Err(project_log_diag_tag(card))` (`"E-CORE-0301"`..`"E-CORE-0304"` or `"E-CORE-0101"`)
- * when the Flight Card or log record fails commit verification.
+ * - Returns `Err(project_log_diag_tag(card))` (`"E-CORE-0301"`..`"E-CORE-0304"` or
+ *   `"E-CORE-0101"`) when the Flight Card or log record fails commit verification.
+ *
+ * # Panics & Invariants
+ * - Never panics; refuses malformed records atomically before allocating RFC 8259 JSON.
+ *
+ * # Diagnostic & DAR Codes
+ * - Refuses commit with `[E-CORE-0301..0304]` or `[E-CORE-0101]`.
  */                                                                                                                  // | || [C.4] DOC_CJ    ||
 pub fn commit_log_json(                                                                                              // | || [C.4] FN_CJ1    ||
     card: &LogMsgFlightCard,                                                                                         // | || [C.4] FN_CJ2    ||

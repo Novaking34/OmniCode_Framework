@@ -68,10 +68,10 @@
 || | ---[ A.4.3: DAR Fault-Localization Sub-Table (+==[ audit.dar ]==+) ]---------------------------------------------- | || [A.4.3] DAR_HDR ||
 || | - - [ Group A.4.3.a: O(1) Repair Coordinate Rows ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
 +==[ audit.dar ]==========================================================================================================+===================+
-|   check_verify     := "sec=A.1 | target=audit.invariants | res=R20 | restore=bounds | halt=NULL"                      | || [A.4.3] DAR_VFY ||
-|   check_validate   := "sec=A.2 | target=audit.never_fail | res=R10 | restore=guard | halt=NULL"                       | || [A.4.3] DAR_VAL ||
-|   check_assertions := "sec=A.3 | target=audit.assertions | res=R15 | restore=sync track.toml"                         | || [A.4.3] DAR_ASR ||
-|   check_emergence  := "sec=A.4 | target=audit.emergence | res=R5 | restore=break cycle"                               | || [A.4.3] DAR_EMR ||
+|   check_verify     := "sec=A.1 | code=E-OMNI-0501 | target=invariants | res=R20 | restore=bounds"                     | || [A.4.3] DAR_VFY ||
+|   check_validate   := "sec=A.2 | code=E-OMNI-0502 | target=never_fail | res=R10 | restore=guard"                      | || [A.4.3] DAR_VAL ||
+|   check_assertions := "sec=A.3 | code=W-OMNI-0503 | target=assertions | res=R15 | restore=sync"                       | || [A.4.3] DAR_ASR ||
+|   check_emergence  := "sec=A.4 | code=E-OMNI-0504 | target=emergence  | res=R5  | restore=dag"                        | || [A.4.3] DAR_EMR ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (<AIRLOCK> Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]------------------------+ || [MIN/REQ] A.5   ||
 || | DOC: WHAT - Collapses A.1..A.4 results into one Valid/Sound Proof Sheet gating entry into Block 5 Closing.         | || [A.5] DOC_WHAT  ||

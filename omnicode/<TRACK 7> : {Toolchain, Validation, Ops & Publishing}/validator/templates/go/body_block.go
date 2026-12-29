@@ -16,7 +16,10 @@
 // || | ---[ B.1.1: Nil-Safe ABI Revision Guard ([MIN/REQ]) ]---------------------------------------------------------- | || [B.1.1] VAL_FN  ||
 // || | - - [ Group B.1.1.a: Structural Config Validation Predicate ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 // ValidateCfg verifies an optional TemplateCfg against Block 2 ABI revision without I/O.                            // | || [B.1] DOC_V1    ||
-// Returns StatusProceed (+1) on match, or StatusRollback (-1) on nil/stale rev [E-T7-0001].                         // | || [B.1] DOC_V2    ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg (nil rejected cleanly).                                // | || [B.1] DOC_V2    ||
+//   Returns: StatusProceed (+1) on Rev 5 match, or StatusRollback (-1) on nil/stale rev.                            // | || [B.1] DOC_V3    ||
+//   Invariants: Pure side-effect-free predicate; never mutates caller memory or panics.                             // | || [B.1] DOC_V4    ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] on nil or ABI revision mismatch.                                  // | || [B.1] DOC_V5    ||
 func ValidateCfg(cfg *TemplateCfg) TemplateStatus {                                                                  // | || [B.1] FN_VAL    ||
     if cfg == nil || cfg.VersionTag != TemplateInterfaceRev {                                                      // ==| || [B.1] VAL_CHK   ||
         return StatusRollback                                                                                        // | || [B.1] VAL_ERR   ||
@@ -31,7 +34,10 @@ func ValidateCfg(cfg *TemplateCfg) TemplateStatus {                             
 // || | ---[ B.2.1: Provenance-Tagged Elastic Normalizer ([MIN/REQ]) ]------------------------------------------------- | || [B.2.1] NORM_FN ||
 // || | - - [ Group B.2.1.a: Elastic MIN/IDEAL Fallback & Value Wrapper ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 // NormalizeCfgWithProv fills unset fields and reports 2-bit provenance (Fallback vs Explicit).                      // | || [B.2] DOC_NP    ||
-// Never mutates caller memory; nil or zero fields resolve cleanly to O.3 elastic defaults.                          // | || [B.2] DOC_NP2   ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg (nil yields elastic fallback).                         // | || [B.2] DOC_NP2   ||
+//   Returns: (TemplateCfg, uint8) pairing normalized copy with TemplateProvFallback/Explicit.                       // | || [B.2] DOC_NP3   ||
+//   Invariants: Never mutates caller memory; nil or zero fields resolve to O.3 defaults.                            // | || [B.2] DOC_NP4   ||
+//   DAR: [W-LANG-0303 | Tryte5 245/0xF5 Await] distinguishes fallback vs explicit origin.                           // | || [B.2] DOC_NP5   ||
 func NormalizeCfgWithProv(cfg *TemplateCfg) (TemplateCfg, uint8) {                                                   // | || [B.2] FN_NP     ||
     targetCap := TemplateFallbackMinCap                                                                              // | || [B.2] CAP_MIN   ||
     if TemplateElasticTier > 0 {                                                                                     // | || [B.2] TIER_CHK  ||
@@ -53,6 +59,10 @@ func NormalizeCfgWithProv(cfg *TemplateCfg) (TemplateCfg, uint8) {              
     return out, prov                                                                                                 // | || [B.2] NRM_RET   ||
 }                                                                                                                    // | || [B.2] FN_NPE    ||
 // NormalizeCfg returns a normalized TemplateCfg value using elastic MIN/IDEAL fallback rungs.                       // | || [B.2] DOC_N1    ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg.                                                       // | || [B.2] DOC_N2    ||
+//   Returns: Normalized TemplateCfg (provenance discarded; use NormalizeCfgWithProv for tags).                      // | || [B.2] DOC_N3    ||
+//   Invariants: Pure value wrapper over NormalizeCfgWithProv; zero I/O or mutation.                                 // | || [B.2] DOC_N4    ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] checked downstream by ProtocolStatus.                             // | || [B.2] DOC_N5    ||
 func NormalizeCfg(cfg *TemplateCfg) TemplateCfg {                                                                    // | || [B.2] FN_NRM    ||
     out, _ := NormalizeCfgWithProv(cfg)                                                                              // | || [B.2] NRM_CALL  ||
     return out                                                                                                       // | || [B.2] NRM_OUT   ||
@@ -65,7 +75,10 @@ func NormalizeCfg(cfg *TemplateCfg) TemplateCfg {                               
 // || | ---[ B.3.1: Quad-State Protocol Verdict Selector ([MIN/REQ]) ]------------------------------------------------- | || [B.3.1] PRO_FN  ||
 // || | - - [ Group B.3.1.a: Corridor-Checked T4 Dispatch Predicate ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 // ProtocolStatus evaluates T4 validation state across caller config and corridor bounds cleanly.                    // | || [B.3] DOC_P1    ||
-// Returns StatusProceed (+1), StatusAwait (0 fallback), or StatusRollback (-1) [E-T7-0001].                         // | || [B.3] DOC_P2    ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg.                                                       // | || [B.3] DOC_P2    ||
+//   Returns: StatusProceed (+1 explicit), StatusAwait (0 fallback), or StatusRollback (-1 fault).                   // | || [B.3] DOC_P3    ||
+//   Invariants: Composes NormalizeCfgWithProv and ValidateCfg with zero global mutation.                            // | || [B.3] DOC_P4    ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] on stale rev or corridor breach.                                  // | || [B.3] DOC_P5    ||
 func ProtocolStatus(cfg *TemplateCfg) TemplateStatus {                                                               // | || [B.3] FN_PRO    ||
     norm, prov := NormalizeCfgWithProv(cfg)                                                                          // | || [B.3] COMPOSE   ||
     if ValidateCfg(&norm) != StatusProceed {                                                                         // | || [B.3] REV_CHK   ||

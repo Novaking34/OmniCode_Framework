@@ -122,7 +122,7 @@
 // || | ---[ O.2.1: Sealed Downward Bindings ([MIN/REQ]) ]------------------------------------------------------------- | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: Rung-1 Diagnostic Codes & Rung-4A Schema Bindings ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use super::schema::{RuleSet, SCHEMA_SEALED, SchemaStatus, eval_schema_status};                                       // | || [O.2] USE_SCH   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Builtin Revision, Baton Bit & Diagnostic Code Pins | Z=0 PINS ]------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x02`, key taxonomy quotas & `DIAG_RULE_BUILTIN_*` (`E-RULE-0201..0204`).       | || [O.3] DOC_WHAT  ||
@@ -132,36 +132,47 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x02, Domain Quota & E-RULE-0201..0204 Presets ] - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Builtin Rev-5 defaults revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and runtime in commit gates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: revision mismatch halts Rung 4B.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const BUILTIN_RULES_REV: u32 = 5;                                                                              // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit assigned to Rung-4B `rules::builtin` inside `src/rules/mod.rs` (`0x02`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x02` (`u32`), bitwise-disjoint from sibling Rung-4 leaves (`0x01`, `0x04..0x20`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on preflight fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const BUILTIN_BATON_BIT: u32 = 0x02;                                                                           // ==| || [PIN] BATON=02  ||
 /**
  * Expected count of canonical `audit_domain_tags` in `RuleSet::builtin_rev5()` (`36`).
+ *
+ * # Value & Invariants
+ * - Fixed at `36` (`usize`), verified in `eval_builtin_status` against `audit_domain_tags.len()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0202 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: taxonomy count drift.
  */                                                                                                                  // | || [O.3] DOC_DOM   ||
 pub const BUILTIN_EXPECTED_DOMAIN_TAGS: usize = 36;                                                                  // | || [PIN] DOMS=36   ||
 /**
- * Diagnostic code `[E-RULE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]` for ruler drift.
+ * Re-exports the 4 canonical Rung-4B `rules::builtin` diagnostic codes from `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_RULE_BUILTIN_RULER_DRIFT`: `[E-RULE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_RULE_BUILTIN_TAXONOMY_DRIFT`: `[E-RULE-0202 | Tryte5 251/0xFB TrapParityCrc]`
+ * - `DIAG_RULE_BUILTIN_EMPTY_LIST`: `[E-RULE-0203 | Tryte5 255/0xFF NullSentinel | -1:ROLLBACK]`
+ * - `DIAG_RULE_BUILTIN_SELF_AUDIT`: `[E-RULE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.3] DOC_D1    ||
-pub const DIAG_RULE_BUILTIN_RULER_DRIFT: OmniDiagCode =                                                              // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 201, Tryte5Trunk::TrapBounds);                     // | || [PIN] E_0201    ||
-/**
- * Diagnostic code `[E-RULE-0202 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]` for taxonomy drift.
- */                                                                                                                  // | || [O.3] DOC_D2    ||
-pub const DIAG_RULE_BUILTIN_TAXONOMY_DRIFT: OmniDiagCode =                                                           // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 202, Tryte5Trunk::TrapParityCrc);                  // | || [PIN] E_0202    ||
-/**
- * Diagnostic code `[E-RULE-0203 | Tryte5 255/0xFF NullSentinel | -1:ROLLBACK]` for empty list.
- */                                                                                                                  // | || [O.3] DOC_D3    ||
-pub const DIAG_RULE_BUILTIN_EMPTY_LIST: OmniDiagCode =                                                               // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 203, Tryte5Trunk::NullSentinel);                   // | || [PIN] E_0203    ||
-/**
- * Diagnostic code `[E-RULE-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]` for builtin self-audit trip.
- */                                                                                                                  // | || [O.3] DOC_D4    ||
-pub const DIAG_RULE_BUILTIN_SELF_AUDIT: OmniDiagCode =                                                               // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 204, Tryte5Trunk::Halt);                         // ==| || [PIN] E_0204    ||
+pub use crate::error::{                                                                                              // | || [O.3] D1_DEF    ||
+    DIAG_RULE_BUILTIN_EMPTY_LIST, DIAG_RULE_BUILTIN_RULER_DRIFT, DIAG_RULE_BUILTIN_SELF_AUDIT,                       // | || [O.3] D2_DEF    ||
+    DIAG_RULE_BUILTIN_TAXONOMY_DRIFT,                                                                                // | || [O.3] D3_DEF    ||
+};                                                                                                                 // ==| || [PIN] E_0204    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Quad-State Status, 20B Flight Card & 16B Proof Sheet PODs | Z=0 ONTOLOGY ]-----------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `BuiltinStatus`, 20B `BuiltinFlightCard` & 16B `BuiltinProofSheet` POD records.             | || [O.4] DOC_WHAT  ||
@@ -171,69 +182,158 @@ pub const DIAG_RULE_BUILTIN_SELF_AUDIT: OmniDiagCode =                          
 // || | - - [ Group O.4.1.a: BuiltinStatus, BuiltinFlightCard (20B) & BuiltinProofSheet (16B) ] - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Quad-state T4 outcome for Rung-4B `rules::builtin` validation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (+1)`: all compiled Rev-5 rulers and taxonomy quotas verified.
+ * - `Await (0)`: compiled fallback standing by calmly.
+ * - `Rollback (-1)`: compiled ruler width, taxonomy count, or mandatory list drifted.
+ * - `Halt (-2)`: revision pin or downward seal self-audit tripped fail-closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Discriminants are pinned compile-time in Block 4 `A.1` static assertions.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0201..0203 | Tryte5 249/251/255]` (`Rollback`), `[E-RULE-0204 | Tryte5 243]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum BuiltinStatus {                                                                                             // | || [O.4] ST_DEF    ||
-    /** All compiled Rev-5 rulers and bounded taxonomy counts verified (`+1:PROCEED`). */                            // | || [O.4] ST_D1     ||
+    /**
+     * All compiled Rev-5 rulers and bounded taxonomy counts verified (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Fallback standing by calmly (`0:AWAIT`). */                                                                  // | || [O.4] ST_D2     ||
+    /**
+     * Fallback standing by calmly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Compiled fallback ruler, taxonomy, or list drifted (`-1:ROLLBACK`). */                                       // | || [O.4] ST_D3     ||
+    /**
+     * Compiled fallback ruler, taxonomy, or list drifted (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Revision pin or self-audit tripped fail-closed (`NULL:HALT`). */                                             // | || [O.4] ST_D4     ||
+    /**
+     * Revision pin or self-audit tripped fail-closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Builtin Flight Card POD.
+ *
+ * # Fields
+ * - `interface_rev`, `baton_bit`: ABI rev (`5`) and earned Rung-4B baton (`0x02` or `0`).
+ * - `domain_tag_count`, `audit_key_count`: observed `audit_domain_tags` and `audit_contract_keys`.
+ * - `macro_cpi`, `micro_si`, `tryte5_trunk`, `reserved`: dual-rail T4, sentinel byte, zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero hidden padding (`4*4 + 4*1 = 20B`).
+ *
+ * # Invariants
+ * - `baton_bit == BUILTIN_BATON_BIT` iff preflight passed; `reserved == 0` unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0201..0204 | Tryte5 243..255]`: mapped via [`project_builtin_diag_tag`].
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct BuiltinFlightCard {                                                                                       // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`BUILTIN_RULES_REV = 5`). */                                                         // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`BUILTIN_RULES_REV = 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub interface_rev: u32,                                                                                          // | || [POD] REV       ||
-    /** Earned Rung-4B baton bit (`BUILTIN_BATON_BIT = 0x02`, or `0` on failure). */                                 // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-4B baton bit (`BUILTIN_BATON_BIT = 0x02`, or `0` on failure).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
-    /** Observed count of `audit_domain_tags` (`36` nominal). */                                                     // | || [O.4] FC_F3     ||
+    /**
+     * Observed count of `audit_domain_tags` (`36` nominal).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub domain_tag_count: u32,                                                                                       // | || [POD] DOMS      ||
-    /** Observed count of `audit_contract_keys` (`32` nominal). */                                                   // | || [O.4] FC_F4     ||
+    /**
+     * Observed count of `audit_contract_keys` (`32` nominal).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub audit_key_count: u32,                                                                                        // | || [POD] AKEYS     ||
-    /** Macro CPI- ground clarity (`+1` clear, `-2` trip). */                                                        // | || [O.4] FC_F5     ||
+    /**
+     * Macro CPI- ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI builtin verdict (`+1/0/-1/-2`). */                                                                 // | || [O.4] FC_F6     ||
+    /**
+     * Micro -SI builtin verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Projected Tryte5 sentinel byte (`243..=255`). */                                                             // | || [O.4] FC_F7     ||
+    /**
+     * Projected Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Explicit zero alignment tail locking exact 20-byte ABI size (`0`). */                                        // | || [O.4] FC_F8     ||
+    /**
+     * Explicit zero alignment tail locking exact 20-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Builtin Proof Sheet POD synthesized in Block 4 `A.5`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone summary and zero alignment pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (`4 + 2 + 2 + 8*1 = 16B`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0201..0204 | Tryte5 243..255]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct BuiltinProofSheet {                                                                                       // | || [O.4] PS_DEF    ||
-    /** Earned Rung-4B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-4B baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-4B DAR subcode (`201..=204`). */                                                  // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-4B DAR subcode (`201..=204`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seal verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers & downward seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 compiled baseline triad verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 compiled baseline triad verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent Default parity verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent Default parity verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte ABI size (`0`). */                                        // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -268,6 +368,18 @@ pub struct BuiltinProofSheet {                                                  
 // || | - - [ Group B.1.1.a: Slice Conversion Utility ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Converts a static string slice list into an owned `Vec<String>`.
+ *
+ * # Arguments
+ * - `items`: Slice of static `&str` tokens copied into owned `String` elements.
+ *
+ * # Returns
+ * Owned `Vec<String>` preserving the exact length and element order of `items`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure single-pass allocation helper shared by `builtin` and `track_policy`.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; constructs baseline string tables for [`RuleSet::builtin_rev5`].
  */                                                                                                                  // | || [B.1] DOC_VEC   ||
 #[must_use]                                                                                                          // | || [B.1] MU_VEC    ||
 pub fn owned_str_vec(items: &[&str]) -> Vec<String> {                                                                // | || [B.1] FN_VEC    ||
@@ -282,8 +394,20 @@ pub fn owned_str_vec(items: &[&str]) -> Vec<String> {                           
 // || | - - [ Group B.2.1.a: Complete 7-Contract Compiled Baseline ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 impl RuleSet {                                                                                                       // | || [B.2] IMPL_RS   ||
     /**
-     * Returns the compiled offline Rev 5 reference ruleset matching all
-     * `validator/rules/<cap>/<stem>.{toml,tablet}` defaults.
+     * Returns the compiled offline Rev 5 reference ruleset matching all disk rule capsules.
+     *
+     * # Arguments
+     * - None; constructs the deterministic Rev-5 baseline directly from compiled tables.
+     *
+     * # Returns
+     * Complete owned [`RuleSet`] mirroring all 7 `validator/rules/<cap>/<stem>.{toml,tablet}`
+     * defaults (`24` standard metadata tags, `36` audit domains, `32` audit contract keys).
+     *
+     * # Panics & Invariants
+     * - Never panics; zero disk or network I/O; guaranteed to pass [`eval_builtin_status`].
+     *
+     * # Diagnostic & DAR Codes
+     * - None emitted directly; audited for regressions under `[E-RULE-0201..0204]`.
      */                                                                                                              // | || [B.2] DOC_B5    ||
     #[must_use]                                                                                                      // | || [B.2] MU_B5     ||
     pub fn builtin_rev5() -> Self {                                                                                  // | || [B.2] FN_B5     ||
@@ -716,11 +840,19 @@ impl Default for RuleSet {                                                      
 /**
  * Evaluates a [`RuleSet`] against the complete Rev-5 compiled baseline rulers and taxonomy counts.
  *
+ * # Arguments
+ * - `base`: Borrowed [`RuleSet`] verified against Rev-5 geometry, mandatory lists, and quotas.
+ *
+ * # Returns
+ * Tuple `(BuiltinStatus, Option<OmniDiagCode>)` pairing quad-state verdict with any DAR code.
+ *
+ * # Panics & Invariants
+ * - Never panics; checks downward `eval_schema_status`, ruler pins, lists, and all 68 quotas.
+ *
  * # Diagnostic & DAR Codes
- * - Schema or ruler geometry failure ->
- *   `(BuiltinStatus::Rollback, Some(DIAG_RULE_BUILTIN_RULER_DRIFT))`
- * - Empty mandatory list -> `(BuiltinStatus::Rollback, Some(DIAG_RULE_BUILTIN_EMPTY_LIST))`
- * - Taxonomy quota drift -> `(BuiltinStatus::Rollback, Some(DIAG_RULE_BUILTIN_TAXONOMY_DRIFT))`
+ * - `[E-RULE-0201 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: schema or ruler geometry drift.
+ * - `[E-RULE-0202 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: 5-block taxonomy count drift.
+ * - `[E-RULE-0203 | Tryte5 255/0xFF NullSentinel | -1:ROLLBACK]`: empty mandatory baseline list.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_builtin_status(base: &RuleSet) -> (BuiltinStatus, Option<OmniDiagCode>) {                                // | || [B.3] FN_EV     ||
@@ -862,6 +994,20 @@ const _: () = assert!(core::mem::size_of::<BuiltinFlightCard>() == 20);         
 const _: () = assert!(core::mem::size_of::<BuiltinProofSheet>() == 16);                                            // ==| || [A.1] SA_PS16   ||
 /**
  * Compile-time proof gate returning `true` when all static calipers for `rules::builtin` hold.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `BUILTIN_RULES_REV == 5`, `BUILTIN_BATON_BIT == 0x02`, `ERROR_SEALED == 1`, and
+ * `SCHEMA_SEALED == 1`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Mirrors the seven Block 4 `[A.1]` compile-time `assert!` locks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `true` confirms Rung-4B static pins & downward seals.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: `false` triggers fail-closed self-audit halt.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn builtin_static_proof() -> bool {                                                                        // | || [A.1] FN_SP     ||
@@ -877,8 +1023,23 @@ pub const fn builtin_static_proof() -> bool {                                   
 /**
  * Verifies helper, default constructor, and bounded taxonomy invariants for `rules::builtin`.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static pins, `owned_str_vec`, `RuleSet::default() == RuleSet::builtin_rev5()`,
+ * and `eval_builtin_status(&base)` all clear `+1:PROCEED`.
+ *
  * # Errors
- * Returns a static diagnostic string (`E-RULE-0204`) if helper behavior or Rev-5 defaults drift.
+ * Returns `Err(&'static str)` carrying `E-RULE-0204` if helper output or compiled Rev-5 defaults
+ * drift from expected ruler widths or taxonomy quotas.
+ *
+ * # Panics & Invariants
+ * Never panics. Pure in-memory probe performing zero filesystem I/O and zero global mutation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `Ok(())` when all compiled Rev-5 defaults hold true.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: Returned on any static pin, helper, or default drift.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn builtin_self_audit() -> Result<(), &'static str> {                                                            // | || [A.2] FN_SA     ||
     let base = RuleSet::builtin_rev5();                                                                              // | || [A.2] SA_BASE   ||
@@ -900,6 +1061,23 @@ pub fn builtin_self_audit() -> Result<(), &'static str> {                       
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
  * Runs the `rules::builtin` Signal Triad gate over an optional [`RuleSet`].
+ *
+ * # Arguments
+ * - `rules`: Optional [`RuleSet`] evaluated against ruler and taxonomy invariants (`None` uses
+ *   the self-audited baseline).
+ *
+ * # Returns
+ * A [`BuiltinStatus`] quad-state verdict (`Proceed`, `Await`, `Rollback`, or `Halt`).
+ *
+ * # Panics & Invariants
+ * Never panics. Fails closed to `BuiltinStatus::Halt` whenever [`builtin_self_audit`] fails.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: Self-audit and optional ruleset both clear cleanly.
+ * - `[E-RULE-0201 | Tryte5 TrapBounds (249)]`: `Rollback` on ruler column width drift.
+ * - `[E-RULE-0202 | Tryte5 TrapParityCrc (251)]`: `Rollback` on bounded taxonomy quota drift.
+ * - `[E-RULE-0203 | Tryte5 NullSentinel (255)]`: `Rollback` on empty required policy list.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: `Halt` when [`builtin_self_audit`] fails closed.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn builtin_triad_gate(rules: Option<&RuleSet>) -> BuiltinStatus {                                                // | || [A.3] FN_TG     ||
@@ -924,6 +1102,24 @@ pub fn builtin_triad_gate(rules: Option<&RuleSet>) -> BuiltinStatus {           
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`Always Pass`): verifies `RuleSet::builtin_rev5()`, `Default` parity, and helpers.
+     *
+     * Traceability: Block 3 `[B.1]` `owned_str_vec`, `[B.2]` `RuleSet::builtin_rev5`, `[B.3]`
+     * `eval_builtin_status`.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting `Default` equality, helper conversion, and `BuiltinStatus::Proceed`.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if compiled Rev-5 defaults or helper vectors drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: Verified baseline returns `(Proceed, None)`.
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_builtin_sec1_always_pass_defaults_and_helper() {                                                         // | || [A.4] SEC1_PASS ||
         let base = RuleSet::builtin_rev5();                                                                          // | || [A.4] T1_BASE   ||
@@ -931,6 +1127,25 @@ mod tests {                                                                     
         assert_eq!(owned_str_vec(&["c11", "c23"]), vec!["c11", "c23"]);                                              // | || [A.4] T1_VEC    ||
         assert_eq!(eval_builtin_status(&base), (BuiltinStatus::Proceed, None));                                      // | || [A.4] T1_EVAL   ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`Never Fail`): verifies ruler, empty-list, and taxonomy drift trigger DAR codes.
+     *
+     * Traceability: Block 3 `[B.3]` `eval_builtin_status` and Block 4 `[A.5]` proof sheet.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting `Rollback` with `E-RULE-0201..0203` and withheld baton `0`.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if tampered rulesets pass or return wrong subcodes.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-RULE-0201 | Tryte5 TrapBounds (249)]`: Verified on mutated `tablet_pillar_col`.
+     * - `[E-RULE-0202 | Tryte5 TrapParityCrc (251)]`: Verified on popped `audit_domain_tags`.
+     * - `[E-RULE-0203 | Tryte5 NullSentinel (255)]`: Verified on cleared `c_standards` list.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_builtin_sec2_never_fail_rejects_ruler_list_and_taxonomy_drift() {                                        // | || [A.4] SEC2_FAIL ||
         let mut bad_r = RuleSet::builtin_rev5();                                                                     // | || [A.4] T2_R0     ||
@@ -949,6 +1164,24 @@ mod tests {                                                                     
         assert_eq!(ps_bad.earned_baton, 0);                                                                          // | || [A.4] T2_PS0    ||
         assert_eq!(ps_bad.escalation_code, 202);                                                                     // | || [A.4] T2_PSC    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`Invariants`): verifies exact Rev-5 bounded taxonomy counts across all 5 registries.
+     *
+     * Traceability: Block 2 `[O.3]` quota constants and Block 3 `[B.2]` `RuleSet::builtin_rev5`.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting `36` domains, `32` audit keys, `30` body/closing keys, `24` open keys.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if any Rev-5 contract key registry count shifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: Exact taxonomy lengths uphold Rev-5 baseline.
+     * - `[E-RULE-0202 | Tryte5 TrapParityCrc (251)]`: Guards against silent taxonomy drift.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_builtin_sec3_invariants_all_bounded_counts() {                                                           // | || [A.4] SEC3_INV  ||
         let b = RuleSet::builtin_rev5();                                                                             // | || [A.4] T3_BASE   ||
@@ -958,6 +1191,23 @@ mod tests {                                                                     
         assert_eq!(b.closing_contract_keys.len(), 30);                                                               // | || [A.4] T3_CKEY   ||
         assert_eq!(b.open_posture_keys.len(), 24);                                                                   // | || [A.4] T3_PKEY   ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`Emergence`): verifies end-to-end Proof Sheet, Flight Card, projectors, and commit.
+     *
+     * Traceability: Block 4 `[A.2]`/`[A.5]` and Block 5 `[C.1]`/`[C.2]`/`[C.4]` closing ports.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` after asserting `"READY"`, `validity == 1`, `0x02` baton relay, and `Ok(0x02)` commit.
+     *
+     * # Panics & Invariants
+     * Panics only on test assertion failure if end-to-end Rung-4B baton synthesis regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: Verified full `CLEAR:PROCEED` and `0x02` commit.
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_builtin_sec4_emergence_proof_sheet_and_commit_gate() {                                                   // | || [A.4] SEC4_EMER ||
         let base = RuleSet::builtin_rev5();                                                                          // | || [A.4] T4_BASE   ||
@@ -982,7 +1232,27 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Evaluates all 4 proof sections once (`1x`) and synthesizes [`BuiltinProofSheet`].
+ * Evaluates all four proof sections once (`1x`) and synthesizes [`BuiltinProofSheet`].
+ *
+ * # Arguments
+ * - `rules`: Optional [`RuleSet`] evaluated against ruler and taxonomy invariants (`None` relies
+ *   on [`builtin_self_audit`] over the compiled Rev-5 baseline).
+ *
+ * # Returns
+ * A fixed 16-byte `#[repr(C)]` [`BuiltinProofSheet`] carrying `earned_baton` (`0x02 << 16 | ...`
+ * strictly when `validity > 0` and `t4_verdict >= 0`), `criteria_mask`, `escalation_code`, and
+ * per-section verdicts.
+ *
+ * # Panics & Invariants
+ * Never panics. Interlocks downward on `ERROR_SEALED == 1` and `SCHEMA_SEALED == 1` via Sec 1;
+ * withholds `earned_baton = 0` on any drift or self-audit failure.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `escalation_code == 0` with `0x02` baton earned.
+ * - `[E-RULE-0201 | Tryte5 TrapBounds (249)]`: `escalation_code == 201` on ruler width drift.
+ * - `[E-RULE-0202 | Tryte5 TrapParityCrc (251)]`: `escalation_code == 202` on taxonomy drift.
+ * - `[E-RULE-0203 | Tryte5 NullSentinel (255)]`: `escalation_code == 203` on empty list.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: `escalation_code == 204` on self-audit or pin trip.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn builtin_proof_sheet(rules: Option<&RuleSet>) -> BuiltinProofSheet {                                           // | || [A.5] FN_PS     ||
@@ -1079,6 +1349,24 @@ pub fn builtin_proof_sheet(rules: Option<&RuleSet>) -> BuiltinProofSheet {      
 // || | - - [ Group C.1.1.a: 20B Flight Card Synthesis & Readiness Probes ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
  * Populates a 20-byte stack [`BuiltinFlightCard`] by running [`builtin_proof_sheet`] once (`1x`).
+ *
+ * # Arguments
+ * - `rules`: Optional [`RuleSet`] reference evaluated once to capture domain and audit key counts.
+ *
+ * # Returns
+ * A fixed 20-byte `#[repr(C)]` [`BuiltinFlightCard`] carrying Rev 5, `BUILTIN_BATON_BIT` (`0x02`)
+ * when earned, taxonomy counts, rails, and projected Tryte5 sentinel trunk.
+ *
+ * # Panics & Invariants
+ * Never panics. Delegates evaluation strictly once (`1x`) to Block 4 [`builtin_proof_sheet`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: Compiled Rev-5 baseline clear (`0x02` earned).
+ * - `[I-RULE-0200 | Tryte5 Await (245)]`: Offline fallback standby held calmly (`0x02` held).
+ * - `[E-RULE-0201 | Tryte5 TrapBounds (249)]`: Ruler column drift (`subcode = 201`).
+ * - `[E-RULE-0202 | Tryte5 TrapParityCrc (251)]`: Bounded taxonomy count drift (`subcode = 202`).
+ * - `[E-RULE-0203 | Tryte5 NullSentinel (255)]`: Required policy list empty (`subcode = 203`).
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: Rev pin or self-audit trip (`subcode = 204`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn builtin_flight_card(rules: Option<&RuleSet>) -> BuiltinFlightCard {                                           // | || [C.1] FN_FC     ||
@@ -1107,14 +1395,40 @@ pub fn builtin_flight_card(rules: Option<&RuleSet>) -> BuiltinFlightCard {      
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
- * Returns `true` when `rules::builtin` passes [`builtin_self_audit`] without panicking.
+ * Reports whether `rules::builtin` passes [`builtin_self_audit`] cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`builtin_self_audit`] returns `Ok(())`; `false` on any self-audit failure.
+ *
+ * # Panics & Invariants
+ * Never panics. Non-destructive in-memory probe with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `true` when Rung-4B builtin self-audit clears.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: `false` when compiled defaults or pins drift.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_builtin_ready() -> bool {                                                                                  // | || [C.1] FN_RDY    ||
     builtin_self_audit().is_ok()                                                                                     // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
- * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-4B builtin diagnostics.
+ * Returns a human-readable readiness label for Rung-4B builtin diagnostics.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_builtin_ready`] returns `true`, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Allocates zero heap memory and returns a static string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `"READY"` when Rung-4B builtin leaf is operational.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: `"UNAVAILABLE"` when self-audit fails closed.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn builtin_status() -> &'static str {                                                                            // | || [C.1] FN_STS    ||
@@ -1134,6 +1448,21 @@ pub fn builtin_status() -> &'static str {                                       
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects a [`BuiltinFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`BuiltinFlightCard`] synthesized by [`builtin_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Checks fail-closed halt states before rollback, await, proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `"CLEAR:PROCEED"` when compiled defaults clear.
+ * - `[I-RULE-0200 | Tryte5 Await (245)]`: `"CLEAR:AWAIT"` when standby baseline rests calmly.
+ * - `[E-RULE-0201..0203 | Tryte5 Rollback (244)]`: `"THROW:ROLLBACK"` on ruler/taxonomy drift.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: `"TRIP:HALT"` on self-audit or revision pin failure.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_builtin_rail_label(card: &BuiltinFlightCard) -> &'static str {                                  // | || [C.2] FN_PRL    ||
@@ -1149,6 +1478,20 @@ pub const fn project_builtin_rail_label(card: &BuiltinFlightCard) -> &'static st
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`BuiltinFlightCard`] onto its Tryte5 sentinel trunk byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`BuiltinFlightCard`] produced by Rung-4B closing probes.
+ *
+ * # Returns
+ * The raw `u8` Tryte5 trunk value stored in `card.tryte5_trunk` (`243..=255`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and performs zero side effects.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `246` on verified compiled Rev-5 defaults.
+ * - `[I-RULE-0200 | Tryte5 Await (245)]`: `245` on standby offline posture.
+ * - `[E-RULE-0201..0204 | Tryte5 243..=255]`: Fault trunk matching ruler, taxonomy, list, or halt.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_builtin_tryte5(card: &BuiltinFlightCard) -> u8 {                                                // | || [C.2] FN_PT5    ||
@@ -1156,6 +1499,24 @@ pub const fn project_builtin_tryte5(card: &BuiltinFlightCard) -> u8 {           
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`BuiltinFlightCard`] onto its canonical Rung-4B diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`BuiltinFlightCard`] carrying rails and Tryte5 trunk.
+ *
+ * # Returns
+ * A static tag string among `"E-RULE-0204"`, `"E-RULE-0201"`, `"E-RULE-0202"`, `"E-RULE-0203"`,
+ * `"I-RULE-0200"`, or `"T-RULE-0200"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Prioritizes fail-closed halt (`E-RULE-0204`) before fault trunks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: Returned when macro rail `<= 0` or micro rail `<= Halt`.
+ * - `[E-RULE-0201 | Tryte5 TrapBounds (249)]`: Returned on ruler column drift.
+ * - `[E-RULE-0202 | Tryte5 TrapParityCrc (251)]`: Returned on bounded taxonomy quota drift.
+ * - `[E-RULE-0203 | Tryte5 NullSentinel (255)]`: Returned on empty required policy list.
+ * - `[I-RULE-0200 | Tryte5 Await (245)]`: Returned on calm standby posture.
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: Returned when compiled Rev-5 baseline clears.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_builtin_diag_tag(card: &BuiltinFlightCard) -> &'static str {                                    // | || [C.2] FN_PDT    ||
@@ -1182,10 +1543,25 @@ pub const fn project_builtin_diag_tag(card: &BuiltinFlightCard) -> &'static str 
 // || | - - [ Group C.3.1.a: Identity Seal, Earned Flag & Proof Sheet Anchor ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity for `rules::builtin`.
+ *
+ * # Value & Invariants
+ * Fixed to `"omnicode.track7.validator.omnicheck.rules.builtin"` matching Block 1 `@id`.
+ * Never empty; bound at compile time to Block 5 `[C.3]` identity sealing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: Stable telemetry identifier for Rung-4B builtin logs.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const BUILTIN_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.rules.builtin";                           // ==| || [C.3] SEAL_ID   ||
 /**
- * O(1) earned joint seal flag proving Rung-4B `rules::builtin` passed all Option A gates (`1`).
+ * O(1) earned joint seal flag proving Rung-4B `rules::builtin` cleared Option A gates (`1`).
+ *
+ * # Value & Invariants
+ * Compile-time constant `1u32` verified by `rules/mod.rs` and sibling Rung-4 leaves to confirm
+ * Rung-4B closure in O(1) without redundant re-climbs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `1` certifies Rung-4B `0x02` joint seal is active.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Hub compile-time caliper fails if this seal is not `1`.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const BUILTIN_SEALED: u32 = 1;                                                                                 // ==| || [C.3] SEALED=1  ||
 // || | proof_sheet_ref : Block 4 A.5 `builtin_proof_sheet` (16B POD; earned_baton >> 16 == BUILTIN_BATON_BIT = 0x02)   | || [C.3] PROOF_REF ||
@@ -1197,7 +1573,22 @@ pub const BUILTIN_SEALED: u32 = 1;                                              
 // || | ---[ C.4.1: Atomic Builtin Commit Predicates & Contract ([STD]) ]---------------------------------------------- | || [C.4.1] COMMIT  ||
 // || | - - [ Group C.4.1.a: Non-Faulted Baton Commit & Closing Contract ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
- * Returns `true` when `card` carries Rev 5, `BUILTIN_BATON_BIT`, clear macro rail, and `>= 0`.
+ * Verifies whether `card` satisfies the Rung-4B Commit Law before releasing `0x02`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`BuiltinFlightCard`] under commit evaluation.
+ *
+ * # Returns
+ * `true` strictly when `interface_rev == BUILTIN_RULES_REV`, `baton_bit == BUILTIN_BATON_BIT`,
+ * `macro_cpi > 0`, and `micro_si >= 0`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Refuses both `-1:ROLLBACK` and `NULL:HALT` cards fail-closed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `true` on `+1:PROCEED` (`micro_si == 1`).
+ * - `[I-RULE-0200 | Tryte5 Await (245)]`: `true` on calm `0:AWAIT` (`micro_si == 0`).
+ * - `[E-RULE-0201..0204 | Tryte5 243..=255]`: `false` on any rollback or halt card.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_builtin_card(card: &BuiltinFlightCard) -> bool {                                             // | || [C.4] FN_CAN    ||
@@ -1207,10 +1598,25 @@ pub const fn can_commit_builtin_card(card: &BuiltinFlightCard) -> bool {        
         && card.micro_si >= 0                                                                                      // ==| || [C.4] CAN_4     ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 /**
- * Evaluates `rules` and commits `BUILTIN_BATON_BIT` (`0x02`) strictly when the flight card clears.
+ * Evaluates `rules` and commits `BUILTIN_BATON_BIT` (`0x02`) strictly when the card clears.
+ *
+ * # Arguments
+ * - `rules`: Reference to the [`RuleSet`] under compiled Rev-5 ruler and taxonomy commit checks.
+ *
+ * # Returns
+ * `Ok(BUILTIN_BATON_BIT)` (`0x02`) when [`can_commit_builtin_card`] returns `true`.
  *
  * # Errors
- * Returns the canonical `E-RULE-0201..0204` diagnostic tag string when the commit gate blocks.
+ * Returns `Err(&'static str)` carrying the canonical `E-RULE-0201..0204` tag string from
+ * [`project_builtin_diag_tag`] whenever the commit gate blocks.
+ *
+ * # Panics & Invariants
+ * Never panics. Synthesizes a fresh [`BuiltinFlightCard`] via [`builtin_flight_card`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0200 | Tryte5 Proceed (246)]`: `Ok(0x02)` when Rev-5 defaults and taxonomy hold.
+ * - `[E-RULE-0201..0203 | Tryte5 249..=255]`: Ruler, taxonomy, or list drift blocks commit.
+ * - `[E-RULE-0204 | Tryte5 Halt (243)]`: Self-audit trip blocks commit fail-closed.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_builtin_ruleset(rules: &RuleSet) -> Result<u32, &'static str> {                                        // | || [C.4] FN_CMT    ||
     let card = builtin_flight_card(Some(rules));                                                                     // | || [C.4] CMT_C     ||

@@ -47,7 +47,7 @@
 // || | @seams         in: core + Track 0 C ABI | out: downstream crates & 4-tier tests | audited_by: track_7           | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; 4-level Sub->Group).     | || [M.6] INVAR 1   ||
 // || |                2. Pure core:: outside #[cfg(test)] (zero std/alloc/unsafe in bedrock; 0 external crates).       | || [M.6] INVAR 2   ||
-// || |                3. Closed /** ... */ & /*! ... */ rustdoc before // | || rails (never /// or //! inside walls).  | || [M.6] INVAR 3   ||
+// || |                3. Multi-line `/** */` & `/*! */` docs across Blocks 2..5 w/ Args/Returns/DAR (`E-LANG-02xx`).   | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||

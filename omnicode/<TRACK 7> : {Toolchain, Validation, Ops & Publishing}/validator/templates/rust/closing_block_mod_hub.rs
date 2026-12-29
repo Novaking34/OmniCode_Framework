@@ -18,7 +18,19 @@
 /**
  * Populates a 12-byte stack [`HubFlightCard`] from Block 4 `A.5` [`hub_proof_sheet`] (`1x`).
  *
- * Evaluates Block 4 criteria once (`1x`) without re-running `hub_self_audit()`.
+ * # Arguments
+ * Takes no arguments; evaluates [`hub_proof_sheet`] against `HUB_FULL_MASK` (`0x03`) once.
+ *
+ * # Returns
+ * A fixed 12-byte [`HubFlightCard`] packing `active_mask`, `expected_mask = 0x03`, `macro_cpi`,
+ * `micro_si`, `child_count = 2`, and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; invokes [`hub_proof_sheet`] strictly once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - Full `0x03` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` | partial -> `245/0xF5 Await`.
+ * - Zero active -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]` | halt -> `243/0xF3 Halt`.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn hub_flight_card() -> HubFlightCard {                                                                          // | || [C.1] FN_FC     ||
@@ -39,6 +51,19 @@ pub fn hub_flight_card() -> HubFlightCard {                                     
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when this module hub earns a non-zero baton via [`hub_proof_sheet`] (`1x`).
+ *
+ * # Arguments
+ * Takes no arguments; inspects `hub_proof_sheet(HUB_FULL_MASK).earned_baton`.
+ *
+ * # Returns
+ * `true` when `earned_baton != 0`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_hub_ready() -> bool {                                                                                      // | || [C.1] FN_RDY    ||
@@ -46,6 +71,19 @@ pub fn is_hub_ready() -> bool {                                                 
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for lightweight folder-hub diagnostics.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_hub_ready`].
+ *
+ * # Returns
+ * Static ASCII readiness label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn hub_status() -> &'static str {                                                                                // | || [C.1] FN_STS    ||
@@ -66,10 +104,20 @@ pub fn hub_status() -> &'static str {                                           
 /**
  * Projects a [`HubFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
  *
- * # Diagnostic & DAR Mapping
- * - `macro_cpi <= 0` or `micro_si <= -2` -> `"TRIP:HALT"` (`E-T7-0002`)
- * - `micro_si == -1` -> `"THROW:ROLLBACK"` (`E-T7-0001`)
- * - `micro_si == 0` -> `"CLEAR:AWAIT"` | `micro_si > 0` -> `"CLEAR:PROCEED"`
+ * # Arguments
+ * - `card`: Reference to a synthesized [`HubFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt precedence first.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `"CLEAR:AWAIT"` -> `[I-T7-0000 | Tryte5 245/0xF5 Await]` | `"CLEAR:PROCEED"` -> `246`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_hub_rail_label(card: &HubFlightCard) -> &'static str {                                          // | || [C.2] FN_PRL    ||
@@ -85,6 +133,19 @@ pub const fn project_hub_rail_label(card: &HubFlightCard) -> &'static str {     
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Returns the exact bitmask of expected child leaves missing from `card.active_mask`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`HubFlightCard`].
+ *
+ * # Returns
+ * Bitmask `card.expected_mask & !card.active_mask` (`0` when all child leaves are active).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); pure bitwise mask operation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `0` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Non-zero -> pinpoints missing child leaf bit under `[I-T7-0000]` or `[E-T7-0001]`.
  */                                                                                                                  // | || [C.2] DOC_PMM   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PMM    ||
 pub const fn project_hub_missing_mask(card: &HubFlightCard) -> u32 {                                                 // | || [C.2] FN_PMM    ||
@@ -97,9 +158,25 @@ pub const fn project_hub_missing_mask(card: &HubFlightCard) -> u32 {            
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Hub Identity Constant & Joint Baton ([MIN/REQ]) ]-------------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated hub identity constant matching Block 1 `@id`. */                                         // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated hub identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Guaranteed non-empty ASCII module-hub identifier verified by [`can_commit_hub`].
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const HUB_MODULE_ID: &str = "omnicode.trackN.layer.template_hub";                                                // | || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying child leaf closure cleanly (`1`). */                                  // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying child leaf closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1` for O(1) compile-time interlock checks by upper hubs.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const HUB_SEALED: u32 = 1;                                                                                     // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -111,6 +188,21 @@ pub const HUB_SEALED: u32 = 1;                                                  
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Baton Gate ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release `HUB_FULL_MASK`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`HubFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `HUB_SEALED == 1`, `expected_mask == HUB_FULL_MASK`,
+ * `project_hub_missing_mask(card) == 0`, `macro_cpi > 0`, `micro_si == Proceed`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); refuses partial, rollback, or halted hub cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> baton `HUB_FULL_MASK` eligible (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`).
+ * - `false` -> rejected (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]` or `243/0xF3 Halt`).
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_hub(card: &HubFlightCard) -> bool {                                                          // | || [C.4] FN_CAN    ||
@@ -125,8 +217,23 @@ pub const fn can_commit_hub(card: &HubFlightCard) -> bool {                     
 /**
  * Atomically verifies [`can_commit_hub`] before releasing the cumulative hub baton mask.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`HubFlightCard`].
+ *
+ * # Returns
+ * `Ok(HUB_FULL_MASK)` (`0x03`) when [`can_commit_hub`] holds.
+ *
  * # Errors
- * Returns `Err(HubStatus::Halt)` (`E-T7-0002`) or `Err(HubStatus::Rollback)` (`E-T7-0001`).
+ * Returns `Err(HubStatus::Halt)` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`) or
+ * `Err(HubStatus::Rollback)` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject baton gate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(0x03)` -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - `Err(Rollback)` -> `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
+ * - `Err(Halt)` -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_hub_baton(card: &HubFlightCard) -> Result<u32, HubStatus> {                                      // | || [C.4] FN_CMT    ||
     if !can_commit_hub(card) {                                                                                       // | || [C.4] CMT_CHK   ||

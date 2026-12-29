@@ -27,6 +27,7 @@ REEL [ <CLOSING_RIBBON> ] {                                                     
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ]------------------------------------------------------------------ | || [C.2.1] POS_HDR ||
 # || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exit Ribbons ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+# DOC: Safe-stop T4 ribbon exit cells bound to Block 4 DAR codes ([E-OMNI-0201..0204] / [0301]).                      # | || [C.2.1] DOC_EX1 ||
 [ EXIT : +1:PROCEED ]   := { [ spine_5_verified ] & [ proof_sound ] --> [ release_baton ] }                           # | || [C.2.1] POS_1   ||
 [ EXIT : 0:AWAIT ]      := { [ healthy_standby ] --> [ hold_calm_for_next_wave ] }                                    # | || [C.2.1] POS_2   ||
 [ EXIT : -1:ROLLBACK ]  := { [ Closing <-- Audit ] --> [ localize_via_dar_target ] }                                  # | || [C.2.1] POS_3   ||

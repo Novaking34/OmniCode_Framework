@@ -64,7 +64,7 @@ all = "warn"                                                                    
 # ||   : For Intermediate Developers: Marks `[lib]`/`[lints.*]` as [MIN/REQ] and `[[bin]]` as [OPT/EXT] so pure libs    : || [B.5] INTERMED  ||
 # ||   :   and multi-binary CLIs share one manifest schema with zero `.cargo/config.toml` `[alias]` clutter.            : || [B.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Enforces `cargo_body.manifest` (`lib`, `tests`, `bins`, `strict_lints`)  : || [B.5] ENGINE    ||
-# ||   :   with `B.x.y` subsections inside `143+1` walls and zero custom tables or `[profile.*]` Block 5 leakage.       : || [B.5] ENGINE+   ||
+# ||   :   with `B.x.y` subsections inside `143+1` walls & DAR `[E-LANG-0401..0404]` (zero Block 5 profile leaks).      : || [B.5] ENGINE+   ||
 # ||   : @body_contract class=cargo_body.manifest | archetype=operational | lib=1 | tests=2 | bins=1                    : || [B.5] CONTRACT  ||
 # ||   : @body_contract+ strict_lints=true | no_leak=true | audience=tri | schema_tier=template_schema                  : || [B.5] CONTRACT+ ||
 # ||   : @body_contract+ subsections=6 | groups=6                                                                       : || [B.5] CONTR_3   ||

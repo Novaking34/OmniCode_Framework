@@ -235,10 +235,10 @@
       "Every template entry keeps <YYYY-MM-DD> placeholders until instantiated."
     ],
     "dar_map": [
-      { "sec": "A.1", "target": "count_mismatch", "restore": "reconcile summary_counts" },
-      { "sec": "A.2", "target": "disk_orphan", "restore": "register or remove orphan file" },
-      { "sec": "A.3", "target": "rfc8259_or_width", "restore": "run jq empty & wrap <= 100" },
-      { "sec": "A.4", "target": "framework_tier", "restore": "verify B1..B5 contracts" }
+      { "sec": "A.1", "diag": "E-LANG-1001", "target": "rfc8259", "restore": "jq empty" },
+      { "sec": "A.2", "diag": "E-LANG-1002", "target": "spine", "restore": "order B1..B5" },
+      { "sec": "A.3", "diag": "E-LANG-1003", "target": "width", "restore": "<= 100 & 1:1" },
+      { "sec": "A.4", "diag": "E-LANG-1004", "target": "self_audit", "restore": "parity ok" }
     ],
     "a5_proof_sheet": {
       "sec1_always_pass": "+1:CLEAR",

@@ -34,7 +34,7 @@
 // || | DOC: HOW  - Pure descriptive manifest entries paired with live `go vet` / `go build` / `-race` gates in Block 4.| || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Upstream Inputs & Downstream Build Outputs ([STD]) ]----------------------------------------------- | || [B.3.1] IO_SEAMS||
 // || | - - [ Group B.3.1.a: Module Seam Wiring ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
-// || | seam.upstream    : Track 7 validator/rules/language_policies/language_policies.toml (`go_min_version=1.26`)     | || [B.3] SEAM_UP   ||
+// || | seam.upstream    : Track 7 language_policies.toml (`go_min_version=1.26`; DAR [E-LANG-0301..0304])              | || [B.3] SEAM_UP   ||
 // || | seam.downstream  : CGO_ENABLED=0 static CLI binaries + 4-section `go test -count=1 -race ./...` suites          | || [B.3] SEAM_DN   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] WHY       ||

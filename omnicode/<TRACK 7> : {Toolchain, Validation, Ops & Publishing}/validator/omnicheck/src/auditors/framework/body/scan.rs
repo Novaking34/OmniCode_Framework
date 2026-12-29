@@ -58,7 +58,7 @@
 // ||   :   "So Hiram gave Solomon timber of cedar and timber of fir according to all his desire."                      : || [Z:-1] WEB_TXT  ||
 // ||   :   Coordinates: [C36.138[0+-0-]] (1 Kings 5:8) | [C36.140[0+-0+]] (1 Kings 5:10) dual-witness coordinates      : || [Z:-1] ANCHOR   ||
 // ||   : @principle     Measured cedar and fir beams supply Block 3 body logic cleanly without test-harness leakage    : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:ad452c6c2bdd3911b984f08c:4a476e45a4b1633812f7844d73ead0533f559d8d4f466bd7      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:843c387824fb75976c5a84d0:501d3001950dee9e0b116450fada564f0b06d255d2bbd1f9      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.8] OPEN      ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -155,15 +155,35 @@ use super::types::{BODY_TYPES_SEALED, BodyContractProfile, body_types_static_pro
 // || | - - [ Group O.3.1.a: `BODY_SCAN_MODULE_ID`, `BODY_SCAN_REV` & `BODY_SCAN_BATON_BIT` ] - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Non-empty static identifier pinned by Block 4 `body_scan_static_proof` and Block 5 commit.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier halts scanner baton commit with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_ID    ||
 pub const BODY_SCAN_MODULE_ID: &str =                                                                                // | || [O.3] ID_0      ||
     "omnicode.track7.validator.omnicheck.auditors.framework.body.scan";                                            // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `body::scan` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` matching Block 1 `@interface_rev Rev 5`; verified statically in Block 4.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift triggers `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const BODY_SCAN_REV: u32 = 5;                                                                                  // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `body::scan` (`0x02`).
+ *
+ * # Value & Invariants
+ * Bit `1` (`0x02`) of `BODY_FULL_MASK` (`0x07`); released strictly by
+ * [`commit_body_scan_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Missing bit fails `BODY_FULL_MASK` in `body::mod` with
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const BODY_SCAN_BATON_BIT: u32 = 0x02;                                                                         // ==| || [PIN] BIT=0x02  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -176,77 +196,153 @@ pub const BODY_SCAN_BATON_BIT: u32 = 0x02;                                      
 /**
  * Quad-state T4 outcome for `body::scan` Block 3 extraction (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: Block 3 banner plus Body Card or `@body_contract` extracted cleanly.
- * - `Await (0)`: clean minimal Block 3 banner extracted with zero faults.
- * - `Rollback (-1)`: missing banner (`0301`), hull drift (`0302`), lie (`0303`), or leak (`0304`).
- * - `Halt (-2)`: lower-leaf interlock or scanner self-audit failure (`E-BODY-0306`).
+ * # Variants
+ * - `Proceed = 1`: Block 3 banner plus Body Card or `@body_contract` extracted cleanly.
+ * - `Await = 0`: clean minimal Block 3 banner extracted with zero faults.
+ * - `Rollback = -1`: missing banner, hull drift, contract contradiction, or test leak caught.
+ * - `Halt = -2`: lower-leaf interlock or scanner self-audit failure.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant carried directly inside `BodyScanFlightCard`.
+ *
+ * # Invariants
+ * Discriminants map strictly to Track 0 quad-state signs (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback (-1)`: `[E-BODY-0301 | Tryte5 244/0xF4]`, `[E-BODY-0302 | Tryte5 249/0xF9]`,
+ *   `[E-BODY-0303 | Tryte5 251/0xFB]`, or `[E-BODY-0304 | Tryte5 244/0xF4]`.
+ * - `Halt (-2)`: `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum BodyScanStatus {                                                                                            // | || [O.4] ST_DEF    ||
-    /** Block 3 extracted cleanly with zero geometry, contract, or leakage faults (`+1:PROCEED`). */                 // | || [O.4] ST_D1     ||
+    /**
+     * Block 3 extracted cleanly with zero geometry, contract, or leakage faults (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Clean minimal Block 3 banner awaiting STD cogs or `@body_contract` (`0:AWAIT`). */                           // | || [O.4] ST_D2     ||
+    /**
+     * Clean minimal Block 3 banner awaiting STD cogs or `@body_contract` (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Missing Block 3 banner, hull drift, contradiction, or test leak caught (`-1:ROLLBACK`). */                   // | || [O.4] ST_D3     ||
+    /**
+     * Missing Block 3 banner, hull drift, contradiction, or test leak (`[E-BODY-0301..0304]`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-leaf interlock or scanner self-audit failure (`NULL:HALT`). */                                         // | || [O.4] ST_D4     ||
+    /**
+     * Lower-leaf interlock or scanner self-audit failure (`[E-BODY-0306 | Tryte5 243/0xF3]`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `body::scan` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `room_count (4B) + fault_count (4B) + macro_cpi (1B) + micro_si (1B) + leak_count (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * `room_count`, `fault_count`, `macro_cpi`, `micro_si`, `leak_count`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u32 (4B) + i8 (1B) + i8 (1B) + u8 (1B) + u8 (1B) = 12B`.
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`body_scan_proof_sheet`]; `reserved` must remain `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected onto `"CLEAR"`, `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`,
+ * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`, or `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct BodyScanFlightCard {                                                                                      // | || [O.4] FC_DEF    ||
-    /** Count of `B.1..B.N` rooms extracted from Block 3. */                                                         // | || [O.4] FC_D1     ||
+    /**
+     * Count of `B.1..B.N` rooms extracted from Block 3.
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub room_count: u32,                                                                                             // | || [POD] ROOMS     ||
-    /** Total geometry, contract contradiction, and leakage faults observed. */                                      // | || [O.4] FC_D2     ||
+    /**
+     * Total geometry, contract contradiction, and leakage faults observed.
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub fault_count: u32,                                                                                            // | || [POD] FAULTS    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Clamped count (`0..=255`) of Block 2/4/5 or test-leak violations observed. */                                // | || [O.4] FC_D5     ||
+    /**
+     * Clamped count (`0..=255`) of Block 2/4/5 or test-leak violations observed.
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub leak_count: u8,                                                                                              // | || [POD] LEAKS     ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `body::scan` Proof Sheet POD synthesized in `A.5`.
  *
+ * # Fields
+ * `earned_baton`, `criteria_mask`, `escalation_code`, `sec1_verify..sec4_emerge`, `validity`,
+ * `soundness`, `t4_verdict`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u16 (2B) + u16 (2B) + 7 * i8 (7B) + u8 (1B) = 16B`.
+ *
+ * # Invariants
  * Interlocks downward on `BODY_TYPES_SEALED == 1` and locks `earned_baton` non-zero
  * (`0x02` in high 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Encodes `escalation_code = 306` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`) on halt or `302`
+ * (`[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct BodyScanProofSheet {                                                                                      // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`BODY_SCAN_BATON_BIT = 0x02` in high 16 bits, else `0`). */                               // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`BODY_SCAN_BATON_BIT = 0x02` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `302` rollback, `306` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `302` rollback, `306` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -283,14 +379,23 @@ pub struct BodyScanProofSheet {                                                 
  * Extracts Block 3 `B.0..B.K` cogs, Sovereign/Open-Border Body Card geometry, downward layer
  * DAGs, jurisdiction leaks, and [`BodyContractProfile`] honesty signals across all 16 formats.
  *
- * # Four-Grain Behavior
- * - `Json`: parses `"block_3_body"` object, `"b0_order_map"`, `"tri_audience_why"`, and
- *   `"body_contract"`, rejecting illegal comment tokens inside pure RFC-8259 JSON.
- * - `Jsonc`: scans inside-root `100`-col `// ===[ BLOCK 3: ... ]=== tag::block-3-body[]`
- *   open-border spans and recognizes `B.0..B.N` / `B.x..B.y` seam headers.
- * - `Shell`: scans `143`-col Option A Body frames and traps `main "$@"` or `*_self_audit()`
- *   leakage inside Block 3 (`[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`).
- * - `Generic`: checks `BLOCK 3:` banner, `@body_contract`, and tri-audience without vault lock.
+ * # Arguments
+ * - `text`: Full UTF-8 source buffer to inspect.
+ * - `kind`: Detected [`MetadataFileKind`] steering 4-grain Block 3 scanning.
+ * - `rules`: Active [`RuleSet`] defining vault widths, archetypes, and forbidden calls.
+ *
+ * # Returns
+ * Populated [`BodyContractProfile`] capturing extracted rooms, counts, leaks, and contradictions.
+ *
+ * # Panics & Invariants
+ * Pure single-pass extraction delegating to `extract_body_profile_inner` in whole-file mode;
+ * never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Missing Block 3 banner/key feeds `[E-BODY-0301 | Tryte5 244/0xF4 Rollback]`.
+ * - Frame, hierarchy, or JSON comment faults feed `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `@body_contract` drift or DAG faults feed `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - Block 2/4/5, Shell entrypoint, or test leaks feed `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [B.1] DOC_EXT   ||
 #[must_use]                                                                                                          // | || [B.1] MU_EXT    ||
 pub fn extract_body_profile_with_rules(                                                                              // | || [B.1] FN_EXT    ||
@@ -300,6 +405,23 @@ pub fn extract_body_profile_with_rules(                                         
 }                                                                                                                    // | || [B.1] FN_EXTE   ||
 /**
  * Path- and scope-aware Block 3 extraction seam shared internally by `body::verify`.
+ *
+ * # Arguments
+ * - `path`: Optional source file path enabling Cargo/CMake/C++ extension specialization.
+ * - `text`: Full UTF-8 source buffer to scan.
+ * - `kind`: Detected [`MetadataFileKind`] dispatching JSON, JSONC, Vault, or Open-Border.
+ * - `rules`: Active [`RuleSet`] governing vault width, forbidden allocs, and allowed classes.
+ * - `scope`: [`AuditScope`] controlling whole-file vs single-block cross-checks.
+ *
+ * # Returns
+ * Populated [`BodyContractProfile`] ready for `body::verify` policy grading.
+ *
+ * # Panics & Invariants
+ * Single-pass extractor enforcing `B.0..B.N` order, 4-level hierarchy, and contract honesty;
+ * never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Populates fault vectors mapped to `[E-BODY-0301..0304]` inside `body::verify`.
  */                                                                                                                  // | || [B.1] DOC_INN   ||
 pub(crate) fn extract_body_profile_inner(                                                                            // | || [B.1] FN_INN    ||
     path: Option<&Path>, text: &str, kind: MetadataFileKind, rules: &RuleSet, scope: AuditScope,                     // | || [B.1] INN_A1    ||
@@ -352,6 +474,24 @@ pub(crate) fn extract_body_profile_inner(                                       
     );                                                                                                               // | || [B.1] INN_VPE   ||
     prof                                                                                                           // ==| || [B.1] INN_RET   ||
 }                                                                                                                    // | || [B.1] FN_INNE   ||
+/**
+ * Validates inside-root `100`-col `//` open-border Block 3 framing inside JSONC buffers.
+ *
+ * # Arguments
+ * - `lines`: Full source line slice.
+ * - `block3_idx`: Zero-based index of the `BLOCK 3:` banner line.
+ * - `block4_idx`: Exclusive end index of the Block 3 span.
+ * - `prof`: Mutable [`BodyContractProfile`] updated with JSONC frame flags and geometry errors.
+ *
+ * # Returns
+ * `()` after setting open-border flags and extending `frame_geometry_errors` if malformed.
+ *
+ * # Panics & Invariants
+ * Slices strictly within `block3_idx..block4_idx`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Recorded span faults map to `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.1] DOC_JCB   ||
 fn inspect_jsonc_body_geometry(                                                                                      // | || [B.1] FN_JCB    ||
     lines: &[&str], block3_idx: usize, block4_idx: usize, prof: &mut BodyContractProfile,                            // | || [B.1] JCB_A1    ||
 ) {                                                                                                                  // | || [B.1] JCB_SIG   ||
@@ -372,6 +512,27 @@ fn inspect_jsonc_body_geometry(                                                 
         ));                                                                                                          // | || [B.1] JCB_SP7   ||
     }                                                                                                                // | || [B.1] JCB_SPE   ||
 }                                                                                                                    // | || [B.1] FN_JCBE   ||
+/**
+ * Locates and audits Option A closed or `100`-col open-border Block 3 frame spans.
+ *
+ * # Arguments
+ * - `text`: Full UTF-8 source text for span searches and AsciiDoc width checks.
+ * - `lines`: Pre-split line slice matching `text`.
+ * - `kind`: Detected [`MetadataFileKind`] selecting Vault, AsciiDoc, or Markdown inspection.
+ * - `block3_line`: One-based line number of `BLOCK 3:`.
+ * - `block4_line`: One-based boundary line ending Block 3.
+ * - `rules`: Active [`RuleSet`] supplying ceiling and vault column widths.
+ * - `prof`: Mutable [`BodyContractProfile`] recording detected width and frame geometry faults.
+ *
+ * # Returns
+ * `()` after recording frame flags and any unclosed-cap or width-drift geometry errors.
+ *
+ * # Panics & Invariants
+ * Saturating bounds guard all slice indexes; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unclosed ceilings or framing violations feed `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.1] DOC_IBF   ||
 fn inspect_body_frame_geometry(                                                                                      // | || [B.1] FN_IBF    ||
     text: &str, lines: &[&str], kind: MetadataFileKind, block3_line: usize, block4_line: usize,                      // | || [B.1] IBF_A1    ||
     rules: &RuleSet, prof: &mut BodyContractProfile,                                                                 // | || [B.1] IBF_A2    ||
@@ -468,6 +629,21 @@ fn inspect_body_frame_geometry(                                                 
 // || | DOC: HOW  - Modular helpers `extract_json_body`, `scan_block3_cogs_and_wiring` & per-language line scanners.    | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Multi-Grain Block 3 Scanners & Language Leakage Detectors ([MIN/REQ]) ]---------------------------- | || [B.2.1] SCAN    ||
 // || | - - [ Group B.2.1.a: `BodyScanState`, `extract_json_body`, `scan_block3_cogs_and_wiring` & Line Helpers ] - -   | || [GRP] B.2.1.a   ||
+/**
+ * Mutable single-pass line-scanner state carried across Block 3 language and manifest lines.
+ *
+ * # Fields
+ * Tracks active TOML/Slate/Frame section headers, in-progress `[[layers]]` DAG records,
+ * multi-line array/lint flags, `last_room` monotonicity, and C/Rust/Go comment/macro nesting.
+ *
+ * # Invariants
+ * Initialized via `BodyScanState::default()`; `flush_layer` must be called at Block 3 end so
+ * trailing `[[layers]]` entries are never dropped.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `[E-BODY-0302 | Tryte5 249/0xF9]`, `[E-BODY-0303 | Tryte5 251/0xFB]`, and
+ * `[E-BODY-0304 | Tryte5 244/0xF4]` during Block 3 scanning.
+ */                                                                                                                  // | || [B.2] DOC_ST    ||
 #[derive(Default)]                                                                                                   // | || [B.2] ST_DRV    ||
 struct BodyScanState {                                                                                               // | || [B.2] ST_DEF    ||
     sec: String, in_layers: bool, cur_layer_name: String, cur_layer_rank: Option<u8>,                                // | || [B.2] ST_F1     ||
@@ -477,6 +653,25 @@ struct BodyScanState {                                                          
     rust_block_depth: usize, in_go_block_comment: bool, in_go_import_block: bool,                                    // | || [B.2] ST_F5     ||
 }                                                                                                                    // | || [B.2] ST_END    ||
 impl BodyScanState {                                                                                                 // | || [B.2] ST_IMP    ||
+    /**
+     * Commits any buffered `[[layers]]` DAG record into `prof.observed_layers` and resets
+     * transient layer state.
+     *
+     * # Arguments
+     * - `&mut self`: Active [`BodyScanState`] holding the buffered layer record.
+     * - `prof`: Mutable [`BodyContractProfile`] receiving the completed layer tuple.
+     *
+     * # Returns
+     * `()` after pushing non-empty layer records and clearing temporary buffers.
+     *
+     * # Panics & Invariants
+     * Always clears `cur_layer_name`, `cur_layer_rank`, `cur_layer_deps`, and `in_deps_array`;
+     * never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Populates `observed_layers` audited by `acyclic_dag=true` under
+     * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+     */                                                                                                              // | || [B.2] DOC_FL    ||
     fn flush_layer(&mut self, prof: &mut BodyContractProfile) {                                                      // | || [B.2] ST_FL     ||
         if self.in_layers && !self.cur_layer_name.is_empty() {                                                       // | || [B.2] ST_FL0    ||
             prof.observed_layers.push((                                                                              // | || [B.2] ST_FL1    ||
@@ -488,6 +683,25 @@ impl BodyScanState {                                                            
         self.in_deps_array = false;                                                                                  // | || [B.2] ST_FL7    ||
     }                                                                                                                // | || [B.2] ST_FLE    ||
 }                                                                                                                    // | || [B.2] ST_IMPE   ||
+/**
+ * Extracts structured `"block_3_body"` fields from pure RFC-8259 JSON buffers and traps illegal
+ * comment lines.
+ *
+ * # Arguments
+ * - `lines`: Full JSON source lines.
+ * - `prof`: Mutable [`BodyContractProfile`] receiving `b0_order_map`, tri-audience flags,
+ *   `"body_contract"` entries, and any comment violations.
+ *
+ * # Returns
+ * `()` after scanning `"block_3_body"` through the next root block key or EOF.
+ *
+ * # Panics & Invariants
+ * Pure line-oriented parser with zero external JSON crate; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Missing `"block_3_body":` leaves `has_block3_banner == false` (`[E-BODY-0301]`).
+ * - Comment lines inside JSON push `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]` errors.
+ */                                                                                                                  // | || [B.2] DOC_EJB   ||
 fn extract_json_body(lines: &[&str], prof: &mut BodyContractProfile) {                                               // | || [B.2] FN_EJB    ||
     let Some(b3_idx) = lines.iter().position(|l| l.contains("\"block_3_body\":")) else { return; };                  // | || [B.2] EJB_B3    ||
     prof.has_block3_banner = true;                                                                                   // | || [B.2] EJB_HB3   ||
@@ -530,6 +744,22 @@ fn extract_json_body(lines: &[&str], prof: &mut BodyContractProfile) {          
     prof.has_dual_audience = has_ev && has_sy;                                                                       // | || [B.2] EJB_DU    ||
     prof.has_tri_audience = has_ev && has_in && has_sy;                                                              // | || [B.2] EJB_TR2   ||
 }                                                                                                                    // | || [B.2] FN_EJBE   ||
+/**
+ * Parses a single `"key": value` scalar JSON property into lowercased `(key, value)`.
+ *
+ * # Arguments
+ * - `trimmed`: Trimmed single JSON line or inline comma-separated property fragment.
+ *
+ * # Returns
+ * `Some((key, value))` for non-empty scalar properties, or `None` for nested containers or
+ * malformed lines.
+ *
+ * # Panics & Invariants
+ * Uses `?` slicing strictly on verified quote and colon offsets; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `declared_contract` validated under `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_PJKV  ||
 fn parse_json_kv_line(trimmed: &str) -> Option<(String, String)> {                                                   // | || [B.2] FN_PJKV   ||
     let rest = trimmed.strip_prefix('"')?;                                                                           // | || [B.2] PJKV_0    ||
     let end_q = rest.find('"')?;                                                                                     // | || [B.2] PJKV_1    ||
@@ -540,6 +770,21 @@ fn parse_json_kv_line(trimmed: &str) -> Option<(String, String)> {              
     let val = after.trim_matches('"').trim().to_ascii_lowercase();                                                   // | || [B.2] PJKV_5    ||
     if key.is_empty() || val.is_empty() { None } else { Some((key, val)) }                                           // | || [B.2] PJKV_6    ||
 }                                                                                                                    // | || [B.2] FN_PJKVE  ||
+/**
+ * Extracts a canonical Block 3 cog shape tag (`"square"`, `"triangle"`, or `"circle"`).
+ *
+ * # Arguments
+ * - `clean`: Stripped Block 3 header or `B.0` org-chart line.
+ *
+ * # Returns
+ * `Some("square" | "triangle" | "circle")` when a bracketed shape tag is present, else `None`.
+ *
+ * # Panics & Invariants
+ * Case-insensitive ASCII substring matcher; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Shape mismatches between `B.0` and `B.N` emit `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_EST   ||
 fn extract_shape_tag(clean: &str) -> Option<String> {                                                                // | || [B.2] FN_EST    ||
     let lo = clean.to_ascii_lowercase();                                                                             // | || [B.2] EST_LO    ||
     if lo.contains("[square]") || lo.contains("{square}") { Some("square".into()) }                                  // | || [B.2] EST_SQ    ||
@@ -547,6 +792,22 @@ fn extract_shape_tag(clean: &str) -> Option<String> {                           
     else if lo.contains("{circle}") || lo.contains("[circle]") { Some("circle".into()) }                             // | || [B.2] EST_CI    ||
     else { None }                                                                                                    // | || [B.2] EST_NN    ||
 }                                                                                                                    // | || [B.2] FN_ESTE   ||
+/**
+ * Extracts distinct positive `B.<N>` chamber numbers declared on a Block 3 line.
+ *
+ * # Arguments
+ * - `s`: Stripped Block 3 line to scan for `B.<N>` tokens.
+ * - `accept_brackets`: When `true`, also accepts `[B.<N>]` tokens (used inside `B.0` indices).
+ *
+ * # Returns
+ * Deduplicated `Vec<usize>` of positive room numbers (`>= 1`) in appearance order.
+ *
+ * # Panics & Invariants
+ * Ignores range syntax (`B.1..B.3`) and identifier suffixes; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Out-of-order or missing rooms feed `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_EBN   ||
 fn extract_b_numbers(s: &str, accept_brackets: bool) -> Vec<usize> {                                                 // | || [B.2] FN_EBN    ||
     let mut nums = Vec::new();                                                                                       // | || [B.2] EBN_OUT   ||
     let bytes = s.as_bytes();                                                                                        // | || [B.2] EBN_B     ||
@@ -573,28 +834,123 @@ fn extract_b_numbers(s: &str, accept_brackets: bool) -> Vec<usize> {            
     }                                                                                                                // | || [B.2] EBN_WHE   ||
     nums                                                                                                             // | || [B.2] EBN_RET   ||
 }                                                                                                                    // | || [B.2] FN_EBNE   ||
+/**
+ * Detects a Block 3 chamber heading `B.<N>` and its optional cog shape classification.
+ *
+ * # Arguments
+ * - `clean`: Stripped Block 3 heading line.
+ *
+ * # Returns
+ * `Some((room_number, shape_tag))` for non-banner room declarations, else `None`.
+ *
+ * # Panics & Invariants
+ * Skips `BLOCK 3:` and `SYNTYNE` envelope lines; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Populates `rooms_found` and `room_shapes` checked under
+ * `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_DRD   ||
 fn detect_room_decl_and_shape(clean: &str) -> Option<(usize, Option<String>)> {                                      // | || [B.2] FN_DRD    ||
     if clean.contains("BLOCK 3:") || clean.contains("SYNTYNE") { return None; }                                      // | || [B.2] DRD_SK    ||
     extract_b_numbers(clean, false).first().map(|&n| (n, extract_shape_tag(clean)))                                  // | || [B.2] DRD_RET   ||
 }                                                                                                                    // | || [B.2] FN_DRDE   ||
+/**
+ * Returns `true` when `clean` opens the Block 3 `B.0` org-chart / navigation room.
+ *
+ * # Arguments
+ * - `clean`: Stripped Block 3 line.
+ *
+ * # Returns
+ * `true` for `B.0:`, `[B.0]`, or parenthesized `B.0` headers outside `BLOCK 3:` and `Level 2 `.
+ *
+ * # Panics & Invariants
+ * Pure substring predicate; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Missing `B.0` feeds org-chart debt and `[E-BODY-0305 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_B0H   ||
 fn is_b0_header_line(clean: &str) -> bool {                                                                          // | || [B.2] FN_B0H    ||
     !clean.contains("Level 2 ") && !clean.contains("BLOCK 3:")                                                       // | || [B.2] B0H_0     ||
         && (clean.contains("B.0:") || clean.contains("[B.0]") || clean.contains("(B.0)"))                            // | || [B.2] B0H_1     ||
 }                                                                                                                    // | || [B.2] FN_B0HE   ||
+/**
+ * Returns `true` when a Block 3 line closes the active `B.0` org-chart box.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed Block 3 line.
+ * - `clean`: Stripped Block 3 line.
+ *
+ * # Returns
+ * `true` on `+===` boundaries or untagged double-bar `+---` floor borders.
+ *
+ * # Panics & Invariants
+ * Pure boundary predicate; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Prevents `B.1..B.N` headings below `B.0` from mis-registering as org-chart entries under
+ * `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_B0C   ||
 fn is_b0_closing_boundary(raw_line: &str, clean: &str) -> bool {                                                     // | || [B.2] FN_B0C    ||
     clean.starts_with("+===") || (strip_vault_comment_prefix(raw_line).starts_with("|| +---")                        // | || [B.2] B0C_0     ||
         && !clean.contains('['))                                                                                     // | || [B.2] B0C_1     ||
 }                                                                                                                    // | || [B.2] FN_B0CE   ||
+/**
+ * Returns `true` when a Block 3 room header opens a recessed `Z=-1` Sanctuary chamber.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed Block 3 line carrying optional `Z=-1` / `[Z:-1]` relief tags.
+ * - `clean`: Stripped Block 3 line checked for `SANCTUARY` or recessed `+ - [` framing.
+ *
+ * # Returns
+ * `true` for recessed Sanctuary rooms excluded from `Z=0` working-room DOC/subsection rules.
+ *
+ * # Panics & Invariants
+ * Pure read-only classifier; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Keeps `B.4` Sanctuary rooms exempt from working-room DOC-triad gaps.
+ */                                                                                                                  // | || [B.2] DOC_SRH   ||
 fn is_sanctuary_room_header(raw_line: &str, clean: &str) -> bool {                                                   // | || [B.2] FN_SRH    ||
     raw_line.contains("Z=-1") || raw_line.contains("[Z:-1]")                                                         // | || [B.2] SRH_0     ||
         || (!raw_line.contains("Z=0") && clean.to_ascii_uppercase().contains("SANCTUARY"))                           // | || [B.2] SRH_1     ||
         || clean.starts_with("+ - [")                                                                                // | || [B.2] SRH_2     ||
 }                                                                                                                    // | || [B.2] FN_SRHE   ||
+/**
+ * Identifies which co-located `DOC: WHAT / WHY / HOW` triad slot a Block 3 line satisfies.
+ *
+ * # Arguments
+ * - `clean`: Stripped Block 3 line inside a `Z=0` working room.
+ *
+ * # Returns
+ * `Some(0)` for `DOC: WHAT`, `Some(1)` for `DOC: WHY`, `Some(2)` for `DOC: HOW`, else `None`.
+ *
+ * # Panics & Invariants
+ * Pure prefix matcher; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `working_rooms_missing_doc` upgrade-debt detection in `body::verify`.
+ */                                                                                                                  // | || [B.2] DOC_DTM   ||
 fn detect_doc_triad_marker(clean: &str) -> Option<u8> {                                                              // | || [B.2] FN_DTM    ||
     let body = clean.trim_start_matches('|').trim_start();                                                           // | || [B.2] DTM_B     ||
     if body.starts_with("DOC: WHAT") { Some(0) } else if body.starts_with("DOC: WHY") { Some(1) }                    // | || [B.2] DTM_0     ||
     else if body.starts_with("DOC: HOW") { Some(2) } else { None }                                                   // | || [B.2] DTM_1     ||
 }                                                                                                                    // | || [B.2] FN_DTME   ||
+/**
+ * Parses a two-level `B.<section>.<subsection>` divider heading inside Block 3.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed Block 3 line checked for comment/heading entry prefixes.
+ * - `clean`: Stripped Block 3 line parsed for `B.<sec>.<sub>`.
+ *
+ * # Returns
+ * `Some((section, subsection))` when both indices are `>= 1`, otherwise `None`.
+ *
+ * # Panics & Invariants
+ * Skips `DOC:`, tri-audience, `@` directive, and banner lines; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Misnested or non-monotonic subsections emit `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_DSD   ||
 fn detect_subsection_decl(raw_line: &str, clean: &str) -> Option<(usize, usize)> {                                   // | || [B.2] FN_DSD    ||
     let body = clean.trim_start_matches('|').trim_start();                                                           // | || [B.2] DSD_B     ||
     if body.starts_with("DOC:") || body.starts_with("For Everyday")                                                  // | || [B.2] DSD_S0    ||
@@ -628,6 +984,23 @@ fn detect_subsection_decl(raw_line: &str, clean: &str) -> Option<(usize, usize)>
     }                                                                                                                // | || [B.2] DSD_LPE   ||
     None                                                                                                             // | || [B.2] DSD_NN    ||
 }                                                                                                                    // | || [B.2] FN_DSDE   ||
+/**
+ * Cross-checks `B.0` org-chart entries against concrete `B.1..B.N` chambers and cog shapes.
+ *
+ * # Arguments
+ * - `scan_start_ln`: One-based starting line of Block 3 attached to org-chart violations.
+ * - `prof`: Mutable [`BodyContractProfile`] whose `org_chart_rooms`, `rooms_found`, and
+ *   `room_shapes` are verified.
+ *
+ * # Returns
+ * `()` after appending any monotonic-order, missing-chamber, or shape-mismatch faults.
+ *
+ * # Panics & Invariants
+ * Pure read/append loop over `prof.org_chart_rooms`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits geometry faults mapped to `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_VBR   ||
 fn verify_b0_room_contract(scan_start_ln: usize, prof: &mut BodyContractProfile) {                                   // | || [B.2] FN_VBR    ||
     let mut prev_b0 = 0usize;                                                                                        // | || [B.2] VBR_PV    ||
     for (idx, (n, decl_shape)) in prof.org_chart_rooms.iter().enumerate() {                                          // | || [B.2] VBR_LP    ||
@@ -647,6 +1020,24 @@ fn verify_b0_room_contract(scan_start_ln: usize, prof: &mut BodyContractProfile)
         }                                                                                                            // | || [B.2] VBR_SE    ||
     }                                                                                                                // | || [B.2] VBR_LPE   ||
 }                                                                                                                    // | || [B.2] FN_VBRE   ||
+/**
+ * Parses JSONC inside-root `[ B.<N>: ... ]` or `[ B.<A>..B.<B>: ... ]` open-border seams.
+ *
+ * # Arguments
+ * - `raw_line`: Raw JSONC comment seam line.
+ * - `line_no`: One-based line number attached to out-of-order diagnostics.
+ * - `last_room`: Mutable high-water room index tracking monotonic order.
+ * - `prof`: Mutable [`BodyContractProfile`] updated with `has_org_chart` and `rooms_found`.
+ *
+ * # Returns
+ * `()` after registering expanded room indices and checking monotonic order.
+ *
+ * # Panics & Invariants
+ * Validates `b >= a` before iterating `start..=b`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Out-of-order JSONC chambers emit `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_PJB   ||
 fn push_jsonc_body_rooms(                                                                                            // | || [B.2] FN_PJB    ||
     raw_line: &str, line_no: usize, last_room: &mut usize, prof: &mut BodyContractProfile,                           // | || [B.2] PJB_A1    ||
 ) {                                                                                                                  // | || [B.2] PJB_SIG   ||
@@ -669,11 +1060,49 @@ fn push_jsonc_body_rooms(                                                       
         }                                                                                                            // | || [B.2] PJB_B1E   ||
     }                                                                                                                // | || [B.2] PJB_LPE   ||
 }                                                                                                                    // | || [B.2] FN_PJBE   ||
+/**
+ * Returns `true` when `raw_line` is an inside-root JSONC tagged open-border beam or seam.
+ *
+ * # Arguments
+ * - `raw_line`: Raw JSONC line under inspection.
+ *
+ * # Returns
+ * `true` when trimmed text starts with `// ---` or `// ===` and contains `tag::` or `end::`.
+ *
+ * # Panics & Invariants
+ * Pure prefix/substring predicate; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Distinguishes structured JSONC seams for `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.2] DOC_JCS   ||
 fn is_jsonc_open_seam(raw_line: &str) -> bool {                                                                      // | || [B.2] FN_JCS    ||
     let t = raw_line.trim();                                                                                         // | || [B.2] JCS_T     ||
     (t.starts_with("// ---") || t.starts_with("// ==="))                                                             // | || [B.2] JCS_RET   ||
         && (t.contains("tag::") || t.contains("end::"))                                                              // | || [B.2] JCS_RET2  ||
 }                                                                                                                    // | || [B.2] FN_JCSE   ||
+/**
+ * Walks all Block 3 lines in one pass to collect rooms, DOC triads, Z-relief, `@body_contract`,
+ * and active language/manifest observations.
+ *
+ * # Arguments
+ * - `block3_lines`: Slice of lines covering Block 3.
+ * - `scan_start_ln`: One-based line number corresponding to `block3_lines[0]`.
+ * - `path`: Optional file path enabling Cargo/CMake/C++ checks.
+ * - `kind`: Detected [`MetadataFileKind`] routing per-language active scanners.
+ * - `cargo_strict`: `true` for Cargo manifest/config TOML files.
+ * - `rules`: Active [`RuleSet`] governing vault widths and markers.
+ * - `prof`: Mutable [`BodyContractProfile`] populated in place.
+ *
+ * # Returns
+ * `()` after completing room tracking, flushing pending layers, and auditing `B.0` contracts.
+ *
+ * # Panics & Invariants
+ * Single-pass linear scan over `block3_lines`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Populates `frame_geometry_errors` (`[E-BODY-0302]`) and `leakage_violations`
+ * (`[E-BODY-0304]`).
+ */                                                                                                                  // | || [B.2] DOC_SB3   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] ALW_SB3   ||
 fn scan_block3_cogs_and_wiring(                                                                                      // | || [B.2] FN_SB3    ||
     block3_lines: &[&str], scan_start_ln: usize, path: Option<&Path>, kind: MetadataFileKind,                        // | || [B.2] SB3_A1    ||
@@ -860,6 +1289,23 @@ fn scan_block3_cogs_and_wiring(                                                 
         verify_b0_room_contract(scan_start_ln, prof);                                                                // | || [B.2] SB3_VB1   ||
     }                                                                                                                // | || [B.2] SB3_VBE   ||
 }                                                                                                                    // | || [B.2] FN_SB3E   ||
+/**
+ * Extracts pipe- or space-delimited `key=value` entries from a `@body_contract` directive line.
+ *
+ * # Arguments
+ * - `clean`: Stripped Block 3 line (vault borders removed).
+ * - `raw_line`: Raw untrimmed line supporting HTML/AsciiDoc `:body-contract:` forms.
+ * - `out`: Mutable map receiving normalized lowercased contract keys and values.
+ *
+ * # Returns
+ * `()` after merging any matched directive tokens into `out`.
+ *
+ * # Panics & Invariants
+ * Non-directive lines are ignored cleanly without mutation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Populates `declared_contract` checked under `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_PBC   ||
 fn parse_body_contract_line(clean: &str, raw_line: &str, out: &mut BTreeMap<String, String>) {                       // | || [B.2] FN_PBC    ||
     let bt = raw_line.trim().strip_suffix("-->").unwrap_or(raw_line.trim()).trim();                                  // | || [B.2] PBC_T     ||
     let bh = bt.strip_prefix("<!-- ").unwrap_or("");                                                                 // | || [B.2] PBC_H     ||
@@ -874,6 +1320,29 @@ fn parse_body_contract_line(clean: &str, raw_line: &str, out: &mut BTreeMap<Stri
         parse_kv_pipe_tokens(after, out);                                                                            // | || [B.2] PBC_LP1   ||
     }                                                                                                                // | || [B.2] PBC_LPE   ||
 }                                                                                                                    // | || [B.2] FN_PBCE   ||
+/**
+ * Dispatches one active Block 3 line to its language- or schema-specific scanner helper.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed Block 3 line.
+ * - `line_no`: One-based line number for fault attribution.
+ * - `path`: Optional file path enabling Cargo/C++ checks.
+ * - `kind`: Detected [`MetadataFileKind`] choosing the concrete line inspector.
+ * - `cargo_strict`: `true` when strict Cargo TOML table rules apply.
+ * - `rules`: Active [`RuleSet`] governing vault width and forbidden tokens.
+ * - `st`: Mutable [`BodyScanState`] carrying cross-line parser state.
+ * - `prof`: Mutable [`BodyContractProfile`] updated with live counts and leakage faults.
+ *
+ * # Returns
+ * `()` after routing `raw_line` cleanly (`Adoc`/`Md`/`Jsonc` prose lines return early).
+ *
+ * # Panics & Invariants
+ * Pure deterministic dispatch across all supported file kinds; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` and
+ * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_IB3   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] ALW_IB3   ||
 fn inspect_block3_active_line(                                                                                       // | || [B.2] FN_IB3    ||
     raw_line: &str, line_no: usize, path: Option<&Path>, kind: MetadataFileKind, cargo_strict: bool,                 // | || [B.2] IB3_A1    ||
@@ -911,6 +1380,24 @@ fn inspect_block3_active_line(                                                  
         inspect_toml_block3_line(active, line_no, path, cargo_strict, st, prof);                                     // | || [B.2] IB3_TM2   ||
     }                                                                                                                // | || [B.2] IB3_TME   ||
 }                                                                                                                    // | || [B.2] FN_IB3E   ||
+/**
+ * Inspects an active Shell line inside Block 3 for function counts and Block 4/5 leakage.
+ *
+ * # Arguments
+ * - `active`: Comment-stripped active Shell statement.
+ * - `line_no`: One-based line number for leakage attribution.
+ * - `prof`: Mutable [`BodyContractProfile`] recording Shell function counts and leaks.
+ *
+ * # Returns
+ * `()` after incrementing `observed_shell_fn_count` or recording `main` / self-audit leaks.
+ *
+ * # Panics & Invariants
+ * Pure string matcher; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `main "$@"` and `*_self_audit()` / `*_proof_sheet()` leaks emit
+ * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_ISH   ||
 fn inspect_shell_block3_line(active: &str, line_no: usize, prof: &mut BodyContractProfile) {                         // | || [B.2] FN_ISH    ||
     if active.ends_with("() {") || active.starts_with("function ") {                                                 // | || [B.2] ISH_FN    ||
         prof.observed_shell_fn_count += 1;                                                                           // | || [B.2] ISH_FN2   ||
@@ -930,6 +1417,24 @@ fn inspect_shell_block3_line(active: &str, line_no: usize, prof: &mut BodyContra
             "not Block 3 (BODY)").into()));                                                                          // | || [B.2] ISH_A3    ||
     }                                                                                                                // | || [B.2] ISH_AE    ||
 }                                                                                                                    // | || [B.2] FN_ISHE   ||
+/**
+ * Counts `[TIER ...]`, `[SURF ...]`, and data-row records inside a framed `.tablet` Block 3.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed `.tablet` line.
+ * - `vault_cols`: Configured Option A vault width (`143`).
+ * - `prof`: Mutable [`BodyContractProfile`] receiving tier, surface, and record counts.
+ *
+ * # Returns
+ * `()` after inspecting right-gutter markers and pipe-delimited table rows.
+ *
+ * # Panics & Invariants
+ * Guards all byte slicing via `is_supported_vault_width` and `.get(...)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `tiers=`, `surfaces=`, and `records=` count honesty under
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_ITB   ||
 fn inspect_tablet_block3_line(raw_line: &str, vault_cols: usize, prof: &mut BodyContractProfile) {                   // | || [B.2] FN_ITB    ||
     if !is_supported_vault_width(raw_line.len(), vault_cols)                                                         // | || [B.2] ITB_SK    ||
         || !raw_line.starts_with("|| ")                                                                              // | || [B.2] ITB_SK2   ||
@@ -949,6 +1454,25 @@ fn inspect_tablet_block3_line(raw_line: &str, vault_cols: usize, prof: &mut Body
         { prof.observed_records += 1; }                                                                              // | || [B.2] ITB_R6    ||
     }                                                                                                                // | || [B.2] ITB_RE    ||
 }                                                                                                                    // | || [B.2] FN_ITBE   ||
+/**
+ * Checks an active C/C++ Block 3 line for forbidden hosted `#include`s and heap allocators.
+ *
+ * # Arguments
+ * - `active`: Comment-stripped active C/C++ code.
+ * - `line_no`: One-based line number for leakage diagnostics.
+ * - `rules`: Active [`RuleSet`] providing `forbidden_includes` and `forbidden_allocs`.
+ * - `prof`: Mutable [`BodyContractProfile`] recording `observed_has_heap_alloc` and leaks.
+ *
+ * # Returns
+ * `()` after appending any freestanding include or heap-allocation violations.
+ *
+ * # Panics & Invariants
+ * Uses word-boundary `has_c_call_token` matching; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Hosted includes and heap allocators feed `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` and
+ * `zero_heap=true` honesty under `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_CCL   ||
 fn check_c_include_and_alloc_leak(                                                                                   // | || [B.2] FN_CCL    ||
     active: &str, line_no: usize, rules: &RuleSet, prof: &mut BodyContractProfile,                                   // | || [B.2] CCL_A     ||
 ) {                                                                                                                  // | || [B.2] CCL_SIG   ||
@@ -964,6 +1488,23 @@ fn check_c_include_and_alloc_leak(                                              
             "Heap allocator call violates zero-heap freestanding Block 3".into()));                                  // | || [B.2] CCL_A3    ||
     }                                                                                                                // | || [B.2] CCL_AE    ||
 }                                                                                                                    // | || [B.2] FN_CCLE   ||
+/**
+ * Counts non-trivial bare numeric literals (`!= 0, 1, -2`) inside active C/C++ Block 3 code.
+ *
+ * # Arguments
+ * - `code`: Comment-stripped active C/C++ line.
+ *
+ * # Returns
+ * Count of non-trivial integer literals outside strings, chars, preprocessor lines, and
+ * identifier suffixes.
+ *
+ * # Panics & Invariants
+ * Pure byte scanner handling `0x`/`0b` prefixes, digit separators, and `U`/`L` suffixes; never
+ * panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `magic-literals` Block 3 upgrade debt without raising hard errors.
+ */                                                                                                                  // | || [B.2] DOC_CML   ||
 fn count_c_magic_literals(code: &str) -> usize {                                                                     // | || [B.2] FN_CML    ||
     let trimmed = code.trim_start();                                                                                 // | || [B.2] CML_T     ||
     if trimmed.is_empty() || trimmed.starts_with('#') { return 0; }                                                  // | || [B.2] CML_SK    ||
@@ -1015,14 +1556,40 @@ fn count_c_magic_literals(code: &str) -> usize {                                
     }                                                                                                                // | || [B.2] CML_WHE   ||
     count                                                                                                            // | || [B.2] CML_RET   ||
 }                                                                                                                    // | || [B.2] FN_CMLE   ||
+/**
+ * Inspects one C/C++ Block 3 line for Block 4/5 witness/assertion/entrypoint leaks, C++
+ * exceptions/RTTI, raw `NULL`, inline definitions, and bare magic literals.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed C/C++ line.
+ * - `line_no`: One-based line number for fault attribution.
+ * - `path`: Optional file path distinguishing `.hpp`/`.cpp` from C files.
+ * - `rules`: Active [`RuleSet`] governing forbidden includes and allocators.
+ * - `st`: Mutable [`BodyScanState`] tracking multi-line block comments and `#define` macros.
+ * - `prof`: Mutable [`BodyContractProfile`] recording C/C++ signals and leakage violations.
+ *
+ * # Returns
+ * `()` after updating C/C++ counters, flags, and leakage diagnostics.
+ *
+ * # Panics & Invariants
+ * Preserves multi-line comment and macro state accurately across calls; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Block 4/5 leaks, hosted includes, allocators, and C++ exceptions/RTTI feed
+ * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_IC3   ||
 fn inspect_c_block3_line(                                                                                            // | || [B.2] FN_IC3    ||
     raw_line: &str, line_no: usize, path: Option<&Path>, rules: &RuleSet, st: &mut BodyScanState,                    // | || [B.2] IC3_A1    ||
     prof: &mut BodyContractProfile,                                                                                  // | || [B.2] IC3_A2    ||
 ) {                                                                                                                  // | || [B.2] IC3_SIG   ||
     if raw_line.contains("@scripture_web_echo") {                                                                    // | || [B.2] IC3_W0    ||
-        prof.leakage_violations.push((line_no, "Block 3 contains Block 5 `@scripture_web_echo` marker".into()));     // | || [B.2] IC3_W1    ||
+        prof.leakage_violations.push((line_no, concat!(                                                              // | || [B.2] IC3_W1    ||
+            "Block 3 contains Block 5 `@scripture_web_echo` ",                                                       // | || [B.2] IC3_W1B   ||
+            "marker").into()));                                                                                      // | || [B.2] IC3_W1C   ||
     } else if raw_line.contains("@scripture_third_key") {                                                            // | || [B.2] IC3_W2    ||
-        prof.leakage_violations.push((line_no, "Block 3 contains Block 5 `@scripture_third_key` marker".into()));    // | || [B.2] IC3_W3    ||
+        prof.leakage_violations.push((line_no, concat!(                                                              // | || [B.2] IC3_W3    ||
+            "Block 3 contains Block 5 `@scripture_third_key` ",                                                      // | || [B.2] IC3_W3B   ||
+            "marker").into()));                                                                                      // | || [B.2] IC3_W3C   ||
     }                                                                                                                // | || [B.2] IC3_WE    ||
     let code = strip_c_comments_on_line(raw_line, &mut st.in_c_block_comment);                                       // | || [B.2] IC3_CD    ||
     let active = code.trim();                                                                                        // | || [B.2] IC3_AC    ||
@@ -1073,6 +1640,23 @@ fn inspect_c_block3_line(                                                       
     if has_standalone_c_ident(active, "NULL") { prof.observed_c_raw_null = true; }                                   // | || [B.2] IC3_NL    ||
     prof.observed_c_magic_literals += count_c_magic_literals(active);                                                // | || [B.2] IC3_MG    ||
 }                                                                                                                    // | || [B.2] FN_IC3E   ||
+/**
+ * Returns `true` when `path` sits inside a configured zero-heap Rust layer outside exempt test
+ * directories.
+ *
+ * # Arguments
+ * - `path`: Optional Rust source file path under inspection.
+ * - `rules`: Active [`RuleSet`] providing `zero_heap_layers` and `test_exempt_dirs`.
+ *
+ * # Returns
+ * `true` when a path component matches `zero_heap_layers` and none matches `test_exempt_dirs`.
+ *
+ * # Panics & Invariants
+ * Pure path-component walk; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Gates zero-heap Rust leakage checks under `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_ZHR   ||
 fn is_zero_heap_rust_path(path: Option<&Path>, rules: &RuleSet) -> bool {                                            // | || [B.2] FN_ZHR    ||
     let Some(p) = path else { return false; };                                                                       // | || [B.2] ZHR_0     ||
     let mut zh = false; let mut ex = false;                                                                          // | || [B.2] ZHR_1     ||
@@ -1083,6 +1667,29 @@ fn is_zero_heap_rust_path(path: Option<&Path>, rules: &RuleSet) -> bool {       
     }                                                                                                                // | || [B.2] ZHR_LPE   ||
     zh && !ex                                                                                                        // | || [B.2] ZHR_RET   ||
 }                                                                                                                    // | || [B.2] FN_ZHRE   ||
+/**
+ * Inspects one Rust Block 3 line for Block 4/5 comment/test/assert/entrypoint leaks, heap
+ * allocations, `std::` imports, `unsafe` usage, and `pub fn` counts.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed Rust line.
+ * - `line_no`: One-based line number for fault attribution.
+ * - `path`: Optional Rust file path checked against zero-heap layers.
+ * - `rules`: Active [`RuleSet`] defining zero-heap and test-exempt directories.
+ * - `st`: Mutable [`BodyScanState`] tracking nested Rust block comments (`rust_block_depth`).
+ * - `prof`: Mutable [`BodyContractProfile`] recording Rust signals and leakage violations.
+ *
+ * # Returns
+ * `()` after updating Rust flags, counts, and leakage violations.
+ *
+ * # Panics & Invariants
+ * Uses `concat!` for self-audit markers so this file never triggers false self-leaks; never
+ * panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Test/assert/main/closing-marker leaks emit `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`;
+ * `no_std`/`zero_unsafe` drift emits `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_IR3   ||
 fn inspect_rust_block3_line(                                                                                         // | || [B.2] FN_IR3    ||
     raw_line: &str, line_no: usize, path: Option<&Path>, rules: &RuleSet, st: &mut BodyScanState,                    // | || [B.2] IR3_A1    ||
     prof: &mut BodyContractProfile,                                                                                  // | || [B.2] IR3_A2    ||
@@ -1090,9 +1697,13 @@ fn inspect_rust_block3_line(                                                    
     let tr = raw_line.trim_start();                                                                                  // | || [B.2] IR3_TR    ||
     let in_cmt = tr.starts_with("//") || tr.starts_with("/*") || st.rust_block_depth > 0;                            // | || [B.2] IR3_CM    ||
     if in_cmt && raw_line.contains("@scripture_web_echo") {                                                          // | || [B.2] IR3_W0    ||
-        prof.leakage_violations.push((line_no, "Block 3 contains Block 5 `@scripture_web_echo` marker".into()));     // | || [B.2] IR3_W1    ||
+        prof.leakage_violations.push((line_no, concat!(                                                              // | || [B.2] IR3_W1    ||
+            "Block 3 contains Block 5 `@scripture_web_echo` ",                                                       // | || [B.2] IR3_W1B   ||
+            "marker").into()));                                                                                      // | || [B.2] IR3_W1C   ||
     } else if in_cmt && raw_line.contains("@scripture_third_key") {                                                  // | || [B.2] IR3_W2    ||
-        prof.leakage_violations.push((line_no, "Block 3 contains Block 5 `@scripture_third_key` marker".into()));    // | || [B.2] IR3_W3    ||
+        prof.leakage_violations.push((line_no, concat!(                                                              // | || [B.2] IR3_W3    ||
+            "Block 3 contains Block 5 `@scripture_third_key` ",                                                      // | || [B.2] IR3_W3B   ||
+            "marker").into()));                                                                                      // | || [B.2] IR3_W3C   ||
     }                                                                                                                // | || [B.2] IR3_WE    ||
     let code = strip_rust_comments_on_line(raw_line, &mut st.rust_block_depth);                                      // | || [B.2] IR3_CD    ||
     let active = code.trim();                                                                                        // | || [B.2] IR3_AC    ||
@@ -1126,15 +1737,39 @@ fn inspect_rust_block3_line(                                                    
         || active.contains(" pub fn ") || active.contains(" pub const fn ")                                          // | || [B.2] IR3_PF1   ||
     { prof.observed_rust_pub_fns += 1; }                                                                             // | || [B.2] IR3_PFE   ||
 }                                                                                                                    // | || [B.2] FN_IR3E   ||
+/**
+ * Inspects one Go Block 3 line for Block 4/5 comment/test/entrypoint leaks, CGO, and external
+ * module imports.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed Go source line.
+ * - `line_no`: One-based line number for fault attribution.
+ * - `st`: Mutable [`BodyScanState`] tracking Go block comments and `import (...)` blocks.
+ * - `prof`: Mutable [`BodyContractProfile`] recording CGO, external imports, and leaks.
+ *
+ * # Returns
+ * `()` after updating Go flags and appending any `Test*` or `func main` leakage faults.
+ *
+ * # Panics & Invariants
+ * Preserves multi-line comment and import block state cleanly; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `Test*`/`main`/closing-marker leaks emit `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`;
+ * `cgo=false`/`zero_deps=true` drift emits `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_IG3   ||
 fn inspect_go_block3_line(                                                                                           // | || [B.2] FN_IG3    ||
     raw_line: &str, line_no: usize, st: &mut BodyScanState, prof: &mut BodyContractProfile,                          // | || [B.2] IG3_A1    ||
 ) {                                                                                                                  // | || [B.2] IG3_SIG   ||
     let tr = raw_line.trim_start();                                                                                  // | || [B.2] IG3_TR    ||
     let in_cmt = tr.starts_with("//") || tr.starts_with("/*") || st.in_go_block_comment;                             // | || [B.2] IG3_CM    ||
     if in_cmt && raw_line.contains("@scripture_web_echo") {                                                          // | || [B.2] IG3_W0    ||
-        prof.leakage_violations.push((line_no, "Block 3 contains Block 5 `@scripture_web_echo` marker".into()));     // | || [B.2] IG3_W1    ||
+        prof.leakage_violations.push((line_no, concat!(                                                              // | || [B.2] IG3_W1    ||
+            "Block 3 contains Block 5 `@scripture_web_echo` ",                                                       // | || [B.2] IG3_W1B   ||
+            "marker").into()));                                                                                      // | || [B.2] IG3_W1C   ||
     } else if in_cmt && raw_line.contains("@scripture_third_key") {                                                  // | || [B.2] IG3_W2    ||
-        prof.leakage_violations.push((line_no, "Block 3 contains Block 5 `@scripture_third_key` marker".into()));    // | || [B.2] IG3_W3    ||
+        prof.leakage_violations.push((line_no, concat!(                                                              // | || [B.2] IG3_W3    ||
+            "Block 3 contains Block 5 `@scripture_third_key` ",                                                      // | || [B.2] IG3_W3B   ||
+            "marker").into()));                                                                                      // | || [B.2] IG3_W3C   ||
     }                                                                                                                // | || [B.2] IG3_WE    ||
     let code = strip_c_comments_on_line(raw_line, &mut st.in_go_block_comment);                                      // | || [B.2] IG3_CD    ||
     let active = code.trim();                                                                                        // | || [B.2] IG3_AC    ||
@@ -1153,19 +1788,89 @@ fn inspect_go_block3_line(                                                      
             "not Block 3 (BODY)").into()));                                                                          // | || [B.2] IG3_MN3   ||
     }                                                                                                                // | || [B.2] IG3_MNE   ||
 }                                                                                                                    // | || [B.2] FN_IG3E   ||
+/**
+ * Returns `true` when `sec` is an allowed `Cargo.toml` manifest target/lint table in Block 3.
+ *
+ * # Arguments
+ * - `sec`: Stripped TOML table header name.
+ *
+ * # Returns
+ * `true` for `lib`, `bin`, `test`, `bench`, `example`, `lints*`, `badges`, `patch.*`, or
+ * `replace.*`, else `false`.
+ *
+ * # Panics & Invariants
+ * Pure table-name predicate; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Disallowed manifest tables record `cargo_body_forbidden_tables` under
+ * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_CMBT  ||
 fn is_cargo_manifest_body_table(sec: &str) -> bool {                                                                 // | || [B.2] FN_CMBT   ||
     matches!(sec, "lib" | "bin" | "test" | "bench" | "example" | "lints" | "badges")                                 // | || [B.2] CMBT_0    ||
         || sec.starts_with("lints.") || sec.starts_with("patch.") || sec.starts_with("replace.")                     // | || [B.2] CMBT_1    ||
 }                                                                                                                    // | || [B.2] FN_CMBTE  ||
+/**
+ * Returns `true` when `sec` is an allowed `.cargo/config.toml` Block 3 table.
+ *
+ * # Arguments
+ * - `sec`: Stripped TOML table header name.
+ *
+ * # Returns
+ * `true` for `alias`, `env`, `doc`, `future-incompat-report`, `target.*`, `registries.*`, or
+ * `source.*`, else `false`.
+ *
+ * # Panics & Invariants
+ * Pure table-name predicate; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Disallowed config tables record `cargo_body_forbidden_tables` under
+ * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_CCBT  ||
 fn is_cargo_config_body_table(sec: &str) -> bool {                                                                   // | || [B.2] FN_CCBT   ||
     matches!(sec, "alias" | "env" | "doc" | "future-incompat-report")                                                // | || [B.2] CCBT_0    ||
         || sec.starts_with("target.") || sec.starts_with("registries.")                                              // | || [B.2] CCBT_1    ||
         || sec.starts_with("source.")                                                                                // | || [B.2] CCBT_1B   ||
 }                                                                                                                    // | || [B.2] FN_CCBTE  ||
+/**
+ * Returns `true` when `sec` belongs to the union of valid Cargo manifest/config Block 3 tables.
+ *
+ * # Arguments
+ * - `sec`: Stripped TOML table header name.
+ *
+ * # Returns
+ * `true` for manifest tables, config tables, or `build`/`net`/`term`/`cargo-new`/`http`.
+ *
+ * # Panics & Invariants
+ * Pure table-name predicate; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Disallowed Cargo-strict tables emit `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_CBT   ||
 fn is_cargo_body_table(sec: &str) -> bool {                                                                          // | || [B.2] FN_CBT    ||
     is_cargo_manifest_body_table(sec) || is_cargo_config_body_table(sec)                                             // | || [B.2] CBT_0     ||
         || matches!(sec, "build" | "net" | "term" | "cargo-new" | "http")                                            // | || [B.2] CBT_1     ||
 }                                                                                                                    // | || [B.2] FN_CBTE   ||
+/**
+ * Verifies that a TOML, Slate, or Frame section header belongs inside Block 3 rather than
+ * Block 2, Block 4, or Block 5, enforcing Cargo-strict table boundaries when active.
+ *
+ * # Arguments
+ * - `sec`: Stripped section/table header name.
+ * - `line_no`: One-based line number for fault attribution.
+ * - `path`: Optional file path distinguishing Cargo manifest vs `.cargo/config.toml`.
+ * - `is_toml`: `true` when enforcing TOML-specific Block 2 section exclusions.
+ * - `cargo_strict`: `true` when only Cargo-valid tables are permitted in Block 3.
+ * - `prof`: Mutable [`BodyContractProfile`] receiving leakage or forbidden-table entries.
+ *
+ * # Returns
+ * `()` after appending any jurisdiction or Cargo-strict table violations.
+ *
+ * # Panics & Invariants
+ * Pure string classification; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits violations mapped to `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` in `body::verify`.
+ */                                                                                                                  // | || [B.2] DOC_CSL   ||
 fn check_section_leakage(                                                                                            // | || [B.2] FN_CSL    ||
     sec: &str, line_no: usize, path: Option<&Path>, is_toml: bool, cargo_strict: bool,                               // | || [B.2] CSL_A1    ||
     prof: &mut BodyContractProfile,                                                                                  // | || [B.2] CSL_A2    ||
@@ -1203,6 +1908,25 @@ fn check_section_leakage(                                                       
         }                                                                                                            // | || [B.2] CSL_OE    ||
     }                                                                                                                // | || [B.2] CSL_CSE   ||
 }                                                                                                                    // | || [B.2] FN_CSLE   ||
+/**
+ * Inspects an active CMake Block 3 line for `BUILD_TESTING` leakage, `function(...)` factories,
+ * and strict warning/link flag wiring.
+ *
+ * # Arguments
+ * - `active`: Comment-stripped CMake command line.
+ * - `line_no`: One-based line number for leakage attribution.
+ * - `prof`: Mutable [`BodyContractProfile`] updated with factories, strict-link flags, and leaks.
+ *
+ * # Returns
+ * `()` after recording CMake signals cleanly.
+ *
+ * # Panics & Invariants
+ * Pure string matcher; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `if(BUILD_TESTING)` inside Block 3 feeds `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`;
+ * missing factories/strict_link feed `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_ICM   ||
 fn inspect_cmake_block3_line(active: &str, line_no: usize, prof: &mut BodyContractProfile) {                         // | || [B.2] FN_ICM    ||
     if active.to_ascii_lowercase().starts_with("if(build_testing") {                                                 // | || [B.2] ICM_BT0   ||
         prof.leakage_violations.push((line_no,                                                                       // | || [B.2] ICM_BT1A  ||
@@ -1218,6 +1942,26 @@ fn inspect_cmake_block3_line(active: &str, line_no: usize, prof: &mut BodyContra
         || active.contains("OMNI_STRICT_WARNING_FLAGS") || active.contains("target_compile_options")                 // | || [B.2] ICM_SL1   ||
     { prof.observed_strict_link = true; }                                                                            // | || [B.2] ICM_SLE   ||
 }                                                                                                                    // | || [B.2] FN_ICME   ||
+/**
+ * Inspects an active `.slate` Block 3 line for section leakage, Cargo/CMake counts, lints, and
+ * strict flags.
+ *
+ * # Arguments
+ * - `active`: Comment-stripped `.slate` statement.
+ * - `line_no`: One-based line number for section-leak attribution.
+ * - `st`: Mutable [`BodyScanState`] tracking active `.slate` section and lint flags.
+ * - `prof`: Mutable [`BodyContractProfile`] updated with observed target/factory counts.
+ *
+ * # Returns
+ * `()` after updating Slate counters and section state.
+ *
+ * # Panics & Invariants
+ * Pure line-oriented parser; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Leaked sections emit `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`; count claims verify under
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_ISL   ||
 fn inspect_slate_block3_line(                                                                                        // | || [B.2] FN_ISL    ||
     active: &str, line_no: usize, st: &mut BodyScanState, prof: &mut BodyContractProfile,                            // | || [B.2] ISL_A1    ||
 ) {                                                                                                                  // | || [B.2] ISL_SIG   ||
@@ -1248,6 +1992,28 @@ fn inspect_slate_block3_line(                                                   
         prof.observed_strict_link = true;                                                                            // | || [B.2] ISL_SL1   ||
     }                                                                                                                // | || [B.2] ISL_SLE   ||
 }                                                                                                                    // | || [B.2] FN_ISLE   ||
+/**
+ * Inspects an active TOML Block 3 line for `[[layers]]` DAGs, Cargo/data counts, aliases,
+ * lints, and section leakage.
+ *
+ * # Arguments
+ * - `active`: Comment-stripped TOML line.
+ * - `line_no`: One-based line number for leakage attribution.
+ * - `path`: Optional file path distinguishing Cargo manifest vs config TOML.
+ * - `cargo_strict`: `true` when Cargo-strict table boundaries apply.
+ * - `st`: Mutable [`BodyScanState`] tracking active TOML section and multi-line arrays.
+ * - `prof`: Mutable [`BodyContractProfile`] updated with counts, layers, and leakage faults.
+ *
+ * # Returns
+ * `()` after parsing the table header, array continuation, or key-value assignment.
+ *
+ * # Panics & Invariants
+ * Flushes prior `[[layers]]` entries on every new `[table]` header; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Disallowed tables emit `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`; DAG and count drift
+ * feed `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_ITM   ||
 fn inspect_toml_block3_line(                                                                                         // | || [B.2] FN_ITM    ||
     active: &str, line_no: usize, path: Option<&Path>, cargo_strict: bool, st: &mut BodyScanState,                   // | || [B.2] ITM_A1    ||
     prof: &mut BodyContractProfile,                                                                                  // | || [B.2] ITM_A2    ||
@@ -1299,6 +2065,27 @@ fn inspect_toml_block3_line(                                                    
         } else if st.sec == "alias" && !key.is_empty() { prof.observed_aliases += 1; }                               // | || [B.2] ITM_AL    ||
     }                                                                                                                // | || [B.2] ITM_KVE   ||
 }                                                                                                                    // | || [B.2] FN_ITME   ||
+/**
+ * Inspects a `.frame` Block 3 line for `+==[section]` headers, layer DAGs, surfaces, and
+ * `crate_targets` counts.
+ *
+ * # Arguments
+ * - `raw_line`: Raw untrimmed `.frame` line.
+ * - `line_no`: One-based line number for section-leak attribution.
+ * - `vault_cols`: Configured Option A vault width (`143`).
+ * - `st`: Mutable [`BodyScanState`] buffering multi-line layer statements and arrays.
+ * - `prof`: Mutable [`BodyContractProfile`] updated with layers, surfaces, and target counts.
+ *
+ * # Returns
+ * `()` after updating `.frame` section state and extracted counts.
+ *
+ * # Panics & Invariants
+ * Guards all vault column slices with `is_supported_vault_width`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Leaked sections emit `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`; count/DAG checks feed
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_IFR   ||
 fn inspect_frame_block3_line(                                                                                        // | || [B.2] FN_IFR    ||
     raw_line: &str, line_no: usize, vault_cols: usize,                                                               // | || [B.2] IFR_A1    ||
     st: &mut BodyScanState, prof: &mut BodyContractProfile,                                                          // | || [B.2] IFR_A2    ||
@@ -1369,6 +2156,23 @@ fn inspect_frame_block3_line(                                                   
         }                                                                                                            // | || [B.2] IFR_CTE   ||
     }                                                                                                                // | || [B.2] IFR_END   ||
 }                                                                                                                    // | || [B.2] FN_IFRE   ||
+/**
+ * Parses a buffered `.frame` layer statement (`[rank] name <-- ["dep1", ...]`) into
+ * `prof.observed_layers`.
+ *
+ * # Arguments
+ * - `stmt`: Concatenated `.frame` layer declaration string.
+ * - `prof`: Mutable [`BodyContractProfile`] receiving the parsed `(name, rank, deps)` tuple.
+ *
+ * # Returns
+ * `()` after pushing any well-formed layer tuple cleanly.
+ *
+ * # Panics & Invariants
+ * Silently skips incomplete or malformed syntax without panicking.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `acyclic_dag=true` verification under `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_PFL   ||
 fn parse_frame_layer_stmt(stmt: &str, prof: &mut BodyContractProfile) {                                              // | || [B.2] FN_PFL    ||
     let Some(r_end) = stmt.find(']') else { return; };                                                               // | || [B.2] PFL_0     ||
     let Ok(rank) = stmt[1..r_end].trim().parse::<u8>() else { return; };                                             // | || [B.2] PFL_1     ||
@@ -1387,6 +2191,30 @@ fn parse_frame_layer_stmt(stmt: &str, prof: &mut BodyContractProfile) {         
 // || | DOC: HOW  - Modular class/count/DAG cross-checks feeding `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.       | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: `verify_body_contract_consistency` & `eval_body_scan_status` ([MIN/REQ]) ]------------------------- | || [B.3.1] HONESTY ||
 // || | - - [ Group B.3.1.a: Class, DAG, Count & Flag Cross-Checks + T4 Projection ] - - - - - - - - - - - - - - - - -  | || [GRP] B.3.1.a   ||
+/**
+ * Cross-checks declared `@body_contract` keys, classes, archetypes, DAGs, counts, and language
+ * flags against live Block 3 observations.
+ *
+ * # Arguments
+ * - `pre_b3`: Lines preceding Block 3 (checked for Block 2 CMake strict flags).
+ * - `path`: Optional file path enabling filename and extension class checks.
+ * - `kind`: Detected [`MetadataFileKind`] routing class and language rules.
+ * - `cargo_strict`: `true` for Cargo-strict TOML files.
+ * - `cmake_mod`: `Some(true)` for `.cmake` modules, `Some(false)` for `CMakeLists.txt`.
+ * - `scope`: [`AuditScope`] controlling cross-block strict-link lookups.
+ * - `rules`: Active [`RuleSet`] providing allowed classes, subclasses, and archetypes.
+ * - `prof`: Mutable [`BodyContractProfile`] receiving contradiction strings.
+ *
+ * # Returns
+ * `()` after populating `prof.contradictions` for every broken `@body_contract` claim.
+ *
+ * # Panics & Invariants
+ * Pure read/append cross-checker; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Every appended contradiction emits `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` in
+ * `body::verify`.
+ */                                                                                                                  // | || [B.3] DOC_VBC   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.3] ALW_VBC   ||
 fn verify_body_contract_consistency(                                                                                 // | || [B.3] FN_VBC    ||
     pre_b3: &[&str], path: Option<&Path>, kind: MetadataFileKind, cargo_strict: bool,                                // | || [B.3] VBC_A1    ||
@@ -1418,6 +2246,27 @@ fn verify_body_contract_consistency(                                            
     verify_body_dag_and_counts(pre_b3, kind, scope, prof);                                                           // | || [B.3] VBC_DC    ||
     verify_body_language_flags(kind, prof);                                                                          // | || [B.3] VBC_LF    ||
 }                                                                                                                    // | || [B.3] FN_VBCE   ||
+/**
+ * Dispatches `@body_contract class=...` validation to the format-specific class checker.
+ *
+ * # Arguments
+ * - `cls`: Lowercased class token declared in `@body_contract`.
+ * - `path`: Optional source file path for extension and filename consistency.
+ * - `kind`: Detected [`MetadataFileKind`] selecting the class grammar.
+ * - `cargo_strict`: `true` for Cargo-strict TOML manifests/configs.
+ * - `cmake_mod`: Optional CMake module vs orchestrator indicator.
+ * - `rules`: Active [`RuleSet`] listing permitted classes and subclasses.
+ * - `out`: Mutable contradiction vector receiving mismatch messages.
+ *
+ * # Returns
+ * `()` after running the matching class validator.
+ *
+ * # Panics & Invariants
+ * Total dispatch over all [`MetadataFileKind`] variants; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown or conflicting classes emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_VCC   ||
 fn verify_body_class_claim(                                                                                          // | || [B.3] FN_VCC    ||
     cls: &str, path: Option<&Path>, kind: MetadataFileKind, cargo_strict: bool,                                      // | || [B.3] VCC_A1    ||
     cmake_mod: Option<bool>, rules: &RuleSet, out: &mut Vec<String>,                                                 // | || [B.3] VCC_A2    ||
@@ -1456,6 +2305,25 @@ fn verify_body_class_claim(                                                     
         _ => check_toml_body_class(cls, path, kind, cargo_strict, rules, out),                                       // | || [B.3] VCC_TM    ||
     }                                                                                                                // | || [B.3] VCC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_VCCE   ||
+/**
+ * Validates a static dotted `<root>[.<subclass>]` class claim against fixed allowlists.
+ *
+ * # Arguments
+ * - `cls`: Declared class string under validation.
+ * - `exp_root`: Expected root class name (e.g., `"shell_body"`, `"json_body"`, `"omni_body"`).
+ * - `subs`: Allowed subclass names for `exp_root`.
+ * - `label`: Human-readable format name used in contradiction messages.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after appending any root or subclass mismatch cleanly.
+ *
+ * # Panics & Invariants
+ * Uses [`split_class_and_subclass`] for strict grammar checks; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Violations emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CSB   ||
 fn check_static_body_class(                                                                                          // | || [B.3] FN_CSB    ||
     cls: &str, exp_root: &str, subs: &[&str], label: &str, out: &mut Vec<String>,                                    // | || [B.3] CSB_A1    ||
 ) {                                                                                                                  // | || [B.3] CSB_SIG   ||
@@ -1474,6 +2342,24 @@ fn check_static_body_class(                                                     
         }                                                                                                            // | || [B.3] CSB_OKE   ||
     }                                                                                                                // | || [B.3] CSB_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CSBE   ||
+/**
+ * Validates CMake `@body_contract class=...` alignment for `CMakeLists.txt` vs `*.cmake`.
+ *
+ * # Arguments
+ * - `cls`: Declared CMake class token.
+ * - `cmake_mod`: `Some(true)` for `.cmake` modules, `Some(false)` for `CMakeLists.txt`.
+ * - `rules`: Active [`RuleSet`] providing `body_cmake_classes`.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after verifying root class, dotted subclass, and file-kind match.
+ *
+ * # Panics & Invariants
+ * Rejects subclasses on legacy bare CMake class names; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CCM   ||
 fn check_cmake_body_class(                                                                                           // | || [B.3] FN_CCM    ||
     cls: &str, cmake_mod: Option<bool>, rules: &RuleSet, out: &mut Vec<String>,                                      // | || [B.3] CCM_A1    ||
 ) {                                                                                                                  // | || [B.3] CCM_SIG   ||
@@ -1519,6 +2405,24 @@ fn check_cmake_body_class(                                                      
         }                                                                                                            // | || [B.3] CCM_OKE   ||
     }                                                                                                                // | || [B.3] CCM_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CCME   ||
+/**
+ * Validates Makefile `@body_contract class=...` alignment (`makefile_body.<hub|forwarder>`).
+ *
+ * # Arguments
+ * - `cls`: Declared Makefile class token.
+ * - `path`: Optional Makefile path detecting `forwarder` templates.
+ * - `rules`: Active [`RuleSet`] providing `body_makefile_classes` and `makefile_subclasses`.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after verifying Makefile root class, subclass, and forwarder match.
+ *
+ * # Panics & Invariants
+ * Rejects subclasses on legacy bare Makefile class names; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CMK   ||
 fn check_makefile_body_class(                                                                                        // | || [B.3] FN_CMK    ||
     cls: &str, path: Option<&Path>, rules: &RuleSet, out: &mut Vec<String>,                                          // | || [B.3] CMK_A1    ||
 ) {                                                                                                                  // | || [B.3] CMK_SIG   ||
@@ -1549,6 +2453,24 @@ fn check_makefile_body_class(                                                   
         }                                                                                                            // | || [B.3] CMK_OKE   ||
     }                                                                                                                // | || [B.3] CMK_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CMKE   ||
+/**
+ * Validates C/C++ `@body_contract class=...` alignment against `.h`/`.hpp`/`.c`/`.cpp` paths.
+ *
+ * # Arguments
+ * - `cls`: Declared C or C++ class token (`c_body.*`, `cpp_body.*`, or legacy bare class).
+ * - `path`: Optional file path enforcing language and header-vs-unit subclass parity.
+ * - `rules`: Active [`RuleSet`] providing `body_c_classes` and `c_subclasses`.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after checking language parity, subclass validity, and header-vs-unit rules.
+ *
+ * # Panics & Invariants
+ * Handles all C/C++ extensions case-insensitively; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Cross-language or header/unit conflicts emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CCB   ||
 fn check_c_body_class(cls: &str, path: Option<&Path>, rules: &RuleSet, out: &mut Vec<String>) {                      // | || [B.3] FN_CCB    ||
     let ext = path.and_then(|p| p.extension()).and_then(|s| s.to_str()).unwrap_or("");                               // | || [B.3] CCB_EX    ||
     let is_sub_t = path.and_then(|p| p.file_name()).and_then(|s| s.to_str()).unwrap_or("")                           // | || [B.3] CCB_ST0   ||
@@ -1613,6 +2535,27 @@ fn check_c_body_class(cls: &str, path: Option<&Path>, rules: &RuleSet, out: &mut
         }                                                                                                            // | || [B.3] CCB_OKE   ||
     }                                                                                                                // | || [B.3] CCB_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CCBE   ||
+/**
+ * Validates Rust or Go `@body_contract class=...` tokens against configured class/subclass
+ * allowlists.
+ *
+ * # Arguments
+ * - `cls`: Declared class token under validation.
+ * - `classes`: Permitted root classes from [`RuleSet`].
+ * - `subs`: Permitted dotted subclasses for `exp_root`.
+ * - `exp_root`: Canonical dotted root (`"rust_body"` or `"go_body"`).
+ * - `label`: Human-readable language label (`"Rust"` or `"Go"`).
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after checking root class and optional dotted subclass.
+ *
+ * # Panics & Invariants
+ * Rejects subclasses attached to legacy bare class roots; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown classes or subclasses emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CLB   ||
 fn check_lang_body_class(                                                                                            // | || [B.3] FN_CLB    ||
     cls: &str, classes: &[String], subs: &[String], exp_root: &str,                                                  // | || [B.3] CLB_A1    ||
     label: &str, out: &mut Vec<String>,                                                                              // | || [B.3] CLB_A2    ||
@@ -1637,6 +2580,24 @@ fn check_lang_body_class(                                                       
         }                                                                                                            // | || [B.3] CLB_OKE   ||
     }                                                                                                                // | || [B.3] CLB_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CLBE   ||
+/**
+ * Validates `.slate` `@body_contract class=...` tokens against Slate and Cargo/TOML classes.
+ *
+ * # Arguments
+ * - `cls`: Declared `.slate` class token.
+ * - `path`: Optional `.slate` file path pinning `cargo.slate`, `config.slate`, and `cmake.slate`.
+ * - `rules`: Active [`RuleSet`] providing Slate and TOML class/subclass lists.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after validating Slate/TOML root classes and filename-specific subclasses.
+ *
+ * # Panics & Invariants
+ * Case-insensitive filename matching; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown or conflicting Slate classes emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CSL2  ||
 fn check_slate_body_class(cls: &str, path: Option<&Path>, rules: &RuleSet, out: &mut Vec<String>) {                  // | || [B.3] FN_CSL2   ||
     let fname = path.and_then(|p| p.file_name()).and_then(|s| s.to_str()).unwrap_or("");                             // | || [B.3] CSL2_FN   ||
     match split_class_and_subclass(cls) {                                                                            // | || [B.3] CSL2_MT   ||
@@ -1678,6 +2639,23 @@ fn check_slate_body_class(cls: &str, path: Option<&Path>, rules: &RuleSet, out: 
         }                                                                                                            // | || [B.3] CSL2_OKE  ||
     }                                                                                                                // | || [B.3] CSL2_MTE  ||
 }                                                                                                                    // | || [B.3] FN_CSL2E  ||
+/**
+ * Validates `.frame` `@body_contract class=...` alignment (`frame_body.<track|module|house>`).
+ *
+ * # Arguments
+ * - `cls`: Declared `.frame` class token.
+ * - `path`: Optional `.frame` path pinning `track.frame` to `frame_body.track`.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after checking `frame_body` root and subclass consistency.
+ *
+ * # Panics & Invariants
+ * Pure allowlist validator; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CFB   ||
 fn check_frame_body_class(cls: &str, path: Option<&Path>, out: &mut Vec<String>) {                                   // | || [B.3] FN_CFB    ||
     const SUBS: &[&str] = &["track", "module", "house"];                                                             // | || [B.3] CFB_SB    ||
     let fname = path.and_then(|p| p.file_name()).and_then(|s| s.to_str()).unwrap_or("");                             // | || [B.3] CFB_FN    ||
@@ -1702,6 +2680,24 @@ fn check_frame_body_class(cls: &str, path: Option<&Path>, out: &mut Vec<String>)
         }                                                                                                            // | || [B.3] CFB_OKE   ||
     }                                                                                                                // | || [B.3] CFB_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CFBE   ||
+/**
+ * Validates `.tablet` `@body_contract class=...` alignment (`tablet_body.<subclass>` or legacy
+ * `toml_body.<subclass>`).
+ *
+ * # Arguments
+ * - `cls`: Declared `.tablet` class token.
+ * - `rules`: Active [`RuleSet`] providing `body_toml_subclasses` for legacy transitions.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after checking Tablet or legacy TOML root and subclass validity.
+ *
+ * # Panics & Invariants
+ * Pure allowlist validator; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatches emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CTB   ||
 fn check_tablet_body_class(cls: &str, rules: &RuleSet, out: &mut Vec<String>) {                                      // | || [B.3] FN_CTB    ||
     const SUBS: &[&str] = &["abi", "data", "error_codes", "profile", "config", "rules", "rule"];                     // | || [B.3] CTB_SB    ||
     match split_class_and_subclass(cls) {                                                                            // | || [B.3] CTB_MT    ||
@@ -1726,6 +2722,27 @@ fn check_tablet_body_class(cls: &str, rules: &RuleSet, out: &mut Vec<String>) { 
         }                                                                                                            // | || [B.3] CTB_OKE   ||
     }                                                                                                                // | || [B.3] CTB_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CTBE   ||
+/**
+ * Validates TOML and Cargo-strict `@body_contract class=...` tokens against file paths.
+ *
+ * # Arguments
+ * - `cls`: Declared TOML/Cargo class token.
+ * - `path`: Optional file path pinning `Cargo.toml`, `.cargo/config.toml`, `track.toml`, and
+ *   `scripture_hash_ledger.toml`.
+ * - `kind`: Detected [`MetadataFileKind`] distinguishing TOML from fallback formats.
+ * - `cargo_strict`: `true` when `cargo_body.*` is required over `toml_body.*`.
+ * - `rules`: Active [`RuleSet`] providing `body_toml_classes` and subclass allowlists.
+ * - `out`: Mutable contradiction vector receiving diagnostics.
+ *
+ * # Returns
+ * `()` after validating TOML/Cargo class and subclass parity.
+ *
+ * # Panics & Invariants
+ * Pure allowlist and filename check; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Conflicts emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CTM   ||
 fn check_toml_body_class(                                                                                            // | || [B.3] FN_CTM    ||
     cls: &str, path: Option<&Path>, kind: MetadataFileKind, cargo_strict: bool, rules: &RuleSet,                     // | || [B.3] CTM_A1    ||
     out: &mut Vec<String>,                                                                                           // | || [B.3] CTM_A2    ||
@@ -1786,6 +2803,25 @@ fn check_toml_body_class(                                                       
         }                                                                                                            // | || [B.3] CTM_OKE   ||
     }                                                                                                                // | || [B.3] CTM_MTE   ||
 }                                                                                                                    // | || [B.3] FN_CTME   ||
+/**
+ * Verifies `@body_contract` `acyclic_dag=true`, numeric count claims, `strict_lints`,
+ * `strict_link`, `factory=`, and `zero_heap=true` honesty against live Block 3 observations.
+ *
+ * # Arguments
+ * - `pre_b3`: Lines preceding Block 3 (checked for Block 2 CMake strict flags).
+ * - `kind`: Detected [`MetadataFileKind`] controlling strict count enforcement.
+ * - `scope`: [`AuditScope`] gating cross-block strict-link lookup on Block 2 presence.
+ * - `prof`: Mutable [`BodyContractProfile`] whose `contradictions` receive any drift.
+ *
+ * # Returns
+ * `()` after auditing DAG monotonicity, exact counts, and strict-wiring promises.
+ *
+ * # Panics & Invariants
+ * Rejects self-dependencies, upward rank edges, unknown layers, and count lies; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Every failed claim appends to `prof.contradictions` (`[E-BODY-0303 | Tryte5 251/0xFB]`).
+ */                                                                                                                  // | || [B.3] DOC_VDC   ||
 fn verify_body_dag_and_counts(                                                                                       // | || [B.3] FN_VDC    ||
     pre_b3: &[&str], kind: MetadataFileKind, scope: AuditScope, prof: &mut BodyContractProfile,                      // | || [B.3] VDC_A1    ||
 ) {                                                                                                                  // | || [B.3] VDC_SIG   ||
@@ -1876,6 +2912,23 @@ fn verify_body_dag_and_counts(                                                  
             "@body_contract claims zero_heap=true while heap allocator call was detected".into());                   // | || [B.3] VDC_ZH2   ||
     }                                                                                                                // | || [B.3] VDC_ZHE   ||
 }                                                                                                                    // | || [B.3] FN_VDCE   ||
+/**
+ * Cross-checks language-specific `@body_contract` flags (`no_inline`, `omni_null`, `no_std`,
+ * `zero_unsafe`, `cgo`, `zero_deps`, `audience`, and `schema_tier`) against observed code.
+ *
+ * # Arguments
+ * - `kind`: Detected [`MetadataFileKind`] selecting C, Rust, or Go flag verification.
+ * - `prof`: Mutable [`BodyContractProfile`] whose `contradictions` receive any broken promise.
+ *
+ * # Returns
+ * `()` after verifying all applicable language, audience, and schema-tier promises.
+ *
+ * # Panics & Invariants
+ * Pure read/append verifier; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Broken promises emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` in `body::verify`.
+ */                                                                                                                  // | || [B.3] DOC_VLF   ||
 fn verify_body_language_flags(kind: MetadataFileKind, prof: &mut BodyContractProfile) {                              // | || [B.3] FN_VLF    ||
     let decl = &prof.declared_contract;                                                                              // | || [B.3] VLF_D     ||
     let arch = decl.get("archetype").map(String::as_str);                                                            // | || [B.3] VLF_AR    ||
@@ -1955,6 +3008,23 @@ fn verify_body_language_flags(kind: MetadataFileKind, prof: &mut BodyContractPro
             "(minimum|standard|extended|template_schema)"), tier));                                                  // | || [B.3] VLF_T1C   ||
     }                                                                                                                // | || [B.3] VLF_TE    ||
 }                                                                                                                    // | || [B.3] FN_VLFE   ||
+/**
+ * Returns `true` when `arch` matches `<allowed_root>[.<snake_sub_category>]*`.
+ *
+ * # Arguments
+ * - `arch`: Declared `@body_contract archetype=...` token.
+ * - `allowed_roots`: Permitted root archetype names from [`RuleSet`].
+ *
+ * # Returns
+ * `true` when the root is allowed and every dotted sub-category starts with an ASCII lowercase
+ * letter followed only by lowercase alphanumerics or `_`.
+ *
+ * # Panics & Invariants
+ * Pure ASCII grammar validator; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returning `false` emits `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_VBA   ||
 fn is_valid_body_archetype(arch: &str, allowed_roots: &[String]) -> bool {                                           // | || [B.3] FN_VBA    ||
     let mut parts = arch.split('.');                                                                                 // | || [B.3] VBA_P     ||
     let Some(root) = parts.next() else { return false; };                                                            // | || [B.3] VBA_R     ||
@@ -1965,6 +3035,24 @@ fn is_valid_body_archetype(arch: &str, allowed_roots: &[String]) -> bool {      
             && b.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')                                  // | || [B.3] VBA_B2    ||
     })                                                                                                               // | || [B.3] VBA_ALE   ||
 }                                                                                                                    // | || [B.3] FN_VBAE   ||
+/**
+ * Checks an optional unsigned integer count claim in `@body_contract` against `observed`.
+ *
+ * # Arguments
+ * - `decl`: Parsed `@body_contract` key-value map.
+ * - `key`: Count key name (e.g., `"layers"`, `"tests"`, `"subsections"`, `"groups"`).
+ * - `observed`: Ground-truth count measured during Block 3 scanning.
+ * - `contradictions`: Mutable contradiction vector receiving mismatch or parse errors.
+ *
+ * # Returns
+ * `()` after recording any mismatch or non-integer value cleanly.
+ *
+ * # Panics & Invariants
+ * No-op when `key` is absent from `decl`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Count mismatches emit `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_CEC   ||
 fn check_exact_count_claim(                                                                                          // | || [B.3] FN_CEC    ||
     decl: &BTreeMap<String, String>, key: &str, observed: usize, contradictions: &mut Vec<String>,                   // | || [B.3] CEC_A1    ||
 ) {                                                                                                                  // | || [B.3] CEC_SIG   ||
@@ -1978,6 +3066,22 @@ fn check_exact_count_claim(                                                     
         }                                                                                                            // | || [B.3] CEC_MTE   ||
     }                                                                                                                // | || [B.3] CEC_0E    ||
 }                                                                                                                    // | || [B.3] FN_CECE   ||
+/**
+ * Splits pipe- or whitespace-delimited `key=value` tokens into a lowercased map.
+ *
+ * # Arguments
+ * - `raw`: Directive payload slice following `@body_contract` or `:body-contract:`.
+ * - `out`: Mutable map receiving non-empty lowercased `(key, value)` pairs.
+ *
+ * # Returns
+ * `()` after inserting all valid `key=value` entries cleanly.
+ *
+ * # Panics & Invariants
+ * Trims surrounding `:` and trailing `,` safely; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `declared_contract` verified under `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_PKP   ||
 fn parse_kv_pipe_tokens(raw: &str, out: &mut BTreeMap<String, String>) {                                             // | || [B.3] FN_PKP    ||
     for part in raw.split(['|', ' ', '\t']) {                                                                        // | || [B.3] PKP_LP    ||
         let p = part.trim().trim_start_matches(':').trim_end_matches(':').trim();                                    // | || [B.3] PKP_P     ||
@@ -1988,6 +3092,21 @@ fn parse_kv_pipe_tokens(raw: &str, out: &mut BTreeMap<String, String>) {        
         }                                                                                                            // | || [B.3] PKP_KVE   ||
     }                                                                                                                // | || [B.3] PKP_LPE   ||
 }                                                                                                                    // | || [B.3] FN_PKPE   ||
+/**
+ * Strips matching surrounding single or double quotes and trailing commas from a scalar token.
+ *
+ * # Arguments
+ * - `s`: Raw TOML/Frame right-hand scalar value.
+ *
+ * # Returns
+ * Owned unquoted scalar `String`.
+ *
+ * # Panics & Invariants
+ * Verifies `t.len() >= 2` before slicing interior bytes; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Normalizes `[[layers]]` names and ranks for `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_UQS   ||
 fn unquote_scalar(s: &str) -> String {                                                                               // | || [B.3] FN_UQS    ||
     let t = s.trim().trim_end_matches(',');                                                                          // | || [B.3] UQS_T     ||
     if t.len() >= 2 && ((t.starts_with('"') && t.ends_with('"'))                                                     // | || [B.3] UQS_0     ||
@@ -1996,6 +3115,23 @@ fn unquote_scalar(s: &str) -> String {                                          
         t[1..t.len() - 1].to_string()                                                                                // | || [B.3] UQS_1     ||
     } else { t.to_string() }                                                                                         // | || [B.3] UQS_2     ||
 }                                                                                                                    // | || [B.3] FN_UQSE   ||
+/**
+ * Extracts all non-empty single- or double-quoted items from a TOML/Frame array fragment.
+ *
+ * # Arguments
+ * - `raw`: Source text containing quoted string literals.
+ * - `out`: Mutable vector receiving each extracted string item in order.
+ *
+ * # Returns
+ * `()` after appending all closed non-empty quoted literals.
+ *
+ * # Panics & Invariants
+ * Handles escaped quotes inside double-quoted strings without underflow; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Populates layer dependency lists and surface counts verified under
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.3] DOC_EQI   ||
 fn extract_quoted_items(raw: &str, out: &mut Vec<String>) {                                                          // | || [B.3] FN_EQI    ||
     let bytes = raw.as_bytes();                                                                                      // | || [B.3] EQI_B     ||
     let mut i = 0usize;                                                                                              // | || [B.3] EQI_I     ||
@@ -2014,17 +3150,42 @@ fn extract_quoted_items(raw: &str, out: &mut Vec<String>) {                     
         } else { i += 1; }                                                                                           // | || [B.3] EQI_I1    ||
     }                                                                                                                // | || [B.3] EQI_WHE   ||
 }                                                                                                                    // | || [B.3] FN_EQIE   ||
+/**
+ * Counts the number of non-empty quoted string items inside a TOML/Frame array fragment.
+ *
+ * # Arguments
+ * - `raw`: Source fragment containing quoted items.
+ *
+ * # Returns
+ * Total count of quoted string items extracted by `extract_quoted_items`.
+ *
+ * # Panics & Invariants
+ * Pure helper delegating to `extract_quoted_items`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Feeds `surfaces=` and `tests=` count honesty under `[E-BODY-0303 | Tryte5 251/0xFB]`.
+ */                                                                                                                  // | || [B.3] DOC_CQI   ||
 fn count_quoted_items(raw: &str) -> usize {                                                                          // | || [B.3] FN_CQI    ||
     let mut tmp = Vec::new(); extract_quoted_items(raw, &mut tmp); tmp.len()                                         // | || [B.3] CQI_RET   ||
 }                                                                                                                    // | || [B.3] FN_CQIE   ||
 /**
  * Evaluates an extracted [`BodyContractProfile`] into [`BodyScanStatus`].
  *
+ * # Arguments
+ * - `prof`: Reference to the extracted [`BodyContractProfile`] under status projection.
+ *
+ * # Returns
+ * `Rollback` on missing banner or hard scan faults, `Proceed` on framed/contracted clean
+ * extraction, or `Await` on minimal clean banners.
+ *
+ * # Panics & Invariants
+ * Pure read-only status classifier; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Missing Block 3 banner, geometry fault, contradiction, or test leak ->
- *   `Rollback` (`0301..0304`)
- * - Framed Body Card or non-empty `@body_contract` with zero faults -> `Proceed` (`+1:PROCEED`)
- * - Clean minimal Block 3 banner awaiting enrichment -> `Await` (`0:AWAIT`)
+ * - Missing banner, geometry fault, contradiction, or test leak ->
+ *   `Rollback` (`[E-BODY-0301..0304]`).
+ * - Framed Body Card or non-empty `@body_contract` with zero faults -> `Proceed` (`+1:PROCEED`).
+ * - Clean minimal Block 3 banner awaiting enrichment -> `Await` (`0:AWAIT`).
  */                                                                                                                  // | || [B.3] DOC_EVS   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EVS    ||
 pub fn eval_body_scan_status(prof: &BodyContractProfile) -> BodyScanStatus {                                         // | || [B.3] FN_EVS    ||
@@ -2071,7 +3232,20 @@ const _: () = assert!(BODY_SCAN_REV == 5 && BODY_SCAN_BATON_BIT == 0x02);       
 const _: () = assert!(METADATA_SEALED == 1 && BODY_TYPES_SEALED == 1 && body_types_static_proof());                  // | || [A.1] PIN_DWN   ||
 /**
  * Compile-time `const` proof certifying Rung-6C (`0x02`) `body::scan` ABI sizes and downward
- * interlock on `METADATA_SEALED` + `BODY_TYPES_SEALED`.
+ * interlock on `METADATA_SEALED` and `BODY_TYPES_SEALED`.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `BodyScanFlightCard` (`12` B), `BodyScanProofSheet` (`16` B), `BODY_SCAN_REV`
+ * (`5`), `BODY_SCAN_BATON_BIT` (`0x02`), lower seals, and `BODY_SCAN_MODULE_ID` all hold.
+ *
+ * # Panics & Invariants
+ * Never panics; pure `const fn` mirrored by compile-time `const _: () = assert!(...)` pins.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` result trips `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` inside `body_scan_self_audit`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn body_scan_static_proof() -> bool {                                                                      // | || [A.1] FN_SP     ||
@@ -2095,8 +3269,21 @@ pub const fn body_scan_static_proof() -> bool {                                 
  * Runs a zero-I/O self-audit over `body::scan` covering pure RFC-8259 JSON `"block_3_body"`,
  * JSON comment rejection, and Shell `main "$@"` leakage trapping cleanly.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, clean JSON extraction, and Shell leak detection all pass.
+ *
  * # Errors
- * Returns `"E-BODY-0306"` if any ABI pin, clean probe, or fault probe misclassifies.
+ * Returns `Err("E-BODY-0306")` if any ABI pin, clean probe, or fault probe misclassifies.
+ *
+ * # Panics & Invariants
+ * Never panics; executes strictly over stack literals with zero filesystem or network I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`: broken caliper or scanner self-audit regression.
+ * - Exercises `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` via synthetic Shell leakage probe.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn body_scan_self_audit() -> Result<(), &'static str> {                                                          // | || [A.2] FN_SA     ||
     if !body_scan_static_proof() { return Err("E-BODY-0306"); }                                                      // | || [A.2] SA_SP     ||
@@ -2132,6 +3319,23 @@ pub fn body_scan_self_audit() -> Result<(), &'static str> {                     
 // || | DAR_ROW_4 | NULL:HALT   | Tryte5 243 (0xF3) | E-BODY-0306 | Broken ABI pin or scanner self-audit halts leaf.    | || [A.3] DAR_4     ||
 /**
  * Triad gate pairing [`body_scan_static_proof`] with [`eval_body_scan_status`].
+ *
+ * # Arguments
+ * - `prof`: Optional extracted [`BodyContractProfile`] to classify (`None` for standby).
+ *
+ * # Returns
+ * [`BodyScanStatus::Proceed`] when calipers pass and `prof` is `None` or clean; otherwise
+ * the [`eval_body_scan_status`] verdict, or [`BodyScanStatus::Halt`] if static calipers fail.
+ *
+ * # Panics & Invariants
+ * Never panics; pure inspection over static pins and borrowed profile state.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)`: `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)`: `[Tryte5 245/0xF5 Await]` (`CLEAR`, clean minimal Block 3 banner).
+ * - `Rollback (-1)`: `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]` /
+ *   `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ * - `Halt (-2)`: `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn body_scan_triad_gate(prof: Option<&BodyContractProfile>) -> BodyScanStatus {                                  // | || [A.3] FN_TG     ||
@@ -2152,6 +3356,21 @@ pub fn body_scan_triad_gate(prof: Option<&BodyContractProfile>) -> BodyScanStatu
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (Always Pass) inline unit test verifying open-border JSONC Block 3 extraction.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on passing assertions for banner, open-border, rooms `1..2`, and declared class.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if clean JSONC Block 3 parsing regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Proves clean extraction yields zero `[E-BODY-0301..0306]` faults (`Tryte5 246/0xF6`).
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_body_scan_sec1_always_pass_json_and_jsonc_extract() {                                                    // | || [A.4] SEC1_PASS ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T1_R      ||
@@ -2172,6 +3391,22 @@ mod tests {                                                                     
         assert!(p.has_org_chart && p.rooms_found.contains(&1) && p.rooms_found.contains(&2));                        // | || [A.4] T1_SEC    ||
         assert_eq!(p.declared_class(), Some("jsonc_body.config"));                                                   // | || [A.4] T1_CLS    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (Never Fail) inline unit test verifying pure JSON comment and Shell leak traps.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when illegal JSON comments and Shell Block 4 audit function leaks are caught.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if either negative probe fails to record its scanner fault.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]` (JSON comment) and
+     * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` (Shell Block 4 leak).
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_body_scan_sec2_never_fail_rejects_json_comments_and_shell_leaks() {                                      // | || [A.4] SEC2_FAIL ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T2_R      ||
@@ -2185,6 +3420,22 @@ mod tests {                                                                     
         let ps = extract_body_profile_with_rules(bad_sh, MetadataFileKind::Shell, &rules);                           // | || [A.4] T2_PS     ||
         assert!(!ps.leakage_violations.is_empty());                                                                  // | || [A.4] T2_SERR   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (Invariants) inline unit test checking Shell fn counting and Generic fallback.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when Shell fn counts stay accurate and minimal Generic banners evaluate to `Await`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if Shell fn tracking or Generic `Await` routing drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies clean Shell extraction (`0` `[E-BODY-0304]` leaks) and Generic
+     * `[Tryte5 245/0xF5 Await]` standby posture.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_body_scan_sec3_invariants_generic_and_shell_fn_count() {                                                 // | || [A.4] SEC3_INV  ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T3_R      ||
@@ -2196,6 +3447,21 @@ mod tests {                                                                     
         let pg = extract_body_profile_with_rules(gtx, MetadataFileKind::Generic, &rules);                            // | || [A.4] T3_PG     ||
         assert_eq!(eval_body_scan_status(&pg), BodyScanStatus::Await);                                               // | || [A.4] T3_AW     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (Emergence) inline unit test verifying 16B ProofSheet, FlightCard, and commit.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when self-audit passes, ProofSheet is valid/sound, and baton `0x02` commits cleanly.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if ProofSheet synthesis or Commit Law drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Certifies zero `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` failures on leaf baton `0x02`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_body_scan_sec4_emergence_proof_sheet_and_commit() {                                                      // | || [A.4] SEC4_EMER ||
         let ps = body_scan_proof_sheet(None);                                                                        // | || [A.4] T4_PS     ||
@@ -2219,6 +3485,21 @@ mod tests {                                                                     
 /**
  * Evaluates Rung-6C (`0x02`) `body::scan` calipers and self-audit once (`1x`), returning a
  * fixed 16-byte [`BodyScanProofSheet`] packing `BODY_SCAN_BATON_BIT` (`0x02`).
+ *
+ * # Arguments
+ * - `prof`: Optional [`BodyContractProfile`] fed into Section 3 [`body_scan_triad_gate`].
+ *
+ * # Returns
+ * A 16-byte `#[repr(C)]` [`BodyScanProofSheet`] with monotone meet `t4_verdict`, validity,
+ * soundness, escalation subcode, and `earned_baton` (`0x02 << 16` when valid and `t4 >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; deterministic single-pass (`1x`) synthesizer consumed by Block 5 FlightCard.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 0`: clean (`[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`).
+ * - `escalation_code == 302`: rollback (`[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`).
+ * - `escalation_code == 306`: halt (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn body_scan_proof_sheet(prof: Option<&BodyContractProfile>) -> BodyScanProofSheet {                             // | || [A.5] FN_PS     ||
@@ -2280,11 +3561,22 @@ pub fn body_scan_proof_sheet(prof: Option<&BodyContractProfile>) -> BodyScanProo
 /**
  * Synthesizes a 12-byte [`BodyScanFlightCard`] from [`body_scan_proof_sheet`] once (`1x`).
  *
+ * # Arguments
+ * - `prof`: Optional [`BodyContractProfile`] whose room, fault, and leak tallies are packed.
+ *
+ * # Returns
+ * A 12-byte `#[repr(C)]` [`BodyScanFlightCard`] pairing structural counts with T4 rails.
+ *
+ * # Panics & Invariants
+ * Never panics; saturates `leak_count` at `255` (`u8::MAX`) and evaluates proof sheet once.
+ *
  * # Diagnostic & DAR Codes
- * - Clean Block 3 extraction -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Clean minimal Block 3 banner -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Missing banner, hull drift, contradiction, or leak -> `micro_si = -1` (`E-BODY-0302`)
- * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2` (`E-BODY-0306`)
+ * - Clean Block 3 extraction -> `macro_cpi = +1`, `micro_si = +1` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Clean minimal Block 3 banner -> `micro_si = 0` (`[Tryte5 245/0xF5 Await]`).
+ * - Missing banner, hull drift, or leak -> `micro_si = -1`
+ *   (`[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]` / `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`).
+ * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn body_scan_flight_card(prof: Option<&BodyContractProfile>) -> BodyScanFlightCard {                             // | || [C.1] FN_FC     ||
@@ -2309,11 +3601,35 @@ pub fn body_scan_flight_card(prof: Option<&BodyContractProfile>) -> BodyScanFlig
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `body::scan` passes its static calipers and four-grain self-audit.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if [`body_scan_self_audit`] returns `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-I/O readiness predicate consumed by `body::body_active_mask`.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` when `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` trips during self-audit.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_body_scan_ready() -> bool { body_scan_self_audit().is_ok() }                                             // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6C `body::scan` leaf readiness telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_body_scan_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; returns a static ASCII status string.
+ *
+ * # Diagnostic & DAR Codes
+ * `"UNAVAILABLE"` signals `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` on leaf `0x02`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn body_scan_status() -> &'static str {                                                                          // | || [C.1] FN_STS    ||
@@ -2333,6 +3649,20 @@ pub fn body_scan_status() -> &'static str {                                     
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`BodyScanFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a [`BodyScanFlightCard`] synthesized by [`body_scan_flight_card`].
+ *
+ * # Returns
+ * Static rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` -> `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` -> `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]` / `[E-BODY-0304]`.
+ * - `"CLEAR:AWAIT"` / `"CLEAR:PROCEED"` -> `[Tryte5 245/0xF5]` / `[Tryte5 246/0xF6]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_body_scan_rail(card: &BodyScanFlightCard) -> &'static str {                                     // | || [C.2] FN_PRL    ||
@@ -2343,6 +3673,21 @@ pub const fn project_body_scan_rail(card: &BodyScanFlightCard) -> &'static str {
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`BodyScanFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a [`BodyScanFlightCard`] to classify.
+ *
+ * # Returns
+ * `"E-BODY-0306"`, `"E-BODY-0304"`, `"E-BODY-0302"`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` prioritizing halt before leak before fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"E-BODY-0306"` -> `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+ * - `"E-BODY-0304"` -> `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
+ * - `"E-BODY-0302"` -> `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `"CLEAR"` -> `[Tryte5 246/0xF6 Proceed]` / `[Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_body_scan_diag_tag(card: &BodyScanFlightCard) -> &'static str {                                 // | || [C.2] FN_TAG    ||
@@ -2353,6 +3698,18 @@ pub const fn project_body_scan_diag_tag(card: &BodyScanFlightCard) -> &'static s
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`BodyScanFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a [`BodyScanFlightCard`] to map.
+ *
+ * # Returns
+ * `243` (`0xF3 Halt`), `244` (`0xF4 Rollback`), `245` (`0xF5 Await`), or `246` (`0xF6 Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` mapping strictly onto `Tryte5Trunk` control bytes.
+ *
+ * # Diagnostic & DAR Codes
+ * Aligns 1:1 with [`project_body_scan_rail`] across `[Tryte5 243/0xF3..246/0xF6]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_body_scan_tryte5(card: &BodyScanFlightCard) -> u8 {                                             // | || [C.2] FN_PT5    ||
@@ -2370,10 +3727,22 @@ pub const fn project_body_scan_tryte5(card: &BodyScanFlightCard) -> u8 {        
 // || | - - [ Group C.3.1.a: `BODY_SCAN_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6C leaf 2 (`body::scan`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Constant scalar `1` verified at compile time by `body::verify` and `body/mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * Unsealing (`!= 1`) blocks `can_commit_body_scan` under `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const BODY_SCAN_SEALED: u32 = 1;                                                                               // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `BODY_SCAN_MODULE_ID` for `@closing_contract` `module_id=true`.
+ *
+ * # Value & Invariants
+ * Identical to `BODY_SCAN_MODULE_ID` and Block 1 `@id` (non-empty 7-bit ASCII).
+ *
+ * # Diagnostic & DAR Codes
+ * Verified by Block 5 `C.3` identity audits; missing ID triggers `[E-CLOS-0503]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const BODY_SCAN_CLOSING_ID: &str = BODY_SCAN_MODULE_ID;                                                        // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -2386,6 +3755,20 @@ pub const BODY_SCAN_CLOSING_ID: &str = BODY_SCAN_MODULE_ID;                     
 // || | - - [ Group C.4.1.a: `can_commit_body_scan` & `commit_body_scan_baton` ] - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x02`.
+ *
+ * # Arguments
+ * - `card`: Reference to a [`BodyScanFlightCard`] under commit evaluation.
+ *
+ * # Returns
+ * `true` strictly when sealed, `fault_count == 0`, `leak_count == 0`, `macro_cpi > 0`,
+ * `micro_si >= 0`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` enforcing fail-closed Commit Law.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` predicate routes [`commit_body_scan_baton`] into `[E-BODY-0302]` /
+ * `[E-BODY-0304]` / `[E-BODY-0306]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_body_scan(card: &BodyScanFlightCard) -> bool {                                               // | || [C.4] FN_CAN    ||
@@ -2400,8 +3783,23 @@ pub const fn can_commit_body_scan(card: &BodyScanFlightCard) -> bool {          
 /**
  * Atomically verifies [`can_commit_body_scan`] before releasing leaf baton `0x02`.
  *
+ * # Arguments
+ * - `card`: Reference to a [`BodyScanFlightCard`] seeking baton release.
+ *
+ * # Returns
+ * `Ok(BODY_SCAN_BATON_BIT)` (`0x02`) when [`can_commit_body_scan`] holds.
+ *
  * # Errors
- * Returns `"E-BODY-0306"`, `"E-BODY-0304"`, or `"E-BODY-0302"` whenever Commit Law refuses.
+ * Returns `Err("E-BODY-0306")`, `Err("E-BODY-0304")`, or `Err("E-BODY-0302")` whenever
+ * Commit Law refuses baton release.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`: halted card or unsealed module.
+ * - `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`: leakage violation observed.
+ * - `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`: geometry or fault count non-zero.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_body_scan_baton(card: &BodyScanFlightCard) -> Result<u32, &'static str> {                        // | || [C.4] FN_CMT    ||
     if !can_commit_body_scan(card) { return Err(project_body_scan_diag_tag(card)); }                                 // | || [C.4] CMT_CHK   ||

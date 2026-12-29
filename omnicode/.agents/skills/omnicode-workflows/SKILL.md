@@ -38,7 +38,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-11-26
-@doc-updated:       2026-12-27
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -68,7 +68,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 <!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
 <!--
 @purpose-layman:       Explains why building OmniCode block-by-block from templates prevents drift.
-@purpose-intermediate: Maps 108/108 schemas, 7-Phase wave flow, Include House & 8-Floor CMake.
+@purpose-intermediate: Maps 131/131 schemas, 7-Phase wave flow, Include House & 8-Floor CMake.
 @purpose-expert:       Pins Option A Rust/C/Go rules, cipher.rs stewardship & ALGO-02 V2 sealing.
 -->
 <!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
@@ -133,9 +133,9 @@ climbing higher.
 
 ### Verified Track 0..7 Bounds
 
-- [x] `103/103` Track 0 Wave-D bedrock headers (`0` stubs, `bedrock.h` `0xFFFF`, `117` CTests).
-- [x] `121/121` `v0.2.0-dev` living schemas across `14` families (`20` `fmt` profiles / `89` tpl).
-- [x] `8-Floor CMake House` + V2-sealed `Makefile` pair & `.devcontainer/` verified via `omni`.
+* [x] `103/103` Track 0 Wave-D bedrock headers (`0` stubs, `bedrock.h` `0xFFFF`, `117` CTests).
+* [x] `131/131` `v0.2.0-dev` living schemas across `16` families (`24` `fmt` profiles / `108` tpl).
+* [x] `8-Floor CMake House` + V2-sealed `Makefile` pair & `.devcontainer/` verified via `omni`.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
@@ -158,12 +158,13 @@ T.3 4-Tier Testing, Open-Border AsciiDoc & ALGO-02 Sealing | T.4 Handoff & Body 
 
 ## 1. Template-Backed Block-by-Block Copy & Append Standard
 
-Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`14` families
-(`121/121` `v0.2.0-dev` living schemas)**: `toml` (`13`), `cmake` (`9`), `frame` (`5`), `slate`
+Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`16` families
+(`131/131` `v0.2.0-dev` living schemas)**: `toml` (`13`), `cmake` (`9`), `frame` (`5`), `slate`
 (`9`), `tablet` (`5`), `makefile` (`9`), `c` (`24`), `rust` (`17` incl. `RustBin`), `go` (`13`),
-`adoc` (`2`), `md` (`2`), `shell` (`9`), `json` (`2`), and `jsonc` (`2`), wired into minimal-root
-`omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Rungs `0..6` `0x007F`, `20` `fmt/`
-profiles / `89` embedded templates, `644` Mode A / `638` Mode B Rust tests):
+`adoc` (`2`), `md` (`2`), `shell` (`9`), `json` (`2`), `jsonc` (`2`), `omni` (`5`), and `tape`
+(`5`), wired into minimal-root `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Rungs
+`0..8` + Wings `7A..7C` `0x07FF`, `23` auditors, `24` `fmt/` profiles / `108` embedded templates
+with in-process cache, `1,113` Mode A / `1,107` Mode B Rust tests):
 
 1. **Copy One Block at a Time:** `metadata -> opening -> body -> audit -> closing` directly from
    `validator/templates/` at most **one block (`Block 1..5`) per file per turn**, slimming
@@ -172,7 +173,7 @@ profiles / `89` embedded templates, `644` Mode A / `638` Mode B Rust tests):
    `include/bedrock/scan/scan.h`) as re-entrant split-guard orchestrators, leaving only root
    foundations and top dispatchers at `include/bedrock/` root.
 3. **3-Tier Living Schemas, Dotted Subclasses & Directory Bundles:** Support `[MIN/REQ]` / `[STD]`
-   / `[OPT/EXT]` (`audience=tri`), dotted `<root>.<subclass>` across all `20` profiles, and native
+   / `[OPT/EXT]` (`audience=tri`), dotted `<root>.<subclass>` across all `24` profiles, and native
    directory-bundle CLI paths (`omnicheck toml -v .cargo`) without shell-glob paper-overs.
 4. **Minimal-Root Option A Rust, Hidden-Chamber `cipher.rs` & Executable Coding Templates:** Build
    every tracked Track `0..7` `.rs` file up to Option A `143+1` `+1:STANDARD` with ALGO-02 V2
@@ -300,9 +301,9 @@ For targeted `Ring 0..2` checks ([cpi-si-testing-and-dar][sk-dar]), invoke
 
 ### 4.3 Falsification Criteria
 
-- [x] `make makefile-audit`, `makefile-ready`, `cmake-audit`, and `track-fast` exit `0`.
-- [x] `103/103` Wave-D headers + `117/117` GCC/Clang/Release CTests & Rust suites pass green.
-- [x] `domain_compass` YAML, `cpi-si audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
+* [x] `make makefile-audit`, `makefile-ready`, `cmake-audit`, and `track-fast` exit `0`.
+* [x] `103/103` Wave-D headers + `117/117` GCC/Clang/Release CTests & Rust suites pass green.
+* [x] `domain_compass` YAML, `cpi-si audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
 
@@ -361,7 +362,7 @@ C.1 Play, Project & Anchors | C.2 Active T4 Closing Switch | C.3 Refs | C.4 3rd 
 
 ### 5.3 Active Quad-State T4 Closing Switch
 
-* **`+1:PROCEED`:** `108/108` schemas, Option A `143+1`, CTest, Rust `no_std` & V2 seals green
+* **`+1:PROCEED`:** `131/131` schemas, Option A `143+1`, CTest, Rust `no_std` & V2 seals green
   (`OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE`).
 * **`0:AWAIT`:** Working outside `omnicode/` or holding `0.5`-beat look-back pause cleanly.
 * **`-1:ROLLBACK`:** Alignment drift, CTest fail, or generational shear repaired single-block.

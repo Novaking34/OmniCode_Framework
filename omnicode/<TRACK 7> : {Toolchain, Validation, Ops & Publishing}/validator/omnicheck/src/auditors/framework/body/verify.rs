@@ -104,7 +104,7 @@
  * - `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]` (`[B3:B.0]`): Body frame/open-border drift.
  * - `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` (`[B3:B.4]`): `@body_contract` drift / DAG.
  * - `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` (`[B3:B.1]`): Block 2/4/5 or test leakage.
- * - `[E-BODY-0305 | Tryte5 249/0xF9 TrapBounds]` (`[B3:B.1]`): Incomplete framed Block 3 hull.
+ * - `[E-BODY-0305 | Tryte5 244/0xF4 Rollback]` (`[B3:B.1]`): Class conflict / incomplete hull.
  * - `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` (`[B3:B.0]`): Self-audit or commit law tripwire.
  *
  * # For Everyday Builders & Non-Programmers
@@ -142,15 +142,35 @@ use super::types::{                                                             
 // || | - - [ Group O.3.1.a: `BODY_VERIFY_MODULE_ID`, `BODY_VERIFY_REV` & `BODY_VERIFY_BATON_BIT` ] - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Non-empty static string pinned by Block 4 static proof and Block 5 `can_commit_body_verify`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier halts verifier baton commit with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_ID    ||
 pub const BODY_VERIFY_MODULE_ID: &str =                                                                              // | || [O.3] ID_0      ||
     "omnicode.track7.validator.omnicheck.auditors.framework.body.verify";                                          // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `body::verify` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` matching Block 1 `@interface_rev Rev 5`; verified statically in Block 4.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift triggers `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const BODY_VERIFY_REV: u32 = 5;                                                                                // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `body::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Bit `2` (`0x04`) of `BODY_FULL_MASK` (`0x07`); released strictly by
+ * [`commit_body_verify_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Missing bit fails `BODY_FULL_MASK` inside `body::mod` with
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const BODY_VERIFY_BATON_BIT: u32 = 0x04;                                                                       // ==| || [PIN] BIT=0x04  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -163,77 +183,152 @@ pub const BODY_VERIFY_BATON_BIT: u32 = 0x04;                                    
 /**
  * Quad-state T4 outcome for `body::verify` Block 3 policy grading (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: `BodyTier::Standard` verified with zero hard errors.
- * - `Await (0)`: clean `BodyTier::Minimal` or `BodyTier::AlignedOutdated` resting cleanly.
- * - `Rollback (-1)`: `BodyTier::Misaligned` emitting localized `DIAG_BODY_0301..0305` tickets.
- * - `Halt (-2)`: lower-leaf interlock or verifier self-audit failure (`E-BODY-0306`).
+ * # Variants
+ * - `Proceed = 1`: `BodyTier::Standard` verified with zero hard errors.
+ * - `Await = 0`: clean `BodyTier::Minimal` or `BodyTier::AlignedOutdated` resting cleanly.
+ * - `Rollback = -1`: `BodyTier::Misaligned` emitting localized `DIAG_BODY_0301..0305` tickets.
+ * - `Halt = -2`: lower-leaf interlock or verifier self-audit failure.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant carried directly inside `BodyVerifyFlightCard`.
+ *
+ * # Invariants
+ * Discriminants map strictly to Track 0 quad-state signs (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback (-1)`: `[E-BODY-0301..0305]` localized `[B3:B.n]` tickets.
+ * - `Halt (-2)`: `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum BodyVerifyStatus {                                                                                          // | || [O.4] ST_DEF    ||
-    /** Block 3 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`). */                                // | || [O.4] ST_D1     ||
+    /**
+     * Block 3 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Clean `0:MINIMAL` or `-1:OUTDATED` Block 3 resting with zero errors (`0:AWAIT`). */                          // | || [O.4] ST_D2     ||
+    /**
+     * Clean `0:MINIMAL` or `-1:OUTDATED` Block 3 resting with zero errors (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Hard Block 3 errors emitted via localized `DIAG_BODY_0301..0305` DAR tickets. */                             // | || [O.4] ST_D3     ||
+    /**
+     * Hard Block 3 errors emitted via localized `[E-BODY-0301..0305]` DAR tickets.
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-leaf interlock or verifier self-audit failure (`NULL:HALT`). */                                        // | || [O.4] ST_D4     ||
+    /**
+     * Lower-leaf interlock or verifier self-audit failure (`[E-BODY-0306 | Tryte5 243/0xF3]`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `body::verify` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `error_count (4B) + gap_count (4B) + macro_cpi (1B) + micro_si (1B) + leak_free (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * `error_count`, `gap_count`, `macro_cpi`, `micro_si`, `leak_free`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u32 (4B) + i8 (1B) + i8 (1B) + u8 (1B) + u8 (1B) = 12B`.
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`body_verify_proof_sheet`]; `reserved` must remain `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected onto `"CLEAR"`, `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`, or
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct BodyVerifyFlightCard {                                                                                    // | || [O.4] FC_DEF    ||
-    /** `1` if `BodyTier::Misaligned`, else `0`. */                                                                  // | || [O.4] FC_D1     ||
+    /**
+     * `1` if `BodyTier::Misaligned`, else `0`.
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub error_count: u32,                                                                                            // | || [POD] ERRORS    ||
-    /** Count of itemized upgrade debt gaps (`gaps.len()`). */                                                       // | || [O.4] FC_D2     ||
+    /**
+     * Count of itemized upgrade debt gaps (`gaps.len()`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub gap_count: u32,                                                                                              // | || [POD] GAPS      ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when zero Block 2/4/5 or unit-test leakages occurred, else `0`. */                                       // | || [O.4] FC_D5     ||
+    /**
+     * `1` when zero Block 2/4/5 or unit-test leakages occurred, else `0`.
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub leak_free: u8,                                                                                               // | || [POD] NO_LEAK   ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `body::verify` Proof Sheet POD synthesized in `A.5`.
  *
+ * # Fields
+ * `earned_baton`, `criteria_mask`, `escalation_code`, `sec1_verify..sec4_emerge`, `validity`,
+ * `soundness`, `t4_verdict`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u16 (2B) + u16 (2B) + 7 * i8 (7B) + u8 (1B) = 16B`.
+ *
+ * # Invariants
  * Interlocks downward on `BODY_TYPES_SEALED == 1` and `BODY_SCAN_SEALED == 1`, locking
  * `earned_baton` non-zero (`0x04` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Encodes `escalation_code = 306` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`) on halt or `303`
+ * (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct BodyVerifyProofSheet {                                                                                    // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`BODY_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`). */                             // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`BODY_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `303` rollback, `306` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `303` rollback, `306` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -271,12 +366,26 @@ pub struct BodyVerifyProofSheet {                                               
  * [`DarRepairTicket`] errors (`DIAG_BODY_0301..0305`) on `NULL:ERROR` violations and recording
  * `[BODY]` tier counters cleanly on `report`.
  *
+ * # Arguments
+ * - `path`: Source file path attached to emitted [`CheckReport`] diagnostics.
+ * - `text`: Full UTF-8 source buffer to inspect.
+ * - `kind`: Detected [`MetadataFileKind`] steering 4-grain Block 3 policy.
+ * - `rules`: Active [`RuleSet`] governing framing, contracts, and leak guards.
+ * - `report`: Mutable [`CheckReport`] receiving DAR issues and `[BODY]` tier counters.
+ *
+ * # Returns
+ * Complete [`BodyAssessment`] holding graded [`BodyTier`], extracted [`BodyContractProfile`],
+ * and itemized upgrade debt `gaps`.
+ *
+ * # Panics & Invariants
+ * Delegates directly to [`audit_body_scoped`] with `AuditScope::WholeFile`; never panics.
+ *
  * # Diagnostic & DAR Codes
  * - `[E-BODY-0301 | Tryte5 244/0xF4 Rollback]`: Missing Block 3 Body banner or JSON key.
  * - `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`: Body frame, org-chart, or JSON comment error.
  * - `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`: `@body_contract` drift or upward DAG.
  * - `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`: Block 2/4/5 or unit-test leakage inside Body.
- * - `[E-BODY-0305 | Tryte5 249/0xF9 TrapBounds]`: Incomplete framed Block 3 Body hull.
+ * - `[E-BODY-0305 | Tryte5 244/0xF4 Rollback]`: Class conflict or incomplete framed Body hull.
  */                                                                                                                  // | || [B.1] DOC_AUD   ||
 pub fn audit_body_with_rules(                                                                                        // | || [B.1] FN_AUD    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet, report: &mut CheckReport,                      // | || [B.1] AUD_A1    ||
@@ -287,9 +396,24 @@ pub fn audit_body_with_rules(                                                   
  * Audits Block 3 Body metabolism with explicit whole-file vs block-unit [`AuditScope`],
  * emitting localized `[B3:B.n]` [`DarRepairTicket`]s through [`CheckReport::push_dar_issue`].
  *
+ * # Arguments
+ * - `path`: Source file path attached to emitted [`CheckReport`] diagnostics.
+ * - `text`: Full UTF-8 source buffer to inspect.
+ * - `kind`: Detected [`MetadataFileKind`] steering 4-grain Block 3 policy.
+ * - `rules`: Active [`RuleSet`] governing framing, leakage, and honesty checks.
+ * - `scope`: [`AuditScope`] selecting whole-file vs single-block-unit scanning.
+ * - `report`: Mutable [`CheckReport`] receiving DAR tickets and `[BODY]` tier counts.
+ *
+ * # Returns
+ * Complete [`BodyAssessment`] pairing graded [`BodyTier`], [`BodyContractProfile`], and `gaps`.
+ *
+ * # Panics & Invariants
+ * Single-pass extraction followed by deterministic gap collection and DAR finalization; never
+ * panics.
+ *
  * # Diagnostic & DAR Codes
- * Emits `DIAG_BODY_0301..0305` with deterministic room coordinates (`B0`, `B1`, `B4`) and
- * repair tiers while preserving every legacy diagnostic substring cleanly.
+ * Emits `[E-BODY-0301..0305]` (`Tryte5 244/0xF4 Rollback`, `249/0xF9 TrapBounds`,
+ * `251/0xFB TrapParityCrc`) mapped onto `[B3:B.0]`, `[B3:B.1]`, and `[B3:B.4]`.
  */                                                                                                                  // | || [B.1] DOC_SCP   ||
 pub fn audit_body_scoped(                                                                                            // | || [B.1] FN_SCP    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet,                                                // | || [B.1] SCP_A1    ||
@@ -335,6 +459,27 @@ pub fn audit_body_scoped(                                                       
 // || | DOC: HOW  - Dispatches JSON/Generic early, checks Vault/Open-Border hulls & v0.2.0 subclass/audience debt.      | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: `collect_body_gaps` & `collect_v02_body_gaps` ([MIN/REQ]) ]---------------------------------------- | || [B.2.1] POLICY  ||
 // || | - - [ Group B.2.1.a: Multi-Grain Gap Sweeper & v0.2.0 Schema Debt Classifier ] - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+/**
+ * Collects Block 3 upgrade debt gaps and incomplete-hull hard errors across all 4 grains.
+ *
+ * # Arguments
+ * - `kind`: Detected [`MetadataFileKind`] dispatching Json, Generic, Vault, or Open-Border.
+ * - `rules`: Active [`RuleSet`] thresholds (`vault_cols`, org-chart, dual-audience, contracts).
+ * - `profile`: Extracted [`BodyContractProfile`] under policy evaluation.
+ * - `hard_errors`: Mutable buffer receiving incomplete framed Body Image errors.
+ * - `gaps`: Mutable buffer receiving itemized upgrade debt strings.
+ *
+ * # Returns
+ * `()` after appending all applicable hard errors and upgrade debt entries in deterministic
+ * order.
+ *
+ * # Panics & Invariants
+ * Delegates framed zero-hard-error files into `collect_v02_body_gaps`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Escalates incomplete framed non-Shell/non-JSONC hulls to
+ * `[E-BODY-0305 | Tryte5 244/0xF4 Rollback]` (`DIAG_BODY_CLASS_CONFLICT`).
+ */                                                                                                                  // | || [B.2] DOC_CBG   ||
 fn collect_body_gaps(                                                                                                // | || [B.2] FN_CBG    ||
     kind: MetadataFileKind, rules: &RuleSet, profile: &BodyContractProfile,                                          // | || [B.2] CBG_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] CBG_A2    ||
@@ -396,6 +541,25 @@ fn collect_body_gaps(                                                           
         collect_v02_body_gaps(kind, rules, profile, gaps);                                                           // | || [B.2] CBG_V21   ||
     }                                                                                                                // | || [B.2] CBG_V2E   ||
 }                                                                                                                    // | || [B.2] FN_CBGE   ||
+/**
+ * Appends `v0.2.0-dev` Block 3 schema-debt gaps for framed files with zero hard errors.
+ *
+ * # Arguments
+ * - `kind`: Detected [`MetadataFileKind`] selecting dotted-subclass and code-only rules.
+ * - `rules`: Active [`RuleSet`] governing `vault_cols`, co-located docs, and subsections.
+ * - `profile`: Extracted [`BodyContractProfile`] for a framed Block 3 hull.
+ * - `gaps`: Mutable buffer receiving transitional-hull, `[PROTO]`, doc, subclass, and
+ *   tri-audience debt entries.
+ *
+ * # Returns
+ * `()` after recording all `v0.2.0` alignment gaps.
+ *
+ * # Panics & Invariants
+ * Never emits hard errors; only classifies `AlignedOutdated` vs `Minimal` vs `Standard` debt.
+ *
+ * # Diagnostic & DAR Codes
+ * Pure debt classifier producing `0` `[E-BODY-0301..0306]` hard diagnostics.
+ */                                                                                                                  // | || [B.2] DOC_V02   ||
 fn collect_v02_body_gaps(                                                                                            // | || [B.2] FN_V02    ||
     kind: MetadataFileKind, rules: &RuleSet, profile: &BodyContractProfile, gaps: &mut Vec<String>,                  // | || [B.2] V02_A1    ||
 ) {                                                                                                                  // | || [B.2] V02_SIG   ||
@@ -501,6 +665,24 @@ fn collect_v02_body_gaps(                                                       
 // || | DOC: HOW  - Calls `DarRepairTicket::for_framework_room` + `report.push_dar_issue` & grades `BodyTier`.          | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: `finalize_body_assessment` & `eval_body_verify_status` ([MIN/REQ]) ]------------------------------- | || [B.3.1] FIN     ||
 // || | - - [ Group B.3.1.a: DAR Room Mapping, Finalizer & T4 Verifier Status ] - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+/**
+ * Resolves the expected open-border column ceiling for Block 3 documents and JSONC configs.
+ *
+ * # Arguments
+ * - `kind`: Detected [`MetadataFileKind`] selecting Markdown, JSONC, or AsciiDoc ceiling.
+ * - `rules`: Active [`RuleSet`] providing `md_ceiling_cols` and `adoc_ceiling_cols`.
+ *
+ * # Returns
+ * Column ceiling (`rules.md_ceiling_cols`, `JSON_OPEN_CEILING_COLS`, or
+ * `rules.adoc_ceiling_cols`).
+ *
+ * # Panics & Invariants
+ * Pure read-only lookup; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Distinguishes valid `100`-col open-border docs from transitional hulls without tripping
+ * `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.3] DOC_BOC   ||
 fn body_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {                                             // | || [B.3] FN_BOC    ||
     match kind {                                                                                                     // | || [B.3] BOC_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.3] BOC_MD    ||
@@ -508,6 +690,25 @@ fn body_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {        
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.3] BOC_DF    ||
     }                                                                                                                // | || [B.3] BOC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_BOCE   ||
+/**
+ * Maps a Block 3 [`OmniDiagCode`] onto its canonical `(room, z_layer, DarRepairTier)` tuple.
+ *
+ * # Arguments
+ * - `code`: Block 3 [`OmniDiagCode`] (`DIAG_BODY_0301..0305`) being localized.
+ *
+ * # Returns
+ * Tuple `(&'static str, i8, DarRepairTier)` giving the Block 3 room (`"B.0"`, `"B.1"`, or
+ * `"B.4"`), Z-relief plane (`+1`, `0`, or `-1`), and repair tier.
+ *
+ * # Panics & Invariants
+ * Pure total mapping over Block 3 diagnostic presets; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]` -> `("B.0", +1, Tier1Mechanical)`.
+ * - `[E-BODY-0301 | Tryte5 244/0xF4 Rollback]` -> `("B.0", +1, Tier2Semantic)`.
+ * - `[E-BODY-0304]` / `[E-BODY-0305]` (`244/0xF4 Rollback`) -> `("B.1", 0, Tier2Semantic)`.
+ * - `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` -> `("B.4", -1, Tier2Semantic)`.
+ */                                                                                                                  // | || [B.3] DOC_DRB   ||
 fn dar_room_and_tier_for_body(code: OmniDiagCode) -> (&'static str, i8, DarRepairTier) {                             // | || [B.3] FN_DRB    ||
     if code == DIAG_BODY_GEOMETRY_DRIFT { return ("B.0", 1, DarRepairTier::Tier1Mechanical); }                       // | || [B.3] DRB_GE    ||
     if code == DIAG_BODY_BANNER_MISSING { return ("B.0", 1, DarRepairTier::Tier2Semantic); }                         // | || [B.3] DRB_BN    ||
@@ -515,6 +716,29 @@ fn dar_room_and_tier_for_body(code: OmniDiagCode) -> (&'static str, i8, DarRepai
     if code == DIAG_BODY_CLASS_CONFLICT { return ("B.1", 0, DarRepairTier::Tier2Semantic); }                         // | || [B.3] DRB_IH    ||
     ("B.4", -1, DarRepairTier::Tier2Semantic)                                                                      // ==| || [B.3] DRB_DF    ||
 }                                                                                                                    // | || [B.3] FN_DRBE   ||
+/**
+ * Emits localized `[B3:B.n]` [`DarRepairTicket`]s, computes final [`BodyTier`], and records
+ * the tier counter on `report`.
+ *
+ * # Arguments
+ * - `path`: Source file path attached to each emitted diagnostic.
+ * - `kind`: Detected [`MetadataFileKind`] used to verify open-border ceiling match.
+ * - `rules`: Active [`RuleSet`] controlling minimal skeleton allowance and vault width.
+ * - `profile`: Extracted [`BodyContractProfile`] moved into the returned [`BodyAssessment`].
+ * - `hard_errors`: Collected `(line, code, message, action)` tuples emitted on misalignment.
+ * - `gaps`: Itemized upgrade debt entries distinguishing `Standard`, `Minimal`, and `Outdated`.
+ * - `report`: Mutable [`CheckReport`] updated with DAR tickets and `record_body_tier`.
+ *
+ * # Returns
+ * Final [`BodyAssessment`] carrying the assigned [`BodyTier`], `profile`, and `gaps`.
+ *
+ * # Panics & Invariants
+ * Always invokes `report.record_body_tier(tier)` exactly once per audited file; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `[E-BODY-0301..0305]` via [`CheckReport::push_dar_issue`] whenever `hard_errors` is
+ * non-empty, forcing `BodyTier::Misaligned`.
+ */                                                                                                                  // | || [B.3] DOC_FIN   ||
 fn finalize_body_assessment(                                                                                         // | || [B.3] FN_FIN    ||
     path: &Path, kind: MetadataFileKind, rules: &RuleSet, profile: BodyContractProfile,                              // | || [B.3] FIN_A1    ||
     hard_errors: Vec<(Option<usize>, OmniDiagCode, String, &'static str)>, gaps: Vec<String>,                        // | || [B.3] FIN_A2    ||
@@ -552,10 +776,20 @@ fn finalize_body_assessment(                                                    
 /**
  * Projects a [`BodyAssessment`] into its quad-state [`BodyVerifyStatus`].
  *
+ * # Arguments
+ * - `assessment`: Reference to the graded [`BodyAssessment`] under projection.
+ *
+ * # Returns
+ * `Proceed` for `Standard`, `Await` for `Minimal` or `AlignedOutdated`, and `Rollback` for
+ * `Misaligned`.
+ *
+ * # Panics & Invariants
+ * Pure total matcher over `assessment.tier`; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - `BodyTier::Standard` -> `Proceed (+1)`
- * - `BodyTier::Minimal` / `AlignedOutdated` -> `Await (0)`
- * - `BodyTier::Misaligned` -> `Rollback (-1)` (`DIAG_BODY_0301..0305`)
+ * - `BodyTier::Standard` -> `Proceed (+1)`.
+ * - `BodyTier::Minimal` / `AlignedOutdated` -> `Await (0)`.
+ * - `BodyTier::Misaligned` -> `Rollback (-1)` (`[E-BODY-0301..0305]`).
  */                                                                                                                  // | || [B.3] DOC_EVV   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EVV    ||
 pub fn eval_body_verify_status(assessment: &BodyAssessment) -> BodyVerifyStatus {                                    // | || [B.3] FN_EVV    ||
@@ -606,6 +840,21 @@ const _: () = assert!(body_types_static_proof() && body_scan_static_proof());   
 /**
  * Compile-time `const` proof certifying Rung-6C (`0x04`) `body::verify` ABI sizes and downward
  * interlock on `BODY_TYPES_SEALED` + `BODY_SCAN_SEALED`.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when 12B/16B POD sizes, `Rev 5`, baton `0x04`, downward leaf seals and static proofs,
+ * and non-empty `BODY_VERIFY_MODULE_ID` all hold.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap static caliper paired with Block 4 compile-time asserts; never
+ * panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returning `false` drives [`body_verify_self_audit`] and [`body_verify_proof_sheet`] into
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn body_verify_static_proof() -> bool {                                                                    // | || [A.1] FN_SP     ||
@@ -630,8 +879,22 @@ pub const fn body_verify_static_proof() -> bool {                               
  * Runs a zero-I/O self-audit over `body::verify` confirming both clean `+1:STANDARD` grading
  * and localized `[B3:B.1]` `DIAG_BODY_TEST_LEAK` DAR ticket emission on Shell `main` leaks.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, clean JSON `+1:STANDARD` verification, and Shell leak DAR
+ * ticket emission all pass cleanly.
+ *
  * # Errors
- * Returns `"E-BODY-0306"` if static calipers, clean grading, or DAR ticket emission fails.
+ * Returns `Err("E-BODY-0306")` if static calipers, clean grading, or DAR ticket emission fails.
+ *
+ * # Panics & Invariants
+ * Pure in-memory probe with zero filesystem I/O; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Exercises `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` (`DIAG_BODY_TEST_LEAK`) attachment.
+ * - Escalates self-audit drift to `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn body_verify_self_audit() -> Result<(), &'static str> {                                                        // | || [A.2] FN_SA     ||
     if !body_verify_static_proof() { return Err("E-BODY-0306"); }                                                    // | || [A.2] SA_SP     ||
@@ -674,6 +937,20 @@ pub fn body_verify_self_audit() -> Result<(), &'static str> {                   
 // || | DAR_ROW_4 | NULL:HALT   | Tryte5 243 (0xF3) | E-BODY-0306 | Broken ABI pin or verifier self-audit halts leaf.   | || [A.3] DAR_4     ||
 /**
  * Triad gate pairing [`body_verify_static_proof`] with [`eval_body_verify_status`].
+ *
+ * # Arguments
+ * - `assessment`: Optional [`BodyAssessment`] graded after static calipers clear.
+ *
+ * # Returns
+ * `BodyVerifyStatus::Halt` if static proof fails, `Proceed` on `None` standby, or the tier
+ * projection from [`eval_body_verify_status`].
+ *
+ * # Panics & Invariants
+ * Fails closed to `Halt` when static calipers fail; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Static failure -> `Halt` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
+ * - Misaligned assessment -> `Rollback` (`[E-BODY-0301..0305]`).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn body_verify_triad_gate(assessment: Option<&BodyAssessment>) -> BodyVerifyStatus {                             // | || [A.3] FN_TG     ||
@@ -694,6 +971,22 @@ pub fn body_verify_triad_gate(assessment: Option<&BodyAssessment>) -> BodyVerify
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (`Always Pass`) inline test confirming clean JSONC yields `+1:STANDARD`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `audit_body_with_rules` grades an inside-root open-border JSONC file `Standard`
+     * with `0` errors.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if JSONC Block 3 verification regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms clean JSONC emits zero `[E-BODY-0301..0305]` hard diagnostics.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_body_verify_sec1_always_pass_json_and_jsonc() {                                                          // | || [A.4] SEC1_PASS ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T1_R      ||
@@ -717,6 +1010,21 @@ mod tests {                                                                     
         assert_eq!(a.tier, BodyTier::Standard);                                                                      // | || [A.4] T1_ST     ||
         assert_eq!(rep.error_count(), 0);                                                                            // | || [A.4] T1_ERR    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test verifying bogus Shell class emits localized `[B3:B.4]`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `shell_body.bogus` grades `Misaligned` with a `[B3:B.4]` DAR ticket.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `expect` if `DIAG_BODY_CONTRACT_DRIFT` localization drops.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` localized to Block `3`, room `B.4`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_body_verify_sec2_never_fail_emits_localized_dar_tickets() {                                              // | || [A.4] SEC2_FAIL ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T2_R      ||
@@ -734,6 +1042,21 @@ mod tests {                                                                     
         assert_eq!(tk.coord.block, Some(3));                                                                         // | || [A.4] T2_BK     ||
         assert_eq!(tk.coord.room.as_deref(), Some("B.4"));                                                           // | || [A.4] T2_RM     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test checking missing-banner DAR and Generic `Minimal`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when bannerless Rust emits `DIAG_BODY_BANNER_MISSING` and plain text yields `Minimal`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if missing-banner or Generic grading drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-BODY-0301 | Tryte5 244/0xF4 Rollback]` (`DIAG_BODY_BANNER_MISSING`) emission.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_body_verify_sec3_invariants_generic_and_missing_banner() {                                               // | || [A.4] SEC3_INV  ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T3_R      ||
@@ -748,6 +1071,21 @@ mod tests {                                                                     
             MetadataFileKind::Generic, &rules, &mut r_gen);                                                          // | || [A.4] T3_G1     ||
         assert_eq!(a_gen.tier, BodyTier::Minimal);                                                                   // | || [A.4] T3_GM     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying Proof Sheet synthesis and `0x04` commit.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `body_verify_proof_sheet` packs `0x04`, self-audit passes, and commit succeeds.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if Proof Sheet baton or Commit Law regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms `+1:PROCEED` `0x04` release without `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_body_verify_sec4_emergence_proof_sheet_and_commit() {                                                    // | || [A.4] SEC4_EMER ||
         let ps = body_verify_proof_sheet(None);                                                                      // | || [A.4] T4_PS     ||
@@ -771,6 +1109,22 @@ mod tests {                                                                     
 /**
  * Evaluates Rung-6C (`0x04`) `body::verify` calipers and localized DAR self-audit once (`1x`),
  * returning a fixed 16-byte [`BodyVerifyProofSheet`] packing `BODY_VERIFY_BATON_BIT` (`0x04`).
+ *
+ * # Arguments
+ * - `assessment`: Optional [`BodyAssessment`] evaluated by [`body_verify_triad_gate`] for
+ *   Section 3 (`None` runs in standby `+1`).
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`BodyVerifyProofSheet`] packing `earned_baton`, criteria mask,
+ * section verdicts, validity, soundness, and escalation subcode.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation consumed once by Block 5 Flight Card builders; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Releases `earned_baton` (`0x04` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
+ * - Encodes `escalation_code = 306` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`) on halt or `303`
+ *   (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn body_verify_proof_sheet(assessment: Option<&BodyAssessment>) -> BodyVerifyProofSheet {                        // | || [A.5] FN_PS     ||
@@ -832,11 +1186,21 @@ pub fn body_verify_proof_sheet(assessment: Option<&BodyAssessment>) -> BodyVerif
 /**
  * Synthesizes a 12-byte [`BodyVerifyFlightCard`] from [`body_verify_proof_sheet`] once (`1x`).
  *
+ * # Arguments
+ * - `assessment`: Optional [`BodyAssessment`] summarized into error, gap, and leak flags.
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`BodyVerifyFlightCard`] packing `error_count`, `gap_count`,
+ * `leak_free`, and both CPI-/SI rails.
+ *
+ * # Panics & Invariants
+ * Single-pass evaluation calling [`body_verify_proof_sheet`] once (`1x`); never panics.
+ *
  * # Diagnostic & DAR Codes
- * - `+1:STANDARD` assessment -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Clean `0:MINIMAL` / `-1:OUTDATED` -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - `NULL:ERROR` (`Misaligned`) -> `micro_si = -1` (`E-BODY-0303` / `E-BODY-0304`)
- * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2` (`E-BODY-0306`)
+ * - `+1:STANDARD` assessment -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`).
+ * - Clean `0:MINIMAL` / `-1:OUTDATED` -> `micro_si = 0` (`CLEAR:AWAIT`).
+ * - `Misaligned` -> `micro_si = -1` (`[E-BODY-0303]` / `[E-BODY-0304]`).
+ * - Self-audit or caliper failure -> `-2` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn body_verify_flight_card(assessment: Option<&BodyAssessment>) -> BodyVerifyFlightCard {                        // | || [C.1] FN_FC     ||
@@ -860,11 +1224,35 @@ pub fn body_verify_flight_card(assessment: Option<&BodyAssessment>) -> BodyVerif
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `body::verify` passes its calipers and localized DAR self-audit.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if [`body_verify_self_audit`] returns `Ok(())`, otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Zero-I/O leaf readiness gate consumed by `body::mod`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` trips in self-audit.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_body_verify_ready() -> bool { body_verify_self_audit().is_ok() }                                         // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6C `body::verify` leaf readiness telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_body_verify_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Static label projector over [`is_body_verify_ready`]; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `"UNAVAILABLE"` signals `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` inside `body::verify`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn body_verify_status() -> &'static str {                                                                        // | || [C.1] FN_STS    ||
@@ -884,6 +1272,20 @@ pub fn body_verify_status() -> &'static str {                                   
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`BodyVerifyFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyVerifyFlightCard`] synthesized in Block 5.
+ *
+ * # Returns
+ * Static rail label `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap matcher over `(macro_cpi, micro_si)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` aligns with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` aligns with `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` or
+ *   `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_body_verify_rail(card: &BodyVerifyFlightCard) -> &'static str {                                 // | || [C.2] FN_PRL    ||
@@ -894,6 +1296,20 @@ pub const fn project_body_verify_rail(card: &BodyVerifyFlightCard) -> &'static s
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`BodyVerifyFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyVerifyFlightCard`] under inspection.
+ *
+ * # Returns
+ * `"CLEAR"`, `"E-BODY-0303"`, `"E-BODY-0304"`, or `"E-BODY-0306"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap diagnostic tag projector; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"E-BODY-0306"` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`): halt state.
+ * - `"E-BODY-0304"` (`[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`): `leak_free == 0`.
+ * - `"E-BODY-0303"` (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`): rollback or error.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_body_verify_diag_tag(card: &BodyVerifyFlightCard) -> &'static str {                             // | || [C.2] FN_TAG    ||
@@ -904,6 +1320,18 @@ pub const fn project_body_verify_diag_tag(card: &BodyVerifyFlightCard) -> &'stat
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`BodyVerifyFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyVerifyFlightCard`] under inspection.
+ *
+ * # Returns
+ * `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246` (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` total mapping onto `crate::error::Tryte5Trunk` bytes; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps verifier telemetry onto Track 0 Tryte5 trunks (`243..=246`) for `[E-BODY-0301..0306]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_body_verify_tryte5(card: &BodyVerifyFlightCard) -> u8 {                                         // | || [C.2] FN_PT5    ||
@@ -921,10 +1349,23 @@ pub const fn project_body_verify_tryte5(card: &BodyVerifyFlightCard) -> u8 {    
 // || | - - [ Group C.3.1.a: `BODY_VERIFY_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6C leaf 3 (`body::verify`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Fixed at `1`; verified statically by `body::mod` before releasing capsule baton `0x04`.
+ *
+ * # Diagnostic & DAR Codes
+ * Drift from `1` halts Block 3 hub assembly via `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const BODY_VERIFY_SEALED: u32 = 1;                                                                             // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `BODY_VERIFY_MODULE_ID` for `@closing_contract` `module_id=true`.
+ *
+ * # Value & Invariants
+ * Mirrors `BODY_VERIFY_MODULE_ID`
+ * (`"omnicode.track7.validator.omnicheck.auditors.framework.body.verify"`).
+ *
+ * # Diagnostic & DAR Codes
+ * Empty closing identity refuses commit with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const BODY_VERIFY_CLOSING_ID: &str = BODY_VERIFY_MODULE_ID;                                                    // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -937,6 +1378,20 @@ pub const BODY_VERIFY_CLOSING_ID: &str = BODY_VERIFY_MODULE_ID;                 
 // || | - - [ Group C.4.1.a: `can_commit_body_verify` & `commit_body_verify_baton` ] - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x04`.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyVerifyFlightCard`] under commit review.
+ *
+ * # Returns
+ * `true` when seal, non-empty module ID, `error_count == 0`, `leak_free == 1`,
+ * `macro_cpi > 0`, `micro_si >= Await`, and `reserved == 0` all hold.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap gate enforcing fail-closed Commit Law; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal routes [`commit_body_verify_baton`] onto `[E-BODY-0303]`, `[E-BODY-0304]`, or
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_body_verify(card: &BodyVerifyFlightCard) -> bool {                                           // | || [C.4] FN_CAN    ||
@@ -951,8 +1406,22 @@ pub const fn can_commit_body_verify(card: &BodyVerifyFlightCard) -> bool {      
 /**
  * Atomically verifies [`can_commit_body_verify`] before releasing leaf baton `0x04`.
  *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyVerifyFlightCard`] validated against Commit Law.
+ *
+ * # Returns
+ * `Ok(BODY_VERIFY_BATON_BIT)` (`0x04`) when Commit Law holds cleanly.
+ *
  * # Errors
- * Returns `"E-BODY-0306"`, `"E-BODY-0304"`, or `"E-BODY-0303"` whenever Commit Law refuses.
+ * Returns `Err("E-BODY-0306")`, `Err("E-BODY-0304")`, or `Err("E-BODY-0303")` from
+ * [`project_body_verify_diag_tag`] whenever [`can_commit_body_verify`] returns `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero heap allocation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal emits `[E-BODY-0303 | Tryte5 251/0xFB]`, `[E-BODY-0304 | Tryte5 244/0xF4]`, or
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_body_verify_baton(card: &BodyVerifyFlightCard) -> Result<u32, &'static str> {                    // | || [C.4] FN_CMT    ||
     if !can_commit_body_verify(card) { return Err(project_body_verify_diag_tag(card)); }                             // | || [C.4] CMT_CHK   ||

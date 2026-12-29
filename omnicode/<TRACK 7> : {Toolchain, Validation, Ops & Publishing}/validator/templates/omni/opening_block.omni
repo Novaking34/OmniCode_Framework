@@ -36,6 +36,8 @@
 # || | DOC: HOW  - Expresses order-sensitive prerequisite pairs directly in Tier-1 causal guard notation.               | || [O.3] DOC_HOW   ||
 # || | ---[ O.3.1: Forward & Reverse Causal Intake Locks ]------------------------------------------------------------- | || [O.3.1] GUARDS  ||
 # || | - - [ Group O.3.1.a: Prerequisite Gates & Option A Geometry Bounds ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+# DOC: Forward & reverse causal intake locks enforcing prerequisite ordering before Block 3.                          # | || [O.3] DOC_GD1   ||
+#   DAR: [E-OMNI-0101 | Rollback] on missing border/flow; [E-OMNI-0102] on W^X shebang breach.                        # | || [O.3] DOC_GD2   ||
 { [ body : entry ] <--! [ prior : rung_sealed ] }                                                                     # | || [O.3] REV_GUARD ||
 { [ intake : equilibrium ] !--> [ body : transition_mesh ] }                                                          # | || [O.3] FWD_GUARD ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||

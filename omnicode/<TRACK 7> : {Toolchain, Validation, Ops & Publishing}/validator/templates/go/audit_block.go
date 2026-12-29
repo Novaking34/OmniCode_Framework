@@ -19,7 +19,10 @@
 // || | ---[ A.1.1: Immutable Caliper Verification Predicate ([MIN/REQ]) ]--------------------------------------------- | || [A.1.1] CAL_FN  ||
 // || | - - [ Group A.1.1.a: Revision, Width Ladder, Envelope & T4 Calipers ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 // VerifyTemplateCalipers returns true iff all immutable Block 2 bounds remain consistent.                           // | || [A.1] DOC_CAL   ||
-// Drift halts Block 4 preflight fail-closed under TemplateErrTripwire [E-T7-0002].                                  // | || [A.1] DOC_CAL2  ||
+//   Parameters: none (inspects compile-time Block 2 O.3 constants).                                                 // | || [A.1] DOC_CAL2  ||
+//   Returns: true when Rev 5, bit/trit ladder, MIN..MAX envelope & T4 pins all hold.                                // | || [A.1] DOC_CAL3  ||
+//   Invariants: Pure non-mutating predicate executed first by PreflightTemplate.                                    // | || [A.1] DOC_CAL4  ||
+//   DAR: [E-LANG-0304 | Tryte5 243/0xF3 Halt] trips fail-closed on any caliper drift.                               // | || [A.1] DOC_CAL5  ||
 func VerifyTemplateCalipers() bool {                                                                                 // | || [A.1] FN_CAL    ||
     return TemplateInterfaceRev == 5 &&                                                                              // | || [A.1] REV_PIN   ||
         (TemplateWordMinBits/2) == TemplateTritMinLanes &&                                                           // | || [A.1] LAD_MIN   ||
@@ -40,7 +43,10 @@ func VerifyTemplateCalipers() bool {                                            
 // || | ---[ A.2.1: Corridor Bounds Probe & Preflight Self-Audit ([MIN/REQ]) ]----------------------------------------- | || [A.2.1] PROBES  ||
 // || | - - [ Group A.2.1.a: Nominal Pass & Adversarial Fault Inversion ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
 // BoundsProbe verifies caller capacity lies inside [TemplateFallbackMinCap ..= TemplateMaxCap].                     // | || [A.2] DOC_BP    ||
-// Returns StatusProceed (+1) when bounded or StatusRollback (-1) on breach [E-T7-0001].                             // | || [A.2] DOC_BP2   ||
+//   Parameters: capVal - requested capacity scalar to validate against O.3 bounds.                                  // | || [A.2] DOC_BP2   ||
+//   Returns: StatusProceed (+1) when bounded, or StatusRollback (-1) on floor/ceiling breach.                       // | || [A.2] DOC_BP3   ||
+//   Invariants: Pure O(1) range predicate; zero allocation or I/O.                                                  // | || [A.2] DOC_BP4   ||
+//   DAR: [E-LANG-0302 | Tryte5 244/0xF4 Rollback] on corridor violation.                                            // | || [A.2] DOC_BP5   ||
 func BoundsProbe(capVal uint32) TemplateStatus {                                                                     // | || [A.2] BOUNDS    ||
     if capVal < TemplateFallbackMinCap || capVal > TemplateMaxCap {                                                  // | || [A.2] CORR_CHK  ||
         return StatusRollback                                                                                        // | || [A.2] CORR_ERR  ||
@@ -48,7 +54,10 @@ func BoundsProbe(capVal uint32) TemplateStatus {                                
     return StatusProceed                                                                                             // | || [A.2] CORR_OK   ||
 }                                                                                                                    // | || [A.2] BOUNDS_E  ||
 // PreflightTemplate executes non-destructive nominal and fault-inversion checks in memory.                          // | || [A.2] DOC_SA    ||
-// Returns nil on pass or a diagnostic error mapping to TemplateErrTripwire [E-T7-0002].                             // | || [A.2] DOC_SA2   ||
+//   Parameters: none (probes in-memory nominal and adversarial vectors).                                            // | || [A.2] DOC_SA2   ||
+//   Returns: nil on full pass, or descriptive error mapping to TemplateErrTripwire.                                 // | || [A.2] DOC_SA3   ||
+//   Invariants: Read-only, race-safe preflight check with zero disk/network I/O.                                    // | || [A.2] DOC_SA4   ||
+//   DAR: [E-LANG-0304 | Tryte5 243/0xF3 Halt] on caliper or fault-inversion drift.                                  // | || [A.2] DOC_SA5   ||
 func PreflightTemplate() error {                                                                                     // | || [A.2] SELF      ||
     if !VerifyTemplateCalipers() {                                                                                   // | || [A.2] CAL_CHK   ||
         return errors.New("template preflight failed: static caliper bounds drifted")                                // | || [A.2] CAL_ERR   ||
@@ -71,7 +80,10 @@ func PreflightTemplate() error {                                                
 // || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 // TemplateTriadGate runs the live Signal Triad returning Proceed, Await, Rollback, or Halt.                         // | || [A.3] DOC_TG    ||
-// Fails closed to StatusHalt [E-T7-0002] on preflight failure or StatusRollback [E-T7-0001].                        // | || [A.3] DOC_TG2   ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg (nil resolves via fallback).                           // | || [A.3] DOC_TG2   ||
+//   Returns: StatusProceed (+1), StatusAwait (0), StatusRollback (-1), or StatusHalt (-2).                          // | || [A.3] DOC_TG3   ||
+//   Invariants: Calls PreflightTemplate first and fails closed on any broken invariant.                             // | || [A.3] DOC_TG4   ||
+//   DAR: [E-LANG-0304 | Halt] on preflight fail; [E-LANG-0302 | Rollback] on bad cfg.                               // | || [A.3] DOC_TG5   ||
 func TemplateTriadGate(cfg *TemplateCfg) TemplateStatus {                                                            // | || [A.3] TRIAD_FN  ||
     if PreflightTemplate() != nil {                                                                                  // | || [A.3] GATE_WIRE ||
         return StatusHalt                                                                                            // | || [A.3] HALT_RET  ||
@@ -108,8 +120,10 @@ func TemplateTriadGate(cfg *TemplateCfg) TemplateStatus {                       
 // || | ---[ A.5.1: Executable 16B Proof Sheet & Earned Baton Synthesizer ([STD]) ]------------------------------------ | || [A.5.1] PROOF   ||
 // || | - - [ Group A.5.1.a: 1x Criterion Synthesis & Earned Baton Release ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
 // BuildTemplateProofSheet synthesizes a 16-byte TemplateProofSheet once (1x) across Sec 1..Sec 4.                   // | || [A.5] DOC_PS1   ||
-// Releases a non-zero EarnedBaton strictly when Validity > 0 and T4Verdict >= StatusAwait (0),                      // | || [A.5] DOC_PS2   ||
-// routing faults deterministically to TemplateErrFault [E-T7-0001] or TemplateErrTripwire [0002].                   // | || [A.5] DOC_PS3   ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg passed to TemplateTriadGate.                           // | || [A.5] DOC_PS2   ||
+//   Returns: 16B TemplateProofSheet with non-zero EarnedBaton iff Validity > 0 && T4 >= 0.                          // | || [A.5] DOC_PS3   ||
+//   Invariants: Single-pass O(1) Proof Sheet consumed once by Block 5 C.1/C.4.                                      // | || [A.5] DOC_PS4   ||
+//   DAR: Routes faults to [E-LANG-0302 | Rollback] or [E-LANG-0304 | Halt] cleanly.                                 // | || [A.5] DOC_PS5   ||
 func BuildTemplateProofSheet(cfg *TemplateCfg) TemplateProofSheet {                                                  // | || [A.5] FN_PS     ||
     s1 := int8(StatusRollback)                                                                                       // | || [A.5] PS_S1A    ||
     if VerifyTemplateCalipers() {                                                                                    // | || [A.5] PS_S1B    ||

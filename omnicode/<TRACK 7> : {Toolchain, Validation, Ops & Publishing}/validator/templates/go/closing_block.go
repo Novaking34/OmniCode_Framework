@@ -16,7 +16,10 @@
 // || | ---[ C.1.1: Live Flight Card & Audit-Gated Execution Port ([MIN/REQ]) ]---------------------------------------- | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich Execution & Non-Panicking Readiness Handshake ] - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 // BuildTemplateFlightCard populates a TemplateFlightCard once (1x) from Block 4 A.5 Proof Sheet.                    // | || [C.1] DOC_FC    ||
-// Sets BatonMask = 0x01 strictly when ps.EarnedBaton != 0 without re-running PreflightTemplate.                     // | || [C.1] DOC_FC2   ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg.                                                       // | || [C.1] DOC_FC2   ||
+//   Returns: TemplateFlightCard with BatonMask=0x01 strictly when ps.EarnedBaton != 0.                              // | || [C.1] DOC_FC3   ||
+//   Invariants: Evaluates BuildTemplateProofSheet once (1x); zero double preflight.                                 // | || [C.1] DOC_FC4   ||
+//   DAR: Carries EscalationCode for [E-LANG-0302 | Rollback] or [E-LANG-0304 | Halt].                               // | || [C.1] DOC_FC5   ||
 func BuildTemplateFlightCard(cfg *TemplateCfg) TemplateFlightCard {                                                  // | || [C.1] FN_FC     ||
     norm, prov := NormalizeCfgWithProv(cfg)                                                                          // | || [C.1] FC_NORM   ||
     ps := BuildTemplateProofSheet(cfg)                                                                               // | || [C.1] FC_GATE   ||
@@ -34,7 +37,10 @@ func BuildTemplateFlightCard(cfg *TemplateCfg) TemplateFlightCard {             
     return card                                                                                                      // | || [C.1] FC_RET    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 // ExecuteTemplateProcedure gates execution once (1x) through Block 4 A.5 BuildTemplateProofSheet.                   // | || [C.1] DOC_EX    ||
-// Returns normalized TemplateCfg on earned baton or ErrTemplateFault [E-T7-0001..0002] on refusal.                  // | || [C.1] DOC_EX2   ||
+//   Parameters: cfg - optional pointer to caller TemplateCfg.                                                       // | || [C.1] DOC_EX2   ||
+//   Returns: (TemplateCfg, nil) on earned baton, or (zero, ErrTemplateFault) on refusal.                            // | || [C.1] DOC_EX3   ||
+//   Invariants: Sandwich-Effect gate refusing execution whenever EarnedBaton == 0.                                  // | || [C.1] DOC_EX4   ||
+//   DAR: [E-LANG-0302 | Rollback] or [E-LANG-0304 | Halt] mapped via ErrTemplateFault.                              // | || [C.1] DOC_EX5   ||
 func ExecuteTemplateProcedure(cfg *TemplateCfg) (TemplateCfg, error) {                                               // | || [C.1] FN_EX     ||
     ps := BuildTemplateProofSheet(cfg)                                                                               // | || [C.1] EX_GATE   ||
     if ps.EarnedBaton != 0 {                                                                                         // | || [C.1] EX_OKCHK  ||
@@ -43,10 +49,18 @@ func ExecuteTemplateProcedure(cfg *TemplateCfg) (TemplateCfg, error) {          
     return TemplateCfg{}, ErrTemplateFault                                                                           // | || [C.1] EX_ERR    ||
 }                                                                                                                    // | || [C.1] FN_EXE    ||
 // IsTemplateReady returns true when BuildTemplateProofSheet(nil) earns a non-zero baton (1x).                       // | || [C.1] DOC_RDY   ||
+//   Parameters: none (evaluates nominal fallback readiness once).                                                   // | || [C.1] DOC_RDY2  ||
+//   Returns: true when EarnedBaton != 0, else false.                                                                // | || [C.1] DOC_RDY3  ||
+//   Invariants: Non-panicking, read-only O(1) readiness probe.                                                      // | || [C.1] DOC_RDY4  ||
+//   DAR: Returns false on [E-LANG-0304 | Tryte5 243/0xF3 Halt] preflight failure.                                   // | || [C.1] DOC_RDY5  ||
 func IsTemplateReady() bool {                                                                                        // | || [C.1] FN_RDY    ||
     return BuildTemplateProofSheet(nil).EarnedBaton != 0                                                             // | || [C.1] RDY_RET   ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 // TemplateStatusLabel returns "READY" or "UNAVAILABLE" for lightweight startup diagnostics.                         // | || [C.1] DOC_STS   ||
+//   Parameters: none (delegates directly to IsTemplateReady).                                                       // | || [C.1] DOC_STS2  ||
+//   Returns: "READY" on earned baton, else "UNAVAILABLE".                                                           // | || [C.1] DOC_STS3  ||
+//   Invariants: Pure status formatter with zero side effects.                                                       // | || [C.1] DOC_STS4  ||
+//   DAR: Emits "UNAVAILABLE" whenever [E-LANG-0304 | Halt] trips.                                                   // | || [C.1] DOC_STS5  ||
 func TemplateStatusLabel() string {                                                                                  // | || [C.1] FN_STS    ||
     if IsTemplateReady() {                                                                                           // | || [C.1] STS_CHK   ||
         return "READY"                                                                                               // | || [C.1] STS_OK    ||
@@ -66,7 +80,10 @@ func TemplateStatusLabel() string {                                             
 // || | - halt     : NULL:HALT    ( Broken static caliper or failed PreflightTemplate locks package closed for review ) | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 // ProjectTemplateRailLabel projects a TemplateFlightCard onto its Double-Rail posture string.                       // | || [C.2] DOC_PRL   ||
-// Maps MacroCPI <= 0 or MicroSI <= -2 -> "TRIP:HALT" [E-T7-0002], -1 -> "THROW:ROLLBACK" [0001].                    // | || [C.2] DOC_PRL2  ||
+//   Parameters: card - value copy of TemplateFlightCard from BuildTemplateFlightCard.                               // | || [C.2] DOC_PRL2  ||
+//   Returns: "CLEAR:PROCEED", "CLEAR:AWAIT", "THROW:ROLLBACK", or "TRIP:HALT".                                      // | || [C.2] DOC_PRL3  ||
+//   Invariants: Pure total function over (MacroCPI, MicroSI); never panics.                                         // | || [C.2] DOC_PRL4  ||
+//   DAR: Maps [E-LANG-0304 | Halt] -> "TRIP:HALT", [E-LANG-0302 | Rollback] -> "THROW:ROLLBACK".                    // | || [C.2] DOC_PRL5  ||
 func ProjectTemplateRailLabel(card TemplateFlightCard) string {                                                      // | || [C.2] FN_PRL    ||
     if card.MacroCPI <= 0 || card.MicroSI <= int8(StatusHalt) {                                                      // | || [C.2] PRL_H     ||
         return "TRIP:HALT"                                                                                           // | || [C.2] PRL_HR    ||
@@ -80,6 +97,10 @@ func ProjectTemplateRailLabel(card TemplateFlightCard) string {                 
     return "CLEAR:PROCEED"                                                                                         // ==| || [C.2] PRL_PR    ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 // ProjectTemplateTryte5 projects a TemplateFlightCard onto its Track 0 Tryte5 sentinel (243..249).                  // | || [C.2] DOC_PT5   ||
+//   Parameters: card - value copy of TemplateFlightCard to project onto Tryte5.                                     // | || [C.2] DOC_PT52  ||
+//   Returns: 246 (PROCEED), 245 (AWAIT), 249 (ROLLBACK), or 243 (HALT).                                             // | || [C.2] DOC_PT53  ||
+//   Invariants: Pure total mapping aligned to Track 0 Tryte5 sentinel table.                                        // | || [C.2] DOC_PT54  ||
+//   DAR: Maps [E-LANG-0304] -> 243, [E-LANG-0302] -> 249, [W-LANG-0303] -> 245.                                     // | || [C.2] DOC_PT55  ||
 func ProjectTemplateTryte5(card TemplateFlightCard) uint8 {                                                          // | || [C.2] FN_PT5    ||
     if card.MacroCPI <= 0 || card.MicroSI <= int8(StatusHalt) {                                                      // | || [C.2] PT5_H     ||
         return 243                                                                                                   // | || [C.2] PT5_HR    ||
@@ -112,14 +133,20 @@ const TemplateSealed uint32 = 1                                                 
 // || | ---[ C.4.1: Commit Law Predicate & Atomic Config Emitter ([STD]) ]--------------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On / Rest Predicate & Atomic Commit Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 // CanCommitTemplate returns true strictly when card satisfies Commit Law invariants cleanly.                        // | || [C.4] DOC_CAN   ||
-// Requires TemplateSealed == 1, BatonMask != 0, DarCode == 0, MacroCPI > 0 & MicroSI >= 0.                          // | || [C.4] DOC_CAN2  ||
+//   Parameters: card - value copy of TemplateFlightCard seeking commit clearance.                                   // | || [C.4] DOC_CAN2  ||
+//   Returns: true iff TemplateSealed==1, BatonMask!=0, DarCode==0, MacroCPI>0, MicroSI>=0 & pad==0.                 // | || [C.4] DOC_CAN3  ||
+//   Invariants: Pure O(1) Commit Law predicate; never mutates state.                                                // | || [C.4] DOC_CAN4  ||
+//   DAR: Refusal triggers [E-LANG-0302 | Rollback] or [E-LANG-0304 | Halt] in CommitTemplateCfg.                    // | || [C.4] DOC_CAN5  ||
 func CanCommitTemplate(card TemplateFlightCard) bool {                                                               // | || [C.4] FN_CAN    ||
     return TemplateSealed == 1 && TemplateModuleID != "" &&                                                          // | || [C.4] CAN_SLD   ||
         card.BatonMask != 0 && card.DarCode == 0 &&                                                                  // | || [C.4] CAN_BTN   ||
         card.MacroCPI > 0 && card.MicroSI >= int8(StatusAwait) && card.Reserved == 0                               // ==| || [C.4] CAN_PAD   ||
 }                                                                                                                    // | || [C.4] FN_CANE   ||
 // CommitTemplateCfg verifies CanCommitTemplate before emitting the resolved TemplateCfg.                            // | || [C.4] DOC_CMT   ||
-// Returns ErrTemplateFault [E-T7-0001..0002] whenever Commit Law refuses downstream commit.                         // | || [C.4] DOC_CMT2  ||
+//   Parameters: card - value copy of TemplateFlightCard produced by BuildTemplateFlightCard.                        // | || [C.4] DOC_CMT2  ||
+//   Returns: (card.Resolved, nil) on pass_on/rest, or (zero, ErrTemplateFault) on refusal.                          // | || [C.4] DOC_CMT3  ||
+//   Invariants: Atomic Commit Law gate blocking unverified downstream config promotion.                             // | || [C.4] DOC_CMT4  ||
+//   DAR: [E-LANG-0302 | Rollback] / [E-LANG-0304 | Halt] on Commit Law refusal.                                     // | || [C.4] DOC_CMT5  ||
 func CommitTemplateCfg(card TemplateFlightCard) (TemplateCfg, error) {                                               // | || [C.4] FN_CMT    ||
     if !CanCommitTemplate(card) {                                                                                    // | || [C.4] CMT_CHK   ||
         return TemplateCfg{}, ErrTemplateFault                                                                       // | || [C.4] CMT_ERR   ||

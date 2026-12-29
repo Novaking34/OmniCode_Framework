@@ -104,7 +104,7 @@
  * - `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]`: Vault `143`-col or `100`-col border drift.
  * - `[E-META-0103 | Tryte5 244/0xF4 Rollback]`: Empty `@tag` or required JSON field.
  * - `[E-META-0104 | Tryte5 243/0xF3 Halt]`: Passive `wx_safe=true` file carries `#!` shebang.
- * - `[E-META-0105 | Tryte5 244/0xF4 Rollback]`: Invalid date, contract, archetype, or seal.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`: Invalid date, contract, archetype, or seal.
  * - `[E-META-0108 | Tryte5 243/0xF3 Halt]`: Self-audit or hub registry invariant failure.
  *
  * # For Everyday Builders & Non-Programmers
@@ -125,11 +125,17 @@
 use crate::core::CORE_SEALED;                                                                                        // | || [O.2] USE_CORE  ||
 use crate::rules::RULES_SEALED;                                                                                      // | || [O.2] USE_RUL   ||
 use crate::scripture::SCRIPTURE_SEALED;                                                                              // | || [O.2] USE_SCR   ||
-/** Rung-6A (`0x01`) 16 file kinds, 4 structural grains, `DIAG_META_0101..0108` & structs. */                        // | || [O.2] DOC_TY    ||
+/**
+ * Rung-6A (`0x01`) Block 1 file kinds, 4 structural grains, `DIAG_META_*` re-exports & PODs.
+ */                                                                                                                  // | || [O.2] DOC_TY    ||
 pub mod types;                                                                                                       // | || [O.2] MOD_TY    ||
-/** Rung-6A (`0x02`) multi-grain Block 1 scanner, pure JSON/JSONC & Option A geometry. */                            // | || [O.2] DOC_SC    ||
+/**
+ * Rung-6A (`0x02`) multi-grain Block 1 scanner, pure JSON/JSONC & Option A geometry helpers.
+ */                                                                                                                  // | || [O.2] DOC_SC    ||
 pub mod scan;                                                                                                        // | || [O.2] MOD_SC    ||
-/** Rung-6A (`0x04`) Block 1 policy verifier, ALGO-02 unseal & coded DAR emission. */                                // | || [O.2] DOC_VF    ||
+/**
+ * Rung-6A (`0x04`) Block 1 policy verifier, ALGO-02 unseal & coded DAR emission engine.
+ */                                                                                                                  // | || [O.2] DOC_VF    ||
 pub mod verify;                                                                                                    // ==| || [O.2] MOD_VF    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Hub Revision, Baton Bitmasks & Roster | Z=0 PINS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
@@ -140,30 +146,72 @@ pub mod verify;                                                                 
 // || | - - [ Group O.3.1.a: Three Leaf Bits, 0x07 Mask, Capsule Bit 0x01 & Roster ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Hub interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified statically in Block 4 hub calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Revision drift halts hub commit.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const METADATA_INTERFACE_REV: u32 = 5;                                                                         // ==| || [PIN] REV=5     ||
 /**
  * Earned intra-capsule baton bit assigned to `metadata::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x01` OR-ed into [`METADATA_FULL_MASK`] (`0x07`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Bit overlap fails compile-time assert.
  */                                                                                                                  // | || [O.3] DOC_B1    ||
 pub const METADATA_BIT_TYPES: u32 = types::METADATA_TYPES_BATON_BIT;                                                 // | || [PIN] BIT_01    ||
 /**
  * Earned intra-capsule baton bit assigned to `metadata::scan` (`0x02`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x02` OR-ed into [`METADATA_FULL_MASK`] (`0x07`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Bit overlap fails compile-time assert.
  */                                                                                                                  // | || [O.3] DOC_B2    ||
 pub const METADATA_BIT_SCAN: u32 = scan::METADATA_SCAN_BATON_BIT;                                                    // | || [PIN] BIT_02    ||
 /**
  * Earned intra-capsule baton bit assigned to `metadata::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x04` OR-ed into [`METADATA_FULL_MASK`] (`0x07`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Bit overlap fails compile-time assert.
  */                                                                                                                  // | || [O.3] DOC_B3    ||
 pub const METADATA_BIT_VERIFY: u32 = verify::METADATA_VERIFY_BATON_BIT;                                              // | || [PIN] BIT_04    ||
 /**
  * Complete cumulative intra-capsule baton mask certifying all 3 Block 1 leaves (`0x07`).
+ *
+ * # Value & Invariants
+ * Equals `0x01 | 0x02 | 0x04 == 0x07`; required for `+1:PROCEED` inside [`metadata_eval_status`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing bits fail hub commit gate.
  */                                                                                                                  // | || [O.3] DOC_FULL  ||
 pub const METADATA_FULL_MASK: u32 = METADATA_BIT_TYPES | METADATA_BIT_SCAN | METADATA_BIT_VERIFY;                  // ==| || [PIN] MASK=0x07 ||
 /**
  * Framework-level Block 1 capsule baton bit released to `framework/mod.rs` (`0x01`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x01` of the 5-block `0x1F` framework mask; released only by Block 5 commit gate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Withheld on any leaf failure.
  */                                                                                                                  // | || [O.3] DOC_CAP   ||
 pub const METADATA_BATON_BIT: u32 = 0x01;                                                                          // ==| || [PIN] CAP=0x01  ||
 /**
  * Ordered list of active Rung-6A `metadata/` leaf identifiers (`types..verify`).
+ *
+ * # Value & Invariants
+ * Exact 3-entry roster checked pairwise unique in Block 4 unit tests.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Roster drift triggers hub self-audit halt.
  */                                                                                                                  // | || [O.3] DOC_SUB   ||
 pub const METADATA_PUBLIC_SUBMODULES: [&str; 3] = [                                                                  // | || [O.3] SUB_DEF   ||
     types::METADATA_TYPES_MODULE_ID,                                                                                 // | || [O.3] SUB_0     ||
@@ -180,77 +228,152 @@ pub const METADATA_PUBLIC_SUBMODULES: [&str; 3] = [                             
 /**
  * Quad-state T4 outcome for `auditors::framework::metadata` capsule rollup (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: all 3 leaves passed and earned full `METADATA_FULL_MASK` (`0x07`).
- * - `Await (0)`: partial leaf rollup resting cleanly at standby.
- * - `Rollback (-1)`: zero active metadata leaves ready (`E-META-0105`).
- * - `Halt (-2)`: zero expected mask or hub self-audit tripwire (`E-META-0108`).
+ * # Variants
+ * - `Proceed (+1)`: All 3 leaves passed and earned full `METADATA_FULL_MASK` (`0x07`).
+ * - `Await (0)`: Partial leaf rollup resting cleanly at standby.
+ * - `Rollback (-1)`: Zero active metadata leaves ready.
+ * - `Halt (-2)`: Zero expected mask or hub self-audit tripwire.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant (`1`, `0`, `-1`, `-2`) for zero-heap PODs.
+ *
+ * # Invariants
+ * Total ordering matches `Proceed > Await > Rollback > Halt`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Zero active leaves.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Zero mask or hub self-audit failure.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum MetadataHubStatus {                                                                                         // | || [O.4] ST_DEF    ||
-    /** All 3 Block 1 leaves passed and earned full `METADATA_FULL_MASK` (`0x07`). */                                // | || [O.4] ST_D1     ||
+    /**
+     * All 3 Block 1 leaves passed and earned full `METADATA_FULL_MASK` (`0x07`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Partial leaf readiness holding calmly at `0:AWAIT`. */                                                       // | || [O.4] ST_D2     ||
+    /**
+     * Partial leaf readiness holding calmly at `0:AWAIT`.
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Zero active metadata leaves passed readiness checks. */                                                      // | || [O.4] ST_D3     ||
+    /**
+     * Zero active metadata leaves passed readiness checks.
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Expected mask zero or hub self-audit invariant tripped fail-closed (`E-META-0108`). */                       // | || [O.4] ST_D4     ||
+    /**
+     * Expected mask zero or hub self-audit invariant tripped fail-closed (`E-META-0108`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding Block 1 Metadata Hub Flight Card POD.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `active_mask (4B) + expected_mask (4B) + macro_cpi (1B) + micro_si (1B) + child_count (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `active_mask` / `expected_mask`: Observed vs required (`0x07`) child leaf bitmasks.
+ * - `macro_cpi` / `micro_si`: Double-Rail CPI-SI clarity and micro verdict.
+ * - `child_count` / `reserved`: Mounted child count (`3`) and zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact size `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4).
+ *
+ * # Invariants
+ * Zero heap allocation; `reserved == 0` required by [`can_commit_metadata_hub`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Zero active leaves.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing bits or self-audit halt.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct MetadataHubFlightCard {                                                                                   // | || [O.4] FC_DEF    ||
-    /** Observed bitmask of ready child leaves (`0x00..=0x07`). */                                                   // | || [O.4] FC_F1     ||
+    /**
+     * Observed bitmask of ready child leaves (`0x00..=0x07`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
-    /** Expected full bitmask required for `+1:PROCEED` (`METADATA_FULL_MASK = 0x07`). */                            // | || [O.4] FC_F2     ||
+    /**
+     * Expected full bitmask required for `+1:PROCEED` (`METADATA_FULL_MASK = 0x07`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`MetadataHubStatus`]). */                                 // | || [O.4] FC_F4     ||
+    /**
+     * Micro -SI rail hub verdict (`+1/0/-1/-2` matching [`MetadataHubStatus`]).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count of mounted child leaves audited by this capsule (`3`). */                                              // | || [O.4] FC_F5     ||
+    /**
+     * Count of mounted child leaves audited by this capsule (`3`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub child_count: u8,                                                                                             // | || [POD] CHILDREN  ||
-    /** Explicit zero alignment pad byte locking exact 12-byte ABI size. */                                          // | || [O.4] FC_F6     ||
+    /**
+     * Explicit zero alignment pad byte locking exact 12-byte ABI size.
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Block 1 Metadata Hub Proof Sheet POD.
  *
- * Aggregates `types`, `scan`, and `verify` Proof Sheets once (`1x`) and locks `earned_baton`
- * non-zero (upper 16 bits carrying `METADATA_BATON_BIT = 0x01`) strictly when valid and `>= 0`.
+ * # Fields
+ * - `earned_baton`: Packed capsule baton (`0x01 << 16` when valid, `0` on fault).
+ * - `criteria_mask` / `escalation_code`: Four-section pass mask and DAR subcode (`105`/`108`).
+ * - `sec1_verify..sec4_emerge`, `validity`, `soundness`, `t4_verdict`, `reserved`: Proof cells.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact size `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4).
+ *
+ * # Invariants
+ * Aggregates `types`, `scan`, and `verify` Proof Sheets once (`1x`); `earned_baton != 0` iff clear.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `105` on rollback.
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `108` on halt.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct MetadataHubProofSheet {                                                                                   // | || [O.4] PS_DEF    ||
-    /** Earned capsule baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned capsule baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`108` on halt, `105` on rollback). */                                     // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`108` on halt, `105` on rollback).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static child seals and registry verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static child seals and registry verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 Rungs `1..5` + 3-leaf Proof Sheet rollup verdict (`+1` or `-2`). */                                // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 Rungs `1..5` + 3-leaf Proof Sheet rollup verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`). */                                     // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 active vs expected mask verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -328,10 +451,19 @@ pub use self::verify::{                                                         
 /**
  * Aggregates all three Block 1 metadata leaves into one `u32` bitmask (`0x00..=0x07`).
  *
- * # Bit Positions
- * - `0x01`: `types::is_metadata_types_ready()`
- * - `0x02`: `scan::is_metadata_scan_ready()`
- * - `0x04`: `verify::is_metadata_verify_ready()`
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * Bitmask OR-ing `METADATA_BIT_TYPES` (`0x01`), `METADATA_BIT_SCAN` (`0x02`), and
+ * `METADATA_BIT_VERIFY` (`0x04`) for each child leaf passing readiness checks.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero heap allocation inside the hub aggregator.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial mask (`!= 0x07`) rests calmly.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `0x00` signals zero active.
  */                                                                                                                  // | || [B.2] DOC_MSK   ||
 #[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
 pub fn metadata_active_mask() -> u32 {                                                                               // | || [B.2] FN_MSK    ||
@@ -351,10 +483,21 @@ pub fn metadata_active_mask() -> u32 {                                          
 /**
  * Classifies an observed child baton mask against `expected` into [`MetadataHubStatus`].
  *
+ * # Arguments
+ * - `active`: Observed bitmask of ready Block 1 child leaves (`0x00..=0x07`).
+ * - `expected`: Required bitmask for full capsule readiness (`METADATA_FULL_MASK = 0x07`).
+ *
+ * # Returns
+ * [`MetadataHubStatus::Halt`] when `expected == 0`, [`MetadataHubStatus::Proceed`] when all
+ * expected bits hold, [`MetadataHubStatus::Rollback`] when `active == 0`, else `Await`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero heap allocation; fails closed on zero expected mask.
+ *
  * # Diagnostic & DAR Codes
- * - `expected == 0` -> `MetadataHubStatus::Halt` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`)
- * - `(active & expected) == expected` -> `MetadataHubStatus::Proceed`
- * - `active == 0` -> `MetadataHubStatus::Rollback` (`E-META-0105`); else `Await`
+ * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `expected == 0` triggers `Halt`.
+ * - `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: `active == 0` rolls back.
+ * - `[I-META-0106 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial rollup awaits.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] EV_MU     ||
 pub const fn metadata_eval_status(active: u32, expected: u32) -> MetadataHubStatus {                                 // | || [B.3] FN_EV     ||
@@ -423,8 +566,21 @@ const _: () = assert!(core::mem::size_of::<MetadataHubProofSheet>() == 16);     
 /**
  * Cascades non-destructive Rung-6A Block 1 self-audits across `types`, `scan`, and `verify`.
  *
+ * # Arguments
+ * None (validates compiled lower-rung pins, child leaf self-audits, and hub mask routing).
+ *
+ * # Returns
+ * `Ok(())` when all 3 Block 1 leaves and quad-state baton evaluators pass cleanly.
+ *
  * # Errors
- * Returns the first invariant violation tagged `E-META-0108` from the hub or any child leaf.
+ * Returns `Err("[E-META-0108] ...")` on the first invariant failure in the hub or any child.
+ *
+ * # Panics & Invariants
+ * Pure in-memory validation with zero filesystem writes; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Any child or mask failure escalates to `[E-META-0108 | Tryte5 243/0xF3 Halt]`
+ * (`DIAG_META_SELF_AUDIT_HALT`).
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn metadata_self_audit() -> Result<(), &'static str> {                                                           // | || [A.2] SELF      ||
     if CORE_SEALED != 1 || RULES_SEALED != 1 || SCRIPTURE_SEALED != 1                                                // | || [A.2] SA_REG0   ||
@@ -462,9 +618,20 @@ pub fn metadata_self_audit() -> Result<(), &'static str> {                      
 /**
  * Runs the Block 1 `metadata/` Signal Triad gate against `expected_mask`.
  *
+ * # Arguments
+ * - `expected_mask`: Required leaf baton mask (normally `METADATA_FULL_MASK == 0x07`).
+ *
+ * # Returns
+ * [`MetadataHubStatus::Halt`] when self-audit fails, else the quad-state verdict from
+ * [`metadata_eval_status`] over [`metadata_active_mask`].
+ *
+ * # Panics & Invariants
+ * Fails closed before evaluating live masks if [`metadata_self_audit`] fails; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Hub or child self-audit failure -> `MetadataHubStatus::Halt` (`[E-META-0108]`)
- * - Otherwise classifies [`metadata_active_mask`] against `expected_mask` cleanly
+ * - Self-audit failure -> `[E-META-0108 | Tryte5 243/0xF3 Halt]`
+ * - Zero active leaves -> `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (`Rollback`)
+ * - Full `0x07` mask -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn metadata_triad_gate(expected_mask: u32) -> MetadataHubStatus {                                                // | || [A.3] TRIAD_FN  ||
@@ -484,6 +651,21 @@ pub fn metadata_triad_gate(expected_mask: u32) -> MetadataHubStatus {           
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (`Always Pass`) inline test verifying hub re-exports, rails, and `0x01` commit.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on passing assertions for 3 submodules, `0x07` active mask, and `0x01` commit.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if any baseline Rung-6A Block 1 hub invariant drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `+1:PROCEED` (`CLEAR:PROCEED`) and zero missing mask bits.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_metadata_hub_sec1_always_pass_reexports_and_baton() {                                                    // | || [A.4] SEC1_PASS ||
         let card = metadata_flight_card();                                                                           // | || [A.4] T1_CARD   ||
@@ -494,6 +676,21 @@ mod tests {                                                                     
         assert!(can_commit_metadata_hub(&card));                                                                     // | || [A.4] T1_CAN    ||
         assert_eq!(commit_metadata_capsule_baton(&card), Ok(METADATA_BATON_BIT));                                    // | || [A.4] T1_CMT    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test verifying fail-closed guards and fault flight cards.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on passing assertions for `Rollback`, `Halt`, missing mask `0x06`, and commit refusal.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if partial or zero masks ever bypass Commit Law.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-META-0108 | Tryte5 243/0xF3 Halt]` refusal on incomplete flight cards.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_metadata_hub_sec2_never_fail_guards_and_fault_cards() {                                                  // | || [A.4] SEC2_FAIL ||
         assert_eq!(metadata_eval_status(0, METADATA_FULL_MASK), MetadataHubStatus::Rollback);                        // | || [A.4] T2_RB     ||
@@ -505,6 +702,21 @@ mod tests {                                                                     
         assert_eq!(project_metadata_missing_mask(&bad), 0x06);                                                       // | || [A.4] T2_MSE    ||
         assert_eq!(commit_metadata_capsule_baton(&bad), Err("E-META-0108"));                                         // | || [A.4] T2_NCMT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test verifying unique submodule IDs and leaf readiness.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when all 3 submodule labels are pairwise distinct and all 3 leaves report ready.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_ne!` / `assert!` on registry collision or unready Block 1 leaf.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards against `[E-META-0108 | Tryte5 243/0xF3 Halt]` registry or child readiness drift.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_metadata_hub_sec3_invariants_unique_submodule_ids() {                                                    // | || [A.4] SEC3_INV  ||
         assert_ne!(METADATA_PUBLIC_SUBMODULES[0], METADATA_PUBLIC_SUBMODULES[1]);                                    // | || [A.4] T3_1      ||
@@ -514,6 +726,22 @@ mod tests {                                                                     
             is_metadata_types_ready() && is_metadata_scan_ready() && is_metadata_verify_ready()                      // | || [A.4] T3_RDY    ||
         );                                                                                                           // | || [A.4] T3_RDY1   ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying 16B Proof Sheet synthesis and hub ID lock.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `metadata_proof_sheet` packs `0x01` on `0x07` and clears baton on zero mask.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if Proof Sheet validity, soundness, or ID drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Exercises both `+1:PROCEED` (`0x01` baton) and `[E-META-0108 | Tryte5 243/0xF3 Halt]`
+     * fail-closed zero-mask refusal.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_metadata_hub_sec4_emergence_readiness_and_proof_sheet() {                                                // | || [A.4] SEC4_EMER ||
         let ps_ok = metadata_proof_sheet(METADATA_FULL_MASK);                                                        // | || [A.4] T4_PSOK   ||
@@ -541,9 +769,20 @@ mod tests {                                                                     
  * Evaluates all 3 Block 1 child Proof Sheets once (`1x`) and synthesizes a 16B
  * [`MetadataHubProofSheet`] releasing Capsule Baton `0x01`.
  *
+ * # Arguments
+ * - `expected_mask`: Target leaf bitmask (normally `METADATA_FULL_MASK == 0x07`).
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`MetadataHubProofSheet`] packing `earned_baton`, criteria mask,
+ * section verdicts, validity, soundness, and escalation subcode.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap rollup over `types`, `scan`, and `verify` Proof Sheets; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Packs `METADATA_BATON_BIT` (`0x01`) in high 16 bits strictly when all 4 sections hold.
- * - Sets `escalation_code = 108` (`E-META-0108`) on halt or `105` (`E-META-0105`) on rollback.
+ * - Packs `METADATA_BATON_BIT` (`0x01`) in high 16 bits strictly when `validity > 0` and `t4 >= 0`.
+ * - Sets `escalation_code = 108` (`[E-META-0108 | Tryte5 243/0xF3 Halt]`) on halt or
+ *   `105` (`[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn metadata_proof_sheet(expected_mask: u32) -> MetadataHubProofSheet {                                           // | || [A.5] FN_PS     ||
@@ -617,11 +856,22 @@ pub fn metadata_proof_sheet(expected_mask: u32) -> MetadataHubProofSheet {      
 /**
  * Synthesizes a 12-byte [`MetadataHubFlightCard`] from [`metadata_proof_sheet`] in one pass.
  *
+ * # Arguments
+ * None (evaluates `metadata_proof_sheet(METADATA_FULL_MASK)` once cleanly).
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`MetadataHubFlightCard`] capturing `active_mask`,
+ * `expected_mask` (`0x07`), `macro_cpi`, `micro_si`, and `child_count` (`3`).
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap rollup avoiding double evaluation of child self-audits; never panics.
+ *
  * # Diagnostic & DAR Codes
  * - All 3 leaves (`0x07`) ready -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Partial leaf rollup -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Zero leaves ready -> `micro_si = -1` (`THROW:ROLLBACK`)
- * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2` (`E-META-0108`)
+ * - Partial leaf rollup -> `micro_si = 0` (`[I-META-0106 | Tryte5 245/0xF5 Await]`)
+ * - Zero leaves ready -> `micro_si = -1` (`[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`)
+ * - Self-audit failure -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-META-0108 | Tryte5 243/0xF3 Halt]`)
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn metadata_flight_card() -> MetadataHubFlightCard {                                                             // | || [C.1] FN_FC     ||
@@ -643,6 +893,15 @@ pub fn metadata_flight_card() -> MetadataHubFlightCard {                        
 /**
  * Returns `true` when all 3 Block 1 `metadata/` submodules pass self-audit cleanly.
  *
+ * # Arguments
+ * None (delegates to [`metadata_self_audit`]).
+ *
+ * # Returns
+ * `true` on `Ok(())`, `false` when any Block 1 leaf or hub check fails.
+ *
+ * # Panics & Invariants
+ * Non-destructive readiness check; never panics or writes disk.
+ *
  * # Diagnostic & DAR Codes
  * Returns `false` whenever any Block 1 leaf trips `[E-META-0108 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
@@ -650,6 +909,18 @@ pub fn metadata_flight_card() -> MetadataHubFlightCard {                        
 pub fn is_metadata_auditor_ready() -> bool { metadata_self_audit().is_ok() }                                       // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise hub readiness label (`"READY"` or `"UNAVAILABLE"`) for Block 1 telemetry.
+ *
+ * # Arguments
+ * None (queries [`is_metadata_auditor_ready`]).
+ *
+ * # Returns
+ * `"READY"` when all 3 Block 1 leaves pass self-audit, else `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Zero-allocation static label projection; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `"UNAVAILABLE"` signals `[E-META-0108 | Tryte5 243/0xF3 Halt]` inside the Block 1 capsule.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn metadata_hub_status() -> &'static str {                                                                       // | || [C.1] FN_STS    ||
@@ -669,6 +940,19 @@ pub fn metadata_hub_status() -> &'static str {                                  
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`MetadataHubFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataHubFlightCard`].
+ *
+ * # Returns
+ * `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` inspecting `macro_cpi` and `micro_si`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps `-2` -> `[E-META-0108 | Tryte5 243/0xF3 Halt]`, `-1` ->
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`, `0` -> `0:AWAIT`, `+1` -> `+1:PROCEED`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_metadata_hub_rail(card: &MetadataHubFlightCard) -> &'static str {                               // | || [C.2] FN_PRL    ||
@@ -679,6 +963,19 @@ pub const fn project_metadata_hub_rail(card: &MetadataHubFlightCard) -> &'static
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Computes the exact missing Block 1 leaf bitmask (`expected_mask & !active_mask`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataHubFlightCard`].
+ *
+ * # Returns
+ * Bitmask of expected leaf bits (`0x01..0x04`) absent from `card.active_mask` (`0` if complete).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` bitwise operation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-zero return localizes missing leaves contributing to
+ * `[E-META-0108 | Tryte5 243/0xF3 Halt]` commit refusal.
  */                                                                                                                  // | || [C.2] DOC_MIS   ||
 #[must_use]                                                                                                          // | || [C.2] MU_MIS    ||
 pub const fn project_metadata_missing_mask(card: &MetadataHubFlightCard) -> u32 {                                    // | || [C.2] FN_MIS    ||
@@ -687,10 +984,19 @@ pub const fn project_metadata_missing_mask(card: &MetadataHubFlightCard) -> u32 
 /**
  * Maps [`MetadataHubFlightCard`] onto its canonical static DAR diagnostic tag string.
  *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataHubFlightCard`].
+ *
+ * # Returns
+ * `"E-META-0108"`, `"E-META-0105"`, or `"CLEAR"` based on quad-state rails and missing bits.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` with zero allocation; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - `"E-META-0108"`: hub halt, zero expected mask, or partial missing leaf bits
- * - `"E-META-0105"`: zero active Block 1 leaves (`Rollback`)
- * - `"CLEAR"`: full `0x07` leaf closure verified cleanly
+ * - `"E-META-0108"`: `[E-META-0108 | Tryte5 243/0xF3 Halt]` (halt, zero mask, or partial bits)
+ * - `"E-META-0105"`: `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]` (zero active leaves)
+ * - `"CLEAR"`: full `0x07` leaf closure verified cleanly (`+1:PROCEED`)
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_metadata_diag_tag(card: &MetadataHubFlightCard) -> &'static str {                               // | || [C.2] FN_TAG    ||
@@ -701,6 +1007,19 @@ pub const fn project_metadata_diag_tag(card: &MetadataHubFlightCard) -> &'static
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`MetadataHubFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataHubFlightCard`].
+ *
+ * # Returns
+ * `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246` (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` grounded directly on `Tryte5Trunk::as_u8`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Aligns hub telemetry with `[E-META-0108 | Tryte5 243/0xF3 Halt]` (`243`),
+ * `Tryte5 244/0xF4 Rollback`, `Tryte5 245/0xF5 Await`, and `Tryte5 246/0xF6 Proceed`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_metadata_hub_tryte5(card: &MetadataHubFlightCard) -> u8 {                                       // | || [C.2] FN_PT5    ||
@@ -718,10 +1037,24 @@ pub const fn project_metadata_hub_tryte5(card: &MetadataHubFlightCard) -> u8 {  
 // || | - - [ Group C.3.1.a: Authoritative Hub ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated Block 1 metadata hub identity constant matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Mirrors `METADATA_AUDITOR_ID` (`"omnicode.track7.validator.omnicheck.auditors.metadata"`);
+ * checked non-empty inside [`can_commit_metadata_hub`].
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identity trips `[E-META-0108 | Tryte5 243/0xF3 Halt]` commit refusal.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const METADATA_MODULE_ID: &str = METADATA_AUDITOR_ID;                                                          // ==| || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Rung-6A Block 1 capsule closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Fixed at `1` strictly after all 3 Block 1 leaves clear Block 4 static calipers; read by
+ * `opening..closing` and `framework/mod.rs` for O(1) downward interlocking.
+ *
+ * # Diagnostic & DAR Codes
+ * Any non-`1` drift halts compile-time assertions and `[E-META-0108 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const METADATA_SEALED: u32 = 1;                                                                                // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -734,6 +1067,20 @@ pub const METADATA_SEALED: u32 = 1;                                             
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Capsule Baton Gate ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Block 1 baton `0x01`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataHubFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `METADATA_SEALED == 1`, `expected_mask == 0x07`, zero bits are missing,
+ * `macro_cpi > 0`, `micro_si == +1`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` gating [`commit_metadata_capsule_baton`]; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` on any partial, halted, or malformed card before
+ * `[E-META-0108 | Tryte5 243/0xF3 Halt]` or `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_metadata_hub(card: &MetadataHubFlightCard) -> bool {                                         // | || [C.4] FN_CAN    ||
@@ -748,8 +1095,22 @@ pub const fn can_commit_metadata_hub(card: &MetadataHubFlightCard) -> bool {    
 /**
  * Atomically verifies [`can_commit_metadata_hub`] before releasing Block 1 baton `0x01`.
  *
+ * # Arguments
+ * - `card`: Reference to a 12-byte [`MetadataHubFlightCard`] seeking capsule baton release.
+ *
+ * # Returns
+ * `Ok(METADATA_BATON_BIT)` (`0x01`) when all Commit Law invariants hold cleanly.
+ *
  * # Errors
- * Returns diagnostic tag `"E-META-0108"` or `"E-META-0105"` when Commit Law refuses release.
+ * Returns `Err("E-META-0108")` or `Err("E-META-0105")` from [`project_metadata_diag_tag`]
+ * whenever Commit Law refuses release.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero side effects; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusals map strictly to `[E-META-0108 | Tryte5 243/0xF3 Halt]` or
+ * `[E-META-0105 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_metadata_capsule_baton(                                                                          // | || [C.4] FN_CMT0   ||
     card: &MetadataHubFlightCard,                                                                                    // | || [C.4] FN_CMT1   ||

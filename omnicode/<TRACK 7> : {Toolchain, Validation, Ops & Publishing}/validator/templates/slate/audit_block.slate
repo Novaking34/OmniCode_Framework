@@ -14,7 +14,7 @@
 # || +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (<AIRLOCK> Zero-Dep & Bounds) | Z=0 ALWAYS_PASS ]------------+ || [MIN/REQ] A.1   ||
 # || | DOC: WHAT - Locks strictly empty `[ [dev-dependencies] ]` & mirrors `Cargo.toml` structural QA bounds 1:1.       | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on foreign dev crates or broken 143-col walls.| || [A.1] DOC_WHY   ||
-# || | DOC: HOW  - Audited by `slate.rs` (`dev_deps_empty=true`, `bounds_checked=true`) without mutating disk files.    | || [A.1] DOC_HOW   ||
+# || | DOC: HOW  - Audited by `languages/omnicode/slate` (`[E-OMNI-0601..0604]`, `dev_deps_empty=true`), read-only.     | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Zero-Dep Test Airlock & Structural Bounds ]--------------------------------------------------------- | || [A.1.1] BOUNDS  ||
 # || | - - [ Group A.1.1.a: Empty Dev-Deps & Package Audit Rulers ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 [ [dev-dependencies] ]                                                                                                # | || [A.1.1] DEV_ZERO||
@@ -70,10 +70,10 @@
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ]------------------------------------------------------------------ | || [A.4.3] DAR_HDR ||
 # || | - - [ Group A.4.3.a: O(1) Slate Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
 [ [package.metadata.audit.dar] ]                                                                                      # | || [A.4.3] DAR_TB  ||
-  check_verify     := "sec=A.1 | target=[ [dev-dependencies] ] | res=R20 | restore=0 deps"                            # | || [A.4.3] DAR_VFY ||
-  check_validate   := "sec=A.2 | target=auditors/slate.rs | res=R10 | restore=brackets"                               # | || [A.4.3] DAR_VAL ||
-  check_assertions := "sec=A.3 | target=Cargo.toml | res=R15 | restore=align 1:1 twin"                                # | || [A.4.3] DAR_ASR ||
-  check_emergence  := "sec=A.4 | target=cargo.slate | res=R5 | restore=remint V2 | halt=NULL"                         # | || [A.4.3] DAR_EMR ||
+  check_verify     := "[E-OMNI-0601] sec=A.1 | [ [dev-dependencies] ] | R20 | 0 deps"                                 # | || [A.4.3] DAR_VFY ||
+  check_validate   := "[E-OMNI-0602] sec=A.2 | languages/omnicode/slate | R10 | pair"                                 # | || [A.4.3] DAR_VAL ||
+  check_assertions := "[E-OMNI-0603] sec=A.3 | Cargo.toml twin | R15 | wx/class"                                      # | || [A.4.3] DAR_ASR ||
+  check_emergence  := "[E-OMNI-0604] sec=A.4 | cargo.slate | R5 | remint V2 | halt=NULL"                              # | || [A.4.3] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (<AIRLOCK> Valid vs Sound Pinch) | Z=0 PROOF_SHEET ]----------------------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Summarizes A.1..A.4 verdicts into one machine-checked Proof Sheet gating entry into Block 5 Closing. | || [A.5] DOC_WHAT  ||

@@ -19,7 +19,7 @@
 || | ROOM 3.1: PRIMARY CARVED RECORD STELE (6-COL PIPE MATRIX + RIGHT-GUTTER INDEX WITNESSES)                           | || [B.1] HEADER    ||
 || | DOC: WHAT - Carves fixed-width structured rows into a 6-column pipe matrix anchored by right-hand gutter tags.     | || [B.1] DOC_WHAT  ||
 || | DOC: WHY  - Lets humans scan aligned columns visually while zero-heap C/Rust parsers split pipes in O(1) per row.  | || [B.1] DOC_WHY   ||
-|| | DOC: HOW  - `auditors/body.rs` counts >=6-col data rows (`records=3`) and `[TIER N]` gutters (`tiers=3`) live.     | || [B.1] DOC_HOW   ||
+|| | DOC: HOW  - Counts >=6-col rows (`records=3`) & `[TIER N]` gutters (`tiers=3`); DAR [E-OMNI-0401..0403].           | || [B.1] DOC_HOW   ||
 || | ---[ B.1.1: Carved 6-Column Primary Stele Matrix (ROOM 3.1) ]----------------------------------------------------- | || [B.1.1] STELE   ||
 || | - - [ Group B.1.1.a: Tier Rungs (min, ideal, max) ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 || | IDX | HEX  | SYMBOL      | CLAMP_RAIL | ALIGN_B | ARCHITECTURAL SUMMARY                                            | || [HDR]           ||

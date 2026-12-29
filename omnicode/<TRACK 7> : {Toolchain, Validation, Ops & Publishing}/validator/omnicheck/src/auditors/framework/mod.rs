@@ -128,24 +128,54 @@
 /**
  * Rung-6A capsule (`0x01`): Block 1 Metadata Vault (`M.0..M.9`, tags, dates, V2 seals &
  * 4 structural grains).
+ *
+ * # Role & Downward Seams
+ * First Universal 5-Block capsule downward over Rungs `1..5`; earns bit `0x01` in `0x1F`.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `[E-META-0101..0106]` via `CheckReport::push_dar_issue`.
  */                                                                                                                  // | || [O.2] DOC_MT    ||
 pub mod metadata;                                                                                                    // | || [O.2] MOD_MT    ||
 /**
  * Rung-6B capsule (`0x02`): Block 2 Opening Block (`O.0..O.6`, axioms, firewall &
  * `@intake_posture`).
+ *
+ * # Role & Downward Seams
+ * Second Universal 5-Block capsule downward over `metadata`; earns bit `0x02` in `0x1F`.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `[E-OPEN-0201..0206]` via `CheckReport::push_dar_issue`.
  */                                                                                                                  // | || [O.2] DOC_OP    ||
 pub mod opening;                                                                                                     // | || [O.2] MOD_OP    ||
 /**
  * Rung-6C capsule (`0x04`): Block 3 Body Block (`B.0..B.N`, co-located DOC, DAG &
  * `@body_contract`).
+ *
+ * # Role & Downward Seams
+ * Third Universal 5-Block capsule downward over `metadata..opening`; earns bit `0x04` in `0x1F`.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `[E-BODY-0301..0306]` via `CheckReport::push_dar_issue`.
  */                                                                                                                  // | || [O.2] DOC_BD    ||
 pub mod body;                                                                                                        // | || [O.2] MOD_BD    ||
 /**
  * Rung-6D capsule (`0x08`): Block 4 Audit Block (`A.0..A.6`, 4x4 proofs, Proof Sheet & DAR map).
+ *
+ * # Role & Downward Seams
+ * Fourth Universal 5-Block capsule downward over `metadata..body`; earns bit `0x08` in `0x1F`.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `[E-AUDT-0401..0406]` via `CheckReport::push_dar_issue`.
  */                                                                                                                  // | || [O.2] DOC_AD    ||
 pub mod audit;                                                                                                       // | || [O.2] MOD_AD    ||
 /**
  * Rung-6E capsule (`0x10`): Block 5 Closing Block (`C.0..C.5`, T4 exits, Commit Law & 3rd key).
+ *
+ * # Role & Downward Seams
+ * Fifth Universal 5-Block capsule downward over `metadata..audit`; earns bit `0x10` in `0x1F`.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `[E-CLOS-0501..0506]` via `CheckReport::push_dar_issue`.
  */                                                                                                                  // | || [O.2] DOC_CL    ||
 pub mod closing;                                                                                                     // | || [O.2] MOD_CL    ||
 use std::path::Path;                                                                                                 // | || [O.2] USE_PTH   ||
@@ -166,48 +196,115 @@ use crate::scripture::SCRIPTURE_SEALED;                                         
 // || | - - [ Group O.3.1.a: `FRAMEWORK_HUB_REV`, `0x0040`, `0x1F`, `0x007F` & 5-Capsule Registries ] - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Interface revision pin for the Rung-6 Framework capstone hub (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed scalar `5`, locked statically in Block 4 `A.1` calipers alongside `FRAMEWORK_BATON_BIT`.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift fails `framework_hub_static_proof` under `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const FRAMEWORK_HUB_REV: u32 = 5;                                                                              // ==| || [PIN] REV=5     ||
 /**
  * Crate-level Rung-6 baton bit contributed by `auditors::framework` (`0x0040`).
+ *
+ * # Value & Invariants
+ * Disjoint Rung-6 bit `0x0040` extending Rungs `1..5` (`0x003F`) to cumulative `0x007F`.
+ *
+ * # Diagnostic & DAR Codes
+ * Released strictly by `commit_framework_rung_baton`; refused under `[E-FRWK-0701..0703]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const FRAMEWORK_BATON_BIT: u32 = 0x0040;                                                                       // ==| || [PIN] BIT=0040  ||
 /**
  * Capsule bit contributed by Block 1 `metadata` (`0x01`).
+ *
+ * # Value & Invariants
+ * Mirrors `metadata::METADATA_BATON_BIT` (`0x01`) inside `FRAMEWORK_FULL_MASK` (`0x1F`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `framework_active_mask()` triggers `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [O.3] DOC_B1    ||
 pub const FRAMEWORK_BIT_METADATA: u32 = metadata::METADATA_BATON_BIT;                                              // ==| || [PIN] B1=0x01   ||
 /**
  * Capsule bit contributed by Block 2 `opening` (`0x02`).
+ *
+ * # Value & Invariants
+ * Mirrors `opening::OPENING_BATON_BIT` (`0x02`) inside `FRAMEWORK_FULL_MASK` (`0x1F`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `framework_active_mask()` triggers `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [O.3] DOC_B2    ||
 pub const FRAMEWORK_BIT_OPENING: u32 = opening::OPENING_BATON_BIT;                                                 // ==| || [PIN] B2=0x02   ||
 /**
  * Capsule bit contributed by Block 3 `body` (`0x04`).
+ *
+ * # Value & Invariants
+ * Mirrors `body::BODY_BATON_BIT` (`0x04`) inside `FRAMEWORK_FULL_MASK` (`0x1F`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `framework_active_mask()` triggers `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [O.3] DOC_B3    ||
 pub const FRAMEWORK_BIT_BODY: u32 = body::BODY_BATON_BIT;                                                          // ==| || [PIN] B3=0x04   ||
 /**
  * Capsule bit contributed by Block 4 `audit` (`0x08`).
+ *
+ * # Value & Invariants
+ * Mirrors `audit::AUDIT_BATON_BIT` (`0x08`) inside `FRAMEWORK_FULL_MASK` (`0x1F`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `framework_active_mask()` triggers `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [O.3] DOC_B4    ||
 pub const FRAMEWORK_BIT_AUDIT: u32 = audit::AUDIT_BATON_BIT;                                                       // ==| || [PIN] B4=0x08   ||
 /**
  * Capsule bit contributed by Block 5 `closing` (`0x10`).
+ *
+ * # Value & Invariants
+ * Mirrors `closing::CLOSING_BATON_BIT` (`0x10`) inside `FRAMEWORK_FULL_MASK` (`0x1F`).
+ *
+ * # Diagnostic & DAR Codes
+ * Cleared bit in `framework_active_mask()` triggers `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [O.3] DOC_B5    ||
 pub const FRAMEWORK_BIT_CLOSING: u32 = closing::CLOSING_BATON_BIT;                                                 // ==| || [PIN] B5=0x10   ||
 /**
  * Complete 5-capsule bitmask when Blocks `1..5` all certify cleanly (`0x1F`).
+ *
+ * # Value & Invariants
+ * Bitwise OR `0x01 | 0x02 | 0x04 | 0x08 | 0x10 == 0x1F`, pinned statically in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Missing bits in `project_framework_missing_mask` trip `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [O.3] DOC_FMK   ||
 pub const FRAMEWORK_FULL_MASK: u32 = FRAMEWORK_BIT_METADATA | FRAMEWORK_BIT_OPENING                                  // | || [O.3] FMK_0     ||
     | FRAMEWORK_BIT_BODY                                                                                             // | || [O.3] FMK_0B    ||
     | FRAMEWORK_BIT_AUDIT | FRAMEWORK_BIT_CLOSING;                                                                 // ==| || [PIN] FULL=0x1F ||
 /**
  * Cumulative foundation baton through Rung 6 (`0x003F | 0x0040 == 0x007F`).
+ *
+ * # Value & Invariants
+ * Combines Rungs `0..5` (`0x003F`) with Rung-6 `FRAMEWORK_BATON_BIT` (`0x0040`), pinned in `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Drift fails `framework_hub_static_proof` under `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_CUM   ||
 pub const FRAMEWORK_CUMULATIVE_MASK: u32 = 0x003F | FRAMEWORK_BATON_BIT;                                           // ==| || [PIN] CUM=007F  ||
 /**
  * Count of canonical `DIAG_FRWK_HUB_0701..0704` hub diagnostic presets (`4`).
+ *
+ * # Value & Invariants
+ * Fixed scalar `4`, verified statically alongside `DIAG_FRWK_HUB_*` subcodes in Block 4 `A.1`.
+ *
+ * # Diagnostic & DAR Codes
+ * Pins `[E-FRWK-0701..0704]` registry integrity (`[E-FRWK-0704 | Tryte5 251/0xFB TrapParityCrc]`).
  */                                                                                                                  // | || [O.3] DOC_CNT   ||
 pub const FRAMEWORK_HUB_DIAG_COUNT: u8 = 4;                                                                        // ==| || [PIN] DIAGS=4   ||
 /**
  * Ordered list of all 5 Universal 5-Block framework auditor identifiers.
+ *
+ * # Value & Invariants
+ * Fixed 5-element array matching `metadata..closing` auditor IDs; verified non-empty and
+ * pairwise unique inside `framework_self_audit`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty or duplicate entry trips `[E-FRWK-0704 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [O.3] DOC_AUD   ||
 pub const FRAMEWORK_AUDITORS: [&str; 5] = [                                                                          // | || [O.3] AUD_0     ||
     metadata::METADATA_AUDITOR_ID,                                                                                   // | || [O.3] AUD_1     ||
@@ -218,6 +315,12 @@ pub const FRAMEWORK_AUDITORS: [&str; 5] = [                                     
 ];                                                                                                                 // ==| || [PIN] AUDS=5    ||
 /**
  * Ordered public submodule registry for Rung 6 (`metadata`, `opening`, `body`, `audit`, `closing`).
+ *
+ * # Value & Invariants
+ * Fixed 5-element array in Block `1..5` downward DAG order (`len == 5`, pinned in `A.1`).
+ *
+ * # Diagnostic & DAR Codes
+ * Drives `FrameworkHubFlightCard::capsule_count`; drift trips `[E-FRWK-0701]`.
  */                                                                                                                  // | || [O.3] DOC_SUB   ||
 pub const FRAMEWORK_PUBLIC_SUBMODULES: [&str; 5] = [                                                                 // | || [PIN] SUBS_0    ||
     "metadata", "opening", "body", "audit", "closing",                                                               // | || [PIN] SUBS_1    ||
@@ -233,43 +336,89 @@ pub const FRAMEWORK_PUBLIC_SUBMODULES: [&str; 5] = [                            
  * Complete 5-Block structural assessment across `metadata`, `opening`, `body`, `audit`, and
  * `closing` for a single file of detected [`metadata::MetadataFileKind`].
  *
+ * # Fields
+ * - `kind`: detected [`metadata::MetadataFileKind`] governing all 5 Block auditors.
+ * - `metadata`: Block 1 Metadata Vault assessment.
+ * - `opening`: Block 2 Opening Block assessment.
+ * - `body`: Block 3 Body Block assessment.
+ * - `audit`: Block 4 Audit Block assessment.
+ * - `closing`: Block 5 Closing Block assessment.
+ *
+ * # Invariants
+ * `is_passing()` requires zero `Misaligned` tiers across Blocks `1..5`; `is_all_standard()`
+ * requires `+1:STANDARD` with zero gaps on every Block.
+ *
  * # Four-Grain Evaluation
  * Enables uniform grading across Option A closed-wall code/Shell, pure commentless RFC-8259
  * JSON, inside-root `100`-col open-border JSONC/Markdown/AsciiDoc, and non-templated `Generic`
  * files (e.g. `.gitignore`).
+ *
+ * # Diagnostic & DAR Codes
+ * Each failing Block appends its own `[E-META-0101..E-CLOS-0505]` DAR tickets to `CheckReport`.
  */                                                                                                                  // | || [O.4] DOC_EVL   ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] EVL_DRV   ||
 pub struct FrameworkEvaluation {                                                                                     // | || [O.4] EVL_DEF   ||
-    /** Detected or explicit file format kind driving all 5 Block auditors. */                                       // | || [O.4] EVL_D0    ||
+    /**
+     * Detected or explicit file format kind driving all 5 Block auditors.
+     */                                                                                                              // | || [O.4] EVL_D0    ||
     pub kind: metadata::MetadataFileKind,                                                                            // | || [O.4] EVL_F0    ||
-    /** Block 1 Metadata Vault assessment (`M.0..M.9`, tags, dates, ALGO-02 V2 seal). */                             // | || [O.4] EVL_D1    ||
+    /**
+     * Block 1 Metadata Vault assessment (`M.0..M.9`, tags, dates, ALGO-02 V2 seal).
+     */                                                                                                              // | || [O.4] EVL_D1    ||
     pub metadata: metadata::MetadataAssessment,                                                                      // | || [O.4] EVL_F1    ||
-    /** Block 2 Opening Block assessment (`O.0..O.6`, axioms, firewall & `@intake_posture`). */                      // | || [O.4] EVL_D2    ||
+    /**
+     * Block 2 Opening Block assessment (`O.0..O.6`, axioms, firewall & `@intake_posture`).
+     */                                                                                                              // | || [O.4] EVL_D2    ||
     pub opening: opening::OpeningAssessment,                                                                         // | || [O.4] EVL_F2    ||
-    /** Block 3 Body Block assessment (`B.0..B.N`, DOC triad, DAG & `@body_contract`). */                            // | || [O.4] EVL_D3    ||
+    /**
+     * Block 3 Body Block assessment (`B.0..B.N`, DOC triad, DAG & `@body_contract`).
+     */                                                                                                              // | || [O.4] EVL_D3    ||
     pub body: body::BodyAssessment,                                                                                  // | || [O.4] EVL_F3    ||
-    /** Block 4 Audit Block assessment (`A.0..A.6`, 4x4 proofs, Proof Sheet & DAR map). */                           // | || [O.4] EVL_D4    ||
+    /**
+     * Block 4 Audit Block assessment (`A.0..A.6`, 4x4 proofs, Proof Sheet & DAR map).
+     */                                                                                                              // | || [O.4] EVL_D4    ||
     pub audit: audit::AuditAssessment,                                                                               // | || [O.4] EVL_F4    ||
-    /** Block 5 Closing Block assessment (`C.0..C.5`, T4 switches, Commit Law & 3rd key). */                         // | || [O.4] EVL_D5    ||
+    /**
+     * Block 5 Closing Block assessment (`C.0..C.5`, T4 switches, Commit Law & 3rd key).
+     */                                                                                                              // | || [O.4] EVL_D5    ||
     pub closing: closing::ClosingAssessment,                                                                         // | || [O.4] EVL_F5    ||
 }                                                                                                                    // | || [O.4] EVL_END   ||
 /**
  * Quad-state T4 outcome for the Rung-6 Framework capstone hub (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: all 5 capsules (`0x1F`) certified -> Rung-6 baton `0x0040` released.
- * - `Await (0)`: partial capsule mask resting calmly (`E-FRWK-0703`).
- * - `Rollback (-1)`: zero active capsules (`E-FRWK-0702`).
- * - `Halt (-2)`: broken lower seal, zero expected mask, or self-audit halt (`E-FRWK-0701`/`0704`).
+ * - `Await (0)`: partial capsule mask resting calmly.
+ * - `Rollback (-1)`: zero active capsules caught.
+ * - `Halt (-2)`: broken lower seal, zero expected mask, or self-audit/registry halt.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte scalar matching Track 0 T4 ordering (`1, 0, -1, -2`).
+ *
+ * # Invariants
+ * Only `Proceed (+1)` satisfies `can_commit_framework_hub` for `0x1F -> 0x0040` release.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)` -> `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)` -> `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
+ * - `Rollback (-1)` -> `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`.
+ * - `Halt (-2)` -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]` /
+ *   `[E-FRWK-0704 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum FrameworkHubStatus {                                                                                        // | || [O.4] ST_DEF    ||
-    /** All 5 Block capsules certified cleanly (`0x1F -> 0x0040`, `+1:PROCEED`). */                                  // | || [O.4] ST_D1     ||
+    /**
+     * All 5 Block capsules certified cleanly (`0x1F -> 0x0040`, `+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Partial capsule rollup resting cleanly (`0:AWAIT`, `E-FRWK-0703`). */                                        // | || [O.4] ST_D2     ||
+    /**
+     * Partial capsule rollup resting cleanly (`0:AWAIT`, `E-FRWK-0703`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Zero active Block capsules caught (`-1:ROLLBACK`, `E-FRWK-0702`). */                                         // | || [O.4] ST_D3     ||
+    /**
+     * Zero active Block capsules caught (`-1:ROLLBACK`, `E-FRWK-0702`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
     /**
      * Zero expected mask, lower seal break, or registry/audit halt (`NULL:HALT`, `E-FRWK-0701`).
@@ -279,56 +428,123 @@ pub enum FrameworkHubStatus {                                                   
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding Rung-6 Framework Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `active_mask (4B) + expected_mask (4B) + macro_cpi (1B) + micro_si (1B) + capsule_count (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `active_mask`: active 5-capsule bitmask earned across `metadata..closing` (`0x00..=0x1F`).
+ * - `expected_mask`: expected full 5-capsule bitmask (`FRAMEWORK_FULL_MASK = 0x1F`).
+ * - `macro_cpi`: Macro CPI- ground clarity (`+1` clear, `-2` trip).
+ * - `micro_si`: Micro -SI capstone verdict (`+1/0/-1/-2`).
+ * - `capsule_count`: registered 5-Block capsule count (`5`).
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * `can_commit_framework_hub` requires `expected_mask == 0x1F`, zero missing bits,
+ * `macro_cpi > 0`, `micro_si == +1`, and `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via `project_framework_diag_tag` onto `"E-FRWK-0701"`, `"E-FRWK-0702"`,
+ * `"E-FRWK-0703"`, or `"CLEAR"`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct FrameworkHubFlightCard {                                                                                  // | || [O.4] FC_DEF    ||
-    /** Active 5-capsule bitmask earned across `metadata..closing` (`0x00..=0x1F`). */                               // | || [O.4] FC_D1     ||
+    /**
+     * Active 5-capsule bitmask earned across `metadata..closing` (`0x00..=0x1F`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub active_mask: u32,                                                                                            // | || [POD] ACTIVE    ||
-    /** Expected full 5-capsule bitmask (`FRAMEWORK_FULL_MASK = 0x1F`). */                                           // | || [O.4] FC_D2     ||
+    /**
+     * Expected full 5-capsule bitmask (`FRAMEWORK_FULL_MASK = 0x1F`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub expected_mask: u32,                                                                                          // | || [POD] EXPECT    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Count of registered 5-Block capsules (`5`). */                                                               // | || [O.4] FC_D5     ||
+    /**
+     * Count of registered 5-Block capsules (`5`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub capsule_count: u8,                                                                                           // | || [POD] CAPS      ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding Rung-6 Framework Proof Sheet POD synthesized in `A.5`.
  *
- * Evaluates all 5 capsule Proof Sheets once (`1x`) and locks `earned_baton` non-zero
- * (`FRAMEWORK_BATON_BIT = 0x0040` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
+ * # Fields
+ * - `earned_baton`: packs `FRAMEWORK_BATON_BIT` (`0x0040`) in high 16 bits when valid, else `0`.
+ * - `criteria_mask`: 4-bit pass mask across Sec 1..Sec 4 (`0x000F` full pass).
+ * - `escalation_code`: DAR subcode (`0` clear, `701` halt, `702` empty, `703` partial, `704` reg).
+ * - `sec1_verify..sec4_emerge`: per-section T4 verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`: monotone meet-semilattice rollups.
+ * - `reserved`: explicit zero tail byte (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * Evaluates all 5 capsule Proof Sheets once (`1x`); `earned_baton` is non-zero strictly when
+ * `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 701`: `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
+ * - `escalation_code == 702`: `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`.
+ * - `escalation_code == 703`: `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
+ * - `escalation_code == 704`: `[E-FRWK-0704 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct FrameworkHubProofSheet {                                                                                  // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`FRAMEWORK_BATON_BIT = 0x0040` in high 16 bits, else `0`). */                             // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`FRAMEWORK_BATON_BIT = 0x0040` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `701` halt, `702` empty, `703` partial, `704` reg). */                     // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `701` halt, `702` empty, `703` partial, `704` reg).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seal verdict (`+1` or `-2`). */                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers & downward seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 five-capsule Proof Sheet 1x rollup verdict (`+1` or `-2`). */                                      // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 five-capsule Proof Sheet 1x rollup verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 mask evaluator verdict (`+1/0/-1/-2`). */                                                          // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 mask evaluator verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -367,6 +583,19 @@ impl FrameworkEvaluation {                                                      
     /**
      * Returns `true` when all five Block assessments (`metadata..closing`) passed with zero hard
      * errors (`Standard`, `Minimal`, or `AlignedOutdated`).
+     *
+     * # Arguments
+     * - `&self`: Reference to the unified [`FrameworkEvaluation`].
+     *
+     * # Returns
+     * `true` iff every Block `1..5` assessment is in a passing non-`Misaligned` tier.
+     *
+     * # Panics & Invariants
+     * Never panics (`const fn`, zero heap); pure conjunction over all five Block tiers.
+     *
+     * # Diagnostic & DAR Codes
+     * - `true` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+     * - `false` -> one or more Block `1..5` `DIAG_*` hard errors emitted (`NULL:ERROR`).
      */                                                                                                              // | || [B.1] DOC_PS    ||
     #[must_use]                                                                                                      // | || [B.1] MU_PS     ||
     pub const fn is_passing(&self) -> bool {                                                                         // | || [B.1] FN_PS     ||
@@ -379,6 +608,19 @@ impl FrameworkEvaluation {                                                      
     /**
      * Returns `true` strictly when every Block (`1..5`) reached `+1:STANDARD` with zero upgrade
      * debt gaps.
+     *
+     * # Arguments
+     * - `&self`: Reference to the unified [`FrameworkEvaluation`].
+     *
+     * # Returns
+     * `true` iff all five Block assessments (`metadata..closing`) achieved `+1:STANDARD`.
+     *
+     * # Panics & Invariants
+     * Never panics; zero heap allocation; stricter than [`FrameworkEvaluation::is_passing`].
+     *
+     * # Diagnostic & DAR Codes
+     * - `true` -> full `5/5 +1:STANDARD` closure (`[Tryte5 246/0xF6 Proceed]`).
+     * - `false` -> upgrade debt (`[Tryte5 245/0xF5 Await]`) or hard error (`NULL:ERROR`).
      */                                                                                                              // | || [B.1] DOC_AS    ||
     #[must_use]                                                                                                      // | || [B.1] MU_AS     ||
     pub fn is_all_standard(&self) -> bool {                                                                          // | || [B.1] FN_AS     ||
@@ -393,6 +635,18 @@ impl FrameworkEvaluation {                                                      
  * Classifies any filesystem path into its canonical [`metadata::MetadataFileKind`] across all
  * 16 supported file kinds (`Adoc..Generic`), routing unknown/non-templated files (such as
  * `.gitignore`) cleanly to [`metadata::MetadataFileKind::Generic`].
+ *
+ * # Arguments
+ * - `path`: Filesystem path whose filename and extension determine the file kind.
+ *
+ * # Returns
+ * The resolved [`metadata::MetadataFileKind`] variant (always total; falls back to `Generic`).
+ *
+ * # Panics & Invariants
+ * Never panics; performs pure path-name inspection with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-emitting classifier feeding Blocks `1..5` (`[Tryte5 246/0xF6 Proceed]`).
  */                                                                                                                  // | || [B.1] DOC_DK    ||
 #[must_use]                                                                                                          // | || [B.1] MU_DK     ||
 pub fn detect_framework_file_kind(path: &Path) -> metadata::MetadataFileKind {                                       // | || [B.1] FN_DK     ||
@@ -403,10 +657,24 @@ pub fn detect_framework_file_kind(path: &Path) -> metadata::MetadataFileKind {  
  * `closing`) sequentially over in-memory `text`, appending localized `[B<n>:<room>]` DAR tickets
  * and tier summaries cleanly onto `report`.
  *
+ * # Arguments
+ * - `path`: Target file path used for kind-aware checks and diagnostic attribution.
+ * - `text`: Full UTF-8 source or document text to evaluate across Blocks `1..5`.
+ * - `kind`: Pre-classified [`metadata::MetadataFileKind`] governing four-grain rules.
+ * - `rules`: Active [`RuleSet`] configuration governing all five capsules.
+ * - `report`: Mutable [`CheckReport`] collecting DAR issues and Block `1..5` tier tallies.
+ *
+ * # Returns
+ * A [`FrameworkEvaluation`] bundling `kind` and all five per-Block assessments.
+ *
+ * # Panics & Invariants
+ * Never panics; evaluates Blocks strictly in `1 -> 2 -> 3 -> 4 -> 5` order without mutation of
+ * `text` or disk I/O.
+ *
  * # Diagnostic & DAR Codes
- * - Block 1: `DIAG_META_0101..0105` | Block 2: `DIAG_OPEN_0201..0205`
- * - Block 3: `DIAG_BODY_0301..0305` | Block 4: `DIAG_AUDT_0401..0405`
- * - Block 5: `DIAG_CLOS_0501..0505`
+ * - Block 1: `DIAG_META_0101..0105` | Block 2: `DIAG_OPEN_0201..0205`.
+ * - Block 3: `DIAG_BODY_0301..0305` | Block 4: `DIAG_AUDT_0401..0405`.
+ * - Block 5: `DIAG_CLOS_0501..0505`.
  */                                                                                                                  // | || [B.1] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.1] MU_EV     ||
 pub fn evaluate_framework_content_with_rules(                                                                        // | || [B.1] FN_EV0    ||
@@ -424,8 +692,22 @@ pub fn evaluate_framework_content_with_rules(                                   
  * Reads `path` from disk, classifies its [`metadata::MetadataFileKind`] via
  * [`detect_framework_file_kind`], and evaluates all five Universal 5-Block capsules cleanly.
  *
+ * # Arguments
+ * - `path`: Filesystem path of the target file to read and evaluate.
+ * - `rules`: Active [`RuleSet`] governing all five Block capsules.
+ * - `report`: Mutable [`CheckReport`] collecting DAR tickets and per-Block tier counts.
+ *
+ * # Returns
+ * `Ok(FrameworkEvaluation)` after evaluating Blocks `1..5` over the file contents.
+ *
  * # Errors
  * Propagates any [`std::io::Error`] encountered while reading `path` as UTF-8 text.
+ *
+ * # Panics & Invariants
+ * Never panics; read-only filesystem operation that never mutates `path`.
+ *
+ * # Diagnostic & DAR Codes
+ * On `Ok`, delegates localized `[B<n>:<room>]` emission across `DIAG_META_0101..DIAG_CLOS_0505`.
  */                                                                                                                  // | || [B.1] DOC_AF    ||
 pub fn audit_framework_file_with_rules(                                                                              // | || [B.1] FN_AF0    ||
     path: &Path, rules: &RuleSet, report: &mut CheckReport,                                                          // | || [B.1] FN_AF1    ||
@@ -444,9 +726,21 @@ pub fn audit_framework_file_with_rules(                                         
 /**
  * Computes the live 5-bit readiness mask (`0x00..=0x1F`) across `metadata..closing`.
  *
+ * # Arguments
+ * Takes no arguments; probes each of the five Block capsule readiness functions once.
+ *
+ * # Returns
+ * Bitmask (`0x00..=0x1F`) setting `0x01` (`metadata`), `0x02` (`opening`), `0x04` (`body`),
+ * `0x08` (`audit`), and `0x10` (`closing`) for each capsule passing self-audit.
+ *
+ * # Panics & Invariants
+ * Never panics; strictly bounded to `FRAMEWORK_FULL_MASK` (`0x1F`).
+ *
  * # Diagnostic & DAR Codes
- * Any cleared bit (`FRAMEWORK_FULL_MASK & !mask`) maps cleanly to its failing Block capsule
- * (`0x01` B1, `0x02` B2, `0x04` B3, `0x08` B4, `0x10` B5) under `DIAG_FRWK_HUB_PARTIAL`.
+ * - `0x1F` -> all five capsules ready (`[Tryte5 246/0xF6 Proceed]`).
+ * - Any cleared bit (`FRAMEWORK_FULL_MASK & !mask`) maps cleanly to its failing Block capsule
+ *   under `[E-FRWK-0703 | Tryte5 245/0xF5 Await]` (`0x00` ->
+ *   `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`).
  */                                                                                                                  // | || [B.2] DOC_AM    ||
 #[must_use]                                                                                                          // | || [B.2] MU_AM     ||
 pub fn framework_active_mask() -> u32 {                                                                              // | || [B.2] FN_AM     ||
@@ -468,11 +762,22 @@ pub fn framework_active_mask() -> u32 {                                         
 /**
  * Evaluates a live 5-capsule bitmask against `expected_mask` into [`FrameworkHubStatus`].
  *
+ * # Arguments
+ * - `active_mask`: Live 5-bit readiness bitmask from [`framework_active_mask`].
+ * - `expected_mask`: Required non-zero bitmask (normally `FRAMEWORK_FULL_MASK = 0x1F`).
+ *
+ * # Returns
+ * [`FrameworkHubStatus::Halt`], [`FrameworkHubStatus::Rollback`], [`FrameworkHubStatus::Proceed`],
+ * or [`FrameworkHubStatus::Await`].
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks `expected_mask == 0` Halt trap first.
+ *
  * # Diagnostic & DAR Codes
- * - `expected_mask == 0` -> `Halt` (`[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`)
- * - `active_mask == 0` -> `Rollback` (`[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`)
- * - `(active_mask & expected_mask) == expected_mask` -> `Proceed` (`+1:PROCEED`)
- * - Partial non-zero subset -> `Await` (`[E-FRWK-0703 | Tryte5 245/0xF5 Await]`)
+ * - `expected_mask == 0` -> `Halt` (`[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`).
+ * - `active_mask == 0` -> `Rollback` (`[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - `(active_mask & expected_mask) == expected_mask` -> `Proceed` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Partial non-zero subset -> `Await` (`[E-FRWK-0703 | Tryte5 245/0xF5 Await]`).
  */                                                                                                                  // | || [B.3] DOC_ES    ||
 #[must_use]                                                                                                          // | || [B.3] MU_ES     ||
 pub const fn framework_eval_status(active_mask: u32, expected_mask: u32) -> FrameworkHubStatus {                     // | || [B.3] FN_ES     ||
@@ -484,6 +789,23 @@ pub const fn framework_eval_status(active_mask: u32, expected_mask: u32) -> Fram
 /**
  * Capstone triad gate verifying all Rungs `1..5` (`0x003F`) and 5-capsule seals plus
  * [`framework_active_mask`].
+ *
+ * # Arguments
+ * - `expected_mask`: Required 5-capsule bitmask (normally `FRAMEWORK_FULL_MASK = 0x1F`).
+ *
+ * # Returns
+ * [`FrameworkHubStatus::Halt`] if any downward seal (`ERROR_SEALED..CLOSING_SEALED`) is not `1`
+ * or `expected_mask == 0`; otherwise the [`framework_eval_status`] projection of
+ * [`framework_active_mask`].
+ *
+ * # Panics & Invariants
+ * Never panics; guards all ten downward Rung `1..6E` joint baton pins before evaluating capsules.
+ *
+ * # Diagnostic & DAR Codes
+ * - Broken seal or zero mask -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
+ * - Zero active capsules -> `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`.
+ * - Partial active capsules -> `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
+ * - Full `0x1F` closure -> `[Tryte5 246/0xF6 Proceed]`.
  */                                                                                                                  // | || [B.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [B.3] MU_TG     ||
 pub fn framework_triad_gate(expected_mask: u32) -> FrameworkHubStatus {                                              // | || [B.3] FN_TG     ||
@@ -547,6 +869,21 @@ const _: () = assert!(                                                          
 /**
  * Compile-time `const` proof certifying Rung-6 capstone ABI sizes, `0x1F -> 0x0040 / 0x007F`
  * baton masks, all 4 `DIAG_FRWK_HUB_0701..0704` codes, and Rungs `1..6E` downward seals.
+ *
+ * # Arguments
+ * Takes no arguments; evaluates compile-time POD, mask, diagnostic, and seal constants only.
+ *
+ * # Returns
+ * `true` when `FrameworkHubFlightCard` (`12` B), `FrameworkHubProofSheet` (`16` B),
+ * `FRAMEWORK_HUB_REV` (`5`), `0x0040`/`0x1F`/`0x007F`, `FRAMEWORK_HUB_DIAG_COUNT == 4`, and all
+ * ten downward seals (`ERROR_SEALED..CLOSING_SEALED`) hold.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap). Any mismatch trips Block 4 `A.1` static assertions.
+ *
+ * # Diagnostic & DAR Codes
+ * - All pins verified -> `[Tryte5 246/0xF6 Proceed]`.
+ * - Any pin broken -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn framework_hub_static_proof() -> bool {                                                                  // | || [A.1] FN_SP     ||
@@ -572,8 +909,23 @@ pub const fn framework_hub_static_proof() -> bool {                             
  * Cascades self-audit checks across static calipers, [`FRAMEWORK_AUDITORS`] uniqueness, and all
  * five Universal 5-Block capsule hubs (`metadata`, `opening`, `body`, `audit`, `closing`).
  *
+ * # Arguments
+ * Takes no arguments; runs deterministic zero-I/O checks across all five capsules in `1..5` order.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, roster uniqueness, and all five capsule self-audits pass.
+ *
  * # Errors
- * Returns `"E-FRWK-0701"`, `"E-FRWK-0704"`, or the first failing capsule's error tag.
+ * Returns `Err("E-FRWK-0701")` on caliper failure, `Err("E-FRWK-0704")` on empty or duplicate
+ * auditor roster IDs, or the first failing capsule's error tag (`E-META-0106..E-CLOS-0506`).
+ *
+ * # Panics & Invariants
+ * Never panics; zero filesystem I/O and non-destructive across all five downward hubs.
+ *
+ * # Diagnostic & DAR Codes
+ * - Full cascade green -> `[Tryte5 246/0xF6 Proceed]`.
+ * - Caliper failure -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
+ * - Roster drift -> `[E-FRWK-0704 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn framework_self_audit() -> Result<(), &'static str> {                                                          // | || [A.2] FN_SA     ||
     if !framework_hub_static_proof() { return Err("E-FRWK-0701"); }                                                  // | || [A.2] SA_SP     ||
@@ -611,6 +963,22 @@ pub fn framework_self_audit() -> Result<(), &'static str> {                     
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`always_pass`): confirms all five Block capsules (`0x1F`) commit Rung-6 baton
+     * `0x0040` and unified 5-Block evaluation passes on non-templated `.gitignore` (`Generic`).
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if `0x1F -> 0x0040` rollup or Generic evaluation drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[Tryte5 246/0xF6 Proceed]` baton `0x0040` commit and zero-error `Generic` pass.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_framework_hub_sec1_always_pass_five_capsules_and_generic_eval() {                                        // | || [A.4] SEC1_PASS ||
         let card = framework_flight_card();                                                                          // | || [A.4] T1_CARD   ||
@@ -628,6 +996,23 @@ mod tests {                                                                     
         assert_eq!(ev.kind, metadata::MetadataFileKind::Generic);                                                    // | || [A.4] T1_KD     ||
         assert!(ev.is_passing() && rep.error_count() == 0);                                                          // | || [A.4] T1_OK     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`never_fail`): verifies zero active capsules route to `Rollback`, zero expected mask
+     * routes to `Halt`, and partial `0x03` cards compute missing `0x1C` and refuse commit.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if Halt, Rollback, missing-mask `0x1C`, or `E-FRWK-0703` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`, `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`,
+     * and `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_framework_hub_sec2_never_fail_guards_and_fault_cards() {                                                 // | || [A.4] SEC2_FAIL ||
         assert_eq!(framework_eval_status(0, FRAMEWORK_FULL_MASK), FrameworkHubStatus::Rollback);                     // | || [A.4] T2_RB     ||
@@ -640,6 +1025,22 @@ mod tests {                                                                     
         assert_eq!(project_framework_missing_mask(&bad), 0x1C);                                                      // | || [A.4] T2_MSE    ||
         assert_eq!(commit_framework_rung_baton(&bad), Err("E-FRWK-0703"));                                           // | || [A.4] T2_NCMT   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`invariants`): certifies [`detect_framework_file_kind`] across Shell, JSON, JSONC,
+     * and `.gitignore` (`Generic`), plus `FRAMEWORK_AUDITORS.len() == 5` and `0x007F` cumulative.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if path classification, roster count, or `0x007F` mask regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards against roster/mask drift (`[E-FRWK-0704 | Tryte5 251/0xFB TrapParityCrc]`).
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_framework_hub_sec3_invariants_file_kind_routing_and_ids() {                                              // | || [A.4] SEC3_INV  ||
         use metadata::MetadataFileKind as K;                                                                         // | || [A.4] T3_USE    ||
@@ -652,6 +1053,25 @@ mod tests {                                                                     
         assert_eq!(FRAMEWORK_AUDITORS.len(), 5);                                                                     // | || [A.4] T3_LEN    ||
         assert_eq!(FRAMEWORK_CUMULATIVE_MASK, 0x007F);                                                               // | || [A.4] T3_CUM    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`emerge`): verifies [`framework_proof_sheet`], [`framework_self_audit`],
+     * [`is_framework_auditor_ready`], and [`FRAMEWORK_MODULE_ID`] for valid (`0x1F`) and zero (`0`)
+     * masks.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if 16B Proof Sheet validity, `0x0040` baton, zero-mask
+     * refusal, or canonical `FRAMEWORK_MODULE_ID` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `1x` baton `0x0040` synthesis (`[Tryte5 246/0xF6 Proceed]`) and zero-mask halt
+     * (`[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_framework_hub_sec4_emergence_readiness_and_proof_sheet() {                                               // | || [A.4] SEC4_EMER ||
         let ps_ok = framework_proof_sheet(FRAMEWORK_FULL_MASK);                                                      // | || [A.4] T4_PSOK   ||
@@ -679,9 +1099,23 @@ mod tests {                                                                     
  * Evaluates all 5 Universal Block capsule Proof Sheets once (`1x`) and synthesizes a 16B
  * [`FrameworkHubProofSheet`] releasing Rung-6 Baton `0x0040` (`0x007F` cumulative).
  *
+ * # Arguments
+ * - `expected_mask`: Required 5-capsule bitmask (normally `FRAMEWORK_FULL_MASK = 0x1F`).
+ *
+ * # Returns
+ * A 16-byte [`FrameworkHubProofSheet`] carrying section verdicts, `criteria_mask`,
+ * `escalation_code` (`0`, `701`, `702`, or `703`), and `earned_baton` (`0x0040 << 16` when valid
+ * and `t4_verdict >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; invokes each downward Block capsule Proof Sheet exactly once (`1x`) with
+ * `reserved == 0`.
+ *
  * # Diagnostic & DAR Codes
- * - Packs `FRAMEWORK_BATON_BIT` (`0x0040`) in high 16 bits strictly when all 4 sections hold.
- * - Sets `escalation_code` to `701` (`Halt`), `702` (`Empty`), or `703` (`Partial`) on fault.
+ * - All 4 sections hold (`0x1F`) -> `escalation_code = 0` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Partial capsule rollup -> `escalation_code = 703` (`[E-FRWK-0703 | Tryte5 245/0xF5 Await]`).
+ * - Zero active capsules -> `escalation_code = 702` (`[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Caliper or zero-mask halt -> `escalation_code = 701` (`[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn framework_proof_sheet(expected_mask: u32) -> FrameworkHubProofSheet {                                         // | || [A.5] FN_PS     ||
@@ -758,11 +1192,24 @@ pub fn framework_proof_sheet(expected_mask: u32) -> FrameworkHubProofSheet {    
 /**
  * Synthesizes a 12-byte [`FrameworkHubFlightCard`] from [`framework_proof_sheet`] in one pass.
  *
+ * # Arguments
+ * Takes no arguments; evaluates [`framework_proof_sheet`] against `FRAMEWORK_FULL_MASK` (`0x1F`).
+ *
+ * # Returns
+ * A fixed 12-byte [`FrameworkHubFlightCard`] packing `active_mask`, `expected_mask = 0x1F`,
+ * `macro_cpi`, `micro_si`, `capsule_count = 5`, and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`framework_proof_sheet`] once (`1x`) and falls back to
+ * [`framework_active_mask`] only when Section 2 detects missing capsule bits.
+ *
  * # Diagnostic & DAR Codes
- * - All 5 capsules (`0x1F`) ready -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Partial capsule rollup -> `micro_si = 0` (`CLEAR:AWAIT`, `E-FRWK-0703`)
- * - Zero capsules ready -> `micro_si = -1` (`THROW:ROLLBACK`, `E-FRWK-0702`)
- * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2` (`E-FRWK-0701`)
+ * - All 5 capsules (`0x1F`) ready -> `macro_cpi = +1`, `micro_si = +1`
+ *   (`[Tryte5 246/0xF6 Proceed]`).
+ * - Partial capsule rollup -> `micro_si = 0` (`[E-FRWK-0703 | Tryte5 245/0xF5 Await]`).
+ * - Zero capsules ready -> `micro_si = -1` (`[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`).
+ * - Self-audit or registry failure -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn framework_flight_card() -> FrameworkHubFlightCard {                                                           // | || [C.1] FN_FC     ||
@@ -784,13 +1231,36 @@ pub fn framework_flight_card() -> FrameworkHubFlightCard {                      
 /**
  * Returns `true` when all 5 Universal Block capsules (`metadata..closing`) pass self-audit.
  *
+ * # Arguments
+ * Takes no arguments; delegates directly to [`framework_self_audit`].
+ *
+ * # Returns
+ * `true` when [`framework_self_audit`] yields `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero filesystem I/O.
+ *
  * # Diagnostic & DAR Codes
- * Returns `false` whenever any capsule trips `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
+ * - `true` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_framework_auditor_ready() -> bool { framework_self_audit().is_ok() }                                     // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise capstone readiness label (`"READY"` or `"UNAVAILABLE"`) for Rung-6 telemetry.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_framework_auditor_ready`].
+ *
+ * # Returns
+ * Static ASCII status label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation for the returned string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn framework_hub_status() -> &'static str {                                                                      // | || [C.1] FN_STS    ||
@@ -810,6 +1280,22 @@ pub fn framework_hub_status() -> &'static str {                                 
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`FrameworkHubFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`FrameworkHubFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt precedence before Rollback, Await, Proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR:PROCEED"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"CLEAR:AWAIT"` -> `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
+ * - `"THROW:ROLLBACK"` -> `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`.
+ * - `"TRIP:HALT"` -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_framework_hub_rail(card: &FrameworkHubFlightCard) -> &'static str {                             // | || [C.2] FN_PRL    ||
@@ -820,6 +1306,20 @@ pub const fn project_framework_hub_rail(card: &FrameworkHubFlightCard) -> &'stat
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Computes the exact missing 5-Block capsule bitmask (`expected_mask & !active_mask`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`FrameworkHubFlightCard`].
+ *
+ * # Returns
+ * Bitmask of missing capsule bits (`0x01` B1, `0x02` B2, `0x04` B3, `0x08` B4, `0x10` B5; `0`
+ * when complete).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); pure bitwise mask operation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `0` -> full `0x1F` closure (`[Tryte5 246/0xF6 Proceed]`).
+ * - Non-zero -> pinpoints missing capsule bits under `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [C.2] DOC_MIS   ||
 #[must_use]                                                                                                          // | || [C.2] MU_MIS    ||
 pub const fn project_framework_missing_mask(card: &FrameworkHubFlightCard) -> u32 {                                  // | || [C.2] FN_MIS    ||
@@ -828,11 +1328,20 @@ pub const fn project_framework_missing_mask(card: &FrameworkHubFlightCard) -> u3
 /**
  * Maps [`FrameworkHubFlightCard`] onto its canonical static DAR diagnostic tag string.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`FrameworkHubFlightCard`].
+ *
+ * # Returns
+ * Static DAR tag: `"E-FRWK-0701"`, `"E-FRWK-0702"`, `"E-FRWK-0703"`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); evaluates safe-stop Halt and zero-mask precedence first.
+ *
  * # Diagnostic & DAR Codes
- * - `"E-FRWK-0701"`: capstone halt or zero expected mask
- * - `"E-FRWK-0702"`: zero active Block capsules (`Rollback`)
- * - `"E-FRWK-0703"`: partial missing capsule bits (`Await`)
- * - `"CLEAR"`: full `0x1F` 5-capsule closure verified cleanly
+ * - `"E-FRWK-0701"` (`[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`): capstone halt or zero mask.
+ * - `"E-FRWK-0702"` (`[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`): zero active Block capsules.
+ * - `"E-FRWK-0703"` (`[E-FRWK-0703 | Tryte5 245/0xF5 Await]`): partial missing capsule bits.
+ * - `"CLEAR"` (`[Tryte5 246/0xF6 Proceed]`): full `0x1F` 5-capsule closure verified cleanly.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_framework_diag_tag(card: &FrameworkHubFlightCard) -> &'static str {                             // | || [C.2] FN_TAG    ||
@@ -843,6 +1352,20 @@ pub const fn project_framework_diag_tag(card: &FrameworkHubFlightCard) -> &'stat
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`FrameworkHubFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`FrameworkHubFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); return value is strictly bounded in `243..=246`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` (`0xF6`) -> `Proceed` | `245` (`0xF5`) -> `Await` (`E-FRWK-0703`).
+ * - `244` (`0xF4`) -> `Rollback` (`E-FRWK-0702`) | `243` (`0xF3`) -> `Halt` (`E-FRWK-0701`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_framework_hub_tryte5(card: &FrameworkHubFlightCard) -> u8 {                                     // | || [C.2] FN_PT5    ||
@@ -860,10 +1383,24 @@ pub const fn project_framework_hub_tryte5(card: &FrameworkHubFlightCard) -> u8 {
 // || | - - [ Group C.3.1.a: Authoritative Capstone ID & Joint Baton ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity for `auditors::framework` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * `"omnicode.track7.validator.omnicheck.auditors.framework"`; guaranteed non-empty and checked
+ * by [`can_commit_framework_hub`] and Block 4 inline tests.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const FRAMEWORK_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.auditors.framework";                    // ==| || [C.3] SEAL_ID   ||
 /**
  * Earned compile-time joint baton certifying Rung-6 Framework capstone closure (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1`; asserted at compile time by `auditors/mod.rs` and Rung `7+` consumers
+ * before upper-rung modules compile over Rung 6 (`0x0040`, `0x007F` cumulative).
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const FRAMEWORK_SEALED: u32 = 1;                                                                               // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -876,6 +1413,22 @@ pub const FRAMEWORK_SEALED: u32 = 1;                                            
 // || | - - [ Group C.4.1.a: Pass-On Predicate & Atomic Rung-6 Baton Gate ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-6 baton `0x0040`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`FrameworkHubFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `FRAMEWORK_SEALED == 1`, `expected_mask == FRAMEWORK_FULL_MASK`,
+ * `project_framework_missing_mask(card) == 0`, `macro_cpi > 0`, `micro_si == Proceed`, and
+ * `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); refuses partial, rollback, or halted capstone cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> Rung-6 baton `0x0040` eligible under `[Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> rejected under `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`,
+ *   `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`, or `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_framework_hub(card: &FrameworkHubFlightCard) -> bool {                                       // | || [C.4] FN_CAN    ||
@@ -890,8 +1443,24 @@ pub const fn can_commit_framework_hub(card: &FrameworkHubFlightCard) -> bool {  
 /**
  * Atomically verifies [`can_commit_framework_hub`] before releasing Rung-6 baton `0x0040`.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`FrameworkHubFlightCard`].
+ *
+ * # Returns
+ * `Ok(FRAMEWORK_BATON_BIT)` (`0x0040`) when [`can_commit_framework_hub`] holds.
+ *
  * # Errors
- * Returns `"E-FRWK-0701"`, `"E-FRWK-0702"`, or `"E-FRWK-0703"` when Commit Law refuses.
+ * Returns `Err("E-FRWK-0701")`, `Err("E-FRWK-0702")`, or `Err("E-FRWK-0703")` from
+ * [`project_framework_diag_tag`] when Commit Law refuses baton release.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject gate with no partial release.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(0x0040)` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `Err("E-FRWK-0703")` -> `[E-FRWK-0703 | Tryte5 245/0xF5 Await]`.
+ * - `Err("E-FRWK-0702")` -> `[E-FRWK-0702 | Tryte5 244/0xF4 Rollback]`.
+ * - `Err("E-FRWK-0701")` -> `[E-FRWK-0701 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_framework_rung_baton(                                                                            // | || [C.4] FN_CMT0   ||
     card: &FrameworkHubFlightCard,                                                                                   // | || [C.4] FN_CMT1   ||

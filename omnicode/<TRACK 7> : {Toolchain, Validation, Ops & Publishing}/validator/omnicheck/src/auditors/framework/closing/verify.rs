@@ -142,15 +142,37 @@ use super::types::{                                                             
 // || | - - [ Group O.3.1.a: `CLOSING_VERIFY_MODULE_ID`, `CLOSING_VERIFY_REV` & `CLOSING_VERIFY_BATON_BIT` ] - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Fixed ASCII path `"omnicode.track7.validator.omnicheck.auditors.framework.closing.verify"`,
+ * verified non-empty at compile time in `closing_verify_static_proof`.
+ *
+ * # Diagnostic & DAR Codes
+ * Aliased by Block 5 `C.3` `CLOSING_VERIFY_CLOSING_ID`; empty ID trips `[E-CLOS-0506]`.
  */                                                                                                                  // | || [O.3] DOC_ID    ||
 pub const CLOSING_VERIFY_MODULE_ID: &str =                                                                           // | || [O.3] ID_0      ||
     "omnicode.track7.validator.omnicheck.auditors.framework.closing.verify";                                       // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `closing::verify` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed scalar `5`, locked statically in Block 4 `A.1` calipers alongside
+ * `CLOSING_VERIFY_BATON_BIT`.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift fails `closing_verify_static_proof` under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CLOSING_VERIFY_REV: u32 = 5;                                                                             // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `closing::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x04` inside Block 5 `CLOSING_FULL_MASK` (`0x01 | 0x02 | 0x04 == 0x07`),
+ * packed into high 16 bits of [`ClosingVerifyProofSheet::earned_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Released strictly by `commit_closing_verify_baton`; refused under `[E-CLOS-0503]` /
+ * `[E-CLOS-0504]` / `[E-CLOS-0506]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CLOSING_VERIFY_BATON_BIT: u32 = 0x04;                                                                    // ==| || [PIN] BIT=0x04  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -163,77 +185,162 @@ pub const CLOSING_VERIFY_BATON_BIT: u32 = 0x04;                                 
 /**
  * Quad-state T4 outcome for `closing::verify` Block 5 policy grading (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: `ClosingTier::Standard` verified with zero hard errors.
  * - `Await (0)`: clean `ClosingTier::Minimal` or `ClosingTier::AlignedOutdated` resting cleanly.
  * - `Rollback (-1)`: `ClosingTier::Misaligned` emitting localized `DIAG_CLOS_0501..0505` tickets.
- * - `Halt (-2)`: lower-leaf interlock or verifier self-audit failure (`E-CLOS-0506`).
+ * - `Halt (-2)`: lower-leaf interlock or verifier self-audit failure.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte scalar matching Track 0 T4 ordering (`1, 0, -1, -2`).
+ *
+ * # Invariants
+ * Non-negative values (`>= 0`) satisfy Commit Law; negative values refuse leaf baton `0x04`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)` -> `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)` -> `[Tryte5 245/0xF5 Await]` (`CLEAR`).
+ * - `Rollback (-1)` -> `[E-CLOS-0501..0505]` emitted on `CheckReport`.
+ * - `Halt (-2)` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum ClosingVerifyStatus {                                                                                       // | || [O.4] ST_DEF    ||
-    /** Block 5 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`). */                                // | || [O.4] ST_D1     ||
+    /**
+     * Block 5 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Clean `0:MINIMAL` or `-1:OUTDATED` Block 5 resting with zero errors (`0:AWAIT`). */                          // | || [O.4] ST_D2     ||
+    /**
+     * Clean `0:MINIMAL` or `-1:OUTDATED` Block 5 resting with zero errors (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Hard Block 5 errors emitted via localized `DIAG_CLOS_0501..0505` DAR tickets. */                             // | || [O.4] ST_D3     ||
+    /**
+     * Hard Block 5 errors emitted via localized `DIAG_CLOS_0501..0505` DAR tickets.
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-leaf interlock or verifier self-audit failure (`NULL:HALT`). */                                        // | || [O.4] ST_D4     ||
+    /**
+     * Lower-leaf interlock or verifier self-audit failure (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `closing::verify` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `error_count (4B) + gap_count (4B) + macro_cpi (1B) + micro_si (1B) + sealed_ok (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * - `error_count`: `1` if `ClosingTier::Misaligned`, else `0`.
+ * - `gap_count`: count of itemized upgrade debt gaps (`gaps.len()`).
+ * - `macro_cpi`: Macro CPI- ground clarity (`+1` clear, `-2` trip).
+ * - `micro_si`: Micro -SI verification verdict (`+1/0/-1/-2`).
+ * - `sealed_ok`: `1` when zero Block 1..4 leaks occurred, else `0`.
+ * - `reserved`: explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * `can_commit_closing_verify` requires `error_count == 0`, `sealed_ok == 1`, `macro_cpi > 0`,
+ * `micro_si >= 0`, and `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via `project_closing_verify_diag_tag` onto `"E-CLOS-0506"`, `"E-CLOS-0504"`,
+ * `"E-CLOS-0503"`, or `"CLEAR"`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct ClosingVerifyFlightCard {                                                                                 // | || [O.4] FC_DEF    ||
-    /** `1` if `ClosingTier::Misaligned`, else `0`. */                                                               // | || [O.4] FC_D1     ||
+    /**
+     * `1` if `ClosingTier::Misaligned`, else `0`.
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub error_count: u32,                                                                                            // | || [POD] ERRORS    ||
-    /** Count of itemized upgrade debt gaps (`gaps.len()`). */                                                       // | || [O.4] FC_D2     ||
+    /**
+     * Count of itemized upgrade debt gaps (`gaps.len()`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub gap_count: u32,                                                                                              // | || [POD] GAPS      ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when zero Block 1..4 leaks occurred, else `0`. */                                                        // | || [O.4] FC_D5     ||
+    /**
+     * `1` when zero Block 1..4 leaks occurred, else `0`.
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub sealed_ok: u8,                                                                                               // | || [POD] SEAL_OK   ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `closing::verify` Proof Sheet POD synthesized in `A.5`.
  *
- * Interlocks downward on `CLOSING_TYPES_SEALED == 1` and `CLOSING_SCAN_SEALED == 1`, locking
- * `earned_baton` non-zero (`0x04` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
+ * # Fields
+ * - `earned_baton`: packs `CLOSING_VERIFY_BATON_BIT` (`0x04`) in high 16 bits when valid, else `0`.
+ * - `criteria_mask`: 4-bit pass mask across Sec 1..Sec 4 (`0x000F` full pass).
+ * - `escalation_code`: DAR subcode (`0` clear, `503` rollback, `506` halt).
+ * - `sec1_verify..sec4_emerge`: per-section T4 verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`: monotone meet-semilattice rollups.
+ * - `reserved`: explicit zero tail byte (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * Interlocks downward on `CLOSING_TYPES_SEALED == 1` and `CLOSING_SCAN_SEALED == 1`;
+ * `earned_baton` is non-zero strictly when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 503`: `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `escalation_code == 506`: `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct ClosingVerifyProofSheet {                                                                                 // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`CLOSING_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`). */                          // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`CLOSING_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `503` rollback, `506` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `503` rollback, `506` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -271,9 +378,23 @@ pub struct ClosingVerifyProofSheet {                                            
  * [`DarRepairTicket`] errors (`DIAG_CLOS_0501..0505`) on `NULL:ERROR` violations and recording
  * `[CLOSING]` tier counters cleanly on `report`.
  *
+ * # Arguments
+ * - `path`: Target file path used for kind-aware path rules and diagnostic attribution.
+ * - `text`: Full UTF-8 file text to scan and grade.
+ * - `kind`: Classified [`MetadataFileKind`] governing four-grain Closing Frame policy.
+ * - `rules`: Active [`RuleSet`] toggle and column-ceiling parameters.
+ * - `report`: Mutable [`CheckReport`] receiving localized DAR issues and tier counts.
+ *
+ * # Returns
+ * A [`ClosingAssessment`] containing the graded [`ClosingTier`], extracted
+ * [`ClosingContractProfile`], and non-blocking upgrade debt `gaps`.
+ *
+ * # Panics & Invariants
+ * Never panics; delegates directly to [`audit_closing_scoped`] under [`AuditScope::WholeFile`].
+ *
  * # Diagnostic & DAR Codes
  * - `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]`: Missing Block 5 Closing banner or JSON key.
- * - `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`: Closing port, C.0 order, or JSON drift.
+ * - `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`: Closing port, `C.0` order, or JSON drift.
  * - `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`: `@closing_contract` contradiction.
  * - `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`: Block 1..4 leakage or Commit Law breach.
  * - `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`: Unknown or conflicting Block 5 class/subclass.
@@ -286,6 +407,30 @@ pub fn audit_closing_with_rules(                                                
 /**
  * Audits Block 5 Closing Output Port with explicit whole-file vs block-unit [`AuditScope`],
  * emitting localized `[B5:C.n]` [`DarRepairTicket`]s through [`CheckReport::push_dar_issue`].
+ *
+ * # Arguments
+ * - `path`: Target file path used for manifest/path detection and issue attribution.
+ * - `text`: Full UTF-8 source or document text to extract and verify.
+ * - `kind`: Classified [`MetadataFileKind`] across all 16 file kinds and 4 grains.
+ * - `rules`: Active [`RuleSet`] controlling banner, leakage, contract honesty, and gap policy.
+ * - `_scope`: Explicit [`AuditScope`] retained for parity across Block `1..5` verifiers.
+ * - `report`: Mutable [`CheckReport`] receiving localized DAR tickets and `[CLOSING]` counters.
+ *
+ * # Returns
+ * A [`ClosingAssessment`] carrying the resolved [`ClosingTier`], [`ClosingContractProfile`],
+ * and non-blocking upgrade debt `gaps`.
+ *
+ * # Panics & Invariants
+ * Never panics; always records exactly one closing tier tally on `report`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]`: Missing Block 5 banner
+ *   (`DIAG_CLOS_BANNER_MISSING`).
+ * - `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]`: Geometry/JSON drift (`DIAG_CLOS_GEOMETRY_DRIFT`).
+ * - `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`: Contract lie (`DIAG_CLOS_CONTRACT_DRIFT`).
+ * - `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`: Block 1..4 leak/commit
+ *   (`DIAG_CLOS_LEAK_OR_COMMIT`).
+ * - `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]`: Class conflict (`DIAG_CLOS_CLASS_CONFLICT`).
  */                                                                                                                  // | || [B.1] DOC_SCP   ||
 pub fn audit_closing_scoped(                                                                                         // | || [B.1] FN_SCP    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet,                                                // | || [B.1] SCP_A1    ||
@@ -332,6 +477,23 @@ pub fn audit_closing_scoped(                                                    
 // || | DOC: HOW  - Evaluates frame, C.0 map, rooms, 4 T4 switches, witnesses, Proof Card, Shell/JSON/JSONC gaps.       | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: `collect_closing_gaps` & `collect_v02_closing_gaps` ([MIN/REQ]) ]---------------------------------- | || [B.2.1] POLICY  ||
 // || | - - [ Group B.2.1.a: Multi-Grain Closing Gap Collection ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Resolves the active open-border column ceiling for Block 5 documentation and JSONC formats.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] for the target file.
+ * - `rules`: Active [`RuleSet`] holding Markdown and AsciiDoc open-border ceilings.
+ *
+ * # Returns
+ * Open-border ceiling width (`rules.md_ceiling_cols`, `JSON_OPEN_CEILING_COLS`, or
+ * `rules.adoc_ceiling_cols`).
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-emitting helper feeding gap classification (`[Tryte5 246/0xF6 Proceed]`).
+ */                                                                                                                  // | || [B.2] DOC_COC   ||
 fn closing_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {                                          // | || [B.2] FN_COC    ||
     match kind {                                                                                                     // | || [B.2] COC_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.2] COC_MD    ||
@@ -339,6 +501,28 @@ fn closing_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {     
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.2] COC_DF    ||
     }                                                                                                                // | || [B.2] COC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_COCE   ||
+/**
+ * Collects non-blocking Block 5 upgrade debt gaps across all 16 file kinds and 4 grains.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] determining framed vs open-border vs JSON rules.
+ * - `rules`: Active [`RuleSet`] governing required Block 5 rooms, switches, and contracts.
+ * - `profile`: Extracted [`ClosingContractProfile`] from `closing::scan`.
+ * - `no_hard_err`: `true` when zero hard `NULL:ERROR` faults were detected, enabling v0.2.0
+ *   living-schema upgrade debt collection.
+ * - `gaps`: Mutable vector receiving human-readable gap tags (`legacy:*`, `minimal:*`, etc.).
+ *
+ * # Returns
+ * `()`; appends every detected non-blocking gap directly onto `gaps`.
+ *
+ * # Panics & Invariants
+ * Never panics; distinguishes transitional frames, legacy WEB echo witnesses, missing 4-state
+ * witnesses, missing room-welded `DOC:` lines, and v0.2.0 living-schema requirements cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-blocking debt collector; zero hard errors emitted (routes clean debt to
+ * `[Tryte5 245/0xF5 Await]` via `0:MINIMAL` or `-1:OUTDATED`).
+ */                                                                                                                  // | || [B.2] DOC_CCG   ||
 #[allow(clippy::too_many_lines)]                                                                                     // | || [B.2] CCG_AL    ||
 fn collect_closing_gaps(                                                                                             // | || [B.2] FN_CCG    ||
     kind: MetadataFileKind, rules: &RuleSet, profile: &ClosingContractProfile, no_hard_err: bool,                    // | || [B.2] CCG_A1    ||
@@ -425,6 +609,24 @@ fn collect_closing_gaps(                                                        
     }                                                                                                                // | || [B.2] CCG_CDE2  ||
     if no_hard_err { collect_v02_closing_gaps(kind, profile, gaps); }                                                // | || [B.2] CCG_V02   ||
 }                                                                                                                    // | || [B.2] FN_CCGE   ||
+/**
+ * Collects C/C++ header-specific Block 5 upgrade gaps (`double_rail=true` and `flight_card=true`)
+ * for non-pure-types C/C++ closing classes.
+ *
+ * # Arguments
+ * - `profile`: Extracted [`ClosingContractProfile`] for a C/C++ file.
+ * - `gaps`: Mutable vector receiving `minimal:double-rail` and `minimal:flight-card` hints.
+ *
+ * # Returns
+ * `()`; returns early without pushing gaps when `archetype` is `pure_types` or `documentation`.
+ *
+ * # Panics & Invariants
+ * Never panics; covers both legacy bare C closing classes and v0.2.0 dotted `c_closing.*` /
+ * `cpp_closing.*` header classes.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-blocking `minimal:*` debt helper (`[Tryte5 245/0xF5 Await]` until `+1:STANDARD`).
+ */                                                                                                                  // | || [B.2] DOC_CCC   ||
 fn collect_c_closing_gaps(profile: &ClosingContractProfile, gaps: &mut Vec<String>) {                                // | || [B.2] FN_CCC    ||
     let is_pt = matches!(profile.declared_contract.get("archetype").map(String::as_str),                             // | || [B.2] CCC_0     ||
         Some("pure_types" | "documentation"));                                                                       // | || [B.2] CCC_1     ||
@@ -448,6 +650,25 @@ fn collect_c_closing_gaps(profile: &ClosingContractProfile, gaps: &mut Vec<Strin
             "in C.1 for +1:STANDARD)").into());                                                                      // | || [B.2] CCC_E     ||
     }                                                                                                                // | || [B.2] CCC_F     ||
 }                                                                                                                    // | || [B.2] FN_CCCE   ||
+/**
+ * Collects v0.2.0 living-schema Block 5 upgrade debt (`dotted class`, `schema_tier`,
+ * `audience=tri`, and `.tablet` Proof Card / 4-state witness parity) on clean framed files.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] selecting v0.2.0-tracked formats.
+ * - `profile`: Extracted [`ClosingContractProfile`] with zero hard errors.
+ * - `gaps`: Mutable vector receiving `legacy:v0.2-*` or `minimal:schema-tier-minimum` entries.
+ *
+ * # Returns
+ * `()`; skips untracked or unframed files cleanly.
+ *
+ * # Panics & Invariants
+ * Never panics; respects explicit `schema_tier=minimum` without forcing `tri` audience debt.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-blocking living-schema debt helper routing legacy files to `-1:OUTDATED` and explicit
+ * minimum files to `0:MINIMAL` (`[Tryte5 245/0xF5 Await]`).
+ */                                                                                                                  // | || [B.2] DOC_V02   ||
 fn collect_v02_closing_gaps(                                                                                         // | || [B.2] FN_V02    ||
     kind: MetadataFileKind, profile: &ClosingContractProfile, gaps: &mut Vec<String>,                                // | || [B.2] FN_V02B   ||
 ) {                                                                                                                  // | || [B.2] FN_V02C   ||
@@ -517,12 +738,57 @@ fn collect_v02_closing_gaps(                                                    
 // || | DOC: HOW  - Maps `DIAG_CLOS_0501..0505` -> `[B5:C.0|C.4|C.5]` and records tier on `CheckReport`.                | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: `finalize_closing_assessment` & `eval_closing_verify_status` ([MIN/REQ]) ]------------------------- | || [B.3.1] FIN     ||
 // || | - - [ Group B.3.1.a: DAR Room Mapping, Finalizer & T4 Verifier Status ] - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+/**
+ * Maps a Block 5 [`OmniDiagCode`] to its localized `[B5:C.n]` chamber, Z-depth, and repair tier.
+ *
+ * # Arguments
+ * - `code`: Block 5 diagnostic code (`DIAG_CLOS_0501..0505`).
+ *
+ * # Returns
+ * Tuple `(room, z_depth, repair_tier)`: `("C.0", 1, Tier1Mechanical)` for geometry drift,
+ * `("C.0", 1, Tier2Semantic)` for missing banner, `("C.4", 0, Tier2Semantic)` for leakage/commit
+ * breach, or `("C.5", -1, Tier2Semantic)` for contract/class conflicts.
+ *
+ * # Panics & Invariants
+ * Never panics; deterministic total mapping over all Block 5 diagnostic codes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]` -> `("C.0", 1, Tier2Semantic)`.
+ * - `[E-CLOS-0502 | Tryte5 249/0xF9 TrapBounds]` -> `("C.0", 1, Tier1Mechanical)`.
+ * - `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]` -> `("C.4", 0, Tier2Semantic)`.
+ * - `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` and
+ *   `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]` -> `("C.5", -1, Tier2Semantic)`.
+ */                                                                                                                  // | || [B.3] DOC_DRC   ||
 fn dar_room_and_tier_for_closing(code: OmniDiagCode) -> (&'static str, i8, DarRepairTier) {                          // | || [B.3] FN_DRC    ||
     if code == DIAG_CLOS_GEOMETRY_DRIFT { return ("C.0", 1, DarRepairTier::Tier1Mechanical); }                       // | || [B.3] DRC_GE    ||
     if code == DIAG_CLOS_BANNER_MISSING { return ("C.0", 1, DarRepairTier::Tier2Semantic); }                         // | || [B.3] DRC_BN    ||
     if code == DIAG_CLOS_LEAK_OR_COMMIT { return ("C.4", 0, DarRepairTier::Tier2Semantic); }                         // | || [B.3] DRC_LC    ||
     ("C.5", -1, DarRepairTier::Tier2Semantic)                                                                      // ==| || [B.3] DRC_DF    ||
 }                                                                                                                    // | || [B.3] FN_DRCE   ||
+/**
+ * Emits localized `[B5:C.n]` [`DarRepairTicket`]s for all hard errors, resolves the final
+ * [`ClosingTier`], records it on `report`, and returns the completed [`ClosingAssessment`].
+ *
+ * # Arguments
+ * - `path`: Target file path for emitted DAR issues.
+ * - `kind`: Classified [`MetadataFileKind`] governing open-border vs framed tier decisions.
+ * - `rules`: Active [`RuleSet`] governing `closing_allow_minimal_skeleton` and `vault_cols`.
+ * - `profile`: Extracted [`ClosingContractProfile`] owned into the returned assessment.
+ * - `hard_errors`: Collected `(line_no, code, message, action)` hard Block 5 violations.
+ * - `gaps`: Collected non-blocking upgrade debt descriptions.
+ * - `report`: Mutable [`CheckReport`] updated with DAR issues and `[CLOSING]` tier counters.
+ *
+ * # Returns
+ * The completed [`ClosingAssessment`] with final [`ClosingTier`], `profile`, and `gaps`.
+ *
+ * # Panics & Invariants
+ * Never panics; `hard_errors` non-empty always yields `ClosingTier::Misaligned` and emits one
+ * localized `[B5:C.n]` [`DarRepairTicket`] per hard error.
+ *
+ * # Diagnostic & DAR Codes
+ * Emits `DIAG_CLOS_0501..0505` tickets on `Misaligned`; zero hard issues on `Standard`
+ * (`[Tryte5 246/0xF6 Proceed]`) or `Minimal` / `AlignedOutdated` (`[Tryte5 245/0xF5 Await]`).
+ */                                                                                                                  // | || [B.3] DOC_FIN   ||
 fn finalize_closing_assessment(                                                                                      // | || [B.3] FN_FIN    ||
     path: &Path, kind: MetadataFileKind, rules: &RuleSet, profile: ClosingContractProfile,                           // | || [B.3] FIN_A1    ||
     hard_errors: Vec<(Option<usize>, OmniDiagCode, String, &'static str)>, gaps: Vec<String>,                        // | || [B.3] FIN_A2    ||
@@ -561,10 +827,21 @@ fn finalize_closing_assessment(                                                 
 /**
  * Projects a [`ClosingAssessment`] into its quad-state [`ClosingVerifyStatus`].
  *
+ * # Arguments
+ * - `assessment`: Reference to a completed [`ClosingAssessment`].
+ *
+ * # Returns
+ * [`ClosingVerifyStatus::Proceed`] (`+1`) for `Standard`, [`ClosingVerifyStatus::Await`] (`0`)
+ * for `Minimal` or `AlignedOutdated`, or [`ClosingVerifyStatus::Rollback`] (`-1`) for `Misaligned`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; pure total match over [`ClosingTier`].
+ *
  * # Diagnostic & DAR Codes
- * - `ClosingTier::Standard` -> `Proceed (+1)`
- * - `ClosingTier::Minimal` / `AlignedOutdated` -> `Await (0)`
- * - `ClosingTier::Misaligned` -> `Rollback (-1)` (`DIAG_CLOS_0501..0505`)
+ * - `ClosingTier::Standard` -> `Proceed` (`[Tryte5 246/0xF6 Proceed]`).
+ * - `ClosingTier::Minimal` / `AlignedOutdated` -> `Await` (`[Tryte5 245/0xF5 Await]`).
+ * - `ClosingTier::Misaligned` -> `Rollback` (`DIAG_CLOS_0501..0505`,
+ *   `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
  */                                                                                                                  // | || [B.3] DOC_EVV   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EVV    ||
 pub fn eval_closing_verify_status(assessment: &ClosingAssessment) -> ClosingVerifyStatus {                           // | || [B.3] FN_EVV    ||
@@ -615,7 +892,22 @@ const _: () = assert!(CLOSING_TYPES_SEALED == 1 && CLOSING_SCAN_SEALED == 1);   
 const _: () = assert!(closing_types_static_proof() && closing_scan_static_proof());                                  // | || [A.1] PIN_SP    ||
 /**
  * Compile-time `const` proof certifying Rung-6E (`0x04`) `closing::verify` ABI sizes and
- * downward interlock on `CLOSING_TYPES_SEALED` + `CLOSING_SCAN_SEALED`.
+ * downward interlock on `CLOSING_TYPES_SEALED` and `CLOSING_SCAN_SEALED`.
+ *
+ * # Arguments
+ * Takes no arguments; evaluates compile-time POD and downward seal constants exclusively.
+ *
+ * # Returns
+ * `true` when `ClosingVerifyFlightCard` (`12` B), `ClosingVerifyProofSheet` (`16` B),
+ * `CLOSING_VERIFY_REV` (`5`), `CLOSING_VERIFY_BATON_BIT` (`0x04`), downward seals, and
+ * `CLOSING_VERIFY_MODULE_ID` all hold.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap). Any mismatch trips Block 4 `A.1` static assertions.
+ *
+ * # Diagnostic & DAR Codes
+ * - All pins verified -> `[Tryte5 246/0xF6 Proceed]`.
+ * - Any pin broken -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn closing_verify_static_proof() -> bool {                                                                 // | || [A.1] FN_SP     ||
@@ -640,8 +932,22 @@ pub const fn closing_verify_static_proof() -> bool {                            
  * Runs a zero-I/O self-audit over `closing::verify` confirming clean `0:MINIMAL` grading and
  * localized `[B5:C.4]` `DIAG_CLOS_LEAK_OR_COMMIT` DAR tickets on Block 1..4 leakage.
  *
+ * # Arguments
+ * Takes no arguments; runs deterministic in-memory clean skeleton and Cargo leak probes.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, clean skeleton tier, and localized DAR emission all hold.
+ *
  * # Errors
- * Returns `"E-CLOS-0506"` if static calipers, tier grading, or DAR ticket emission fails.
+ * Returns `Err("E-CLOS-0506")` if static calipers, tier grading, or DAR ticket emission fails.
+ *
+ * # Panics & Invariants
+ * Never panics; zero filesystem I/O and non-destructive across all in-memory probes.
+ *
+ * # Diagnostic & DAR Codes
+ * - Self-audit green -> `[Tryte5 246/0xF6 Proceed]` (verifying
+ *   `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`).
+ * - Self-audit fault -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn closing_verify_self_audit() -> Result<(), &'static str> {                                                     // | || [A.2] FN_SA     ||
     if !closing_verify_static_proof() { return Err("E-CLOS-0506"); }                                                 // | || [A.2] SA_SP     ||
@@ -678,6 +984,22 @@ pub fn closing_verify_self_audit() -> Result<(), &'static str> {                
 // || | DAR_ROW_4 | NULL:HALT   | Tryte5 243 (0xF3) | E-CLOS-0506 | Broken ABI pin or verifier self-audit halts leaf.   | || [A.3] DAR_4     ||
 /**
  * Triad gate pairing [`closing_verify_static_proof`] with [`eval_closing_verify_status`].
+ *
+ * # Arguments
+ * - `assessment`: Optional [`ClosingAssessment`] to classify (`None` evaluates standby readiness).
+ *
+ * # Returns
+ * [`ClosingVerifyStatus::Halt`] on caliper failure, [`eval_closing_verify_status`] for
+ * `Some(assessment)`, or [`ClosingVerifyStatus::Proceed`] when `None` and calipers hold.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation and deterministic across identical assessments.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed` -> `[Tryte5 246/0xF6 Proceed]` | `Await` -> `[Tryte5 245/0xF5 Await]`.
+ * - `Rollback` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or
+ *   `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ * - `Halt` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn closing_verify_triad_gate(assessment: Option<&ClosingAssessment>) -> ClosingVerifyStatus {                    // | || [A.3] FN_TG     ||
@@ -698,6 +1020,22 @@ pub fn closing_verify_triad_gate(assessment: Option<&ClosingAssessment>) -> Clos
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 (`always_pass`): confirms a complete `100`-col inside-root JSONC Block 5 Closing port
+     * grades to [`ClosingTier::Standard`] with zero emitted errors.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if clean JSONC Block 5 verification drops below `+1:STANDARD`.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies clean `[Tryte5 246/0xF6 Proceed]` path with zero `DIAG_CLOS_0501..0505` tickets.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_closing_verify_sec1_always_pass_jsonc_standard() {                                                       // | || [A.4] SEC1_PASS ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T1_R      ||
@@ -728,6 +1066,22 @@ mod tests {                                                                     
         assert_eq!(a.tier, ClosingTier::Standard);                                                                   // | || [A.4] T1_ST     ||
         assert_eq!(rep.error_count(), 0);                                                                            // | || [A.4] T1_ERR    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 (`never_fail`): verifies an invalid Shell Block 5 subclass grades `Misaligned` and
+     * emits a localized `[B5:C.5]` `DIAG_CLOS_CLASS_CONFLICT` DAR ticket.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `expect` if class conflict fails to localize to Block 5 `C.5`.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-CLOS-0505 | Tryte5 244/0xF4 Rollback]` DAR ticket coordinate attribution.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_closing_verify_sec2_never_fail_emits_localized_dar_tickets() {                                           // | || [A.4] SEC2_FAIL ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T2_R      ||
@@ -742,6 +1096,22 @@ mod tests {                                                                     
         assert_eq!(tk.coord.block, Some(5));                                                                         // | || [A.4] T2_BK     ||
         assert_eq!(tk.coord.room.as_deref(), Some("C.5"));                                                           // | || [A.4] T2_RM     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 (`invariants`): confirms missing Block 5 banners emit `DIAG_CLOS_BANNER_MISSING` and
+     * plain `Generic` Block 5 files grade non-blocking [`ClosingTier::Minimal`].
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if missing-banner rejection or Generic `Minimal` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-CLOS-0501 | Tryte5 244/0xF4 Rollback]` and `[Tryte5 245/0xF5 Await]` routing.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_closing_verify_sec3_invariants_generic_and_missing_banner() {                                            // | || [A.4] SEC3_INV  ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T3_R      ||
@@ -757,6 +1127,22 @@ mod tests {                                                                     
             MetadataFileKind::Generic, &rules, &mut r_gen);                                                          // | || [A.4] T3_G1     ||
         assert_eq!(a_gen.tier, ClosingTier::Minimal);                                                                // | || [A.4] T3_GM     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 (`emerge`): proves [`closing_verify_proof_sheet`], [`closing_verify_flight_card`], and
+     * [`commit_closing_verify_baton`] synthesize and release leaf baton `0x04` end-to-end.
+     *
+     * # Arguments
+     * Takes no arguments (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` on assertion success.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if proof validity, soundness, or baton `0x04` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `1x` baton `0x04` release under `[Tryte5 246/0xF6 Proceed]` (`escalation_code = 0`).
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_closing_verify_sec4_emergence_proof_sheet_and_commit() {                                                 // | || [A.4] SEC4_EMER ||
         let ps = closing_verify_proof_sheet(None);                                                                   // | || [A.4] T4_PS     ||
@@ -781,6 +1167,23 @@ mod tests {                                                                     
  * Evaluates Rung-6E (`0x04`) `closing::verify` calipers and localized DAR self-audit once (`1x`),
  * returning a fixed 16-byte [`ClosingVerifyProofSheet`] packing `CLOSING_VERIFY_BATON_BIT`
  * (`0x04`).
+ *
+ * # Arguments
+ * - `assessment`: Optional [`ClosingAssessment`] evaluated by Section 3 triad gate.
+ *
+ * # Returns
+ * A 16-byte [`ClosingVerifyProofSheet`] carrying section verdicts, validity/soundness, escalation
+ * code (`0`, `503`, or `506`), and `earned_baton` (`0x04 << 16` when valid and `t4_verdict >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; runs `closing_verify_self_audit` strictly once (`1x`) with `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Valid and clear -> `escalation_code = 0` (`[Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`).
+ * - Assessment rollback -> `escalation_code = 503`
+ *   (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - Caliper or self-audit halt -> `escalation_code = 506`
+ *   (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn closing_verify_proof_sheet(                                                                                   // | || [A.5] FN_PS     ||
@@ -845,14 +1248,27 @@ pub fn closing_verify_proof_sheet(                                              
 // || | ---[ C.1.1: Live Leaf Flight Card & Readiness Probe ([MIN/REQ]) ]---------------------------------------------- | || [C.1.1] PLAY_FN ||
 // || | - - [ Group C.1.1.a: `closing_verify_flight_card` & `is_closing_verify_ready` ] - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
- * Synthesizes a 12-byte [`ClosingVerifyFlightCard`] from
- * [`closing_verify_proof_sheet`] once (`1x`).
+ * Synthesizes a 12-byte [`ClosingVerifyFlightCard`] from [`closing_verify_proof_sheet`]
+ * once (`1x`).
+ *
+ * # Arguments
+ * - `assessment`: Optional [`ClosingAssessment`] forwarded once to [`closing_verify_proof_sheet`]
+ *   and summarized into error, gap, and block-leakage seal flags.
+ *
+ * # Returns
+ * A fixed 12-byte [`ClosingVerifyFlightCard`] packing `error_count`, `gap_count`, `macro_cpi`,
+ * `micro_si`, `sealed_ok` (`1` clean, `0` leaked), and `reserved = 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`closing_verify_proof_sheet`] strictly once (`1x`) with `reserved == 0`.
  *
  * # Diagnostic & DAR Codes
- * - `+1:STANDARD` assessment -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Clean `0:MINIMAL` / `-1:OUTDATED` -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - `NULL:ERROR` (`Misaligned`) -> `micro_si = -1` (`E-CLOS-0503` / `E-CLOS-0504`)
- * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2` (`E-CLOS-0506`)
+ * - `+1:STANDARD` assessment -> `macro_cpi = +1`, `micro_si = +1` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Clean `0:MINIMAL` / `-1:OUTDATED` -> `micro_si = 0` (`[Tryte5 245/0xF5 Await]`).
+ * - `NULL:ERROR` (`Misaligned`) -> `micro_si = -1`
+ *   (`[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` / `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`).
+ * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn closing_verify_flight_card(                                                                                   // | || [C.1] FN_FC     ||
@@ -878,11 +1294,37 @@ pub fn closing_verify_flight_card(                                              
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `closing::verify` passes its calipers and localized DAR self-audit.
+ *
+ * # Arguments
+ * Takes no arguments; delegates directly to [`closing_verify_self_audit`].
+ *
+ * # Returns
+ * `true` when [`closing_verify_self_audit`] yields `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero filesystem I/O and non-destructive.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `false` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_closing_verify_ready() -> bool { closing_verify_self_audit().is_ok() }                                   // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6E `closing::verify` leaf readiness telemetry.
+ *
+ * # Arguments
+ * Takes no arguments; inspects [`is_closing_verify_ready`].
+ *
+ * # Returns
+ * Static ASCII status label `"READY"` or `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation for the returned string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"READY"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"UNAVAILABLE"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn closing_verify_status() -> &'static str {                                                                     // | || [C.1] FN_STS    ||
@@ -902,6 +1344,23 @@ pub fn closing_verify_status() -> &'static str {                                
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`ClosingVerifyFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingVerifyFlightCard`].
+ *
+ * # Returns
+ * Static Double-Rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or
+ * `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks Halt precedence before Rollback, Await, Proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR:PROCEED"` -> `[Tryte5 246/0xF6 Proceed]`.
+ * - `"CLEAR:AWAIT"` -> `[Tryte5 245/0xF5 Await]`.
+ * - `"THROW:ROLLBACK"` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]` or
+ *   `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ * - `"TRIP:HALT"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_closing_verify_rail(card: &ClosingVerifyFlightCard) -> &'static str {                           // | || [C.2] FN_PRL    ||
@@ -912,6 +1371,22 @@ pub const fn project_closing_verify_rail(card: &ClosingVerifyFlightCard) -> &'st
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`ClosingVerifyFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingVerifyFlightCard`].
+ *
+ * # Returns
+ * `"E-CLOS-0506"` on halt, `"E-CLOS-0504"` when `sealed_ok == 0`, `"E-CLOS-0503"` on rollback
+ * or non-zero `error_count`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks safe-stop Halt and leakage precedence first.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"CLEAR"` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+ * - `"E-CLOS-0503"` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"E-CLOS-0504"` -> `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ * - `"E-CLOS-0506"` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_closing_verify_diag_tag(card: &ClosingVerifyFlightCard) -> &'static str {                       // | || [C.2] FN_TAG    ||
@@ -922,6 +1397,21 @@ pub const fn project_closing_verify_diag_tag(card: &ClosingVerifyFlightCard) -> 
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`ClosingVerifyFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingVerifyFlightCard`].
+ *
+ * # Returns
+ * Raw Track 0 Tryte5 byte: `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246`
+ * (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); return value is strictly bounded in `243..=246`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `246` (`0xF6`) -> `Proceed` | `245` (`0xF5`) -> `Await`.
+ * - `244` (`0xF4`) -> `Rollback`.
+ * - `243` (`0xF3`) -> `Halt` (`[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_closing_verify_tryte5(card: &ClosingVerifyFlightCard) -> u8 {                                   // | || [C.2] FN_PT5    ||
@@ -939,11 +1429,26 @@ pub const fn project_closing_verify_tryte5(card: &ClosingVerifyFlightCard) -> u8
 // || | - - [ Group C.3.1.a: `CLOSING_VERIFY_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6E leaf 3 (`closing::verify`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Pinned strictly to `1`; asserted at compile time by `closing/mod.rs` before Rung-6E Block 5
+ * capsule baton `0x10` compiles.
+ *
+ * # Diagnostic & DAR Codes
+ * Any value other than `1` fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CLOSING_VERIFY_SEALED: u32 = 1;                                                                          // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `CLOSING_VERIFY_MODULE_ID` for `@closing_contract`
  * `module_id=true`.
+ *
+ * # Value & Invariants
+ * Aliases [`CLOSING_VERIFY_MODULE_ID`]
+ * (`"omnicode.track7.validator.omnicheck.auditors.framework.closing.verify"`) so Block 5 `[C.3]`
+ * identity checks remain synchronized with Block 2 `[O.3]`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier fails Commit Law under `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const CLOSING_VERIFY_CLOSING_ID: &str = CLOSING_VERIFY_MODULE_ID;                                              // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -956,6 +1461,22 @@ pub const CLOSING_VERIFY_CLOSING_ID: &str = CLOSING_VERIFY_MODULE_ID;           
 // || | - - [ Group C.4.1.a: `can_commit_closing_verify` & `commit_closing_verify_baton` ] - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x04`.
+ *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingVerifyFlightCard`].
+ *
+ * # Returns
+ * `true` strictly when `CLOSING_VERIFY_SEALED == 1`, `error_count == 0`, `sealed_ok == 1`,
+ * `macro_cpi > 0`, `micro_si >= Await`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); enforces Commit Law refusal for `-1:ROLLBACK`, leaks,
+ * and `NULL:HALT` cards.
+ *
+ * # Diagnostic & DAR Codes
+ * - `true` -> baton `0x04` eligible under `[Tryte5 246/0xF6 Proceed]` or `245/0xF5 Await`.
+ * - `false` -> rejected under `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`,
+ *   `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`, or `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_closing_verify(card: &ClosingVerifyFlightCard) -> bool {                                     // | || [C.4] FN_CAN    ||
@@ -970,8 +1491,24 @@ pub const fn can_commit_closing_verify(card: &ClosingVerifyFlightCard) -> bool {
 /**
  * Atomically verifies [`can_commit_closing_verify`] before releasing leaf baton `0x04`.
  *
+ * # Arguments
+ * - `card`: Reference to a synthesized [`ClosingVerifyFlightCard`].
+ *
+ * # Returns
+ * `Ok(CLOSING_VERIFY_BATON_BIT)` (`0x04`) when [`can_commit_closing_verify`] holds.
+ *
  * # Errors
- * Returns `"E-CLOS-0506"`, `"E-CLOS-0504"`, or `"E-CLOS-0503"` whenever Commit Law refuses.
+ * Returns `Err("E-CLOS-0506")`, `Err("E-CLOS-0504")`, or `Err("E-CLOS-0503")` from
+ * [`project_closing_verify_diag_tag`] whenever Commit Law refuses baton release.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); atomic pass-or-reject gate with no partial release.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Ok(0x04)` -> `[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`.
+ * - `Err("E-CLOS-0503")` -> `[E-CLOS-0503 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Err("E-CLOS-0504")` -> `[E-CLOS-0504 | Tryte5 244/0xF4 Rollback]`.
+ * - `Err("E-CLOS-0506")` -> `[E-CLOS-0506 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_closing_verify_baton(                                                                            // | || [C.4] FN_CMT    ||
     card: &ClosingVerifyFlightCard,                                                                                  // | || [C.4] FN_CMT1   ||

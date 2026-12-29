@@ -95,10 +95,10 @@ endif()                                                                         
 # || | Tripwire   : NULL:TRIPWIRE traps closed on `project()` leak inside module, `file(REMOVE)`, or cyclic `include()`.| || [A.4.1] SIG_NL  ||
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP) ]------------------------------------------------------------ | || [A.4.2] DAR_MAP ||
 # || | - - [ Group A.4.2.a: O(1) Module Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
-# || | DAR_MAP 1: sec=A.1 | target=strict_flags | res=R20 | restore=restore O.3 flags | halt=NULL                       | || [A.4.2] DAR_VFY ||
-# || | DAR_MAP 2: sec=A.2 | target=compiler_id  | res=R10 | restore=fix CC/CXX env path | halt=NULL                     | || [A.4.2] DAR_VAL ||
-# || | DAR_MAP 3: sec=A.3 | target=exported_cogs| res=R15 | restore=sync B.1..B.2 functions | halt=NULL                 | || [A.4.2] DAR_ASR ||
-# || | DAR_MAP 4: sec=A.4 | target=module_guard | res=R5  | restore=enforce include_guard(GLOBAL) | halt=NULL           | || [A.4.2] DAR_EMR ||
+# || | DAR_MAP 1: sec=A.1 | code=E-LANG-0502 | target=strict_flags | res=R20 | restore=restore O.3 flags     | hlt=NULL | || [A.4.2] DAR_VFY ||
+# || | DAR_MAP 2: sec=A.2 | code=E-LANG-0501 | target=compiler_id  | res=R10 | restore=fix CC/CXX env path   | hlt=NULL | || [A.4.2] DAR_VAL ||
+# || | DAR_MAP 3: sec=A.3 | code=W-LANG-0503 | target=exported_cogs| res=R15 | restore=sync B.1..B.2 cogs    | hlt=NULL | || [A.4.2] DAR_ASR ||
+# || | DAR_MAP 4: sec=A.4 | code=E-LANG-0504 | target=module_guard | res=R5  | restore=include_guard(GLOBAL) | hlt=NULL | || [A.4.2] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
 # || | DOC: WHAT - Synthesizes live `A.1..A.4` signals into `VALIDITY`, `SOUNDNESS` & `OMNI_TEMPLATE_MOD_T4_VERDICT`.   | || [A.5] DOC_WHAT  ||

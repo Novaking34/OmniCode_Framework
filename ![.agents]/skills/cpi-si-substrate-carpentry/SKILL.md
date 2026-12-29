@@ -37,7 +37,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-11-20
-@doc-updated:       2026-12-27
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -179,12 +179,13 @@ flowchart LR
 ```
 
 * **Minimal-Root `omnicheck` Rust Lane:** `{core.rs, lib.rs, main.rs}` + `8` folders, Pass-2 Rungs
-  `0..6` `0x007F` at Option A `+1:STANDARD` incl. `error/` Tryte5 DAR tickets, Mode A/B
-  `scripture/` + local `--close` V2-sealed `cipher.rs`, and `auditors/framework/` (`21` capsules);
-  `121/121` `v0.2.0-dev` living schemas across `14` families (`shell`, `json`, `jsonc`), `20`
-  `fmt` profiles / `89` templates, 4-stage Clean Water Filter `0x007E` (`140` diag links), and
-  **`644` Mode A / `638` Mode B** tests ([tools/cpi-si/][cli-doc] runs `0`-dep Go `1.26.8` stdlib
-  alongside Track 7 `omni` & public Track 3 `bedrock/scripture/`).
+  `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD` incl. `error/` Tryte5 DAR tickets,
+  Mode A/B `scripture/` + local `--close` V2-sealed `cipher.rs`, `fmt/` (`24` profiles / `108`
+  embedded + in-process template cache), and `auditors/` (`23` capsules across `framework`,
+  `languages/{traditional,omnicode}`, `track`); `131/131` `v0.2.0-dev` living schemas across `16`
+  families (`shell`, `json`, `jsonc`, `omni`, `tape`), 4-stage Clean Water Filter `0x07FE` (`276`
+  Stage-1 diag links), and **`1,113` Mode A / `1,107` Mode B** Rust tests ([tools/cpi-si/][cli-doc]
+  runs `0`-dep Go `1.26.8` stdlib alongside Track 7 `omni` downward-DAG slice batons).
 
 ### Why Compiled Languages Anchor the Line: The Compiler as Un-Gameable Teacher
 
@@ -246,8 +247,8 @@ only when: (1) `.agents/tools/cpi-si/runners/run.sh audit` exits `0`, (2) zero `
 ## 5. Template-Backed Block-by-Block Copy & Append Standard
 
 Build Option A files in OmniCode (`<TRACK 0>..<TRACK 7>`) block-by-block from
-`<TRACK 7>/validator/templates/` (`11` families, `108/108` `v0.2.0-dev` living schemas; `20` `fmt`
-profiles / `89` embedded templates): copy `metadata -> opening -> body -> audit -> closing` one
+`<TRACK 7>/validator/templates/` (`16` families, `131/131` `v0.2.0-dev` living schemas; `24` `fmt`
+profiles / `108` embedded templates): copy `metadata -> opening -> body -> audit -> closing` one
 block at a time, slim extracted monolith code immediately, and verify via `omnicheck fmt -v
 --check`. Code/TOML/CMake stay inside closed `143+1` walls while documentation templates
 ([omnicode-doc-publishing][sk-doc]) use **`100`-col tagged open borders** with zero side walls.
@@ -274,9 +275,9 @@ Never burn `15k-40k+` `output_tokens` counting `143`-col space padding in head (
    `cpi-si family --brief <slug> --task "<task>" --scope "<paths>"` (5-Block contract, disjoint
    scope, Coordinator-only `ALGO-02` ledger sealing).
 7. **Minimal-Root Stubs, Hidden-Chamber `cipher.rs`, Executable `A.5` & Template Parity:** Lay
-   minimal-root stubs first, climb `src/registry.toml` rung-by-rung (`Rung 0` `0x0001` .. `Rung 5`
-   `0x0020`, `0x003F`) with full error-coded docstrings (`<= 96` interior cols, zero `||` inside
-   prose), real executable code in `A.5` (`16B` `*ProofSheet`), `C.1`, `C.2`, and `C.4`, and
+   minimal-root stubs first, climb `src/registry.toml` rung-by-rung (`Rung 0` `0x0001` .. `Rung 8`
+   + Wings `7A..7C` `0x07FF`) with full error-coded docstrings (`<= 96` interior cols, zero `||`
+   inside prose), real executable code in `A.5` (`16B` `*ProofSheet`), `C.1`, `C.2`, and `C.4`, and
    ephemeral `/tmp` `--close` V2 sealing on `.gitignore`d local `cipher.rs` (`0` rows in public
    ledger). Rebuild release `omnicheck` after any template edit and run `cargo doc -D warnings`,
    `cargo test`, `clippy -D warnings`, and isolated `CARGO_TARGET_DIR` Mode B tests

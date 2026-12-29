@@ -59,7 +59,7 @@
 // ||   :    city."                                                                                                     : || [Z:-1] WEB_TXT+ ||
 // ||   :   Coordinates: [C47.27[-0---]] (2 Chronicles 12:11) | [C41.69[-+0+-]] (2 Kings 18:8) dual-witness coords      : || [Z:-1] ANCHOR   ||
 // ||   : @principle     Watchful border verification guards Block 2 equilibrium before yielding to Block 3 execution   : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:26f02ba7938ba0f667dd3624:78794fb67dfefef15b4fcf4ac3ca1a05898c32e8d31c2e65      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:ed239ff383735b54ca7d8502:4cb47e302c236673daca72e254eb4b88107285a8932b830a      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.8] OPEN      ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -148,15 +148,33 @@ use super::types::{                                                             
 // || | - - [ Group O.3.1.a: `OPENING_VERIFY_MODULE_ID`, `OPENING_VERIFY_REV` & `OPENING_VERIFY_BATON_BIT` ] - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Registered at `OPENING_PUBLIC_SUBMODULES[2]` (`opening::verify`).
+ *
+ * # Diagnostic & DAR Codes
+ * Registry drift trips `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_ID    ||
 pub const OPENING_VERIFY_MODULE_ID: &str =                                                                           // | || [O.3] ID_0      ||
     "omnicode.track7.validator.omnicheck.auditors.framework.opening.verify";                                       // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `opening::verify` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` matching Block 1 `@interface_rev Rev 5`; locked by Block 4 `A.1` calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift trips `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const OPENING_VERIFY_REV: u32 = 5;                                                                             // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `opening::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x04` combined with `types` (`0x01`) and `scan` (`0x02`) into `0x07`.
+ *
+ * # Diagnostic & DAR Codes
+ * Commit refusal maps to `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const OPENING_VERIFY_BATON_BIT: u32 = 0x04;                                                                    // ==| || [PIN] BIT=0x04  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -169,77 +187,150 @@ pub const OPENING_VERIFY_BATON_BIT: u32 = 0x04;                                 
 /**
  * Quad-state T4 outcome for `opening::verify` Block 2 policy grading (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
+ * # Variants
  * - `Proceed (+1)`: `OpeningTier::Standard` verified with zero hard errors.
- * - `Await (0)`: clean `OpeningTier::Minimal` or `OpeningTier::AlignedOutdated` resting cleanly.
- * - `Rollback (-1)`: `OpeningTier::Misaligned` emitting localized `DIAG_OPEN_0201..0205` tickets.
- * - `Halt (-2)`: lower-leaf interlock or verifier self-audit failure (`E-OPEN-0206`).
+ * - `Await (0)`: clean `OpeningTier::Minimal` or `OpeningTier::AlignedOutdated`.
+ * - `Rollback (-1)`: `OpeningTier::Misaligned` emitting localized `DIAG_OPEN_0201..0205`.
+ * - `Halt (-2)`: lower-leaf interlock or verifier self-audit failure.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` (`1` byte) matching Track 0 T4 quad-state discriminants.
+ *
+ * # Invariants
+ * Exhaustive 4-state lattice with zero undefined discriminants.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback` -> `[E-OPEN-0201..0205]` (`DIAG_OPEN_*`)
+ * - `Halt` -> `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` (`DIAG_OPEN_SELF_AUDIT_HALT`)
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum OpeningVerifyStatus {                                                                                       // | || [O.4] ST_DEF    ||
-    /** Block 2 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`). */                                // | || [O.4] ST_D1     ||
+    /**
+     * Block 2 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Clean `0:MINIMAL` or `-1:OUTDATED` Block 2 resting with zero errors (`0:AWAIT`). */                          // | || [O.4] ST_D2     ||
+    /**
+     * Clean `0:MINIMAL` or `-1:OUTDATED` Block 2 resting with zero errors (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Hard Block 2 errors emitted via localized `DIAG_OPEN_0201..0205` DAR tickets. */                             // | || [O.4] ST_D3     ||
+    /**
+     * Hard Block 2 errors emitted via localized `DIAG_OPEN_0201..0205` DAR tickets.
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-leaf interlock or verifier self-audit failure (`NULL:HALT`). */                                        // | || [O.4] ST_D4     ||
+    /**
+     * Lower-leaf interlock or verifier self-audit failure (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `opening::verify` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `error_count (4B) + gap_count (4B) + macro_cpi (1B) + micro_si (1B) + posture_honest (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * Captures `error_count`, `gap_count`, `macro_cpi`, `micro_si`, `posture_honest`, and zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` exact `12` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`OpeningVerifyProofSheet`] and gated by Commit Law in `C.4`.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-zero `error_count` or negative `micro_si` refuses baton release under
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct OpeningVerifyFlightCard {                                                                                 // | || [O.4] FC_DEF    ||
-    /** `1` if `OpeningTier::Misaligned`, else `0`. */                                                               // | || [O.4] FC_D1     ||
+    /**
+     * `1` if `OpeningTier::Misaligned`, else `0`.
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub error_count: u32,                                                                                            // | || [POD] ERRORS    ||
-    /** Count of itemized upgrade debt gaps (`gaps.len()`). */                                                       // | || [O.4] FC_D2     ||
+    /**
+     * Count of itemized upgrade debt gaps (`gaps.len()`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub gap_count: u32,                                                                                              // | || [POD] GAPS      ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when zero `@intake_posture` contradictions occurred, else `0`. */                                        // | || [O.4] FC_D5     ||
+    /**
+     * `1` when zero `@intake_posture` contradictions occurred, else `0`.
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub posture_honest: u8,                                                                                          // | || [POD] HONEST    ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `opening::verify` Proof Sheet POD synthesized in `A.5`.
  *
+ * # Fields
+ * Carries `earned_baton`, `criteria_mask`, `escalation_code`, 4 section verdicts, `validity`,
+ * `soundness`, `t4_verdict`, and zero alignment tail `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]` exact `16` bytes, alignment `4`, zero hidden padding (pinned in Block 4 `A.1`).
+ *
+ * # Invariants
  * Interlocks downward on `OPENING_TYPES_SEALED == 1` and `OPENING_SCAN_SEALED == 1`, locking
  * `earned_baton` non-zero (`0x04` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Sets `escalation_code = 206` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`) on halt or `203`
+ * (`[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct OpeningVerifyProofSheet {                                                                                 // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`OPENING_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`). */                          // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`OPENING_VERIFY_BATON_BIT == 0x04` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `203` posture/policy rollback, `206` halt). */                             // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `203` posture/policy rollback, `206` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -277,6 +368,19 @@ pub struct OpeningVerifyProofSheet {                                            
  * [`DarRepairTicket`] errors (`DIAG_OPEN_0201..0205`) on `NULL:ERROR` violations and recording
  * `[OPEN]` tier counters cleanly on `report`.
  *
+ * # Arguments
+ * - `path`: Target file path used for class/subclass checks and DAR ticket attribution.
+ * - `text`: Full UTF-8 source contents of the target file.
+ * - `kind`: Classified [`MetadataFileKind`] governing class and framing policies.
+ * - `rules`: Active [`RuleSet`] governing required chambers, posture honesty, and widths.
+ * - `report`: Mutable [`CheckReport`] receiving emitted DAR tickets and tier counts.
+ *
+ * # Returns
+ * Completed [`OpeningAssessment`] with graded [`OpeningTier`], profile, and upgrade gaps.
+ *
+ * # Panics & Invariants
+ * Delegates directly to [`audit_opening_scoped`] under [`AuditScope::WholeFile`]; never panics.
+ *
  * # Diagnostic & DAR Codes
  * - `[E-OPEN-0201 | Tryte5 244/0xF4 Rollback]`: Missing Block 2 Opening banner or JSON key.
  * - `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]`: Vestibule, open-border, or JSON comment error.
@@ -293,9 +397,25 @@ pub fn audit_opening_with_rules(                                                
  * Audits Block 2 Opening intake with explicit whole-file vs block-unit [`AuditScope`], emitting
  * localized `[B2:O.n]` [`DarRepairTicket`]s through [`CheckReport::push_dar_issue`].
  *
+ * # Arguments
+ * - `path`: Target file path used for class/subclass checks and diagnostic attribution.
+ * - `text`: Full UTF-8 source contents of the file or single-block template fragment.
+ * - `kind`: Classified [`MetadataFileKind`] governing class rules and 4-grain gaps.
+ * - `rules`: Active [`RuleSet`] governing required Block 2 banners, honesty, and ceilings.
+ * - `_scope`: Whole-file or single-block [`AuditScope`] retained for signature uniformity.
+ * - `report`: Mutable [`CheckReport`] receiving emitted DAR issues and tier tallies.
+ *
+ * # Returns
+ * Completed [`OpeningAssessment`] graded into `Standard`, `Minimal`, `AlignedOutdated`, or
+ * `Misaligned`.
+ *
+ * # Panics & Invariants
+ * Pure read-only verification over `text`; never mutates disk or panics on malformed input.
+ *
  * # Diagnostic & DAR Codes
- * Emits `DIAG_OPEN_0201..0205` with deterministic room coordinates (`O.0`, `O.1`, `O.6`) and
- * repair tiers while preserving every legacy diagnostic substring cleanly.
+ * Emits `[E-OPEN-0201 | Tryte5 244/0xF4 Rollback]`, `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]`,
+ * `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`, `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`,
+ * and `[E-OPEN-0205 | Tryte5 249/0xF9 TrapBounds]` with room coordinates (`O.0`, `O.1`, `O.6`).
  */                                                                                                                  // | || [B.1] DOC_SCP   ||
 pub fn audit_opening_scoped(                                                                                         // | || [B.1] FN_SCP    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet, _scope: AuditScope,                            // | || [B.1] SCP_A1    ||
@@ -330,6 +450,26 @@ pub fn audit_opening_scoped(                                                    
 // || | DOC: HOW  - Modular helpers `verify_opening_class_policy` & `collect_opening_gaps` cleanly typed on `DiagCode`. | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Language Class Validators & Upgrade Gap Collectors ([MIN/REQ]) ]----------------------------------- | || [B.2.1] POLICY  ||
 // || | - - [ Group B.2.1.a: `verify_opening_class_policy` & `collect_opening_gaps` ] - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Dispatches Block 2 `@intake_posture class=<root>.<subclass>` validation by file kind.
+ *
+ * # Arguments
+ * - `path`: Target file path inspected for filename/extension subclass conflicts.
+ * - `kind`: Classified [`MetadataFileKind`] selecting the matching class validator.
+ * - `rules`: Active [`RuleSet`] supplying allowed class and subclass rosters.
+ * - `profile`: Extracted Block 2 [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` violations.
+ *
+ * # Returns
+ * `()` after running the per-format class/subclass policy check cleanly.
+ *
+ * # Panics & Invariants
+ * Ignores doc/Generic formats with no fixed Opening class table; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown or conflicting classes emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`
+ * (`DIAG_OPEN_CLASS_CONFLICT`).
+ */                                                                                                                  // | || [B.2] DOC_VCP   ||
 fn verify_opening_class_policy(                                                                                      // | || [B.2] FN_VCP    ||
     path: &Path, kind: MetadataFileKind, rules: &RuleSet, profile: &IntakeBehavioralProfile,                         // | || [B.2] VCP_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VCP_A2    ||
@@ -360,6 +500,25 @@ fn verify_opening_class_policy(                                                 
         _ => {}                                                                                                      // | || [B.2] VCP_OT    ||
     }                                                                                                                // | || [B.2] VCP_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VCPE   ||
+/**
+ * Validates static dotted `<root>.<subclass>` Opening classes for Shell, JSON, and JSONC.
+ *
+ * # Arguments
+ * - `profile`: Extracted [`IntakeBehavioralProfile`] providing `declared_class()`.
+ * - `exp_root`: Expected class root (`"shell_opening"`, `"json_opening"`, `"jsonc_opening"`).
+ * - `subs`: Static slice of permitted subclass tokens.
+ * - `label`: Human-readable format name for diagnostic messages.
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after checking syntax, root equality, and optional subclass membership.
+ *
+ * # Panics & Invariants
+ * Returns immediately when no `class` token was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Malformed or unknown classes emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VSC   ||
 fn verify_static_class(                                                                                              // | || [B.2] FN_VSC    ||
     profile: &IntakeBehavioralProfile, exp_root: &str, subs: &[&str], label: &str,                                   // | || [B.2] VSC_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VSC_A2    ||
@@ -385,6 +544,26 @@ fn verify_static_class(                                                         
         }                                                                                                            // | || [B.2] VSC_OKE   ||
     }                                                                                                                // | || [B.2] VSC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VSCE   ||
+/**
+ * Validates TOML and Cargo-strict (`Cargo.toml` / `.cargo/config.toml`) Opening classes and
+ * table placement rules.
+ *
+ * # Arguments
+ * - `path`: Target `.toml` path used to classify Cargo manifest vs Cargo config vs standard TOML.
+ * - `rules`: Active [`RuleSet`] supplying allowed TOML and Cargo class/subclass lists.
+ * - `profile`: Extracted [`IntakeBehavioralProfile`] carrying observed TOML tables and class.
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after checking Cargo table isolation and `toml_opening`/`cargo_opening` subclasses.
+ *
+ * # Panics & Invariants
+ * Handles missing filenames or omitted `class` safely; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Forbidden Cargo tables or mismatched TOML classes emit
+ * `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]` (`DIAG_OPEN_CLASS_CONFLICT`).
+ */                                                                                                                  // | || [B.2] DOC_VTC   ||
 fn verify_toml_class(                                                                                                // | || [B.2] FN_VTC    ||
     path: &Path, rules: &RuleSet, profile: &IntakeBehavioralProfile,                                                 // | || [B.2] VTC_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VTC_A2    ||
@@ -483,6 +662,24 @@ fn verify_toml_class(                                                           
         }                                                                                                            // | || [B.2] VTC_OKE   ||
     }                                                                                                                // | || [B.2] VTC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VTCE   ||
+/**
+ * Validates `.slate` Opening classes and filename-bound subclasses (`cargo`, `config`, `cmake`).
+ *
+ * # Arguments
+ * - `path`: Target `.slate` file path checked against filename-specific subclasses.
+ * - `rules`: Active [`RuleSet`] supplying `open_slate_classes` and `open_slate_subclasses`.
+ * - `profile`: Extracted [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` violations.
+ *
+ * # Returns
+ * `()` after verifying `slate_opening` or legacy `toml_opening` class and subclass rules.
+ *
+ * # Panics & Invariants
+ * Returns early when no `class` token was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown or mismatched Slate classes emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VSL   ||
 fn verify_slate_class(                                                                                               // | || [B.2] FN_VSL    ||
     path: &Path, rules: &RuleSet, profile: &IntakeBehavioralProfile,                                                 // | || [B.2] VSL_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VSL_A2    ||
@@ -537,6 +734,23 @@ fn verify_slate_class(                                                          
         }                                                                                                            // | || [B.2] VSL_OKE   ||
     }                                                                                                                // | || [B.2] VSL_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VSLE   ||
+/**
+ * Validates `.frame` Opening classes (`frame_opening.<track|module|house>`).
+ *
+ * # Arguments
+ * - `path`: Target `.frame` file path checked for `track.frame` subclass alignment.
+ * - `profile`: Extracted [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after verifying `frame_opening` root and permitted subclasses.
+ *
+ * # Panics & Invariants
+ * Returns early when no `class` token was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown or conflicting Frame classes emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VFR   ||
 fn verify_frame_class(                                                                                               // | || [B.2] FN_VFR    ||
     path: &Path, profile: &IntakeBehavioralProfile,                                                                  // | || [B.2] VFR_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VFR_A2    ||
@@ -573,6 +787,23 @@ fn verify_frame_class(                                                          
         }                                                                                                            // | || [B.2] VFR_OKE   ||
     }                                                                                                                // | || [B.2] VFR_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VFRE   ||
+/**
+ * Validates `.tablet` Opening classes (`tablet_opening.<subclass>` and legacy `toml_opening`).
+ *
+ * # Arguments
+ * - `rules`: Active [`RuleSet`] supplying legacy `open_toml_subclasses`.
+ * - `profile`: Extracted [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after checking `tablet_opening` or legacy `toml_opening` class/subclass membership.
+ *
+ * # Panics & Invariants
+ * Returns early when no `class` token was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown Tablet classes or subclasses emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VTB   ||
 fn verify_tablet_class(                                                                                              // | || [B.2] FN_VTB    ||
     rules: &RuleSet, profile: &IntakeBehavioralProfile,                                                              // | || [B.2] VTB_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VTB_A2    ||
@@ -608,6 +839,24 @@ fn verify_tablet_class(                                                         
         }                                                                                                            // | || [B.2] VTB_OKE   ||
     }                                                                                                                // | || [B.2] VTB_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VTBE   ||
+/**
+ * Validates CMake Opening classes (`cmake_opening.<orchestrator|module>` and legacy roots).
+ *
+ * # Arguments
+ * - `path`: Target CMake path distinguishing `CMakeLists.txt` orchestrators vs `*.cmake` modules.
+ * - `rules`: Active [`RuleSet`] supplying `open_cmake_classes`.
+ * - `profile`: Extracted [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after checking CMake orchestrator/module class and subclass alignment.
+ *
+ * # Panics & Invariants
+ * Returns early when no `class` token was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Conflicting CMake classes emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VCM   ||
 fn verify_cmake_class(                                                                                               // | || [B.2] FN_VCM    ||
     path: &Path, rules: &RuleSet, profile: &IntakeBehavioralProfile,                                                 // | || [B.2] VCM_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VCM_A2    ||
@@ -672,6 +921,24 @@ fn verify_cmake_class(                                                          
         }                                                                                                            // | || [B.2] VCM_OKE   ||
     }                                                                                                                // | || [B.2] VCM_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VCME   ||
+/**
+ * Validates Makefile Opening classes (`makefile_opening.<hub|forwarder>` and legacy roots).
+ *
+ * # Arguments
+ * - `path`: Target Makefile path checked for forwarder template alignment.
+ * - `rules`: Active [`RuleSet`] supplying `open_makefile_classes` and `makefile_subclasses`.
+ * - `profile`: Extracted [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after checking Makefile root, subclass, and forwarder compatibility.
+ *
+ * # Panics & Invariants
+ * Returns early when no `class` token was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Conflicting Makefile classes emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VMK   ||
 fn verify_makefile_class(                                                                                            // | || [B.2] FN_VMK    ||
     path: &Path, rules: &RuleSet, profile: &IntakeBehavioralProfile,                                                 // | || [B.2] VMK_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VMK_A2    ||
@@ -712,6 +979,24 @@ fn verify_makefile_class(                                                       
         }                                                                                                            // | || [B.2] VMK_OKE   ||
     }                                                                                                                // | || [B.2] VMK_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VMKE   ||
+/**
+ * Validates C and C++ Opening classes (`c_opening.*` / `cpp_opening.*`) against file extensions.
+ *
+ * # Arguments
+ * - `path`: Target C/C++ path whose extension distinguishes headers (`.h`/`.hpp`) from units.
+ * - `rules`: Active [`RuleSet`] supplying `open_c_classes` and `c_subclasses`.
+ * - `profile`: Extracted [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after verifying C vs C++ root alignment and header vs unit subclass constraints.
+ *
+ * # Panics & Invariants
+ * Returns early when no `class` token was declared; never panics on extensionless paths.
+ *
+ * # Diagnostic & DAR Codes
+ * Cross-language or header/unit mismatches emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VCC   ||
 fn verify_c_class(                                                                                                   // | || [B.2] FN_VCC    ||
     path: &Path, rules: &RuleSet, profile: &IntakeBehavioralProfile,                                                 // | || [B.2] VCC_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] VCC_A2    ||
@@ -803,6 +1088,26 @@ fn verify_c_class(                                                              
         }                                                                                                            // | || [B.2] VCC_OKE   ||
     }                                                                                                                // | || [B.2] VCC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VCCE   ||
+/**
+ * Validates Rust or Go Opening classes and dotted subclasses against [`RuleSet`] rosters.
+ *
+ * # Arguments
+ * - `profile`: Extracted [`IntakeBehavioralProfile`].
+ * - `classes`: Permitted root class names for the language.
+ * - `subs`: Permitted subclass identifiers for `exp_root`.
+ * - `exp_root`: Modern dotted root (`"rust_opening"` or `"go_opening"`).
+ * - `label`: Human-readable language name (`"Rust"` or `"Go"`) for diagnostics.
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_CLASS_CONFLICT` faults.
+ *
+ * # Returns
+ * `()` after checking class syntax, root membership, and dotted subclass rules.
+ *
+ * # Panics & Invariants
+ * Returns early when no `class` token was declared; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Unknown classes or legacy subclass misuse emit `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_VRG   ||
 fn verify_rust_or_go_class(                                                                                          // | || [B.2] FN_VRG    ||
     profile: &IntakeBehavioralProfile, classes: &[String], subs: &[String], exp_root: &str,                          // | || [B.2] VRG_A1    ||
     label: &str, hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                         // | || [B.2] VRG_A2    ||
@@ -834,6 +1139,26 @@ fn verify_rust_or_go_class(                                                     
         }                                                                                                            // | || [B.2] VRG_OKE   ||
     }                                                                                                                // | || [B.2] VRG_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VRGE   ||
+/**
+ * Collects Block 2 Opening upgrade gaps and upgrades incomplete closed hulls to hard errors.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] dispatching pure JSON, Generic, or Vault rules.
+ * - `rules`: Active [`RuleSet`] defining required chambers, Z-relief, O.0 index, and room docs.
+ * - `profile`: Extracted Block 2 [`IntakeBehavioralProfile`].
+ * - `hard_errors`: Mutable vector receiving `DIAG_OPEN_INCOMPLETE_HULL` on incomplete Vaults.
+ * - `gaps`: Mutable vector receiving itemized Block 2 upgrade debt gaps.
+ *
+ * # Returns
+ * `()` after populating all grain-specific gaps and delegating `v0.2.0` subclass checks.
+ *
+ * # Panics & Invariants
+ * Pure read-only inspection of `profile`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Incomplete closed vestibules emit `[E-OPEN-0205 | Tryte5 249/0xF9 TrapBounds]`
+ * (`DIAG_OPEN_INCOMPLETE_HULL`); non-fatal gaps grade `Minimal` or `AlignedOutdated`.
+ */                                                                                                                  // | || [B.2] DOC_COG   ||
 fn collect_opening_gaps(                                                                                             // | || [B.2] FN_COG    ||
     kind: MetadataFileKind, rules: &RuleSet, profile: &IntakeBehavioralProfile,                                      // | || [B.2] COG_A1    ||
     hard_errors: &mut Vec<(Option<usize>, OmniDiagCode, String, &'static str)>,                                      // | || [B.2] COG_A2    ||
@@ -923,6 +1248,25 @@ fn collect_opening_gaps(                                                        
         gaps.push("intake-posture (@intake_posture t=0 declaration)".into());                                        // | || [B.2] COG_NV1   ||
     }                                                                                                                // | || [B.2] COG_NVE   ||
 }                                                                                                                    // | || [B.2] FN_COGE   ||
+/**
+ * Appends `v0.2.0` dotted subclass, `schema_tier`, and tri-audience upgrade notices on framed
+ * Block 2 Opening vestibules.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] checking Tablet and Makefile dotted class upgrades.
+ * - `profile`: Extracted Block 2 [`IntakeBehavioralProfile`].
+ * - `gaps`: Mutable vector receiving `legacy:v0.2-*` or `minimal:schema-tier-minimum` entries.
+ *
+ * # Returns
+ * `()` after recording any remaining `v0.2.0` maturity debt gaps.
+ *
+ * # Panics & Invariants
+ * Pure in-memory inspection; never emits hard errors or panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Routes legacy files cleanly to `-1:OUTDATED` (`0` errors) and explicit minimum files to
+ * `0:MINIMAL` (`0` errors) without tripping `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]`.
+ */                                                                                                                  // | || [B.2] DOC_V02   ||
 fn collect_v02_opening_gaps(                                                                                         // | || [B.2] FN_V02    ||
     kind: MetadataFileKind, profile: &IntakeBehavioralProfile, gaps: &mut Vec<String>,                               // | || [B.2] V02_A1    ||
 ) {                                                                                                                  // | || [B.2] V02_SIG   ||
@@ -977,6 +1321,23 @@ fn collect_v02_opening_gaps(                                                    
 // || | DOC: HOW  - Calls `DarRepairTicket::for_framework_room` + `report.push_dar_issue` & grades `OpeningTier`.       | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: `finalize_opening_assessment` & `eval_opening_verify_status` ([MIN/REQ]) ]------------------------- | || [B.3.1] FIN     ||
 // || | - - [ Group B.3.1.a: DAR Room Mapping, Finalizer & T4 Verifier Status ] - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+/**
+ * Returns the canonical open-border ceiling column width for an open-border [`MetadataFileKind`].
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] (`Md`, `Jsonc`, or `Adoc`).
+ * - `rules`: Active [`RuleSet`] supplying Markdown and AsciiDoc ceiling widths.
+ *
+ * # Returns
+ * Canonical open-border width (`rules.md_ceiling_cols`, `100`, or `rules.adoc_ceiling_cols`).
+ *
+ * # Panics & Invariants
+ * Pure lookup over `kind` and `rules`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Used to distinguish compliant `100`-col open-border spans from transitional hulls under
+ * `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]`.
+ */                                                                                                                  // | || [B.3] DOC_OCF   ||
 fn open_ceiling_for_kind(kind: MetadataFileKind, rules: &RuleSet) -> usize {                                         // | || [B.3] FN_OCF    ||
     match kind {                                                                                                     // | || [B.3] OCF_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.3] OCF_MD    ||
@@ -984,6 +1345,22 @@ fn open_ceiling_for_kind(kind: MetadataFileKind, rules: &RuleSet) -> usize {    
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.3] OCF_DF    ||
     }                                                                                                                // | || [B.3] OCF_MTE   ||
 }                                                                                                                    // | || [B.3] FN_OCFE   ||
+/**
+ * Maps a Block 2 [`OmniDiagCode`] onto its localized `(room_id, z_depth, DarRepairTier)`.
+ *
+ * # Arguments
+ * - `code`: Structured `DIAG_OPEN_*` diagnostic code being localized into Block 2 rooms.
+ *
+ * # Returns
+ * Tuple `(room_id, z_depth, DarRepairTier)` targeting `O.0`, `O.1`, or `O.6`.
+ *
+ * # Panics & Invariants
+ * Pure read-only routing table; never panics or allocates.
+ *
+ * # Diagnostic & DAR Codes
+ * Routes `[E-OPEN-0202 | Tryte5 249/0xF9 TrapBounds]` to `Tier1Mechanical` (`O.0`) and
+ * semantic codes (`0201`, `0203`, `0204`, `0205`) to `Tier2Semantic`.
+ */                                                                                                                  // | || [B.3] DOC_DRO   ||
 fn dar_room_and_tier_for_open(code: OmniDiagCode) -> (&'static str, i8, DarRepairTier) {                             // | || [B.3] FN_DRO    ||
     if code == DIAG_OPEN_GEOMETRY_DRIFT { return ("O.0", 1, DarRepairTier::Tier1Mechanical); }                       // | || [B.3] DRO_GE    ||
     if code == DIAG_OPEN_BANNER_MISSING { return ("O.0", 1, DarRepairTier::Tier2Semantic); }                         // | || [B.3] DRO_BN    ||
@@ -991,6 +1368,29 @@ fn dar_room_and_tier_for_open(code: OmniDiagCode) -> (&'static str, i8, DarRepai
     if code == DIAG_OPEN_POSTURE_DRIFT { return ("O.6", -1, DarRepairTier::Tier2Semantic); }                         // | || [B.3] DRO_PS    ||
     ("O.6", -1, DarRepairTier::Tier2Semantic)                                                                      // ==| || [B.3] DRO_DF    ||
 }                                                                                                                    // | || [B.3] FN_DROE   ||
+/**
+ * Emits all hard Block 2 DAR tickets onto `report`, grades [`OpeningTier`], and builds
+ * [`OpeningAssessment`].
+ *
+ * # Arguments
+ * - `path`: Target file path attributed on each emitted DAR ticket.
+ * - `kind`: Classified [`MetadataFileKind`] supplying open-border ceiling lookup.
+ * - `rules`: Active [`RuleSet`] governing skeleton admission and vault column widths.
+ * - `profile`: Owned [`IntakeBehavioralProfile`] attached to the returned assessment.
+ * - `hard_errors`: Accumulated `(line_no, OmniDiagCode, message, action)` fault tuples.
+ * - `gaps`: Accumulated non-fatal upgrade debt gaps.
+ * - `report`: Mutable [`CheckReport`] receiving DAR tickets and Opening tier tallies.
+ *
+ * # Returns
+ * Completed [`OpeningAssessment`] with finalized [`OpeningTier`].
+ *
+ * # Panics & Invariants
+ * Always calls `report.record_opening_tier(tier)` exactly once per audited file; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-empty `hard_errors` emits `[B2:O.n]` `DIAG_OPEN_0201..0205` tickets via
+ * `CheckReport::push_dar_issue` and grades `OpeningTier::Misaligned`.
+ */                                                                                                                  // | || [B.3] DOC_FIN   ||
 fn finalize_opening_assessment(                                                                                      // | || [B.3] FN_FIN    ||
     path: &Path, kind: MetadataFileKind, rules: &RuleSet, profile: IntakeBehavioralProfile,                          // | || [B.3] FIN_A1    ||
     hard_errors: Vec<(Option<usize>, OmniDiagCode, String, &'static str)>, gaps: Vec<String>,                        // | || [B.3] FIN_A2    ||
@@ -1027,10 +1427,20 @@ fn finalize_opening_assessment(                                                 
 /**
  * Projects an [`OpeningAssessment`] into its quad-state [`OpeningVerifyStatus`].
  *
+ * # Arguments
+ * - `assessment`: Completed Block 2 [`OpeningAssessment`] to classify.
+ *
+ * # Returns
+ * [`OpeningVerifyStatus::Proceed`] for `Standard`, [`OpeningVerifyStatus::Await`] for
+ * `Minimal` or `AlignedOutdated`, and [`OpeningVerifyStatus::Rollback`] for `Misaligned`.
+ *
+ * # Panics & Invariants
+ * Pure exhaustive match over `assessment.tier`; never panics or allocates.
+ *
  * # Diagnostic & DAR Codes
- * - `OpeningTier::Standard` -> `Proceed (+1)`
- * - `OpeningTier::Minimal` / `AlignedOutdated` -> `Await (0)`
- * - `OpeningTier::Misaligned` -> `Rollback (-1)` (`DIAG_OPEN_0201..0205`)
+ * - `OpeningTier::Standard` -> `+1:PROCEED` (`Tryte5 246/0xF6 Proceed`)
+ * - `OpeningTier::Minimal` / `AlignedOutdated` -> `0:AWAIT` (`Tryte5 245/0xF5 Await`)
+ * - `OpeningTier::Misaligned` -> `Rollback` (`[E-OPEN-0201..0205]`)
  */                                                                                                                  // | || [B.3] DOC_EVV   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EVV    ||
 pub fn eval_opening_verify_status(assessment: &OpeningAssessment) -> OpeningVerifyStatus {                           // | || [B.3] FN_EVV    ||
@@ -1080,8 +1490,20 @@ const _: () = assert!(core::mem::size_of::<OpeningVerifyProofSheet>() == 16);   
 /**
  * Returns `true` when all static Rung-6B `opening::verify` invariants hold at compile time.
  *
- * Confirms `OPENING_TYPES_SEALED == 1`, `OPENING_SCAN_SEALED == 1`, `Rev 5`, baton `0x04`, and
- * exact 12B/16B `#[repr(C)]` POD sizes cleanly without allocating.
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `OPENING_TYPES_SEALED == 1`, `OPENING_SCAN_SEALED == 1`, lower static proofs,
+ * `Rev 5`, baton `0x04`, and exact 12B/16B `#[repr(C)]` POD sizes all hold.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap static caliper paired with Block 4 compile-time asserts; never
+ * panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returning `false` drives [`opening_verify_proof_sheet`] into
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn opening_verify_static_proof() -> bool {                                                                 // | || [A.1] FN_SP     ||
@@ -1102,8 +1524,22 @@ pub const fn opening_verify_static_proof() -> bool {                            
  * Executes a non-destructive self-audit verifying Block 2 quad-state grading, posture honesty,
  * and localized `[B2:O.n]` [`DarRepairTicket`] attachment.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when minimal skeleton (`0:MINIMAL`), legacy file (`-1:OUTDATED`), dishonest posture
+ * (`Misaligned` + `DIAG_OPEN_POSTURE_DRIFT` ticket), and honest C header all verify cleanly.
+ *
  * # Errors
- * Returns `Err("[E-OPEN-0206] ...")` (`Tryte5 243/0xF3 Halt`) if any verifier invariant drifts.
+ * Returns `Err("[E-OPEN-0206] ...")` if any Block 2 verifier invariant drifts.
+ *
+ * # Panics & Invariants
+ * Pure in-memory probe with zero filesystem I/O; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Exercises `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]` (`DIAG_OPEN_POSTURE_DRIFT`).
+ * - Escalates self-audit failure to `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn opening_verify_self_audit() -> Result<(), &'static str> {                                                     // | || [A.2] FN_SA     ||
     let rules = RuleSet::builtin_rev5();                                                                             // | || [A.2] SA_RL     ||
@@ -1173,9 +1609,19 @@ pub fn opening_verify_self_audit() -> Result<(), &'static str> {                
 /**
  * Runs the live Signal Triad gate over `Option<&OpeningAssessment>` cleanly.
  *
+ * # Arguments
+ * - `assessment`: Optional [`OpeningAssessment`] evaluated after self-audit clears.
+ *
+ * # Returns
+ * [`OpeningVerifyStatus`] (`Proceed`, `Await`, `Rollback`, or `Halt`).
+ *
+ * # Panics & Invariants
+ * Fails closed to `Halt` when [`opening_verify_self_audit`] fails; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `OpeningVerifyStatus::Halt` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`)
- * - Otherwise delegates to [`eval_opening_verify_status`] (or `Proceed` on `None` standby)
+ * - Self-audit failure -> `OpeningVerifyStatus::Halt` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`).
+ * - Misaligned assessment -> `Rollback` (`[E-OPEN-0201..0205]` via
+ *   [`eval_opening_verify_status`]).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn opening_verify_triad_gate(assessment: Option<&OpeningAssessment>) -> OpeningVerifyStatus {                    // | || [A.3] FN_TG     ||
@@ -1198,6 +1644,22 @@ pub fn opening_verify_triad_gate(assessment: Option<&OpeningAssessment>) -> Open
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] ALLOW_IT  ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUP   ||
+    /**
+     * Section 1 (`Always Pass`) inline test confirming clean minimal JSON yields `0:MINIMAL`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `audit_opening_with_rules` classifies `{"block_2_opening": {}}` as `Minimal`
+     * with `0` errors.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if minimal JSON Block 2 grading regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms `0:MINIMAL` emits zero `[E-OPEN-0201..0205]` hard diagnostics.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_AT     ||
     fn test_opening_verify_sec1_always_pass_minimal_json_and_generic() {                                             // | || [A.4] T1_FN     ||
         let rules = RuleSet::builtin_rev5();                                                                         // | || [A.4] T1_RL     ||
@@ -1207,6 +1669,21 @@ mod tests {                                                                     
         assert_eq!(a1.tier, OpeningTier::Minimal);                                                                   // | || [A.4] T1_CK1    ||
         assert_eq!(r1.error_count(), 0);                                                                             // | || [A.4] T1_CK2    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test verifying missing Block 2 banner emits coded DAR.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when a bannerless Shell script records `DIAG_OPEN_BANNER_MISSING` and its ticket.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if missing-banner diagnostic or `[B2:O.n]` ticket attachment drops.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-OPEN-0201 | Tryte5 244/0xF4 Rollback]` (`DIAG_OPEN_BANNER_MISSING`) emission.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_AT     ||
     fn test_opening_verify_sec2_never_fail_coded_class_and_banner_tickets() {                                        // | || [A.4] T2_FN     ||
         let rules = RuleSet::builtin_rev5();                                                                         // | || [A.4] T2_RL     ||
@@ -1217,6 +1694,21 @@ mod tests {                                                                     
         assert!(r1.has_diag_code(DIAG_OPEN_BANNER_MISSING));                                                         // | || [A.4] T2_CK1    ||
         assert!(r1.first_dar_ticket(DIAG_OPEN_BANNER_MISSING).is_some());                                            // | || [A.4] T2_CK2    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test ensuring bogus Shell subclass emits `DIAG_OPEN_0204`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `class=shell_opening.bogus` records `DIAG_OPEN_CLASS_CONFLICT` with DAR ticket.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if Shell dotted-subclass validation fails to reject `.bogus`.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `[E-OPEN-0204 | Tryte5 244/0xF4 Rollback]` (`DIAG_OPEN_CLASS_CONFLICT`) emission.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_AT     ||
     fn test_opening_verify_sec3_invariants_rejects_bad_shell_subclass() {                                            // | || [A.4] T3_FN     ||
         let rules = RuleSet::builtin_rev5();                                                                         // | || [A.4] T3_RL     ||
@@ -1228,6 +1720,21 @@ mod tests {                                                                     
         assert!(rep.has_diag_code(DIAG_OPEN_CLASS_CONFLICT));                                                        // | || [A.4] T3_CK1    ||
         assert!(rep.first_dar_ticket(DIAG_OPEN_CLASS_CONFLICT).is_some());                                           // | || [A.4] T3_CK2    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying Proof Sheet synthesis and `0x04` commit.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `opening_verify_proof_sheet` sets `0x000F`, readiness holds, and commit clears.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` / `assert!` if Proof Sheet baton or Commit Law regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Verifies `+1:PROCEED` `0x04` release without `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_AT     ||
     fn test_opening_verify_sec4_emergence_proof_sheet_and_commit() {                                                 // | || [A.4] T4_FN     ||
         let ps = opening_verify_proof_sheet(None);                                                                   // | || [A.4] T4_PS     ||
@@ -1251,9 +1758,21 @@ mod tests {                                                                     
  * Evaluates `opening::verify` criteria once (`1x`) and synthesizes a 16B
  * [`OpeningVerifyProofSheet`].
  *
+ * # Arguments
+ * - `assessment`: Optional [`OpeningAssessment`] graded for Section 3 live soundness (`None`
+ *   runs in standby `+1`).
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`OpeningVerifyProofSheet`] packing `earned_baton`, criteria mask,
+ * section verdicts, validity, soundness, and escalation subcode.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation consumed once by Block 5 Flight Card builders; never panics.
+ *
  * # Diagnostic & DAR Codes
  * - Releases `earned_baton` (`0x04` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
- * - Encodes `escalation_code = 206` (`E-OPEN-0206`) on halt or `203` (`E-OPEN-0203`) on rollback.
+ * - Encodes `escalation_code = 206` (`[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`) on halt or
+ *   `203` (`[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn opening_verify_proof_sheet(                                                                                   // | || [A.5] FN_PS     ||
@@ -1313,11 +1832,22 @@ pub fn opening_verify_proof_sheet(                                              
 // || | ---[ C.1.1: `opening_verify_flight_card` & `is_opening_verify_ready` ([MIN/REQ]) ]----------------------------- | || [C.1.1] PLAY    ||
 // || | - - [ Group C.1.1.a: 1x Flight Card & Readiness Predicate ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
- * Synthesizes the 12-byte [`OpeningVerifyFlightCard`] by evaluating [`opening_verify_proof_sheet`]
- * once (`1x`).
+ * Synthesizes the 12-byte [`OpeningVerifyFlightCard`] by evaluating
+ * [`opening_verify_proof_sheet`] once (`1x`).
  *
- * Captures misalignment error flag, gap count, posture honesty flag, and both CPI-/SI rails
- * without double-running Block 4 checks.
+ * # Arguments
+ * - `assessment`: Optional [`OpeningAssessment`] summarized into error, gap, and honesty flags.
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`OpeningVerifyFlightCard`] packing `error_count`, `gap_count`,
+ * `posture_honest`, and both CPI-/SI rails.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation saturating gap count at `u32::MAX`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Propagates `validity` and `t4_verdict` across `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`
+ * and `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn opening_verify_flight_card(                                                                                   // | || [C.1] FN_FC     ||
@@ -1335,7 +1865,19 @@ pub fn opening_verify_flight_card(                                              
 /**
  * Returns `true` when `opening::verify` earns its `0x04` leaf baton cleanly.
  *
- * Evaluates [`opening_verify_proof_sheet`] in standby mode and confirms `earned_baton != 0`.
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when standby [`opening_verify_proof_sheet`] yields a non-zero `earned_baton`, else
+ * `false`.
+ *
+ * # Panics & Invariants
+ * Non-destructive leaf readiness gate consumed by `opening::mod`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]` or
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` suppresses baton release.
  */                                                                                                                  // | || [C.1] DOC_RD    ||
 #[must_use]                                                                                                          // | || [C.1] MU_RD     ||
 pub fn is_opening_verify_ready() -> bool {                                                                           // | || [C.1] FN_RD     ||
@@ -1349,8 +1891,21 @@ pub fn is_opening_verify_ready() -> bool {                                      
 // || | ---[ C.2.1: Double-Rail & Tryte5 Projection Functions ([STD]) ]------------------------------------------------ | || [C.2.1] PROJ    ||
 // || | - - [ Group C.2.1.a: `project_opening_verify_rail` & `project_opening_verify_tryte5` ] - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 /**
- * Projects [`OpeningVerifyFlightCard`] onto its CPI-/SI Double-Rail status label
- * (`"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or `"TRIPWIRE:HALT"`).
+ * Projects [`OpeningVerifyFlightCard`] onto its CPI-/SI Double-Rail status label.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningVerifyFlightCard`] synthesized in Block 5.
+ *
+ * # Returns
+ * Static rail label `"CLEAR:PROCEED"`, `"CLEAR:AWAIT"`, `"THROW:ROLLBACK"`, or
+ * `"TRIPWIRE:HALT"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap matcher over `(card.macro_cpi, card.micro_si)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"THROW:ROLLBACK"` aligns with `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"TRIPWIRE:HALT"` aligns with `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.2] DOC_RL    ||
 #[must_use]                                                                                                          // | || [C.2] MU_RL     ||
 pub const fn project_opening_verify_rail(card: &OpeningVerifyFlightCard) -> &'static str {                           // | || [C.2] FN_RL     ||
@@ -1364,7 +1919,17 @@ pub const fn project_opening_verify_rail(card: &OpeningVerifyFlightCard) -> &'st
 /**
  * Projects [`OpeningVerifyFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
  *
- * Maps `+1 -> 246` (`Proceed`), `0 -> 245` (`Await`), `-1 -> 244` (`Rollback`), and `-2 -> 243`.
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningVerifyFlightCard`] synthesized in Block 5.
+ *
+ * # Returns
+ * `246` (`Proceed`), `245` (`Await`), `244` (`Rollback`), or `243` (`Halt`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` total mapping over `card.micro_si`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Maps verifier telemetry onto Track 0 Tryte5 trunks (`243..=246`) for `[E-OPEN-0201..0206]`.
  */                                                                                                                  // | || [C.2] DOC_T5    ||
 #[must_use]                                                                                                          // | || [C.2] MU_T5     ||
 pub const fn project_opening_verify_tryte5(card: &OpeningVerifyFlightCard) -> u8 {                                   // | || [C.2] FN_T5     ||
@@ -1379,6 +1944,13 @@ pub const fn project_opening_verify_tryte5(card: &OpeningVerifyFlightCard) -> u8
 // || | - - [ Group C.3.1.a: `OPENING_VERIFY_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Compile-time earned baton seal confirming Rung-6B `opening::verify` (`0x04`) stands sealed.
+ *
+ * # Value & Invariants
+ * Fixed at `1`; locked by Block 4 `opening_verify_proof_sheet` and checked statically by
+ * `opening::mod`.
+ *
+ * # Diagnostic & DAR Codes
+ * Drift from `1` trips `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]` fail-closed.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const OPENING_VERIFY_SEALED: u32 = 1;                                                                          // ==| || [PIN] SEALED=1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1391,7 +1963,19 @@ pub const OPENING_VERIFY_SEALED: u32 = 1;                                       
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release baton `0x04`.
  *
- * Requires zero hard errors, positive `macro_cpi`, non-negative `micro_si`, and zero pad byte.
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningVerifyFlightCard`] under commit review.
+ *
+ * # Returns
+ * `true` when `error_count == 0`, `macro_cpi > 0`, `micro_si >= 0`, and `reserved == 0`,
+ * otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap gate enforcing fail-closed Commit Law; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal causes [`commit_opening_verify_baton`] to return
+ * `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_opening_verify(card: &OpeningVerifyFlightCard) -> bool {                                     // | || [C.4] FN_CAN    ||
@@ -1401,8 +1985,20 @@ pub const fn can_commit_opening_verify(card: &OpeningVerifyFlightCard) -> bool {
  * Atomically verifies [`can_commit_opening_verify`] before releasing `OPENING_VERIFY_BATON_BIT`
  * (`0x04`).
  *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`OpeningVerifyFlightCard`] validated against Commit Law.
+ *
+ * # Returns
+ * `Ok(OPENING_VERIFY_BATON_BIT)` (`0x04`) when Commit Law clears cleanly.
+ *
  * # Errors
- * Returns `Err("[E-OPEN-0206] ...")` (`Tryte5 243/0xF3 Halt`) when Commit Law refuses release.
+ * Returns `Err("[E-OPEN-0206] ...")` when [`can_commit_opening_verify`] returns `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero heap allocation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal maps deterministically to `[E-OPEN-0206 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_opening_verify_baton(                                                                            // | || [C.4] FN_CMT    ||
     card: &OpeningVerifyFlightCard,                                                                                  // | || [C.4] FN_CMT1   ||

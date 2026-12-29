@@ -123,7 +123,7 @@
 // || | - - [ Group O.2.1.a: Schema, Common Lexer & Error Diagnostic Imports ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
 use super::schema::{RuleSet, SCHEMA_SEALED};                                                                         // | || [O.2] USE_SCH   ||
 use crate::common::{COMMON_SEALED, strip_unquoted_hash};                                                             // | || [O.2] USE_CMN   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Loader Revision, Baton Bit & Diagnostic Code Pins | Z=0 PINS ]-------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x04` & `DIAG_RULE_TOML_*` (`E-RULE-0301..0304`).                               | || [O.3] DOC_WHAT  ||
@@ -133,32 +133,37 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | - - [ Group O.3.1.a: Rev 5, Baton 0x04 & E-RULE-0301..0304 Presets ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * TOML rule loader revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Fixed at `5` (`u32`), checked compile-time in Block 4 `A.1` and runtime in commit gates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: revision mismatch halts Rung 4C.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const TOML_LOADER_REV: u32 = 5;                                                                                // ==| || [PIN] REV=5     ||
 /**
  * Earned child baton bit for Rung-4C `rules::toml_loader` (`0x04`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x04` (`u32`), bitwise-disjoint from sibling Rung-4 leaves (`0x01..0x20`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: withheld to `0` on preflight fault.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const TOML_LOADER_BATON_BIT: u32 = 0x04;                                                                       // ==| || [PIN] BATON=04  ||
 /**
- * Diagnostic code `[E-RULE-0301 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]` for bad UTF-8.
+ * Re-exports the 4 canonical Rung-4C `rules::toml_loader` diagnostic codes from `crate::error`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `DIAG_RULE_TOML_INVALID_UTF8`: `[E-RULE-0301 | Tryte5 251/0xFB TrapParityCrc]`
+ * - `DIAG_RULE_TOML_MALFORMED_ARRAY`: `[E-RULE-0302 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`
+ * - `DIAG_RULE_TOML_BAD_SCALAR`: `[E-RULE-0303 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`
+ * - `DIAG_RULE_TOML_UNKNOWN_KEY`: `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`
  */                                                                                                                  // | || [O.3] DOC_D1    ||
-pub const DIAG_RULE_TOML_INVALID_UTF8: OmniDiagCode =                                                                // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 301, Tryte5Trunk::TrapParityCrc);                  // | || [PIN] E_0301    ||
-/**
- * Diagnostic code `[E-RULE-0302 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]` for malformed array.
- */                                                                                                                  // | || [O.3] DOC_D2    ||
-pub const DIAG_RULE_TOML_MALFORMED_ARRAY: OmniDiagCode =                                                             // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 302, Tryte5Trunk::TrapBounds);                     // | || [PIN] E_0302    ||
-/**
- * Diagnostic code `[E-RULE-0303 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]` for bad scalar value.
- */                                                                                                                  // | || [O.3] DOC_D3    ||
-pub const DIAG_RULE_TOML_BAD_SCALAR: OmniDiagCode =                                                                  // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 303, Tryte5Trunk::Rollback);                       // | || [PIN] E_0303    ||
-/**
- * Diagnostic code `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]` for unknown key/self-audit.
- */                                                                                                                  // | || [O.3] DOC_D4    ||
-pub const DIAG_RULE_TOML_UNKNOWN_KEY: OmniDiagCode =                                                                 // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Rules, 304, Tryte5Trunk::Halt);                         // ==| || [PIN] E_0304    ||
+pub use crate::error::{                                                                                              // | || [O.3] D1_DEF    ||
+    DIAG_RULE_TOML_BAD_SCALAR, DIAG_RULE_TOML_INVALID_UTF8, DIAG_RULE_TOML_MALFORMED_ARRAY,                          // | || [O.3] D2_DEF    ||
+    DIAG_RULE_TOML_UNKNOWN_KEY,                                                                                      // | || [O.3] D3_DEF    ||
+};                                                                                                                 // ==| || [PIN] E_0304    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Decoded TOML AST, Quad-State Status & 20B/16B Proof PODs | Z=0 ONTOLOGY ]------------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `TomlVal`, `TomlEntry`, `TomlLoaderStatus`, 20B Flight Card & 16B Proof Sheet PODs.         | || [O.4] DOC_WHAT  ||
@@ -168,93 +173,215 @@ pub const DIAG_RULE_TOML_UNKNOWN_KEY: OmniDiagCode =                            
 // || | - - [ Group O.4.1.a: TomlVal, TomlEntry, TomlLoaderStatus, 20B Card & 16B Sheet ] - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
  * Decoded TOML property value supporting scalars and string arrays.
+ *
+ * # Variants
+ * - `Scalar(String)`: unquoted string, boolean, or integer token.
+ * - `List(Vec<String>)`: ordered sequence of string elements parsed from `[...]`.
+ *
+ * # Invariants
+ * - Emitted strictly by `parse_toml_entries` and consumed by `expect_scalar` / `expect_list`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0302 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: malformed array syntax.
+ * - `[E-RULE-0303 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: scalar vs list type mismatch.
  */                                                                                                                  // | || [O.4] DOC_TV    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] TV_DRV    ||
 pub(super) enum TomlVal {                                                                                            // | || [O.4] TV_DEF    ||
-    /** Unquoted scalar string value. */                                                                             // | || [O.4] TV_D1     ||
+    /**
+     * Unquoted scalar string value.
+     */                                                                                                              // | || [O.4] TV_D1     ||
     Scalar(String),                                                                                                  // | || [O.4] TV_S      ||
-    /** Ordered string array value. */                                                                               // | || [O.4] TV_D2     ||
+    /**
+     * Ordered string array value.
+     */                                                                                                              // | || [O.4] TV_D2     ||
     List(Vec<String>),                                                                                               // | || [O.4] TV_L      ||
 }                                                                                                                    // | || [O.4] TV_END    ||
 /**
  * Single key-value assignment paired with its enclosing section metadata.
+ *
+ * # Fields
+ * - `section`, `table_seq`: enclosing `[section]` name and monotonic `[[array]]` sequence ID.
+ * - `key`, `val`: assignment key (dotted for inline tables) and decoded [`TomlVal`].
+ *
+ * # Invariants
+ * - Preserves source appearance order so repeated `[[layers]]` blocks group cleanly by `table_seq`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0304 | Tryte5 243..251]`: malformed statement or unknown key faults.
  */                                                                                                                  // | || [O.4] DOC_TE    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] TE_DRV    ||
 pub(super) struct TomlEntry {                                                                                        // | || [O.4] TE_DEF    ||
-    /** Enclosing `[section]` header name. */                                                                        // | || [O.4] TE_F1     ||
+    /**
+     * Enclosing `[section]` header name.
+     */                                                                                                              // | || [O.4] TE_F1     ||
     pub(super) section: String,                                                                                      // | || [O.4] TE_V1     ||
-    /** Monotonic table sequence distinguishing repeated `[[array]]` blocks. */                                      // | || [O.4] TE_F2     ||
+    /**
+     * Monotonic table sequence distinguishing repeated `[[array]]` blocks.
+     */                                                                                                              // | || [O.4] TE_F2     ||
     pub(super) table_seq: usize,                                                                                     // | || [O.4] TE_V2     ||
-    /** Assignment key (dotted for expanded inline tables). */                                                       // | || [O.4] TE_F3     ||
+    /**
+     * Assignment key (dotted for expanded inline tables).
+     */                                                                                                              // | || [O.4] TE_F3     ||
     pub(super) key: String,                                                                                          // | || [O.4] TE_V3     ||
-    /** Decoded scalar or array value. */                                                                            // | || [O.4] TE_F4     ||
+    /**
+     * Decoded scalar or array value.
+     */                                                                                                              // | || [O.4] TE_F4     ||
     pub(super) val: TomlVal,                                                                                         // | || [O.4] TE_V4     ||
 }                                                                                                                    // | || [O.4] TE_END    ||
 /**
  * Quad-state T4 outcome for Rung-4C `rules::toml_loader` buffer scanning (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (+1)`: TOML buffer parsed cleanly with one or more decoded entries.
+ * - `Await (0)`: valid comment-only or empty TOML buffer with zero entries.
+ * - `Rollback (-1)`: invalid UTF-8, unclosed array, or scalar conversion error.
+ * - `Halt (-2)`: revision pin or self-audit invariant tripped fail-closed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte POD matching Track 0 T4 weights (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Invariants
+ * - Discriminants are pinned compile-time in Block 4 `A.1` static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244/249/251]` (`Rollback`), `[E-RULE-0304 | Tryte5 243]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum TomlLoaderStatus {                                                                                          // | || [O.4] ST_DEF    ||
-    /** TOML buffer parsed cleanly with one or more decoded entries (`+1:PROCEED`). */                               // | || [O.4] ST_D1     ||
+    /**
+     * TOML buffer parsed cleanly with one or more decoded entries (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Valid comment-only or empty TOML buffer with zero entries (`0:AWAIT`). */                                    // | || [O.4] ST_D2     ||
+    /**
+     * Valid comment-only or empty TOML buffer with zero entries (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Invalid UTF-8, unclosed array, or scalar conversion error (`-1:ROLLBACK`). */                                // | || [O.4] ST_D3     ||
+    /**
+     * Invalid UTF-8, unclosed array, or scalar conversion error (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Revision pin or self-audit invariant tripped fail-closed (`NULL:HALT`). */                                   // | || [O.4] ST_D4     ||
+    /**
+     * Revision pin or self-audit invariant tripped fail-closed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding TOML Loader Flight Card POD.
+ *
+ * # Fields
+ * - `interface_rev`, `baton_bit`: ABI rev (`5`) and earned Rung-4C baton (`0x04` or `0`).
+ * - `entry_count`, `byte_len`: decoded statement count and scanned byte length.
+ * - `macro_cpi`, `micro_si`, `tryte5_trunk`, `reserved`: dual-rail T4, sentinel byte, zero pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes, alignment `4`, zero hidden padding (`4*4 + 4*1 = 20B`).
+ *
+ * # Invariants
+ * - `baton_bit == TOML_LOADER_BATON_BIT` iff preflight passed; `reserved == 0` unconditionally.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0304 | Tryte5 243..251]`: mapped via [`project_toml_loader_diag_tag`].
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct TomlLoaderFlightCard {                                                                                    // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`TOML_LOADER_REV = 5`). */                                                           // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`TOML_LOADER_REV = 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub interface_rev: u32,                                                                                          // | || [POD] REV       ||
-    /** Earned Rung-4C baton bit (`TOML_LOADER_BATON_BIT = 0x04`, or `0`). */                                        // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-4C baton bit (`TOML_LOADER_BATON_BIT = 0x04`, or `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
-    /** Count of decoded entries in the inspected TOML buffer. */                                                    // | || [O.4] FC_F3     ||
+    /**
+     * Count of decoded entries in the inspected TOML buffer.
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub entry_count: u32,                                                                                            // | || [POD] ENTRIES   ||
-    /** Count of bytes scanned in the inspected TOML buffer. */                                                      // | || [O.4] FC_F4     ||
+    /**
+     * Count of bytes scanned in the inspected TOML buffer.
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub byte_len: u32,                                                                                               // | || [POD] BYTES     ||
-    /** Macro CPI- ground clarity (`+1` clear, `-2` trip). */                                                        // | || [O.4] FC_F5     ||
+    /**
+     * Macro CPI- ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI loader verdict (`+1/0/-1/-2`). */                                                                  // | || [O.4] FC_F6     ||
+    /**
+     * Micro -SI loader verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Projected Tryte5 sentinel byte (`243..=255`). */                                                             // | || [O.4] FC_F7     ||
+    /**
+     * Projected Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Explicit zero alignment tail locking exact 20-byte ABI size (`0`). */                                        // | || [O.4] FC_F8     ||
+    /**
+     * Explicit zero alignment tail locking exact 20-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding TOML Loader Proof Sheet POD synthesized in `A.5`.
+ *
+ * # Fields
+ * - `earned_baton`, `criteria_mask`, `escalation_code`: baton word, 4-bit mask, DAR subcode.
+ * - `sec1_verify..sec4_emerge`: individual Block 4 section verdicts (`+1/0/-1/-2`).
+ * - `validity`, `soundness`, `t4_verdict`, `reserved`: monotone summary and zero alignment pad.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding (`4 + 2 + 2 + 8*1 = 16B`).
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0304 | Tryte5 243..251]`: surfaced in `escalation_code` on fault.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct TomlLoaderProofSheet {                                                                                    // | || [O.4] PS_DEF    ||
-    /** Earned Rung-4C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-4C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else Rung-4C DAR subcode (`301..=304`). */                                                  // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else Rung-4C DAR subcode (`301..=304`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seal verdict (`+1` or `-2`). */                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers & downward seal verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 buffer parse triad verdict (`+1`, `0`, `-1`, or `-2`). */                                          // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 buffer parse triad verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent radix/array invariant verdict (`+1`, `0`, `-1`, or `-2`). */                              // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent radix/array invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte ABI size (`0`). */                                        // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -289,6 +416,18 @@ pub struct TomlLoaderProofSheet {                                               
 // || | - - [ Group B.1.1.a: Header, Array, Inline Pair, Entries, Radix & Scalar Extractors ] - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 /**
  * Extracts the bare section name from a `[section]` TOML header line (rejects `[[array]]`).
+ *
+ * # Arguments
+ * - `trimmed`: Leading- and trailing-whitespace-trimmed TOML line slice.
+ *
+ * # Returns
+ * `Some(section_name)` for a valid single-bracket `[section]` header, or `None` otherwise.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-allocation slice inspection rejecting empty or `[[...]]` headers.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; feeds section state into `parse_toml_entries`.
  */                                                                                                                  // | || [B.1] DOC_HDR   ||
 #[must_use]                                                                                                          // | || [B.1] MU_HDR    ||
 pub fn parse_toml_table_header(trimmed: &str) -> Option<&str> {                                                      // | || [B.1] FN_HDR    ||
@@ -300,6 +439,18 @@ pub fn parse_toml_table_header(trimmed: &str) -> Option<&str> {                 
 }                                                                                                                    // | || [B.1] FN_HDRE   ||
 /**
  * Unquotes a single TOML string literal (`"..."` or `'...'`) when enclosed in matching quotes.
+ *
+ * # Arguments
+ * - `raw`: Raw scalar RHS token slice from a TOML assignment.
+ *
+ * # Returns
+ * Owned unquoted string contents, or the trimmed raw token when unquoted.
+ *
+ * # Panics & Invariants
+ * - Never panics; slices strictly inside verified ASCII quote delimiters (`len >= 2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; helper for `parse_toml_entries` and `track_policy`.
  */                                                                                                                  // | || [B.1] DOC_UNQ   ||
 pub(super) fn unquote_scalar(raw: &str) -> String {                                                                  // | || [B.1] FN_UNQ    ||
     let t = raw.trim();                                                                                              // | || [B.1] UNQ_0     ||
@@ -312,7 +463,22 @@ pub(super) fn unquote_scalar(raw: &str) -> String {                             
     }                                                                                                                // | || [B.1] UNQ_7     ||
 }                                                                                                                    // | || [B.1] FN_UNQE   ||
 /**
- * Parses a quote-aware TOML array literal (`["a", 'b']`) into trimmed strings (`E-RULE-0302`).
+ * Parses a quote-aware TOML array literal (`["a", 'b']`) into trimmed strings.
+ *
+ * # Arguments
+ * - `raw`: Raw TOML array expression beginning with `[` and ending with `]`.
+ *
+ * # Returns
+ * `Ok(Vec<String>)` holding decoded elements in source order.
+ *
+ * # Errors
+ * Returns `Err(String)` if outer `[...]` brackets are missing or a quoted element is unclosed.
+ *
+ * # Panics & Invariants
+ * - Never panics; scans bytes strictly within `0..inner.len()` honoring `\"` escapes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0302 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed or unclosed array.
  */                                                                                                                  // | || [B.1] DOC_ARR   ||
 pub(super) fn parse_toml_string_array(raw: &str) -> Result<Vec<String>, String> {                                    // | || [B.1] FN_ARR    ||
     let t = raw.trim();                                                                                              // | || [B.1] ARR_0     ||
@@ -359,6 +525,18 @@ pub(super) fn parse_toml_string_array(raw: &str) -> Result<Vec<String>, String> 
 }                                                                                                                    // | || [B.1] FN_ARRE   ||
 /**
  * Splits top-level comma-separated pairs inside a TOML inline table `{ a = 1, b = "x" }`.
+ *
+ * # Arguments
+ * - `inner`: Slice strictly inside the outer `{` and `}` inline-table braces.
+ *
+ * # Returns
+ * `Vec<&str>` of trimmed non-empty top-level assignment slices.
+ *
+ * # Panics & Invariants
+ * - Never panics; tracks double/single quote state plus `[...]` and `{...}` nesting depths.
+ *
+ * # Diagnostic & DAR Codes
+ * - None emitted directly; supports inline-table expansion in `parse_toml_entries`.
  */                                                                                                                  // | || [B.1] DOC_INL   ||
 pub(super) fn split_top_level_inline_pairs(inner: &str) -> Vec<&str> {                                               // | || [B.1] FN_INL    ||
     let bytes = inner.as_bytes();                                                                                    // | || [B.1] INL_0     ||
@@ -397,6 +575,18 @@ pub(super) fn split_top_level_inline_pairs(inner: &str) -> Vec<&str> {          
 }                                                                                                                    // | || [B.1] FN_INLE   ||
 /**
  * Checks whether a quote-aware TOML array buffer contains its closing `]`.
+ *
+ * # Arguments
+ * - `s`: Accumulated single-line or multiline TOML array text.
+ *
+ * # Returns
+ * `true` when an unquoted `]` byte appears in `s`, else `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; ignores `]` inside `"..."` (honoring `\"`) and `'...'` literals.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0302 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: unclosed array when never `true`.
  */                                                                                                                  // | || [B.1] DOC_BRK   ||
 fn has_closing_bracket_outside_quotes(s: &str) -> bool {                                                             // | || [B.1] FN_BRK    ||
     let bytes = s.as_bytes();                                                                                        // | || [B.1] BRK_0     ||
@@ -418,6 +608,22 @@ fn has_closing_bracket_outside_quotes(s: &str) -> bool {                        
 }                                                                                                                    // | || [B.1] FN_BRKE   ||
 /**
  * Parses TOML entries while preserving section names, inline tables, and multiline arrays.
+ *
+ * # Arguments
+ * - `raw`: Raw UTF-8 TOML file bytes.
+ *
+ * # Returns
+ * `Ok(Vec<TomlEntry>)` containing every decoded scalar and string-list entry in source order.
+ *
+ * # Errors
+ * Returns `Err(String)` on invalid UTF-8 (`E-RULE-0301`) or unclosed/malformed arrays (`0302`).
+ *
+ * # Panics & Invariants
+ * - Never panics; strips `#` comments quote-safely via `strip_unquoted_hash`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 input.
+ * - `[E-RULE-0302 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: unclosed or malformed array.
  */                                                                                                                  // | || [B.1] DOC_ENT   ||
 pub(super) fn parse_toml_entries(raw: &[u8]) -> Result<Vec<TomlEntry>, String> {                                     // | || [B.1] FN_ENT    ||
     let text = std::str::from_utf8(raw).map_err(|e| format!("Invalid UTF-8 TOML: {e}"))?;                            // | || [B.1] ENT_0     ||
@@ -499,7 +705,23 @@ pub(super) fn parse_toml_entries(raw: &[u8]) -> Result<Vec<TomlEntry>, String> {
     Ok(entries)                                                                                                      // | || [B.1] ENT_RET   ||
 }                                                                                                                    // | || [B.1] FN_ENTE   ||
 /**
- * Parses an ASCII unsigned integer supporting TOML 1.0 `_`, `0x`, `0b`, and `0o` (`E-RULE-0303`).
+ * Parses an ASCII unsigned integer supporting TOML 1.0 `_`, `0x`, `0b`, and `0o` radices.
+ *
+ * # Arguments
+ * - `val`: Raw trimmed or untrimmed numeric string slice.
+ * - `key`: Field key name included in error messages on parse failure.
+ *
+ * # Returns
+ * `Ok(usize)` holding the parsed unsigned integer value.
+ *
+ * # Errors
+ * Returns `Err(String)` on empty digits, leading/trailing/double `_`, or radix overflow.
+ *
+ * # Panics & Invariants
+ * - Never panics; enforces strict TOML 1.0 underscore placement rules before radix conversion.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0303 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid unsigned integer token.
  */                                                                                                                  // | || [B.1] DOC_USZ   ||
 pub(super) fn parse_usize_field(val: &str, key: &str) -> Result<usize, String> {                                     // | || [B.1] FN_USZ    ||
     let raw = val.trim();                                                                                            // | || [B.1] USZ_0     ||
@@ -520,7 +742,23 @@ pub(super) fn parse_usize_field(val: &str, key: &str) -> Result<usize, String> {
         .map_err(|_| format!("Invalid integer for '{key}': '{val}'"))                                                // | || [B.1] USZ_RET   ||
 }                                                                                                                    // | || [B.1] FN_USZE   ||
 /**
- * Parses a strict `true`/`false` ASCII boolean field (`E-RULE-0303`).
+ * Parses a strict `true` or `false` ASCII boolean field.
+ *
+ * # Arguments
+ * - `val`: Raw scalar token slice to parse as boolean.
+ * - `key`: Field key name included in error messages on mismatch.
+ *
+ * # Returns
+ * `Ok(true)` for `"true"` and `Ok(false)` for `"false"`.
+ *
+ * # Errors
+ * Returns `Err(String)` for any token other than exact `"true"` or `"false"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-allocation match after whitespace trimming.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0303 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: invalid boolean scalar token.
  */                                                                                                                  // | || [B.1] DOC_BL    ||
 pub(super) fn parse_bool_field(val: &str, key: &str) -> Result<bool, String> {                                       // | || [B.1] FN_BL     ||
     match val.trim() {                                                                                               // | || [B.1] BL_0      ||
@@ -530,7 +768,26 @@ pub(super) fn parse_bool_field(val: &str, key: &str) -> Result<bool, String> {  
     }                                                                                                                // | || [B.1] BL_END    ||
 }                                                                                                                    // | || [B.1] FN_BLE    ||
 /**
- * Extracts a scalar string from a [`TomlVal`] (`E-RULE-0303`).
+ * Extracts a borrowed scalar string slice from a [`TomlVal`].
+ *
+ * # Type Parameters
+ * - `'a`: Lifetime tying the returned `&'a str` slice directly to `val`.
+ *
+ * # Arguments
+ * - `val`: Decoded TOML value expected to be [`TomlVal::Scalar`].
+ * - `key`: Field key name included in error text when `val` is a list.
+ *
+ * # Returns
+ * `Ok(&'a str)` referencing the scalar string contents.
+ *
+ * # Errors
+ * Returns `Err(String)` if `val` is `TomlVal::List(_)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero-allocation borrow extraction.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0303 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: type mismatch (array vs scalar).
  */                                                                                                                  // | || [B.1] DOC_SC    ||
 pub(super) fn expect_scalar<'a>(val: &'a TomlVal, key: &str) -> Result<&'a str, String> {                            // | || [B.1] FN_SC     ||
     match val {                                                                                                      // | || [B.1] SC_0      ||
@@ -539,7 +796,23 @@ pub(super) fn expect_scalar<'a>(val: &'a TomlVal, key: &str) -> Result<&'a str, 
     }                                                                                                                // | || [B.1] SC_END    ||
 }                                                                                                                    // | || [B.1] FN_SCE    ||
 /**
- * Extracts a string list from a [`TomlVal`] (`E-RULE-0303`).
+ * Extracts an owned string vector from a [`TomlVal`].
+ *
+ * # Arguments
+ * - `val`: Decoded TOML value expected to be [`TomlVal::List`].
+ * - `key`: Field key name included in error text when `val` is a scalar.
+ *
+ * # Returns
+ * `Ok(Vec<String>)` cloned from the decoded list variant.
+ *
+ * # Errors
+ * Returns `Err(String)` if `val` is `TomlVal::Scalar(_)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves original element order verbatim.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0303 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: type mismatch (scalar vs array).
  */                                                                                                                  // | || [B.1] DOC_LS    ||
 pub(super) fn expect_list(val: &TomlVal, key: &str) -> Result<Vec<String>, String> {                                 // | || [B.1] FN_LS     ||
     match val {                                                                                                      // | || [B.1] LS_0      ||
@@ -557,8 +830,21 @@ pub(super) fn expect_list(val: &TomlVal, key: &str) -> Result<Vec<String>, Strin
 /**
  * Parses `structural_rulers.toml` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `structural_rulers.toml`.
+ * - `out`: Mutable [`RuleSet`] updated in place with ruler, envelope, and verdict fields.
+ *
+ * # Returns
+ * `Ok(())` when every recognized `[rulers]`, `[envelopes]`, and `[verdicts]` field parses cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8, array syntax, or scalar type mismatches.
+ * Returns `Err(String)` on invalid UTF-8, unclosed arrays, or integer/boolean conversion errors.
+ *
+ * # Panics & Invariants
+ * - Never panics; ignores passive `[schema]`, `[audit.*]`, and `[closing.*]` metadata tables.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244..251]`: surfaced on UTF-8, array, or scalar failures.
  */                                                                                                                  // | || [B.2] DOC_SR    ||
 pub fn parse_structural_rulers_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                           // | || [B.2] FN_SR     ||
     for entry in parse_toml_entries(raw)? {                                                                          // | || [B.2] SR_LP     ||
@@ -617,8 +903,21 @@ pub fn parse_structural_rulers_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
 /**
  * Parses `language_policies.toml` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `language_policies.toml`.
+ * - `out`: Mutable [`RuleSet`] updated in place with per-language guardrail fields.
+ *
+ * # Returns
+ * `Ok(())` when every recognized language policy section parses cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8, array syntax, or scalar type mismatches.
+ * Returns `Err(String)` on invalid UTF-8, unclosed arrays, or integer/boolean conversion errors.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves existing `out` fields for any omitted optional table keys.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244..251]`: surfaced on UTF-8, array, or scalar failures.
  */                                                                                                                  // | || [B.2] DOC_LP    ||
 pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                           // | || [B.2] FN_LP     ||
     for entry in parse_toml_entries(raw)? {                                                                          // | || [B.2] LP_LP     ||
@@ -744,8 +1043,21 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
 /**
  * Parses `metadata_standard.toml` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `metadata_standard.toml`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 1 metadata conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all recognized Block 1 tier, tag, archetype, and qualifier rules parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8, array syntax, or scalar type mismatches.
+ * Returns `Err(String)` on invalid UTF-8, unclosed arrays, or integer/boolean conversion errors.
+ *
+ * # Panics & Invariants
+ * - Never panics; accepts canonical tag-group aliases (`m1_id_tags` / `m1_header_tags`, etc.).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244..251]`: surfaced on UTF-8, array, or scalar failures.
  */                                                                                                                  // | || [B.3] DOC_MT    ||
 pub fn parse_metadata_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                           // | || [B.3] FN_MT     ||
     for entry in parse_toml_entries(raw)? {                                                                          // | || [B.3] MT_LP     ||
@@ -851,8 +1163,21 @@ pub fn parse_metadata_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
 /**
  * Parses `opening_standard.toml` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `opening_standard.toml`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 2 opening conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all recognized Block 2 tier, gate, posture, and class rules parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8, array syntax, or scalar type mismatches.
+ * Returns `Err(String)` on invalid UTF-8, unclosed arrays, or integer/boolean conversion errors.
+ *
+ * # Panics & Invariants
+ * - Never panics; maps dotted subclass aliases cleanly into shared `RuleSet` subclass lists.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244..251]`: surfaced on UTF-8, array, or scalar failures.
  */                                                                                                                  // | || [B.3] DOC_OP    ||
 pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                            // | || [B.3] FN_OP     ||
     for entry in parse_toml_entries(raw)? {                                                                          // | || [B.3] OP_LP     ||
@@ -961,8 +1286,21 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
 /**
  * Parses `body_standard.toml` bytes into `out` [`RuleSet`].
  *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `body_standard.toml`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 3 body conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when all recognized Block 3 tier, gate, archetype, and class rules parse cleanly.
+ *
  * # Errors
- * Returns a diagnostic error string on invalid UTF-8, array syntax, or scalar type mismatches.
+ * Returns `Err(String)` on invalid UTF-8, unclosed arrays, or integer/boolean conversion errors.
+ *
+ * # Panics & Invariants
+ * - Never panics; preserves exact key order across `body_contract_keys` and language classes.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244..251]`: surfaced on UTF-8, array, or scalar failures.
  */                                                                                                                  // | || [B.3] DOC_BD    ||
 pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                               // | || [B.3] FN_BD     ||
     for entry in parse_toml_entries(raw)? {                                                                          // | || [B.3] BD_LP     ||
@@ -1068,10 +1406,24 @@ pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), Str
     Ok(())                                                                                                           // | || [B.3] BD_OK     ||
 }                                                                                                                    // | || [B.3] FN_BDE    ||
 /**
- * Parses `audit_standard.toml` into `out` [`RuleSet`], rejecting unknown keys (`E-RULE-0304`).
+ * Parses `audit_standard.toml` into `out` [`RuleSet`], rejecting unknown keys strictly.
+ *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `audit_standard.toml`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 4 audit conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when every non-metadata entry matches a recognized Block 4 rule field.
  *
  * # Errors
- * Returns a diagnostic error string on parse errors or any unrecognized `[section].key` entry.
+ * Returns `Err(String)` on UTF-8, array, scalar errors, or any unknown `[section].key` entry.
+ *
+ * # Panics & Invariants
+ * - Never panics; permits `[schema]`, `[audit.*]`, and `[closing.*]` metadata tables only.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244..251]`: UTF-8, array, or scalar conversion failures.
+ * - `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: unknown `[section].key` rejected.
  */                                                                                                                  // | || [B.3] DOC_AU    ||
 pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                              // | || [B.3] FN_AU     ||
     for entry in parse_toml_entries(raw)? {                                                                          // | || [B.3] AU_LP     ||
@@ -1198,10 +1550,24 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
     Ok(())                                                                                                           // | || [B.3] AU_OK     ||
 }                                                                                                                    // | || [B.3] FN_AUE    ||
 /**
- * Parses `closing_standard.toml` into `out` [`RuleSet`], rejecting unknown keys (`E-RULE-0304`).
+ * Parses `closing_standard.toml` into `out` [`RuleSet`], rejecting unknown keys strictly.
+ *
+ * # Arguments
+ * - `raw`: Raw UTF-8 bytes of `closing_standard.toml`.
+ * - `out`: Mutable [`RuleSet`] updated in place with Block 5 closing conformance fields.
+ *
+ * # Returns
+ * `Ok(())` when every non-metadata entry matches a recognized Block 5 rule field.
  *
  * # Errors
- * Returns a diagnostic error string on parse errors or any unrecognized `[section].key` entry.
+ * Returns `Err(String)` on UTF-8, array, scalar errors, or any unknown `[section].key` entry.
+ *
+ * # Panics & Invariants
+ * - Never panics; permits `[schema]`, `[audit.*]`, and `[closing.*]` metadata tables only.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0303 | Tryte5 244..251]`: UTF-8, array, or scalar conversion failures.
+ * - `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: unknown `[section].key` rejected.
  */                                                                                                                  // | || [B.3] DOC_CL    ||
 pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {                            // | || [B.3] FN_CL     ||
     for entry in parse_toml_entries(raw)? {                                                                          // | || [B.3] CL_LP     ||
@@ -1345,10 +1711,18 @@ pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
 /**
  * Evaluates a raw TOML buffer onto `(TomlLoaderStatus, usize, Option<OmniDiagCode>)`.
  *
+ * # Arguments
+ * - `raw`: Raw input byte slice inspected for UTF-8 validity and TOML entries.
+ *
+ * # Returns
+ * Tuple `(status, entry_count, diag_code)` classifying the buffer into quad-state T4 form.
+ *
+ * # Panics & Invariants
+ * - Never panics; returns `Await` with count `0` for empty or comment-only valid UTF-8 buffers.
+ *
  * # Diagnostic & DAR Codes
- * - Invalid UTF-8 -> `DIAG_RULE_TOML_INVALID_UTF8` (`E-RULE-0301`)
- * - Malformed/unclosed array -> `DIAG_RULE_TOML_MALFORMED_ARRAY` (`E-RULE-0302`)
- * - Empty or comment-only -> `TomlLoaderStatus::Await` | Decoded entries -> `Proceed`
+ * - `[E-RULE-0301 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: invalid UTF-8 input.
+ * - `[E-RULE-0302 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: malformed or unclosed array.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_toml_loader_status(raw: &[u8]) -> (TomlLoaderStatus, usize, Option<OmniDiagCode>) {                      // | || [B.3] FN_EV     ||
@@ -1401,6 +1775,18 @@ const _: () = assert!(core::mem::size_of::<TomlLoaderFlightCard>() == 20);      
 const _: () = assert!(core::mem::size_of::<TomlLoaderProofSheet>() == 16);                                         // ==| || [A.1] SA_PS16   ||
 /**
  * Compile-time proof gate returning `true` when all static calipers for `rules::toml_loader` hold.
+ *
+ * # Arguments
+ * - None; inspects Rev 5, baton `0x04`, and downward `ERROR`/`COMMON`/`SCHEMA` seal constants.
+ *
+ * # Returns
+ * `true` iff every compile-time caliper for Rung-4C `rules::toml_loader` holds.
+ *
+ * # Panics & Invariants
+ * - Pure `const fn`; never panics; matches the 7 Block 4 `A.1` static assertions.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: tripped if `false`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn toml_loader_static_proof() -> bool {                                                                    // | || [A.1] FN_SP     ||
@@ -1417,8 +1803,21 @@ pub const fn toml_loader_static_proof() -> bool {                               
 /**
  * Verifies table-header, radix, multiline array, and standard-rule TOML parsing invariants.
  *
+ * # Arguments
+ * - None; runs pure in-memory probes over header, radix (`0x`/`0b`), bool, and array parsers.
+ *
+ * # Returns
+ * `Ok(())` when all Rung-4C TOML loader invariants pass cleanly.
+ *
  * # Errors
- * Returns a static diagnostic string (`E-RULE-0304`) if TOML loader behavior drifts.
+ * Returns `Err(&'static str)` tagged `E-RULE-0304` or `E-RULE-0302` if any probe drifts.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly non-destructive with zero filesystem I/O or global mutation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0302 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: multiline array parse drifted.
+ * - `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: static proof, header, or radix drifted.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn toml_loader_self_audit() -> Result<(), &'static str> {                                                        // | || [A.2] FN_SA     ||
     if !toml_loader_static_proof()                                                                                   // | || [A.2] SA_C0     ||
@@ -1452,6 +1851,19 @@ pub fn toml_loader_self_audit() -> Result<(), &'static str> {                   
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
  * Runs the `rules::toml_loader` Signal Triad gate over an optional raw TOML slice.
+ *
+ * # Arguments
+ * - `raw`: Optional raw TOML byte slice to evaluate after `toml_loader_self_audit` clears.
+ *
+ * # Returns
+ * Quad-state [`TomlLoaderStatus`] (`Halt`, `Rollback`, `Await`, or `Proceed`).
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed to `Halt` when `toml_loader_self_audit` fails.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0302 | Tryte5 244..251]`: UTF-8 or array fault yields `Rollback`.
+ * - `[E-RULE-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit failure yields `Halt`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn toml_loader_triad_gate(raw: Option<&[u8]>) -> TomlLoaderStatus {                                              // | || [A.3] FN_TG     ||
@@ -1476,6 +1888,21 @@ pub fn toml_loader_triad_gate(raw: Option<&[u8]>) -> TomlLoaderStatus {         
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always Pass (`B.2`/`B.3`): verifies policy, audit, and closing TOML parsers.
+     *
+     * # Arguments
+     * - None; exercises `parse_language_policies_toml`, `parse_audit_standard_toml`, and closing.
+     *
+     * # Returns
+     * `()` on passing assertions for all nominal TOML rule updates.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if nominal TOML standard parsing regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * - Verifies clean `+1:PROCEED` parsing (`0` faults across `[E-RULE-0301..0304]`).
+     */                                                                                                              // | || [A.4] T1_DOC    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_toml_loader_sec1_always_pass_standards_and_policies() {                                                  // | || [A.4] SEC1_PASS ||
         let mut r = RuleSet::builtin_rev5();                                                                         // | || [A.4] T1_R0     ||
@@ -1490,6 +1917,21 @@ mod tests {                                                                     
         let cl = b"[closing_tiers]\nclosing_tier_standard = \"+1:STANDARD\"\n";                                      // | || [A.4] T1_CL     ||
         assert!(parse_closing_standard_toml(cl, &mut r).is_ok());                                                    // | || [A.4] T1_CLOK   ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail (`B.1`/`B.3`): verifies rejection of bad UTF-8, arrays, and unknown keys.
+     *
+     * # Arguments
+     * - None; feeds invalid UTF-8, unclosed arrays, bogus keys, and bad scalars into loaders.
+     *
+     * # Returns
+     * `()` when every fault path returns the expected `Rollback` status or `Err`.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if malformed TOML input is accepted silently.
+     *
+     * # Diagnostic & DAR Codes
+     * - Exercises `[E-RULE-0301..0304 | Tryte5 243..251]` fault localization directly.
+     */                                                                                                              // | || [A.4] T2_DOC    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_toml_loader_sec2_never_fail_rejects_utf8_arrays_and_unknown_keys() {                                     // | || [A.4] SEC2_FAIL ||
         let bad_utf8: &[u8] = &[0xFF, 0xFE];                                                                         // | || [A.4] T2_U0     ||
@@ -1506,6 +1948,21 @@ mod tests {                                                                     
         assert!(parse_usize_field("0x_FF", "bad").is_err());                                                         // | || [A.4] T2_K3     ||
         assert!(parse_bool_field("yes", "bad").is_err());                                                            // | || [A.4] T2_K4     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants (`B.1`/`B.3`): verifies inline-table expansion, quoted `#`, and `Await`.
+     *
+     * # Arguments
+     * - None; parses an inline table with hex + quoted `#` values and a comment-only buffer.
+     *
+     * # Returns
+     * `()` when dotted inline keys preserve `#` inside quotes and comment-only yields `Await`.
+     *
+     * # Panics & Invariants
+     * - Panics via `expect`/`assert_eq!` only if inline-table or comment invariants regress.
+     *
+     * # Diagnostic & DAR Codes
+     * - Confirms `0:AWAIT` rest behavior without spuriously raising `[E-RULE-0301..0304]`.
+     */                                                                                                              // | || [A.4] T3_DOC    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_toml_loader_sec3_invariants_inline_tables_and_quoted_hashes() {                                          // | || [A.4] SEC3_INV  ||
         let raw = b"[sec]\npairs = { a = 0x10, b = [\"#keep\", 'c#d'] } # trailing\n";                               // | || [A.4] T3_RAW    ||
@@ -1515,6 +1972,21 @@ mod tests {                                                                     
         assert_eq!(entries[1].key, "pairs.b");                                                                       // | || [A.4] T3_K1     ||
         assert_eq!(eval_toml_loader_status(b"# comment only\n").0, TomlLoaderStatus::Await);                         // | || [A.4] T3_AW     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence (`A.5`/`C.1`..`C.4`): verifies 16B Proof Sheet, 20B card, and commit gate.
+     *
+     * # Arguments
+     * - None; exercises `toml_loader_proof_sheet`, flight card, projectors, and header commit.
+     *
+     * # Returns
+     * `()` when baton `0x04` and `"CLEAR:PROCEED"` emerge end to end across Blocks 4 and 5.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert!` only if Proof Sheet, rail label, or commit gate invariants break.
+     *
+     * # Diagnostic & DAR Codes
+     * - Confirms `0` escalations (`[T-RULE-0300]`) and full baton relay (`0x04`).
+     */                                                                                                              // | || [A.4] T4_DOC    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_toml_loader_sec4_emergence_proof_sheet_and_commit_gate() {                                               // | || [A.4] SEC4_EMER ||
         let ok_buf = b"[rulers]\nbanner_cols = 80\n";                                                                // | || [A.4] T4_BUF    ||
@@ -1540,6 +2012,18 @@ mod tests {                                                                     
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
  * Evaluates all 4 proof sections once (`1x`) and synthesizes [`TomlLoaderProofSheet`].
+ *
+ * # Arguments
+ * - `raw`: Optional raw TOML byte slice probed in Sec 3 (`None` runs nominal baseline probe).
+ *
+ * # Returns
+ * 16-byte [`TomlLoaderProofSheet`] carrying `TOML_LOADER_BATON_BIT` (`0x04`) when valid/sound.
+ *
+ * # Panics & Invariants
+ * - Never panics; withholds `earned_baton = 0` and stamps `escalation_code` (`301..=304`) on err.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0301..0304 | Tryte5 243..251]`: encoded in `escalation_code` on fault.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn toml_loader_proof_sheet(raw: Option<&[u8]>) -> TomlLoaderProofSheet {                                         // | || [A.5] FN_PS     ||
@@ -1635,7 +2119,25 @@ pub fn toml_loader_proof_sheet(raw: Option<&[u8]>) -> TomlLoaderProofSheet {    
 // || | ---[ C.1.1: TOML Loader Flight Card & Readiness Port ([MIN/REQ]) ]--------------------------------------------- | || [C.1.1] EXEC    ||
 // || | - - [ Group C.1.1.a: 20B Flight Card Synthesis & Readiness Probes ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
- * Populates a 20-byte stack [`TomlLoaderFlightCard`] by running [`toml_loader_proof_sheet`] (`1x`).
+ * Populates a 20-byte stack [`TomlLoaderFlightCard`] by running [`toml_loader_proof_sheet`] once.
+ *
+ * # Arguments
+ * - `raw`: Optional `.toml` byte buffer evaluated once to measure decoded entries and byte length.
+ *
+ * # Returns
+ * A fixed 20-byte `#[repr(C)]` [`TomlLoaderFlightCard`] carrying Rev 5, `TOML_LOADER_BATON_BIT`
+ * (`0x04`) when earned, entry/byte telemetry, rails, and projected Tryte5 sentinel trunk.
+ *
+ * # Panics & Invariants
+ * Never panics. Delegates evaluation strictly once (`1x`) to Block 4 [`toml_loader_proof_sheet`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: Clean TOML decode with `>= 1` entries (`0x04` earned).
+ * - `[I-RULE-0300 | Tryte5 Await (245)]`: Valid empty/comment-only buffer or `None` (`0x04` held).
+ * - `[E-RULE-0301 | Tryte5 TrapParityCrc (251)]`: Non-UTF-8 byte sequence (`subcode = 301`).
+ * - `[E-RULE-0302 | Tryte5 TrapBounds (249)]`: Unterminated TOML array (`subcode = 302`).
+ * - `[E-RULE-0303 | Tryte5 Rollback (244)]`: Invalid scalar or integer value (`subcode = 303`).
+ * - `[E-RULE-0304 | Tryte5 Halt (243)]`: Self-audit trip or unknown key (`subcode = 304`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn toml_loader_flight_card(raw: Option<&[u8]>) -> TomlLoaderFlightCard {                                         // | || [C.1] FN_FC     ||
@@ -1664,14 +2166,40 @@ pub fn toml_loader_flight_card(raw: Option<&[u8]>) -> TomlLoaderFlightCard {    
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
- * Returns `true` when `rules::toml_loader` passes [`toml_loader_self_audit`] without panicking.
+ * Reports whether `rules::toml_loader` passes [`toml_loader_self_audit`] cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`toml_loader_self_audit`] returns `Ok(())`; `false` on any self-audit failure.
+ *
+ * # Panics & Invariants
+ * Never panics. Non-destructive in-memory probe with zero filesystem I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: `true` when Rung-4C TOML loader self-audit clears.
+ * - `[E-RULE-0304 | Tryte5 Halt (243)]`: `false` when self-audit detects parser or pin drift.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_toml_loader_ready() -> bool {                                                                              // | || [C.1] FN_RDY    ||
     toml_loader_self_audit().is_ok()                                                                                 // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
 /**
- * Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-4C TOML loader diagnostics.
+ * Returns a human-readable readiness label for Rung-4C TOML loader diagnostics.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_toml_loader_ready`] returns `true`, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics. Allocates zero heap memory and returns a static string slice.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: `"READY"` when Rung-4C TOML loader is operational.
+ * - `[E-RULE-0304 | Tryte5 Halt (243)]`: `"UNAVAILABLE"` when self-audit fails closed.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn toml_loader_status() -> &'static str {                                                                        // | || [C.1] FN_STS    ||
@@ -1690,7 +2218,22 @@ pub fn toml_loader_status() -> &'static str {                                   
 // || | - halt     : NULL:HALT    ( Unknown key or self-audit trip -> `E-RULE-0304`, fail-closed halt )                 | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
- * Projects a [`TomlLoaderFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label.
+ * Projects a [`TomlLoaderFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TomlLoaderFlightCard`] built by `toml_loader_flight_card`.
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Evaluates fail-closed halt states before rollback, await, proceed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: `"CLEAR:PROCEED"` when macro and micro rails clear.
+ * - `[I-RULE-0300 | Tryte5 Await (245)]`: `"CLEAR:AWAIT"` on valid zero-entry TOML buffers.
+ * - `[E-RULE-0301..0303 | Tryte5 Rollback (244)]`: `"THROW:ROLLBACK"` on UTF-8/array/scalar fault.
+ * - `[E-RULE-0304 | Tryte5 Halt (243)]`: `"TRIP:HALT"` when macro rail or micro rail trips closed.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_toml_loader_rail_label(card: &TomlLoaderFlightCard) -> &'static str {                           // | || [C.2] FN_PRL    ||
@@ -1706,6 +2249,20 @@ pub const fn project_toml_loader_rail_label(card: &TomlLoaderFlightCard) -> &'st
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects a [`TomlLoaderFlightCard`] onto its Tryte5 sentinel trunk byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TomlLoaderFlightCard`] produced by Rung-4C closing probes.
+ *
+ * # Returns
+ * The raw `u8` Tryte5 trunk value stored in `card.tryte5_trunk` (`243..=255`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and performs zero side effects.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: `246` on clean TOML rule load.
+ * - `[I-RULE-0300 | Tryte5 Await (245)]`: `245` on valid empty or comment-only input.
+ * - `[E-RULE-0301..0304 | Tryte5 243..=251]`: Fault trunk matching UTF-8, array, scalar, or halt.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_toml_loader_tryte5(card: &TomlLoaderFlightCard) -> u8 {                                         // | || [C.2] FN_PT5    ||
@@ -1713,6 +2270,24 @@ pub const fn project_toml_loader_tryte5(card: &TomlLoaderFlightCard) -> u8 {    
 }                                                                                                                    // | || [C.2] FN_PT5E   ||
 /**
  * Projects a [`TomlLoaderFlightCard`] onto its canonical Rung-4C diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TomlLoaderFlightCard`] carrying rails and Tryte5 trunk.
+ *
+ * # Returns
+ * A static tag string among `"E-RULE-0304"`, `"E-RULE-0301"`, `"E-RULE-0302"`, `"E-RULE-0303"`,
+ * `"I-RULE-0300"`, or `"T-RULE-0300"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Prioritizes fail-closed halt (`E-RULE-0304`) before fault trunks.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-RULE-0304 | Tryte5 Halt (243)]`: Returned when macro rail `<= 0` or micro rail `<= Halt`.
+ * - `[E-RULE-0301 | Tryte5 TrapParityCrc (251)]`: Returned for invalid UTF-8 input.
+ * - `[E-RULE-0302 | Tryte5 TrapBounds (249)]`: Returned for unterminated TOML arrays.
+ * - `[E-RULE-0303 | Tryte5 Rollback (244)]`: Returned for invalid TOML scalars.
+ * - `[I-RULE-0300 | Tryte5 Await (245)]`: Returned when `micro_si == Await`.
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: Returned when all Rung-4C TOML gates clear.
  */                                                                                                                  // | || [C.2] DOC_PDT   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PDT    ||
 pub const fn project_toml_loader_diag_tag(card: &TomlLoaderFlightCard) -> &'static str {                             // | || [C.2] FN_PDT    ||
@@ -1739,10 +2314,25 @@ pub const fn project_toml_loader_diag_tag(card: &TomlLoaderFlightCard) -> &'stat
 // || | - - [ Group C.3.1.a: Identity Seal, Earned Flag & Proof Sheet Anchor ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Canonical dot-separated module identity for `rules::toml_loader`.
+ *
+ * # Value & Invariants
+ * Fixed to `"omnicode.track7.validator.omnicheck.rules.toml_loader"` matching Block 1 `@id`.
+ * Never empty; bound at compile time to Block 5 `[C.3]` identity sealing.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: Stable telemetry identifier for Rung-4C TOML logs.
  */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const TOML_LOADER_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.rules.toml_loader";                   // ==| || [C.3] SEAL_ID   ||
 /**
- * O(1) earned joint seal flag proving Rung-4C `rules::toml_loader` passed all Option A gates (`1`).
+ * O(1) earned joint seal flag proving Rung-4C `rules::toml_loader` cleared Option A gates (`1`).
+ *
+ * # Value & Invariants
+ * Compile-time constant `1u32` consumed downward by `rules::tablet_loader`, `rules::track_policy`,
+ * `rules::parity`, and `rules/mod.rs` to verify Rung-4C closure without redundant re-climbs.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: `1` certifies Rung-4C `0x04` joint seal is active.
+ * - `[E-RULE-0004 | Tryte5 Halt (243)]`: Hub compile-time caliper fails if this seal is not `1`.
  */                                                                                                                  // | || [C.3] DOC_SL    ||
 pub const TOML_LOADER_SEALED: u32 = 1;                                                                             // ==| || [C.3] SEALED=1  ||
 // || | proof_sheet_ref : Block 4 A.5 `toml_loader_proof_sheet` (16B POD; earned_baton >> 16 == 0x04)                   | || [C.3] PROOF_REF ||
@@ -1754,7 +2344,22 @@ pub const TOML_LOADER_SEALED: u32 = 1;                                          
 // || | ---[ C.4.1: Atomic Loader Commit Predicates & Contract ([STD]) ]----------------------------------------------- | || [C.4.1] COMMIT  ||
 // || | - - [ Group C.4.1.a: Non-Faulted Header Commit & Closing Contract ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
 /**
- * Returns `true` when `card` carries Rev 5, `TOML_LOADER_BATON_BIT`, clear macro rail, and `>= 0`.
+ * Verifies whether `card` satisfies the Rung-4C Commit Law before releasing `0x04`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`TomlLoaderFlightCard`] under commit evaluation.
+ *
+ * # Returns
+ * `true` strictly when `interface_rev == TOML_LOADER_REV`, `baton_bit == TOML_LOADER_BATON_BIT`,
+ * `macro_cpi > 0`, and `micro_si >= 0`; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics. Refuses both `-1:ROLLBACK` and `NULL:HALT` cards fail-closed.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: `true` on `+1:PROCEED` (`micro_si == 1`).
+ * - `[I-RULE-0300 | Tryte5 Await (245)]`: `true` on calm `0:AWAIT` (`micro_si == 0`).
+ * - `[E-RULE-0301..0304 | Tryte5 243..=251]`: `false` on any rollback or halt card.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_toml_loader_card(card: &TomlLoaderFlightCard) -> bool {                                      // | || [C.4] FN_CAN    ||
@@ -1766,8 +2371,24 @@ pub const fn can_commit_toml_loader_card(card: &TomlLoaderFlightCard) -> bool { 
 /**
  * Parses `trimmed` as a `[table]` TOML header strictly when the Rung-4C commit gate clears.
  *
+ * # Arguments
+ * - `trimmed`: Pre-trimmed line slice expected to hold a bracketed `[table]` TOML header.
+ *
+ * # Returns
+ * `Ok(&str)` containing the extracted inner table name when the Rung-4C gate clears and `trimmed`
+ * is a valid `[table]` header.
+ *
  * # Errors
- * Returns `"E-RULE-0303"` for non-table lines or `"E-RULE-0304"` if loader self-audit trips.
+ * - Returns `Err("E-RULE-0304")` (or projected fault tag) if `can_commit_toml_loader_card` blocks.
+ * - Returns `Err("E-RULE-0303")` when `trimmed` is not a well-formed bracketed `[table]` header.
+ *
+ * # Panics & Invariants
+ * Never panics. Enforces the Commit Law gate prior to calling [`parse_toml_table_header`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[T-RULE-0300 | Tryte5 Proceed (246)]`: `Ok(table)` emitted after passing the commit gate.
+ * - `[E-RULE-0303 | Tryte5 Rollback (244)]`: Malformed or non-table line rejected cleanly.
+ * - `[E-RULE-0304 | Tryte5 Halt (243)]`: Self-audit trip blocks header parsing fail-closed.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub fn commit_toml_table_header(trimmed: &str) -> Result<&str, &'static str> {                                       // | || [C.4] FN_CMT    ||
     let card = toml_loader_flight_card(None);                                                                        // | || [C.4] CMT_C     ||

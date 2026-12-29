@@ -104,7 +104,7 @@
  * - `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`: Block 3 framed/open-border/JSON comment drift.
  * - `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`: `@body_contract` honesty contradiction.
  * - `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`: Block 2/4/5 or unit-test leakage inside Body.
- * - `[E-BODY-0305 | Tryte5 249/0xF9 TrapBounds]`: Incomplete framed Block 3 Body hull.
+ * - `[E-BODY-0305 | Tryte5 244/0xF4 Rollback]`: Block 3 class conflict or incomplete framed hull.
  * - `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`: Block 3 capsule self-audit or commit invariant halt.
  *
  * # For Everyday Builders & Non-Programmers
@@ -138,23 +138,55 @@ pub use crate::error::{                                                         
 // || | - - [ Group O.3.1.a: Body Types Identity, Rev 5, Baton `0x01` & Code Count ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Canonical module identifier registered inside `ACTIVE_AUDITORS` for Block 3 Body.
+ *
+ * # Value & Invariants
+ * Fixed non-empty dot-separated identifier pinned by Block 4 `body_types_static_proof`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identity fails Block 4 static proof with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_AID   ||
 pub const BODY_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.body";                             // ==| || [PIN] AUD_ID    ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Non-empty static string pinned by `can_commit_body_types` and re-exported as
+ * `BODY_TYPES_CLOSING_ID`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier blocks leaf commit with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_MOD   ||
 pub const BODY_TYPES_MODULE_ID: &str =                                                                               // | || [O.3] MOD_0     ||
     "omnicode.track7.validator.omnicheck.auditors.framework.body.types";                                           // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `body::types` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` matching Block 1 `@interface_rev Rev 5`; verified statically in Block 4.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift triggers `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const BODY_TYPES_REV: u32 = 5;                                                                                 // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `body::types` (`0x01`).
+ *
+ * # Value & Invariants
+ * Bit `0` (`0x01`) of `BODY_FULL_MASK` (`0x07`); released strictly by
+ * [`commit_body_types_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Missing baton bit surfaces as `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` inside `body::mod`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const BODY_TYPES_BATON_BIT: u32 = 0x01;                                                                        // ==| || [PIN] BIT=0x01  ||
 /**
  * Count of canonical `DIAG_BODY_0301..0306` diagnostic presets registered in `crate::error`.
+ *
+ * # Value & Invariants
+ * Fixed at `6`; pinned by Block 4 `A.1` assertions and Block 5 `can_commit_body_types`.
+ *
+ * # Diagnostic & DAR Codes
+ * Mismatch with `6` trips `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_CNT   ||
 pub const BODY_DIAG_CODE_COUNT: u8 = 6;                                                                            // ==| || [PIN] DIAGS=6   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -168,210 +200,415 @@ pub const BODY_DIAG_CODE_COUNT: u8 = 6;                                         
  * Deterministic structural and contract profile extracted from Block 3 (`BODY`) across all
  * 16 [`MetadataFileKind`] formats and 4 `FrameworkGrain` skins.
  *
- * # Diagnostic & DAR Mapping
- * - `frame_geometry_errors` emits `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`
- * - `contradictions` emits `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`
- * - `leakage_violations` emits `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` (`DIAG_BODY_TEST_LEAK`)
+ * # Fields
+ * Captures `@body_contract` promises, Block 3 frame/border geometry, `B.0..B.N` rooms and
+ * 4-level coordinates, language/manifest observations, leakage faults, and contradictions.
+ *
+ * # Invariants
+ * Default instance (`BodyContractProfile::default()`) has zero faults, zero leakage, and no
+ * declared contract (`has_hard_scan_faults() == false`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `frame_geometry_errors` maps to `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+ * - `contradictions` maps to `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `leakage_violations` maps to `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [O.4] DOC_BCP   ||
 #[derive(Debug, Clone, Default, PartialEq, Eq)]                                                                      // | || [O.4] BCP_DRV   ||
 pub struct BodyContractProfile {                                                                                     // | || [O.4] BCP_DEF   ||
-    /** Declared `@body_contract` or JSON `"body_contract"` key-value promises (lowercased). */                      // | || [O.4] BCP_D01   ||
+    /**
+     * Declared `@body_contract` or JSON `"body_contract"` key-value promises (lowercased).
+     */                                                                                                              // | || [O.4] BCP_D01   ||
     pub declared_contract: BTreeMap<String, String>,                                                                 // | || [O.4] BCP_F01   ||
-    /** True when `BLOCK 3:` banner or `"block_3_body"` root key exists in the buffer. */                            // | || [O.4] BCP_D02   ||
+    /**
+     * True when `BLOCK 3:` banner or `"block_3_body"` root key exists in the buffer.
+     */                                                                                                              // | || [O.4] BCP_D02   ||
     pub has_block3_banner: bool,                                                                                     // | || [O.4] BCP_F02   ||
-    /** True when `BLOCK 3:` opens a Sovereign (`143`/`140`-col) or Open-Border Body Card. */                        // | || [O.4] BCP_D03   ||
+    /**
+     * True when `BLOCK 3:` opens a Sovereign (`143`/`140`-col) or Open-Border Body Card.
+     */                                                                                                              // | || [O.4] BCP_D03   ||
     pub has_140_frame: bool,                                                                                         // | || [O.4] BCP_F03   ||
-    /** Detected width of the Body Card (`143`, `140`, `100`, or `0`). */                                            // | || [O.4] BCP_D04   ||
+    /**
+     * Detected width of the Body Card (`143`, `140`, `100`, or `0`).
+     */                                                                                                              // | || [O.4] BCP_D04   ||
     pub detected_vault_cols: usize,                                                                                  // | || [O.4] BCP_F04   ||
-    /** True when `[B.0]` / `B.0:` / `T.0:` / `"b0_order_map"` navigation map appears. */                            // | || [O.4] BCP_D05   ||
+    /**
+     * True when `[B.0]` / `B.0:` / `T.0:` / `"b0_order_map"` navigation map appears.
+     */                                                                                                              // | || [O.4] BCP_D05   ||
     pub has_org_chart: bool,                                                                                         // | || [O.4] BCP_F05   ||
-    /** Ordered `(room_idx, shape_class)` pairs parsed from `B.0` (e.g. `B.1..B.N`). */                              // | || [O.4] BCP_D06   ||
+    /**
+     * Ordered `(room_idx, shape_class)` pairs parsed from `B.0` (e.g. `B.1..B.N`).
+     */                                                                                                              // | || [O.4] BCP_D06   ||
     pub org_chart_rooms: Vec<(usize, Option<String>)>,                                                               // | || [O.4] BCP_F06   ||
-    /** Detected ordered room indices (`1..=N`) declared via `B.1..B.N` below `B.0`. */                              // | || [O.4] BCP_D07   ||
+    /**
+     * Detected ordered room indices (`1..=N`) declared via `B.1..B.N` below `B.0`.
+     */                                                                                                              // | || [O.4] BCP_D07   ||
     pub rooms_found: Vec<usize>,                                                                                     // | || [O.4] BCP_F07   ||
-    /** Working `Z=0` subsystem rooms (`B.1..B.K-1`) excluding `Z=-1` Sanctuary rooms. */                            // | || [O.4] BCP_D08   ||
+    /**
+     * Working `Z=0` subsystem rooms (`B.1..B.K-1`) excluding `Z=-1` Sanctuary rooms.
+     */                                                                                                              // | || [O.4] BCP_D08   ||
     pub working_rooms: Vec<usize>,                                                                                   // | || [O.4] BCP_F08   ||
-    /** Shape classifications observed directly on `B.1..B.N` headings below `B.0`. */                               // | || [O.4] BCP_D09   ||
+    /**
+     * Shape classifications observed directly on `B.1..B.N` headings below `B.0`.
+     */                                                                                                              // | || [O.4] BCP_D09   ||
     pub room_shapes: BTreeMap<usize, Option<String>>,                                                                // | || [O.4] BCP_F09   ||
-    /** Ordered two-level subsection indices `(section, subsection)` seen below `B.0`. */                            // | || [O.4] BCP_D10   ||
+    /**
+     * Ordered two-level subsection indices `(section, subsection)` seen below `B.0`.
+     */                                                                                                              // | || [O.4] BCP_D10   ||
     pub subsections_found: Vec<(usize, usize)>,                                                                      // | || [O.4] BCP_F10   ||
-    /** Extracted 3-level `Subsection` coordinates (`B.y.z`) inside Block 3. */                                      // | || [O.4] BCP_D11   ||
+    /**
+     * Extracted 3-level `Subsection` coordinates (`B.y.z`) inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D11   ||
     pub hierarchy_subsections_found: Vec<SubsectionCoord>,                                                           // | || [O.4] BCP_F11   ||
-    /** Extracted 4-level `Group` coordinates (`B.y.z.<g>`) inside Block 3. */                                       // | || [O.4] BCP_D12   ||
+    /**
+     * Extracted 4-level `Group` coordinates (`B.y.z.<g>`) inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D12   ||
     pub groups_found: Vec<GroupCoord>,                                                                               // | || [O.4] BCP_F12   ||
-    /** `Z=0` working rooms missing complete `DOC: WHAT / WHY / HOW` co-located triads. */                           // | || [O.4] BCP_D13   ||
+    /**
+     * `Z=0` working rooms missing complete `DOC: WHAT / WHY / HOW` co-located triads.
+     */                                                                                                              // | || [O.4] BCP_D13   ||
     pub working_rooms_missing_doc: Vec<usize>,                                                                       // | || [O.4] BCP_F13   ||
-    /** `Z=0` working rooms containing zero `B.x.y` internal subsections. */                                         // | || [O.4] BCP_D14   ||
+    /**
+     * `Z=0` working rooms containing zero `B.x.y` internal subsections.
+     */                                                                                                              // | || [O.4] BCP_D14   ||
     pub working_rooms_missing_subsections: Vec<usize>,                                                               // | || [O.4] BCP_F14   ||
-    /** Line numbers carrying forbidden blank right-hand outer gutters. */                                           // | || [O.4] BCP_D15   ||
+    /**
+     * Line numbers carrying forbidden blank right-hand outer gutters.
+     */                                                                                                              // | || [O.4] BCP_D15   ||
     pub blank_gutter_lines: Vec<usize>,                                                                              // | || [O.4] BCP_F15   ||
-    /** Non-Cargo tables placed inside Cargo-strict Block 3 (`class=cargo_body`). */                                 // | || [O.4] BCP_D16   ||
+    /**
+     * Non-Cargo tables placed inside Cargo-strict Block 3 (`class=cargo_body`).
+     */                                                                                                              // | || [O.4] BCP_D16   ||
     pub cargo_body_forbidden_tables: Vec<(usize, String)>,                                                           // | || [O.4] BCP_F16   ||
-    /** Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 3. */                                                    // | || [O.4] BCP_D17   ||
+    /**
+     * Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D17   ||
     pub z_markers_found: Vec<String>,                                                                                // | || [O.4] BCP_F17   ||
-    /** True when canonical `[PROTO]` + `BODY --> AUDIT` flow gate appears. */                                       // | || [O.4] BCP_D18   ||
+    /**
+     * True when canonical `[PROTO]` + `BODY --> AUDIT` flow gate appears.
+     */                                                                                                              // | || [O.4] BCP_D18   ||
     pub has_proto_flow: bool,                                                                                        // | || [O.4] BCP_F18   ||
-    /** True when legacy `[EXEC]` + `BODY --> AUDIT` flow marker appears without `[PROTO]`. */                       // | || [O.4] BCP_D19   ||
+    /**
+     * True when legacy `[EXEC]` + `BODY --> AUDIT` flow marker appears without `[PROTO]`.
+     */                                                                                                              // | || [O.4] BCP_D19   ||
     pub has_legacy_exec_flow: bool,                                                                                  // | || [O.4] BCP_F19   ||
-    /** True when either canonical `[PROTO]` or legacy `[EXEC]` `BODY --> AUDIT` appears. */                         // | || [O.4] BCP_D20   ||
+    /**
+     * True when either canonical `[PROTO]` or legacy `[EXEC]` `BODY --> AUDIT` appears.
+     */                                                                                                              // | || [O.4] BCP_D20   ||
     pub has_flow_gate: bool,                                                                                         // | || [O.4] BCP_F20   ||
-    /** True when minimal/skeleton marker (`@archetype skeleton` / `@body_skeleton`) appears. */                     // | || [O.4] BCP_D21   ||
+    /**
+     * True when minimal/skeleton marker (`@archetype skeleton` / `@body_skeleton`) appears.
+     */                                                                                                              // | || [O.4] BCP_D21   ||
     pub has_skeleton_marker: bool,                                                                                   // | || [O.4] BCP_F21   ||
-    /** True when unframed Block 3 holds active legacy code/tables or `Sub-Assembly 3.x`. */                         // | || [O.4] BCP_D22   ||
+    /**
+     * True when unframed Block 3 holds active legacy code/tables or `Sub-Assembly 3.x`.
+     */                                                                                                              // | || [O.4] BCP_D22   ||
     pub has_legacy_active_code: bool,                                                                                // | || [O.4] BCP_F22   ||
-    /** True when dual-audience Block 3 rationale (`Everyday` + `Systems`/`Architect`) appears. */                   // | || [O.4] BCP_D23   ||
+    /**
+     * True when dual-audience Block 3 rationale (`Everyday` + `Systems`/`Architect`) appears.
+     */                                                                                                              // | || [O.4] BCP_D23   ||
     pub has_dual_audience: bool,                                                                                     // | || [O.4] BCP_F23   ||
     /**
      * True when tri-audience Block 3 rationale (`Everyday` + `Intermediate` + `Senior`) appears.
      */                                                                                                              // | || [O.4] BCP_D24   ||
     pub has_tri_audience: bool,                                                                                      // | || [O.4] BCP_F24   ||
-    /** True when Block 3 carries non-empty structural or operational content. */                                    // | || [O.4] BCP_D25   ||
+    /**
+     * True when Block 3 carries non-empty structural or operational content.
+     */                                                                                                              // | || [O.4] BCP_D25   ||
     pub has_content: bool,                                                                                           // | || [O.4] BCP_F25   ||
-    /** Observed downward architectural layers (`name`, `rank`, `allowed_dependencies`). */                          // | || [O.4] BCP_D26   ||
+    /**
+     * Observed downward architectural layers (`name`, `rank`, `allowed_dependencies`).
+     */                                                                                                              // | || [O.4] BCP_D26   ||
     pub observed_layers: Vec<(String, u8, Vec<String>)>,                                                             // | || [O.4] BCP_F26   ||
-    /** Observed required elastic surfaces count from `[surfaces]` / `+==[ surfaces ]`. */                           // | || [O.4] BCP_D27   ||
+    /**
+     * Observed required elastic surfaces count from `[surfaces]` / `+==[ surfaces ]`.
+     */                                                                                                              // | || [O.4] BCP_D27   ||
     pub observed_surfaces: usize,                                                                                    // | || [O.4] BCP_F27   ||
-    /** Observed architectural data records (`[[registers]]` / `[[sentinels]]` / table rows). */                     // | || [O.4] BCP_D28   ||
+    /**
+     * Observed architectural data records (`[[registers]]` / `[[sentinels]]` / table rows).
+     */                                                                                                              // | || [O.4] BCP_D28   ||
     pub observed_records: usize,                                                                                     // | || [O.4] BCP_F28   ||
-    /** Observed declared elasticity tiers (`[[tiers]]` / `[TIER N]`) inside Block 3. */                             // | || [O.4] BCP_D29   ||
+    /**
+     * Observed declared elasticity tiers (`[[tiers]]` / `[TIER N]`) inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D29   ||
     pub observed_tiers: usize,                                                                                       // | || [O.4] BCP_F29   ||
-    /** Observed `[lib]` / `[ [lib] ]` count inside Block 3. */                                                      // | || [O.4] BCP_D30   ||
+    /**
+     * Observed `[lib]` / `[ [lib] ]` count inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D30   ||
     pub observed_lib: usize,                                                                                         // | || [O.4] BCP_F30   ||
-    /** Observed `[[test]]` / `[ [[test]] ]` count inside Block 3. */                                                // | || [O.4] BCP_D31   ||
+    /**
+     * Observed `[[test]]` / `[ [[test]] ]` count inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D31   ||
     pub observed_tests: usize,                                                                                       // | || [O.4] BCP_F31   ||
-    /** Observed `[[bin]]` / `[ [[bin]] ]` count inside Block 3. */                                                  // | || [O.4] BCP_D32   ||
+    /**
+     * Observed `[[bin]]` / `[ [[bin]] ]` count inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D32   ||
     pub observed_bins: usize,                                                                                        // | || [O.4] BCP_F32   ||
-    /** Observed `[alias]` entries inside Cargo config Block 3 (`portable_aliases`). */                              // | || [O.4] BCP_D33   ||
+    /**
+     * Observed `[alias]` entries inside Cargo config Block 3 (`portable_aliases`).
+     */                                                                                                              // | || [O.4] BCP_D33   ||
     pub observed_aliases: usize,                                                                                     // | || [O.4] BCP_F33   ||
-    /** True when strict Rust / Clippy lint tables appear inside Cargo/slate Block 3. */                             // | || [O.4] BCP_D34   ||
+    /**
+     * True when strict Rust / Clippy lint tables appear inside Cargo/slate Block 3.
+     */                                                                                                              // | || [O.4] BCP_D34   ||
     pub observed_strict_lints: bool,                                                                                 // | || [O.4] BCP_F34   ||
-    /** True when strict `-Werror` / `OMNI_BEDROCK_STRICT_FLAGS` wiring appears in Block 3. */                       // | || [O.4] BCP_D35   ||
+    /**
+     * True when strict `-Werror` / `OMNI_BEDROCK_STRICT_FLAGS` wiring appears in Block 3.
+     */                                                                                                              // | || [O.4] BCP_D35   ||
     pub observed_strict_link: bool,                                                                                  // | || [O.4] BCP_F35   ||
-    /** CMake `function(...)` or `.slate` `[ [cmake.cogs] ]` cog identifiers seen in Block 3. */                     // | || [O.4] BCP_D36   ||
+    /**
+     * CMake `function(...)` or `.slate` `[ [cmake.cogs] ]` cog identifiers seen in Block 3.
+     */                                                                                                              // | || [O.4] BCP_D36   ||
     pub observed_factories: Vec<String>,                                                                             // | || [O.4] BCP_F36   ||
-    /** True when heap allocator calls (`malloc`, `free`, etc.) appear in Block 3. */                                // | || [O.4] BCP_D37   ||
+    /**
+     * True when heap allocator calls (`malloc`, `free`, etc.) appear in Block 3.
+     */                                                                                                              // | || [O.4] BCP_D37   ||
     pub observed_has_heap_alloc: bool,                                                                               // | || [O.4] BCP_F37   ||
-    /** True when active Block 3 C code uses raw `NULL` instead of `OMNI_NULL`. */                                   // | || [O.4] BCP_D38   ||
+    /**
+     * True when active Block 3 C code uses raw `NULL` instead of `OMNI_NULL`.
+     */                                                                                                              // | || [O.4] BCP_D38   ||
     pub observed_c_raw_null: bool,                                                                                   // | || [O.4] BCP_F38   ||
-    /** Count of `static inline` C/C++ definitions found directly in Block 3. */                                     // | || [O.4] BCP_D39   ||
+    /**
+     * Count of `static inline` C/C++ definitions found directly in Block 3.
+     */                                                                                                              // | || [O.4] BCP_D39   ||
     pub observed_c_inline_fns: usize,                                                                                // | || [O.4] BCP_F39   ||
-    /** True when Block 3 C/C++ active code performs `#include` or `_MASK`/`_NEED_` routing. */                      // | || [O.4] BCP_D40   ||
+    /**
+     * True when Block 3 C/C++ active code performs `#include` or `_MASK`/`_NEED_` routing.
+     */                                                                                                              // | || [O.4] BCP_D40   ||
     pub observed_c_include_or_mask: bool,                                                                            // | || [O.4] BCP_F40   ||
-    /** Count of `pub fn` / `pub const fn` Rust definitions found directly in Block 3. */                            // | || [O.4] BCP_D41   ||
+    /**
+     * Count of `pub fn` / `pub const fn` Rust definitions found directly in Block 3.
+     */                                                                                                              // | || [O.4] BCP_D41   ||
     pub observed_rust_pub_fns: usize,                                                                                // | || [O.4] BCP_F41   ||
-    /** True when active Block 3 Rust code imports `std::` / `alloc::`. */                                           // | || [O.4] BCP_D42   ||
+    /**
+     * True when active Block 3 Rust code imports `std::` / `alloc::`.
+     */                                                                                                              // | || [O.4] BCP_D42   ||
     pub observed_rust_std_import: bool,                                                                              // | || [O.4] BCP_F42   ||
-    /** True when active Block 3 Rust code uses standalone `unsafe`. */                                              // | || [O.4] BCP_D43   ||
+    /**
+     * True when active Block 3 Rust code uses standalone `unsafe`.
+     */                                                                                                              // | || [O.4] BCP_D43   ||
     pub observed_rust_unsafe: bool,                                                                                  // | || [O.4] BCP_F43   ||
-    /** True when active Block 3 Go code imports `"C"` (CGO). */                                                     // | || [O.4] BCP_D44   ||
+    /**
+     * True when active Block 3 Go code imports `"C"` (CGO).
+     */                                                                                                              // | || [O.4] BCP_D44   ||
     pub observed_go_cgo: bool,                                                                                       // | || [O.4] BCP_F44   ||
-    /** True when active Block 3 Go code imports an external dotted module path. */                                  // | || [O.4] BCP_D45   ||
+    /**
+     * True when active Block 3 Go code imports an external dotted module path.
+     */                                                                                                              // | || [O.4] BCP_D45   ||
     pub observed_go_external_import: bool,                                                                           // | || [O.4] BCP_F45   ||
-    /** Jurisdiction leakage findings (Block 2/4/5 sections or tests placed inside Block 3). */                      // | || [O.4] BCP_D46   ||
+    /**
+     * Jurisdiction leakage findings (Block 2/4/5 sections or tests placed inside Block 3).
+     */                                                                                                              // | || [O.4] BCP_D46   ||
     pub leakage_violations: Vec<(usize, String)>,                                                                    // | || [O.4] BCP_F46   ||
-    /** Hard geometry or monotonic ordering errors on a declared Body Image or JSON/JSONC. */                        // | || [O.4] BCP_D47   ||
+    /**
+     * Hard geometry or monotonic ordering errors on a declared Body Image or JSON/JSONC.
+     */                                                                                                              // | || [O.4] BCP_D47   ||
     pub frame_geometry_errors: Vec<(usize, String)>,                                                                 // | || [O.4] BCP_F47   ||
-    /** Direct contradictions between declared `@body_contract` and live Block 3 code. */                            // | || [O.4] BCP_D48   ||
+    /**
+     * Direct contradictions between declared `@body_contract` and live Block 3 code.
+     */                                                                                                              // | || [O.4] BCP_D48   ||
     pub contradictions: Vec<String>,                                                                                 // | || [O.4] BCP_F48   ||
-    /** True when Block 3 uses modern `100`-col tagged open-border ceilings/floors. */                               // | || [O.4] BCP_D49   ||
+    /**
+     * True when Block 3 uses modern `100`-col tagged open-border ceilings/floors.
+     */                                                                                                              // | || [O.4] BCP_D49   ||
     pub is_open_border_doc: bool,                                                                                    // | || [O.4] BCP_F49   ||
-    /** True when Block 3 contains legacy floating `+ - [ DOC: ... ] - +` sub-boxes. */                              // | || [O.4] BCP_D50   ||
+    /**
+     * True when Block 3 contains legacy floating `+ - [ DOC: ... ] - +` sub-boxes.
+     */                                                                                                              // | || [O.4] BCP_D50   ||
     pub has_detached_doc_subbox: bool,                                                                               // | || [O.4] BCP_F50   ||
-    /** Count of non-trivial bare numeric magic literals detected inside C/C++ Block 3 code. */                      // | || [O.4] BCP_D51   ||
+    /**
+     * Count of non-trivial bare numeric magic literals detected inside C/C++ Block 3 code.
+     */                                                                                                              // | || [O.4] BCP_D51   ||
     pub observed_c_magic_literals: usize,                                                                            // | || [O.4] BCP_F51   ||
-    /** True when Block 3 was extracted from a pure RFC-8259 `"block_3_body"` JSON object. */                        // | || [O.4] BCP_D52   ||
+    /**
+     * True when Block 3 was extracted from a pure RFC-8259 `"block_3_body"` JSON object.
+     */                                                                                                              // | || [O.4] BCP_D52   ||
     pub is_structured_json: bool,                                                                                    // | || [O.4] BCP_F52   ||
-    /** True when Block 3 uses inside-root `100`-col `//` open-border JSONC beams. */                                // | || [O.4] BCP_D53   ||
+    /**
+     * True when Block 3 uses inside-root `100`-col `//` open-border JSONC beams.
+     */                                                                                                              // | || [O.4] BCP_D53   ||
     pub observed_jsonc_open_border: bool,                                                                            // | || [O.4] BCP_F53   ||
-    /** Count of Shell functions (`fn_name() {`) observed inside Block 3. */                                         // | || [O.4] BCP_D54   ||
+    /**
+     * Count of Shell functions (`fn_name() {`) observed inside Block 3.
+     */                                                                                                              // | || [O.4] BCP_D54   ||
     pub observed_shell_fn_count: usize,                                                                              // | || [O.4] BCP_F54   ||
 }                                                                                                                    // | || [O.4] BCP_END   ||
 /**
  * Complete quad-state Block 3 Body assessment outcome for a single audited file.
+ *
+ * # Fields
+ * `tier`, `profile`, and `gaps`.
+ *
+ * # Invariants
+ * When `tier == BodyTier::Standard`, `gaps` is empty and `profile.has_hard_scan_faults()` is
+ * `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * `BodyTier::Misaligned` correlates with one or more `[E-BODY-0301..0305]` DAR tickets.
  */                                                                                                                  // | || [O.4] DOC_BA    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] BA_DRV    ||
 pub struct BodyAssessment {                                                                                          // | || [O.4] BA_DEF    ||
-    /** Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`). */                 // | || [O.4] BA_D1     ||
+    /**
+     * Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
+     */                                                                                                              // | || [O.4] BA_D1     ||
     pub tier: BodyTier,                                                                                              // | || [O.4] BA_F1     ||
-    /** Extracted cogs, DAG topology, leakage checks, and contract profile. */                                       // | || [O.4] BA_D2     ||
+    /**
+     * Extracted cogs, DAG topology, leakage checks, and contract profile.
+     */                                                                                                              // | || [O.4] BA_D2     ||
     pub profile: BodyContractProfile,                                                                                // | || [O.4] BA_F2     ||
-    /** Itemized upgrade debt reasons when `tier != Standard`. */                                                    // | || [O.4] BA_D3     ||
+    /**
+     * Itemized upgrade debt reasons when `tier != Standard`.
+     */                                                                                                              // | || [O.4] BA_D3     ||
     pub gaps: Vec<String>,                                                                                           // | || [O.4] BA_F3     ||
 }                                                                                                                    // | || [O.4] BA_END    ||
 /**
  * Quad-state T4 outcome for `body::types` taxonomy evaluation (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: dedicated Block 3 profile/kind maps deterministically.
- * - `Await (0)`: `Generic` fallback or standby `None` probe resting cleanly.
- * - `Rollback (-1)`: Block 3 contract or leakage taxonomy anomaly (`E-BODY-0303`).
- * - `Halt (-2)`: Rung-3/6A interlock or self-audit trip (`E-BODY-0306`).
+ * # Variants
+ * - `Proceed = 1`: dedicated Block 3 profile/kind maps deterministically.
+ * - `Await = 0`: `Generic` fallback or standby `None` probe resting cleanly.
+ * - `Rollback = -1`: Block 3 contract or leakage taxonomy anomaly.
+ * - `Halt = -2`: Rung-3/6A interlock or self-audit trip.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant carried directly inside `BodyTypesFlightCard`.
+ *
+ * # Invariants
+ * Discriminants map strictly to Track 0 quad-state signs (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback (-1)`: `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `Halt (-2)`: `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum BodyTypesStatus {                                                                                           // | || [O.4] ST_DEF    ||
-    /** Block 3 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`). */                                  // | || [O.4] ST_D1     ||
+    /**
+     * Block 3 profile schema and DAR taxonomy verified cleanly (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Generic fallback or standby probe resting cleanly (`0:AWAIT`). */                                            // | || [O.4] ST_D2     ||
+    /**
+     * Generic fallback or standby probe resting cleanly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Block 3 contract or leakage anomaly caught (`-1:ROLLBACK`). */                                               // | || [O.4] ST_D3     ||
+    /**
+     * Block 3 contract or leakage anomaly caught (`[E-BODY-0303 | Tryte5 251/0xFB]`).
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-rung interlock or self-audit failure stops closed (`NULL:HALT`). */                                    // | || [O.4] ST_D4     ||
+    /**
+     * Lower-rung interlock or self-audit failure (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `body::types` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `diag_count (4B) + shape_count (4B) + macro_cpi (1B) + micro_si (1B) + rev_pin (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * `diag_count`, `shape_count`, `macro_cpi`, `micro_si`, `rev_pin`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u32 (4B) + i8 (1B) + i8 (1B) + u8 (1B) + u8 (1B) = 12B`.
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`body_types_proof_sheet`]; `reserved` must remain `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected via [`project_body_types_diag_tag`] onto `"CLEAR"`,
+ * `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`, or `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct BodyTypesFlightCard {                                                                                     // | || [O.4] FC_DEF    ||
-    /** Active `DIAG_BODY_*` preset count (`6`). */                                                                  // | || [O.4] FC_D1     ||
+    /**
+     * Active `DIAG_BODY_*` preset count (`6`).
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub diag_count: u32,                                                                                             // | || [POD] DIAGS     ||
-    /** Canonical cog shape count (`Square`, `Triangle`, `Circle` = `3`). */                                         // | || [O.4] FC_D2     ||
+    /**
+     * Canonical cog shape count (`Square`, `Triangle`, `Circle` = `3`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub shape_count: u32,                                                                                            // | || [POD] SHAPES    ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Pinned interface revision (`5`). */                                                                          // | || [O.4] FC_D5     ||
+    /**
+     * Pinned interface revision (`5`).
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub rev_pin: u8,                                                                                                 // | || [POD] REV       ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `body::types` Proof Sheet POD synthesized in `A.5`.
  *
+ * # Fields
+ * `earned_baton`, `criteria_mask`, `escalation_code`, `sec1_verify..sec4_emerge`, `validity`,
+ * `soundness`, `t4_verdict`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u16 (2B) + u16 (2B) + 7 * i8 (7B) + u8 (1B) = 16B`.
+ *
+ * # Invariants
  * Interlocks downward on `CORE_SEALED == 1` and `METADATA_SEALED == 1`, locking `earned_baton`
  * non-zero (`0x01` in high 16 bits) strictly when `validity > 0` and `t4_verdict >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Encodes `escalation_code = 306` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`) on halt or `303`
+ * (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct BodyTypesProofSheet {                                                                                     // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`BODY_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`). */                              // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`BODY_TYPES_BATON_BIT = 0x01` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `303` rollback, `306` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `303` rollback, `306` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -409,10 +646,20 @@ impl BodyContractProfile {                                                      
      * Returns `true` when extraction recorded any Block 3 frame geometry fault, forbidden
      * Cargo table, leakage violation, or `@body_contract` contradiction.
      *
+     * # Arguments
+     * - `&self`: Extracted [`BodyContractProfile`] under inspection.
+     *
+     * # Returns
+     * `true` if any of `frame_geometry_errors`, `cargo_body_forbidden_tables`,
+     * `leakage_violations`, or `contradictions` is non-empty, otherwise `false`.
+     *
+     * # Panics & Invariants
+     * Pure non-mutating inspection with zero heap allocation; never panics.
+     *
      * # Diagnostic & DAR Codes
-     * - `frame_geometry_errors` maps to `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`
-     * - `contradictions` maps to `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`
-     * - `leakage_violations` maps to `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`
+     * - `frame_geometry_errors` maps to `[E-BODY-0302 | Tryte5 249/0xF9 TrapBounds]`.
+     * - `contradictions` maps to `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
+     * - `leakage_violations` and Cargo faults map to `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]`.
      */                                                                                                              // | || [B.1] DOC_HF    ||
     #[must_use]                                                                                                      // | || [B.1] MU_HF     ||
     pub fn has_hard_scan_faults(&self) -> bool {                                                                     // | || [B.1] FN_HF     ||
@@ -424,6 +671,20 @@ impl BodyContractProfile {                                                      
     /**
      * Returns `true` when Block 3 declared a non-empty `@body_contract` or JSON
      * `"body_contract"` map with zero contradictions and zero leakage violations.
+     *
+     * # Arguments
+     * - `&self`: Extracted [`BodyContractProfile`] under inspection.
+     *
+     * # Returns
+     * `true` when `declared_contract` is non-empty and both `contradictions` and
+     * `leakage_violations` are empty, otherwise `false`.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate with zero allocation; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` whenever `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` or
+     * `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` faults exist.
      */                                                                                                              // | || [B.1] DOC_CC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_CC     ||
     pub fn has_complete_contract(&self) -> bool {                                                                    // | || [B.1] FN_CC     ||
@@ -434,6 +695,19 @@ impl BodyContractProfile {                                                      
     /**
      * Returns the lowercased `class` token declared inside `@body_contract` or JSON
      * `"body_contract"`, if present (e.g., `"rust_body.lib"`, `"shell_body.script"`).
+     *
+     * # Arguments
+     * - `&self`: Extracted [`BodyContractProfile`] under inspection.
+     *
+     * # Returns
+     * `Some(&str)` containing the declared class identifier, or `None` when absent.
+     *
+     * # Panics & Invariants
+     * Pure borrowed lookup into `declared_contract`; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Missing or invalid dotted subclasses feed `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`
+     * and `[E-BODY-0305 | Tryte5 244/0xF4 Rollback]` in `body::verify`.
      */                                                                                                              // | || [B.1] DOC_DC    ||
     #[must_use]                                                                                                      // | || [B.1] MU_DC     ||
     pub fn declared_class(&self) -> Option<&str> {                                                                   // | || [B.1] FN_DC     ||
@@ -451,6 +725,18 @@ impl BodyAssessment {                                                           
     /**
      * Returns `true` when this Block 3 assessment cleared with zero hard errors
      * (`Standard`, `Minimal`, or `AlignedOutdated`).
+     *
+     * # Arguments
+     * - `&self`: Graded [`BodyAssessment`] under inspection.
+     *
+     * # Returns
+     * `true` for every [`BodyTier`] except `BodyTier::Misaligned`.
+     *
+     * # Panics & Invariants
+     * Pure `const fn` matcher; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Returns `false` strictly when `BodyTier::Misaligned` emitted `[E-BODY-0301..0305]`.
      */                                                                                                              // | || [B.2] DOC_PT    ||
     #[must_use]                                                                                                      // | || [B.2] MU_PT     ||
     pub const fn is_passing_tier(&self) -> bool {                                                                    // | || [B.2] FN_PT     ||
@@ -459,6 +745,18 @@ impl BodyAssessment {                                                           
     /**
      * Returns `true` strictly when this file achieved full `+1:STANDARD` Block 3 compliance
      * with zero upgrade debt gaps.
+     *
+     * # Arguments
+     * - `&self`: Graded [`BodyAssessment`] under inspection.
+     *
+     * # Returns
+     * `true` when `self.tier == BodyTier::Standard` and `self.gaps.is_empty()`, else `false`.
+     *
+     * # Panics & Invariants
+     * Pure read-only predicate; never panics.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms `+1:STANDARD` closure with zero `[E-BODY-0301..0305]` faults and zero gaps.
      */                                                                                                              // | || [B.2] DOC_ST    ||
     #[must_use]                                                                                                      // | || [B.2] MU_ST     ||
     pub fn is_standard(&self) -> bool {                                                                              // | || [B.2] FN_ST     ||
@@ -475,9 +773,19 @@ impl BodyAssessment {                                                           
 /**
  * Evaluates an optional [`MetadataFileKind`] into its quad-state [`BodyTypesStatus`].
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] under Block 3 taxonomy routing.
+ *
+ * # Returns
+ * `BodyTypesStatus::Proceed` for dedicated format kinds, or `BodyTypesStatus::Await` for
+ * `None` and `MetadataFileKind::Generic`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap total matcher; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kinds (`Adoc..Jsonc`) -> `BodyTypesStatus::Proceed` (`+1:PROCEED`)
- * - `None` or [`MetadataFileKind::Generic`] -> `BodyTypesStatus::Await` (`0:AWAIT`)
+ * - Dedicated format kinds (`Adoc..Jsonc`) -> `BodyTypesStatus::Proceed` (`+1:PROCEED`).
+ * - `None` or [`MetadataFileKind::Generic`] -> `BodyTypesStatus::Await` (`0:AWAIT`).
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub const fn eval_body_types_status(kind: Option<MetadataFileKind>) -> BodyTypesStatus {                             // | || [B.3] FN_EV     ||
@@ -537,6 +845,21 @@ const _: () = assert!(                                                          
 /**
  * Compile-time `const` proof certifying Rung-6C (`0x01`) `body::types` ABI sizes, downward
  * seals (`CORE_SEALED`, `METADATA_SEALED`), and all 6 `DIAG_BODY_0301..0306` presets.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when 12B/16B POD sizes, `Rev 5`, baton `0x01`, downward seals, non-empty auditor ID,
+ * and `BODY_DIAG_CODE_COUNT == 6` all hold.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap static caliper paired with Block 4 compile-time asserts; never
+ * panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returning `false` drives [`body_types_self_audit`] and [`body_types_proof_sheet`] into
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn body_types_static_proof() -> bool {                                                                     // | || [A.1] FN_SP     ||
@@ -560,8 +883,21 @@ pub const fn body_types_static_proof() -> bool {                                
  * Runs a zero-I/O self-audit over `body::types` ABI calipers, `DIAG_BODY_0301..0306` codes,
  * and [`eval_body_types_status`] routing across dedicated and generic file kinds.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, clean default profile predicates, and dedicated vs generic
+ * status routing all pass cleanly.
+ *
  * # Errors
- * Returns `"E-BODY-0306"` if any ABI invariant, seal, or taxonomy probe fails.
+ * Returns `Err("E-BODY-0306")` if any ABI invariant, seal, or taxonomy probe fails.
+ *
+ * # Panics & Invariants
+ * Pure in-memory probe with zero filesystem I/O; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Escalates any taxonomy or ABI caliper drift to `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn body_types_self_audit() -> Result<(), &'static str> {                                                         // | || [A.2] FN_SA     ||
     if !body_types_static_proof() { return Err("E-BODY-0306"); }                                                     // | || [A.2] SA_SP     ||
@@ -595,6 +931,20 @@ pub fn body_types_self_audit() -> Result<(), &'static str> {                    
 /**
  * Stack-only `const` triad gate pairing [`body_types_static_proof`] with
  * [`eval_body_types_status`].
+ *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] evaluated after static calipers hold.
+ *
+ * # Returns
+ * `BodyTypesStatus::Halt` if [`body_types_static_proof`] fails, otherwise the status returned
+ * by [`eval_body_types_status`].
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap gate enforcing fail-closed behavior; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Static proof failure -> `Halt` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
+ * - Dedicated kind -> `Proceed (+1)`; `None` / `Generic` -> `Await (0)`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub const fn body_types_triad_gate(kind: Option<MetadataFileKind>) -> BodyTypesStatus {                              // | || [A.3] FN_TG     ||
@@ -612,6 +962,21 @@ pub const fn body_types_triad_gate(kind: Option<MetadataFileKind>) -> BodyTypesS
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (`Always Pass`) inline test verifying clean profile and `Standard` assessment.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when a clean `shell_body.script` profile and `BodyTier::Standard` pass all queries.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if profile or assessment predicates regress.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms clean profile triggers zero `[E-BODY-0302..0304]` scan-fault predicates.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_body_types_sec1_always_pass_profile_and_assessment() {                                                   // | || [A.4] SEC1_PASS ||
         let mut p = BodyContractProfile::default();                                                                  // | || [A.4] T1_P      ||
@@ -622,6 +987,21 @@ mod tests {                                                                     
         let a = BodyAssessment { tier: BodyTier::Standard, profile: p, gaps: Vec::new() };                           // | || [A.4] T1_A      ||
         assert!(a.is_passing_tier() && a.is_standard());                                                             // | || [A.4] T1_OK     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (`Never Fail`) inline test confirming leakage faults mark `Misaligned`.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when a leaked profile triggers `has_hard_scan_faults` and fails `is_passing_tier`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if leakage or misalignment detection silently passes.
+     *
+     * # Diagnostic & DAR Codes
+     * Exercises `[E-BODY-0304 | Tryte5 244/0xF4 Rollback]` leakage fault signaling.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_body_types_sec2_never_fail_fault_and_misaligned() {                                                      // | || [A.4] SEC2_FAIL ||
         let mut p = BodyContractProfile::default();                                                                  // | || [A.4] T2_P      ||
@@ -631,6 +1011,21 @@ mod tests {                                                                     
         let a = BodyAssessment { tier: BodyTier::Misaligned, profile: p, gaps: vec!["g".into()] };                   // | || [A.4] T2_A      ||
         assert!(!a.is_passing_tier() && !a.is_standard());                                                           // | || [A.4] T2_BAD    ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (`Invariants`) inline test pinning triad routing and `DIAG_BODY` subcodes.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when JSON/JSONC yield `Proceed`, `Generic` yields `Await`, and `301`/`306` match.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if triad routing or diagnostic subcodes drift.
+     *
+     * # Diagnostic & DAR Codes
+     * Pins `[E-BODY-0301 | Tryte5 244/0xF4 Rollback]` and `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_body_types_sec3_invariants_triad_and_diag_codes() {                                                      // | || [A.4] SEC3_INV  ||
         assert_eq!(body_types_triad_gate(Some(MetadataFileKind::Json)), BodyTypesStatus::Proceed);                   // | || [A.4] T3_JS     ||
@@ -639,6 +1034,21 @@ mod tests {                                                                     
         assert_eq!(DIAG_BODY_BANNER_MISSING.subcode, 301);                                                           // | || [A.4] T3_D1     ||
         assert_eq!(DIAG_BODY_SELF_AUDIT_HALT.subcode, 306);                                                          // | || [A.4] T3_D6     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (`Emergence`) inline test verifying Proof Sheet synthesis and `0x01` commit.
+     *
+     * # Arguments
+     * None (`#[test]` harness entrypoint).
+     *
+     * # Returns
+     * `()` when `body_types_proof_sheet` packs `0x01`, self-audit passes, and commit succeeds.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` / `assert_eq!` if Proof Sheet baton or Commit Law regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Confirms `+1:PROCEED` `0x01` release without `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_body_types_sec4_emergence_proof_sheet_and_commit() {                                                     // | || [A.4] SEC4_EMER ||
         let ps = body_types_proof_sheet(Some(MetadataFileKind::Shell));                                              // | || [A.4] T4_PS     ||
@@ -662,6 +1072,21 @@ mod tests {                                                                     
 /**
  * Evaluates Rung-6C (`0x01`) `body::types` calipers and self-audit once (`1x`), returning a
  * fixed 16-byte [`BodyTypesProofSheet`] packing `BODY_TYPES_BATON_BIT` (`0x01`).
+ *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] evaluated by [`body_types_triad_gate`] for Section 3.
+ *
+ * # Returns
+ * Exact 16-byte `#[repr(C)]` [`BodyTypesProofSheet`] packing `earned_baton`, criteria mask,
+ * section verdicts, validity, soundness, and escalation subcode.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation consumed once by Block 5 Flight Card builders; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - Releases `earned_baton` (`0x01` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
+ * - Encodes `escalation_code = 306` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`) on halt or `303`
+ *   (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn body_types_proof_sheet(kind: Option<MetadataFileKind>) -> BodyTypesProofSheet {                               // | || [A.5] FN_PS     ||
@@ -723,10 +1148,20 @@ pub fn body_types_proof_sheet(kind: Option<MetadataFileKind>) -> BodyTypesProofS
 /**
  * Synthesizes a 12-byte [`BodyTypesFlightCard`] from [`body_types_proof_sheet`] once (`1x`).
  *
+ * # Arguments
+ * - `kind`: Optional [`MetadataFileKind`] passed once into [`body_types_proof_sheet`].
+ *
+ * # Returns
+ * Exact 12-byte `#[repr(C)]` [`BodyTypesFlightCard`] packing `diag_count = 6`,
+ * `shape_count = 3`, `rev_pin = 5`, and both CPI-/SI rails.
+ *
+ * # Panics & Invariants
+ * Single-pass zero-heap evaluation with no duplicate self-audit runs; never panics.
+ *
  * # Diagnostic & DAR Codes
- * - Dedicated format kind -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Standby `None` or `Generic` -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - Broken ABI caliper or self-audit -> `macro_cpi = -2`, `micro_si = -2` (`E-BODY-0306`)
+ * - Dedicated format kind -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`).
+ * - Standby `None` or `Generic` -> `micro_si = 0` (`CLEAR:AWAIT`).
+ * - Broken ABI caliper or self-audit -> `-2` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn body_types_flight_card(kind: Option<MetadataFileKind>) -> BodyTypesFlightCard {                               // | || [C.1] FN_FC     ||
@@ -742,11 +1177,35 @@ pub fn body_types_flight_card(kind: Option<MetadataFileKind>) -> BodyTypesFlight
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `body::types` passes its ABI caliper and taxonomy self-audit cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if [`body_types_self_audit`] returns `Ok(())`, otherwise `false`.
+ *
+ * # Panics & Invariants
+ * Zero-I/O leaf readiness gate consumed by `body::mod`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` whenever `[E-BODY-0306 | Tryte5 243/0xF3 Halt]` triggers inside self-audit.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_body_types_ready() -> bool { body_types_self_audit().is_ok() }                                           // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6C `body::types` leaf readiness telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_body_types_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Static label projector over [`is_body_types_ready`]; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * `"UNAVAILABLE"` reflects `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn body_types_status() -> &'static str {                                                                         // | || [C.1] FN_STS    ||
@@ -766,6 +1225,19 @@ pub fn body_types_status() -> &'static str {                                    
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`BodyTypesFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyTypesFlightCard`] synthesized in Block 5.
+ *
+ * # Returns
+ * Static rail label `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap matcher over `(macro_cpi, micro_si)`; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` aligns with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` aligns with `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_body_types_rail(card: &BodyTypesFlightCard) -> &'static str {                                   // | || [C.2] FN_PRL    ||
@@ -776,6 +1248,20 @@ pub const fn project_body_types_rail(card: &BodyTypesFlightCard) -> &'static str
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`BodyTypesFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyTypesFlightCard`] under inspection.
+ *
+ * # Returns
+ * `"CLEAR"`, `"E-BODY-0303"`, or `"E-BODY-0306"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap diagnostic projector; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"E-BODY-0306"` (`[E-BODY-0306 | Tryte5 243/0xF3 Halt]`): halt or `diag_count != 6`.
+ * - `"E-BODY-0303"` (`[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]`): rollback status.
+ * - `"CLEAR"`: healthy proceed or await status.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_body_types_diag_tag(card: &BodyTypesFlightCard) -> &'static str {                               // | || [C.2] FN_TAG    ||
@@ -785,6 +1271,18 @@ pub const fn project_body_types_diag_tag(card: &BodyTypesFlightCard) -> &'static
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`BodyTypesFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyTypesFlightCard`] under inspection.
+ *
+ * # Returns
+ * `243` (`Halt`), `244` (`Rollback`), `245` (`Await`), or `246` (`Proceed`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn` total mapping onto `crate::error::Tryte5Trunk` bytes; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Aligns leaf telemetry with Track 0 Tryte5 trunks (`243..=246`) for `[E-BODY-0301..0306]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_body_types_tryte5(card: &BodyTypesFlightCard) -> u8 {                                           // | || [C.2] FN_PT5    ||
@@ -802,10 +1300,23 @@ pub const fn project_body_types_tryte5(card: &BodyTypesFlightCard) -> u8 {      
 // || | - - [ Group C.3.1.a: `BODY_TYPES_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6C leaf 1 (`body::types`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Fixed at `1`; verified statically by `body::scan`, `body::verify`, and `body::mod`.
+ *
+ * # Diagnostic & DAR Codes
+ * Drift from `1` halts downstream Block 3 leaves via `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const BODY_TYPES_SEALED: u32 = 1;                                                                              // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `BODY_TYPES_MODULE_ID` for `@closing_contract` `module_id=true`.
+ *
+ * # Value & Invariants
+ * Mirrors `BODY_TYPES_MODULE_ID`
+ * (`"omnicode.track7.validator.omnicheck.auditors.framework.body.types"`).
+ *
+ * # Diagnostic & DAR Codes
+ * Empty closing identity refuses commit with `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const BODY_TYPES_CLOSING_ID: &str = BODY_TYPES_MODULE_ID;                                                      // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -818,6 +1329,20 @@ pub const BODY_TYPES_CLOSING_ID: &str = BODY_TYPES_MODULE_ID;                   
 // || | - - [ Group C.4.1.a: `can_commit_body_types` & `commit_body_types_baton` ] - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x01`.
+ *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyTypesFlightCard`] under commit review.
+ *
+ * # Returns
+ * `true` when seal, non-empty module ID, `diag_count == 6`, `shape_count == 3`,
+ * `macro_cpi > 0`, `micro_si >= Await`, `rev_pin == 5`, and `reserved == 0` all hold.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` zero-heap gate enforcing fail-closed Commit Law; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal routes [`commit_body_types_baton`] onto `[E-BODY-0303 | Tryte5 251/0xFB]` or
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_body_types(card: &BodyTypesFlightCard) -> bool {                                             // | || [C.4] FN_CAN    ||
@@ -833,8 +1358,22 @@ pub const fn can_commit_body_types(card: &BodyTypesFlightCard) -> bool {        
 /**
  * Atomically verifies [`can_commit_body_types`] before releasing leaf baton `0x01`.
  *
+ * # Arguments
+ * - `card`: Reference to the 12-byte [`BodyTypesFlightCard`] validated against Commit Law.
+ *
+ * # Returns
+ * `Ok(BODY_TYPES_BATON_BIT)` (`0x01`) when Commit Law holds cleanly.
+ *
  * # Errors
- * Returns `"E-BODY-0306"` or `"E-BODY-0303"` whenever Commit Law refuses release.
+ * Returns `Err("E-BODY-0306")` or `Err("E-BODY-0303")` from [`project_body_types_diag_tag`]
+ * whenever [`can_commit_body_types`] returns `false`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn` atomic gate with zero heap allocation; never panics.
+ *
+ * # Diagnostic & DAR Codes
+ * Refusal emits `[E-BODY-0303 | Tryte5 251/0xFB TrapParityCrc]` or
+ * `[E-BODY-0306 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_body_types_baton(card: &BodyTypesFlightCard) -> Result<u32, &'static str> {                      // | || [C.4] FN_CMT    ||
     if !can_commit_body_types(card) { return Err(project_body_types_diag_tag(card)); }                               // | || [C.4] CMT_CHK   ||

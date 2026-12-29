@@ -26,7 +26,20 @@ pub use self::leaf_b::is_ready as is_leaf_b_ready;                              
 /**
  * Aggregates child leaf readiness into a single cumulative `u32` baton bitmask.
  *
- * Pure `const fn` evaluating each child leaf once (`1x`) to build `0x00..=HUB_FULL_MASK`.
+ * # Arguments
+ * Takes no arguments; polls each mounted child leaf readiness probe once (`1x`).
+ *
+ * # Returns
+ * Bitmask (`0x00..=HUB_FULL_MASK`) setting `HUB_BIT_LEAF_A` (`0x01`) and `HUB_BIT_LEAF_B` (`0x02`)
+ * for each ready child leaf.
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); pure single-pass O(1) bitmask rollup.
+ *
+ * # Diagnostic & DAR Codes
+ * - `HUB_FULL_MASK` (`0x03`) -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Partial mask -> `[I-T7-0000 | Tryte5 245/0xF5 Await]` | `0` ->
+ *   `[E-T7-0001 | Tryte5 244/0xF4 Rollback]`.
  */                                                                                                                  // | || [B.2] DOC_MSK   ||
 #[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
 pub const fn hub_active_mask() -> u32 {                                                                              // | || [B.2] FN_MSK    ||
@@ -49,10 +62,22 @@ pub const fn hub_active_mask() -> u32 {                                         
 /**
  * Classifies an observed child baton mask against an expected mask into [`HubStatus`].
  *
+ * # Arguments
+ * - `active`: Observed cumulative child readiness bitmask from [`hub_active_mask`].
+ * - `expected`: Required non-zero bitmask (normally `HUB_FULL_MASK = 0x03`).
+ *
+ * # Returns
+ * [`HubStatus::Halt`], [`HubStatus::Proceed`], [`HubStatus::Rollback`], or [`HubStatus::Await`].
+ *
+ * # Panics & Invariants
+ * Never panics (`const fn`, zero heap); checks `expected == 0` Halt trap first.
+ *
  * # Diagnostic & DAR Codes
- * - `expected == 0` -> `HubStatus::Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`)
- * - `(active & expected) == expected` -> `HubStatus::Proceed` (`[T-T7-0000 | Tryte5 246]`)
- * - `active == 0` -> `HubStatus::Rollback` (`[E-T7-0001 | Tryte5 244]`); else `Await` (`245`).
+ * - `expected == 0` -> `HubStatus::Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
+ * - `(active & expected) == expected` -> `HubStatus::Proceed`
+ *   (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`).
+ * - `active == 0` -> `HubStatus::Rollback` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - Partial non-zero subset -> `HubStatus::Await` (`[I-T7-0000 | Tryte5 245/0xF5 Await]`).
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] EV_MU     ||
 pub const fn hub_eval_status(active: u32, expected: u32) -> HubStatus {                                              // | || [B.3] FN_EV     ||

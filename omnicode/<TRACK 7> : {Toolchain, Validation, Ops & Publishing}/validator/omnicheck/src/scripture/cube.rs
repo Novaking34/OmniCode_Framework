@@ -126,7 +126,7 @@ use std::path::{Path, PathBuf};                                                 
 use super::canon::CANON_SEALED;                                                                                      // | || [O.2] USE_CAN   ||
 use super::crypto::{CRYPTO_SEALED, SealMode, sha256_bytes};                                                          // | || [O.2] USE_CRY   ||
 use super::store::{PrelockSentinelSignal, parse_single_citation};                                                    // | || [O.2] USE_STR   ||
-use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                // ==| || [O.2] USE_ERR   ||
+use crate::error::{ERROR_SEALED, OmniDiagCode, Tryte5Trunk};                                                       // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Cube Geometry, Baton & DAR Code Pins | Z=0 PINS ]--------------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x04`, `CUBE_TRYTE5_SLOTS = 243` (`9x27`), max distance `2` & `E-SEAL-0301..4`. | || [O.3] DOC_WHAT  ||
@@ -134,31 +134,70 @@ use crate::error::{DiagDomain, DiagLevel, ERROR_SEALED, OmniDiagCode, Tryte5Trun
 // || | DOC: HOW  - Checked statically in Block 4 `A.1` const calipers before Block 5 emits Flight Cards.               | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Interface Pin, 3^5 Radix Ceiling & E-SEAL-0301..0304 ([MIN/REQ]) ]--------------------------------- | || [O.3.1] ABI_PIN ||
 // || | - - [ Group O.3.1.a: Cube Dimension Pins & Diagnostic Code Presets ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** Interface ABI revision pin for Rung-5C `scripture::cube` (`Rev 5`). */                                           // | || [O.3] DOC_REV   ||
+/**
+ * Interface ABI revision pin for Rung-5C `scripture::cube` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed to `5u32`; verified compile-time in Block 4 `[A.1]` and stamped into [`CubeFlightCard`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt]`: Revision mismatch fails Rung-5C commit gates closed.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const CUBE_INTERFACE_REV: u32 = 5;                                                                             // ==| || [PIN] REV=5     ||
-/** Earned intra-folder baton bit assigned to Rung-5C `cube` (`0x04`). */                                            // | || [O.3] DOC_BTN   ||
+/**
+ * Earned intra-folder baton bit assigned to Rung-5C `cube` (`0x04`).
+ *
+ * # Value & Invariants
+ * Disjoint bit `0x04u32` inside Rung-5 `SCRIPTURE_FULL_MASK` (`0x00FF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt]`: Withheld (`0`) whenever Proof Sheet checks fail.
+ */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const CUBE_BATON_BIT: u32 = 0x04;                                                                              // ==| || [PIN] BATON=04  ||
-/** Canonical slot count per 5-trit Scripture cube (`3^5 = 243`). */                                                 // | || [O.3] DOC_SL    ||
+/**
+ * Canonical slot count per 5-trit Scripture cube (`3^5 = 243`).
+ *
+ * # Value & Invariants
+ * Fixed to `243u32` (`CUBE_ANCHOR_COUNT * CUBE_SUBCUBE_POSITIONS`); bounds valid slots `0..243`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds]`: Slots `>= 243` are rejected cleanly.
+ */                                                                                                                  // | || [O.3] DOC_SL    ||
 pub const CUBE_TRYTE5_SLOTS: u32 = 243;                                                                            // ==| || [PIN] SLOTS=243 ||
-/** Macro anchor count per 243-slot cube (`9`, since `9 * 27 == 243`). */                                            // | || [O.3] DOC_AN    ||
+/**
+ * Macro anchor count per 243-slot cube (`9`, since `9 * 27 == 243`).
+ *
+ * # Value & Invariants
+ * Fixed to `9usize`; valid macro anchor indices lie strictly in `0..=8`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds]`: Verified compile-time in Block 4 `[A.1]`.
+ */                                                                                                                  // | || [O.3] DOC_AN    ||
 pub const CUBE_ANCHOR_COUNT: usize = 9;                                                                              // | || [PIN] ANCH=9    ||
-/** Sub-cube 3D voxel count per macro anchor (`27` = `3^3`). */                                                      // | || [O.3] DOC_VP    ||
+/**
+ * Sub-cube 3D voxel count per macro anchor (`27` = `3^3`).
+ *
+ * # Value & Invariants
+ * Fixed to `27usize`; valid sub-cube voxel indices lie strictly in `0..=26`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds]`: Verified compile-time in Block 4 `[A.1]`.
+ */                                                                                                                  // | || [O.3] DOC_VP    ||
 pub const CUBE_SUBCUBE_POSITIONS: usize = 27;                                                                        // | || [PIN] SUB=27    ||
-/** Maximum 3D Chebyshev distance inside `{-1, 0, +1}^3` (`2`). */                                                   // | || [O.3] DOC_MD    ||
+/**
+ * Maximum 3D Chebyshev distance inside `{-1, 0, +1}^3` (`2`).
+ *
+ * # Value & Invariants
+ * Fixed to `2u8`; distance between opposite corners `(-1, -1, -1)` and `(+1, +1, +1)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt]`: Verified in Block 4 self-audit and unit tests.
+ */                                                                                                                  // | || [O.3] DOC_MD    ||
 pub const CUBE_MAX_CHEBYSHEV_DIST: u8 = 2;                                                                           // | || [PIN] DIST=2    ||
-/** `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Cube slot outside `0..243`. */                       // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_CUBE_SLOT_BOUNDS: OmniDiagCode =                                                                 // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 301, Tryte5Trunk::TrapBounds);                 // | || [PIN] E_0301    ||
-/** `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad or mismatched cube label. */                  // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_CUBE_BAD_LABEL: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.3] D2_DEF    ||
-    DiagLevel::Error, DiagDomain::Scripture, 302, Tryte5Trunk::TrapParityCrc,                                        // | || [O.3] D2_ARG    ||
-);                                                                                                                   // | || [PIN] E_0302    ||
-/** `[E-SEAL-0303 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing/incomplete ASCII cube key. */                   // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_CUBE_JSON_KEY: OmniDiagCode =                                                                    // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 303, Tryte5Trunk::TrapBus);                    // | || [PIN] E_0303    ||
-/** `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-5C cube self-audit or caliper halt. */                  // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_CUBE_HALT: OmniDiagCode =                                                                        // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 304, Tryte5Trunk::Halt);                     // ==| || [PIN] E_0304    ||
+pub use crate::error::{                                                                                              // | || [O.3] REX_D0    ||
+    DIAG_SEAL_CUBE_BAD_LABEL, DIAG_SEAL_CUBE_HALT, DIAG_SEAL_CUBE_JSON_KEY,                                          // | || [O.3] REX_D1    ||
+    DIAG_SEAL_CUBE_SLOT_BOUNDS,                                                                                      // | || [O.3] REX_D2    ||
+};                                                                                                                 // ==| || [PIN] E_0304    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: CubeCoord, ThirdKeyWitness, AsciiCubeCell & C-ABI Proof PODs | Z=0 ONTOLOGY ]--------------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `CubeCoord`, `ThirdKeyWitness`, `AsciiCubeCell`, `CubeStatus`, 20B Card & 16B ProofSheet.   | || [O.4] DOC_WHAT  ||
@@ -166,121 +205,317 @@ pub const DIAG_SEAL_CUBE_HALT: OmniDiagCode =                                   
 // || | DOC: HOW  - `#[repr(C)]` FlightCard (`20B`) and ProofSheet (`16B`) are verified compile-time in Block 4 `A.1`.  | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: Coordinate Structures, Witness Descriptor & Proof PODs ([STD]) ]----------------------------------- | || [O.4.1] PODS    ||
 // || | - - [ Group O.4.1.a: CubeCoord, ThirdKeyWitness, AsciiCubeCell & 20B/16B PODs ] - - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
-/** Balanced-ternary 243-stride hypercube address resolved for a verse or chord. */                                  // | || [O.4] DOC_CC    ||
+/**
+ * Balanced-ternary 243-stride hypercube address resolved for a verse or chord.
+ *
+ * # Fields
+ * - `ordinal`: 1-based canonical Scripture ordinal (`1..=31102`, or `0` for custom/synth).
+ * - `low`: Stride cell `(ordinal - 1) % 243` inside the 243-slot hypercube.
+ * - `high`: High plane `(ordinal - 1) / 243`.
+ * - `label`: Compact coordinate tag (`C<high>.<low>[<trits>]`).
+ *
+ * # Invariants
+ * `low < 243` always holds for valid coordinates; `label` round-trips via `parse_cube_label`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds]`: Out-of-range low slot rejected cleanly.
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc]`: Mismatched label trits rejected cleanly.
+ */                                                                                                                  // | || [O.4] DOC_CC    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] CC_DRV    ||
 pub struct CubeCoord {                                                                                               // | || [O.4] CC_DEF    ||
-    /** 1-based canonical Scripture ordinal (`1..=31102`, or `0` for custom/synth). */                               // | || [O.4] CC_F1     ||
+    /**
+     * 1-based canonical Scripture ordinal (`1..=31102`, or `0` for custom/synth).
+     */                                                                                                              // | || [O.4] CC_F1     ||
     pub ordinal: usize,                                                                                              // | || [O.4] CC_ORD    ||
-    /** Stride cell `low = (ordinal - 1) % 243` inside the 243 hypercube. */                                         // | || [O.4] CC_F2     ||
+    /**
+     * Stride cell `low = (ordinal - 1) % 243` inside the 243 hypercube.
+     */                                                                                                              // | || [O.4] CC_F2     ||
     pub low: usize,                                                                                                  // | || [O.4] CC_LOW    ||
-    /** High plane `high = (ordinal - 1) / 243`. */                                                                  // | || [O.4] CC_F3     ||
+    /**
+     * High plane `high = (ordinal - 1) / 243`.
+     */                                                                                                              // | || [O.4] CC_F3     ||
     pub high: usize,                                                                                                 // | || [O.4] CC_HI     ||
-    /** Compact coordinate tag (`C<high>.<low>[<trits>]`). */                                                        // | || [O.4] CC_F4     ||
+    /**
+     * Compact coordinate tag (`C<high>.<low>[<trits>]`).
+     */                                                                                                              // | || [O.4] CC_F4     ||
     pub label: String,                                                                                               // | || [O.4] CC_LBL    ||
 }                                                                                                                    // | || [O.4] CC_END    ||
-/** Deterministic 3rd combined key resolved from `(KJV, WEB, metadata, mode)` (1:1 `cipher.rs`). */                  // | || [O.4] DOC_TK    ||
+/**
+ * Deterministic 3rd combined key resolved from `(KJV, WEB, metadata, mode)` (1:1 `cipher.rs`).
+ *
+ * # Fields
+ * - `mode`: Sealing posture (`Open` -> WEB, `Close` -> KJV, `CrossLock` -> barred WEB).
+ * - `plane`: Native Bible translation plane (`"WEB"` or `"KJV"`).
+ * - `ordinal`: 1-based ordinal on the target plane (`1..=31115` WEB, `1..=31102` KJV).
+ * - `reference`: Resolved canonical citation (`Book C:V`).
+ * - `coord`: Resolved [`CubeCoord`] label (tagged `[VAR:0xNN]` when variant sentinel hits).
+ * - `variant_sentinel`: Explicit WEB variant sentinel tryte (`243..=255`), if struck.
+ * - `prelock_signal`: Pre-lock Track 0 `243..=255` sentinel signal surfaced before locking.
+ * - `txt_path`: Direct path to the target plane's Track 3 `.txt` verse file.
+ *
+ * # Invariants
+ * Preserves 1:1 field layout consumed by Mode A `cipher.rs`, `cipher_seam`, and `cli/seal_cmd`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc]`: Coordinate label verified on round-trip.
+ */                                                                                                                  // | || [O.4] DOC_TK    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] TK_DRV    ||
 pub struct ThirdKeyWitness {                                                                                         // | || [O.4] TK_DEF    ||
-    /** Sealing mode governing resolution (`Open` -> WEB, `Close` -> KJV, `CrossLock` -> WEB). */                    // | || [O.4] TK_F1     ||
+    /**
+     * Sealing mode governing resolution (`Open` -> WEB, `Close` -> KJV, `CrossLock` -> WEB).
+     */                                                                                                              // | || [O.4] TK_F1     ||
     pub mode: SealMode,                                                                                              // | || [O.4] TK_MD     ||
-    /** Native Bible translation plane (`"WEB"` or `"KJV"`). */                                                      // | || [O.4] TK_F2     ||
+    /**
+     * Native Bible translation plane (`"WEB"` or `"KJV"`).
+     */                                                                                                              // | || [O.4] TK_F2     ||
     pub plane: String,                                                                                               // | || [O.4] TK_PL     ||
-    /** 1-based ordinal on the target plane (`1..=31115` WEB, `1..=31102` KJV). */                                   // | || [O.4] TK_F3     ||
+    /**
+     * 1-based ordinal on the target plane (`1..=31115` WEB, `1..=31102` KJV).
+     */                                                                                                              // | || [O.4] TK_F3     ||
     pub ordinal: usize,                                                                                              // | || [O.4] TK_ORD    ||
-    /** Resolved canonical citation (`Book C:V`). */                                                                 // | || [O.4] TK_F4     ||
+    /**
+     * Resolved canonical citation (`Book C:V`).
+     */                                                                                                              // | || [O.4] TK_F4     ||
     pub reference: String,                                                                                           // | || [O.4] TK_REF    ||
-    /** Resolved hypercube coordinate label (tagged `[VAR:0xNN]` when variant sentinel hits). */                     // | || [O.4] TK_F5     ||
+    /**
+     * Resolved hypercube coordinate label (tagged `[VAR:0xNN]` when variant sentinel hits).
+     */                                                                                                              // | || [O.4] TK_F5     ||
     pub coord: CubeCoord,                                                                                            // | || [O.4] TK_CRD    ||
-    /** Explicit WEB variant sentinel tryte (`243..=255`) for Split 3 Cross-Lock or legacy rows. */                  // | || [O.4] TK_F6     ||
+    /**
+     * Explicit WEB variant sentinel tryte (`243..=255`) for Split 3 Cross-Lock or legacy rows.
+     */                                                                                                              // | || [O.4] TK_F6     ||
     pub variant_sentinel: Option<u8>,                                                                                // | || [O.4] TK_VS     ||
-    /** Pre-lock Track 0 `243..=255` sentinel signal surfaced before locking, if struck. */                          // | || [O.4] TK_F7     ||
+    /**
+     * Pre-lock Track 0 `243..=255` sentinel signal surfaced before locking, if struck.
+     */                                                                                                              // | || [O.4] TK_F7     ||
     pub prelock_signal: Option<PrelockSentinelSignal>,                                                               // | || [O.4] TK_PS     ||
-    /** Direct path to the target plane's Track 3 `.txt` verse file. */                                              // | || [O.4] TK_F8     ||
+    /**
+     * Direct path to the target plane's Track 3 `.txt` verse file.
+     */                                                                                                              // | || [O.4] TK_F8     ||
     pub txt_path: Option<PathBuf>,                                                                                   // | || [O.4] TK_TXT    ||
 }                                                                                                                    // | || [O.4] TK_END    ||
-/** Single 256-entry ASCII-to-cube mapping parsed from `parallel-ascii-key.json`. */                                 // | || [O.4] DOC_AC    ||
+/**
+ * Single 256-entry ASCII-to-cube mapping parsed from `parallel-ascii-key.json`.
+ *
+ * # Fields
+ * - `ascii`: Raw 8-bit ASCII/byte value (`0..=255`).
+ * - `trite_value`: Mapped tryte value (`0..=242`).
+ * - `anchor`: Macro cube anchor (`0..=8`).
+ * - `cube_pos`: 3D sub-cube position (`0..=26`).
+ * - `cube_x`, `cube_y`, `cube_z`: Balanced 3D polarities (`-1..=+1`).
+ *
+ * # Invariants
+ * `anchor < 9`, `cube_pos < 27`, and each coordinate lies strictly within `-1..=+1`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0303 | Tryte5 248/0xF8 TrapBus]`: Returned when `parallel-ascii-key.json` is bad.
+ */                                                                                                                  // | || [O.4] DOC_AC    ||
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]                                                                // | || [O.4] AC_DRV    ||
 pub struct AsciiCubeCell {                                                                                           // | || [O.4] AC_DEF    ||
-    /** Raw 8-bit ASCII/byte value (`0..=255`). */                                                                   // | || [O.4] AC_F1     ||
+    /**
+     * Raw 8-bit ASCII/byte value (`0..=255`).
+     */                                                                                                              // | || [O.4] AC_F1     ||
     pub ascii: u8,                                                                                                   // | || [O.4] AC_ASC    ||
-    /** Mapped tryte value (`0..=242`). */                                                                           // | || [O.4] AC_F2     ||
+    /**
+     * Mapped tryte value (`0..=242`).
+     */                                                                                                              // | || [O.4] AC_F2     ||
     pub trite_value: u8,                                                                                             // | || [O.4] AC_TR     ||
-    /** Macro cube anchor (`0..=8`). */                                                                              // | || [O.4] AC_F3     ||
+    /**
+     * Macro cube anchor (`0..=8`).
+     */                                                                                                              // | || [O.4] AC_F3     ||
     pub anchor: usize,                                                                                               // | || [O.4] AC_AN     ||
-    /** 3D sub-cube position (`0..=26`). */                                                                          // | || [O.4] AC_F4     ||
+    /**
+     * 3D sub-cube position (`0..=26`).
+     */                                                                                                              // | || [O.4] AC_F4     ||
     pub cube_pos: usize,                                                                                             // | || [O.4] AC_CP     ||
-    /** Balanced 3D X polarity (`-1..=+1`). */                                                                       // | || [O.4] AC_F5     ||
+    /**
+     * Balanced 3D X polarity (`-1..=+1`).
+     */                                                                                                              // | || [O.4] AC_F5     ||
     pub cube_x: i8,                                                                                                  // | || [O.4] AC_CX     ||
-    /** Balanced 3D Y polarity (`-1..=+1`). */                                                                       // | || [O.4] AC_F6     ||
+    /**
+     * Balanced 3D Y polarity (`-1..=+1`).
+     */                                                                                                              // | || [O.4] AC_F6     ||
     pub cube_y: i8,                                                                                                  // | || [O.4] AC_CY     ||
-    /** Balanced 3D Z polarity (`-1..=+1`). */                                                                       // | || [O.4] AC_F7     ||
+    /**
+     * Balanced 3D Z polarity (`-1..=+1`).
+     */                                                                                                              // | || [O.4] AC_F7     ||
     pub cube_z: i8,                                                                                                  // | || [O.4] AC_CZ     ||
 }                                                                                                                    // | || [O.4] AC_END    ||
-/** Quad-state T4 outcome for Rung-5C `scripture::cube` validation (`+1/0/-1/-2`). */                                // | || [O.4] DOC_CS    ||
+/**
+ * Quad-state T4 outcome for Rung-5C `scripture::cube` validation (`+1/0/-1/-2`).
+ *
+ * # Variants
+ * - `Proceed (1)`: Valid cube slot (`0..243`) and balanced-ternary label verified.
+ * - `Await (0)`: Synthetic ordinal `0` or optional label resting calmly.
+ * - `Rollback (-1)`: Out-of-range slot (`>= 243`) or malformed coordinate label.
+ * - `Halt (-2)`: Static caliper or cube self-audit tripwire failed.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` signed 1-byte discriminant (`size = 1`, `align = 1`).
+ *
+ * # Invariants
+ * Monotone T4 ordering (`-2 < -1 < 0 < +1`) for Proof Sheet aggregation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301..0303 | Tryte5 248/249/251]`: Mapped to `Rollback`.
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt]`: Mapped to `Halt`.
+ */                                                                                                                  // | || [O.4] DOC_CS    ||
 #[repr(i8)]                                                                                                          // | || [O.4] CS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CS_DRV    ||
 pub enum CubeStatus {                                                                                                // | || [O.4] CS_DEF    ||
-    /** Valid cube slot (`0..243`) and balanced-ternary label verified (`+1:PROCEED`). */                            // | || [O.4] CS_D1     ||
+    /**
+     * Valid cube slot (`0..243`) and balanced-ternary label verified (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] CS_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Synthetic ordinal `0` or optional label resting calmly (`0:AWAIT`). */                                       // | || [O.4] CS_D2     ||
+    /**
+     * Synthetic ordinal `0` or optional label resting calmly (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] CS_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Out-of-range slot (`>= 243`) or malformed coordinate label (`-1:ROLLBACK`). */                               // | || [O.4] CS_D3     ||
+    /**
+     * Out-of-range slot (`>= 243`) or malformed coordinate label (`-1:ROLLBACK`).
+     */                                                                                                              // | || [O.4] CS_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Static caliper or cube self-audit tripwire failed (`NULL:HALT`). */                                          // | || [O.4] CS_D4     ||
+    /**
+     * Static caliper or cube self-audit tripwire failed (`NULL:HALT`).
+     */                                                                                                              // | || [O.4] CS_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] CS_END    ||
-/** Fixed 20-byte `#[repr(C)]` zero-padding Cube Flight Card POD emitted in Block 5 `C.1`. */                        // | || [O.4] DOC_FC    ||
+/**
+ * Fixed 20-byte `#[repr(C)]` zero-padding Cube Flight Card POD emitted in Block 5 `[C.1]`.
+ *
+ * # Fields
+ * - `rev`: Interface revision pin (`CUBE_INTERFACE_REV == 5`).
+ * - `baton_mask`: Earned Rung-5C baton bit (`0x04`, else `0`).
+ * - `slot_count`: Canonical slot ceiling (`243`).
+ * - `dar_code`: Zero when clean, else DAR subcode (`301..=304`).
+ * - `high_plane`, `low_slot`, `anchor`: Resolved cube plane, low slot (`0..=242`), and anchor.
+ * - `tryte5_trunk`: Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+ * - `macro_cpi`, `micro_si`: Macro CPI- and Micro -SI rails.
+ * - `reserved`: Explicit zero padding byte locking `20`-byte size.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `20` bytes (`4 + 4 + 2 + 2 + 2 + 6 * 1`), alignment `4`, zero padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301..0304 | Tryte5 243/248/249/251]`: Encoded in `dar_code` and `tryte5_trunk`.
+ */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct CubeFlightCard {                                                                                          // | || [O.4] FC_DEF    ||
-    /** Interface revision pin (`CUBE_INTERFACE_REV == 5`). */                                                       // | || [O.4] FC_F1     ||
+    /**
+     * Interface revision pin (`CUBE_INTERFACE_REV == 5`).
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub rev: u32,                                                                                                    // | || [POD] REV       ||
-    /** Earned Rung-5C baton bit (`CUBE_BATON_BIT = 0x04`, else `0`). */                                             // | || [O.4] FC_F2     ||
+    /**
+     * Earned Rung-5C baton bit (`CUBE_BATON_BIT = 0x04`, else `0`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub baton_mask: u32,                                                                                             // | || [POD] BATON     ||
-    /** Canonical slot ceiling (`CUBE_TRYTE5_SLOTS as u16 == 243`). */                                               // | || [O.4] FC_F3     ||
+    /**
+     * Canonical slot ceiling (`CUBE_TRYTE5_SLOTS as u16 == 243`).
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub slot_count: u16,                                                                                             // | || [POD] SLOTS     ||
-    /** Zero when clean, else DAR subcode (`301..=304`). */                                                          // | || [O.4] FC_F4     ||
+    /**
+     * Zero when clean, else DAR subcode (`301..=304`).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub dar_code: u16,                                                                                               // | || [POD] DAR       ||
-    /** Resolved high plane index (`0..=65535`). */                                                                  // | || [O.4] FC_F5     ||
+    /**
+     * Resolved high plane index (`0..=65535`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub high_plane: u16,                                                                                             // | || [POD] HIGH      ||
-    /** Resolved low slot (`0..=242`). */                                                                            // | || [O.4] FC_F6     ||
+    /**
+     * Resolved low slot (`0..=242`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub low_slot: u8,                                                                                                // | || [POD] LOW       ||
-    /** Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`). */                                                 // | || [O.4] FC_F7     ||
+    /**
+     * Track 0 aligned Tryte5 sentinel trunk byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_trunk: u8,                                                                                            // | || [POD] TRUNK     ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_F8     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_F9     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F9     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Resolved macro anchor (`0..=8`). */                                                                          // | || [O.4] FC_F10    ||
+    /**
+     * Resolved macro anchor (`0..=8`).
+     */                                                                                                              // | || [O.4] FC_F10    ||
     pub anchor: u8,                                                                                                  // | || [POD] ANCHOR    ||
-    /** Explicit zero alignment tail locking exact 20-byte ABI size (`0`). */                                        // | || [O.4] FC_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 20-byte ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
-/** Fixed 16-byte `#[repr(C)]` zero-padding Cube Proof Sheet POD synthesized in Block 4 `A.5`. */                    // | || [O.4] DOC_PS    ||
+/**
+ * Fixed 16-byte `#[repr(C)]` zero-padding Cube Proof Sheet POD synthesized in Block 4 `[A.5]`.
+ *
+ * # Fields
+ * - `earned_baton`: Earned Rung-5C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+ * - `criteria_mask`: Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 hold).
+ * - `escalation_code`: Zero when clean, else DAR subcode (`301..=304`).
+ * - `sec1_verify`, `sec2_validate`, `sec3_triad`, `sec4_emerge`: Per-section T4 verdicts.
+ * - `validity`, `soundness`, `t4_verdict`: Formal validity, live soundness, monotone meet.
+ * - `reserved`: Explicit zero alignment tail (`0`).
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes (`4 + 2 + 2 + 8 * 1`), alignment `4`, zero hidden padding.
+ *
+ * # Invariants
+ * Size pinned by Block 4 `[A.1]` compile-time assert; `earned_baton == 0` on any failure.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301..0304 | Tryte5 243/248/249/251]`: Encoded in `escalation_code` on fault.
+ */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct CubeProofSheet {                                                                                          // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5C baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`301..=304`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`301..=304`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers & downward seals verdict (`+1` or `-2`). */                                        // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers and downward seals verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 coordinate & label self-audit verdict (`+1` or `-2`). */                                           // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 coordinate and label self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 live label/ordinal probe verdict (`+1`, `0`, `-1`, or `-2`). */                                    // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 live label/ordinal probe verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`). */                                // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent readiness invariant verdict (`+1`, `0`, `-1`, or `-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -314,17 +549,59 @@ pub struct CubeProofSheet {                                                     
 // || | ---[ B.1.1: CubeCoord Methods, Slot Guard & Ordinal-to-Cube Encoder ([MIN/REQ]) ]------------------------------ | || [B.1.1] ENC_FNS ||
 // || | - - [ Group B.1.1.a: `CubeCoord`, `is_valid_cube_slot` & `coord_from_ordinal` ] - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 impl CubeCoord {                                                                                                     // | || [B.1] IMPL_CC   ||
-    /** Returns macro anchor index (`0..=8`) inside the `9x27` 243-cell cube. */                                     // | || [B.1] DOC_AN    ||
+    /**
+     * Returns macro anchor index (`0..=8`) inside the `9x27` 243-cell cube.
+     *
+     * # Arguments
+     * - `self`: Reference to `CubeCoord` carrying `low` in `0..243`.
+     *
+     * # Returns
+     * - Macro anchor index `self.low / 27` in `0..=8`.
+     *
+     * # Panics & Invariants
+     * - Never panics; `CUBE_SUBCUBE_POSITIONS` (`27`) is non-zero at compile time.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Bound to `low < 243`.
+     */                                                                                                              // | || [B.1] DOC_AN    ||
     #[must_use]                                                                                                      // | || [B.1] MU_AN     ||
     pub const fn anchor(&self) -> usize {                                                                            // | || [B.1] FN_AN     ||
         self.low / CUBE_SUBCUBE_POSITIONS                                                                            // | || [B.1] AN_RET    ||
     }                                                                                                                // | || [B.1] FN_ANE    ||
-    /** Returns 3D sub-cube linear position (`0..=26`) within the anchor cell. */                                    // | || [B.1] DOC_CP    ||
+    /**
+     * Returns 3D sub-cube linear position (`0..=26`) within the anchor cell.
+     *
+     * # Arguments
+     * - `self`: Reference to `CubeCoord` carrying `low` in `0..243`.
+     *
+     * # Returns
+     * - Linear voxel slot `self.low % 27` in `0..=26`.
+     *
+     * # Panics & Invariants
+     * - Never panics; `CUBE_SUBCUBE_POSITIONS` (`27`) is non-zero at compile time.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Sub-cube bounds `0..=26`.
+     */                                                                                                              // | || [B.1] DOC_CP    ||
     #[must_use]                                                                                                      // | || [B.1] MU_CP     ||
     pub const fn cube_pos(&self) -> usize {                                                                          // | || [B.1] FN_CP     ||
         self.low % CUBE_SUBCUBE_POSITIONS                                                                            // | || [B.1] CP_RET    ||
     }                                                                                                                // | || [B.1] FN_CPE    ||
-    /** Returns signed balanced 3D spatial coordinates `(x, y, z)` in `{-1, 0, +1}^3`. */                            // | || [B.1] DOC_XYZ   ||
+    /**
+     * Returns signed balanced 3D spatial coordinates `(x, y, z)` in `{-1, 0, +1}^3`.
+     *
+     * # Arguments
+     * - `self`: Reference to `CubeCoord` whose `cube_pos()` maps to a 3x3x3 lattice voxel.
+     *
+     * # Returns
+     * - `(x, y, z)` tuple with each axis strictly inside `-1..=1`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure zero-heap `const fn` base-3 decomposition of `0..=26`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Checked in Block 4 self-audit.
+     */                                                                                                              // | || [B.1] DOC_XYZ   ||
     #[must_use]                                                                                                      // | || [B.1] MU_XYZ    ||
     pub const fn cube_xyz(&self) -> (i8, i8, i8) {                                                                   // | || [B.1] FN_XYZ    ||
         let p = self.cube_pos();                                                                                     // | || [B.1] XYZ_P     ||
@@ -334,12 +611,40 @@ impl CubeCoord {                                                                
         (x, y, z)                                                                                                  // ==| || [B.1] XYZ_RET   ||
     }                                                                                                                // | || [B.1] FN_XYZE   ||
 }                                                                                                                    // | || [B.1] IMPL_CCE  ||
-/** Returns `true` when `slot` lies inside one 5-trit balanced-ternary cube (`0..243`). */                           // | || [B.1] DOC_VS    ||
+/**
+ * Returns `true` when `slot` lies inside one 5-trit balanced-ternary cube (`0..243`).
+ *
+ * # Arguments
+ * - `slot`: Candidate non-negative low-slot index.
+ *
+ * # Returns
+ * - `true` iff `slot < CUBE_TRYTE5_SLOTS` (`243`).
+ *
+ * # Panics & Invariants
+ * - Never panics; excludes Track 0 Tryte5 sentinel codes `243..=255`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: `false` triggers slot bounds.
+ */                                                                                                                  // | || [B.1] DOC_VS    ||
 #[must_use]                                                                                                          // | || [B.1] MU_VS     ||
 pub const fn is_valid_cube_slot(slot: u32) -> bool {                                                                 // | || [B.1] FN_VS     ||
     slot < CUBE_TRYTE5_SLOTS                                                                                       // ==| || [B.1] VS_RET    ||
 }                                                                                                                    // | || [B.1] FN_VSE    ||
-/** Computes canonical 243-stride balanced ternary coordinate metadata from 1-based `ordinal`. */                    // | || [B.1] DOC_CF    ||
+/**
+ * Computes canonical 243-stride balanced ternary coordinate metadata from 1-based `ordinal`.
+ *
+ * # Arguments
+ * - `ordinal`: 1-based Scripture ordinal (`0` produces explicit sentinel `C0.0[00000]`).
+ *
+ * # Returns
+ * - `CubeCoord` with exact `(ordinal, low, high, label)` where `label` is `C<h>.<l>[<5trits>]`.
+ *
+ * # Panics & Invariants
+ * - Never panics; encodes 5 trits (`-`/`0`/`+`) MSB-first matching `parse_cube_coord_label`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Round-trips with label parser.
+ */                                                                                                                  // | || [B.1] DOC_CF    ||
 #[must_use]                                                                                                          // | || [B.1] MU_CF     ||
 pub fn coord_from_ordinal(ordinal: usize) -> CubeCoord {                                                             // | || [B.1] FN_CF     ||
     if ordinal == 0 {                                                                                                // | || [B.1] CF_Z      ||
@@ -374,9 +679,22 @@ pub fn coord_from_ordinal(ordinal: usize) -> CubeCoord {                        
  * Parses a balanced-ternary coordinate tag (`C<high>.<low>[<5 trits>]`, optionally wrapped in
  * `[...]` or suffixed with `[VAR:0xNN]`) into `(high, low, [t0, t1, t2, t3, t4])`.
  *
+ * # Arguments
+ * - `label`: Coordinate string from Block 1/5 metadata, ledger rows, or `coord_from_ordinal`.
+ *
+ * # Returns
+ * - `Ok((high, low, trits))` where `low < 243` and `trits` encodes `low` in balanced ternary.
+ *
  * # Errors
- * - `DIAG_SEAL_CUBE_SLOT_BOUNDS` (`[E-SEAL-0301]`): decoded `low >= 243`.
- * - `DIAG_SEAL_CUBE_BAD_LABEL` (`[E-SEAL-0302]`): syntax error or trit vector disagrees with `low`.
+ * - `DIAG_SEAL_CUBE_SLOT_BOUNDS` (`[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds]`): `low >= 243`.
+ * - `DIAG_SEAL_CUBE_BAD_LABEL` (`[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc]`): syntax/parity.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation and verifies base-3 trit recomputation against `low`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-cube slot `>= 243`.
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Syntax or trit mismatch.
  */                                                                                                                  // | || [B.2] DOC_PL    ||
 pub fn parse_cube_coord_label(label: &str) -> Result<(usize, usize, [i8; 5]), OmniDiagCode> {                        // | || [B.2] FN_PL     ||
     let mut s = label.trim();                                                                                        // | || [B.2] PL_S      ||
@@ -418,6 +736,19 @@ pub fn parse_cube_coord_label(label: &str) -> Result<(usize, usize, [i8; 5]), Om
 }                                                                                                                    // | || [B.2] FN_PLE    ||
 /**
  * Computes the 3D Chebyshev (`L_infinity`) distance (`0..=2`) between two coordinates' sub-cubes.
+ *
+ * # Arguments
+ * - `a`: First `CubeCoord` reference.
+ * - `b`: Second `CubeCoord` reference.
+ *
+ * # Returns
+ * - Maximum coordinate axis difference `max(|ax-bx|, |ay-by|, |az-bz|)` in `0..=2`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn` bounded by `CUBE_MAX_CHEBYSHEV_DIST` (`2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Distance symmetry verified in Block 4.
  */                                                                                                                  // | || [B.2] DOC_CD    ||
 #[must_use]                                                                                                          // | || [B.2] MU_CD     ||
 pub const fn cube_chebyshev_distance(a: &CubeCoord, b: &CubeCoord) -> u8 {                                           // | || [B.2] FN_CD     ||
@@ -429,7 +760,22 @@ pub const fn cube_chebyshev_distance(a: &CubeCoord, b: &CubeCoord) -> u8 {      
     let m = if dx >= dy { dx } else { dy };                                                                          // | || [B.2] CD_M1     ||
     if m >= dz { m } else { dz }                                                                                   // ==| || [B.2] CD_RET    ||
 }                                                                                                                    // | || [B.2] FN_CDE    ||
-/** Evaluates an optional cube coordinate label into quad-state [`CubeStatus`]. */                                   // | || [B.2] DOC_EV    ||
+/**
+ * Evaluates an optional cube coordinate label into quad-state `CubeStatus`.
+ *
+ * # Arguments
+ * - `label`: Optional coordinate string (`None` or `C0.0[00000]` yields `Await`).
+ *
+ * # Returns
+ * - `Proceed` on valid non-sentinel label, `Await` on empty/sentinel, `Rollback` on error.
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates syntax and parity checks to `parse_cube_coord_label`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Bad slot -> Rollback.
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad label -> Rollback.
+ */                                                                                                                  // | || [B.2] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.2] MU_EV     ||
 pub fn eval_cube_label_status(label: Option<&str>) -> CubeStatus {                                                   // | || [B.2] FN_EV     ||
     match label {                                                                                                    // | || [B.2] EV_M      ||
@@ -446,7 +792,21 @@ pub fn eval_cube_label_status(label: Option<&str>) -> CubeStatus {              
 // || | DOC: HOW  - Zero-dep streaming JSON object scanner requiring complete `256/256` byte coverage before returning. | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Parallel ASCII Key Parser, Spatial Mapper & Block-5 Citation Extractor ([STD]) ]------------------- | || [B.3.1] KEY_FNS ||
 // || | - - [ Group B.3.1.a: `load_ascii_cube_key`, `content_to_cube_cell` & `extract_declared_third_ref` ] - - - - -   | || [GRP] B.3.1.a   ||
-/** Parses the 256-entry ASCII-to-cube table from `parallel-ascii-key.json` with zero deps. */                       // | || [B.3] DOC_LK    ||
+/**
+ * Parses the 256-entry ASCII-to-cube table from `parallel-ascii-key.json` with zero deps.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of Track 3 Scripture containing `indexes/parallel/ascii/`.
+ *
+ * # Returns
+ * - `Some([AsciiCubeCell; 256])` iff all 256 byte slots `0..=255` parse cleanly, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; clamps parsed integer fields to valid cube bounds and checks 256/256 coverage.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0303 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Missing/incomplete key -> `None`.
+ */                                                                                                                  // | || [B.3] DOC_LK    ||
 #[must_use]                                                                                                          // | || [B.3] MU_LK     ||
 pub fn load_ascii_cube_key(scripture_root: &Path) -> Option<[AsciiCubeCell; 256]> {                                  // | || [B.3] FN_LK     ||
     let key_path = scripture_root                                                                                    // | || [B.3] LK_P0     ||
@@ -517,7 +877,22 @@ pub fn load_ascii_cube_key(scripture_root: &Path) -> Option<[AsciiCubeCell; 256]
     }                                                                                                                // | || [B.3] LK_LPE    ||
     if seen.iter().all(|&ok| ok) { Some(table) } else { None }                                                     // ==| || [B.3] LK_RET    ||
 }                                                                                                                    // | || [B.3] FN_LKE    ||
-/** Extracts one signed integer JSON field from a flat ASCII cube entry object. */                                   // | || [B.3] DOC_EJ    ||
+/**
+ * Extracts one signed integer JSON field from a flat ASCII cube entry object.
+ *
+ * # Arguments
+ * - `obj`: Flat JSON object slice representing one `parallel-ascii-key.json` entry.
+ * - `key`: Quoted JSON field key (for example `"\"ascii\""` or `"\"cube_x\""`).
+ *
+ * # Returns
+ * - `Some(i32)` when the field exists and holds a valid signed ASCII integer, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; scans leading optional `-` plus ASCII digits without heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0303 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Feeds `load_ascii_cube_key`.
+ */                                                                                                                  // | || [B.3] DOC_EJ    ||
 fn extract_json_i32(obj: &str, key: &str) -> Option<i32> {                                                           // | || [B.3] FN_EJ     ||
     let kpos = obj.find(key)?;                                                                                       // | || [B.3] EJ_KP     ||
     let after_key = &obj[kpos + key.len()..];                                                                        // | || [B.3] EJ_AK     ||
@@ -531,7 +906,22 @@ fn extract_json_i32(obj: &str, key: &str) -> Option<i32> {                      
     if end == 0 { return None; }                                                                                     // | || [B.3] EJ_Z      ||
     trimmed[..end].parse().ok()                                                                                    // ==| || [B.3] EJ_RET    ||
 }                                                                                                                    // | || [B.3] FN_EJE    ||
-/** Maps arbitrary text/module ID deterministically to `(anchor 0..=8, cube_pos 0..=26)`. */                         // | || [B.3] DOC_CC    ||
+/**
+ * Maps arbitrary text or module ID deterministically to `(anchor 0..=8, cube_pos 0..=26)`.
+ *
+ * # Arguments
+ * - `content`: Arbitrary text, path, or module identifier hashed via `sha256_bytes`.
+ * - `key`: Complete 256-entry ASCII cube lookup table loaded by `load_ascii_cube_key`.
+ *
+ * # Returns
+ * - `(anchor, cube_pos)` tuple strictly clamped to `(0..=8, 0..=26)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; reduces digest prefix modulo `243` before indexing `key`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Clamps output inside cube bounds.
+ */                                                                                                                  // | || [B.3] DOC_CC    ||
 #[must_use]                                                                                                          // | || [B.3] MU_CC     ||
 pub fn content_to_cube_cell(content: &str, key: &[AsciiCubeCell; 256]) -> (usize, usize) {                           // | || [B.3] FN_CC     ||
     let digest = sha256_bytes(content.as_bytes());                                                                   // | || [B.3] CC_DG     ||
@@ -539,7 +929,21 @@ pub fn content_to_cube_cell(content: &str, key: &[AsciiCubeCell; 256]) -> (usize
     let cell = key[idx];                                                                                             // | || [B.3] CC_CL     ||
     (cell.anchor.min(8), cell.cube_pos.min(26))                                                                    // ==| || [B.3] CC_RET    ||
 }                                                                                                                    // | || [B.3] FN_CCE    ||
-/** Extracts the canonical verse citation from a Block 5 third-key witness declaration line. */                      // | || [B.3] DOC_EX    ||
+/**
+ * Extracts the canonical verse citation from a Block 5 third-key witness declaration line.
+ *
+ * # Arguments
+ * - `line`: Single source/doc line potentially carrying a Block 5 third-key witness tag.
+ *
+ * # Returns
+ * - `Some("Book C:V")` canonical reference string when present and parseable, else `None`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strips parenthesized/bracketed coordinate suffixes before calling `store`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed ref returns `None`.
+ */                                                                                                                  // | || [B.3] DOC_EX    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EX     ||
 pub fn extract_declared_third_ref(line: &str) -> Option<String> {                                                    // | || [B.3] FN_EX     ||
     const MARKER: &str = concat!("@", "scripture_third_key");                                                        // | || [B.3] EX_MK     ||
@@ -598,7 +1002,21 @@ const _: () = assert!(                                                          
         && (CubeStatus::Rollback as i8) == -1 && (CubeStatus::Halt as i8) == -2                                      // | || [A.1] T4_NEG    ||
         && DIAG_SEAL_CUBE_SLOT_BOUNDS.subcode == 301 && DIAG_SEAL_CUBE_HALT.subcode == 304                           // | || [A.1] T4_DIAG   ||
 );                                                                                                                 // ==| || [A.1] T4_PIN    ||
-/** Compile-time static proof latch certifying Rung-5C cube calipers and downward seals (`true`). */                 // | || [A.1] DOC_SP    ||
+/**
+ * Compile-time static proof latch certifying Rung-5C cube calipers and downward seals (`true`).
+ *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `true` iff Rev 5, baton `0x04`, downward seals, `243` radix, and 20B/16B POD sizes hold.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-heap `const fn` summarizing the six static calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `false` trips `cube_self_audit`.
+ */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn cube_static_proof() -> bool {                                                                           // | || [A.1] FN_SP     ||
     CUBE_INTERFACE_REV == 5                                                                                          // | || [A.1] SP_1      ||
@@ -621,8 +1039,20 @@ pub const fn cube_static_proof() -> bool {                                      
  * Executes in-memory preflight checks over `coord_from_ordinal`, `parse_cube_coord_label`,
  * `cube_chebyshev_distance`, and `extract_declared_third_ref` across all `243` Tryte5 slots.
  *
+ * # Arguments
+ * - None.
+ *
+ * # Returns
+ * - `Ok(())` when all 244 boundary ordinals round-trip and hostile labels reject cleanly.
+ *
  * # Errors
- * Returns `Err("[E-SEAL-0304] ...")` (`Tryte5 243/0xF3 Halt`) if any cube invariant drifts.
+ * - Static `&'static str` tagged `[E-SEAL-0304 | Tryte5 243/0xF3 Halt]` on any cube drift.
+ *
+ * # Panics & Invariants
+ * - Never panics; non-destructive in-memory probe with zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Returned on any self-audit failure.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn cube_self_audit() -> Result<(), &'static str> {                                                               // | || [A.2] SELF      ||
     if !cube_static_proof() {                                                                                        // | || [A.2] SA_SP     ||
@@ -671,11 +1101,21 @@ pub fn cube_self_audit() -> Result<(), &'static str> {                          
 // || | ---[ A.3.1: Live Signal Triad Gate & DAR Coordinates ([STD]) ]------------------------------------------------- | || [A.3.1] TRIAD_FN||
 // || | - - [ Group A.3.1.a: Triad Interlock & O(1) DAR Fault Localization ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
 /**
- * Runs the live Signal Triad gate for Rung-5C `scripture::cube` returning [`CubeStatus`].
+ * Runs the live Signal Triad gate for Rung-5C `scripture::cube` returning `CubeStatus`.
+ *
+ * # Arguments
+ * - `label`: Optional coordinate string to classify after self-audit clears.
+ *
+ * # Returns
+ * - `Halt` if static calipers or self-audit fail; else `eval_cube_label_status(label)`.
+ *
+ * # Panics & Invariants
+ * - Never panics; fails closed before validating untrusted coordinate strings.
  *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `CubeStatus::Halt` (`[E-SEAL-0304 | Tryte5 243/0xF3 Halt]`)
- * - Malformed or out-of-range label -> `CubeStatus::Rollback` (`[E-SEAL-0301]` / `[E-SEAL-0302]`)
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Out-of-bounds slot -> Rollback.
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Bad label -> Rollback.
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failure -> Halt.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn cube_triad_gate(label: Option<&str>) -> CubeStatus {                                                          // | || [A.3] FN_TG     ||
@@ -697,6 +1137,21 @@ pub fn cube_triad_gate(label: Option<&str>) -> CubeStatus {                     
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always Pass: verifies ordinal anchor/pos/xyz, Chebyshev distance & bracketed parse.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when origin/center voxels, distance `1`, and `[C127.209[+0+-+]]` decode cleanly.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if balanced-ternary voxel math or label parsing drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Verifies core 5D cube arithmetic.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_cube_sec1_always_pass() {                                                                                // | || [A.4] SEC1_PASS ||
         let c1 = coord_from_ordinal(1);                                                                              // | || [A.4] T1_C1     ||
@@ -709,6 +1164,22 @@ mod tests {                                                                     
         let parsed = parse_cube_coord_label("[C127.209[+0+-+]]").expect("Rev 21:17 coord");                          // | || [A.4] T1_PR     ||
         assert_eq!(parsed, (127, 209, [1, 0, 1, -1, 1]));                                                            // | || [A.4] T1_EQ     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never Fail: verifies slot bounds `243`, trit parity mismatch & malformed labels.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when every hostile label and absent third-key line return exact expected errors.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if any invalid coordinate parses or yields the wrong diag code.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Rejects `C0.243[+++++]`.
+     * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Rejects bad parity/syntax.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_cube_sec2_never_fail() {                                                                                 // | || [A.4] SEC2_FAIL ||
         assert_eq!(parse_cube_coord_label("C0.243[+++++]"), Err(DIAG_SEAL_CUBE_SLOT_BOUNDS));                        // | || [A.4] T2_BND    ||
@@ -717,6 +1188,21 @@ mod tests {                                                                     
         assert_eq!(parse_cube_coord_label("C0.0[----]"), Err(DIAG_SEAL_CUBE_BAD_LABEL));                             // | || [A.4] T2_LEN    ||
         assert_eq!(extract_declared_third_ref("no third key here"), None);                                           // | || [A.4] T2_TK     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariants: verifies deterministic `content_to_cube_cell` bounds & `Await` labels.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when repeated content hashes map identically within `(0..=8, 0..=26)` and standby.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if deterministic spatial mapping or `C0.0[00000]` standby drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Pins `(0..=8, 0..=26)` bounds.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_cube_sec3_invariants_and_assertions() {                                                                  // | || [A.4] SEC3_INV  ||
         let mut fake_key = [AsciiCubeCell::default(); 256];                                                          // | || [A.4] T3_FK     ||
@@ -732,6 +1218,22 @@ mod tests {                                                                     
         assert_eq!(eval_cube_label_status(None), CubeStatus::Await);                                                 // | || [A.4] T3_AW     ||
         assert_eq!(eval_cube_label_status(Some("C0.0[00000]")), CubeStatus::Await);                                  // | || [A.4] T3_ZAW    ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence: verifies proof sheet synthesis, baton `0x04` commit & Block 5 projectors.
+     *
+     * # Arguments
+     * - None (inline `#[test]` entrypoint).
+     *
+     * # Returns
+     * - `()` when valid labels commit `0x04`, slot `243` escalates `301`, and labels match.
+     *
+     * # Panics & Invariants
+     * - Panics via `assert_eq!` if Proof Sheet, Flight Card, Tryte5, or baton contracts drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Escalates slot bounds `301`.
+     * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Confirms self-audit and readiness.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_cube_sec4_emergence_readiness() {                                                                        // | || [A.4] SEC4_EMER ||
         let ps_ok = cube_proof_sheet(Some("C127.209[+0+-+]"));                                                       // | || [A.4] T4_PO     ||
@@ -760,11 +1262,21 @@ mod tests {                                                                     
 // || | sec1_always_pass : +1:CLEAR | sec2_never_fail : +1:CLEAR | sec3_assertions : +1:CLEAR | sec4 : +1:CLEAR         | || [A.5] SECS      ||
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
- * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte [`CubeProofSheet`].
+ * Evaluates Block 4 criteria once (`1x`) and synthesizes a 16-byte `CubeProofSheet`.
  *
- * Interlocks downward on sealed `ERROR_SEALED`, `CRYPTO_SEALED`, and `CANON_SEALED`. Releases
- * `earned_baton != 0` (upper 16 bits carrying `CUBE_BATON_BIT = 0x04`) whenever `validity > 0`
- * and `t4_verdict >= 0`; withholds `0` with exact `escalation_code` (`301`/`302`/`304`).
+ * # Arguments
+ * - `label`: Optional coordinate string evaluated in Sec 3 (`None` yields valid `0:AWAIT`).
+ *
+ * # Returns
+ * - 16-byte `CubeProofSheet` carrying `earned_baton` (`0x04 << 16 | ...`) or `0` on failure.
+ *
+ * # Panics & Invariants
+ * - Never panics; interlocks on `ERROR_SEALED`, `CRYPTO_SEALED`, and `CANON_SEALED`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Escalates `301` slot bounds.
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Escalates `302` bad label.
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Escalates `304` on self-audit halt.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn cube_proof_sheet(label: Option<&str>) -> CubeProofSheet {                                                     // | || [A.5] FN_PS     ||
@@ -864,7 +1376,24 @@ pub fn cube_proof_sheet(label: Option<&str>) -> CubeProofSheet {                
 // || | ---[ C.1.1: Live Cube Flight Card & Readiness Handshake ([MIN/REQ]) ]------------------------------------------ | ||[C.1.1] EXEC_PORT||
 // || | - - [ Group C.1.1.a: Sandwich Preflight Card & Non-Panicking Status Port ] - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
 /**
- * Populates a 20-byte stack [`CubeFlightCard`] from Block 4 `A.5` [`cube_proof_sheet`] (`1x`).
+ * Populates a 20-byte stack [`CubeFlightCard`] from Block 4 [`cube_proof_sheet`] once (`1x`).
+ *
+ * # Arguments
+ * - `label`: Optional `C<high>.<low>[<5-trits>]` coordinate label probed with the cube bijection.
+ *
+ * # Returns
+ * A 20-byte [`CubeFlightCard`] encoding revision, baton bit `0x04`, `243` slot count, DAR code,
+ * decoded plane/slot/anchor coordinates, and Tryte5 sentinel trunk byte (`243..=255`).
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`cube_proof_sheet`] once and clamps `high_plane` at `u16::MAX`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: 243-slot bijection and label clear.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Standby `None` or synthetic `C0.0[00000]`.
+ * - `[E-SEAL-0301 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Tryte5 slot `>= 243` rejected.
+ * - `[E-SEAL-0302 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Malformed label or trit drift.
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Cube self-audit or caliper failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn cube_flight_card(label: Option<&str>) -> CubeFlightCard {                                                     // | || [C.1] FN_FC     ||
@@ -905,12 +1434,42 @@ pub fn cube_flight_card(label: Option<&str>) -> CubeFlightCard {                
         reserved: 0,                                                                                                 // | || [C.1] FC_PD     ||
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||
-/** Returns `true` when `scripture::cube` earns a non-zero baton via [`cube_proof_sheet`]. */                        // | || [C.1] DOC_RDY   ||
+/**
+ * Returns `true` when `scripture::cube` earns a non-zero baton via [`cube_proof_sheet`].
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if `cube_proof_sheet(None).earned_baton != 0`; `false` on cube self-audit halt.
+ *
+ * # Panics & Invariants
+ * Never panics; verifies all 243 balanced-ternary cube coordinates in memory.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5C cube engine stands ready.
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
+ */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_cube_ready() -> bool {                                                                                     // | || [C.1] FN_RDY    ||
     cube_proof_sheet(None).earned_baton != 0                                                                         // | || [C.1] RDY_B     ||
 }                                                                                                                    // | || [C.1] FN_RDYE   ||
-/** Returns `"READY"` or `"UNAVAILABLE"` for lightweight Rung-5C telemetry cards. */                                 // | || [C.1] DOC_STS   ||
+/**
+ * Returns a lightweight static readiness string (`"READY"` or `"UNAVAILABLE"`) for Rung-5C.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_cube_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates; delegates directly to [`is_cube_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
+ */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn cube_status() -> &'static str {                                                                               // | || [C.1] FN_STS    ||
     if is_cube_ready() { "READY" } else { "UNAVAILABLE" }                                                            // | || [C.1] STS_B     ||
@@ -927,7 +1486,24 @@ pub fn cube_status() -> &'static str {                                          
 // || | - rollback : -1:ROLLBACK  ( Out-of-bounds slot or trit parity mismatch caught with E-SEAL-0301..0303 )          | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Broken cube bijection or caliper halt E-SEAL-0304 locks cube leaf closed )          | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
-/** Projects a [`CubeFlightCard`] onto its Double-Rail `Macro CPI- : Micro -SI` posture label. */                    // | || [C.2] DOC_PRL   ||
+/**
+ * Projects a [`CubeFlightCard`] onto its CPI-SI Double-Rail `Macro CPI- : Micro -SI` label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CubeFlightCard`] produced by [`cube_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics, never allocates, and fails closed to `"TRIP:HALT"` on `<= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0301..0303 | Tryte5 249/251/248 | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[I-SEAL-0000 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
+ */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_cube_rail_label(card: &CubeFlightCard) -> &'static str {                                        // | || [C.2] FN_PRL    ||
     if card.macro_cpi <= 0 || card.micro_si <= (CubeStatus::Halt as i8) {                                            // | || [C.2] PRL_H     ||
@@ -940,7 +1516,22 @@ pub const fn project_cube_rail_label(card: &CubeFlightCard) -> &'static str {   
         "CLEAR:PROCEED"                                                                                            // ==| || [C.2] PRL_PR    ||
     }                                                                                                                // | || [C.2] PRL_END   ||
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
-/** Projects a [`CubeFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`). */                 // | || [C.2] DOC_PT5   ||
+/**
+ * Projects a [`CubeFlightCard`] onto its guaranteed in-band Tryte5 sentinel byte (`243..=255`).
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CubeFlightCard`] produced by [`cube_flight_card`].
+ *
+ * # Returns
+ * In-band Tryte5 sentinel byte (`243..=255`), defaulting to `243` on halt or `255` if out of band.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and guarantees the returned byte lies inside `243..=255`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Forced when `card.macro_cpi <= 0`.
+ * - `[I-SEAL-0000 | Tryte5 255/0xFF NullSentinel | NULL:HALT]`: Guard for out-of-band trunk.
+ */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_cube_tryte5(card: &CubeFlightCard) -> u8 {                                                      // | || [C.2] FN_PT5    ||
     if card.macro_cpi <= 0 {                                                                                         // | || [C.2] PT5_H     ||
@@ -958,9 +1549,27 @@ pub const fn project_cube_tryte5(card: &CubeFlightCard) -> u8 {                 
 // || | DOC: HOW  - Reconciles Block 4 `A.5` (`VALID/SOUND`) with Block 1 `v0.2.0-dev` ahead of `C.4` `[COMMIT]`.       | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module Identity Constant & Earned Baton ([MIN/REQ]) ]---------------------------------------------- | || [C.3.1] SEAL_HD ||
 // || | - - [ Group C.3.1.a: Authoritative Module ID & Sealed Baton ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::cube` matching Block 1 `@id`. */                         // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::cube` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.cube"` and checked non-empty inside
+ * [`can_commit_cube`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5C commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const CUBE_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.cube";                               // | || [C.3] SEAL_ID   ||
-/** Earned compile-time joint baton certifying Block 1..5 closure for Rung-5C `cube` (`1`). */                       // | || [C.3] DOC_SLD   ||
+/**
+ * Earned compile-time joint baton certifying Block 1..5 closure for Rung-5C `cube` (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once the 243-slot balanced-ternary bijection and closing ports verify cleanly;
+ * verified at compile time by `store`, `ledger_toml`, `ledger`, `study`, `cipher`, and `mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const CUBE_SEALED: u32 = 1;                                                                                    // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -970,7 +1579,23 @@ pub const CUBE_SEALED: u32 = 1;                                                 
 // || | DOC: HOW  - `can_commit_cube` checks 20B POD pins; `commit_cube_baton` returns `Ok(0x04)`.                      | || [C.4] DOC_HOW   ||
 // || | ---[ C.4.1: Commit Law Predicate & Rung-5C Baton Release Gate ([STD]) ]---------------------------------------- | || [C.4.1] CMT_FN  ||
 // || | - - [ Group C.4.1.a: Pass-On / Rest Commit Predicate & `0x04` Baton Emitter ] - - - - - - - - - - - - - - - -   | || [GRP] C.4.1.a   ||
-/** Pure `const` Commit Law predicate verifying whether `card` may release Rung-5C baton `0x04`. */                  // | || [C.4] DOC_CAN   ||
+/**
+ * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5C baton `0x04`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CubeFlightCard`] evaluated by [`cube_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, static calipers hold, `slot_count == 243`, padding is zero, `dar_code == 0`,
+ * and `micro_si >= 0:AWAIT`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed on any non-zero padding byte or DAR fault.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Returns `true` for clear cards.
+ * - `[E-SEAL-0301..0304 | Tryte5 249/251/248/243 | -1/NULL]`: Returns `false` on fault cards.
+ */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_cube(card: &CubeFlightCard) -> bool {                                                        // | || [C.4] FN_CAN    ||
     CUBE_SEALED == 1                                                                                                 // | || [C.4] CAN_SLD   ||
@@ -987,8 +1612,23 @@ pub const fn can_commit_cube(card: &CubeFlightCard) -> bool {                   
 /**
  * Atomically verifies [`can_commit_cube`] and releases Rung-5C baton (`0x04`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`CubeFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(CUBE_BATON_BIT)` (`0x04`) when [`can_commit_cube`] holds.
+ *
  * # Errors
- * Returns `Err(CubeStatus::Halt)` (`E-SEAL-0304`) or `Err(CubeStatus::Rollback)` (`0301..0302`).
+ * - `Err(CubeStatus::Halt)`: Returned when `macro_cpi <= 0` or `micro_si <= Halt` (`0304`).
+ * - `Err(CubeStatus::Rollback)`: Returned on recoverable coordinate faults (`0301..0302`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x04` when `can_commit_cube(card)` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0000 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Commits `Ok(0x04)`.
+ * - `[E-SEAL-0301..0302 | Tryte5 249/251 | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_cube_baton(card: &CubeFlightCard) -> Result<u32, CubeStatus> {                                   // | || [C.4] FN_CMT    ||
     if !can_commit_cube(card) {                                                                                      // | || [C.4] CMT_CHK   ||

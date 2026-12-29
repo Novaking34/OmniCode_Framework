@@ -330,12 +330,12 @@ asciidoctor --failure-level=WARN -o /tmp/readme_cover_wireframe.html "$DOC"
 
 | `-1:THROW`
 | `-1:ROLLBACK`
-| Dead link, stale version, or beam width != `100`
+| Dead link, stale version, or beam != `100` (`E-LANG-0701..0703`)
 | Repair defect; re-run bench
 
 | `NULL:TRIPWIRE`
 | `NULL:HALT`
-| Broken V2 seal or non-ASCII/CR corruption
+| Broken V2 seal, self-audit halt (`E-LANG-0704`), or non-ASCII
 | Lock out; remint or restore
 |===
 // ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]

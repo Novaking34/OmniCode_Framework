@@ -68,7 +68,7 @@ routing = { direction = "downward", acyclic_dag = true }                        
 # ||   : For Intermediate Developers: Shows how `[[array_of_tables]]`, dotted keys (`probe.mode`), literal `'...'` &    : || [B.4] INTERMED  ||
 # ||   :   inline tables `{ ... }` keep TOML expressive and flat without exploding into noisy sub-header boilerplate.   : || [B.4] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Establishes Class A `toml_body.data` `[PROTO] SYNTYNE` open-ended        : || [B.4] ENGINE    ||
-# ||   :   `B.1..B.3` + `B.x.y` hierarchy (`tiers=3`, `surfaces=2`) with co-located `DOC:` and zero Block 2/4/5 leaks.  : || [B.4] ENGINE+   ||
+# ||   :   `B.1..B.3` + `B.x.y` hierarchy (`tiers=3`, `surfaces=2`) with `DOC:` triads & DAR `[E-LANG-0401..0404]`.     : || [B.4] ENGINE+   ||
 # ||   : @body_contract class=toml_body.data | archetype=data_contract | tiers=3 | surfaces=2 | no_leak=true            : || [B.4] CONTRACT  ||
 # ||   : @body_contract+ audience=tri | schema_tier=template_schema | subsections=5 | groups=6                          : || [B.4] CONTRACT+ ||
 # ||   : Body data tables & subsections sealed inside 143+1 cols cleanly; yielding baton to Block 4 QA bench.           : || [B.4] HANDOFF   ||

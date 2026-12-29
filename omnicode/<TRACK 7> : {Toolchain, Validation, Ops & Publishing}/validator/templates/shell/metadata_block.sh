@@ -55,7 +55,7 @@
 # || | @seams         in: <CLI args / env> | uses: <POSIX tools / go / jq> | out: <stdout / exit 0..2 / OS cache>       | || [M.6] WIRING    ||
 # || | @invariants    1. Line 1 stays bare `#!/usr/bin/env bash` (<=100 cols) for Linux/macOS execve; lines 2..EOF 143. | || [M.6] INVAR 1   ||
 # || |                2. Active code strictly <=100 cols before `# | ||`, zero Python, zero hardcoded secrets/tokens.   | || [M.6] INVAR 2   ||
-# || |                3. Every shell script enables `set -euo pipefail` and exposes non-mutating `--self-audit`/check.  | || [M.6] INVAR 3   ||
+# || |                3. Enable `set -euo pipefail`, multi-line `# DOC:` headers (`E-LANG-0901..0904`) & `--self-audit`.| || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||

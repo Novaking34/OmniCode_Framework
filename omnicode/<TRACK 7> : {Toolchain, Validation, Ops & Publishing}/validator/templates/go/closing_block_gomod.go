@@ -25,8 +25,8 @@
 // || | - - [ Group C.2.1.a: Quad-State Exits & Reverse-Walk Rails ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 // || | - proceed  : +1:PROCEED   ( Verified +1:STANDARD zero-dep `go.mod`: `go 1.26`, `go vet`, `-race` & audit green )| || [C.2] POS_1     ||
 // || | - await    : 0:AWAIT      ( Staged module manifest resting calmly at `0:AWAIT` prior to adding child packages ) | || [C.2] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Missing `module`/`go`, stale version `< 1.26`, or hard-tab framing drift caught )   | || [C.2] POS_3     ||
-// || | - halt     : NULL:HALT    ( External `require`/`replace` dependency or `go.sum` supply-chain breach detected )  | || [C.2] POS_4     ||
+// || | - rollback : -1:ROLLBACK  ( [E-LANG-0302]: missing `module`/`go`, `< 1.26`, or hard-tab framing drift caught )  | || [C.2] POS_3     ||
+// || | - halt     : NULL:HALT    ( [E-LANG-0301/0304]: external `require`/`replace` or `go.sum` breach detected )      | || [C.2] POS_4     ||
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Canonical Manifest Identity & Proof Card Reference | Z=0 RECORD ]-----------------------------+ || [C.3] RECORD    ||

@@ -331,17 +331,33 @@ func TestBatonSec3Track7RungConeIsolation(t *testing.T) {                       
     wr("README.adoc", "= OmniCode\n")                                                                                // | || [A.3.1] F_RDM   ||
     wr("Makefile", "# hub v1\n")                                                                                     // | || [A.3.1] F_MK    ||
     wr("t7/validator/omnicheck/Cargo.toml", "[package]\nname = \"omnicheck\"\n")                                     // | || [A.3.1] F_CRG   ||
+    wr("t7/validator/omnicheck/build.rs", "fn main() {}\n")                                                          // | || [A.3.1] F_BLD   ||
+    wr("t7/validator/omnicheck/src/registry.toml", "rung_mask = 2047\n")                                             // | || [A.3.1] F_REG   ||
     wr("t7/validator/rules/r.toml", "k = 1\n")                                                                       // | || [A.3.1] F_RUL   ||
     wr("t7/validator/templates/t.toml", "v = 1\n")                                                                   // | || [A.3.1] F_TPL   ||
+    wr("t7/validator/ledger/scripture_hash_ledger.toml", "version = 2\n")                                            // | || [A.3.1] F_LDG   ||
+    wr("t7/validator/omnicheck/src/error/mod.rs", "pub fn e() -> u8 { 1 }\n")                                        // | || [A.3.1] F_SERR  ||
+    wr("t7/validator/omnicheck/src/common/mod.rs", "pub fn cm() -> u8 { 1 }\n")                                      // | || [A.3.1] F_SCMN  ||
+    wr("t7/validator/omnicheck/src/core.rs", "pub fn cr() -> u8 { 1 }\n")                                            // | || [A.3.1] F_SCOR  ||
+    wr("t7/validator/omnicheck/src/rules/mod.rs", "pub fn rl() -> u8 { 1 }\n")                                       // | || [A.3.1] F_SRUL  ||
+    wr("t7/validator/omnicheck/src/scripture/mod.rs", "pub fn sc() -> u8 { 1 }\n")                                   // | || [A.3.1] F_SSCR  ||
+    wr("t7/validator/omnicheck/src/fmt/mod.rs", "pub fn fm() -> u8 { 1 }\n")                                         // | || [A.3.1] F_SFMT  ||
+    wr("t7/validator/omnicheck/src/auditors/framework/mod.rs", "pub fn fw() -> u8 { 1 }\n")                          // | || [A.3.1] F_SFW   ||
+    wr("t7/validator/omnicheck/src/auditors/languages/mod.rs", "pub fn lg() -> u8 { 1 }\n")                          // | || [A.3.1] F_SLG   ||
+    wr("t7/validator/omnicheck/src/auditors/track/mod.rs", "pub fn tr() -> u8 { 1 }\n")                              // | || [A.3.1] F_STR   ||
+    wr("t7/validator/omnicheck/src/auditors/mod.rs", "pub fn au() -> u8 { 1 }\n")                                    // | || [A.3.1] F_SAUD  ||
+    wr("t7/validator/omnicheck/src/cli/mod.rs", "pub fn cl() -> u8 { 1 }\n")                                         // | || [A.3.1] F_SCLI  ||
     wr("t7/validator/omnicheck/src/lib.rs", "/// doc1\n// note1\npub fn a() -> i32 { 1 }\n")                         // | || [A.3.1] F_LIB   ||
     wr("t7/validator/omnicheck/src/main.rs", "fn main() {}\n")                                                       // | || [A.3.1] F_MAIN  ||
     wr("t7/validator/omnicheck/tests/common/mod.rs", "pub fn h() {}\n")                                              // | || [A.3.1] F_CMN   ||
     wr("t7/validator/omnicheck/tests/unit/u.rs", "fn u() { assert_eq!(1, 1); }\n")                                   // | || [A.3.1] F_UNT   ||
     wr("t7/validator/omnicheck/tests/functional/f.rs", "fn f() {}\n")                                                // | || [A.3.1] F_FNC   ||
     wr("t7/validator/omnicheck/tests/integrated/i.rs", "fn i() {}\n")                                                // | || [A.3.1] F_INT   ||
-    wr("t7/validator/omnicheck/tests/system/main.rs", "mod cli; mod rules; mod auditors;\n")                         // | || [A.3.1] F_SMN   ||
+    sysMain := "mod cli; mod rules; mod fmt; mod auditors;\n"                                                        // | || [A.3.1] F_SMNS  ||
+    wr("t7/validator/omnicheck/tests/system/main.rs", sysMain)                                                       // | || [A.3.1] F_SMN   ||
     wr("t7/validator/omnicheck/tests/system/cli/cli.rs", "fn c() {}\n")                                              // | || [A.3.1] F_SCL   ||
     wr("t7/validator/omnicheck/tests/system/rules/rules.rs", "fn r() {}\n")                                          // | || [A.3.1] F_SRL   ||
+    wr("t7/validator/omnicheck/tests/system/fmt/mod.rs", "fn fm() {}\n")                                             // | || [A.3.1] F_SFM   ||
     wr("t7/validator/omnicheck/tests/system/auditors/auditors.rs", "fn a() {}\n")                                    // | || [A.3.1] F_SAU   ||
     wr("t7/infra/omni/go.mod", "module test/omni\n")                                                                 // | || [A.3.1] F_GMD   ||
     wr("t7/infra/omni/internal/runner/foo.go", "package runner\nfunc Foo() int { return 1 }\n")                      // | || [A.3.1] F_GOF   ||
@@ -413,6 +429,59 @@ func TestBatonSec3Track7RungConeIsolation(t *testing.T) {                       
         afterMk["rust_lib"] != afterTpl["rust_lib"] || afterMk["go_vet"] != afterTpl["go_vet"] {                     // | || [A.3.1] CHK_MK2 ||
         t.Fatal("Makefile edit must invalidate rust_sys_auditors and keep rust_lib/go_vet warm")                     // | || [A.3.1] FAT_MK  ||
     }                                                                                                                // | || [A.3.1] END_MK  ||
+    wr("t7/validator/omnicheck/build.rs", "fn main() { println!(\"cargo:rerun-if-changed=x\"); }\n")                 // | || [A.3.1] MUT_BLD ||
+    afterBld := snap()                                                                                               // | || [A.3.1] D_BLD   ||
+    if afterBld["rust_lib"] == afterMk["rust_lib"] || afterBld["go_vet"] != afterMk["go_vet"] {                      // | || [A.3.1] CHK_BLD ||
+        t.Fatal("build.rs edit must invalidate rust_lib without touching go_vet")                                    // | || [A.3.1] FAT_BLD ||
+    }                                                                                                                // | || [A.3.1] END_BLD ||
+    wr("t7/validator/omnicheck/src/registry.toml", "rung_mask = 4095\n")                                             // | || [A.3.1] MUT_REG ||
+    afterReg := snap()                                                                                               // | || [A.3.1] D_REG   ||
+    if afterReg["rust_lib"] == afterBld["rust_lib"] || afterReg["go_race"] != afterBld["go_race"] {                  // | || [A.3.1] CHK_REG ||
+        t.Fatal("registry.toml edit must invalidate rust_lib without touching go_race")                              // | || [A.3.1] FAT_REG ||
+    }                                                                                                                // | || [A.3.1] END_REG ||
+    wr("t7/validator/omnicheck/tests/system/fmt/mod.rs", "fn fm() { assert_eq!(2, 2); }\n")                          // | || [A.3.1] MUT_SFM ||
+    afterSfm := snap()                                                                                               // | || [A.3.1] D_SFM   ||
+    if afterSfm["rust_sys_fast"] == afterReg["rust_sys_fast"] ||                                                     // | || [A.3.1] CHK_SF1 ||
+        afterSfm["rust_lib"] != afterReg["rust_lib"] ||                                                              // | || [A.3.1] CHK_SF2 ||
+        afterSfm["rust_unit"] != afterReg["rust_unit"] ||                                                            // | || [A.3.1] CHK_SF3 ||
+        afterSfm["go_vet"] != afterReg["go_vet"] {                                                                   // | || [A.3.1] CHK_SF4 ||
+        t.Fatal("tests/system/fmt edit must invalidate rust_sys_fast without lower cones")                           // | || [A.3.1] FAT_SFM ||
+    }                                                                                                                // | || [A.3.1] END_SFM ||
+    sliceSnap := func() map[string]string {                                                                          // | || [A.3.1] FN_SSNP ||
+        sl, sErr := runner.Track7RungSlices(ws, tracks, "rust_lib")                                                  // | || [A.3.1] DO_SSL  ||
+        if sErr != nil || len(sl) != 9 {                                                                             // | || [A.3.1] CHK_SSL ||
+            t.Fatalf("expected 9 rust_lib slices, got %d err=%v", len(sl), sErr)                                     // | || [A.3.1] FAT_SSL ||
+        }                                                                                                            // | || [A.3.1] END_SSL ||
+        m := make(map[string]string, len(sl))                                                                        // | || [A.3.1] MK_SSM  ||
+        for _, item := range sl {                                                                                    // | || [A.3.1] LP_SSM  ||
+            m[item.Label] = item.Digest                                                                              // | || [A.3.1] PUT_SSM ||
+        }                                                                                                            // | || [A.3.1] END_LSM ||
+        return m                                                                                                     // | || [A.3.1] RET_SSM ||
+    }                                                                                                                // | || [A.3.1] END_SS  ||
+    slBase := sliceSnap()                                                                                            // | || [A.3.1] SL_BASE ||
+    wr("t7/validator/omnicheck/src/cli/mod.rs", "pub fn cl() -> u8 { 2 }\n")                                         // | || [A.3.1] MUT_CLI ||
+    slCli := sliceSnap()                                                                                             // | || [A.3.1] SL_CLI  ||
+    if slCli["cli_lib"] == slBase["cli_lib"] {                                                                       // | || [A.3.1] CHK_CL1 ||
+        t.Fatal("src/cli edit did not invalidate cli_lib slice baton")                                               // | || [A.3.1] FAT_CL1 ||
+    }                                                                                                                // | || [A.3.1] END_CL1 ||
+    for _, keep := range []string{"error", "common_core", "rules", "scripture",                                      // | || [A.3.1] LP_KCL1 ||
+        "fmt", "framework", "languages", "track"} {                                                                  // | || [A.3.1] LP_KCL2 ||
+        if slCli[keep] != slBase[keep] {                                                                             // | || [A.3.1] CHK_KCL ||
+            t.Fatalf("src/cli edit falsely invalidated lower slice %s", keep)                                        // | || [A.3.1] FAT_KCL ||
+        }                                                                                                            // | || [A.3.1] END_KCL ||
+    }                                                                                                                // | || [A.3.1] END_LKC ||
+    wr("t7/validator/omnicheck/src/fmt/mod.rs", "pub fn fm() -> u8 { 2 }\n")                                         // | || [A.3.1] MUT_FMT ||
+    slFmt := sliceSnap()                                                                                             // | || [A.3.1] SL_FMT  ||
+    for _, hit := range []string{"fmt", "languages", "track", "cli_lib"} {                                           // | || [A.3.1] LP_HFM  ||
+        if slFmt[hit] == slCli[hit] {                                                                                // | || [A.3.1] CHK_HFM ||
+            t.Fatalf("src/fmt edit failed to invalidate dependent slice %s", hit)                                    // | || [A.3.1] FAT_HFM ||
+        }                                                                                                            // | || [A.3.1] END_HFM ||
+    }                                                                                                                // | || [A.3.1] END_LHF ||
+    for _, keep := range []string{"error", "common_core", "rules", "scripture", "framework"} {                       // | || [A.3.1] LP_KFM  ||
+        if slFmt[keep] != slCli[keep] {                                                                              // | || [A.3.1] CHK_KFM ||
+            t.Fatalf("src/fmt edit falsely invalidated independent slice %s", keep)                                  // | || [A.3.1] FAT_KFM ||
+        }                                                                                                            // | || [A.3.1] END_KFM ||
+    }                                                                                                                // | || [A.3.1] END_LKF ||
 }                                                                                                                    // | || [A.3.1] END_T7I ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Concurrent `-race` Ledger Stress, Triad & DAR_MAP | Z=0 EMERGENCE ]---------------+ || [A.4] EMERGENCE ||

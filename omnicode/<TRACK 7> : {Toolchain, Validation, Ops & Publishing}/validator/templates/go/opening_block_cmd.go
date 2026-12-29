@@ -58,9 +58,9 @@ const CmdDefaultLimit uint32 = 8                                                
 const CmdMaxLimit uint32 = 64                                                                                      // ==| || [PIN] MAX=64    ||
 // CmdErrOk marks a clean zero-error Track 7 CLI diagnostic code (0).                                                // | || [O.3] DOC_E0    ||
 const CmdErrOk uint16 = 0                                                                                            // | || [ERR] OK=0      ||
-// CmdErrFault marks a recoverable CLI flag or limit fault [E-T7-0001] (1).                                          // | || [O.3] DOC_E1    ||
+// CmdErrFault marks a recoverable CLI flag or limit fault [E-LANG-0302] (1).                                        // | || [O.3] DOC_E1    ||
 const CmdErrFault uint16 = 1                                                                                         // | || [ERR] FAULT=1   ||
-// CmdErrTripwire marks a fail-closed CLI preflight tripwire halt [E-T7-0002] (2).                                   // | || [O.3] DOC_E2    ||
+// CmdErrTripwire marks a fail-closed CLI preflight tripwire halt [E-LANG-0304] (2).                                 // | || [O.3] DOC_E2    ||
 const CmdErrTripwire uint16 = 2                                                                                    // ==| || [ERR] TRIP=2    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: CLI Quad-State Status, Flag Record & Flight Card | Z=0 ONTOLOGY ]--------------------------------------+ || [O.4] ONTOLOGY  ||
@@ -111,7 +111,7 @@ type CmdProofSheet struct {                                                     
     EarnedBaton uint32                                                                                               // | || [POD] PS_BATON  ||
     // CriteriaMask holds the 4-bit section pass bitmask (0x000F clean; bytes 4..5).                                 // | || [O.4] PS_F2     ||
     CriteriaMask uint16                                                                                              // | || [POD] PS_MASK   ||
-    // EscalationCode maps faults to CmdErrOk/Fault/Tripwire [E-T7-0001..0002] (6..7).                               // | || [O.4] PS_F3     ||
+    // EscalationCode maps faults to CmdErrOk/Fault/Tripwire [E-LANG-0302..0304] (6..7).                             // | || [O.4] PS_F3     ||
     EscalationCode uint16                                                                                            // | || [POD] PS_ESC    ||
     // Sec1Verify records Section 1 Always-Pass CLI caliper verdict (+1/-1/-2; byte 8).                              // | || [O.4] PS_F4     ||
     Sec1Verify int8                                                                                                  // | || [POD] PS_SEC1   ||

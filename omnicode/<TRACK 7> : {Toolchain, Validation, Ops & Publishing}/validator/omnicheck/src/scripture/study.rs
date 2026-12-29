@@ -102,7 +102,7 @@
  * # Rung-5G Diagnostic & DAR Codes
  * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty or stopword-only query.
  * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid testament/book/cube filter.
- * - `[E-SEAL-0603 | Tryte5 245/0xF5 Await    | 0:AWAIT]`: Track 3 store missing for disk query.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await    | 0:AWAIT]`: Track 3 store missing for disk query.
  * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt     | NULL:HALT]`: Study self-audit invariant halt.
  * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await    | 0:AWAIT]`: `0:SELAH_DEFER` humility boundary.
  * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed  | +1:PROCEED]`: `+1:GROUNDED_COUNSEL` multi-witness.
@@ -136,7 +136,7 @@ use super::store::{                                                             
     normalize_citation_set, normalize_verse_text, parse_csv_row, parse_single_citation,                              // | || [O.2] USE_ST3   ||
     resolve_verse_txt_path,                                                                                          // | || [O.2] USE_ST4   ||
 };                                                                                                                   // | || [O.2] USE_STE   ||
-use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};                                              // ==| || [O.2] USE_ERR   ||
+use crate::error::{OmniDiagCode, Tryte5Trunk};                                                                     // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Study Pins, 15-Cluster Ontological Seeds & Humility Markers | Z=0 PINS ]-------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, baton `0x40`, hit bounds, 15 systems-to-Scripture clusters, SELAH markers & codes.     | || [O.3] DOC_WHAT  ||
@@ -144,37 +144,96 @@ use crate::error::{DiagDomain, DiagLevel, OmniDiagCode, Tryte5Trunk};           
 // || | DOC: HOW  - Static slices + `DIAG_SEAL_STUDY_*` calipered in Block 4 `A.1` (`SYSTEMS_TO_SCRIPTURE_SEED == 15`). | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ABI Pins, Diagnostic Codes, 15 Seed Clusters & SELAH Markers ([MIN/REQ]) ]------------------------- | || [O.3.1] SEEDS   ||
 // || | - - [ Group O.3.1.a: Rung-5G Constants, E-SEAL-0601..0606, 15 Seed Bridges & SELAH Markers ] - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** Word-First study engine interface ABI revision pin (`Rev 5`). */                                                 // | || [O.3] DOC_REV   ||
+/**
+ * Word-First study engine interface ABI revision pin (`Rev 5`).
+ *
+ * # Value & Invariants
+ * - Pinned at `5` to match Track 7 Rev 5 `study` struct and `StudyProofSheet` layouts.
+ * - Calipered statically at compile time in Block 4 (`STUDY_INTERFACE_REV == 5`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit fails if ABI pin drifts.
+ */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const STUDY_INTERFACE_REV: u32 = 5;                                                                            // ==| || [PIN] REV=5     ||
-/** Intra-folder baton bit assigned to Rung-5G `study` (`0x40`). */                                                  // | || [O.3] DOC_BIT   ||
+/**
+ * Intra-folder baton bit assigned to Rung-5G `study` (`0x40`).
+ *
+ * # Value & Invariants
+ * - Occupies bit 6 (`1 << 6 = 0x40`) within the 8-leaf `scripture` folder baton mask.
+ * - Granted only when Block 4 self-audit and proof-sheet evaluation clear without halt.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Baton minted on valid study pass.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Baton zeroed on self-audit halt.
+ */                                                                                                                  // | || [O.3] DOC_BIT   ||
 pub const STUDY_BATON_BIT: u32 = 0x40;                                                                             // ==| || [PIN] BIT=0x40  ||
-/** Default maximum hits returned by public `--study` keyword searches (`12`). */                                    // | || [O.3] DOC_LIM   ||
+/**
+ * Default maximum hits returned by public `--study` keyword searches (`12`).
+ *
+ * # Value & Invariants
+ * - Applied whenever `StudyOptions::limit` is `0` or unspecified by callers.
+ * - Strictly bounded inside `1..=STUDY_MAX_LIMIT` (`1..=50`) via compile-time calipers.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Governs default study hit window.
+ */                                                                                                                  // | || [O.3] DOC_LIM   ||
 pub const DEFAULT_STUDY_LIMIT: usize = 12;                                                                           // | || [PIN] LIM=12    ||
-/** Hard upper bound on study hits per query (`50`). */                                                              // | || [O.3] DOC_MAX   ||
+/**
+ * Hard upper bound on study hits returned per query (`50`).
+ *
+ * # Value & Invariants
+ * - Caps `StudyOptions::limit` so offline CLI output and proof budgets stay deterministic.
+ * - Strictly greater than or equal to `DEFAULT_STUDY_LIMIT` (`50 >= 12`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Bounds caller query filters.
+ */                                                                                                                  // | || [O.3] DOC_MAX   ||
 pub const STUDY_MAX_LIMIT: usize = 50;                                                                               // | || [PIN] MAX=50    ||
-/** Expected count of curated systems-to-Scripture seed clusters (`15`). */                                          // | || [O.3] DOC_CLU   ||
+/**
+ * Expected count of curated systems-to-Scripture seed clusters (`15`).
+ *
+ * # Value & Invariants
+ * - Must equal `SYSTEMS_TO_SCRIPTURE_SEED.len()` at compile time (`15`).
+ * - Guards against accidental cluster truncation during ontological seed updates.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit halts if seed count drifts.
+ */                                                                                                                  // | || [O.3] DOC_CLU   ||
 pub const STUDY_SEED_CLUSTER_COUNT: usize = 15;                                                                      // | || [PIN] CLU=15    ||
-/** Diagnostic `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback]` for empty or stopword-only query. */                       // | || [O.3] DOC_D1    ||
-pub const DIAG_SEAL_STUDY_EMPTY_QUERY: OmniDiagCode =                                                                // | || [O.3] D1_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 601, Tryte5Trunk::Rollback);                   // | || [PIN] E_0601    ||
-/** Diagnostic `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback]` for invalid study filter option. */                        // | || [O.3] DOC_D2    ||
-pub const DIAG_SEAL_STUDY_BAD_FILTER: OmniDiagCode =                                                                 // | || [O.3] D2_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 602, Tryte5Trunk::Rollback);                   // | || [PIN] E_0602    ||
-/** Diagnostic `[E-SEAL-0603 | Tryte5 245/0xF5 Await]` when Track 3 store is absent on disk. */                      // | || [O.3] DOC_D3    ||
-pub const DIAG_SEAL_STUDY_MISSING_STORE: OmniDiagCode =                                                              // | || [O.3] D3_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Warn, DiagDomain::Scripture, 603, Tryte5Trunk::Await);                       // | || [PIN] W_0603    ||
-/** Diagnostic `[E-SEAL-0604 | Tryte5 243/0xF3 Halt]` for study engine self-audit failure. */                        // | || [O.3] DOC_D4    ||
-pub const DIAG_SEAL_STUDY_HALT: OmniDiagCode =                                                                       // | || [O.3] D4_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Error, DiagDomain::Scripture, 604, Tryte5Trunk::Halt);                       // | || [PIN] E_0604    ||
-/** Diagnostic `[I-SEAL-0605 | Tryte5 245/0xF5 Await]` for Created-Order `0:SELAH_DEFER`. */                         // | || [O.3] DOC_D5    ||
-pub const DIAG_SEAL_STUDY_SELAH_DEFER: OmniDiagCode =                                                                // | || [O.3] D5_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Info, DiagDomain::Scripture, 605, Tryte5Trunk::Await);                       // | || [PIN] I_0605    ||
-/** Diagnostic `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed]` for `+1:GROUNDED_COUNSEL`. */                               // | || [O.3] DOC_D6    ||
-pub const DIAG_SEAL_STUDY_GROUNDED: OmniDiagCode =                                                                   // | || [O.3] D6_DEF    ||
-    OmniDiagCode::with_trunk(DiagLevel::Info, DiagDomain::Scripture, 606, Tryte5Trunk::Proceed);                   // ==| || [PIN] I_0606    ||
+/**
+ * Centralized Rung-5G (`study`) diagnostic codes re-exported from `crate::error::codes`.
+ *
+ * # Value & Invariants
+ * - `DIAG_SEAL_STUDY_EMPTY_QUERY`: `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback]` empty query.
+ * - `DIAG_SEAL_STUDY_BAD_FILTER`: `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback]` bad filter.
+ * - `DIAG_SEAL_STUDY_MISSING_STORE`: `[W-SEAL-0603 | Tryte5 245/0xF5 Await]` missing store.
+ * - `DIAG_SEAL_STUDY_HALT`: `[E-SEAL-0604 | Tryte5 243/0xF3 Halt]` study self-audit halt.
+ * - `DIAG_SEAL_STUDY_SELAH_DEFER`: `[I-SEAL-0605 | Tryte5 245/0xF5 Await]` humility defer.
+ * - `DIAG_SEAL_STUDY_GROUNDED`: `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed]` grounded counsel.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty or stopword-only query.
+ * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid filter option supplied.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Offline Track 3 store unavailable.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Study engine invariant failure.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Created-Order `0:SELAH_DEFER` pause.
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Multi-witness grounded counsel.
+ */                                                                                                                  // | || [O.3] DOC_DIAGS ||
+pub use crate::error::{                                                                                              // | || [O.3] D_USE0    ||
+    DIAG_SEAL_STUDY_BAD_FILTER, DIAG_SEAL_STUDY_EMPTY_QUERY, DIAG_SEAL_STUDY_GROUNDED,                               // | || [O.3] D_USE1    ||
+    DIAG_SEAL_STUDY_HALT, DIAG_SEAL_STUDY_MISSING_STORE, DIAG_SEAL_STUDY_SELAH_DEFER,                                // | || [O.3] D_USE2    ||
+};                                                                                                                 // ==| || [O.3] D_USE_END ||
 /**
  * Curated 15-cluster systems-to-Scripture ontological seed lexicon bridging computing,
  * safety, architecture, stewardship, and human-agency concepts to grounded Biblical vocabulary.
+ *
+ * # Value & Invariants
+ * - Contains exactly `STUDY_SEED_CLUSTER_COUNT` (`15`) `(triggers, bridges)` pairs.
+ * - All trigger and bridge tokens are lowercase ASCII words used by integer BM25 expansion.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Bridges systems terms to Scripture.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit verifies 15 active clusters.
  */                                                                                                                  // | || [O.3] DOC_SD    ||
 pub const SYSTEMS_TO_SCRIPTURE_SEED: &[(&[&str], &[&str])] = &[                                                      // | || [O.3] SEED_0    ||
     (                                                                                                                // | || [O.3] SD_01A    ||
@@ -241,6 +300,13 @@ pub const SYSTEMS_TO_SCRIPTURE_SEED: &[(&[&str], &[&str])] = &[                 
 /**
  * Spiritual, soul, and personal discernment markers triggering `0:SELAH_DEFER` under
  * Created Order so the machine never pretends to carry a soul or replace prayer.
+ *
+ * # Value & Invariants
+ * - Contains 17 lowercase ASCII spiritual-boundary trigger tokens checked during grounding.
+ * - Any query containing a marker enters `EpistemicPosture::SelahDefer` (`0:AWAIT`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Emitted when a SELAH marker triggers.
  */                                                                                                                  // | || [O.3] DOC_SLH   ||
 pub const SELAH_DEFER_MARKERS: &[&str] = &[                                                                          // | || [O.3] SLH_0     ||
     "prayer", "pray", "holy", "spirit", "soul", "forgive", "forgiveness", "sin", "repentance",                       // | || [O.3] SLH_1     ||
@@ -255,231 +321,661 @@ pub const SELAH_DEFER_MARKERS: &[&str] = &[                                     
 // || | ---[ O.4.1: Public Study Cards, Internal Scoring Helpers & Proof PODs ([STD]) ]-------------------------------- | || [O.4.1] TYPES   ||
 // || | - - [ Group O.4.1.a: CLI-Stable Study Types, ParallelPassageCard & 20B/16B PODs ] - - - - - - - - - - - - - -   | || [GRP] O.4.1.a   ||
 /**
- * Structured query options for smart index-backed [`study_scripture_with_options`].
+ * Structured query options for smart index-backed `study_scripture_with_options`.
+ *
+ * # Fields
+ * - `limit`: Maximum hits to return (`1..=50`; defaults to `12` when `0`).
+ * - `unclaimed_only`: Restrict strictly to virgin `Open` verses without ledger claims.
+ * - `for_kjv` / `for_web` / `with_kjv`: ALGO-02 combinator role and pairing filters.
+ * - `book_filter` / `testament_filter` / `cube_filter`: Canonical scope filters.
+ * - `content_seed` / `group_affinity`: Spatial cube and ledger-group resonance hints.
+ *
+ * # Invariants
+ * - Zero `limit` normalizes to `DEFAULT_STUDY_LIMIT`; oversized `limit` clamps to `50`.
+ * - Invalid `book_filter`, `testament_filter`, or `cube_filter` values fail cleanly.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid filter value supplied.
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid option set accepted.
  */                                                                                                                  // | || [O.4] DOC_OPT   ||
 #[derive(Debug, Clone, Default, PartialEq, Eq)]                                                                      // | || [O.4] OPT_DRV   ||
 pub struct StudyOptions {                                                                                            // | || [O.4] OPT_DEF   ||
-    /** Maximum hits to return (`1..=50`; defaults to `12` when `0`). */                                             // | || [O.4] OPT_D1    ||
+    /**
+     * Maximum hits to return (`1..=50`; defaults to `DEFAULT_STUDY_LIMIT` when `0`).
+     */                                                                                                              // | || [O.4] OPT_D1    ||
     pub limit: usize,                                                                                                // | || [O.4] OPT_F1    ||
-    /** Restrict strictly to virgin `Open` verses (zero claims in ledger, not barred 243..255). */                   // | || [O.4] OPT_D2    ||
+    /**
+     * Restrict strictly to virgin `Open` verses (zero claims in ledger, not barred 243..255).
+     */                                                                                                              // | || [O.4] OPT_D2    ||
     pub unclaimed_only: bool,                                                                                        // | || [O.4] OPT_F2    ||
-    /** Restrict to combinator-eligible KJV anchors (`Open` or `KjvAnchor` with capacity). */                        // | || [O.4] OPT_D3    ||
+    /**
+     * Restrict to combinator-eligible KJV anchors (`Open` or `KjvAnchor` with capacity).
+     */                                                                                                              // | || [O.4] OPT_D3    ||
     pub for_kjv: bool,                                                                                               // | || [O.4] OPT_F3    ||
-    /** Restrict to combinator-eligible WEB links (`Open` or `WebLink`, honoring `with_kjv`). */                     // | || [O.4] OPT_D4    ||
+    /**
+     * Restrict to combinator-eligible WEB links (`Open` or `WebLink`, honoring `with_kjv`).
+     */                                                                                                              // | || [O.4] OPT_D4    ||
     pub for_web: bool,                                                                                               // | || [O.4] OPT_F4    ||
-    /** Optional KJV anchor citation paired with `--for-web` to filter out used links. */                            // | || [O.4] OPT_D5    ||
+    /**
+     * Optional KJV anchor citation paired with `--for-web` to filter out used links.
+     */                                                                                                              // | || [O.4] OPT_D5    ||
     pub with_kjv: Option<String>,                                                                                    // | || [O.4] OPT_F5    ||
-    /** Restrict results to one canonical book name (case-insensitive). */                                           // | || [O.4] OPT_D6    ||
+    /**
+     * Restrict results to one canonical book name (case-insensitive).
+     */                                                                                                              // | || [O.4] OPT_D6    ||
     pub book_filter: Option<String>,                                                                                 // | || [O.4] OPT_F6    ||
-    /** Restrict results to `"OT"` or `"NT"` (case-insensitive). */                                                  // | || [O.4] OPT_D7    ||
+    /**
+     * Restrict results to `"OT"` or `"NT"` (case-insensitive).
+     */                                                                                                              // | || [O.4] OPT_D7    ||
     pub testament_filter: Option<String>,                                                                            // | || [O.4] OPT_F7    ||
-    /** Restrict results to a specific `(anchor, cube_pos)` cell (`0..=8`, `0..=26`). */                             // | || [O.4] OPT_D8    ||
+    /**
+     * Restrict results to a specific `(anchor, cube_pos)` cell (`0..=8`, `0..=26`).
+     */                                                                                                              // | || [O.4] OPT_D8    ||
     pub cube_filter: Option<(usize, usize)>,                                                                         // | || [O.4] OPT_F8    ||
-    /** Content string/ID hashed through `parallel-ascii-key` for spatial cube resonance. */                         // | || [O.4] OPT_D9    ||
+    /**
+     * Content string or ID hashed through `parallel-ascii-key` for spatial cube resonance.
+     */                                                                                                              // | || [O.4] OPT_D9    ||
     pub content_seed: Option<String>,                                                                                // | || [O.4] OPT_F9    ||
-    /** Ledger group tag giving a resonance bonus to books already anchoring that group. */                          // | || [O.4] OPT_D10   ||
+    /**
+     * Ledger group tag giving a resonance bonus to books already anchoring that group.
+     */                                                                                                              // | || [O.4] OPT_D10   ||
     pub group_affinity: Option<String>,                                                                              // | || [O.4] OPT_F10   ||
 }                                                                                                                    // | || [O.4] OPT_END   ||
 /**
- * Matching verse pair returned by offline [`study_scripture`] and [`study_scripture_with_options`].
+ * Matching verse pair returned by offline `study_scripture` and `study_scripture_with_options`.
+ *
+ * # Fields
+ * - `ordinal` / `reference`: Global Track 3 verse ordinal (`1..=31115`) and `Book C:V` key.
+ * - `kjv_text` / `web_text`: Normalized ASCII KJV and WEB parallel verse strings.
+ * - `coord` / `anchor` / `cube_pos` / `testament`: 5D cube location and testament label.
+ * - `score` / `already_claimed` / `role`: Integer BM25+PMI rank and ALGO-02 ledger state.
+ * - `kjv_txt_path` / `web_txt_path`: Direct filesystem paths to raw Track 3 verse files.
+ *
+ * # Invariants
+ * - `score` is computed strictly with deterministic integer arithmetic (zero floats).
+ * - `ordinal` stays inside `1..=31115` and `anchor`/`cube_pos` stay in `0..=8`/`0..=26`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Produced by successful study runs.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Unavailable if Track 3 store is absent.
  */                                                                                                                  // | || [O.4] DOC_HIT   ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] HIT_DRV   ||
 pub struct StudyHit {                                                                                                // | || [O.4] HIT_DEF   ||
-    /** Global ordinal (`1..=31115`). */                                                                             // | || [O.4] HIT_D1    ||
+    /**
+     * Global Track 3 ordinal (`1..=31115`).
+     */                                                                                                              // | || [O.4] HIT_D1    ||
     pub ordinal: usize,                                                                                              // | || [O.4] HIT_F1    ||
-    /** Canonical `Book C:V` reference. */                                                                           // | || [O.4] HIT_D2    ||
+    /**
+     * Canonical `Book C:V` reference string.
+     */                                                                                                              // | || [O.4] HIT_D2    ||
     pub reference: String,                                                                                           // | || [O.4] HIT_F2    ||
-    /** Normalized ASCII KJV verse text. */                                                                          // | || [O.4] HIT_D3    ||
+    /**
+     * Normalized ASCII KJV verse text.
+     */                                                                                                              // | || [O.4] HIT_D3    ||
     pub kjv_text: String,                                                                                            // | || [O.4] HIT_F3    ||
-    /** Normalized ASCII WEB verse text. */                                                                          // | || [O.4] HIT_D4    ||
+    /**
+     * Normalized ASCII WEB verse text.
+     */                                                                                                              // | || [O.4] HIT_D4    ||
     pub web_text: String,                                                                                            // | || [O.4] HIT_F4    ||
-    /** Hypercube coordinate summary (`C<high>.<low>[...]`). */                                                      // | || [O.4] HIT_D5    ||
+    /**
+     * Hypercube coordinate summary (`C<high>.<low>[...]`).
+     */                                                                                                              // | || [O.4] HIT_D5    ||
     pub coord: String,                                                                                               // | || [O.4] HIT_F5    ||
-    /** Macro cube anchor index (`0..=8`). */                                                                        // | || [O.4] HIT_D6    ||
+    /**
+     * Macro cube anchor index (`0..=8`).
+     */                                                                                                              // | || [O.4] HIT_D6    ||
     pub anchor: usize,                                                                                               // | || [O.4] HIT_F6    ||
-    /** Sub-cube position (`0..=26`). */                                                                             // | || [O.4] HIT_D7    ||
+    /**
+     * Sub-cube position index (`0..=26`).
+     */                                                                                                              // | || [O.4] HIT_D7    ||
     pub cube_pos: usize,                                                                                             // | || [O.4] HIT_F7    ||
-    /** Canonical testament (`"OT"`, `"NT"`, or `"WEB-VAR"`). */                                                     // | || [O.4] HIT_D8    ||
+    /**
+     * Canonical testament label (`"OT"`, `"NT"`, or `"WEB-VAR"`).
+     */                                                                                                              // | || [O.4] HIT_D8    ||
     pub testament: String,                                                                                           // | || [O.4] HIT_F8    ||
-    /** Deterministic BM25 + PMI + resonance score used for ranking. */                                              // | || [O.4] HIT_D9    ||
+    /**
+     * Deterministic integer BM25 + PMI + resonance score used for ranking.
+     */                                                                                                              // | || [O.4] HIT_D9    ||
     pub score: u32,                                                                                                  // | || [O.4] HIT_F9    ||
-    /** True if already cited inside the active ledger. */                                                           // | || [O.4] HIT_D10   ||
+    /**
+     * True when this verse is already cited inside the active ledger.
+     */                                                                                                              // | || [O.4] HIT_D10   ||
     pub already_claimed: bool,                                                                                       // | || [O.4] HIT_F10   ||
-    /** Exact ALGO-02 combinator role and capacity for this verse. */                                                // | || [O.4] HIT_D11   ||
+    /**
+     * Exact ALGO-02 combinator role and capacity for this verse.
+     */                                                                                                              // | || [O.4] HIT_D11   ||
     pub role: VerseCombinatorRole,                                                                                   // | || [O.4] HIT_F11   ||
-    /** Direct path to raw Track 3 KJV `Verse_<V>.txt` file. */                                                      // | || [O.4] HIT_D12   ||
+    /**
+     * Direct path to raw Track 3 KJV `Verse_<V>.txt` file.
+     */                                                                                                              // | || [O.4] HIT_D12   ||
     pub kjv_txt_path: PathBuf,                                                                                       // | || [O.4] HIT_F12   ||
-    /** Direct path to raw Track 3 WEB `Verse_<V>.txt` file. */                                                      // | || [O.4] HIT_D13   ||
+    /**
+     * Direct path to raw Track 3 WEB `Verse_<V>.txt` file.
+     */                                                                                                              // | || [O.4] HIT_D13   ||
     pub web_txt_path: PathBuf,                                                                                       // | || [O.4] HIT_F13   ||
 }                                                                                                                    // | || [O.4] HIT_END   ||
 /**
- * Epistemic posture emitted by [`ground_concept_in_scripture`] under Created Order.
+ * Epistemic posture emitted by `ground_concept_in_scripture` under Created Order.
+ *
+ * # Variants
+ * - `GroundedCounsel`: Multi-witness Biblical grounding (`>= 2` corroborating witnesses).
+ * - `StudyDeeper`: Partial lexical/bridge resonance requiring contextual passage reading.
+ * - `SelahDefer`: Spiritual, soul, or unrevealed discernment boundary pausing for prayer.
+ *
+ * # Invariants
+ * - Spiritual-boundary markers in `SELAH_DEFER_MARKERS` always resolve to `SelahDefer`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Emitted for `GroundedCounsel`.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Emitted for `SelahDefer` pause.
  */                                                                                                                  // | || [O.4] DOC_EP    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] EP_DRV    ||
 pub enum EpistemicPosture {                                                                                          // | || [O.4] EP_DEF    ||
-    /** Multi-witness Biblical grounding established (`>= 2` corroborating witnesses). */                            // | || [O.4] EP_D1     ||
+    /**
+     * Multi-witness Biblical grounding established (`>= 2` corroborating witnesses).
+     */                                                                                                              // | || [O.4] EP_D1     ||
     GroundedCounsel,                                                                                                 // | || [O.4] EP_V1     ||
-    /** Partial single-witness lexical/bridge resonance; keep reading in context. */                                 // | || [O.4] EP_D2     ||
+    /**
+     * Partial single-witness lexical or bridge resonance; keep reading in context.
+     */                                                                                                              // | || [O.4] EP_D2     ||
     StudyDeeper,                                                                                                     // | || [O.4] EP_V2     ||
-    /** Spiritual, soul, or unrevealed discernment boundary; humbly defer to prayer & Spirit. */                     // | || [O.4] EP_D3     ||
+    /**
+     * Spiritual, soul, or unrevealed discernment boundary; humbly defer to prayer and Spirit.
+     */                                                                                                              // | || [O.4] EP_D3     ||
     SelahDefer,                                                                                                      // | || [O.4] EP_V3     ||
 }                                                                                                                    // | || [O.4] EP_END    ||
 /**
  * Structured Concept-to-Scripture epistemic grounding card (`omnicheck seal --study --ground`).
+ *
+ * # Fields
+ * - `query` / `posture`: Original concept query and resulting Created-Order posture.
+ * - `bridge_terms` / `pmi_terms` / `learned_terms`: Seed, PMI, and ledger expansion terms.
+ * - `distinct_books`: Count of distinct canonical Bible books witnessing across top hits.
+ * - `recommended_kjv` / `recommended_web`: Combinator-eligible KJV and WEB witness picks.
+ * - `hits` / `guidance`: Ranked verse hits and plain-English stewardship guidance.
+ *
+ * # Invariants
+ * - `recommended_web` never duplicates `recommended_kjv` reference when both are present.
+ * - `posture == EpistemicPosture::SelahDefer` whenever a `SELAH_DEFER_MARKERS` token hits.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `+1:GROUNDED_COUNSEL` card.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` humility card.
  */                                                                                                                  // | || [O.4] DOC_GC    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] GC_DRV    ||
 pub struct ScriptureGroundingCounsel {                                                                               // | || [O.4] GC_DEF    ||
-    /** Original query or unfamiliar concept presented by the operator or CPI-SI. */                                 // | || [O.4] GC_D1     ||
+    /**
+     * Original query or unfamiliar concept presented by the operator or CPI-SI.
+     */                                                                                                              // | || [O.4] GC_D1     ||
     pub query: String,                                                                                               // | || [O.4] GC_F1     ||
-    /** Resulting epistemic posture (`+1:GROUNDED_COUNSEL`, `0:STUDY_DEEPER`, `0:SELAH_DEFER`). */                   // | || [O.4] GC_D2     ||
+    /**
+     * Resulting epistemic posture (`+1:GROUNDED_COUNSEL`, `0:STUDY_DEEPER`, `0:SELAH_DEFER`).
+     */                                                                                                              // | || [O.4] GC_D2     ||
     pub posture: EpistemicPosture,                                                                                   // | || [O.4] GC_F2     ||
-    /** Ontological systems-to-Scripture seed terms bridged from the concept. */                                     // | || [O.4] GC_D3     ||
+    /**
+     * Ontological systems-to-Scripture seed terms bridged from the concept.
+     */                                                                                                              // | || [O.4] GC_D3     ||
     pub bridge_terms: Vec<String>,                                                                                   // | || [O.4] GC_F3     ||
-    /** Biregister `KJV <-> WEB` Pointwise Mutual Information (`PMI`) expansion terms. */                            // | || [O.4] GC_D4     ||
+    /**
+     * Biregister `KJV <-> WEB` Pointwise Mutual Information (`PMI`) expansion terms.
+     */                                                                                                              // | || [O.4] GC_D4     ||
     pub pmi_terms: Vec<String>,                                                                                      // | || [O.4] GC_F4     ||
-    /** Concepts learned from existing `@principle` bridges in `scripture_hash_ledger.toml`. */                      // | || [O.4] GC_D5     ||
+    /**
+     * Concepts learned from existing `@principle` bridges in `scripture_hash_ledger.toml`.
+     */                                                                                                              // | || [O.4] GC_D5     ||
     pub learned_terms: Vec<String>,                                                                                  // | || [O.4] GC_F5     ||
-    /** Count of distinct canonical Bible books witnessing across the top results. */                                // | || [O.4] GC_D6     ||
+    /**
+     * Count of distinct canonical Bible books witnessing across the top results.
+     */                                                                                                              // | || [O.4] GC_D6     ||
     pub distinct_books: usize,                                                                                       // | || [O.4] GC_F6     ||
-    /** Recommended combinator-eligible KJV Anchor (`0`) witness, if available. */                                   // | || [O.4] GC_D7     ||
+    /**
+     * Recommended combinator-eligible KJV Anchor (`0`) witness, if available.
+     */                                                                                                              // | || [O.4] GC_D7     ||
     pub recommended_kjv: Option<StudyHit>,                                                                           // | || [O.4] GC_F7     ||
-    /** Recommended distinct combinator-eligible WEB Light (`+1`) witness, if available. */                          // | || [O.4] GC_D8     ||
+    /**
+     * Recommended distinct combinator-eligible WEB Light (`+1`) witness, if available.
+     */                                                                                                              // | || [O.4] GC_D8     ||
     pub recommended_web: Option<StudyHit>,                                                                           // | || [O.4] GC_F8     ||
-    /** Top ranked study hits feeding the grounding counsel. */                                                      // | || [O.4] GC_D9     ||
+    /**
+     * Top ranked study hits feeding the grounding counsel.
+     */                                                                                                              // | || [O.4] GC_D9     ||
     pub hits: Vec<StudyHit>,                                                                                         // | || [O.4] GC_F9     ||
-    /** Plain-English grounding guidance anchored in Scripture and Created-Order humility. */                        // | || [O.4] GC_D10    ||
+    /**
+     * Plain-English grounding guidance anchored in Scripture and Created-Order humility.
+     */                                                                                                              // | || [O.4] GC_D10    ||
     pub guidance: String,                                                                                            // | || [O.4] GC_F10    ||
 }                                                                                                                    // | || [O.4] GC_END    ||
 /**
  * Side-by-side KJV + WEB surrounding passage window around a study verse for contextual reading.
+ *
+ * # Fields
+ * - `reference` / `book` / `chapter` / `verse`: Canonical center citation coordinates.
+ * - `testament` / `division`: Canonical testament and literary division from `canon`.
+ * - `kjv_window` / `web_window`: Bounded chapter verse windows loaded via `store`.
+ *
+ * # Invariants
+ * - `(book, chapter, verse)` is validated against the 66-book canon before disk lookup.
+ * - Both `kjv_window` and `web_window` use identical symmetric radius bounds.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid center citation rejected.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Returned if Track 3 verse files lack.
  */                                                                                                                  // | || [O.4] DOC_PC    ||
 #[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] PC_DRV    ||
 pub struct ParallelPassageCard {                                                                                     // | || [O.4] PC_DEF    ||
-    /** Canonical center citation (`Book C:V`). */                                                                   // | || [O.4] PC_D1     ||
+    /**
+     * Canonical center citation (`Book C:V`).
+     */                                                                                                              // | || [O.4] PC_D1     ||
     pub reference: String,                                                                                           // | || [O.4] PC_F1     ||
-    /** Canonical book name (`Psalms`, `John`, etc.). */                                                             // | || [O.4] PC_D2     ||
+    /**
+     * Canonical book name (`Psalms`, `John`, etc.).
+     */                                                                                                              // | || [O.4] PC_D2     ||
     pub book: String,                                                                                                // | || [O.4] PC_F2     ||
-    /** 1-based canonical chapter number. */                                                                         // | || [O.4] PC_D3     ||
+    /**
+     * 1-based canonical chapter number.
+     */                                                                                                              // | || [O.4] PC_D3     ||
     pub chapter: usize,                                                                                              // | || [O.4] PC_F3     ||
-    /** 1-based canonical center verse number. */                                                                    // | || [O.4] PC_D4     ||
+    /**
+     * 1-based canonical center verse number.
+     */                                                                                                              // | || [O.4] PC_D4     ||
     pub verse: usize,                                                                                                // | || [O.4] PC_F4     ||
-    /** Canonical testament (`Testament::Old` or `Testament::New`). */                                               // | || [O.4] PC_D5     ||
+    /**
+     * Canonical testament (`Testament::Old` or `Testament::New`).
+     */                                                                                                              // | || [O.4] PC_D5     ||
     pub testament: Testament,                                                                                        // | || [O.4] PC_F5     ||
-    /** Canonical literary division (`CanonDivision`). */                                                            // | || [O.4] PC_D6     ||
+    /**
+     * Canonical literary division (`CanonDivision`).
+     */                                                                                                              // | || [O.4] PC_D6     ||
     pub division: CanonDivision,                                                                                     // | || [O.4] PC_F6     ||
-    /** Surrounding KJV chapter window around `(chapter, verse)`. */                                                 // | || [O.4] PC_D7     ||
+    /**
+     * Surrounding KJV chapter window around `(chapter, verse)`.
+     */                                                                                                              // | || [O.4] PC_D7     ||
     pub kjv_window: PassageWindow,                                                                                   // | || [O.4] PC_F7     ||
-    /** Surrounding WEB chapter window around `(chapter, verse)`. */                                                 // | || [O.4] PC_D8     ||
+    /**
+     * Surrounding WEB chapter window around `(chapter, verse)`.
+     */                                                                                                              // | || [O.4] PC_D8     ||
     pub web_window: PassageWindow,                                                                                   // | || [O.4] PC_F8     ||
 }                                                                                                                    // | || [O.4] PC_END    ||
+/**
+ * Normalized query token paired with its deterministic suffix stem and bridge provenance flag.
+ *
+ * # Fields
+ * - `raw`: Lowercase ASCII normalized query token.
+ * - `stem`: Deterministic suffix-stripped stem used for broad morphological matching.
+ * - `is_bridge`: True when injected from ontological seeds, PMI, or ledger bridges.
+ *
+ * # Invariants
+ * - Both `raw` and `stem` are non-empty lowercase ASCII slices (`len >= 2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty term list halts query.
+ */                                                                                                                  // | || [O.4] ST_DOC    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] ST_PRIV0  ||
-struct StudyTerm { raw: String, stem: String, is_bridge: bool }                                                      // | || [O.4] ST_PRIV1  ||
+struct StudyTerm {                                                                                                   // | || [O.4] ST_PRIV1  ||
+    /**
+     * Lowercase ASCII normalized query token.
+     */                                                                                                              // | || [O.4] ST_D1     ||
+    raw: String,                                                                                                     // | || [O.4] ST_F1     ||
+    /**
+     * Deterministic suffix-stripped stem derived from `raw`.
+     */                                                                                                              // | || [O.4] ST_D2     ||
+    stem: String,                                                                                                    // | || [O.4] ST_F2     ||
+    /**
+     * True when introduced via ontological seed, PMI, or ledger principle expansion.
+     */                                                                                                              // | || [O.4] ST_D3     ||
+    is_bridge: bool,                                                                                                 // | || [O.4] ST_F3     ||
+}                                                                                                                    // | || [O.4] ST_END    ||
+/**
+ * Intermediate per-verse match accumulator scored in the second pass of integer Okapi BM25.
+ *
+ * # Fields
+ * - `ordinal..testament`: Canonical verse coordinates, texts, and 5D cube location.
+ * - `already_claimed` / `role`: Active ALGO-02 ledger claim status and combinator capacity.
+ * - `exact_phrase..doc_len`: Bitmasks, per-term frequencies (`[u8; 32]`), and token length.
+ * - `cube_pts` / `group_pts` / `learned_pts`: Deterministic spatial, group, and ledger bonuses.
+ *
+ * # Invariants
+ * - `term_tf` indexes at most `32` query terms (`matched_mask` and `boundary_mask` bit widths).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ranked into final `StudyHit` list.
+ */                                                                                                                  // | || [O.4] RC_DOC    ||
 struct RawCandidate {                                                                                                // | || [O.4] RC_DEF    ||
+    /**
+     * Global Track 3 verse ordinal (`1..=31115`).
+     */                                                                                                              // | || [O.4] RC_D1     ||
     ordinal: usize,                                                                                                  // | || [O.4] RC_1      ||
+    /**
+     * Canonical book name (`Psalms`, `Proverbs`, etc.).
+     */                                                                                                              // | || [O.4] RC_D2     ||
     book: String,                                                                                                    // | || [O.4] RC_2      ||
+    /**
+     * 1-based canonical chapter number.
+     */                                                                                                              // | || [O.4] RC_D3     ||
     chapter: usize,                                                                                                  // | || [O.4] RC_3      ||
+    /**
+     * 1-based canonical verse number.
+     */                                                                                                              // | || [O.4] RC_D4     ||
     verse: usize,                                                                                                    // | || [O.4] RC_4      ||
+    /**
+     * Canonical `Book C:V` reference string.
+     */                                                                                                              // | || [O.4] RC_D5     ||
     reference: String,                                                                                               // | || [O.4] RC_5      ||
+    /**
+     * Normalized ASCII KJV verse text.
+     */                                                                                                              // | || [O.4] RC_D6     ||
     kjv_text: String,                                                                                                // | || [O.4] RC_6      ||
+    /**
+     * Normalized ASCII WEB verse text.
+     */                                                                                                              // | || [O.4] RC_D7     ||
     web_text: String,                                                                                                // | || [O.4] RC_7      ||
+    /**
+     * Formatted 5D cube coordinate string.
+     */                                                                                                              // | || [O.4] RC_D8     ||
     coord: String,                                                                                                   // | || [O.4] RC_8      ||
+    /**
+     * Macro cube anchor index (`0..=8`).
+     */                                                                                                              // | || [O.4] RC_D9     ||
     anchor: usize,                                                                                                   // | || [O.4] RC_9      ||
+    /**
+     * Sub-cube position index (`0..=26`).
+     */                                                                                                              // | || [O.4] RC_D10    ||
     cube_pos: usize,                                                                                                 // | || [O.4] RC_10     ||
+    /**
+     * Canonical testament label (`"OT"`, `"NT"`, or `"WEB-VAR"`).
+     */                                                                                                              // | || [O.4] RC_D11    ||
     testament: String,                                                                                               // | || [O.4] RC_11     ||
+    /**
+     * True if already cited inside the active ledger.
+     */                                                                                                              // | || [O.4] RC_D12    ||
     already_claimed: bool,                                                                                           // | || [O.4] RC_12     ||
+    /**
+     * Exact ALGO-02 combinator role for this verse.
+     */                                                                                                              // | || [O.4] RC_D13    ||
     role: VerseCombinatorRole,                                                                                       // | || [O.4] RC_13     ||
+    /**
+     * True when the raw multi-word query phrase appears verbatim inside KJV or WEB text.
+     */                                                                                                              // | || [O.4] RC_D14    ||
     exact_phrase: bool,                                                                                              // | || [O.4] RC_14     ||
+    /**
+     * Bitmask of matched query term indices (`0..32`).
+     */                                                                                                              // | || [O.4] RC_D15    ||
     matched_mask: u32,                                                                                               // | || [O.4] RC_15     ||
+    /**
+     * Bitmask of query term indices matched on whole-word boundaries.
+     */                                                                                                              // | || [O.4] RC_D16    ||
     boundary_mask: u32,                                                                                              // | || [O.4] RC_16     ||
+    /**
+     * Per-term raw match counts capped inside `u8` for integer BM25 scoring.
+     */                                                                                                              // | || [O.4] RC_D17    ||
     term_tf: [u8; 32],                                                                                               // | || [O.4] RC_17     ||
+    /**
+     * Combined KJV + WEB normalized token length for BM25 document-length normalization.
+     */                                                                                                              // | || [O.4] RC_D18    ||
     doc_len: u32,                                                                                                    // | || [O.4] RC_18     ||
+    /**
+     * Spatial cube proximity resonance bonus derived from `content_seed`.
+     */                                                                                                              // | || [O.4] RC_D19    ||
     cube_pts: u32,                                                                                                   // | || [O.4] RC_19     ||
+    /**
+     * Group-affinity bonus awarded when `book` already anchors the target ledger group.
+     */                                                                                                              // | || [O.4] RC_D20    ||
     group_pts: u32,                                                                                                  // | || [O.4] RC_20     ||
+    /**
+     * Ledger-learned principle resonance bonus for previously correlated references.
+     */                                                                                                              // | || [O.4] RC_D21    ||
     learned_pts: u32,                                                                                                // | || [O.4] RC_21     ||
 }                                                                                                                    // | || [O.4] RC_END    ||
+/**
+ * Single aligned KJV + WEB verse row loaded from Track 3 parallel CSV/ordinal indexes.
+ *
+ * # Fields
+ * - `ordinal` / `book` / `chapter` / `verse` / `testament` / `reference`: Canon identity.
+ * - `kjv_text` / `web_text`: Normalized parallel KJV and WEB text strings.
+ *
+ * # Invariants
+ * - Constructed strictly from verified Track 3 parallel CSV or native ordinal tables.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Missing parallel index yields empty set.
+ */                                                                                                                  // | || [O.4] AR_DOC    ||
 #[derive(Debug, Clone)]                                                                                              // | || [O.4] AR_DRV    ||
 struct AlignedParallelRow {                                                                                          // | || [O.4] AR_DEF    ||
+    /**
+     * Global Track 3 verse ordinal (`1..=31115`).
+     */                                                                                                              // | || [O.4] AR_D1     ||
     ordinal: usize,                                                                                                  // | || [O.4] AR_1      ||
+    /**
+     * Canonical book name (`Genesis..Revelation`).
+     */                                                                                                              // | || [O.4] AR_D2     ||
     book: String,                                                                                                    // | || [O.4] AR_2      ||
+    /**
+     * 1-based canonical chapter number.
+     */                                                                                                              // | || [O.4] AR_D3     ||
     chapter: usize,                                                                                                  // | || [O.4] AR_3      ||
+    /**
+     * 1-based canonical verse number.
+     */                                                                                                              // | || [O.4] AR_D4     ||
     verse: usize,                                                                                                    // | || [O.4] AR_4      ||
+    /**
+     * Canonical testament label (`"OT"`, `"NT"`, or `"WEB-VAR"`).
+     */                                                                                                              // | || [O.4] AR_D5     ||
     testament: String,                                                                                               // | || [O.4] AR_5      ||
+    /**
+     * Canonical `Book C:V` reference string.
+     */                                                                                                              // | || [O.4] AR_D6     ||
     reference: String,                                                                                               // | || [O.4] AR_6      ||
+    /**
+     * Normalized ASCII KJV verse text.
+     */                                                                                                              // | || [O.4] AR_D7     ||
     kjv_text: String,                                                                                                // | || [O.4] AR_7      ||
+    /**
+     * Normalized ASCII WEB verse text.
+     */                                                                                                              // | || [O.4] AR_D8     ||
     web_text: String,                                                                                                // | || [O.4] AR_8      ||
 }                                                                                                                    // | || [O.4] AR_END    ||
+/**
+ * Precomputed ALGO-02 ledger projection accelerating combinator and group-affinity filtering.
+ *
+ * # Fields
+ * - `kjv_counts` / `web_counts`: Per-reference claim counts across KJV and WEB columns.
+ * - `kjv_to_webs` / `web_to_kjvs`: Paired witness adjacency sets for duplicate-pair guards.
+ * - `group_books`: Canonical book names already anchoring the requested `group_affinity`.
+ *
+ * # Invariants
+ * - All keys use canonical normalized citation sets matching `store::normalize_citation_set`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Enforces combinator uniqueness.
+ */                                                                                                                  // | || [O.4] CV_DOC    ||
 struct CombinatorLedgerView {                                                                                        // | || [O.4] CV_DEF    ||
+    /**
+     * Number of ledger entries claiming each normalized citation as KJV anchor.
+     */                                                                                                              // | || [O.4] CV_D1     ||
     kjv_counts: BTreeMap<String, usize>,                                                                             // | || [O.4] CV_1      ||
+    /**
+     * Number of ledger entries claiming each normalized citation as WEB link.
+     */                                                                                                              // | || [O.4] CV_D2     ||
     web_counts: BTreeMap<String, usize>,                                                                             // | || [O.4] CV_2      ||
+    /**
+     * Map from KJV anchor citation to all WEB link citations already paired with it.
+     */                                                                                                              // | || [O.4] CV_D3     ||
     kjv_to_webs: BTreeMap<String, BTreeSet<String>>,                                                                 // | || [O.4] CV_3      ||
+    /**
+     * Map from WEB link citation to all KJV anchor citations already paired with it.
+     */                                                                                                              // | || [O.4] CV_D4     ||
     web_to_kjvs: BTreeMap<String, BTreeSet<String>>,                                                                 // | || [O.4] CV_4      ||
+    /**
+     * Canonical book names already anchoring entries within the active `group_affinity`.
+     */                                                                                                              // | || [O.4] CV_D5     ||
     group_books: BTreeSet<String>,                                                                                   // | || [O.4] CV_5      ||
 }                                                                                                                    // | || [O.4] CV_END    ||
 /**
- * Quad-state T4 outcome for `scripture::study` query/grounding evaluation (`+1/0/-1/-2`).
+ * Quad-state T4 outcome for `scripture::study` query and grounding evaluation (`+1/0/-1/-2`).
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(i8)]` 1-byte discriminant matching Track 0 Quad-State T4 rail values (`1, 0, -1, -2`).
+ *
+ * # Variants
+ * - `Proceed = 1`: Query valid and grounded cleanly with active seed/BM25 engine.
+ * - `Await = 0`: `0:SELAH_DEFER` humility boundary or missing Track 3 store holding calmly.
+ * - `Rollback = -1`: Empty query or invalid filter rejected cleanly.
+ * - `Halt = -2`: Study engine self-audit invariant failed closed.
+ *
+ * # Invariants
+ * - Maps monotonically onto Track 0 `Tryte5Trunk` (`246/245/244/243`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `Proceed` outcome.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `Await` (`0:SELAH_DEFER`) outcome.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `Await` (missing store) outcome.
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `Rollback` empty query.
+ * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `Rollback` invalid filter.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Halt` self-audit failure.
  */                                                                                                                  // | || [O.4] DOC_SS    ||
 #[repr(i8)]                                                                                                          // | || [O.4] SS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] SS_DRV    ||
 pub enum StudyStatus {                                                                                               // | || [O.4] SS_DEF    ||
-    /** Query valid and grounded cleanly with active seed/BM25 engine (`+1:PROCEED`). */                             // | || [O.4] SS_D1     ||
+    /**
+     * Query valid and grounded cleanly with active seed/BM25 engine (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] SS_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** `0:SELAH_DEFER` or missing store holding calmly (`I-SEAL-0605`/`W-SEAL-0603`). */                            // | || [O.4] SS_D2     ||
+    /**
+     * `0:SELAH_DEFER` or missing store holding calmly (`I-SEAL-0605` / `W-SEAL-0603`).
+     */                                                                                                              // | || [O.4] SS_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Empty query or invalid filter rejected safely (`E-SEAL-0601`/`0602`). */                                     // | || [O.4] SS_D3     ||
+    /**
+     * Empty query or invalid filter rejected safely (`E-SEAL-0601` / `E-SEAL-0602`).
+     */                                                                                                              // | || [O.4] SS_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Study engine self-audit invariant failed closed (`E-SEAL-0604 | NULL:HALT`). */                              // | || [O.4] SS_D4     ||
+    /**
+     * Study engine self-audit invariant failed closed (`E-SEAL-0604 | NULL:HALT`).
+     */                                                                                                              // | || [O.4] SS_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] SS_END    ||
 /**
  * Fixed 20-byte `#[repr(C)]` zero-padding Word-First Study Engine Flight Card POD.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]` exact 20 bytes (`align = 4`, `0` implicit padding bytes), verified in Block 4.
+ *
+ * # Fields
+ * - `hit_count` / `seed_clusters` / `distinct_books`: Study telemetry counters.
+ * - `macro_cpi` / `micro_si` / `t4_verdict` / `tryte5_code`: Dual-rail verdict & Tryte5 byte.
+ * - `baton_bit`: Earned Rung-5G baton bit (`0x40` on pass, `0` when blocked).
+ *
+ * # Invariants
+ * - `baton_bit == STUDY_BATON_BIT` only when `t4_verdict >= 0` and self-audit cleared.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Clean study flight card.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` flight card.
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Rejected query flight card.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Halted study flight card.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct StudyFlightCard {                                                                                         // | || [O.4] FC_DEF    ||
-    /** Number of matched terms or hits surfaced by the study probe. */                                              // | || [O.4] FC_F1     ||
+    /**
+     * Number of matched terms or hits surfaced by the study probe.
+     */                                                                                                              // | || [O.4] FC_F1     ||
     pub hit_count: u32,                                                                                              // | || [POD] HITS      ||
-    /** Count of ontological seed clusters active (`15`). */                                                         // | || [O.4] FC_F2     ||
+    /**
+     * Count of ontological seed clusters active (`15`).
+     */                                                                                                              // | || [O.4] FC_F2     ||
     pub seed_clusters: u32,                                                                                          // | || [POD] SEEDS     ||
-    /** Count of distinct canonical books or bridged concepts observed. */                                           // | || [O.4] FC_F3     ||
+    /**
+     * Count of distinct canonical books or bridged concepts observed.
+     */                                                                                                              // | || [O.4] FC_F3     ||
     pub distinct_books: u32,                                                                                         // | || [POD] BOOKS     ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure). */                             // | || [O.4] FC_F4     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip on self-audit failure).
+     */                                                                                                              // | || [O.4] FC_F4     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2` matching [`StudyStatus`]). */                                           // | || [O.4] FC_F5     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2` matching `StudyStatus`).
+     */                                                                                                              // | || [O.4] FC_F5     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** Combined Quad-State T4 verdict (`+1/0/-1/-2`). */                                                            // | || [O.4] FC_F6     ||
+    /**
+     * Combined Quad-State T4 verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_F6     ||
     pub t4_verdict: i8,                                                                                              // | || [POD] T4        ||
-    /** Mapped Track 0 Tryte5 sentinel byte (`243..=255`). */                                                        // | || [O.4] FC_F7     ||
+    /**
+     * Mapped Track 0 Tryte5 sentinel byte (`243..=255`).
+     */                                                                                                              // | || [O.4] FC_F7     ||
     pub tryte5_code: u8,                                                                                             // | || [POD] TRYTE5    ||
-    /** Earned Rung-5G baton bit (`0x40` on valid pass, `0` when blocked). */                                        // | || [O.4] FC_F8     ||
+    /**
+     * Earned Rung-5G baton bit (`0x40` on valid pass, `0` when blocked).
+     */                                                                                                              // | || [O.4] FC_F8     ||
     pub baton_bit: u32,                                                                                              // | || [POD] BATON     ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
- * Fixed 16-byte `#[repr(C)]` zero-padding Study Proof Sheet POD synthesized in Block 4 `A.5`.
+ * Fixed 16-byte `#[repr(C)]` zero-padding Study Proof Sheet POD synthesized in Block 4.
+ *
+ * # ABI & Memory Layout
+ * - `#[repr(C)]` exact 16 bytes (`align = 4`, `0` implicit padding bytes), verified in Block 4.
+ *
+ * # Fields
+ * - `earned_baton` / `criteria_mask` / `escalation_code`: Baton relay, 4-bit mask & subcode.
+ * - `sec1_verify..sec4_emerge`: Four-section audit verdicts across static, runtime & emergent.
+ * - `validity` / `soundness` / `t4_verdict` / `reserved`: Formal meet and zero alignment tail.
+ *
+ * # Invariants
+ * - `earned_baton == 0` whenever `validity <= 0` or `t4_verdict < 0`.
+ * - `reserved` is always `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `0x000F` mask clears Rung-5G baton.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` awaits cleanly.
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty query escalates `601`.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Invariant breach escalates `604`.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct StudyProofSheet {                                                                                         // | || [O.4] PS_DEF    ||
-    /** Earned Rung-5G baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`). */                             // | || [O.4] PS_F1     ||
+    /**
+     * Earned Rung-5G baton word (`0` whenever `validity <= 0` or `t4_verdict < 0`).
+     */                                                                                                              // | || [O.4] PS_F1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_F2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_F2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** Zero when clean, else DAR subcode (`601..=606`). */                                                          // | || [O.4] PS_F3     ||
+    /**
+     * Zero when clean, else DAR subcode (`601..=606`).
+     */                                                                                                              // | || [O.4] PS_F3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_F4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit & BM25 integer math verdict (`+1` or `-2`). */                                          // | || [O.4] PS_F5     ||
+    /**
+     * Section 2 self-audit and BM25 integer math verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_F5     ||
     pub sec2_validate: i8,                                                                                           // | || [O.4] PS_S2     ||
-    /** Section 3 query/SELAH evaluation verdict (`+1/0/-1/-2`). */                                                  // | || [O.4] PS_F6     ||
+    /**
+     * Section 3 query and SELAH evaluation verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergent Word-First invariant verdict (`+1/0/-1/-2`). */                                           // | || [O.4] PS_F7     ||
+    /**
+     * Section 4 emergent Word-First invariant verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_F7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_F8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_F8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_F9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_F9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_F10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_F10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_F11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_F11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -515,6 +1011,19 @@ pub struct StudyProofSheet {                                                    
 impl EpistemicPosture {                                                                                              // | || [B.1] IMP_EP    ||
     /**
      * Returns canonical CPI-SI token label emitted in CLI and telemetry surfaces.
+     *
+     * # Arguments
+     * - `self`: `EpistemicPosture` variant to format.
+     *
+     * # Returns
+     * - `"+1:GROUNDED_COUNSEL"`, `"0:STUDY_DEEPER"`, or `"0:SELAH_DEFER"`.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure zero-heap `const fn`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` token.
+     * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `+1:GROUNDED_COUNSEL` token.
      */                                                                                                              // | || [B.1] DOC_TOK   ||
     #[must_use]                                                                                                      // | || [B.1] MU_TOK    ||
     pub const fn as_token(self) -> &'static str {                                                                    // | || [B.1] FN_TOK    ||
@@ -527,11 +1036,38 @@ impl EpistemicPosture {                                                         
 }                                                                                                                    // | || [B.1] IMP_EPE   ||
 /**
  * Normalizes a `--study` query string by trimming outer ASCII whitespace cleanly.
+ *
+ * # Arguments
+ * - `raw`: Raw operator or CLI query string slice.
+ *
+ * # Returns
+ * - Trimmed `&str` borrowing `raw` with zero allocation.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero heap allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty result triggers rollback.
  */                                                                                                                  // | || [B.1] DOC_NSQ   ||
 #[must_use]                                                                                                          // | || [B.1] MU_NSQ    ||
 pub fn normalize_study_query(raw: &str) -> &str {                                                                    // | || [B.1] FN_NSQ    ||
     raw.trim()                                                                                                     // ==| || [B.1] NSQ_RET   ||
 }                                                                                                                    // | || [B.1] FN_NSQE   ||
+/**
+ * Returns `true` when lowercase ASCII word `w` is an English or KJV/WEB high-frequency stopword.
+ *
+ * # Arguments
+ * - `w`: Lowercase ASCII token slice.
+ *
+ * # Returns
+ * - `true` for high-frequency function words filtered out during study tokenization.
+ *
+ * # Panics & Invariants
+ * - Never panics; static `matches!` table with zero allocation.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Stopword-only queries fail empty.
+ */                                                                                                                  // | || [B.1] DOC_STP   ||
 fn is_stopword(w: &str) -> bool {                                                                                    // | || [B.1] FN_STP    ||
     matches!(                                                                                                        // | || [B.1] STP_0     ||
         w,                                                                                                           // | || [B.1] STP_1     ||
@@ -544,6 +1080,21 @@ fn is_stopword(w: &str) -> bool {                                               
             | "also" | "upon" | "out" | "said" | "say" | "come" | "came" | "one"                                     // | || [B.1] STP_8     ||
     )                                                                                                                // | || [B.1] STP_E     ||
 }                                                                                                                    // | || [B.1] FN_STPE   ||
+/**
+ * Applies deterministic minimal English suffix stripping (`-ing`, `-ed`, `-es`, `-s`) to `w`.
+ *
+ * # Arguments
+ * - `w`: Lowercase ASCII word token.
+ *
+ * # Returns
+ * - Owned stem `String` preserving short roots and double-`s` words (`witness`, `righteousness`).
+ *
+ * # Panics & Invariants
+ * - Never panics; byte-length guards strictly ensure valid ASCII slice boundaries.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Broadens lexical witness recall.
+ */                                                                                                                  // | || [B.1] DOC_STM   ||
 fn stem_word(w: &str) -> String {                                                                                    // | || [B.1] FN_STM    ||
     if w.len() >= 6 && w.ends_with("ing") { w[..w.len() - 3].to_string() }                                           // | || [B.1] STM_1     ||
     else if w.len() >= 5 && (w.ends_with("ed") || w.ends_with("es")) {                                               // | || [B.1] STM_2     ||
@@ -552,6 +1103,21 @@ fn stem_word(w: &str) -> String {                                               
     else if w.len() >= 4 && w.ends_with('s') && !w.ends_with("ss") { w[..w.len() - 1].to_string() }                  // | || [B.1] STM_3     ||
     else { w.to_string() }                                                                                           // | || [B.1] STM_4     ||
 }                                                                                                                    // | || [B.1] FN_STME   ||
+/**
+ * Computes fixed-point base-2 log `floor(log2(x) * 1000)` using piecewise linear integer math.
+ *
+ * # Arguments
+ * - `x`: Unsigned 64-bit input (`x <= 1` returns `0`).
+ *
+ * # Returns
+ * - Deterministic milli-bit approximation (`ilog2_milli(2) == 1000`, `ilog2_milli(8) == 3000`).
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly integer-only (`u64`/`u128`) with zero floating-point operations.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Monotonicity proved in Block 4.
+ */                                                                                                                  // | || [B.1] DOC_LOG   ||
 fn ilog2_milli(x: u64) -> u64 {                                                                                      // | || [B.1] FN_LOG    ||
     if x <= 1 { return 0; }                                                                                          // | || [B.1] LOG_1     ||
     let bit = u64::from(63 - x.leading_zeros());                                                                     // | || [B.1] LOG_2     ||
@@ -560,6 +1126,23 @@ fn ilog2_milli(x: u64) -> u64 {                                                 
     let frac = ((u128::from(rem) * 1000u128) >> bit) as u64;                                                         // | || [B.1] LOG_5     ||
     bit * 1000 + frac                                                                                                // | || [B.1] LOG_6     ||
 }                                                                                                                    // | || [B.1] FN_LOGE   ||
+/**
+ * Computes deterministic integer-only Okapi BM25 term score (`k1 = 1.5`, `b = 0.75`) for one term.
+ *
+ * # Arguments
+ * - `tf`: Term frequency within the candidate verse pair (`0` returns `0`).
+ * - `doc_len` / `avg_dl`: Candidate verse token length and corpus mean token length.
+ * - `df` / `total_docs`: Term document frequency and total aligned corpus verse count.
+ *
+ * # Returns
+ * - Positive `u32` integer BM25 weight (`>= 1` when `tf > 0`, `0` when `tf == 0`).
+ *
+ * # Panics & Invariants
+ * - Never panics; uses saturating integer arithmetic and `.max(1)` denominators (zero floats).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rare-term monotonicity proved in B4.
+ */                                                                                                                  // | || [B.1] DOC_BM25  ||
 fn bm25_term_score(tf: u64, doc_len: u64, avg_dl: u64, df: u64, total_docs: u64) -> u32 {                            // | || [B.1] FN_BM25   ||
     if tf == 0 { return 0; }                                                                                         // | || [B.1] BM_0      ||
     let a = avg_dl.max(1);                                                                                           // | || [B.1] BM_A      ||
@@ -580,6 +1163,21 @@ fn bm25_term_score(tf: u64, doc_len: u64, avg_dl: u64, df: u64, total_docs: u64)
     let tf_norm_milli = num / den;                                                                                   // | || [B.1] BM_TFN    ||
     ((idf_milli.saturating_mul(tf_norm_milli)) / 200_000).max(1) as u32                                              // | || [B.1] BM_RET    ||
 }                                                                                                                    // | || [B.1] FN_BM25E  ||
+/**
+ * Splits a raw query into up to 16 deduplicated non-stopword `StudyTerm` tokens.
+ *
+ * # Arguments
+ * - `query`: Raw ASCII concept or keyword query string.
+ *
+ * # Returns
+ * - `Vec<StudyTerm>` with unique stems (`len <= 16`) and `is_bridge == false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; ignores single-character tokens and stopwords deterministically.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty result signals invalid query.
+ */                                                                                                                  // | || [B.1] DOC_TOKQ  ||
 fn tokenize_study_terms(query: &str) -> Vec<StudyTerm> {                                                             // | || [B.1] FN_TOKQ   ||
     let mut terms: Vec<StudyTerm> = Vec::new();                                                                      // | || [B.1] TQ_OUT    ||
     let mut seen = BTreeSet::new();                                                                                  // | || [B.1] TQ_SEEN   ||
@@ -594,6 +1192,21 @@ fn tokenize_study_terms(query: &str) -> Vec<StudyTerm> {                        
     }                                                                                                                // | || [B.1] TQ_LPE    ||
     terms                                                                                                            // | || [B.1] TQ_RET    ||
 }                                                                                                                    // | || [B.1] FN_TOKQE  ||
+/**
+ * Expands direct systems query terms through the 15 curated `SYSTEMS_TO_SCRIPTURE_SEED` clusters.
+ *
+ * # Arguments
+ * - `direct`: Tokenized direct query terms produced by `tokenize_study_terms`.
+ *
+ * # Returns
+ * - Up to 8 unique Biblical bridge terms not already present in `direct`.
+ *
+ * # Panics & Invariants
+ * - Never panics; deterministic iteration over static `SYSTEMS_TO_SCRIPTURE_SEED` order.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Enriches concept-to-Scripture recall.
+ */                                                                                                                  // | || [B.1] DOC_ESD   ||
 fn expand_seed_bridge_terms(direct: &[StudyTerm]) -> Vec<String> {                                                   // | || [B.1] FN_ESD    ||
     let mut out = Vec::new();                                                                                        // | || [B.1] ESD_OUT   ||
     let mut seen = BTreeSet::new();                                                                                  // | || [B.1] ESD_SN    ||
@@ -613,6 +1226,22 @@ fn expand_seed_bridge_terms(direct: &[StudyTerm]) -> Vec<String> {              
     }                                                                                                                // | || [B.1] ESD_LPE   ||
     out                                                                                                              // | || [B.1] ESD_RET   ||
 }                                                                                                                    // | || [B.1] FN_ESDE   ||
+/**
+ * Mines existing `scripture_hash_ledger.toml` `@principle` lines for matching learned witnesses.
+ *
+ * # Arguments
+ * - `direct`: Tokenized direct query terms.
+ * - `ledger`: Optional active `ScriptureLedger` whose entries supply prior principle bridges.
+ *
+ * # Returns
+ * - `(learned_refs, learned_books, learned_tags)` sets and up to 6 expanded principle keywords.
+ *
+ * # Panics & Invariants
+ * - Never panics; returns empty collections immediately when `ledger` is `None` or `direct` empty.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Feeds learned resonance bonuses.
+ */                                                                                                                  // | || [B.1] DOC_MLC   ||
 fn mine_learned_ledger_concepts(                                                                                     // | || [B.1] FN_MLC    ||
     direct: &[StudyTerm],                                                                                            // | || [B.1] MLC_A1    ||
     ledger: Option<&ScriptureLedger>,                                                                                // | || [B.1] MLC_A2    ||
@@ -654,6 +1283,22 @@ fn mine_learned_ledger_concepts(                                                
     }                                                                                                                // | || [B.1] MLC_LPE   ||
     (learned_refs, learned_books, learned_tags)                                                                      // | || [B.1] MLC_OUT   ||
 }                                                                                                                    // | || [B.1] FN_MLCE   ||
+/**
+ * Scans `hay` for `needle` returning `(match_tier, occurrence_count)` with word-boundary precision.
+ *
+ * # Arguments
+ * - `hay`: Lowercase ASCII haystack string (verse text or reference).
+ * - `needle`: Lowercase ASCII query token or stem.
+ *
+ * # Returns
+ * - `(tier, count)` where `tier == 2` on whole-word match, `1` on substring match, `0` on miss.
+ *
+ * # Panics & Invariants
+ * - Never panics; advances monotonically past each match and saturates `count` at `u8::MAX`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Supplies BM25 term frequencies.
+ */                                                                                                                  // | || [B.1] DOC_CTO   ||
 fn count_term_occurrences(hay: &str, needle: &str) -> (u8, u8) {                                                     // | || [B.1] FN_CTO    ||
     if needle.is_empty() { return (0, 0); }                                                                          // | || [B.1] CTO_0     ||
     let hb = hay.as_bytes();                                                                                         // | || [B.1] CTO_HB    ||
@@ -677,11 +1322,59 @@ fn count_term_occurrences(hay: &str, needle: &str) -> (u8, u8) {                
     }                                                                                                                // | || [B.1] CTO_LPE   ||
     (tier, count)                                                                                                    // | || [B.1] CTO_RET   ||
 }                                                                                                                    // | || [B.1] FN_CTOE   ||
+/**
+ * Convenience wrapper returning only the boundary match tier (`0`, `1`, or `2`) for `needle`.
+ *
+ * # Arguments
+ * - `hay`: Lowercase ASCII haystack string.
+ * - `needle`: Lowercase ASCII token to locate.
+ *
+ * # Returns
+ * - `2` for whole-word boundary match, `1` for substring match, or `0` for no match.
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates directly to `count_term_occurrences`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Used to detect `SELAH_DEFER_MARKERS`.
+ */                                                                                                                  // | || [B.1] DOC_MTT   ||
 fn match_term_tier(hay: &str, needle: &str) -> u8 { count_term_occurrences(hay, needle).0 }                          // | || [B.1] FN_MTT    ||
+/**
+ * Maps a linear sub-cube position (`0..=26`) to balanced 3D coords `(x, y, z)` in `{-1,0,+1}^3`.
+ *
+ * # Arguments
+ * - `pos`: Linear sub-cube slot index (clamped defensively to `<= 26`).
+ *
+ * # Returns
+ * - `(x, y, z)` signed 3D lattice coordinates for Chebyshev proximity calculation.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure arithmetic over `pos.min(26)`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Feeds spatial cube resonance.
+ */                                                                                                                  // | || [B.1] DOC_XYZ   ||
 fn pos_to_xyz(pos: usize) -> (i8, i8, i8) {                                                                          // | || [B.1] FN_XYZ    ||
     let p = pos.min(26);                                                                                             // | || [B.1] XYZ_P     ||
     (((p / 9) as i8) - 1, (((p / 3) % 3) as i8) - 1, ((p % 3) as i8) - 1)                                            // | || [B.1] XYZ_RET   ||
 }                                                                                                                    // | || [B.1] FN_XYZE   ||
+/**
+ * Awards spatial proximity resonance points (`20`, `8`, `4`, `0`) relative to `target` cell.
+ *
+ * # Arguments
+ * - `anchor`: Candidate verse macro anchor (`0..=8`).
+ * - `cube_pos`: Candidate verse sub-cube position (`0..=26`).
+ * - `target`: Optional target `(anchor, cube_pos)` derived from `--cube` or `--for-content`.
+ *
+ * # Returns
+ * - `20` on exact cell hit, `8` on 3D Chebyshev neighbor (`dist <= 1`), `4` same anchor, else `0`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly integer arithmetic with zero floats.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Adds deterministic spatial bonus.
+ */                                                                                                                  // | || [B.1] DOC_CCR   ||
 fn compute_cube_resonance(anchor: usize, cube_pos: usize, target: Option<(usize, usize)>) -> u32 {                   // | || [B.1] FN_CCR    ||
     let Some((ta, tp)) = target else { return 0; };                                                                  // | || [B.1] CCR_0     ||
     if anchor == ta && cube_pos == tp { return 20; }                                                                 // | || [B.1] CCR_EX    ||
@@ -700,6 +1393,24 @@ fn compute_cube_resonance(anchor: usize, cube_pos: usize, target: Option<(usize,
 // || | DOC: HOW  - Streams `parallel-ordinal-index.csv` + native WEB alignments + 13 barred variants offline.          | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: Corpus Alignment, PMI, `study_scripture*` & `ground_concept_in_scripture` ([MIN/REQ]) ]-----------  | || [B.2.1] SEARCH  ||
 // || | - - [ Group B.2.1.a: Parallel Corpus, PMI, Combinator Filters & Grounding Counsel ] - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Loads the aligned KJV + WEB parallel corpus from Track 3 CSV indexes and native WEB alignments.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of offline Track 3 Scripture on disk.
+ *
+ * # Returns
+ * - `Ok(Vec<AlignedParallelRow>)` containing all aligned KJV/WEB verse pairs, or `Err(String)`.
+ *
+ * # Errors
+ * - Missing or unreadable `parallel-ordinal-index.csv` (`[W-SEAL-0603 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; realigns WEB text by canonical `(book, chapter, verse)` against native WEB index.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Unreadable Track 3 CSV index.
+ */                                                                                                                  // | || [B.2] DOC_CRP   ||
 fn load_true_aligned_parallel_corpus(                                                                                // | || [B.2] FN_CRP    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_CRPA   ||
 ) -> Result<Vec<AlignedParallelRow>, String> {                                                                       // | || [B.2] FN_CRPR   ||
@@ -748,6 +1459,22 @@ fn load_true_aligned_parallel_corpus(                                           
     }                                                                                                                // | || [B.2] CRP_ALPE  ||
     Ok(aligned)                                                                                                      // | || [B.2] CRP_OK    ||
 }                                                                                                                    // | || [B.2] FN_CRPE   ||
+/**
+ * Computes biregister `KJV <-> WEB` integer Pointwise Mutual Information (`PMI`) expansion terms.
+ *
+ * # Arguments
+ * - `corpus`: Loaded aligned KJV/WEB parallel corpus slice.
+ * - `direct`: Tokenized direct query terms driving cross-translation co-occurrence counts.
+ *
+ * # Returns
+ * - Up to 6 top-ranked expansion terms bridging archaic KJV and modern WEB vocabulary.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly integer `ilog2_milli` weighting with deterministic tie-breaking.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Bridges KJV and WEB lexicons.
+ */                                                                                                                  // | || [B.2] DOC_PMI   ||
 fn compute_parallel_pmi_expansions(                                                                                  // | || [B.2] FN_PMI    ||
     corpus: &[AlignedParallelRow],                                                                                   // | || [B.2] FN_PMIA   ||
     direct: &[StudyTerm],                                                                                            // | || [B.2] FN_PMIB   ||
@@ -821,6 +1548,22 @@ fn compute_parallel_pmi_expansions(                                             
     ranked.into_iter().take(6).map(|(_, tok)| tok).collect()                                                         // | || [B.2] PMI_RET   ||
 }                                                                                                                    // | || [B.2] FN_PMIE   ||
 impl CombinatorLedgerView {                                                                                          // | || [B.2] IMP_CLV   ||
+    /**
+     * Projects an optional `ScriptureLedger` into fast O(log N) combinator maps and group books.
+     *
+     * # Arguments
+     * - `ledger`: Optional active `ScriptureLedger` to index.
+     * - `group_affinity`: Optional target ledger group tag whose books receive resonance points.
+     *
+     * # Returns
+     * - Populated `CombinatorLedgerView` (empty maps when `ledger` is `None`).
+     *
+     * # Panics & Invariants
+     * - Never panics; normalizes every citation chord via `store::normalize_citation_set`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Accelerates study role filtering.
+     */                                                                                                              // | || [B.2] DOC_FL    ||
     fn from_ledger(ledger: Option<&ScriptureLedger>, group_affinity: Option<&str>) -> Self {                         // | || [B.2] CLV_FL    ||
         let mut view = Self {                                                                                        // | || [B.2] CLV_0     ||
             kjv_counts: BTreeMap::new(), web_counts: BTreeMap::new(),                                                // | || [B.2] CLV_1     ||
@@ -850,6 +1593,22 @@ impl CombinatorLedgerView {                                                     
         }                                                                                                            // | || [B.2] CLV_GAE   ||
         view                                                                                                         // | || [B.2] CLV_RET   ||
     }                                                                                                                // | || [B.2] CLV_FLE   ||
+    /**
+     * Classifies `reference` into its ALGO-02 `VerseCombinatorRole` using the indexed view.
+     *
+     * # Arguments
+     * - `self`: Indexed `CombinatorLedgerView`.
+     * - `reference`: Canonical Scripture citation string (`"Book C:V"`).
+     *
+     * # Returns
+     * - Exact `VerseCombinatorRole` matching `ScriptureLedger::classify_verse_role`.
+     *
+     * # Panics & Invariants
+     * - Never panics; checks barred 243..=255 sentinels before reading claim counts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Guards combinator eligibility.
+     */                                                                                                              // | || [B.2] DOC_RF    ||
     fn role_for(&self, reference: &str) -> VerseCombinatorRole {                                                     // | || [B.2] CLV_RF    ||
         if let Some(sig) = barred_variant_signal_for_ref(reference) {                                                // | || [B.2] RF_BAR    ||
             return VerseCombinatorRole::BarredCrossLockSentinel {                                                    // | || [B.2] RF_B0     ||
@@ -875,12 +1634,47 @@ impl CombinatorLedgerView {                                                     
             (k, w) => VerseCombinatorRole::LegacyDualRole { kjv_uses: k, web_uses: w },                              // | || [B.2] RF_LD     ||
         }                                                                                                            // | || [B.2] RF_MTE    ||
     }                                                                                                                // | || [B.2] CLV_RFE   ||
+    /**
+     * Checks whether `(kjv_ref, web_ref)` has already been paired in any existing ledger entry.
+     *
+     * # Arguments
+     * - `self`: Indexed `CombinatorLedgerView`.
+     * - `kjv_ref`: Candidate KJV Anchor citation string.
+     * - `web_ref`: Candidate WEB Light citation string.
+     *
+     * # Returns
+     * - `true` iff normalized `web_ref` already appears under `kjv_ref` in `kjv_to_webs`.
+     *
+     * # Panics & Invariants
+     * - Never panics; returns `false` cleanly if either citation normalizes empty.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Prevents duplicate pair picks.
+     */                                                                                                              // | || [B.2] DOC_PL    ||
     fn pair_already_linked(&self, kjv_ref: &str, web_ref: &str) -> bool {                                            // | || [B.2] CLV_PL    ||
         let Some(k) = normalize_citation_set(kjv_ref).into_iter().next() else { return false; };                     // | || [B.2] PL_K      ||
         let Some(w) = normalize_citation_set(web_ref).into_iter().next() else { return false; };                     // | || [B.2] PL_W      ||
         self.kjv_to_webs.get(&k).is_some_and(|set| set.contains(&w))                                                 // | || [B.2] PL_RET    ||
     }                                                                                                                // | || [B.2] CLV_PLE   ||
 }                                                                                                                    // | || [B.2] IMP_CLVE  ||
+/**
+ * Evaluates whether a verse's ALGO-02 `role` satisfies `unclaimed_only`, `for_kjv`, and `for_web`.
+ *
+ * # Arguments
+ * - `role`: Classified `VerseCombinatorRole` for the candidate verse.
+ * - `reference`: Candidate verse citation string.
+ * - `opts`: Caller `StudyOptions` carrying role and `with_kjv` constraints.
+ * - `view`: Precomputed `CombinatorLedgerView` for duplicate-link exclusion.
+ *
+ * # Returns
+ * - `true` iff the candidate passes every active role filter in `opts`.
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly read-only boolean predicate.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Enforces role filter contracts.
+ */                                                                                                                  // | || [B.2] DOC_RPS   ||
 fn role_passes_study_filters(                                                                                        // | || [B.2] FN_RPS    ||
     role: &VerseCombinatorRole,                                                                                      // | || [B.2] RPS_A1    ||
     reference: &str,                                                                                                 // | || [B.2] RPS_A2    ||
@@ -912,10 +1706,27 @@ fn role_passes_study_filters(                                                   
     true                                                                                                             // | || [B.2] RPS_OK    ||
 }                                                                                                                    // | || [B.2] FN_RPSE   ||
 /**
- * Searches offline Track 3 Scripture using default [`StudyOptions`] and caller `limit`.
+ * Searches offline Track 3 Scripture using default `StudyOptions` and caller `limit`.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of offline Track 3 Scripture on disk.
+ * - `query`: Keyword or concept query string.
+ * - `limit`: Maximum hits to return (`0` defaults to `DEFAULT_STUDY_LIMIT = 12`).
+ * - `ledger`: Optional active `ScriptureLedger` for combinator tagging and learned boosts.
+ *
+ * # Returns
+ * - `Ok(Vec<StudyHit>)` ranked by deterministic integer Okapi BM25 + resonance.
  *
  * # Errors
- * Returns an error on empty query (`E-SEAL-0601`) or unreadable Track 3 store (`W-SEAL-0603`).
+ * - Empty query (`[E-SEAL-0601 | Tryte5 244/0xF4 Rollback]`).
+ * - Unreadable Track 3 store (`[W-SEAL-0603 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; delegates directly to `study_scripture_with_options`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty query rejected.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Missing Track 3 store on disk.
  */                                                                                                                  // | || [B.2] DOC_SS    ||
 pub fn study_scripture(                                                                                              // | || [B.2] FN_SS     ||
     scripture_root: &Path,                                                                                           // | || [B.2] SS_A1     ||
@@ -929,6 +1740,29 @@ pub fn study_scripture(                                                         
     };                                                                                                               // | || [B.2] SS_OPTE   ||
     study_scripture_with_options(scripture_root, query, &opts, ledger)                                               // | || [B.2] SS_CALL   ||
 }                                                                                                                    // | || [B.2] FN_SSE    ||
+/**
+ * Core two-pass integer Okapi BM25 ranking engine over the aligned KJV/WEB corpus and variants.
+ *
+ * # Arguments
+ * - `scripture_root`: Root directory of offline Track 3 Scripture on disk.
+ * - `corpus`: Preloaded aligned KJV + WEB verse slice.
+ * - `query` / `opts` / `ledger`: Caller query string, filter options, and optional ledger.
+ * - `extra_bridge_terms`: Seed, PMI, and learned expansion terms capped at 32 total terms.
+ * - `learned_refs` / `learned_books`: Ledger-mined citations and books receiving boost points.
+ *
+ * # Returns
+ * - `Ok(Vec<StudyHit>)` clamped to `1..=STUDY_MAX_LIMIT` (`50`) with raw `.txt` text refreshed.
+ *
+ * # Errors
+ * - Empty query without `--cube` or `--for-content` (`[E-SEAL-0601 | Tryte5 244/0xF4 Rollback]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; zero floats and deterministic `(score, claimed, ordinal)` result ordering.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty non-spatial query.
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Deterministic ranked study hits.
+ */                                                                                                                  // | || [B.2] DOC_CORE  ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] CORE_ALW  ||
 fn run_bm25_study_core(                                                                                              // | || [B.2] FN_CORE   ||
     scripture_root: &Path,                                                                                           // | || [B.2] CR_A1     ||
@@ -1177,8 +2011,26 @@ fn run_bm25_study_core(                                                         
 /**
  * Searches offline Track 3 indexes with integer Okapi BM25, 15 seed clusters & role filters.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of offline Track 3 Scripture on disk.
+ * - `query`: Keyword, phrase, or systems concept query string.
+ * - `opts`: Structured `StudyOptions` specifying limits, canon scopes, role filters & seeds.
+ * - `ledger`: Optional active `ScriptureLedger` for role classification and learned principles.
+ *
+ * # Returns
+ * - `Ok(Vec<StudyHit>)` ranked deterministically with zero floats.
+ *
  * # Errors
- * Returns an error on empty query (`E-SEAL-0601`) or missing Track 3 CSV index (`W-SEAL-0603`).
+ * - Empty query without spatial filter (`[E-SEAL-0601 | Tryte5 244/0xF4 Rollback]`).
+ * - Missing Track 3 CSV store (`[W-SEAL-0603 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; expands direct tokens through `SYSTEMS_TO_SCRIPTURE_SEED` and ledger principles.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty query rejected.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Missing Track 3 CSV index.
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Ranked study results returned.
  */                                                                                                                  // | || [B.2] DOC_SSO   ||
 pub fn study_scripture_with_options(                                                                                 // | || [B.2] FN_SSO    ||
     scripture_root: &Path,                                                                                           // | || [B.2] SSO_A1    ||
@@ -1197,8 +2049,27 @@ pub fn study_scripture_with_options(                                            
 /**
  * Runs the 4-stage CPI-SI Concept-to-Scripture Epistemic Grounding Pipeline (`--ground`).
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of offline Track 3 Scripture on disk.
+ * - `concept_query`: Unfamiliar concept, architectural question, or topic to ground.
+ * - `opts`: Structured `StudyOptions` constraining limits, scope, and combinator roles.
+ * - `ledger`: Optional active `ScriptureLedger` for learned principle mining and pairing.
+ *
+ * # Returns
+ * - `Ok(ScriptureGroundingCounsel)` with posture, expansion terms, witnesses, and plain guidance.
+ *
  * # Errors
- * Returns an error on empty query (`E-SEAL-0601`) or unreadable Track 3 store (`W-SEAL-0603`).
+ * - Empty query (`[E-SEAL-0601 | Tryte5 244/0xF4 Rollback]`).
+ * - Missing Track 3 CSV index (`[W-SEAL-0603 | Tryte5 245/0xF5 Await]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; enforces `0:SELAH_DEFER` whenever `SELAH_DEFER_MARKERS` or zero hits occur.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty query rejected.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Missing Track 3 store.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Created-Order `0:SELAH_DEFER` pause.
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Multi-witness grounded counsel.
  */                                                                                                                  // | || [B.2] DOC_GRD   ||
 pub fn ground_concept_in_scripture(                                                                                  // | || [B.2] FN_GRD    ||
     scripture_root: &Path,                                                                                           // | || [B.2] GRD_A1    ||
@@ -1309,9 +2180,24 @@ pub fn ground_concept_in_scripture(                                             
 /**
  * Loads side-by-side KJV & WEB surrounding chapter windows for any study citation.
  *
+ * # Arguments
+ * - `scripture_root`: Root directory of offline Track 3 Scripture on disk.
+ * - `reference`: Single canonical Scripture citation (`"Book C:V"`).
+ * - `radius`: Symmetric verse radius around the focal verse (clamped in `store` to `<= 25`).
+ *
+ * # Returns
+ * - `Ok(ParallelPassageCard)` carrying canonical taxonomy plus paired KJV & WEB windows.
+ *
  * # Errors
- * - `[E-SEAL-0602 | DIAG_SEAL_STUDY_BAD_FILTER]`: Citation fails `canon` or `Book C:V` syntax.
- * - `[W-SEAL-0603 | DIAG_SEAL_STUDY_MISSING_STORE]`: Track 3 KJV or WEB verse store unreadable.
+ * - `DIAG_SEAL_STUDY_BAD_FILTER` (`[E-SEAL-0602 | Tryte5 244/0xF4 Rollback]`): bad citation.
+ * - `DIAG_SEAL_STUDY_MISSING_STORE` (`[W-SEAL-0603 | Tryte5 245/0xF5 Await]`): missing store.
+ *
+ * # Panics & Invariants
+ * - Never panics; validates citation against the 66-book canon before opening disk files.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid or out-of-canon ref.
+ * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Missing Track 3 KJV or WEB files.
  */                                                                                                                  // | || [B.3] DOC_CTX   ||
 pub fn load_study_hit_context(                                                                                       // | || [B.3] FN_CTX    ||
     scripture_root: &Path,                                                                                           // | || [B.3] CTX_A1    ||
@@ -1340,6 +2226,18 @@ pub fn load_study_hit_context(                                                  
 }                                                                                                                    // | || [B.3] FN_CTXE   ||
 /**
  * Returns `true` when `hits` witness across BOTH Old Testament (`"OT"`) and New Testament (`"NT"`).
+ *
+ * # Arguments
+ * - `hits`: Slice of `StudyHit` results returned by a study or grounding query.
+ *
+ * # Returns
+ * - `true` iff at least one hit has `testament == "OT"` and at least one has `testament == "NT"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; pure zero-allocation slice scan.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Confirms OT+NT witness harmony.
  */                                                                                                                  // | || [B.3] DOC_XTW   ||
 #[must_use]                                                                                                          // | || [B.3] MU_XTW    ||
 pub fn has_cross_testament_witness(hits: &[StudyHit]) -> bool {                                                      // | || [B.3] FN_XTW    ||
@@ -1348,13 +2246,21 @@ pub fn has_cross_testament_witness(hits: &[StudyHit]) -> bool {                 
     has_ot && has_nt                                                                                               // ==| || [B.3] XTW_RET   ||
 }                                                                                                                    // | || [B.3] FN_XTWE   ||
 /**
- * Evaluates an optional study query string into [`StudyStatus`] without requiring disk I/O.
+ * Evaluates an optional study query string into `StudyStatus` without requiring disk I/O.
+ *
+ * # Arguments
+ * - `query`: Optional raw query (`None` verifies baseline readiness, `Some(q)` evaluates terms).
+ *
+ * # Returns
+ * - `Proceed` for `None` or valid terms, `Await` for SELAH markers, `Rollback` for empty/stopwords.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero filesystem access and exact `SELAH_DEFER_MARKERS` compliance.
  *
  * # Diagnostic & DAR Codes
- * - `None` -> `StudyStatus::Proceed` (baseline study readiness)
- * - `Some(q)` empty / stopword-only -> `StudyStatus::Rollback` (`E-SEAL-0601`)
- * - `Some(q)` hitting `SELAH_DEFER_MARKERS` -> `StudyStatus::Await` (`I-SEAL-0605`)
- * - `Some(q)` valid actionable terms -> `StudyStatus::Proceed` (`I-SEAL-0606`)
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty or stopword-only query.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Spiritual/soul SELAH defer trigger.
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Actionable study terms accepted.
  */                                                                                                                  // | || [B.3] DOC_EV    ||
 #[must_use]                                                                                                          // | || [B.3] MU_EV     ||
 pub fn eval_study_query_status(query: Option<&str>) -> StudyStatus {                                                 // | || [B.3] FN_EV     ||
@@ -1421,6 +2327,20 @@ const _: () = assert!(core::mem::size_of::<StudyFlightCard>() == 20);           
 const _: () = assert!(core::mem::size_of::<StudyProofSheet>() == 16);                                              // ==| || [A.1] PS_SIZE   ||
 /**
  * Compile-time proof returning `true` when all Rung-5G `study` static calipers hold cleanly.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when revision `5`, baton `0x40`, lower seals (`crypto`, `canon`, `cube`, `store`,
+ * `ledger`), and the 15-cluster ontological seed table length all verify identically.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and mirrors compile-time assertions for Block 4 Proof Sheets.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5G calipers hold.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Caliper drift blocks study commit.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn study_static_proof() -> bool {                                                                          // | || [A.1] FN_SP     ||
@@ -1441,10 +2361,27 @@ pub const fn study_static_proof() -> bool {                                     
 // || | ---[ A.2.1: Non-Destructive Study & Humility Self-Audit ([MIN/REQ]) ]-----------------------------------------  | || [A.2.1] PROBES  ||
 // || | - - [ Group A.2.1.a: Query Normalization, BM25 Math, Seed Expansion & SELAH Checks ] - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
 /**
- * Verifies query normalization, integer BM25 math, 15 seed clusters & `0:SELAH_DEFER` humility.
+ * Verifies query normalization, integer BM25 math, 15 seed clusters, and `0:SELAH_DEFER` humility.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, query normalization, epistemic posture tokens, zero-float BM25
+ * scoring, Bread/Filter/Foundation/Covenant seed expansion, SELAH deferral, and empty query
+ * rejection all verify cleanly in memory.
  *
  * # Errors
- * Returns a static diagnostic reason tagged `E-SEAL-0604` if any study invariant drifts.
+ * Returns `Err(&'static str)` tagged `E-SEAL-0604` if any study invariant drifts.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; zero floating-point arithmetic used anywhere.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Study self-audit verified clean.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` humility probe verified.
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Blank query rollback verified.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Study self-audit tripwire triggered.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn study_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] SELF      ||
     if !study_static_proof() || STUDY_MODULE_ID.is_empty() {                                                         // | || [A.2] SA_P0     ||
@@ -1475,10 +2412,22 @@ pub fn study_self_audit() -> Result<(), &'static str> {                         
 /**
  * Runs the `scripture::study` Signal Triad gate over an optional study query string.
  *
+ * # Arguments
+ * - `query`: Optional conceptual study query screened after self-audit.
+ *
+ * # Returns
+ * [`StudyStatus::Halt`] on self-audit failure, [`StudyStatus::Rollback`] on empty or stopword-only
+ * queries, [`StudyStatus::Await`] on spiritual discernment queries (`0:SELAH_DEFER`), or
+ * [`StudyStatus::Proceed`] on grounded queries (or `None`).
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; fails closed to `Halt` when self-audit breaks.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `StudyStatus::Halt` (`E-SEAL-0604`)
- * - Empty/stopword query -> `StudyStatus::Rollback` (`E-SEAL-0601`)
- * - Spiritual discernment marker -> `StudyStatus::Await` (`I-SEAL-0605`); valid -> `Proceed`
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Valid grounded study query.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Spiritual discernment `0:SELAH_DEFER`.
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty or stopword-only query.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Study self-audit failure.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn study_triad_gate(query: Option<&str>) -> StudyStatus {                                                        // | || [A.3] FN_TG     ||
@@ -1498,6 +2447,22 @@ pub fn study_triad_gate(query: Option<&str>) -> StudyStatus {                   
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Sec 1 Always-Pass unit test covering epistemic tokens and Bread/Filter/Foundation/Covenant.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if epistemic posture strings or the 4 expanded ontological seed bridges
+     * drift.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Seed expansion and tokens hold.
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_study_sec1_always_pass_seeds_bm25_and_posture_tokens() {                                                 // | || [A.4] SEC1_PASS ||
         assert_eq!(EpistemicPosture::GroundedCounsel.as_token(), "+1:GROUNDED_COUNSEL");                             // | || [A.4] T1_GC     ||
@@ -1510,6 +2475,24 @@ mod tests {                                                                     
         assert!(b1.iter().any(|w| w == "word") && b2.iter().any(|w| w == "water"));                                  // | || [A.4] T1_A1     ||
         assert!(b3.iter().any(|w| w == "foundation") && b4.iter().any(|w| w == "faithful"));                         // | || [A.4] T1_A2     ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Sec 2 Never-Fail unit test verifying empty query rollback, SELAH defer, and bad citations.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if blank/stopword queries fail to roll back, spiritual markers fail to
+     * pause at `Await`, or invalid context citations bypass `DIAG_SEAL_STUDY_BAD_FILTER`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty/stopword query rejected.
+     * - `[E-SEAL-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid context ref rejected.
+     * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Spiritual query defers cleanly.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_study_sec2_never_fail_empty_selah_and_bad_context_citation() {                                           // | || [A.4] SEC2_FAIL ||
         assert_eq!(eval_study_query_status(Some("")), StudyStatus::Rollback);                                        // | || [A.4] T2_EMP    ||
@@ -1520,6 +2503,22 @@ mod tests {                                                                     
             Err(DIAG_SEAL_STUDY_BAD_FILTER),                                                                         // | || [A.4] T2_CTX2   ||
         );                                                                                                           // | || [A.4] T2_CTXE   ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Sec 3 Invariant unit test verifying `ilog2_milli` monotonicity, cube resonance, and OT+NT.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if zero-float integer logarithm monotonicity, exact/adjacent cube
+     * resonance bonuses, or cross-testament witness detection drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Integer ranking invariants hold.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_study_sec3_invariants_ilog2_monotonic_and_cross_testament_witness() {                                    // | || [A.4] SEC3_INV  ||
         assert!(ilog2_milli(100) < ilog2_milli(200) && ilog2_milli(200) < ilog2_milli(400));                         // | || [A.4] T3_LOG    ||
@@ -1537,6 +2536,22 @@ mod tests {                                                                     
         assert!(!has_cross_testament_witness(&[mk("OT")]));                                                          // | || [A.4] T3_OT     ||
         assert!(has_cross_testament_witness(&[mk("OT"), mk("NT")]));                                                 // | || [A.4] T3_BOTH   ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Sec 4 Emergence unit test verifying Proof Sheet, Flight Card, rails, and `0x40` baton gate.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` on green assertion pass.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!` if `study_proof_sheet`, readiness telemetry, Double-Rail label, or
+     * atomic `commit_study_baton` drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Study commits baton `0x40`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_study_sec4_emergence_proof_sheet_flight_card_and_baton() {                                               // | || [A.4] SEC4_EMER ||
         let ps = study_proof_sheet(Some("wisdom counsel"));                                                          // | || [A.4] T4_PS     ||
@@ -1563,6 +2578,23 @@ mod tests {                                                                     
 // || | validity / soundness : VALID / SOUND | escalations : NONE | t4_verdict : +1:PROCEED                             | || [A.5] VERDICT   ||
 /**
  * Synthesizes [`StudyProofSheet`] in one pass (`1x`) for Rung-5G `scripture::study`.
+ *
+ * # Arguments
+ * - `query`: Optional study query evaluated alongside static calipers and self-audit.
+ *
+ * # Returns
+ * A 16-byte [`StudyProofSheet`] packing `earned_baton` (`0x40 << 16` when valid), `criteria_mask`,
+ * exact `escalation_code` (`0`, `601`, `604`, or `605`), section verdicts, and T4 verdict.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; releases baton `0x40` when `validity > 0` and
+ * `t4_verdict >= 0` (including honest `0:SELAH_DEFER`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Releases baton `0x40`.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` escalates `605`.
+ * - `[E-SEAL-0601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty query escalates `601`.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit halt escalates `604`.
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn study_proof_sheet(query: Option<&str>) -> StudyProofSheet {                                                   // | || [A.5] FN_PS     ||
@@ -1640,6 +2672,22 @@ pub fn study_proof_sheet(query: Option<&str>) -> StudyProofSheet {              
 // || | - - [ Group C.1.1.a: `study_flight_card`, `is_study_ready` & `study_status` ] - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 /**
  * Synthesizes a 20-byte [`StudyFlightCard`] from [`study_proof_sheet`] in one pass (`1x`).
+ *
+ * # Arguments
+ * - `query`: Optional study query tokenized for direct term and seed-bridge telemetry counts.
+ *
+ * # Returns
+ * A 20-byte [`StudyFlightCard`] carrying direct term count, 15 seed-cluster count, bridge term
+ * count, macro/micro verdicts, Tryte5 byte, and Rung-5G baton bit (`0x40` when valid).
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O; invokes [`study_proof_sheet`] once (`1x`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Grounded study query (`0x40`).
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` or standby (`0x40`).
+ * - `[E-SEAL-0601..0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Empty query or bad filter.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Study self-audit failure.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn study_flight_card(query: Option<&str>) -> StudyFlightCard {                                                   // | || [C.1] FN_FC     ||
@@ -1671,11 +2719,37 @@ pub fn study_flight_card(query: Option<&str>) -> StudyFlightCard {              
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `scripture::study` passes all Block 4 self-audit invariants.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when [`study_self_audit`] returns `Ok(())`; `false` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and performs zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Rung-5G study engine ready.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Self-audit failed (`false`).
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_study_ready() -> bool { study_self_audit().is_ok() }                                                     // ==| || [C.1] FN_RDY    ||
 /**
  * Returns concise readiness label (`"READY"` or `"UNAVAILABLE"`) for Rung-5G telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_study_ready`] succeeds; `"UNAVAILABLE"` otherwise.
+ *
+ * # Panics & Invariants
+ * Never panics and never allocates; delegates directly to [`is_study_ready`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Reports `"READY"`.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Reports `"UNAVAILABLE"`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn study_status() -> &'static str { if is_study_ready() { "READY" } else { "UNAVAILABLE" } }                   // ==| || [C.1] FN_STS    ||
@@ -1693,6 +2767,21 @@ pub fn study_status() -> &'static str { if is_study_ready() { "READY" } else { "
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`StudyFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StudyFlightCard`] produced by [`study_flight_card`].
+ *
+ * # Returns
+ * One of `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed to `"TRIP:HALT"` when `macro_cpi <= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Projects `"TRIP:HALT"`.
+ * - `[E-SEAL-0601..0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Projects `"THROW:ROLLBACK"`.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Projects `"CLEAR:AWAIT"`.
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Projects `"CLEAR:PROCEED"`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_study_rail_label(card: &StudyFlightCard) -> &'static str {                                      // | || [C.2] FN_PRL    ||
@@ -1703,6 +2792,20 @@ pub const fn project_study_rail_label(card: &StudyFlightCard) -> &'static str { 
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Extracts the Track 0 Tryte5 sentinel code (`243..=255`) recorded on `card`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StudyFlightCard`] produced by [`study_flight_card`].
+ *
+ * # Returns
+ * The `u8` Tryte5 sentinel byte stored in `card.tryte5_code` (`243`, `244`, `245`, or `246`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and reads directly from the C-ABI struct field.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Grounded sentinel `246`.
+ * - `[I-SEAL-0605 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `0:SELAH_DEFER` sentinel `245`.
+ * - `[E-SEAL-0601..0604 | Tryte5 244/243 | -1/NULL]`: Rollback `244` or Halt `243`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_study_tryte5(card: &StudyFlightCard) -> u8 { card.tryte5_code }                               // ==| || [C.2] FN_PT5    ||
@@ -1713,9 +2816,27 @@ pub const fn project_study_tryte5(card: &StudyFlightCard) -> u8 { card.tryte5_co
 // || | DOC: HOW  - Public string constant matching Block 1 `@id` + `u32` seal pin verified in Block 4 calipers.        | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Module ID & Joint Seal Constant ([MIN/REQ]) ]-----------------------------------------------------  | || [C.3.1] REC_PIN ||
 // || | - - [ Group C.3.1.a: `STUDY_MODULE_ID` & `STUDY_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-/** Canonical dot-separated module identity for `scripture::study`. */                                               // | || [C.3] DOC_ID    ||
+/**
+ * Canonical dot-separated module identity for `scripture::study` matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Pinned to `"omnicode.track7.validator.omnicheck.scripture.study"` and verified non-empty inside
+ * [`can_commit_study`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Empty identity blocks Rung-5G commit.
+ */                                                                                                                  // | || [C.3] DOC_ID    ||
 pub const STUDY_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.scripture.study";                           // ==| || [C.3] SEAL_ID   ||
-/** Compile-time joint baton certifying Rung-5G `study` closure cleanly (`1`). */                                    // | || [C.3] DOC_SLD   ||
+/**
+ * Compile-time joint baton certifying Rung-5G `study` closure cleanly (`1`).
+ *
+ * # Value & Invariants
+ * Fixed to `1` once zero-float BM25 ranking, 15 seed clusters, `0:SELAH_DEFER` humility, and
+ * closing ports verify cleanly; checked at compile time by `cipher_seam.rs` and `mod.rs`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Missing seal (`!= 1`) halts commit gates.
+ */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const STUDY_SEALED: u32 = 1;                                                                                   // ==| || [C.3] SEALED    ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -1727,6 +2848,20 @@ pub const STUDY_SEALED: u32 = 1;                                                
 // || | - - [ Group C.4.1.a: `can_commit_study` & `commit_study_baton` ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release Rung-5G baton `0x40`.
+ *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StudyFlightCard`] evaluated by [`study_flight_card`].
+ *
+ * # Returns
+ * `true` when sealed, `macro_cpi > 0`, `t4_verdict >= 0` (including honest `0:SELAH_DEFER`), and
+ * `baton_bit == 0x40`; `false` on query faults or missing baton pin.
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and fails closed on negative verdicts.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0605..0606 | Tryte5 245/246 | 0/+1]`: Returns `true` for clear or SELAH cards.
+ * - `[E-SEAL-0601..0604 | Tryte5 244/243 | -1/NULL]`: Returns `false` on fault cards.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_study(card: &StudyFlightCard) -> bool {                                                      // | || [C.4] FN_CAN    ||
@@ -1739,8 +2874,23 @@ pub const fn can_commit_study(card: &StudyFlightCard) -> bool {                 
 /**
  * Atomically verifies [`can_commit_study`] before releasing `STUDY_BATON_BIT` (`0x40`).
  *
+ * # Arguments
+ * - `card`: Reference to a 20-byte [`StudyFlightCard`] awaiting atomic baton commit.
+ *
+ * # Returns
+ * `Ok(STUDY_BATON_BIT)` (`0x40`) when [`can_commit_study`] holds.
+ *
  * # Errors
- * Returns `StudyStatus::Rollback` or `StudyStatus::Halt` when blocked.
+ * - `Err(StudyStatus::Rollback)`: Returned when `t4_verdict == -1` (`E-SEAL-0601..0602`).
+ * - `Err(StudyStatus::Halt)`: Returned on self-audit halt or broken card pins (`0604`).
+ *
+ * # Panics & Invariants
+ * Pure `const fn`; never panics and never emits `0x40` when `can_commit_study(card)` is `false`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[I-SEAL-0605..0606 | Tryte5 245/246 | 0/+1]`: Commits `Ok(0x40)`.
+ * - `[E-SEAL-0601..0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `Err(Rollback)`.
+ * - `[E-SEAL-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `Err(Halt)`.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_study_baton(card: &StudyFlightCard) -> Result<u32, StudyStatus> {                                // | || [C.4] FN_CMT    ||
     if !can_commit_study(card) {                                                                                     // | || [C.4] CMT_CHK   ||

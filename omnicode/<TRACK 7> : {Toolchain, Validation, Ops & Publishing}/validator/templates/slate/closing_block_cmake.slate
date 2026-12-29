@@ -72,8 +72,8 @@
 # ||   :   `CMakeLists.txt` closing parity under `slate_closing.cmake` and ALGO-02 V2 witness sealing.                  : || [C.5] ENGINE+   ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing build baton to Ninja, CTest & omni.    : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Build switchboard sits calmly at rest on BUILD_TESTING=OFF without drift.   : || [C.5] WIT_0     ||
-# ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail reverse walk pinpoints probe count, floor baton, or twin skew.  : || [C.5] WIT_N1    ||
-# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, DAG cycle, or file(REMOVE) locks build promotion.      : || [C.5] WIT_NULL  ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail flags `[E-OMNI-0601..0602]` bracket, baton, or twin parity skew.: || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : `[E-OMNI-0603..0604]` W^X/seal breach, DAG cycle, or delete locks build.    : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
 # ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||

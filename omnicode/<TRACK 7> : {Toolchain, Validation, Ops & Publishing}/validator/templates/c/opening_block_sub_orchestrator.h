@@ -16,9 +16,18 @@
 // || | DOC: HOW  - O.1 defaults NEED_MASK; O.3..O.4 wraps static core once under OMNICODE_TRACKN_SUB_ORCH_CORE_H.      | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Hoverable File Brief & Re-Entrant Need-Mask Default ([MIN/REQ]) ]---------------------------------- | || [O.1.1] GUARD   ||
 // || | - - [ Group O.1.1.a: File Docstring & Re-Entrant Selector Latch ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
-/** @file @brief Track N C99..C23 and C++11..C++23 split-guard re-entrant subfolder orchestrator. */                 // | || [O.1] FILE_DOC  ||
+/**
+ * @file
+ * @brief Track N C99..C23 and C++11..C++23 split-guard re-entrant subfolder orchestrator.
+ * @note Invariant: Re-entrant Block 3 routing paired with once-guarded `CORE_H` axioms & PODs.
+ * @note DAR: `[E-LANG-0101 | Tryte5 244/0xF4 Rollback]` on guard skew or extern-C imbalance.
+ */                                                                                                                  // | || [O.1] FILE_DOC  ||
 #ifndef OMNI_SUB_ORCH_NEED_MASK                                                                                      // | || [O.1] NEED_IF   ||
-/** @brief Default selective leaf request mask on direct sub-orchestrator include (ALL). */                          // | || [O.1] DOC_NEED  ||
+/**
+ * @brief Default selective leaf request mask on direct sub-orchestrator include (`ALL`).
+ * @note Value: `0x0003` selects both concrete subfolder leaves when caller omits a mask.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if caller requests ghost leaf bits.
+ */                                                                                                                  // | || [O.1] DOC_NEED  ||
 #define OMNI_SUB_ORCH_NEED_MASK OMNI_U_CONST(0x0003)                                                               // ==| || [PIN] NEED_ALL  ||
 #endif /* OMNI_SUB_ORCH_NEED_MASK */                                                                                 // | || [O.1] NEED_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -47,43 +56,107 @@ extern "C" {                                                                    
 // || | ---[ O.3.1: Once-Guarded ABI Rev, uint16_t Leaf Bitmasks & Rank-0 Error Band ([MIN/REQ]) ]--------------------- | || [O.3.1] AXIOMS  ||
 // || | - - [ Group O.3.1.a: Core Once-Guard, ABI Rev & uint16_t Leaf Bitmask Pins ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
 #ifndef OMNICODE_TRACKN_SUB_ORCH_CORE_H                                                                              // | || [O.3.1] CORE_IF ||
-/** @brief Once-guard locking static sub-orchestrator core axioms, masks, enums & POD types. */                      // | || [O.3.1] DOC_COR ||
+/**
+ * @brief Once-guard locking static sub-orchestrator core axioms, masks, enums & POD types.
+ * @note Invariant: Popped after ontology chamber so Block 3 leaf routing stays re-entrant.
+ * @note DAR: `[E-LANG-0101 | Tryte5 244/0xF4 Rollback]` on broken split-guard boundaries.
+ */                                                                                                                  // | || [O.3.1] DOC_COR ||
 #define OMNICODE_TRACKN_SUB_ORCH_CORE_H                                                                            // ==| || [PIN] CORE_GRD  ||
-/** @brief Immutable sub-orchestrator interface ABI revision pin (Rev 5). */                                         // | || [O.3.1] DOC_REV ||
+/**
+ * @brief Immutable sub-orchestrator interface ABI revision pin (`Rev 5`).
+ * @note Value: Fixed at `5`; verified statically in Block 4 `A.1`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on ABI revision drift.
+ */                                                                                                                  // | || [O.3.1] DOC_REV ||
 #define OMNI_SUB_ORCH_INTERFACE_REV OMNI_U_CONST(5)                                                                // ==| || [PIN] REV=5     ||
-/** @brief Concrete leaf 0 bitmask position in uint16_t domain ledger (0x0001). */                                   // | || [O.3.1] DOC_B0  ||
+/**
+ * @brief Concrete leaf 0 bitmask position in `uint16_t` domain ledger (`0x0001`).
+ * @note Invariant: Disjoint power-of-two leaf bit; zero ghost bits permitted.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on overlapping leaf bits.
+ */                                                                                                                  // | || [O.3.1] DOC_B0  ||
 #define OMNI_SUB_ORCH_BIT_LEAF0 OMNI_U_CONST(0x0001)                                                                 // | || [PIN] BIT_0     ||
-/** @brief Concrete leaf 1 bitmask position in uint16_t domain ledger (0x0002). */                                   // | || [O.3.1] DOC_B1  ||
+/**
+ * @brief Concrete leaf 1 bitmask position in `uint16_t` domain ledger (`0x0002`).
+ * @note Invariant: Disjoint power-of-two leaf bit paired with `OMNI_SUB_ORCH_BIT_LEAF0`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on overlapping leaf bits.
+ */                                                                                                                  // | || [O.3.1] DOC_B1  ||
 #define OMNI_SUB_ORCH_BIT_LEAF1 OMNI_U_CONST(0x0002)                                                                 // | || [PIN] BIT_1     ||
-/** @brief Full coherent uint16_t mask covering all concrete leaves in this subfolder. */                            // | || [O.3.1] DOC_ALL ||
+/**
+ * @brief Full coherent `uint16_t` mask covering all concrete leaves in this subfolder.
+ * @note Invariant: Bitwise OR of every concrete leaf bit (`0x0003`).
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on DAG mask mismatch.
+ */                                                                                                                  // | || [O.3.1] DOC_ALL ||
 #define OMNI_SUB_ORCH_MASK_ALL (OMNI_SUB_ORCH_BIT_LEAF0 | OMNI_SUB_ORCH_BIT_LEAF1)                                 // ==| || [PIN] MASK_ALL  ||
-/** @brief Unoverrideable physical floor wall bounding O.4 MIN_CAP overrides (8). */                                 // | || [O.3.1] DOC_AMN ||
+/**
+ * @brief Unoverrideable physical floor wall bounding fallback `MIN_CAP` overrides (`8`).
+ * @note Invariant: Checked statically by fallback `#error` corridor clamps.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on floor inversion.
+ */                                                                                                                  // | || [O.3.1] DOC_AMN ||
 #define OMNI_SUB_ORCH_ABS_MIN_CAP OMNI_U_CONST(8)                                                                    // | || [PIN] ABS_MIN=8 ||
-/** @brief Unoverrideable zero-heap stack ceiling wall bounding O.4 MAX_CAP overrides (1024). */                     // | || [O.3.1] DOC_AMX ||
+/**
+ * @brief Unoverrideable zero-heap stack ceiling wall bounding fallback `MAX_CAP` (`1024`).
+ * @note Invariant: Protects stack frames under `ALLOC_ZERO_HEAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on stack ceiling breach.
+ */                                                                                                                  // | || [O.3.1] DOC_AMX ||
 #define OMNI_SUB_ORCH_ABS_MAX_CAP OMNI_U_CONST(1024)                                                                 // | || [PIN] ABS_MAX   ||
 // || | - - [ Group O.3.1.b: Rank-0 Sub-Orchestrator Error Code Band (16-Bit Pins) ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
-/** @brief Rank-0 clear error code (0x0000: zero error condition). */                                                // | || [O.3.1] DOC_E0  ||
+/**
+ * @brief Rank-0 clear error code (`0x0000`: zero error condition).
+ * @note Value: Certifies clean `+1:PROCEED` or resting `0:AWAIT` posture.
+ * @note DAR: Clear baseline paired with `[E-LANG-0101..0104]`.
+ */                                                                                                                  // | || [O.3.1] DOC_E0  ||
 #define OMNI_SUB_ORCH_ERR_OK OMNI_U_CONST(0x0000)                                                                    // | || [ERR] OK=0x0000 ||
-/** @brief Rank-0 error code: null pointer or missing caller sink (0x0F11). */                                       // | || [O.3.1] DOC_E1  ||
+/**
+ * @brief Rank-0 error code: null pointer or missing caller sink (`0x0F11`).
+ * @note Invariant: Returned whenever a required sink is `OMNI_NULL`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on null pointer violation.
+ */                                                                                                                  // | || [O.3.1] DOC_E1  ||
 #define OMNI_SUB_ORCH_ERR_NULL_PTR OMNI_U_CONST(0x0F11)                                                              // | || [ERR] NULL_PTR  ||
-/** @brief Rank-0 error code: incoherent DAG mask or missing prerequisite leaf bit (0x0F12). */                      // | || [O.3.1] DOC_E2  ||
+/**
+ * @brief Rank-0 error code: incoherent DAG mask or missing prerequisite leaf bit (`0x0F12`).
+ * @note Invariant: Emitted when `requested_mask` violates leaf dependency ordering.
+ * @note DAR: `[E-LANG-0101 | Tryte5 244/0xF4 Rollback]` on DAG mask incoherence.
+ */                                                                                                                  // | || [O.3.1] DOC_E2  ||
 #define OMNI_SUB_ORCH_ERR_DAG_MASK OMNI_U_CONST(0x0F12)                                                              // | || [ERR] DAG_MASK  ||
-/** @brief Rank-0 error code: requested capacity breached MIN..MAX corridor (0x0F13). */                             // | || [O.3.1] DOC_E3  ||
+/**
+ * @brief Rank-0 error code: requested capacity breached `MIN..MAX` corridor (`0x0F13`).
+ * @note Invariant: Emitted when `target_cap` lies outside `[MIN_CAP..MAX_CAP]`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on corridor breach.
+ */                                                                                                                  // | || [O.3.1] DOC_E3  ||
 #define OMNI_SUB_ORCH_ERR_CORRIDOR OMNI_U_CONST(0x0F13)                                                              // | || [ERR] CORRIDOR  ||
-/** @brief Rank-0 error code: Block 4 self-audit or triad tripwire halted (0x0F14). */                               // | || [O.3.1] DOC_E4  ||
+/**
+ * @brief Rank-0 error code: Block 4 self-audit or triad tripwire halted (`0x0F14`).
+ * @note Invariant: Locks Block 5 commit gate closed until Operator repair.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on preflight tripwire.
+ */                                                                                                                  // | || [O.3.1] DOC_E4  ||
 #define OMNI_SUB_ORCH_ERR_TRIPWIRE OMNI_U_CONST(0x0F14)                                                              // | || [ERR] TRIPWIRE  ||
 // || | ---[ O.3.2: Static Host Width/Trit Probes & Hoverable Axiom Enum Mirrors ([STD]) ]----------------------------- | || [O.3.2] HOST    ||
 // || | - - [ Group O.3.2.a: Host Width Probes, OMNI_ENUM_U32 Guard & Axiom Enum ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.2.a   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 #ifndef OMNI_ENUM_U32                                                                                                // | || [O.3.2] IF_EU32 ||
-/** @brief Portable C99..C23 / C++11..23 enum underlying-type specifier fallback. */                                 // | || [O.3.2] DOC_EU  ||
+/**
+ * @brief Portable C99..C23 / C++11..23 enum underlying-type specifier fallback.
+ * @note Invariant: Expands empty on C99..C17 when Floor 0 prelude did not override it.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` on dialect compatibility drift.
+ */                                                                                                                  // | || [O.3.2] DOC_EU  ||
 #define OMNI_ENUM_U32                                                                                                // | || [O.3.2] DEF_EU  ||
 #endif /* OMNI_ENUM_U32 */                                                                                           // | || [O.3.2] END_EU  ||
-/** @brief Static host binary word width resolved cleanly from Floor 0 prelude. */                                   // | || [O.3.2] DOC_HBT ||
+/**
+ * @brief Static host binary word width resolved cleanly from Floor 0 prelude.
+ * @note Invariant: Mirrors `OMNI_HOST_WORD_BITS` cleanly.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on unsupported host word width.
+ */                                                                                                                  // | || [O.3.2] DOC_HBT ||
 #define OMNI_SUB_ORCH_HOST_BITS OMNI_HOST_WORD_BITS                                                                  // | || [HOST] BITS     ||
-/** @brief Static host dual-rail trit lane count (host word bits / 2). */                                            // | || [O.3.2] DOC_HTR ||
+/**
+ * @brief Static host dual-rail trit lane count (`host word bits / 2`).
+ * @note Invariant: Mirrors `OMNI_HOST_TRIT_LANES` cleanly.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on host trit-lane drift.
+ */                                                                                                                  // | || [O.3.2] DOC_HTR ||
 #define OMNI_SUB_ORCH_HOST_TRITS OMNI_HOST_TRIT_LANES                                                                // | || [HOST] TRITS    ||
-/** @brief Typed compile-time mirror of sub-orchestrator axioms for clangd hover tooltips. */                        // | || [O.3.2] DOC_AXE ||
+/**
+ * @brief Typed compile-time mirror of sub-orchestrator axioms for clangd hover tooltips.
+ * @note Invariant: Matches `OMNI_SUB_ORCH_INTERFACE_REV` and `OMNI_SUB_ORCH_MASK_ALL` 1:1.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` if typed mirror drifts.
+ */                                                                                                                  // | || [O.3.2] DOC_AXE ||
 enum omnicode_sub_orch_axiom_pins OMNI_ENUM_U32 {                                                                    // | || [O.3.2] AX_ENUM ||
   OMNI_SO_AXIOM_REV = 5,          /**< Immutable Rev 5 ABI pin (OMNI_SUB_ORCH_INTERFACE_REV). */                     // | || [O.3.2] AX_REV  ||
   OMNI_SO_AXIOM_MASK_ALL = 0x0003 /**< Full coherent uint16_t leaf mask (OMNI_SUB_ORCH_MASK_ALL). */                 // | || [O.3.2] AX_MSK  ||
@@ -99,33 +172,61 @@ enum omnicode_sub_orch_axiom_pins OMNI_ENUM_U32 {                               
 #if defined(__has_include)                                                                                           // | || [O.4.1] HAS_INC ||
 #if __has_include("omni_sub_orch_config.gen.h")                                                                      // | || [O.4.1] PROBE_H ||
 #include "omni_sub_orch_config.gen.h"                                                                                // | || [O.4.1] LOAD_H  ||
-/** @brief Latch set to 1 when generated sub-orchestrator config header loaded cleanly. */                           // | || [O.4.1] DOC_GN1 ||
+/**
+ * @brief Latch set to `1` when generated sub-orchestrator config header loaded cleanly.
+ * @note Invariant: Feeds `OMNI_SUB_ORCH_CFG_INJECTED` provenance tracking cleanly.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` records generated-config provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_GN1 ||
 #define OMNI_SUB_ORCH_HAS_GEN_CONFIG 1                                                                               // | || [O.4.1] GEN_ON  ||
 #endif                                                                                                               // | || [O.4.1] END_PRB ||
 #endif                                                                                                               // | || [O.4.1] END_HAS ||
 #ifndef OMNI_SUB_ORCH_HAS_GEN_CONFIG                                                                                 // | || [O.4.1] CHK_GEN ||
-/** @brief Latch set to 0 when no generated sub-orchestrator config header was present at build. */                  // | || [O.4.1] DOC_GN0 ||
+/**
+ * @brief Latch set to `0` when no generated sub-orchestrator config header was present at build.
+ * @note Invariant: Routes startup calmly onto `O.4.2` fallback rungs.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` records fallback provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_GN0 ||
 #define OMNI_SUB_ORCH_HAS_GEN_CONFIG 0                                                                               // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
 #if (OMNI_SUB_ORCH_HAS_GEN_CONFIG > 0) || defined(OMNI_SUB_ORCH_IDEAL_CAP)                                           // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated config header or -D flag supplied values. */                    // | || [O.4.1] DOC_IN1 ||
+/**
+ * @brief Compile-time provenance: `1` when generated config header or `-D` flag supplied values.
+ * @note Invariant: Selects `OMNI_SO_SRC_CONFIG` provenance in Block 3 `B.2`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if injected values breach `O.4.2` clamps.
+ */                                                                                                                  // | || [O.4.1] DOC_IN1 ||
 #define OMNI_SUB_ORCH_CFG_INJECTED 1                                                                                 // | || [O.4.1] INJ_ON  ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
-/** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 survival fallback rungs apply. */                      // | || [O.4.1] DOC_IN0 ||
+/**
+ * @brief Compile-time provenance: `0` when pure Block 2 `O.4.2` survival fallback rungs apply.
+ * @note Invariant: Selects `OMNI_SO_SRC_FALLBACK` provenance in Block 3 `B.2`.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` marks fallback provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_IN0 ||
 #define OMNI_SUB_ORCH_CFG_INJECTED 0                                                                                 // | || [O.4.1] INJ_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
 // || | ---[ O.4.2: Quarantined Hardcoded Fallback Rungs (MIN / IDEAL / MAX) & O.3 Axiom Clamp ([MIN/REQ]) ]----------- | || [O.4.2] RUNGS   ||
 // || | - - [ Group O.4.2.a: Elastic Fallback Defaults & Preprocessor Corridor Clamps ] - - - - - - - - - - - - - - -   | || [GRP] O.4.2.a   ||
 #ifndef OMNI_SUB_ORCH_MIN_CAP                                                                                        // | || [O.4.2] IF_MIN  ||
-/** @brief Quarantined survival floor capacity fallback (default 16; bounded by O.3 ABS_MIN_CAP). */                 // | || [O.4.2] DOC_MIN ||
+/**
+ * @brief Quarantined survival floor capacity fallback (default `16`; bounded by `ABS_MIN_CAP`).
+ * @note Invariant: `ABS_MIN_CAP <= MIN_CAP <= IDEAL_CAP`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_MIN ||
 #define OMNI_SUB_ORCH_MIN_CAP OMNI_U_CONST(16)                                                                       // | || [PIN] MIN_CAP   ||
 #endif /* OMNI_SUB_ORCH_MIN_CAP */                                                                                   // | || [O.4.2] END_MIN ||
 #ifndef OMNI_SUB_ORCH_IDEAL_CAP                                                                                      // | || [O.4.2] IF_IDL  ||
-/** @brief Quarantined ideal target capacity fallback (default 64; overridable by config/build). */                  // | || [O.4.2] DOC_IDL ||
+/**
+ * @brief Quarantined ideal target capacity fallback (default `64`; overridable by config/build).
+ * @note Invariant: `MIN_CAP <= IDEAL_CAP <= MAX_CAP`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_IDL ||
 #define OMNI_SUB_ORCH_IDEAL_CAP OMNI_U_CONST(64)                                                                     // | || [DFLT] IDEAL=64 ||
 #endif /* OMNI_SUB_ORCH_IDEAL_CAP */                                                                                 // | || [O.4.2] END_IDL ||
 #ifndef OMNI_SUB_ORCH_MAX_CAP                                                                                        // | || [O.4.2] IF_MAX  ||
-/** @brief Quarantined upper capacity ceiling fallback (default 256; clamped by O.3 ABS_MAX_CAP). */                 // | || [O.4.2] DOC_MAX ||
+/**
+ * @brief Quarantined upper capacity ceiling fallback (default `256`; clamped by `ABS_MAX_CAP`).
+ * @note Invariant: `IDEAL_CAP <= MAX_CAP <= ABS_MAX_CAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on stack ceiling breach.
+ */                                                                                                                  // | || [O.4.2] DOC_MAX ||
 #define OMNI_SUB_ORCH_MAX_CAP OMNI_U_CONST(256)                                                                      // | || [PIN] MAX_CAP   ||
 #endif /* OMNI_SUB_ORCH_MAX_CAP */                                                                                   // | || [O.4.2] END_MAX ||
 #if (OMNI_SUB_ORCH_MIN_CAP < OMNI_SUB_ORCH_ABS_MIN_CAP)                                                              // | || [O.4.2] CLM_AMN ||
@@ -143,21 +244,33 @@ enum omnicode_sub_orch_axiom_pins OMNI_ENUM_U32 {                               
 // || | ---[ O.4.3: 4-State Provenance, Double-Rail Enums, 8B Config, 20B Card & CORE_H Pop ([STD]) ]------------------ | || [O.4.3] ONTOLOGY||
 // || | - - [ Group O.4.3.a: Uniform 2-Bit Provenance, Micro -SI & Macro CPI- Rail Enums ] - - - - - - - - - - - - - -  | || [GRP] O.4.3.a   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
-/** @brief Uniform 2-bit provenance tag (0=FALLBACK, 1=CONFIG, 2=DATA, 3=CONFIG_DATA). */                            // | || [O.4.3] DOC_SRC ||
+/**
+ * @brief Uniform 2-bit provenance tag (`0`=FALLBACK, `1`=CONFIG, `2`=DATA, `3`=CONFIG_DATA).
+ * @note Invariant: Stored in `omnicode_sub_orch_flight_card_t::provenance` (`0..3`).
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` tracks fallback provenance cleanly.
+ */                                                                                                                  // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_sub_orch_source {                                                                              // | || [O.4.3] SRC_ENM ||
   OMNI_SO_SRC_FALLBACK = 0,    /**< Pure Block 2 survival fallback rung (0:AWAIT). */                                // | || [O.4.3] SRC_FLB ||
   OMNI_SO_SRC_CONFIG = 1,      /**< Compile-time config injected via header or -D flag. */                           // | || [O.4.3] SRC_CFG ||
   OMNI_SO_SRC_DATA = 2,        /**< Live external .tablet/.toml data verified at runtime (+1). */                    // | || [O.4.3] SRC_DAT ||
   OMNI_SO_SRC_CONFIG_DATA = 3  /**< Both compile-time config & runtime external data active (+1). */                 // | || [O.4.3] SRC_CD  ||
 } omnicode_sub_orch_source_t;                                                                                        // | || [O.4.3] SRC_END ||
-/** @brief Micro -SI quad-state T4 outcome across sub-orchestrator gates (+1/0/-1/-2). */                            // | || [O.4.3] DOC_ST  ||
+/**
+ * @brief Micro `-SI` quad-state T4 outcome across sub-orchestrator gates (`+1/0/-1/-2`).
+ * @note Invariant: Discriminants align 1:1 with Rust/Go `T4Verdict` (`+1/0/-1/-2`).
+ * @note DAR: Maps `-1` -> `[E-LANG-0102 | Rollback]`, `-2` -> `[E-LANG-0104 | Halt]`.
+ */                                                                                                                  // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_sub_orch_status {                                                                              // | || [O.4.3] ST_ENUM ||
   OMNI_SO_PROCEED = 1,   /**< Nominal +1:PROCEED: coherent DAG mask & config verified cleanly. */                    // | || [+1] PROCEED    ||
   OMNI_SO_AWAIT = 0,     /**< Balanced 0:AWAIT: survival fallback or selective subset active. */                     // | || [0] AWAIT       ||
   OMNI_SO_ROLLBACK = -1, /**< Reject -1:ROLLBACK: incoherent DAG mask or corridor breach. */                         // | || [-1] ROLLBACK   ||
   OMNI_SO_HALT = -2      /**< Fail-closed NULL:HALT (-2): hard tripwire safety gate fired. */                        // | || [NULL] HALT     ||
 } omnicode_sub_orch_status_t;                                                                                        // | || [O.4.3] ST_END  ||
-/** @brief Macro CPI- governance rail paired 1:1 with Micro -SI inside Flight Cards. */                              // | || [O.4.3] DOC_CPI ||
+/**
+ * @brief Macro `CPI-` governance rail paired 1:1 with Micro `-SI` inside Flight Cards.
+ * @note Invariant: Discriminants mirror `omnicode_sub_orch_status_t` (`+1/0/-1/-2`).
+ * @note DAR: Maps `OMNI_SO_CPI_TRIP` (`-2`) to `[E-LANG-0104 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_sub_orch_cpi_rail {                                                                            // | || [O.4.3] CPI_ENM ||
   OMNI_SO_CPI_CLEAR = 1, /**< +1:CLEAR: macro governance aligns with verified micro state. */                        // | || [+1] CLEAR      ||
   OMNI_SO_CPI_AWAIT = 0, /**< 0:AWAIT: resting at survival fallback or selective subset. */                          // | || [0] AWAIT       ||
@@ -214,7 +327,11 @@ typedef struct omnicode_sub_orch_proof_sheet {                                  
   int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                             // | || [POD] PS_T4     ||
   uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                                // | || [POD] PS_PAD    ||
 } omnicode_sub_orch_proof_sheet_t;                                                                                 // ==| || [POD] END_PS    ||
-/** @brief Survival fallback POD initializer built strictly from O.3 rev and O.4 ideal cap. */                       // | || [O.4.3] DOC_INI ||
+/**
+ * @brief Survival fallback POD initializer built strictly from `O.3` rev and `O.4` ideal cap.
+ * @note Invariant: Zero-heap brace initializer valid in both C99..C23 and C++11..C++23.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if mutated out of corridor bounds.
+ */                                                                                                                  // | || [O.4.3] DOC_INI ||
 #define OMNI_SUB_ORCH_DEFAULT_CFG { OMNI_SUB_ORCH_INTERFACE_REV, OMNI_SUB_ORCH_IDEAL_CAP }                           // | || [O.4.3] DFLT_CF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 #endif /* OMNICODE_TRACKN_SUB_ORCH_CORE_H */                                                                       // ==| || [O.4.3] CORE_CL ||

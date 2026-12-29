@@ -38,7 +38,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-12-06
-@doc-updated:       2026-12-26
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -147,9 +147,9 @@ jobs:
 
 ### Verified Immune Bounds
 
-- [x] `5` blast-radius rings (`zero-exec`, `micro`, `minor`, `major`, `macro`) calibrated cleanly.
-- [x] `13` disjoint Tryte5 sentinel bytes (`243..255` / `0xF3..0xFF`) map hierarchically to DAR.
-- [x] Two-Rail digests (`RawBytes` vs `SemanticCode`) + `16B` `A.5` Proof Sheets prevent churn.
+* [x] `5` blast-radius rings (`zero-exec`, `micro`, `minor`, `major`, `macro`) calibrated cleanly.
+* [x] `13` disjoint Tryte5 sentinel bytes (`243..255` / `0xF3..0xFF`) map hierarchically to DAR.
+* [x] Two-Rail digests (`RawBytes` vs `SemanticCode`) + `16B` `A.5` Proof Sheets prevent churn.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
@@ -242,11 +242,13 @@ in C/Rust code (`macro_cpi` + `micro_si`, passing batons strictly when `final_t4
    (6-Question Gate + 3-Mod Period of Grace) on any red test.
 3. **Recover (`Restorer`):** Move forward in time (`t -> t + 1`) and verify strictly the bound
    `micro`/`minor` pack plus its 1-layer-up `A.4` seam.
-4. **Track 7 `omnicheck` DAR Agent (`Rungs 0..5` `0x003F`):** Seals `build.rs` (`0x0001`),
-   `error/` (`0x0002`, `Tryte5Trunk`, `6B` `OmniDiagCode`, `DarRepairTicket`,
-   `StructuredLogRecord`), `common/` (`0x0004`), `core.rs` (`0x0008`), `rules/` (`0x0010`), and
-   `scripture/` (`0x0020` incl. local `--close` V2-sealed `cipher.rs`), wired with `DIAG_CORE_*`,
-   `DIAG_RULE_*`, and `DIAG_SEAL_*` across `566` Mode A / `560` Mode B Rust tests
+4. **Track 7 `omnicheck` DAR Agent (`Rungs 0..8 + Wings 7A..7C` `0x07FF`):** Seals `build.rs`
+   (`0x0001`), `error/` (`0x0002`, `302` presets, `Tryte5Trunk`, `6B` `OmniDiagCode`,
+   `DarRepairTicket`, `StructuredLogRecord`), `common/` (`0x0004`), `core.rs` (`0x0008`), `rules/`
+   (`0x0010`), `scripture/` (`0x0020` incl. local `--close` V2-sealed `cipher.rs`), `framework/`
+   (`0x0040`), `fmt/` (`0x0080`, `24` profiles / `108` embedded + in-process `OnceLock`/mtime
+   cache), `languages/{traditional,omnicode}` (`0x0100`/`0x0200`), and `track/` + `auditors/mod.rs`
+   (`0x0400`, `23` capsules) across `1,113` Mode A / `1,107` Mode B Rust tests
    ([journals/][silas-journals] `journal_039..041`).
 
 ### 5.1 Executable `16B` `A.5` Proof Sheets & 5.2 Clean Water Filter
@@ -256,9 +258,11 @@ fail-fast baton short-circuiting (`earned_baton != 0`), **(3)** `O(1)` DAR fault
 `criteria_mask`, **(4)** compile-time shift-left (`const`/`constexpr`), and **(5)** typed POD
 assertions with lockstep `1:1` unit-test URUO.
 
-The **Clean Water Filter** (`functional -> unit -> integrated -> system`) pairs per-file Stage-1
-screens converging into folder batons (`0x003E`, `110` diag links), shared error-coded workbench
-`tests/common/` (`E-AUDT-0011..0033`), and Stage-1 gating Stage-2 via `can_advance_filter_stage`.
+The **Clean Water Filter** (`functional -> unit -> integrated -> system`, `0x07FE`) parrots `src/`
+at four distinct altitudes: `functional/` `1:1` to each source file (`276` diag links), `unit/`
+folder meshes (`60` links), `integrated/` cross-rung ladders (`76` links), and `system/` subsystem
+benches (`74` links), anchored on `tests/common/` (`E-AUDT-0011..0033`) and staged by
+`can_advance_filter_stage`.
 <!-- ------------------------------------------------------------------ end::theorem-mechanics[] -->
 <!-- ---[ T.3: FIELD LAWS & SEAMS ]---------------------------------------- tag::theorem-seams[] -->
 
@@ -284,10 +288,11 @@ screens converging into folder batons (`0x003E`, `110` diag links), shared error
 * **Two-Way Diagnostic Plumbline & Railway Concurrency ([cpi-si-ladder-and-baton][sk-lad]):**
   Design *knowing* testing awaits (curing Goodhart hacks); verify RAM-elastic parallel routes via
   `floor((MemAvailable - 3,072 MiB) / perWorkerMiB)` (`omni analyze t0`).
-* **Earned Verification Batons (`RawBytes` vs. `SemanticCode`):** Rail A (`RawBytesDigest`)
-  governs Ring-0 byte checks (`fmt`/`seal`); Rail B (`SemanticCodeDigest`) strips comments so
-  metadata edits never invalidate compiled C/Rust/Go batons (`target/test_batons/`, `MaxReuses=12`,
-  `--force` bypass, acyclic `#include` DAG via 3-color DFS).
+* **Earned Verification Batons (`RawBytes` vs. `SemanticCode` & Downward-DAG Slices):** Rail A
+  (`RawBytesDigest`) governs Ring-0 byte checks (`fmt`/`seal`, keyed on content-SHA256 tool
+  stamps); Rail B (`SemanticCodeDigest`) strips comments so metadata edits never invalidate
+  compiled C/Rust/Go batons (`target/test_batons/`, `MaxReuses=12`, `--force` bypass, acyclic
+  `#include` DAG via 3-color DFS, and 9 downward-DAG `t7:slice:<rung>:<slice>` Rust domain cones).
 * **New Wine Into New Wineskins & `-1:OUTDATED` (`Matthew 9:17`):** Upgrade 4-tier tests in
   lockstep with living schemas. Route error-free untouched legacy files into `-1:OUTDATED`
   (`errors=0`, `PROCEED` with `legacy:v0.2-*` tags); reserve `NULL:ERROR` strictly for broken
@@ -351,9 +356,9 @@ omnicode/target/release/omnicheck md -v .agents/skills/cpi-si-testing-and-dar/SK
 
 ### 8.3 Falsification Criteria
 
-- [x] `cpi-si skills`, `boot`, `audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
-- [x] Every test tier maps cleanly onto the 4-stage Clean Water Filter (`0x003E` Stage 1).
-- [x] Two-Rail digests (`RawBytes` vs `SemanticCode`) keep metadata edits from invalidating code.
+* [x] `cpi-si skills`, `boot`, `audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
+* [x] Every test tier maps cleanly onto the 4-stage Clean Water Filter (`0x07FE` across `4` tiers).
+* [x] Two-Rail digests (`RawBytes` vs `SemanticCode`) keep metadata edits from invalidating code.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
 

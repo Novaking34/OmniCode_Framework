@@ -29,6 +29,9 @@ $(eval .ONESHELL:)                                                              
 # || | DOC: HOW  - Defines immutable `OMNI_MK_*` policy variables via `$(eval ...)` immune to right-rail whitespace.    | || [O.2] DOC_HOW   ||
 # || | ---[ O.2.1: Offline Policy & Option A Frame Constants ]--------------------------------------------------------- | || [O.2.1] WALL    ||
 # || | - - [ Group O.2.1.a: Passivity & Target Quota Pins ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
+# DOC: Policy pins enforcing zero-Python, zero-Fetch & Option A 143-col GNU Make bounds.                              # | || [O.2] DOC_WL1   ||
+#   Invariants: Evaluated via $(eval ...) so right-hand `# | ||` rails never inject trailing spaces.                  # | || [O.2] DOC_WL2   ||
+#   DAR: [E-LANG-0601 | Rollback] on tab/bslash; [E-LANG-0602] on colon prereq or Python leak.                        # | || [O.2] DOC_WL3   ||
 $(eval OMNI_MK_PYTHON_ALLOWED := false)                                                                               # | || [O.2] NO_PYTHON ||
 $(eval OMNI_MK_ALLOW_FETCH := false)                                                                                  # | || [O.2] NO_FETCH  ||
 $(eval OMNI_MK_VAULT_COLS := 143)                                                                                     # | || [O.2] VAULT_143 ||

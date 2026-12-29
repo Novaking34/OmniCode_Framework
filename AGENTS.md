@@ -28,7 +28,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-12-21
-@doc-updated:       2026-12-27
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -202,15 +202,16 @@ T.3 Five-Rung Omni-Surface Continuity | T.4 Handoff & Body Contract
   whole/distilled corpora, parallel ordinal/word indexes, and `kjv.db` / `web.db` SQLite vaults;
   non-PD translations stay quarantined in `_INCOMING/`).
 * **`omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/`:** Minimal-root `omnicheck`
-  (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/`, `common/`, `rules/`, `fmt/`, Mode A/B
-  public/private `scripture/`, `auditors/{framework (21), languages/{traditional (8), omnicode
-  (4)}, track (1)}`, `cli/`, `bin/`; Pass-2 Rungs `0..6` `0x007F` at Option A `+1:STANDARD` incl.
-  local `--close` V2-sealed `src/scripture/cipher.rs`; `115/170` crate `.rs` & `133/199` Track 7
-  `+1:STANDARD`; `121/121` `v0.2.0-dev` living schemas across `14` families incl. `shell`, `json`,
-  `jsonc`; `20` `fmt` profiles / `89` embedded templates; 4-stage Clean Water Filter `0x007E`
-  (`functional -> unit -> integrated -> system`, `140` Stage-1 diag links); `644` Mode A / `638`
-  Mode B Rust tests), staged `validator/omniscaffold/` folder tree (`21` dirs, zero code yet), and
-  `infra/omni` (0-dep Go 1.26 conductor + `baton.go`, `13` `-race` tests).
+  (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/`, `common/`, `rules/`, `fmt/` with
+  in-process template cache, Mode A/B public/private `scripture/`, `auditors/{framework (5),
+  languages/{traditional (11), omnicode (6)}, track (1)}` = `23` capsules, `cli/`, `bin/`; Pass-2
+  Rungs `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD` incl. local `--close` V2-sealed
+  `src/scripture/cipher.rs`; `269/282` crate `.rs` & `287/311` Track 7 `+1:STANDARD`; `131/131`
+  `v0.2.0-dev` living schemas across `16` families incl. `shell`, `json`, `jsonc`, `omni`, `tape`;
+  `24` `fmt` profiles / `108` embedded templates; 4-stage Clean Water Filter `0x07FE` (`functional
+  -> unit -> integrated -> system`, `276` Stage-1 diag links); `1,113` Mode A / `1,107` Mode B Rust
+  tests), staged `validator/omniscaffold/` folder tree (`21` dirs, zero code yet), and `infra/omni`
+  (0-dep Go 1.26 conductor + `baton.go` downward-DAG slice batons, `13` `-race` tests).
 * **`Makefile` & `omnicode/Makefile`:** V2-sealed root forwarder (`349` lines) + `omnicode/` hub
   (`607` lines, `56` verbs) verified natively via `make makefile-audit` & `make makefile-ready`.
 * **`omnicode/docs/` & `omnicode/README.{adoc,md}`:** 5-Volume OmniCode Library
@@ -473,14 +474,16 @@ C.1 Play, Continuity & Active Frontier | C.2 Active T4 Closing Switch | C.3 Refs
   Codespaces, Open-Source-Era local models, Gemini Notebook, and Gemini Chat (`Last-Stop` Gem)
   all anchor to one canonical truth: `origin/master` + `omnicode/.agents/` + `.links/` +
   `BigHouse_Living_Bridge/`.
-* **Active Frontier:** `v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..6` (`0x007F`), 4-Stage
-  Clean Water Filter (`0x007E`, `140` diag links), `121/121` living schemas across `14` families,
-  `644` Mode A / `638` Mode B Rust + `13` Go `omni` tests, public Track 3 `bedrock/scripture/`
-  (`KJV` + `WEB`), V2-sealed `.devcontainer/`, `omnicode/.[open-source-era]/` (`17/17` V2-sealed
-  `+1:STANDARD`), `omnicode/.agents/tools/cpi-si/` (`42/42` Go + `README.md` V2-sealed, `21`
-  `-race` suites, `19/19` preflight), and `journal_042` remote continuity aligned; **Rung `7`
-  (`src/fmt/`, `src/auditors/languages/`) -> `Rungs 8..12` -> `omniscaffold/` -> `infra/omni/`**
-  stand ready at `0:AWAIT` ahead of Post-Wave-D Track 0 polish.
+* **Active Frontier:** `v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..8` + Wings `7A..7C`
+  (`0x07FF`: `23` auditors across `framework`, `languages/{traditional,omnicode}`, `track/` +
+  `24`-profile `fmt/` with in-process template cache), 4-Stage Clean Water Filter (`0x07FE`, `276`
+  Stage-1 diag links), `131/131` living schemas across `16` families, `1,113` Mode A / `1,107` Mode
+  B Rust + `13` Go `omni` `-race` tests (with 9 downward-DAG per-domain slice batons), public Track
+  3 `bedrock/scripture/` (`KJV` + `WEB`), V2-sealed `.devcontainer/`, `omnicode/.[open-source-era]/`
+  (`17/17` V2-sealed `+1:STANDARD`), and `omnicode/.agents/tools/cpi-si/` (`42/42` Go + `README.md`
+  V2-sealed, `21` `-race` suites, `19/19` preflight) aligned; **final-stretch Rungs `9..11`
+  (`src/cli/`, `src/lib.rs`, `src/main.rs`, `src/bin/omnitool.rs`) -> `omniscaffold/` ->
+  `infra/omni/`** stand ready at `0:AWAIT` ahead of Post-Wave-D Track 0 polish.
 <!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
 <!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->
 

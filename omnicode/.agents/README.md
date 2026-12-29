@@ -28,7 +28,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-11-19
-@doc-updated:       2026-12-27
+@doc-updated:       2026-12-29
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -281,15 +281,16 @@ T.3 Reports, Provenance Quarry, Bench & Living Games | T.4 Handoff & Body Contra
     when having fun."* Athletic `<>` + `()` stance, lateral pivots, and anti-calcification cure.
 * **Opt-In Domain Compasses (`4`):**
   * [omnicode-workflows/SKILL.md](skills/omnicode-workflows/SKILL.md) -- Opt-in manual for
-    clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: `14` template families / `121/121` `v0.2.0-dev`
-    living schemas incl. `shell`, `json`, `jsonc` / `20` `fmt` profiles / `89` embedded templates,
-    minimal-root `omnicheck` `{core.rs, lib.rs, main.rs}` + `8` folders with Rungs `0..6` `0x007F`
-    at Option A `+1:STANDARD` incl. `error/` DAR tickets, Mode A/B `scripture/` + local `--close`
-    V2-sealed `cipher.rs`, `auditors/framework/` `21` capsules, 4-stage Clean Water Filter `0x007E`
-    (`140` diag links), `115/170` crate & `133/199` Track 7 `+1:STANDARD`, `644` Mode A / `638`
-    Mode B Rust + `13` Go tests, public Track 3 `bedrock/scripture/`, `103/103` Wave-D headers +
-    `88` Stage-5 schema files, `8-Floor CMake House` `117` probes, V2-sealed `Makefile` pair +
-    `.devcontainer/` + `omni`, `100`-col Open-Border `.adoc`/`.md`, ALGO-02 sealing).
+    clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: `16` template families / `131/131` `v0.2.0-dev`
+    living schemas incl. `shell`, `json`, `jsonc`, `omni`, `tape` / `24` `fmt` profiles / `108`
+    embedded templates, minimal-root `omnicheck` `{core.rs, lib.rs, main.rs}` + `8` folders with
+    Rungs `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD` incl. `error/` DAR tickets,
+    Mode A/B `scripture/` + local `--close` V2-sealed `cipher.rs`, `auditors/` `23` capsules across
+    `framework`/`languages`/`track`, in-process template cache, 4-stage Clean Water Filter `0x07FE`
+    (`276` Stage-1 diag links), `269/282` crate & `287/311` Track 7 `+1:STANDARD`, `1,113` Mode A /
+    `1,107` Mode B Rust + `13` Go `-race` tests with downward-DAG slice batons, public Track 3
+    `bedrock/scripture/`, `103/103` Wave-D headers + `88` Stage-5 schema files, `8-Floor CMake
+    House` `117` probes, V2-sealed `Makefile` pair + `.devcontainer/` + `omni`, ALGO-02 sealing).
   * [omnicode-doc-publishing/SKILL.md](skills/omnicode-doc-publishing/SKILL.md) -- Opt-in manual
     for `omnicode/docs/` `Doc Pull` publishing (`5 Volumes -> 13 Books -> 55 Chapters`), paired
     `pdf/` visual PNG audits, `tag::[]` bedframing, `1 long / 2 short` pace, and PhD+layman tools.

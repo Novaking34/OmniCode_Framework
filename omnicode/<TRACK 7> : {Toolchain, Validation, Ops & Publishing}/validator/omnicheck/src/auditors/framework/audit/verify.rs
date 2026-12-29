@@ -143,15 +143,35 @@ use super::types::{                                                             
 // || | - - [ Group O.3.1.a: `AUDIT_VERIFY_MODULE_ID`, `AUDIT_VERIFY_REV` & `AUDIT_VERIFY_BATON_BIT` ] - - - - - - - -  | || [GRP] O.3.1.a   ||
 /**
  * Canonical dot-separated leaf identifier matching Block 1 `@id`.
+ *
+ * # Value & Invariants
+ * Non-empty static string pinned by Block 4 static proof and Block 5 `can_commit_audit_verify`.
+ *
+ * # Diagnostic & DAR Codes
+ * Empty identifier halts verifier baton commit with `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_ID    ||
 pub const AUDIT_VERIFY_MODULE_ID: &str =                                                                             // | || [O.3] ID_0      ||
     "omnicode.track7.validator.omnicheck.auditors.framework.audit.verify";                                         // ==| || [PIN] MOD_ID    ||
 /**
  * Interface revision pin for `audit::verify` (`Rev 5`).
+ *
+ * # Value & Invariants
+ * Fixed at `5` matching Block 1 `@interface_rev Rev 5`; verified statically in Block 4.
+ *
+ * # Diagnostic & DAR Codes
+ * Revision drift triggers `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const AUDIT_VERIFY_REV: u32 = 5;                                                                               // ==| || [PIN] REV=5     ||
 /**
  * Intra-capsule leaf baton bit owned by `audit::verify` (`0x04`).
+ *
+ * # Value & Invariants
+ * Bit `2` (`0x04`) of `AUDIT_FULL_MASK` (`0x07`); released strictly by
+ * [`commit_audit_verify_baton`].
+ *
+ * # Diagnostic & DAR Codes
+ * Missing bit fails `AUDIT_FULL_MASK` inside `audit::mod` with
+ * `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const AUDIT_VERIFY_BATON_BIT: u32 = 0x04;                                                                      // ==| || [PIN] BIT=0x04  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -164,77 +184,152 @@ pub const AUDIT_VERIFY_BATON_BIT: u32 = 0x04;                                   
 /**
  * Quad-state T4 outcome for `audit::verify` Block 4 policy grading (`+1/0/-1/-2`).
  *
- * # Diagnostic & DAR Mapping
- * - `Proceed (+1)`: `AuditTier::Standard` verified with zero hard errors.
- * - `Await (0)`: clean `AuditTier::Minimal` or `AuditTier::AlignedOutdated` resting cleanly.
- * - `Rollback (-1)`: `AuditTier::Misaligned` emitting localized `DIAG_AUDT_0401..0405` tickets.
- * - `Halt (-2)`: lower-leaf interlock or verifier self-audit failure (`E-AUDT-0406`).
+ * # Variants
+ * - `Proceed = 1`: `AuditTier::Standard` verified with zero hard errors.
+ * - `Await = 0`: clean `AuditTier::Minimal` or `AuditTier::AlignedOutdated` resting cleanly.
+ * - `Rollback = -1`: `AuditTier::Misaligned` emitting localized `DIAG_AUDT_0401..0405` tickets.
+ * - `Halt = -2`: lower-leaf interlock or verifier self-audit failure.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(i8)]` single-byte signed discriminant carried directly inside `AuditVerifyFlightCard`.
+ *
+ * # Invariants
+ * Discriminants map strictly to Track 0 quad-state signs (`+1`, `0`, `-1`, `-2`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `Rollback (-1)`: `[E-AUDT-0401..0405]` localized `[B4:A.n]` tickets.
+ * - `Halt (-2)`: `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_ST    ||
 #[repr(i8)]                                                                                                          // | || [O.4] ST_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] ST_DRV    ||
 pub enum AuditVerifyStatus {                                                                                         // | || [O.4] ST_DEF    ||
-    /** Block 4 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`). */                                // | || [O.4] ST_D1     ||
+    /**
+     * Block 4 graded `+1:STANDARD` cleanly with zero hard errors (`+1:PROCEED`).
+     */                                                                                                              // | || [O.4] ST_D1     ||
     Proceed = 1,                                                                                                   // ==| || [+1] PROCEED    ||
-    /** Clean `0:MINIMAL` or `-1:OUTDATED` Block 4 resting with zero errors (`0:AWAIT`). */                          // | || [O.4] ST_D2     ||
+    /**
+     * Clean `0:MINIMAL` or `-1:OUTDATED` Block 4 resting with zero errors (`0:AWAIT`).
+     */                                                                                                              // | || [O.4] ST_D2     ||
     Await = 0,                                                                                                       // | || [0] AWAIT       ||
-    /** Hard Block 4 errors emitted via localized `DIAG_AUDT_0401..0405` DAR tickets. */                             // | || [O.4] ST_D3     ||
+    /**
+     * Hard Block 4 errors emitted via localized `[E-AUDT-0401..0405]` DAR tickets.
+     */                                                                                                              // | || [O.4] ST_D3     ||
     Rollback = -1,                                                                                                   // | || [-1] ROLLBACK   ||
-    /** Lower-leaf interlock or verifier self-audit failure (`NULL:HALT`). */                                        // | || [O.4] ST_D4     ||
+    /**
+     * Lower-leaf interlock or verifier self-audit failure (`[E-AUDT-0406 | Tryte5 243/0xF3]`).
+     */                                                                                                              // | || [O.4] ST_D4     ||
     Halt = -2,                                                                                                       // | || [NULL] HALT     ||
 }                                                                                                                    // | || [O.4] ST_END    ||
 /**
  * Fixed 12-byte `#[repr(C)]` zero-padding `audit::verify` Flight Card POD emitted in Block 5.
  *
- * # ABI Layout (`12` bytes, alignment `4`, zero hidden padding)
- * `error_count (4B) + gap_count (4B) + macro_cpi (1B) + micro_si (1B) + safe_flag (1B) +`
- * `reserved (1B) = 12B` (pinned statically in Block 4 `A.1`).
+ * # Fields
+ * `error_count`, `gap_count`, `macro_cpi`, `micro_si`, `safe_flag`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `12` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u32 (4B) + i8 (1B) + i8 (1B) + u8 (1B) + u8 (1B) = 12B`.
+ *
+ * # Invariants
+ * Synthesized once (`1x`) from [`audit_verify_proof_sheet`]; `reserved` must remain `0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Projected onto `"CLEAR"`, `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`,
+ * `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`, or `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.4] DOC_FC    ||
 #[repr(C)]                                                                                                           // | || [O.4] FC_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] FC_DRV    ||
 pub struct AuditVerifyFlightCard {                                                                                   // | || [O.4] FC_DEF    ||
-    /** `1` if `AuditTier::Misaligned`, else `0`. */                                                                 // | || [O.4] FC_D1     ||
+    /**
+     * `1` if `AuditTier::Misaligned`, else `0`.
+     */                                                                                                              // | || [O.4] FC_D1     ||
     pub error_count: u32,                                                                                            // | || [POD] ERRORS    ||
-    /** Count of itemized upgrade debt gaps (`gaps.len()`). */                                                       // | || [O.4] FC_D2     ||
+    /**
+     * Count of itemized upgrade debt gaps (`gaps.len()`).
+     */                                                                                                              // | || [O.4] FC_D2     ||
     pub gap_count: u32,                                                                                              // | || [POD] GAPS      ||
-    /** Macro CPI- rail ground clarity (`+1` clear, `-2` trip). */                                                   // | || [O.4] FC_D3     ||
+    /**
+     * Macro CPI- rail ground clarity (`+1` clear, `-2` trip).
+     */                                                                                                              // | || [O.4] FC_D3     ||
     pub macro_cpi: i8,                                                                                               // | || [POD] MACRO     ||
-    /** Micro -SI rail verdict (`+1/0/-1/-2`). */                                                                    // | || [O.4] FC_D4     ||
+    /**
+     * Micro -SI rail verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] FC_D4     ||
     pub micro_si: i8,                                                                                                // | || [POD] MICRO     ||
-    /** `1` when zero destructive ops and zero Block 2/3/5 leaks occurred, else `0`. */                              // | || [O.4] FC_D5     ||
+    /**
+     * `1` when zero destructive ops and zero Block 2/3/5 leaks occurred, else `0`.
+     */                                                                                                              // | || [O.4] FC_D5     ||
     pub safe_flag: u8,                                                                                               // | || [POD] SAFE      ||
-    /** Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`). */                                      // | || [O.4] FC_D6     ||
+    /**
+     * Explicit zero alignment tail locking exact 12-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] FC_D6     ||
     pub reserved: u8,                                                                                                // | || [POD] PAD       ||
 }                                                                                                                  // ==| || [POD] END_FC    ||
 /**
  * Fixed 16-byte `#[repr(C)]` zero-padding `audit::verify` Proof Sheet POD synthesized in `A.5`.
  *
+ * # Fields
+ * `earned_baton`, `criteria_mask`, `escalation_code`, `sec1_verify..sec4_emerge`, `validity`,
+ * `soundness`, `t4_verdict`, and `reserved`.
+ *
+ * # ABI & Memory Layout
+ * `#[repr(C)]`, exact `16` bytes, alignment `4`, zero hidden padding:
+ * `u32 (4B) + u16 (2B) + u16 (2B) + 7 * i8 (7B) + u8 (1B) = 16B`.
+ *
+ * # Invariants
  * Interlocks downward on `AUDIT_TYPES_SEALED == 1` and `AUDIT_SCAN_SEALED == 1`, locking
  * `earned_baton` non-zero (`0x04` in high 16 bits) strictly when `validity > 0` and `t4 >= 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * Encodes `escalation_code = 406` (`[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`) on halt or `403`
+ * (`[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`) on rollback.
  */                                                                                                                  // | || [O.4] DOC_PS    ||
 #[repr(C)]                                                                                                           // | || [O.4] PS_REPR   ||
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] PS_DRV    ||
 pub struct AuditVerifyProofSheet {                                                                                   // | || [O.4] PS_DEF    ||
-    /** Earned baton word (`AUDIT_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`). */                            // | || [O.4] PS_D1     ||
+    /**
+     * Earned baton word (`AUDIT_VERIFY_BATON_BIT = 0x04` in high 16 bits, else `0`).
+     */                                                                                                              // | || [O.4] PS_D1     ||
     pub earned_baton: u32,                                                                                           // | || [POD] PS_BTN    ||
-    /** Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold). */                               // | || [O.4] PS_D2     ||
+    /**
+     * Four-bit pass mask across Sec 1..Sec 4 (`0x000F` when all 4 sections hold).
+     */                                                                                                              // | || [O.4] PS_D2     ||
     pub criteria_mask: u16,                                                                                          // | || [POD] PS_MSK    ||
-    /** DAR escalation subcode (`0` none, `403` rollback, `406` halt). */                                            // | || [O.4] PS_D3     ||
+    /**
+     * DAR escalation subcode (`0` none, `403` rollback, `406` halt).
+     */                                                                                                              // | || [O.4] PS_D3     ||
     pub escalation_code: u16,                                                                                        // | || [POD] PS_ESC    ||
-    /** Section 1 static calipers verdict (`+1` or `-2`). */                                                         // | || [O.4] PS_D4     ||
+    /**
+     * Section 1 static calipers verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D4     ||
     pub sec1_verify: i8,                                                                                             // | || [POD] PS_S1     ||
-    /** Section 2 self-audit verdict (`+1` or `-2`). */                                                              // | || [O.4] PS_D5     ||
+    /**
+     * Section 2 self-audit verdict (`+1` or `-2`).
+     */                                                                                                              // | || [O.4] PS_D5     ||
     pub sec2_validate: i8,                                                                                           // | || [POD] PS_S2     ||
-    /** Section 3 triad gate verdict (`+1/0/-1/-2`). */                                                              // | || [O.4] PS_D6     ||
+    /**
+     * Section 3 triad gate verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D6     ||
     pub sec3_triad: i8,                                                                                              // | || [POD] PS_S3     ||
-    /** Section 4 emergence verdict (`+1/0/-1/-2`). */                                                               // | || [O.4] PS_D7     ||
+    /**
+     * Section 4 emergence verdict (`+1/0/-1/-2`).
+     */                                                                                                              // | || [O.4] PS_D7     ||
     pub sec4_emerge: i8,                                                                                             // | || [POD] PS_S4     ||
-    /** Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED). */                                                // | || [O.4] PS_D8     ||
+    /**
+     * Formal validity (`+1` VALID, `-1` INVALID, `-2` CONFUSED).
+     */                                                                                                              // | || [O.4] PS_D8     ||
     pub validity: i8,                                                                                                // | || [POD] PS_VAL    ||
-    /** Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND). */                                                     // | || [O.4] PS_D9     ||
+    /**
+     * Live soundness (`+1` SOUND, `0` AWAIT, `-1` UNSOUND).
+     */                                                                                                              // | || [O.4] PS_D9     ||
     pub soundness: i8,                                                                                               // | || [POD] PS_SND    ||
-    /** Monotone meet (`min`) across `sec1_verify..sec4_emerge`. */                                                  // | || [O.4] PS_D10    ||
+    /**
+     * Monotone meet (`min`) across `sec1_verify..sec4_emerge`.
+     */                                                                                                              // | || [O.4] PS_D10    ||
     pub t4_verdict: i8,                                                                                              // | || [POD] PS_T4     ||
-    /** Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`). */                                      // | || [O.4] PS_D11    ||
+    /**
+     * Explicit zero alignment tail locking exact 16-byte C-ABI size (`0`).
+     */                                                                                                              // | || [O.4] PS_D11    ||
     pub reserved: u8,                                                                                                // | || [POD] PS_PAD    ||
 }                                                                                                                  // ==| || [POD] END_PS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
@@ -272,6 +367,20 @@ pub struct AuditVerifyProofSheet {                                              
  * [`DarRepairTicket`] errors (`DIAG_AUDT_0401..0405`) on `NULL:ERROR` violations and recording
  * `[AUDIT]` tier counters cleanly on `report`.
  *
+ * # Arguments
+ * - `path`: Logical or on-disk file path used for kind hints and diagnostic reporting.
+ * - `text`: Full UTF-8 source text of the inspected file.
+ * - `kind`: Classified [`MetadataFileKind`] governing structural grain rules.
+ * - `rules`: Active [`RuleSet`] configuration toggles and column ceilings.
+ * - `report`: Mutable [`CheckReport`] receiving localized DAR tickets and tier tallies.
+ *
+ * # Returns
+ * Complete [`AuditAssessment`] containing graded [`AuditTier`], extracted
+ * [`AuditContractProfile`], and non-blocking upgrade gap strings.
+ *
+ * # Panics & Invariants
+ * Never panics; thin delegator calling [`audit_audit_scoped`] with [`AuditScope::WholeFile`].
+ *
  * # Diagnostic & DAR Codes
  * - `[E-AUDT-0401 | Tryte5 244/0xF4 Rollback]`: Missing Block 4 Audit banner or JSON key.
  * - `[E-AUDT-0402 | Tryte5 249/0xF9 TrapBounds]`: Block 4 bench, A.0 order, or JSON drift.
@@ -287,6 +396,27 @@ pub fn audit_audit_with_rules(                                                  
 /**
  * Audits Block 4 QA Bench with explicit whole-file vs block-unit [`AuditScope`], emitting
  * localized `[B4:A.n]` [`DarRepairTicket`]s through [`CheckReport::push_dar_issue`].
+ *
+ * # Arguments
+ * - `path`: Logical or on-disk file path used for kind rules and issue locations.
+ * - `text`: Full UTF-8 source text containing the Block 4 span under inspection.
+ * - `kind`: Classified [`MetadataFileKind`] governing frame, open-border, JSON, or generic checks.
+ * - `rules`: Active [`RuleSet`] governing strict 5-Block, non-destructive, and honesty checks.
+ * - `_scope`: Explicit [`AuditScope`] discriminator (`WholeFile` vs `SingleBlock`).
+ * - `report`: Mutable [`CheckReport`] recording localized DAR tickets and `[AUDIT]` counters.
+ *
+ * # Returns
+ * Complete [`AuditAssessment`] carrying final [`AuditTier`], profile, and non-blocking gaps.
+ *
+ * # Panics & Invariants
+ * Never panics; always invokes `report.record_audit_tier` once before returning.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0401 | Tryte5 244/0xF4 Rollback]`: Missing Block 4 banner (`[B4:A.0]`).
+ * - `[E-AUDT-0402 | Tryte5 249/0xF9 TrapBounds]`: Audit Frame or A.0 geometry drift (`[B4:A.0]`).
+ * - `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`: Contract honesty contradiction (`[B4:A.6]`).
+ * - `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`: Destructive op, C++/Cargo table, or leak (`[B4:A.2]`).
+ * - `[E-AUDT-0405 | Tryte5 244/0xF4 Rollback]`: Unknown/conflicting class/subclass (`[B4:A.6]`).
  */                                                                                                                  // | || [B.1] DOC_SCP   ||
 pub fn audit_audit_scoped(                                                                                           // | || [B.1] FN_SCP    ||
     path: &Path, text: &str, kind: MetadataFileKind, rules: &RuleSet,                                                // | || [B.1] SCP_A1    ||
@@ -346,6 +476,24 @@ pub fn audit_audit_scoped(                                                      
 // || | DOC: HOW  - Evaluates frame, Z-relief, QA map, rooms, 4-sections, DAR_MAP, Proof Sheet, Shell/JSON/JSONC gaps.  | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: `collect_audit_gaps` & `collect_v02_audit_gaps` ([MIN/REQ]) ]-------------------------------------- | || [B.2.1] POLICY  ||
 // || | - - [ Group B.2.1.a: Multi-Grain Audit Gap Collection ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+/**
+ * Resolves the active open-border column ceiling for Markdown, JSONC, or AsciiDoc Block 4 spans.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] of the file under inspection.
+ * - `rules`: Active [`RuleSet`] carrying Markdown and AsciiDoc open-border column limits.
+ *
+ * # Returns
+ * Column ceiling (`usize`) matching `md_ceiling_cols`, `JSON_OPEN_CEILING_COLS`, or
+ * `adoc_ceiling_cols`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure branch over `kind` and `rules`.
+ *
+ * # Diagnostic & DAR Codes
+ * Used alongside `detected_vault_cols` to prevent false `[E-AUDT-0402 | Tryte5 249/0xF9
+ * TrapBounds]` or transitional-hull gap reports on `100`-col open-border documents.
+ */                                                                                                                  // | || [B.2] DOC_AOC   ||
 fn audit_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {                                            // | || [B.2] FN_AOC    ||
     match kind {                                                                                                     // | || [B.2] AOC_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.2] AOC_MD    ||
@@ -353,7 +501,28 @@ fn audit_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {       
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.2] AOC_DF    ||
     }                                                                                                                // | || [B.2] AOC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_AOCE   ||
-#[allow(clippy::too_many_lines)]                                                                                     // | || [B.2] CAG_AL    ||
+/**
+ * Collects non-blocking Block 4 upgrade debt gaps across all 16 file kinds and 4 grains.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] governing vault, open-border, JSON, or C-specific debt.
+ * - `rules`: Active [`RuleSet`] toggles for frame width, Z-relief, QA map, flow gate & contracts.
+ * - `profile`: Extracted [`AuditContractProfile`] from `audit::scan`.
+ * - `no_hard_err`: `true` when zero hard `NULL:ERROR` violations occurred, enabling `v0.2.0`
+ *   upgrade debt checks.
+ * - `gaps`: Mutable gap vector appended with human-readable debt labels (`minimal:*` / `legacy:*`).
+ *
+ * # Returns
+ * `()` after appending every applicable Block 4 structural gap to `gaps`.
+ *
+ * # Panics & Invariants
+ * Never panics; never emits hard `CheckReport` errors (non-blocking tier classification only).
+ *
+ * # Diagnostic & DAR Codes
+ * Non-blocking debt drives `AuditTier::Minimal` / `AlignedOutdated` (`[Tryte5 245/0xF5 Await]`)
+ * rather than hard `[E-AUDT-0401..0405]` errors.
+ */                                                                                                                  // | || [B.2] DOC_CAG   ||
+#[allow(clippy::too_many_lines)]                                                                                     // | || [B.2] AL_CAG    ||
 fn collect_audit_gaps(                                                                                               // | || [B.2] FN_CAG    ||
     kind: MetadataFileKind, rules: &RuleSet, profile: &AuditContractProfile, no_hard_err: bool,                      // | || [B.2] CAG_A1    ||
     gaps: &mut Vec<String>,                                                                                          // | || [B.2] CAG_A2    ||
@@ -478,6 +647,25 @@ fn collect_audit_gaps(                                                          
     }                                                                                                                // | || [B.2] CAG_CE2   ||
     if no_hard_err { collect_v02_audit_gaps(kind, profile, gaps); }                                                  // | || [B.2] CAG_V02   ||
 }                                                                                                                    // | || [B.2] FN_CAGE   ||
+/**
+ * Collects `v0.2.0` living-schema Block 4 upgrade gaps (dotted class, `schema_tier`,
+ * tri-audience WHY, and Tablet 4x4 proof requirements) when no hard errors are present.
+ *
+ * # Arguments
+ * - `kind`: Classified [`MetadataFileKind`] restricting `v0.2.0` checks to tracked framed formats.
+ * - `profile`: Extracted [`AuditContractProfile`] holding declared `@audit_contract` keys.
+ * - `gaps`: Mutable gap list receiving `legacy:v0.2-*` or `minimal:schema-tier-minimum` entries.
+ *
+ * # Returns
+ * `()` after evaluating `v0.2.0` schema debt for tracked framed formats.
+ *
+ * # Panics & Invariants
+ * Never panics; exits early for untracked formats or files lacking a Block 4 frame.
+ *
+ * # Diagnostic & DAR Codes
+ * Non-blocking upgrade advisories routing cleanly to `0:MINIMAL` or `-1:OUTDATED`
+ * (`[Tryte5 245/0xF5 Await]`); never trips `[E-AUDT-0401..0406]`.
+ */                                                                                                                  // | || [B.2] DOC_V02   ||
 fn collect_v02_audit_gaps(                                                                                           // | || [B.2] FN_V02    ||
     kind: MetadataFileKind, profile: &AuditContractProfile, gaps: &mut Vec<String>,                                  // | || [B.2] FN_V02B   ||
 ) {                                                                                                                  // | || [B.2] FN_V02C   ||
@@ -553,12 +741,57 @@ fn collect_v02_audit_gaps(                                                      
 // || | DOC: HOW  - Maps `DIAG_AUDT_0401..0405` -> `[B4:A.0|A.2|A.6]` and records tier on `CheckReport`.                | || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: `finalize_audit_assessment` & `eval_audit_verify_status` ([MIN/REQ]) ]----------------------------- | || [B.3.1] FIN     ||
 // || | - - [ Group B.3.1.a: DAR Room Mapping, Finalizer & T4 Verifier Status ] - - - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+/**
+ * Maps a Block 4 [`OmniDiagCode`] to its localized `[B4:A.n]` room, Z-depth, and repair tier.
+ *
+ * # Arguments
+ * - `code`: Structured `DIAG_AUDT_*` diagnostic preset emitted for a hard Block 4 failure.
+ *
+ * # Returns
+ * Tuple `(room, z_depth, repair_tier)` routing geometry/banner errors to `"A.0"` (`Z=+1`),
+ * destructive/leak faults to `"A.2"` (`Z=0`), and contract/class faults to `"A.6"` (`Z=-1`).
+ *
+ * # Panics & Invariants
+ * Never panics; deterministic total mapping covering every `DIAG_AUDT_0401..0405` code.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0402 | Tryte5 249/0xF9 TrapBounds]` -> `("A.0", +1, Tier1Mechanical)`.
+ * - `[E-AUDT-0401 | Tryte5 244/0xF4 Rollback]` -> `("A.0", +1, Tier2Semantic)`.
+ * - `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]` -> `("A.2", 0, Tier2Semantic)`.
+ * - `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]` & `[E-AUDT-0405 | Tryte5 244/0xF4 Rollback]`
+ *   -> `("A.6", -1, Tier2Semantic)`.
+ */                                                                                                                  // | || [B.3] DOC_DRA   ||
 fn dar_room_and_tier_for_audit(code: OmniDiagCode) -> (&'static str, i8, DarRepairTier) {                            // | || [B.3] FN_DRA    ||
     if code == DIAG_AUDT_GEOMETRY_DRIFT { return ("A.0", 1, DarRepairTier::Tier1Mechanical); }                       // | || [B.3] DRA_GE    ||
     if code == DIAG_AUDT_BANNER_MISSING { return ("A.0", 1, DarRepairTier::Tier2Semantic); }                         // | || [B.3] DRA_BN    ||
     if code == DIAG_AUDT_DESTRUCTIVE_LEAK { return ("A.2", 0, DarRepairTier::Tier2Semantic); }                       // | || [B.3] DRA_DL    ||
     ("A.6", -1, DarRepairTier::Tier2Semantic)                                                                      // ==| || [B.3] DRA_DF    ||
 }                                                                                                                    // | || [B.3] FN_DRAE   ||
+/**
+ * Emits localized `[B4:A.n]` [`DarRepairTicket`] issues, computes the final [`AuditTier`],
+ * updates `report` tier counters, and assembles the returned [`AuditAssessment`].
+ *
+ * # Arguments
+ * - `path`: Inspected file path attached to each emitted DAR issue.
+ * - `kind`: Classified [`MetadataFileKind`] controlling open-border and legacy heuristics.
+ * - `rules`: Active [`RuleSet`] controlling `vault_cols` and `audit_allow_minimal_skeleton`.
+ * - `profile`: Extracted [`AuditContractProfile`] moved into the final [`AuditAssessment`].
+ * - `hard_errors`: Collected `(line_no, code, message, remediation)` hard violation tuples.
+ * - `gaps`: Collected non-blocking upgrade gap strings moved into [`AuditAssessment`].
+ * - `report`: Mutable [`CheckReport`] receiving DAR issues and `record_audit_tier(tier)`.
+ *
+ * # Returns
+ * Final [`AuditAssessment`] pairing computed [`AuditTier`] with `profile` and `gaps`.
+ *
+ * # Panics & Invariants
+ * Never panics; emits every hard error via [`CheckReport::push_dar_issue`] before grading
+ * `Misaligned`, and guarantees `record_audit_tier` executes exactly once.
+ *
+ * # Diagnostic & DAR Codes
+ * - Non-empty `hard_errors` -> emits `[E-AUDT-0401..0405]` DAR tickets and `Misaligned`.
+ * - Empty `hard_errors` & empty `gaps` -> `Standard` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Empty `hard_errors` & non-empty `gaps` -> `Minimal` or `AlignedOutdated` (`245/0xF5`).
+ */                                                                                                                  // | || [B.3] DOC_FIN   ||
 fn finalize_audit_assessment(                                                                                        // | || [B.3] FN_FIN    ||
     path: &Path, kind: MetadataFileKind, rules: &RuleSet, profile: AuditContractProfile,                             // | || [B.3] FIN_A1    ||
     hard_errors: Vec<(Option<usize>, OmniDiagCode, String, &'static str)>, gaps: Vec<String>,                        // | || [B.3] FIN_A2    ||
@@ -597,10 +830,20 @@ fn finalize_audit_assessment(                                                   
 /**
  * Projects an [`AuditAssessment`] into its quad-state [`AuditVerifyStatus`].
  *
+ * # Arguments
+ * - `assessment`: Completed [`AuditAssessment`] produced by [`audit_audit_scoped`].
+ *
+ * # Returns
+ * [`AuditVerifyStatus::Proceed`] for `Standard`, [`AuditVerifyStatus::Await`] for `Minimal`
+ * or `AlignedOutdated`, and [`AuditVerifyStatus::Rollback`] for `Misaligned`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure total match over [`AuditTier`].
+ *
  * # Diagnostic & DAR Codes
- * - `AuditTier::Standard` -> `Proceed (+1)`
- * - `AuditTier::Minimal` / `AlignedOutdated` -> `Await (0)`
- * - `AuditTier::Misaligned` -> `Rollback (-1)` (`DIAG_AUDT_0401..0405`)
+ * - `AuditTier::Standard` -> `Proceed (+1)` (`[Tryte5 246/0xF6 Proceed]`).
+ * - `AuditTier::Minimal` / `AlignedOutdated` -> `Await (0)` (`[Tryte5 245/0xF5 Await]`).
+ * - `AuditTier::Misaligned` -> `Rollback (-1)` (`[E-AUDT-0401..0405]` emitted on report).
  */                                                                                                                  // | || [B.3] DOC_EVV   ||
 #[must_use]                                                                                                          // | || [B.3] MU_EVV    ||
 pub fn eval_audit_verify_status(assessment: &AuditAssessment) -> AuditVerifyStatus {                                 // | || [B.3] FN_EVV    ||
@@ -650,7 +893,20 @@ const _: () = assert!(AUDIT_TYPES_SEALED == 1 && AUDIT_SCAN_SEALED == 1);       
 const _: () = assert!(audit_types_static_proof() && audit_scan_static_proof());                                      // | || [A.1] PIN_SP    ||
 /**
  * Compile-time `const` proof certifying Rung-6D (`0x04`) `audit::verify` ABI sizes and downward
- * interlock on `AUDIT_TYPES_SEALED` + `AUDIT_SCAN_SEALED`.
+ * interlock on `AUDIT_TYPES_SEALED` and `AUDIT_SCAN_SEALED`.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` when `AuditVerifyFlightCard` (`12` B), `AuditVerifyProofSheet` (`16` B), Rev `5`,
+ * baton `0x04`, lower Block 4 leaf seals/proofs, and `AUDIT_VERIFY_MODULE_ID` all hold.
+ *
+ * # Panics & Invariants
+ * Never panics; pure `const fn` mirrored by compile-time `const _: () = assert!(...)` pins.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` return trips `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` inside `audit_verify_self_audit`.
  */                                                                                                                  // | || [A.1] DOC_SP    ||
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn audit_verify_static_proof() -> bool {                                                                   // | || [A.1] FN_SP     ||
@@ -675,8 +931,21 @@ pub const fn audit_verify_static_proof() -> bool {                              
  * Runs a zero-I/O self-audit over `audit::verify` confirming clean `0:MINIMAL` / `-1:OUTDATED` /
  * `+1:STANDARD` grading and localized `[B4:A.2]` `DIAG_AUDT_DESTRUCTIVE_LEAK` DAR tickets.
  *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `Ok(())` when static calipers, clean skeleton grading, and destructive-op ticket emission pass.
+ *
  * # Errors
- * Returns `"E-AUDT-0406"` if static calipers, tier grading, or DAR ticket emission fails.
+ * Returns `Err("E-AUDT-0406")` if static calipers, tier grading, or DAR ticket emission fails.
+ *
+ * # Panics & Invariants
+ * Never panics; executes strictly over in-memory string literals with zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`: broken caliper or verifier self-audit failure.
+ * - Exercises `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]` via synthetic destructive `rm -rf` probe.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn audit_verify_self_audit() -> Result<(), &'static str> {                                                       // | || [A.2] FN_SA     ||
     if !audit_verify_static_proof() { return Err("E-AUDT-0406"); }                                                   // | || [A.2] SA_SP     ||
@@ -713,6 +982,23 @@ pub fn audit_verify_self_audit() -> Result<(), &'static str> {                  
 // || | DAR_ROW_4 | NULL:HALT   | Tryte5 243 (0xF3) | E-AUDT-0406 | Broken ABI pin or verifier self-audit halts leaf.   | || [A.3] DAR_4     ||
 /**
  * Triad gate pairing [`audit_verify_static_proof`] with [`eval_audit_verify_status`].
+ *
+ * # Arguments
+ * - `assessment`: Optional [`AuditAssessment`] to project (`None` for standby `Proceed`).
+ *
+ * # Returns
+ * [`AuditVerifyStatus::Halt`] when static calipers fail; [`AuditVerifyStatus::Proceed`] for
+ * `None`; otherwise [`eval_audit_verify_status`] over the supplied assessment.
+ *
+ * # Panics & Invariants
+ * Never panics; pure inspection over static pins and borrowed assessment state.
+ *
+ * # Diagnostic & DAR Codes
+ * - `Proceed (+1)`: `[Tryte5 246/0xF6 Proceed]` (`CLEAR`).
+ * - `Await (0)`: `[Tryte5 245/0xF5 Await]` (`CLEAR`, clean `0:MINIMAL`/`-1:OUTDATED`).
+ * - `Rollback (-1)`: `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]` /
+ *   `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`.
+ * - `Halt (-2)`: `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] MU_TG     ||
 pub fn audit_verify_triad_gate(assessment: Option<&AuditAssessment>) -> AuditVerifyStatus {                          // | || [A.3] FN_TG     ||
@@ -733,6 +1019,21 @@ pub fn audit_verify_triad_gate(assessment: Option<&AuditAssessment>) -> AuditVer
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.4] CLIPPY    ||
 mod tests {                                                                                                          // | || [A.4] MOD_OPEN  ||
     use super::*;                                                                                                    // | || [A.4] USE_SUPER ||
+    /**
+     * Section 1 (Always Pass) inline test verifying `+1:STANDARD` JSONC Block 4 grading.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when an open-border JSONC Block 4 fixture grades `Standard` with `0` errors.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!` if valid JSONC Block 4 verification regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Proves clean JSONC Block 4 yields zero `[E-AUDT-0401..0405]` tickets (`246/0xF6`).
+     */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_ATTR   ||
     fn test_audit_verify_sec1_always_pass_json_and_jsonc() {                                                         // | || [A.4] SEC1_PASS ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T1_R      ||
@@ -761,6 +1062,21 @@ mod tests {                                                                     
         assert_eq!(a.tier, AuditTier::Standard);                                                                     // | || [A.4] T1_ST     ||
         assert_eq!(rep.error_count(), 0);                                                                            // | || [A.4] T1_ERR    ||
     }                                                                                                                // | || [A.4] T1_END    ||
+    /**
+     * Section 2 (Never Fail) inline test checking localized `[B4:A.6]` class-conflict DAR tickets.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when a bogus Shell Block 4 class grades `Misaligned` with a `[B4:A.6]` DAR ticket.
+     *
+     * # Panics & Invariants
+     * Panics via `assert_eq!`/`expect` if `DIAG_AUDT_CLASS_CONFLICT` localization drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards `[E-AUDT-0405 | Tryte5 244/0xF4 Rollback]` routing to Block 4 room `"A.6"`.
+     */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_audit_verify_sec2_never_fail_emits_localized_dar_tickets() {                                             // | || [A.4] SEC2_FAIL ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T2_R      ||
@@ -778,6 +1094,21 @@ mod tests {                                                                     
         assert_eq!(tk.coord.block, Some(4));                                                                         // | || [A.4] T2_BK     ||
         assert_eq!(tk.coord.room.as_deref(), Some("A.6"));                                                           // | || [A.4] T2_RM     ||
     }                                                                                                                // | || [A.4] T2_END    ||
+    /**
+     * Section 3 (Invariants) inline test verifying missing-banner errors and Generic `Minimal`.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when missing Rust Block 4 emits `0401` and plain Generic text grades `Minimal`.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if banner enforcement or Generic fallback regresses.
+     *
+     * # Diagnostic & DAR Codes
+     * Guards `[E-AUDT-0401 | Tryte5 244/0xF4 Rollback]` and Generic `[Tryte5 245/0xF5 Await]`.
+     */                                                                                                              // | || [A.4] DOC_T3    ||
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_audit_verify_sec3_invariants_generic_and_missing_banner() {                                              // | || [A.4] SEC3_INV  ||
         let rules = RuleSet::default();                                                                              // | || [A.4] T3_R      ||
@@ -792,6 +1123,21 @@ mod tests {                                                                     
             MetadataFileKind::Generic, &rules, &mut r_gen);                                                          // | || [A.4] T3_G1     ||
         assert_eq!(a_gen.tier, AuditTier::Minimal);                                                                  // | || [A.4] T3_GM     ||
     }                                                                                                                // | || [A.4] T3_END    ||
+    /**
+     * Section 4 (Emergence) inline test verifying 16B ProofSheet, FlightCard, and `0x04` commit.
+     *
+     * # Arguments
+     * None.
+     *
+     * # Returns
+     * `()` when self-audit passes, ProofSheet is valid/sound, and baton `0x04` commits cleanly.
+     *
+     * # Panics & Invariants
+     * Panics via `assert!`/`assert_eq!` if ProofSheet synthesis or Commit Law drifts.
+     *
+     * # Diagnostic & DAR Codes
+     * Certifies zero `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` failures on leaf baton `0x04`.
+     */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
     fn test_audit_verify_sec4_emergence_proof_sheet_and_commit() {                                                   // | || [A.4] SEC4_EMER ||
         let ps = audit_verify_proof_sheet(None);                                                                     // | || [A.4] T4_PS     ||
@@ -815,6 +1161,21 @@ mod tests {                                                                     
 /**
  * Evaluates Rung-6D (`0x04`) `audit::verify` calipers and localized DAR self-audit once (`1x`),
  * returning a fixed 16-byte [`AuditVerifyProofSheet`] packing `AUDIT_VERIFY_BATON_BIT` (`0x04`).
+ *
+ * # Arguments
+ * - `assessment`: Optional [`AuditAssessment`] fed into Section 3 [`audit_verify_triad_gate`].
+ *
+ * # Returns
+ * A 16-byte `#[repr(C)]` [`AuditVerifyProofSheet`] with monotone meet `t4_verdict`, validity,
+ * soundness, escalation subcode, and `earned_baton` (`0x04 << 16` when valid and `t4 >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; deterministic single-pass (`1x`) synthesizer consumed by Block 5 FlightCard.
+ *
+ * # Diagnostic & DAR Codes
+ * - `escalation_code == 0`: clean (`[Tryte5 246/0xF6 Proceed]` or `[Tryte5 245/0xF5 Await]`).
+ * - `escalation_code == 403`: rollback (`[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`).
+ * - `escalation_code == 406`: halt (`[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn audit_verify_proof_sheet(assessment: Option<&AuditAssessment>) -> AuditVerifyProofSheet {                     // | || [A.5] FN_PS     ||
@@ -878,11 +1239,23 @@ pub fn audit_verify_proof_sheet(assessment: Option<&AuditAssessment>) -> AuditVe
 /**
  * Synthesizes a 12-byte [`AuditVerifyFlightCard`] from [`audit_verify_proof_sheet`] once (`1x`).
  *
+ * # Arguments
+ * - `assessment`: Optional [`AuditAssessment`] whose error, gap, and safety flags are packed.
+ *
+ * # Returns
+ * A 12-byte `#[repr(C)]` [`AuditVerifyFlightCard`] pairing assessment telemetry with T4 rails.
+ *
+ * # Panics & Invariants
+ * Never panics; invokes [`audit_verify_proof_sheet`] once (`1x`) and sets `safe_flag = 1` when
+ * neither destructive ops nor Block 2/3/5 leakage appeared.
+ *
  * # Diagnostic & DAR Codes
- * - `+1:STANDARD` assessment -> `macro_cpi = +1`, `micro_si = +1` (`CLEAR:PROCEED`)
- * - Clean `0:MINIMAL` / `-1:OUTDATED` -> `micro_si = 0` (`CLEAR:AWAIT`)
- * - `NULL:ERROR` (`Misaligned`) -> `micro_si = -1` (`E-AUDT-0403` / `E-AUDT-0404`)
- * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2` (`E-AUDT-0406`)
+ * - `+1:STANDARD` assessment -> `macro_cpi = +1`, `micro_si = +1` (`[Tryte5 246/0xF6 Proceed]`).
+ * - Clean `0:MINIMAL` / `-1:OUTDATED` -> `micro_si = 0` (`[Tryte5 245/0xF5 Await]`).
+ * - `NULL:ERROR` (`Misaligned`) -> `micro_si = -1`
+ *   (`[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]` / `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`).
+ * - Self-audit or caliper failure -> `macro_cpi = -2`, `micro_si = -2`
+ *   (`[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [C.1] DOC_FC    ||
 #[must_use]                                                                                                          // | || [C.1] MU_FC     ||
 pub fn audit_verify_flight_card(assessment: Option<&AuditAssessment>) -> AuditVerifyFlightCard {                     // | || [C.1] FN_FC     ||
@@ -906,11 +1279,35 @@ pub fn audit_verify_flight_card(assessment: Option<&AuditAssessment>) -> AuditVe
 }                                                                                                                    // | || [C.1] FN_FCE    ||
 /**
  * Returns `true` when `audit::verify` passes its calipers and localized DAR self-audit.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `true` if [`audit_verify_self_audit`] returns `Ok(())`, else `false`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-I/O readiness predicate consumed by `audit::audit_active_mask`.
+ *
+ * # Diagnostic & DAR Codes
+ * Returns `false` when `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` trips during self-audit.
  */                                                                                                                  // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_audit_verify_ready() -> bool { audit_verify_self_audit().is_ok() }                                       // ==| || [C.1] FN_RDY    ||
 /**
  * Returns `"READY"` or `"UNAVAILABLE"` for Rung-6D `audit::verify` leaf readiness telemetry.
+ *
+ * # Arguments
+ * None.
+ *
+ * # Returns
+ * `"READY"` when [`is_audit_verify_ready`] holds, otherwise `"UNAVAILABLE"`.
+ *
+ * # Panics & Invariants
+ * Never panics; returns a static ASCII status string.
+ *
+ * # Diagnostic & DAR Codes
+ * `"UNAVAILABLE"` signals `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]` on leaf `0x04`.
  */                                                                                                                  // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn audit_verify_status() -> &'static str {                                                                       // | || [C.1] FN_STS    ||
@@ -930,6 +1327,20 @@ pub fn audit_verify_status() -> &'static str {                                  
 // || | - rails    : Double-Rail Macro CPI- <-> Micro -SI + Triple-Rail Proof Card (proof_sheet_ref: Block 4 A.5)       | || [C.2] RAILS     ||
 /**
  * Projects [`AuditVerifyFlightCard`] onto its CPI-SI Double-Rail closing label.
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditVerifyFlightCard`] synthesized in `C.1`.
+ *
+ * # Returns
+ * Static rail label: `"TRIP:HALT"`, `"THROW:ROLLBACK"`, `"CLEAR:AWAIT"`, or `"CLEAR:PROCEED"`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"TRIP:HALT"` -> `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
+ * - `"THROW:ROLLBACK"` -> `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]` / `[E-AUDT-0404]`.
+ * - `"CLEAR:AWAIT"` / `"CLEAR:PROCEED"` -> `[Tryte5 245/0xF5]` / `[Tryte5 246/0xF6]`.
  */                                                                                                                  // | || [C.2] DOC_PRL   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PRL    ||
 pub const fn project_audit_verify_rail(card: &AuditVerifyFlightCard) -> &'static str {                               // | || [C.2] FN_PRL    ||
@@ -940,6 +1351,21 @@ pub const fn project_audit_verify_rail(card: &AuditVerifyFlightCard) -> &'static
 }                                                                                                                    // | || [C.2] FN_PRLE   ||
 /**
  * Projects [`AuditVerifyFlightCard`] onto its canonical static DAR diagnostic tag string.
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditVerifyFlightCard`] to classify.
+ *
+ * # Returns
+ * `"E-AUDT-0406"`, `"E-AUDT-0404"`, `"E-AUDT-0403"`, or `"CLEAR"`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` prioritizing halt before safety hazard before error.
+ *
+ * # Diagnostic & DAR Codes
+ * - `"E-AUDT-0406"` -> `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
+ * - `"E-AUDT-0404"` -> `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]` (`safe_flag == 0`).
+ * - `"E-AUDT-0403"` -> `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`.
+ * - `"CLEAR"` -> `[Tryte5 246/0xF6 Proceed]` / `[Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [C.2] DOC_TAG   ||
 #[must_use]                                                                                                          // | || [C.2] MU_TAG    ||
 pub const fn project_audit_verify_diag_tag(card: &AuditVerifyFlightCard) -> &'static str {                           // | || [C.2] FN_TAG    ||
@@ -950,6 +1376,18 @@ pub const fn project_audit_verify_diag_tag(card: &AuditVerifyFlightCard) -> &'st
 }                                                                                                                    // | || [C.2] FN_TAGE   ||
 /**
  * Projects [`AuditVerifyFlightCard`] onto its Track 0 Tryte5 sentinel byte (`243..=246`).
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditVerifyFlightCard`] to map.
+ *
+ * # Returns
+ * `243` (`0xF3 Halt`), `244` (`0xF4 Rollback`), `245` (`0xF5 Await`), or `246` (`0xF6 Proceed`).
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` mapping strictly onto `Tryte5Trunk` control bytes.
+ *
+ * # Diagnostic & DAR Codes
+ * Aligns 1:1 with [`project_audit_verify_rail`] across `[Tryte5 243/0xF3..246/0xF6]`.
  */                                                                                                                  // | || [C.2] DOC_PT5   ||
 #[must_use]                                                                                                          // | || [C.2] MU_PT5    ||
 pub const fn project_audit_verify_tryte5(card: &AuditVerifyFlightCard) -> u8 {                                       // | || [C.2] FN_PT5    ||
@@ -967,10 +1405,22 @@ pub const fn project_audit_verify_tryte5(card: &AuditVerifyFlightCard) -> u8 {  
 // || | - - [ Group C.3.1.a: `AUDIT_VERIFY_SEALED` ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
 /**
  * Earned compile-time joint baton certifying Rung-6D leaf 3 (`audit::verify`) closure (`1`).
+ *
+ * # Value & Invariants
+ * Constant scalar `1` verified at compile time by `audit/mod.rs` before releasing baton `0x08`.
+ *
+ * # Diagnostic & DAR Codes
+ * Unsealing (`!= 1`) blocks `can_commit_audit_verify` under `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [C.3] DOC_SLD   ||
 pub const AUDIT_VERIFY_SEALED: u32 = 1;                                                                            // ==| || [C.3] SEALED    ||
 /**
  * Block 5 closing alias pinning `AUDIT_VERIFY_MODULE_ID` for `@closing_contract` `module_id=true`.
+ *
+ * # Value & Invariants
+ * Identical to `AUDIT_VERIFY_MODULE_ID` and Block 1 `@id` (non-empty 7-bit ASCII).
+ *
+ * # Diagnostic & DAR Codes
+ * Verified by Block 5 `C.3` identity audits; missing ID triggers `[E-CLOS-0503]`.
  */                                                                                                                  // | || [C.3] DOC_CID   ||
 pub const AUDIT_VERIFY_CLOSING_ID: &str = AUDIT_VERIFY_MODULE_ID;                                                  // ==| || [C.3] CLOSE_ID  ||
 // || | proof_sheet_ref : Block 4 A.5 (VALID+SOUND) | coordinate : v0.2.0-dev | t4_state : +1:PROCEED                   | || [C.3] PROOF_REF ||
@@ -983,6 +1433,20 @@ pub const AUDIT_VERIFY_CLOSING_ID: &str = AUDIT_VERIFY_MODULE_ID;               
 // || | - - [ Group C.4.1.a: `can_commit_audit_verify` & `commit_audit_verify_baton` ] - - - - - - - - - - - - - - - -  | || [GRP] C.4.1.a   ||
 /**
  * Pure `const` Commit Law predicate verifying whether `card` may release leaf baton `0x04`.
+ *
+ * # Arguments
+ * - `card`: Reference to an [`AuditVerifyFlightCard`] under commit evaluation.
+ *
+ * # Returns
+ * `true` strictly when sealed, `error_count == 0`, `safe_flag == 1`, `macro_cpi > 0`,
+ * `micro_si >= 0`, and `reserved == 0`.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn` enforcing fail-closed non-destructive Commit Law.
+ *
+ * # Diagnostic & DAR Codes
+ * A `false` predicate routes [`commit_audit_verify_baton`] into `[E-AUDT-0403]` /
+ * `[E-AUDT-0404]` / `[E-AUDT-0406]`.
  */                                                                                                                  // | || [C.4] DOC_CAN   ||
 #[must_use]                                                                                                          // | || [C.4] MU_CAN    ||
 pub const fn can_commit_audit_verify(card: &AuditVerifyFlightCard) -> bool {                                         // | || [C.4] FN_CAN    ||
@@ -997,8 +1461,23 @@ pub const fn can_commit_audit_verify(card: &AuditVerifyFlightCard) -> bool {    
 /**
  * Atomically verifies [`can_commit_audit_verify`] before releasing leaf baton `0x04`.
  *
+ * # Arguments
+ * - `card`: Reference to an [`AuditVerifyFlightCard`] seeking baton release.
+ *
+ * # Returns
+ * `Ok(AUDIT_VERIFY_BATON_BIT)` (`0x04`) when [`can_commit_audit_verify`] holds.
+ *
  * # Errors
- * Returns `"E-AUDT-0406"`, `"E-AUDT-0404"`, or `"E-AUDT-0403"` whenever Commit Law refuses.
+ * Returns `Err("E-AUDT-0406")`, `Err("E-AUDT-0404")`, or `Err("E-AUDT-0403")` whenever
+ * Commit Law refuses baton release.
+ *
+ * # Panics & Invariants
+ * Never panics; pure zero-heap `const fn`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-AUDT-0406 | Tryte5 243/0xF3 Halt]`: halted card or unsealed verifier.
+ * - `[E-AUDT-0404 | Tryte5 243/0xF3 Halt]`: destructive op or Block 2/3/5 leak (`safe_flag == 0`).
+ * - `[E-AUDT-0403 | Tryte5 251/0xFB TrapParityCrc]`: hard contract/verification error.
  */                                                                                                                  // | || [C.4] DOC_CMT   ||
 pub const fn commit_audit_verify_baton(card: &AuditVerifyFlightCard) -> Result<u32, &'static str> {                  // | || [C.4] FN_CMT    ||
     if !can_commit_audit_verify(card) { return Err(project_audit_verify_diag_tag(card)); }                           // | || [C.4] CMT_CHK   ||

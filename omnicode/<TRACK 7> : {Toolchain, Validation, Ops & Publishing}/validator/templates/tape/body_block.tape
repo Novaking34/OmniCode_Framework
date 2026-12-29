@@ -46,6 +46,8 @@ HOW   := { [ Read_Fresh ] [-->] [ Craft_Direct ] [-->] [ Verify_Clean ] }       
 # || | DOC: HOW  - Expresses bidirectional `<=>` round-trip equivalence & guard escalation before entering Block 4.     | || [B.4] DOC_HOW   ||
 # || | ---[ B.4.1: Lossless Stack Lowering & Guard Wiring ]------------------------------------------------------------ | || [B.4.1] LOWER   ||
 # || | - - [ Group B.4.1.a: Ribbon-to-Assembly Equivalence & Guard ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.4.1.a   ||
+# DOC: Deterministic .tape -> .omni lowering bridge verified by Track 7 omni_tape capsule.                            # | || [B.4] DOC_LW1   ||
+#   DAR: [E-OMNI-0301..0304 | OmniTape Bridge] on ribbon/assembly pairing or parity drift.                            # | || [B.4] DOC_LW2   ||
 [ RIBBON : <MODULE>.tape ] --> [ ASSEMBLY : <MODULE>.omni ]                                                           # | || [B.4.1] LOWER_1 ||
 [ INTENT : Prose ] <=> [ RIBBON : <MODULE>.tape ]                                                                     # | || [B.4.1] ROUND_T ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||

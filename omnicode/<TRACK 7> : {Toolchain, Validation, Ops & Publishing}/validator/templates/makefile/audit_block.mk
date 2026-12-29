@@ -35,6 +35,10 @@
 # || | DOC: HOW  - Zero-tab `>` `.ONESHELL` recipe emitting deterministic `[omni-make:audit] VERDICT: +1:PROCEED`.      | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Option A + `omnicheck` Makefile Auditor (`makefile-audit`) ]----------------------------------- | || [A.3.1] LIVE    ||
 # || | - - [ Group A.3.1.a: Live Non-Destructive Audit Target ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+# DOC: Target `makefile-audit` runs native `omnicheck make`, `fmt --check` & `seal --verify`.                         # | || [A.3.1] DOC_AU1 ||
+#   Dependencies: none (reads compiled `target/release/omnicheck` non-destructively).                                 # | || [A.3.1] DOC_AU2 ||
+#   Invariants: Zero source writes; fails closed on tab, backslash, `.PHONY`, or V2 seal drift.                       # | || [A.3.1] DOC_AU3 ||
+#   DAR: [E-LANG-0601..0604] localized directly via A.4.2 DAR_MAP 1..4.                                               # | || [A.3.1] DOC_AU4 ||
 makefile-audit:                                                                                                       # | || [A.3.1] AUD_TGT ||
 > @oc="$(CURDIR)/target/release/omnicheck"                                                                            # | || [A.3.1] AUD_01  ||
 > "$$oc" make -v "$(HUB_MK)" "$(ROOT_MK)" && "$$oc" fmt --check "$(HUB_MK)" "$(ROOT_MK)"                              # | || [A.3.1] AUD_02  ||
@@ -53,10 +57,10 @@ makefile-audit:                                                                 
 # || | Tripwire   : NULL:TRIPWIRE traps closed on active Python, colon-bearing `<TRACK ` prereq, or corrupt V2 seal.    | || [A.4.1] SIG_NL  ||
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
 # || | - - [ Group A.4.2.a: O(1) Makefile Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.2.a   ||
-# || | DAR_MAP 1: sec=A.1 | target=source_tree_leak | res=R20 | restore=keep builds under omnicode/target | halt=NULL   | || [A.4.2] DAR_1   ||
-# || | DAR_MAP 2: sec=A.2 | target=tab_or_backslash | res=R10 | restore=use .RECIPEPREFIX := > & flat eval | halt=NULL  | || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 | target=phony_parity     | res=R15 | restore=sync O.4 .PHONY <-> B.1..C.1 rules | halt=NULL  | || [A.4.2] DAR_3   ||
-# || | DAR_MAP 4: sec=A.4 | target=omni_go_dispatch | res=R5  | restore=run make omni-bin && make status | halt=NULL    | || [A.4.2] DAR_4   ||
+# || | DAR_MAP 1: sec=A.1 | code=E-LANG-0602 | target=source_tree_leak | res=R20 | restore=use omnicode/target | hlt=NL | || [A.4.2] DAR_1   ||
+# || | DAR_MAP 2: sec=A.2 | code=E-LANG-0601 | target=tab_or_backslash | res=R10 | restore=use > & flat eval   | hlt=NL | || [A.4.2] DAR_2   ||
+# || | DAR_MAP 3: sec=A.3 | code=W-LANG-0603 | target=phony_parity     | res=R15 | restore=sync O.4 .PHONY     | hlt=NL | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 4: sec=A.4 | code=E-LANG-0604 | target=omni_go_dispatch | res=R5  | restore=make omni-bin/stat  | hlt=NL | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet Summary (VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]----------+ || [MIN/REQ] A.5   ||
 # || | DOC: WHAT - Synthesizes `A.1..A.4` verdicts & live `makefile-audit` into one Proof Sheet gating Block 5.         | || [A.5] DOC_WHAT  ||

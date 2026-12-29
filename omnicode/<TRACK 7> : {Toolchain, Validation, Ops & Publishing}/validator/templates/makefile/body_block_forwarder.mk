@@ -13,6 +13,10 @@
 # || | DOC: HOW  - Uses `>` recipe prefix (zero tabs) to invoke recursive `$(MAKE) --no-print-directory -C omnicode`.   | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Canonical Recursive Delegation Rule ]--------------------------------------------------------------- | || [B.1.1] RULE    ||
 # || | - - [ Group B.1.1.a: Single Target-List Forwarder ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+# DOC: Single root target-list rule forwarding every `$(OMNI_TARGETS)` verb to `omnicode/`.                           # | || [B.1.1] DOC_FW1 ||
+#   Dependencies: none (recursive `$(MAKE) --no-print-directory -C omnicode $@`).                                     # | || [B.1.1] DOC_FW2 ||
+#   Invariants: Strictly 1 concrete rule; zero recipe duplication with `omnicode/Makefile`.                           # | || [B.1.1] DOC_FW3 ||
+#   DAR: [E-LANG-0602 | Rollback] on duplicated recipe; [W-LANG-0603] on verb roster skew.                            # | || [B.1.1] DOC_FW4 ||
 $(OMNI_TARGETS):                                                                                                      # | || [B.1.1] FWD_TGT ||
 > @$(MAKE) --no-print-directory -C omnicode $@ FLR="$(FLR)" FORCE="$(FORCE)"                                          # | || [B.1.1] FWD_CMD ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||

@@ -15,7 +15,7 @@
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
 || | DOC: WHAT - Locks schema id, name, layer, version, rank & sibling toml_pair plus passive W^X firewall switches.    | || [O.1] DOC_WHAT  ||
 || | DOC: WHY  - Zero-orphan Block 2 folding ensures stone identity & W^X stops power on before Block 3 tables load.    | || [O.1] DOC_WHY   ||
-|| | DOC: HOW  - Byte-exact match with sibling .toml [schema] via omni_data_identities_equal & auditors/tablet.rs.      | || [O.1] DOC_HOW   ||
+|| | DOC: HOW  - Byte-exact match with sibling .toml [schema] via auditors/tablet (DAR [E-OMNI-0401..0402]).            | || [O.1] DOC_HOW   ||
 || | ---[ O.1.1: Schema Identity & W^X Passivity Lock (ROOM 2.1) ]----------------------------------------------------- | || [O.1.1] SCHEMA  ||
 || | - - [ Group O.1.1.a: Canonical Stone Identity & Twin Binding ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 || | id : omnicode.trackN.data.abi.template | name : template_stone_schema | toml_pair : template.toml                  | || [O.1] SCHEMA    ||

@@ -16,7 +16,12 @@
 // || | DOC: HOW  - Leaves lock one canonical _HPP guard; sub-orchestrators split once-guarded core from re-entry body. | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Hoverable File Brief & Canonical Once-Guard ([MIN/REQ]) ]------------------------------------------ | || [O.1.1] GUARD   ||
 // || | - - [ Group O.1.1.a: File Docstring & Include Guard Latch ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
-/** @file @brief Track N ISO C++17..C++23 zero-exception axiom, config, and fallback header. */                      // | || [O.1] FILE_DOC  ||
+/**
+ * @file
+ * @brief Track N ISO C++17..C++23 zero-exception axiom, config, and fallback header.
+ * @note Invariant: Freestanding `-fno-exceptions -fno-rtti` header with zero STL heap usage.
+ * @note DAR: `[E-LANG-0101 | Tryte5 244/0xF4 Rollback]` on missing header guard or subclass drift.
+ */                                                                                                                  // | || [O.1] FILE_DOC  ||
 #ifndef OMNICODE_TRACKN_MODULE_TEMPLATE_HPP                                                                          // | || [O.1] GUARD_IF  ||
 #define OMNICODE_TRACKN_MODULE_TEMPLATE_HPP                                                                        // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -32,7 +37,11 @@
 #include <cstddef>                                                                                                   // | || [!] ZERO_LIBC   ||
 #include <cstdint>                                                                                                   // | || [O.2] CSTDINT   ||
 #include <type_traits>                                                                                               // | || [O.2] TRAITS    ||
-/** @brief Canonical Track N zero-exception/zero-RTTI C++17..C++23 module namespace. */                              // | || [O.2] DOC_NS    ||
+/**
+ * @brief Canonical Track N zero-exception/zero-RTTI C++17..C++23 module namespace.
+ * @note Invariant: Closed deterministically in Block 5 `C.3.2` with zero `using namespace` leaks.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` on global namespace pollution.
+ */                                                                                                                  // | || [O.2] DOC_NS    ||
 namespace omnicode::template_mod {                                                                                 // ==| || [C++] NS_OPEN   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Inline Constexpr Axioms & Host Probes | Z=0 AXIOMS ]------------------------------------+ || [REQ] O.3 AXIOMS||
@@ -41,40 +50,104 @@ namespace omnicode::template_mod {                                              
 // || | DOC: HOW  - O.3.1 pins immutable axioms + Rank-0 error band; O.3.2 computes static host word bits & trit lanes. | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ODR-Safe Inline Constexpr ABI Pins, Walls & Rank-0 Error Band ([MIN/REQ]) ]------------------------ | || [O.3.1] AXIOMS  ||
 // || | - - [ Group O.3.1.a: Immutable ABI Revision, Width Ladder & Corridor Walls ] - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.a   ||
-/** @brief Preprocessor mirror of unoverrideable lower floor wall for fallback clamps (8). */                        // | || [O.3.1] DOC_PMN ||
+/**
+ * @brief Preprocessor mirror of unoverrideable lower floor wall for fallback clamps (`8`).
+ * @note Invariant: Mirrors `kAbsMinCap` for `#if` preprocessor bounds checks.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on floor inversion.
+ */                                                                                                                  // | || [O.3.1] DOC_PMN ||
 #define OMNI_CPP_TMPL_ABS_MIN_CAP 8U                                                                                 // | || [PIN] PMIN=8    ||
-/** @brief Preprocessor mirror of unoverrideable zero-heap ceiling for fallback clamps (1024). */                    // | || [O.3.1] DOC_PMX ||
+/**
+ * @brief Preprocessor mirror of unoverrideable zero-heap ceiling for fallback clamps (`1024`).
+ * @note Invariant: Mirrors `kAbsMaxCap` for `#if` preprocessor bounds checks.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on ceiling breach.
+ */                                                                                                                  // | || [O.3.1] DOC_PMX ||
 #define OMNI_CPP_TMPL_ABS_MAX_CAP 1024U                                                                              // | || [PIN] PMAX=1024 ||
-/** @brief Immutable module interface ABI revision pin (Rev 5). */                                                   // | || [O.3.1] DOC_REV ||
+/**
+ * @brief Immutable module interface ABI revision pin (`Rev 5`).
+ * @note Value: Fixed at `5U`; verified via `static_assert` in Block 4 `A.1`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on ABI revision drift.
+ */                                                                                                                  // | || [O.3.1] DOC_REV ||
 inline constexpr std::uint32_t kInterfaceRev = 5U;                                                                 // ==| || [PIN] REV=5     ||
-/** @brief Immutable survival word minimum bits (16-bit rung). */                                                    // | || [O.3.1] DOC_WMN ||
+/**
+ * @brief Immutable survival word minimum bits (`16`-bit rung).
+ * @note Invariant: Equals `2U * kTritMinLanes`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on bit/trit ladder skew.
+ */                                                                                                                  // | || [O.3.1] DOC_WMN ||
 inline constexpr std::uint32_t kWordMinBits = 16U;                                                                   // | || [PIN] W_MIN=16  ||
-/** @brief Immutable ceiling word width bits (64-bit rung). */                                                       // | || [O.3.1] DOC_WMX ||
+/**
+ * @brief Immutable ceiling word width bits (`64`-bit rung).
+ * @note Invariant: Equals `2U * kTritMaxLanes`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on bit/trit ladder skew.
+ */                                                                                                                  // | || [O.3.1] DOC_WMX ||
 inline constexpr std::uint32_t kWordMaxBits = 64U;                                                                   // | || [PIN] W_MAX=64  ||
-/** @brief Immutable survival dual-rail trit minimum lanes (8-trit rung). */                                         // | || [O.3.1] DOC_TMN ||
+/**
+ * @brief Immutable survival dual-rail trit minimum lanes (`8`-trit rung).
+ * @note Invariant: Paired 1:2 with `kWordMinBits`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on trit-floor skew.
+ */                                                                                                                  // | || [O.3.1] DOC_TMN ||
 inline constexpr std::uint32_t kTritMinLanes = 8U;                                                                   // | || [PIN] T_MIN=8   ||
-/** @brief Immutable ceiling dual-rail trit lanes (32-trit rung). */                                                 // | || [O.3.1] DOC_TMX ||
+/**
+ * @brief Immutable ceiling dual-rail trit lanes (`32`-trit rung).
+ * @note Invariant: Paired 1:2 with `kWordMaxBits`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on trit-ceiling skew.
+ */                                                                                                                  // | || [O.3.1] DOC_TMX ||
 inline constexpr std::uint32_t kTritMaxLanes = 32U;                                                                  // | || [PIN] T_MAX=32  ||
-/** @brief Unoverrideable physical floor wall bounding fallback MIN_CAP overrides (8). */                            // | || [O.3.1] DOC_AMN ||
+/**
+ * @brief Unoverrideable physical floor wall bounding fallback `MIN_CAP` overrides (`8`).
+ * @note Invariant: Bounded statically in Block 4 `A.1`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on floor inversion.
+ */                                                                                                                  // | || [O.3.1] DOC_AMN ||
 inline constexpr std::uint32_t kAbsMinCap = OMNI_CPP_TMPL_ABS_MIN_CAP;                                               // | || [PIN] ABS_MIN=8 ||
-/** @brief Unoverrideable zero-heap stack ceiling wall bounding fallback MAX_CAP (1024). */                          // | || [O.3.1] DOC_AMX ||
+/**
+ * @brief Unoverrideable zero-heap stack ceiling wall bounding fallback `MAX_CAP` (`1024`).
+ * @note Invariant: Protects stack frames under `ALLOC_ZERO_HEAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on stack ceiling breach.
+ */                                                                                                                  // | || [O.3.1] DOC_AMX ||
 inline constexpr std::uint32_t kAbsMaxCap = OMNI_CPP_TMPL_ABS_MAX_CAP;                                               // | || [PIN] ABS_MAX   ||
 // || | - - [ Group O.3.1.b: Rank-0 Module Error Code Band (16-Bit Atomic Pins) ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.b   ||
-/** @brief Rank-0 clear error code (0x0000: zero error condition). */                                                // | || [O.3.1] DOC_E0  ||
+/**
+ * @brief Rank-0 clear error code (`0x0000`: zero error condition).
+ * @note Value: Certifies clean `+1:PROCEED` or resting `0:AWAIT` posture.
+ * @note DAR: Clear baseline paired with `[E-LANG-0101..0104]`.
+ */                                                                                                                  // | || [O.3.1] DOC_E0  ||
 inline constexpr std::uint16_t kErrOk = 0x0000U;                                                                     // | || [ERR] OK=0x0000 ||
-/** @brief Rank-0 error code: null pointer or missing caller sink (0x0F01). */                                       // | || [O.3.1] DOC_E1  ||
+/**
+ * @brief Rank-0 error code: null pointer or missing caller sink (`0x0F01`).
+ * @note Invariant: Returned whenever a caller pointer parameter is `nullptr`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on null pointer violation.
+ */                                                                                                                  // | || [O.3.1] DOC_E1  ||
 inline constexpr std::uint16_t kErrNullPtr = 0x0F01U;                                                                // | || [ERR] NULL_PTR  ||
-/** @brief Rank-0 error code: caller ABI revision pin mismatch (0x0F02). */                                          // | || [O.3.1] DOC_E2  ||
+/**
+ * @brief Rank-0 error code: caller ABI revision pin mismatch (`0x0F02`).
+ * @note Invariant: Returned when `Config::version_tag != kInterfaceRev`.
+ * @note DAR: `[E-LANG-0101 | Tryte5 244/0xF4 Rollback]` on stale ABI revision.
+ */                                                                                                                  // | || [O.3.1] DOC_E2  ||
 inline constexpr std::uint16_t kErrRevMismatch = 0x0F02U;                                                            // | || [ERR] REV_BAD   ||
-/** @brief Rank-0 error code: requested capacity breached MIN..MAX corridor (0x0F03). */                             // | || [O.3.1] DOC_E3  ||
+/**
+ * @brief Rank-0 error code: requested capacity breached `MIN..MAX` corridor (`0x0F03`).
+ * @note Invariant: Returned when `Config::flags` falls outside `[kFallbackMinCap..kMaxCap]`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on corridor breach.
+ */                                                                                                                  // | || [O.3.1] DOC_E3  ||
 inline constexpr std::uint16_t kErrCorridor = 0x0F03U;                                                               // | || [ERR] CORRIDOR  ||
-/** @brief Rank-0 error code: Block 4 self-audit or triad tripwire halted (0x0F04). */                               // | || [O.3.1] DOC_E4  ||
+/**
+ * @brief Rank-0 error code: Block 4 self-audit or triad tripwire halted (`0x0F04`).
+ * @note Invariant: Locks Block 5 commit gate closed until Operator repair.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on preflight tripwire.
+ */                                                                                                                  // | || [O.3.1] DOC_E4  ||
 inline constexpr std::uint16_t kErrTripwire = 0x0F04U;                                                               // | || [ERR] TRIPWIRE  ||
 // || | ---[ O.3.2: Static Host Binary Word Width & Dual-Rail Trit Lane Probes ([STD]) ]------------------------------- | || [O.3.2] HOST    ||
 // || | - - [ Group O.3.2.a: Compile-Time Host Word & Trit Probes ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.2.a   ||
-/** @brief Static host binary word width computed directly from sizeof(void *) at compile time. */                   // | || [O.3.2] DOC_HBT ||
+/**
+ * @brief Static host binary word width computed directly from `sizeof(void *)` at compile time.
+ * @note Invariant: Bounded inside `[kWordMinBits..kWordMaxBits]`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on unsupported host word width.
+ */                                                                                                                  // | || [O.3.2] DOC_HBT ||
 inline constexpr std::uint32_t kHostWordBits = static_cast<std::uint32_t>(sizeof(void *) * 8U);                      // | || [HOST] BITS     ||
-/** @brief Static host dual-rail trit lane count (host word bits / 2). */                                            // | || [O.3.2] DOC_HTR ||
+/**
+ * @brief Static host dual-rail trit lane count (`kHostWordBits / 2U`).
+ * @note Invariant: Bounded inside `[kTritMinLanes..kTritMaxLanes]`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on host trit-lane drift.
+ */                                                                                                                  // | || [O.3.2] DOC_HTR ||
 inline constexpr std::uint32_t kHostTritLanes = kHostWordBits / 2U;                                                  // | || [HOST] TRITS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config-Driven Seam, Quarantined Fallback Rungs & Typed POD Ontology | Z=0 FALLBACK ]-------------------+ || [O.4] FALLBACK  ||
@@ -86,46 +159,90 @@ inline constexpr std::uint32_t kHostTritLanes = kHostWordBits / 2U;             
 #if defined(__has_include)                                                                                           // | || [O.4.1] HAS_INC ||
 #if __has_include("omni_template_config.gen.hpp")                                                                    // | || [O.4.1] PROBE_H ||
 #include "omni_template_config.gen.hpp"                                                                              // | || [O.4.1] LOAD_H  ||
-/** @brief Latch set to 1 when generated C++ config header was loaded at compile time. */                            // | || [O.4.1] DOC_GN1 ||
+/**
+ * @brief Latch set to `1` when generated C++ config header was loaded at compile time.
+ * @note Invariant: Feeds `kCfgInjected` provenance tracking cleanly.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` distinguishes injected vs fallback build.
+ */                                                                                                                  // | || [O.4.1] DOC_GN1 ||
 #define OMNI_CPP_TMPL_HAS_GEN_CONFIG 1                                                                               // | || [O.4.1] GEN_ON  ||
 #endif                                                                                                               // | || [O.4.1] END_PRB ||
 #endif                                                                                                               // | || [O.4.1] END_HAS ||
 #ifndef OMNI_CPP_TMPL_HAS_GEN_CONFIG                                                                                 // | || [O.4.1] CHK_GEN ||
-/** @brief Latch set to 0 when no generated C++ config header was present at compile time. */                        // | || [O.4.1] DOC_GN0 ||
+/**
+ * @brief Latch set to `0` when no generated C++ config header was present at compile time.
+ * @note Invariant: Routes module calmly onto quarantined `O.4.2` fallback rungs.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` records fallback provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_GN0 ||
 #define OMNI_CPP_TMPL_HAS_GEN_CONFIG 0                                                                               // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
 #if (OMNI_CPP_TMPL_HAS_GEN_CONFIG > 0) || defined(OMNI_CPP_TMPL_IDEAL_CAP)                                           // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated header or -D ideal cap supplied values. */                      // | || [O.4.1] DOC_IN1 ||
+/**
+ * @brief Compile-time provenance: `1` when generated header or `-D` ideal cap supplied values.
+ * @note Invariant: Lifted into typed `inline constexpr bool kCfgInjected`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if injected values breach `O.4.2` clamps.
+ */                                                                                                                  // | || [O.4.1] DOC_IN1 ||
 #define OMNI_CPP_TMPL_CFG_INJECTED 1                                                                                 // | || [O.4.1] INJ_ON  ||
 #elif defined(OMNI_CPP_TMPL_BUFFER_CAP) || defined(OMNI_CPP_TMPL_MAX_CAP)                                            // | || [O.4.1] CHK_IN2 ||
-/** @brief Compile-time provenance: 1 when -D buffer or max cap override supplied build values. */                   // | || [O.4.1] DOC_IN2 ||
+/**
+ * @brief Compile-time provenance: `1` when `-D` buffer or max cap override supplied build values.
+ * @note Invariant: Lifted into typed `inline constexpr bool kCfgInjected`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if overrides breach `O.4.2` clamps.
+ */                                                                                                                  // | || [O.4.1] DOC_IN2 ||
 #define OMNI_CPP_TMPL_CFG_INJECTED 1                                                                                 // | || [O.4.1] INJ_ON2 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
-/** @brief Compile-time provenance: 0 when pure Block 2 survival fallback rungs apply. */                            // | || [O.4.1] DOC_IN0 ||
+/**
+ * @brief Compile-time provenance: `0` when pure Block 2 survival fallback rungs apply.
+ * @note Invariant: Keeps fallback provenance explicit (`Source::kFallback`).
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` signals standing survival fallback.
+ */                                                                                                                  // | || [O.4.1] DOC_IN0 ||
 #define OMNI_CPP_TMPL_CFG_INJECTED 0                                                                                 // | || [O.4.1] INJ_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
-/** @brief Typed compile-time provenance flag bridged from config intake seam (true = injected). */                  // | || [O.4.1] DOC_CIN ||
+/**
+ * @brief Typed compile-time provenance flag bridged from config intake seam (`true` = injected).
+ * @note Invariant: ODR-safe `inline constexpr` mirror of `OMNI_CPP_TMPL_CFG_INJECTED`.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` separates fallback vs injected provenance.
+ */                                                                                                                  // | || [O.4.1] DOC_CIN ||
 inline constexpr bool kCfgInjected = (OMNI_CPP_TMPL_CFG_INJECTED != 0);                                              // | || [O.4.1] CFG_INJ ||
 // || | ---[ O.4.2: Quarantined Hardcoded Fallback Rungs, Preprocessor Clamp & Constexpr Bridge ([MIN/REQ]) ]---------- | || [O.4.2] RUNGS   ||
 // || | - - [ Group O.4.2.a: Elastic Fallback Defaults, Clamps & Constexpr Mirrors ] - - - - - - - - - - - - - - - - -  | || [GRP] O.4.2.a   ||
 #ifndef OMNI_CPP_TMPL_FALLBACK_MIN_CAP                                                                               // | || [O.4.2] IF_MIN  ||
-/** @brief Quarantined survival floor capacity fallback (default 16; bounded by ABS_MIN_CAP). */                     // | || [O.4.2] DOC_MIN ||
+/**
+ * @brief Quarantined survival floor capacity fallback (default `16U`; bounded by `ABS_MIN_CAP`).
+ * @note Invariant: `ABS_MIN_CAP <= FALLBACK_MIN_CAP <= IDEAL_CAP`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_MIN ||
 #define OMNI_CPP_TMPL_FALLBACK_MIN_CAP 16U                                                                           // | || [PIN] MIN_CAP   ||
 #endif /* OMNI_CPP_TMPL_FALLBACK_MIN_CAP */                                                                          // | || [O.4.2] END_MIN ||
 #ifndef OMNI_CPP_TMPL_IDEAL_CAP                                                                                      // | || [O.4.2] IF_IDL  ||
-/** @brief Quarantined ideal target capacity fallback (default 64; overridable by config/build). */                  // | || [O.4.2] DOC_IDL ||
+/**
+ * @brief Quarantined ideal target capacity fallback (default `64U`; overridable by config/build).
+ * @note Invariant: `FALLBACK_MIN_CAP <= IDEAL_CAP <= MAX_CAP`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on corridor inversion.
+ */                                                                                                                  // | || [O.4.2] DOC_IDL ||
 #define OMNI_CPP_TMPL_IDEAL_CAP 64U                                                                                  // | || [DFLT] IDEAL=64 ||
 #endif /* OMNI_CPP_TMPL_IDEAL_CAP */                                                                                 // | || [O.4.2] END_IDL ||
 #ifndef OMNI_CPP_TMPL_MAX_CAP                                                                                        // | || [O.4.2] IF_MAX  ||
-/** @brief Quarantined upper capacity ceiling fallback (default 256; clamped by ABS_MAX_CAP). */                     // | || [O.4.2] DOC_MAX ||
+/**
+ * @brief Quarantined upper capacity ceiling fallback (default `256U`; clamped by `ABS_MAX_CAP`).
+ * @note Invariant: `IDEAL_CAP <= MAX_CAP <= ABS_MAX_CAP`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on stack ceiling breach.
+ */                                                                                                                  // | || [O.4.2] DOC_MAX ||
 #define OMNI_CPP_TMPL_MAX_CAP 256U                                                                                   // | || [PIN] MAX_CAP   ||
 #endif /* OMNI_CPP_TMPL_MAX_CAP */                                                                                   // | || [O.4.2] END_MAX ||
 #ifndef OMNI_CPP_TMPL_BUFFER_CAP                                                                                     // | || [O.4.2] IF_BUF  ||
-/** @brief Quarantined stack buffer capacity fallback bound to IDEAL_CAP unless overridden. */                       // | || [O.4.2] DOC_BUF ||
+/**
+ * @brief Quarantined stack buffer capacity fallback bound to `IDEAL_CAP` unless overridden.
+ * @note Invariant: Bounded inside `[FALLBACK_MIN_CAP..MAX_CAP]`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on buffer corridor breach.
+ */                                                                                                                  // | || [O.4.2] DOC_BUF ||
 #define OMNI_CPP_TMPL_BUFFER_CAP OMNI_CPP_TMPL_IDEAL_CAP                                                             // | || [DFLT] BUF_CAP  ||
 #endif /* OMNI_CPP_TMPL_BUFFER_CAP */                                                                                // | || [O.4.2] END_BUF ||
 #ifndef OMNI_CPP_TMPL_ELASTIC_TIER                                                                                   // | || [O.4.2] IF_TIER ||
-/** @brief Elastic scaling tier latch (1 = nominal IDEAL tier, 0 = degraded MIN survival tier). */                   // | || [O.4.2] DOC_TR  ||
+/**
+ * @brief Elastic scaling tier latch (`1U` = nominal `IDEAL` tier, `0U` = degraded `MIN` tier).
+ * @note Invariant: Degraded tier holds calmly at `Status::kAwait`.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` on degraded survival tier.
+ */                                                                                                                  // | || [O.4.2] DOC_TR  ||
 #define OMNI_CPP_TMPL_ELASTIC_TIER 1U                                                                                // | || [DFLT] TIER=1   ||
 #endif /* OMNI_CPP_TMPL_ELASTIC_TIER */                                                                              // | || [O.4.2] END_TR  ||
 #if (OMNI_CPP_TMPL_FALLBACK_MIN_CAP < OMNI_CPP_TMPL_ABS_MIN_CAP)                                                     // | || [O.4.2] CLM_AMN ||
@@ -146,33 +263,65 @@ inline constexpr bool kCfgInjected = (OMNI_CPP_TMPL_CFG_INJECTED != 0);         
 #if (OMNI_CPP_TMPL_MAX_CAP > OMNI_CPP_TMPL_ABS_MAX_CAP)                                                              // | || [O.4.2] CLM_AMX ||
 #error "Fallback MAX_CAP breached absolute zero-heap ceiling"                                                        // | || [O.4.2] ERR_AMX ||
 #endif                                                                                                               // | || [O.4.2] END_CMX ||
-/** @brief Typed inline constexpr mirror of survival minimum capacity fallback rung. */                              // | || [O.4.2] DOC_KMN ||
+/**
+ * @brief Typed `inline constexpr` mirror of survival minimum capacity fallback rung.
+ * @note Invariant: Equals `OMNI_CPP_TMPL_FALLBACK_MIN_CAP` after `O.4.2` clamps.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on caliper mismatch.
+ */                                                                                                                  // | || [O.4.2] DOC_KMN ||
 inline constexpr std::uint32_t kFallbackMinCap = OMNI_CPP_TMPL_FALLBACK_MIN_CAP;                                     // | || [O.4.2] K_MIN   ||
-/** @brief Typed inline constexpr mirror of ideal target capacity fallback rung. */                                  // | || [O.4.2] DOC_KID ||
+/**
+ * @brief Typed `inline constexpr` mirror of ideal target capacity fallback rung.
+ * @note Invariant: Equals `OMNI_CPP_TMPL_IDEAL_CAP` within `[kFallbackMinCap..kMaxCap]`.
+ * @note DAR: `[E-LANG-0104 | Tryte5 243/0xF3 Halt]` on caliper mismatch.
+ */                                                                                                                  // | || [O.4.2] DOC_KID ||
 inline constexpr std::uint32_t kIdealCap = OMNI_CPP_TMPL_IDEAL_CAP;                                                  // | || [O.4.2] K_IDEAL ||
-/** @brief Typed inline constexpr mirror of upper capacity ceiling fallback rung. */                                 // | || [O.4.2] DOC_KMX ||
+/**
+ * @brief Typed `inline constexpr` mirror of upper capacity ceiling fallback rung.
+ * @note Invariant: Equals `OMNI_CPP_TMPL_MAX_CAP` clamped by `kAbsMaxCap`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on ceiling breach.
+ */                                                                                                                  // | || [O.4.2] DOC_KMX ||
 inline constexpr std::uint32_t kMaxCap = OMNI_CPP_TMPL_MAX_CAP;                                                      // | || [O.4.2] K_MAX   ||
-/** @brief Typed inline constexpr mirror of active stack buffer capacity fallback rung. */                           // | || [O.4.2] DOC_KBF ||
+/**
+ * @brief Typed `inline constexpr` mirror of active stack buffer capacity fallback rung.
+ * @note Invariant: Bounded inside `[kFallbackMinCap..kMaxCap]`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` on buffer corridor breach.
+ */                                                                                                                  // | || [O.4.2] DOC_KBF ||
 inline constexpr std::uint32_t kBufferCap = OMNI_CPP_TMPL_BUFFER_CAP;                                                // | || [O.4.2] K_BUF   ||
-/** @brief Typed inline constexpr mirror of elastic scaling tier latch (1 = IDEAL, 0 = MIN). */                      // | || [O.4.2] DOC_KTR ||
+/**
+ * @brief Typed `inline constexpr` mirror of elastic scaling tier latch (`1` = IDEAL, `0` = MIN).
+ * @note Invariant: Governs nominal vs degraded fallback routing cleanly.
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` on degraded tier.
+ */                                                                                                                  // | || [O.4.2] DOC_KTR ||
 inline constexpr std::uint32_t kElasticTier = OMNI_CPP_TMPL_ELASTIC_TIER;                                            // | || [O.4.2] K_TIER  ||
 // || | ---[ O.4.3: 4-State Provenance, Double-Rail Enums, 8B Config & 20B Flight Card ([STD]) ]----------------------- | || [O.4.3] ONTOLOGY||
 // || | - - [ Group O.4.3.a: Uniform 2-Bit Provenance, Micro -SI & Macro CPI- Rail Enums ] - - - - - - - - - - - - - -  | || [GRP] O.4.3.a   ||
-/** @brief Uniform 2-bit provenance tag (0=FALLBACK, 1=CONFIG, 2=DATA, 3=CONFIG_DATA). */                            // | || [O.4.3] DOC_SRC ||
+/**
+ * @brief Uniform 2-bit provenance tag (`0`=FALLBACK, `1`=CONFIG, `2`=DATA, `3`=CONFIG_DATA).
+ * @note Invariant: Stored in `FlightCard::provenance` (`0..3`).
+ * @note DAR: `[W-LANG-0103 | Tryte5 245/0xF5 Await]` tracks fallback provenance cleanly.
+ */                                                                                                                  // | || [O.4.3] DOC_SRC ||
 enum class Source : std::uint8_t {                                                                                   // | || [O.4.3] SRC_ENM ||
   kFallback = 0U,   /**< Pure Block 2 O.4.2 survival fallback rung (0:AWAIT baseline). */                            // | || [O.4.3] SRC_FLB ||
   kConfig = 1U,     /**< Compile-time config injected via generated header or -D flag. */                            // | || [O.4.3] SRC_CFG ||
   kData = 2U,       /**< Live external .tablet/.toml data verified at runtime (+1). */                               // | || [O.4.3] SRC_DAT ||
   kConfigData = 3U  /**< Both compile-time config & runtime external data active (+1). */                            // | || [O.4.3] SRC_CD  ||
 };                                                                                                                   // | || [O.4.3] SRC_END ||
-/** @brief Micro -SI quad-state T4 outcome status across validation gates (+1/0/-1/-2). */                           // | || [O.4.3] DOC_ST  ||
+/**
+ * @brief Micro `-SI` quad-state T4 outcome status across validation gates (`+1/0/-1/-2`).
+ * @note Invariant: Matches C/Rust `T4Verdict` discriminants (`+1/0/-1/-2`) 1:1.
+ * @note DAR: Maps `-1` -> `[E-LANG-0102 | Rollback]`, `-2` -> `[E-LANG-0104 | Halt]`.
+ */                                                                                                                  // | || [O.4.3] DOC_ST  ||
 enum class Status : std::int8_t {                                                                                    // | || [O.4.3] ST_ENUM ||
   kProceed = 1,   /**< Nominal +1:PROCEED: explicit state and bounds verified cleanly. */                            // | || [+1] PROCEED    ||
   kAwait = 0,     /**< Balanced 0:AWAIT: survival fallback or degraded MIN mode active. */                           // | || [0] AWAIT       ||
   kRollback = -1, /**< Reject -1:ROLLBACK: stale revision or corridor breach detected. */                            // | || [-1] ROLLBACK   ||
   kHalt = -2      /**< Fail-closed NULL:HALT (-2): hard tripwire safety gate fired. */                               // | || [NULL] HALT     ||
 };                                                                                                                   // | || [O.4.3] ST_END  ||
-/** @brief Macro CPI- governance rail paired 1:1 with Micro -SI Status inside Flight Cards. */                       // | || [O.4.3] DOC_CPI ||
+/**
+ * @brief Macro `CPI-` governance rail paired 1:1 with Micro `-SI` `Status` inside `FlightCard`.
+ * @note Invariant: Discriminants mirror `Status` (`+1/0/-1/-2`).
+ * @note DAR: Maps `kTrip` (`-2`) to `[E-LANG-0104 | Tryte5 243/0xF3 Halt]`.
+ */                                                                                                                  // | || [O.4.3] DOC_CPI ||
 enum class CpiRail : std::int8_t {                                                                                   // | || [O.4.3] CPI_ENM ||
   kClear = 1,  /**< +1:CLEAR: macro governance aligns with verified micro state. */                                  // | || [+1] CLEAR      ||
   kAwait = 0,  /**< 0:AWAIT: resting at survival fallback or paused review gate. */                                  // | || [0] AWAIT       ||
@@ -229,7 +378,11 @@ struct alignas(4) ProofSheet {                                                  
   std::int8_t t4_verdict;        /**< Monotone meet across sections (+1/0/-1/-2; byte 14). */                        // | || [POD] PS_T4     ||
   std::uint8_t reserved;         /**< Explicit zero alignment pad (must be 0; byte 15). */                           // | || [POD] PS_PAD    ||
 };                                                                                                                 // ==| || [POD] END_PS    ||
-/** @brief Survival fallback constexpr POD config built from immutable rev and buffer cap. */                        // | || [O.4.3] DOC_INI ||
+/**
+ * @brief Survival fallback `constexpr` POD config built from immutable rev and buffer cap.
+ * @note Invariant: Zero-heap, `noexcept`, `constexpr` matching C `OMNI_TEMPLATE_DEFAULT_CFG`.
+ * @note DAR: `[E-LANG-0102 | Tryte5 244/0xF4 Rollback]` if copied and mutated out of bounds.
+ */                                                                                                                  // | || [O.4.3] DOC_INI ||
 inline constexpr Config kDefaultConfig{kInterfaceRev, kBufferCap};                                                 // ==| || [O.4.3] DFLT_CF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||

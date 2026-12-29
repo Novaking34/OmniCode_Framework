@@ -460,6 +460,10 @@ fn test_func_codes_sec3_invariants_tryte5_partition_and_tags() {                
     assert_tryte5_polarity(DIAG_BUILD_DIR_COLLIDE, Tryte5Trunk::TrapBus, -1, "E-SEAL-0004");                         // | || [A.4] T3_S4     ||
     let trav_trunk = Tryte5Trunk::NullSentinel;                                                                      // | || [A.4] T3_C5A    ||
     assert_tryte5_polarity(DIAG_BUILD_PATH_TRAVERSAL, trav_trunk, -2, "E-CLI-0005");                                 // | || [A.4] T3_C5     ||
+    assert_eq!(omnicheck::error::ALL_RUNG8_TRACK_DIAG_CODES.len(), 28);                                              // | || [A.4] T3_R8N    ||
+    assert_eq!(omnicheck::error::ALL_RUNG7A_FMT_DIAG_CODES.len(), 28);                                               // | || [A.4] T3_F7N    ||
+    assert_eq!(omnicheck::error::DIAG_TRCK_TYPES_POLICY_DRIFT.format_tag(), "E-TRCK-0101");                          // | || [A.4] T3_TR1    ||
+    assert_eq!(omnicheck::error::DIAG_FMT_ENGINE_TIER3_LOCKED.format_tag(), "E-FMT-0601");                           // | || [A.4] T3_FM6    ||
     let expected = "omnicode.track7.validator.omnicheck.tests.functional.error.codes";                               // | || [A.4] T3_ID0    ||
     assert_eq!(FUNC_CODES_MODULE_ID, expected);                                                                      // | || [A.4] T3_ID     ||
 }                                                                                                                    // | || [A.4] T3_END    ||

@@ -43,8 +43,21 @@ const _: () = assert!(                                                          
 /**
  * Executes non-destructive self-audit verifying nominal pass and fault rejection vectors.
  *
+ * # Arguments
+ * Takes no arguments; probes nominal, zero-cap await, bad-rev, and over-cap vectors via oracle.
+ *
+ * # Returns
+ * `Ok(())` when nominal, await, and adversarial rejection vectors all match expected states.
+ *
  * # Errors
- * Returns `Err("[E-T7-0002] ...")` (`Tryte5 243/0xF3 Halt`) if suite oracle vectors drift.
+ * Returns `Err(...)` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`) if suite oracle vectors drift.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation and strictly non-destructive.
+ *
+ * # Diagnostic & DAR Codes
+ * - Suite self-audit green -> `[T-T7-0000 | Tryte5 246/0xF6 Proceed]`.
+ * - Suite self-audit fault -> `[E-T7-0002 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn suite_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] SELF      ||
     if !matches!(oracle_eval(fixture_nominal()), SuiteStatus::Proceed)                                               // | || [A.2] SA_OK     ||
@@ -66,8 +79,18 @@ pub fn suite_self_audit() -> Result<(), &'static str> {                         
 /**
  * Runs the unit-suite Signal Triad gate over `input` returning [`SuiteStatus`].
  *
+ * # Arguments
+ * - `input`: Stack-only [`SuiteInput`] vector evaluated after `suite_self_audit()` clears.
+ *
+ * # Returns
+ * [`SuiteStatus::Halt`] on self-audit failure, otherwise [`oracle_eval`] verdict on `input`.
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; fails closed on suite self-audit regression.
+ *
  * # Diagnostic & DAR Codes
- * - Self-audit failure -> `SuiteStatus::Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`)
+ * - Self-audit failure -> `Halt` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
+ * - Oracle outcomes -> `[T-T7-0000]` (`246`), `[I-T7-0000]` (`245`), or `[E-T7-0001]` (`244`).
  */                                                                                                                  // | || [A.3] DOC_TG    ||
 #[must_use]                                                                                                          // | || [A.3] TG_MU     ||
 pub fn suite_triad_gate(input: SuiteInput) -> SuiteStatus {                                                          // | || [A.3] TRIAD_FN  ||
@@ -85,21 +108,85 @@ pub fn suite_triad_gate(input: SuiteInput) -> SuiteStatus {                     
 // || | DOC: HOW  - Executed directly by `cargo test --test <suite>` or `rustc --test` with zero test leakage outside.  | || [A.4] DOC_HOW   ||
 // || | ---[ A.4.1: Four-Section External Test Functions ([STD]) ]----------------------------------------------------- | || [A.4.1] UNIT_FNS||
 // || | - - [ Group A.4.1.a: Always Pass / Never Fail / Invariants / Emergence ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+/**
+ * Sec 1 (`always_pass`): confirms [`fixture_nominal`] passes [`suite_triad_gate`] as `Proceed`.
+ *
+ * # Arguments
+ * Takes no arguments (`#[test]` harness entrypoint).
+ *
+ * # Returns
+ * `()` on assertion success.
+ *
+ * # Panics & Invariants
+ * Panics via `assert_eq!` if nominal fixture verification regresses.
+ *
+ * # Diagnostic & DAR Codes
+ * Verifies clean `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` happy path.
+ */                                                                                                                  // | || [A.4] DOC_T1    ||
 #[test]                                                                                                              // | || [A.4] T1_ATTR   ||
 fn test_suite_sec1_always_pass() {                                                                                   // | || [A.4] SEC1_PASS ||
     assert_eq!(suite_triad_gate(fixture_nominal()), SuiteStatus::Proceed);                                           // | || [A.4] T1_CHK    ||
 }                                                                                                                    // | || [A.4] T1_END    ||
+/**
+ * Sec 2 (`never_fail`): verifies [`fixture_bad_rev`] and [`fixture_over_cap`] reject cleanly as
+ * [`SuiteStatus::Rollback`].
+ *
+ * # Arguments
+ * Takes no arguments (`#[test]` harness entrypoint).
+ *
+ * # Returns
+ * `()` on assertion success.
+ *
+ * # Panics & Invariants
+ * Panics via `assert_eq!` if adversarial negative vectors fail to reject.
+ *
+ * # Diagnostic & DAR Codes
+ * Verifies `[E-T7-0001 | Tryte5 244/0xF4 Rollback]` fault rejection.
+ */                                                                                                                  // | || [A.4] DOC_T2    ||
 #[test]                                                                                                              // | || [A.4] T2_ATTR   ||
 fn test_suite_sec2_never_fail() {                                                                                    // | || [A.4] SEC2_FAIL ||
     assert_eq!(suite_triad_gate(fixture_bad_rev()), SuiteStatus::Rollback);                                          // | || [A.4] T2_REV    ||
     assert_eq!(suite_triad_gate(fixture_over_cap()), SuiteStatus::Rollback);                                         // | || [A.4] T2_OVR    ||
 }                                                                                                                    // | || [A.4] T2_END    ||
+/**
+ * Sec 3 (`invariants`): certifies inclusive corridor edges (`MIN`, `MAX`) pass and `cap == 0`
+ * holds cleanly at [`SuiteStatus::Await`].
+ *
+ * # Arguments
+ * Takes no arguments (`#[test]` harness entrypoint).
+ *
+ * # Returns
+ * `()` on assertion success.
+ *
+ * # Panics & Invariants
+ * Panics via `assert_eq!` if corridor boundary or zero-capacity await semantics drift.
+ *
+ * # Diagnostic & DAR Codes
+ * Verifies `[T-T7-0000 | Tryte5 246/0xF6 Proceed]` edges and `[I-T7-0000 | Tryte5 245/0xF5 Await]`.
+ */                                                                                                                  // | || [A.4] DOC_T3    ||
 #[test]                                                                                                              // | || [A.4] T3_ATTR   ||
 fn test_suite_sec3_invariants_and_assertions() {                                                                     // | || [A.4] SEC3_INV  ||
     assert_eq!(oracle_eval(fixture_with_cap(SUITE_MIN_CAP)), SuiteStatus::Proceed);                                  // | || [A.4] T3_MIN    ||
     assert_eq!(oracle_eval(fixture_with_cap(SUITE_MAX_CAP)), SuiteStatus::Proceed);                                  // | || [A.4] T3_MAX    ||
     assert_eq!(oracle_eval(fixture_with_cap(0)), SuiteStatus::Await);                                                // | || [A.4] T3_ZERO   ||
 }                                                                                                                    // | || [A.4] T3_END    ||
+/**
+ * Sec 4 (`emerge`): proves [`suite_proof_sheet`], [`suite_flight_card`], rail labels,
+ * `SUITE_SEALED`, and [`commit_suite_verdict`] converge end-to-end across nominal and fault inputs.
+ *
+ * # Arguments
+ * Takes no arguments (`#[test]` harness entrypoint).
+ *
+ * # Returns
+ * `()` on assertion success.
+ *
+ * # Panics & Invariants
+ * Panics via `assert!` / `assert_eq!` if Proof Sheet baton, rail label, or verdict commit drifts.
+ *
+ * # Diagnostic & DAR Codes
+ * Verifies `1x` baton synthesis (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]`) and bad-rev withholding
+ * (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ */                                                                                                                  // | || [A.4] DOC_T4    ||
 #[test]                                                                                                              // | || [A.4] T4_ATTR   ||
 fn test_suite_sec4_emergence_readiness() {                                                                           // | || [A.4] SEC4_EMER ||
     let ps_ok = suite_proof_sheet(fixture_nominal());                                                                // | || [A.4] T4_PSOK   ||
@@ -129,8 +216,21 @@ fn test_suite_sec4_emergence_readiness() {                                      
 /**
  * Evaluates Block 4 suite criteria once (`1x`) and synthesizes a 16-byte [`SuiteProofSheet`].
  *
- * Releases `earned_baton != 0` strictly when `validity > 0` and `t4_verdict >= 0`. Withholds `0`
- * and stamps `escalation_code` (`1` for `[E-T7-0001]`, `2` for `[E-T7-0002]`) on any fault.
+ * # Arguments
+ * - `input`: Stack-only [`SuiteInput`] vector evaluated inside Section 3 oracle checks.
+ *
+ * # Returns
+ * A fixed 16-byte [`SuiteProofSheet`] carrying section verdicts, `criteria_mask`,
+ * `escalation_code` (`0`, `1`, or `2`), and `earned_baton` (non-zero iff valid and `t4 >= 0`).
+ *
+ * # Panics & Invariants
+ * Never panics; zero heap allocation; runs `suite_self_audit()` strictly once (`1x`) with
+ * `reserved == 0`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Clean pass/await -> `escalation_code = 0` (`[T-T7-0000 | Tryte5 246/0xF6 Proceed]` or `245`).
+ * - Oracle rollback -> `escalation_code = 1` (`[E-T7-0001 | Tryte5 244/0xF4 Rollback]`).
+ * - Caliper or self-audit halt -> `escalation_code = 2` (`[E-T7-0002 | Tryte5 243/0xF3 Halt]`).
  */                                                                                                                  // | || [A.5] DOC_PS    ||
 #[must_use]                                                                                                          // | || [A.5] MU_PS     ||
 pub fn suite_proof_sheet(input: SuiteInput) -> SuiteProofSheet {                                                     // | || [A.5] FN_PS     ||

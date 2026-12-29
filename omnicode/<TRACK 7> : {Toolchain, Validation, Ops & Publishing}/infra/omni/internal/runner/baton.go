@@ -171,6 +171,14 @@ type Track7TestRungSpec struct {                                                
     Ladder string                                                                                                    // | || [O.4] T7R_LAD   ||
     Rail   string                                                                                                    // | || [O.4] T7R_RL    ||
 }                                                                                                                    // | || [O.4] T7R_END   ||
+// Track7TestSliceSpec pairs a domain sub-cone inside a Track 7 Rust test rung with libtest filters.                 // | || [O.4] DOC_T7S   ||
+type Track7TestSliceSpec struct {                                                                                    // | || [O.4] TYPE_T7S  ||
+    Label   string                                                                                                   // | || [O.4] T7S_LBL   ||
+    Key     string                                                                                                   // | || [O.4] T7S_KEY   ||
+    Rail    string                                                                                                   // | || [O.4] T7S_RL    ||
+    Digest  string                                                                                                   // | || [O.4] T7S_DIG   ||
+    Filters []string                                                                                                 // | || [O.4] T7S_FLT   ||
+}                                                                                                                    // | || [O.4] T7S_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Separates formatting/seal changes from real code edits so untouched tests hand off     : || [O.5] HUMAN     ||
@@ -679,8 +687,8 @@ func TrackInputDigest(                                                          
     h := sha256.New()                                                                                                // | || [B.2.1] MK_SHA  ||
     _, _ = fmt.Fprintf(h, "baton_track_v1|%s|%s\n", tid, rail)                                                       // | || [B.2.1] WR_HDR  ||
     if toolBin != "" {                                                                                               // | || [B.2.1] HAS_BIN ||
-        if st, sErr := os.Stat(toolBin); sErr == nil {                                                               // | || [B.2.1] ST_BIN  ||
-            _, _ = fmt.Fprintf(h, "tool=%d:%d\n", st.Size(), st.ModTime().UnixNano())                                // | || [B.2.1] WR_BIN  ||
+        if bDig, bErr := RawFileDigest(toolBin); bErr == nil {                                                       // | || [B.2.1] ST_BIN  ||
+            _, _ = fmt.Fprintf(h, "tool=%s\n", bDig)                                                                 // | || [B.2.1] WR_BIN  ||
         }                                                                                                            // | || [B.2.1] END_STB ||
     }                                                                                                                // | || [B.2.1] END_BIN ||
     if tid == "t0" {                                                                                                 // | || [B.2.1] IF_T0   ||
@@ -790,6 +798,14 @@ func t7RustLibCone(wsRoot, t7Dir string) (string, error) {                      
     if err != nil {                                                                                                  // | || [B.2.2] CHK_MN  ||
         return "", err                                                                                               // | || [B.2.2] RET_MN  ||
     }                                                                                                                // | || [B.2.2] END_MN  ||
+    bldDig, err := hashFileOpt(filepath.Join(crateDir, "build.rs"), "semantic")                                      // | || [B.2.2] BLD_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_BL  ||
+        return "", err                                                                                               // | || [B.2.2] RET_BL  ||
+    }                                                                                                                // | || [B.2.2] END_BL  ||
+    regDig, err := hashFileOpt(filepath.Join(crateDir, "src", "registry.toml"), "raw")                               // | || [B.2.2] REG_DIG ||
+    if err != nil {                                                                                                  // | || [B.2.2] CHK_RG  ||
+        return "", err                                                                                               // | || [B.2.2] RET_RG  ||
+    }                                                                                                                // | || [B.2.2] END_RG  ||
     rulDig, err := hashDirFiltered(filepath.Join(valDir, "rules"), "raw", nil, nil)                                  // | || [B.2.2] RUL_DIG ||
     if err != nil {                                                                                                  // | || [B.2.2] CHK_RL  ||
         return "", err                                                                                               // | || [B.2.2] RET_RL  ||
@@ -803,8 +819,8 @@ func t7RustLibCone(wsRoot, t7Dir string) (string, error) {                      
         return "", err                                                                                               // | || [B.2.2] RET_SR  ||
     }                                                                                                                // | || [B.2.2] END_SR  ||
     h := sha256.New()                                                                                                // | || [B.2.2] MK_RLH  ||
-    _, _ = fmt.Fprintf(h, "cfg=%s\nman=%s\nrul=%s\ntpl=%s\nsrc=%s\n",                                                // | || [B.2.2] WR_RL1  ||
-        cfgDig, manDig, rulDig, tplDig, srcDig)                                                                      // | || [B.2.2] WR_RL2  ||
+    _, _ = fmt.Fprintf(h, "cfg=%s\nman=%s\nbld=%s\nreg=%s\nrul=%s\ntpl=%s\nsrc=%s\n",                                // | || [B.2.2] WR_RL1  ||
+        cfgDig, manDig, bldDig, regDig, rulDig, tplDig, srcDig)                                                      // | || [B.2.2] WR_RL2  ||
     return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_RLC ||
 }                                                                                                                    // | || [B.2.2] END_RLC ||
 func t7RustBinsCone(wsRoot, t7Dir string) (string, error) {                                                          // | || [B.2.2] FN_RBC  ||
@@ -896,6 +912,11 @@ func Track7TestRungDigest(                                                      
         if err != nil {                                                                                              // | || [B.2.2] E_RT1   ||
             return "", err                                                                                           // | || [B.2.2] R_RT1   ||
         }                                                                                                            // | || [B.2.2] X_RT1   ||
+        ldgDir := filepath.Join(td7.AbsPath, "validator", "ledger")                                                  // | || [B.2.2] D_RTLD  ||
+        ldgD, err := hashDirFiltered(ldgDir, "raw", nil, nil)                                                        // | || [B.2.2] D_RTL   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_RTL   ||
+            return "", err                                                                                           // | || [B.2.2] R_RTL   ||
+        }                                                                                                            // | || [B.2.2] X_RTL   ||
         cmnD, err := hashDirFiltered(filepath.Join(testsDir, "common"), "semantic", rsExt, nil)                      // | || [B.2.2] D_RT2   ||
         if err != nil {                                                                                              // | || [B.2.2] E_RT2   ||
             return "", err                                                                                           // | || [B.2.2] R_RT2   ||
@@ -904,31 +925,34 @@ func Track7TestRungDigest(                                                      
         if err != nil {                                                                                              // | || [B.2.2] E_RT3   ||
             return "", err                                                                                           // | || [B.2.2] R_RT3   ||
         }                                                                                                            // | || [B.2.2] X_RT3   ||
-        _, _ = fmt.Fprintf(h, "lib=%s\ncmn=%s\nsub=%s\n", libD, cmnD, subD)                                          // | || [B.2.2] W_RTST  ||
+        _, _ = fmt.Fprintf(h, "lib=%s\nldg=%s\ncmn=%s\nsub=%s\n", libD, ldgD, cmnD, subD)                            // | || [B.2.2] W_RTST  ||
     case "rust_sys_fast":                                                                                            // | || [B.2.2] C_SYSF  ||
         binD, err := t7RustBinsCone(wsRoot, td7.AbsPath)                                                             // | || [B.2.2] D_SF1   ||
         if err != nil {                                                                                              // | || [B.2.2] E_SF1   ||
             return "", err                                                                                           // | || [B.2.2] R_SF1   ||
         }                                                                                                            // | || [B.2.2] X_SF1   ||
+        crgD, err := hashDirFiltered(filepath.Join(wsRoot, ".cargo"), "raw", nil, nil)                               // | || [B.2.2] D_SFC   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SFC   ||
+            return "", err                                                                                           // | || [B.2.2] R_SFC   ||
+        }                                                                                                            // | || [B.2.2] X_SFC   ||
+        ldgDir := filepath.Join(td7.AbsPath, "validator", "ledger")                                                  // | || [B.2.2] D_SFLD  ||
+        ldgD, err := hashDirFiltered(ldgDir, "raw", nil, nil)                                                        // | || [B.2.2] D_SFL   ||
+        if err != nil {                                                                                              // | || [B.2.2] E_SFL   ||
+            return "", err                                                                                           // | || [B.2.2] R_SFL   ||
+        }                                                                                                            // | || [B.2.2] X_SFL   ||
         cmnD, err := hashDirFiltered(filepath.Join(testsDir, "common"), "semantic", rsExt, nil)                      // | || [B.2.2] D_SF2   ||
         if err != nil {                                                                                              // | || [B.2.2] E_SF2   ||
             return "", err                                                                                           // | || [B.2.2] R_SF2   ||
         }                                                                                                            // | || [B.2.2] X_SF2   ||
-        sysDir := filepath.Join(testsDir, "system")                                                                  // | || [B.2.2] SYS_DR  ||
-        mnD, err := hashFileOpt(filepath.Join(sysDir, "main.rs"), "semantic")                                        // | || [B.2.2] D_SF3   ||
+        skipAud := func(rel string) bool {                                                                           // | || [B.2.2] SK_AUD0 ||
+            return rel == "auditors" || strings.HasPrefix(rel, "auditors/")                                          // | || [B.2.2] SK_AUD1 ||
+        }                                                                                                            // | || [B.2.2] SK_AUDE ||
+        sysD, err := hashDirFiltered(filepath.Join(testsDir, "system"), "semantic", rsExt, skipAud)                  // | || [B.2.2] D_SF3   ||
         if err != nil {                                                                                              // | || [B.2.2] E_SF3   ||
             return "", err                                                                                           // | || [B.2.2] R_SF3   ||
         }                                                                                                            // | || [B.2.2] X_SF3   ||
-        cliD, err := hashDirFiltered(filepath.Join(sysDir, "cli"), "semantic", rsExt, nil)                           // | || [B.2.2] D_SF4   ||
-        if err != nil {                                                                                              // | || [B.2.2] E_SF4   ||
-            return "", err                                                                                           // | || [B.2.2] R_SF4   ||
-        }                                                                                                            // | || [B.2.2] X_SF4   ||
-        rulD, err := hashDirFiltered(filepath.Join(sysDir, "rules"), "semantic", rsExt, nil)                         // | || [B.2.2] D_SF5   ||
-        if err != nil {                                                                                              // | || [B.2.2] E_SF5   ||
-            return "", err                                                                                           // | || [B.2.2] R_SF5   ||
-        }                                                                                                            // | || [B.2.2] X_SF5   ||
-        _, _ = fmt.Fprintf(h, "bins=%s\ncmn=%s\nmn=%s\ncli=%s\nrul=%s\n",                                            // | || [B.2.2] W_SF1   ||
-            binD, cmnD, mnD, cliD, rulD)                                                                             // | || [B.2.2] W_SF2   ||
+        _, _ = fmt.Fprintf(h, "bins=%s\ncrg=%s\nldg=%s\ncmn=%s\nsys=%s\n",                                           // | || [B.2.2] W_SF1   ||
+            binD, crgD, ldgD, cmnD, sysD)                                                                            // | || [B.2.2] W_SF2   ||
     case "rust_sys_auditors":                                                                                        // | || [B.2.2] C_SYSA  ||
         binD, err := t7RustBinsCone(wsRoot, td7.AbsPath)                                                             // | || [B.2.2] D_SA1   ||
         if err != nil {                                                                                              // | || [B.2.2] E_SA1   ||
@@ -1015,8 +1039,8 @@ func Track7LintRungDigest(                                                      
             return "", err                                                                                           // | || [B.2.2] R_SL1   ||
         }                                                                                                            // | || [B.2.2] X_SL1   ||
         if toolBin != "" {                                                                                           // | || [B.2.2] HAS_TB  ||
-            if st, sErr := os.Stat(toolBin); sErr == nil {                                                           // | || [B.2.2] ST_TB   ||
-                _, _ = fmt.Fprintf(h, "tool=%d:%d\n", st.Size(), st.ModTime().UnixNano())                            // | || [B.2.2] WR_TB   ||
+            if bDig, bErr := RawFileDigest(toolBin); bErr == nil {                                                   // | || [B.2.2] ST_TB   ||
+                _, _ = fmt.Fprintf(h, "tool=%s\n", bDig)                                                             // | || [B.2.2] WR_TB   ||
             }                                                                                                        // | || [B.2.2] END_STB ||
         }                                                                                                            // | || [B.2.2] END_TB  ||
         _, _ = fmt.Fprintf(h, "bins=%s\n", binD)                                                                     // | || [B.2.2] W_SA    ||
@@ -1025,6 +1049,144 @@ func Track7LintRungDigest(                                                      
     }                                                                                                                // | || [B.2.2] END_LSW ||
     return hex.EncodeToString(h.Sum(nil)), nil                                                                       // | || [B.2.2] RET_TLD ||
 }                                                                                                                    // | || [B.2.2] END_TLD ||
+func t7CombineDigests(tag string, parts ...string) string {                                                          // | || [B.2.2] FN_CMB  ||
+    h := sha256.New()                                                                                                // | || [B.2.2] CMB_SHA ||
+    _, _ = fmt.Fprintf(h, "t7_slice_v1|%s\n", tag)                                                                   // | || [B.2.2] CMB_TAG ||
+    for _, p := range parts {                                                                                        // | || [B.2.2] CMB_LP  ||
+        _, _ = fmt.Fprintf(h, "%s\n", p)                                                                             // | || [B.2.2] CMB_WR  ||
+    }                                                                                                                // | || [B.2.2] CMB_LPE ||
+    return hex.EncodeToString(h.Sum(nil))                                                                            // | || [B.2.2] CMB_RET ||
+}                                                                                                                    // | || [B.2.2] END_CMB ||
+// Track7RungSlices computes 9 downward-DAG domain slices for sliceable Track 7 Rust test rungs.                     // | || [B.2.2] DOC_TRS ||
+func Track7RungSlices(                                                                                               // | || [B.2.2] FN_TRS  ||
+    wsRoot string, tracks map[string]workspace.TrackDir, rungLabel string,                                           // | || [B.2.2] TRS_ARG ||
+) ([]Track7TestSliceSpec, error) {                                                                                   // | || [B.2.2] TRS_RET ||
+    if rungLabel != "rust_lib" && rungLabel != "rust_unit" &&                                                        // | || [B.2.2] TRS_CK0 ||
+        rungLabel != "rust_functional" && rungLabel != "rust_integrated" {                                           // | || [B.2.2] TRS_CK1 ||
+        return nil, nil                                                                                              // | || [B.2.2] TRS_NIL ||
+    }                                                                                                                // | || [B.2.2] TRS_CKE ||
+    td7, ok := tracks["t7"]                                                                                          // | || [B.2.2] TRS_T7  ||
+    if !ok {                                                                                                         // | || [B.2.2] TRS_NT7 ||
+        return nil, errors.New("track t7 unavailable for rung slices")                                               // | || [B.2.2] TRS_ER7 ||
+    }                                                                                                                // | || [B.2.2] TRS_E7E ||
+    valDir := filepath.Join(td7.AbsPath, "validator")                                                                // | || [B.2.2] TRS_VAL ||
+    crateDir := filepath.Join(valDir, "omnicheck")                                                                   // | || [B.2.2] TRS_CRT ||
+    srcDir := filepath.Join(crateDir, "src")                                                                         // | || [B.2.2] TRS_SRC ||
+    testsDir := filepath.Join(crateDir, "tests")                                                                     // | || [B.2.2] TRS_TST ||
+    rsExt := map[string]bool{".rs": true}                                                                            // | || [B.2.2] TRS_RS  ||
+    var firstErr error                                                                                               // | || [B.2.2] TRS_ERR ||
+    hf := func(p, rail string) string {                                                                              // | || [B.2.2] TRS_HF  ||
+        if firstErr != nil {                                                                                         // | || [B.2.2] HF_E0   ||
+            return ""                                                                                                // | || [B.2.2] HF_E1   ||
+        }                                                                                                            // | || [B.2.2] HF_EE   ||
+        d, err := hashFileOpt(p, rail)                                                                               // | || [B.2.2] HF_DO   ||
+        if err != nil {                                                                                              // | || [B.2.2] HF_CK   ||
+            firstErr = err                                                                                           // | || [B.2.2] HF_SET  ||
+        }                                                                                                            // | || [B.2.2] HF_CKE  ||
+        return d                                                                                                     // | || [B.2.2] HF_RET  ||
+    }                                                                                                                // | || [B.2.2] END_HF  ||
+    hd := func(dir, rail string, exts map[string]bool, skip func(string) bool) string {                              // | || [B.2.2] TRS_HD  ||
+        if firstErr != nil {                                                                                         // | || [B.2.2] HD_E0   ||
+            return ""                                                                                                // | || [B.2.2] HD_E1   ||
+        }                                                                                                            // | || [B.2.2] HD_EE   ||
+        d, err := hashDirFiltered(dir, rail, exts, skip)                                                             // | || [B.2.2] HD_DO   ||
+        if err != nil {                                                                                              // | || [B.2.2] HD_CK   ||
+            firstErr = err                                                                                           // | || [B.2.2] HD_SET  ||
+        }                                                                                                            // | || [B.2.2] HD_CKE  ||
+        return d                                                                                                     // | || [B.2.2] HD_RET  ||
+    }                                                                                                                // | || [B.2.2] END_HD  ||
+    cfgBase := t7CombineDigests("cfg_base",                                                                          // | || [B.2.2] C_BASE0 ||
+        hf(filepath.Join(wsRoot, ".cargo", "config.toml"), "raw"),                                                   // | || [B.2.2] C_BASE1 ||
+        hf(filepath.Join(crateDir, "Cargo.toml"), "raw"),                                                            // | || [B.2.2] C_BASE2 ||
+        hf(filepath.Join(crateDir, "build.rs"), "semantic"),                                                         // | || [B.2.2] C_BASE3 ||
+        hf(filepath.Join(srcDir, "registry.toml"), "raw"))                                                           // | || [B.2.2] C_BASE4 ||
+    cError := t7CombineDigests("error", cfgBase,                                                                     // | || [B.2.2] C_ERR0  ||
+        hd(filepath.Join(srcDir, "error"), "semantic", rsExt, nil))                                                  // | || [B.2.2] C_ERR   ||
+    cCommonCore := t7CombineDigests("common_core", cError,                                                           // | || [B.2.2] C_CC0   ||
+        hd(filepath.Join(srcDir, "common"), "semantic", rsExt, nil),                                                 // | || [B.2.2] C_CC1   ||
+        hf(filepath.Join(srcDir, "core.rs"), "semantic"))                                                            // | || [B.2.2] C_CC2   ||
+    cRules := t7CombineDigests("rules", cCommonCore,                                                                 // | || [B.2.2] C_RUL0  ||
+        hd(filepath.Join(srcDir, "rules"), "semantic", rsExt, nil),                                                  // | || [B.2.2] C_RUL1  ||
+        hd(filepath.Join(valDir, "rules"), "raw", nil, nil))                                                         // | || [B.2.2] C_RUL2  ||
+    cScripture := t7CombineDigests("scripture", cRules,                                                              // | || [B.2.2] C_SCR0  ||
+        hd(filepath.Join(srcDir, "scripture"), "semantic", rsExt, nil))                                              // | || [B.2.2] C_SCR1  ||
+    cFmt := t7CombineDigests("fmt", cRules,                                                                          // | || [B.2.2] C_FMT0  ||
+        hd(filepath.Join(srcDir, "fmt"), "semantic", rsExt, nil),                                                    // | || [B.2.2] C_FMT1  ||
+        hd(filepath.Join(valDir, "templates"), "raw", nil, nil))                                                     // | || [B.2.2] C_FMT2  ||
+    audDir := filepath.Join(srcDir, "auditors")                                                                      // | || [B.2.2] AUD_DR  ||
+    cFramework := t7CombineDigests("framework", cScripture,                                                          // | || [B.2.2] C_FW0   ||
+        hd(filepath.Join(audDir, "framework"), "semantic", rsExt, nil))                                              // | || [B.2.2] C_FW1   ||
+    cLanguages := t7CombineDigests("languages", cFramework, cFmt,                                                    // | || [B.2.2] C_LG0   ||
+        hd(filepath.Join(audDir, "languages"), "semantic", rsExt, nil),                                              // | || [B.2.2] C_LG1   ||
+        hf(filepath.Join(audDir, "mod.rs"), "semantic"))                                                             // | || [B.2.2] C_LG2   ||
+    cTrack := t7CombineDigests("track", cLanguages,                                                                  // | || [B.2.2] C_TRK0  ||
+        hd(filepath.Join(audDir, "track"), "semantic", rsExt, nil))                                                  // | || [B.2.2] C_TRK1  ||
+    cCli := t7CombineDigests("cli", cTrack,                                                                          // | || [B.2.2] C_CLI0  ||
+        hd(filepath.Join(srcDir, "cli"), "semantic", rsExt, nil))                                                    // | || [B.2.2] C_CLI1  ||
+    cLib := t7CombineDigests("lib", cCli, hf(filepath.Join(srcDir, "lib.rs"), "semantic"))                           // | || [B.2.2] C_LIB   ||
+    mk := func(lbl, dig string, flts ...string) Track7TestSliceSpec {                                                // | || [B.2.2] FN_MKS  ||
+        return Track7TestSliceSpec{                                                                                  // | || [B.2.2] MKS_0   ||
+            Label: lbl, Key: "t7:slice:" + rungLabel + ":" + lbl,                                                    // | || [B.2.2] MKS_1   ||
+            Rail: "semantic", Digest: dig, Filters: flts,                                                            // | || [B.2.2] MKS_2   ||
+        }                                                                                                            // | || [B.2.2] MKS_E   ||
+    }                                                                                                                // | || [B.2.2] END_MKS ||
+    if rungLabel == "rust_lib" {                                                                                     // | || [B.2.2] IF_RLB  ||
+        if firstErr != nil {                                                                                         // | || [B.2.2] CHK_RE  ||
+            return nil, firstErr                                                                                     // | || [B.2.2] RET_RE  ||
+        }                                                                                                            // | || [B.2.2] END_RE  ||
+        return []Track7TestSliceSpec{                                                                                // | || [B.2.2] RLB_SL  ||
+            mk("error", cError, "error::"),                                                                          // | || [B.2.2] S_L1    ||
+            mk("common_core", cCommonCore, "common::", "core::"),                                                    // | || [B.2.2] S_L2    ||
+            mk("rules", cRules, "rules::"),                                                                          // | || [B.2.2] S_L3    ||
+            mk("scripture", cScripture, "scripture::"),                                                              // | || [B.2.2] S_L4    ||
+            mk("fmt", cFmt, "fmt::"),                                                                                // | || [B.2.2] S_L5    ||
+            mk("framework", cFramework, "auditors::framework::"),                                                    // | || [B.2.2] S_L6    ||
+            mk("languages", cLanguages, "auditors::languages::"),                                                    // | || [B.2.2] S_L7    ||
+            mk("track", cTrack, "auditors::track::", "auditors::tests::"),                                           // | || [B.2.2] S_L8    ||
+            mk("cli_lib", cLib, "cli::", "tests::test_lib_"),                                                        // | || [B.2.2] S_L9    ||
+        }, nil                                                                                                       // | || [B.2.2] END_RLB ||
+    }                                                                                                                // | || [B.2.2] END_ILB ||
+    tier := strings.TrimPrefix(rungLabel, "rust_")                                                                   // | || [B.2.2] TIER_NM ||
+    tierDir := filepath.Join(testsDir, tier)                                                                         // | || [B.2.2] TIER_DR ||
+    cmnFilter, runFilter := "common_unit::", "test_unit_runner_"                                                     // | || [B.2.2] FLT_DEF ||
+    if tier == "functional" {                                                                                        // | || [B.2.2] IF_FNC  ||
+        cmnFilter, runFilter = "common_func::", "test_func_runner_"                                                  // | || [B.2.2] FLT_FNC ||
+    } else if tier == "integrated" {                                                                                 // | || [B.2.2] IF_INT  ||
+        cmnFilter, runFilter = "common_int::", "test_int_runner_"                                                    // | || [B.2.2] FLT_INT ||
+    }                                                                                                                // | || [B.2.2] END_FLT ||
+    tCommon := hd(filepath.Join(testsDir, "common"), "semantic", rsExt, nil)                                         // | || [B.2.2] T_CMN   ||
+    tLedger := hd(filepath.Join(valDir, "ledger"), "raw", nil, nil)                                                  // | || [B.2.2] T_LDG   ||
+    tDom := func(name string) string {                                                                               // | || [B.2.2] FN_TDOM ||
+        return hd(filepath.Join(tierDir, name), "semantic", rsExt, nil)                                              // | || [B.2.2] DO_TDOM ||
+    }                                                                                                                // | || [B.2.2] END_TD  ||
+    skipCli := func(rel string) bool {                                                                               // | || [B.2.2] SK_CLI0 ||
+        return rel == "cli" || strings.HasPrefix(rel, "cli/")                                                        // | || [B.2.2] SK_CLI1 ||
+    }                                                                                                                // | || [B.2.2] SK_CLIE ||
+    tRunner := hd(tierDir, "semantic", rsExt, skipCli)                                                               // | || [B.2.2] T_RUN   ||
+    if firstErr != nil {                                                                                             // | || [B.2.2] CHK_TE  ||
+        return nil, firstErr                                                                                         // | || [B.2.2] RET_TE  ||
+    }                                                                                                                // | || [B.2.2] END_TE  ||
+    return []Track7TestSliceSpec{                                                                                    // | || [B.2.2] TRT_SL  ||
+        mk("error", t7CombineDigests(tier+":error",                                                                  // | || [B.2.2] S_T1A   ||
+            cError, tCommon, tDom("error")), "error::"),                                                             // | || [B.2.2] S_T1    ||
+        mk("common", t7CombineDigests(tier+":common",                                                                // | || [B.2.2] S_T2A   ||
+            cCommonCore, tCommon, tDom("common")), cmnFilter),                                                       // | || [B.2.2] S_T2    ||
+        mk("core", t7CombineDigests(tier+":core",                                                                    // | || [B.2.2] S_T3A   ||
+            cCommonCore, tCommon, tDom("core")), "core::"),                                                          // | || [B.2.2] S_T3    ||
+        mk("rules", t7CombineDigests(tier+":rules",                                                                  // | || [B.2.2] S_T4A   ||
+            cRules, tCommon, tDom("rules")), "rules::"),                                                             // | || [B.2.2] S_T4    ||
+        mk("scripture", t7CombineDigests(tier+":scripture",                                                          // | || [B.2.2] S_T5A   ||
+            cScripture, tLedger, tCommon, tDom("scripture")), "scripture::"),                                        // | || [B.2.2] S_T5B   ||
+        mk("fmt", t7CombineDigests(tier+":fmt",                                                                      // | || [B.2.2] S_T6A   ||
+            cFmt, tCommon, tDom("fmt")), "fmt::"),                                                                   // | || [B.2.2] S_T6    ||
+        mk("auditors", t7CombineDigests(tier+":auditors",                                                            // | || [B.2.2] S_T7A   ||
+            cTrack, tCommon, tDom("auditors")), "auditors::"),                                                       // | || [B.2.2] S_T7    ||
+        mk("cli", t7CombineDigests(tier+":cli",                                                                      // | || [B.2.2] S_T8A   ||
+            cLib, tCommon, tDom("cli")), "cli::"),                                                                   // | || [B.2.2] S_T8    ||
+        mk("runner", t7CombineDigests(tier+":runner",                                                                // | || [B.2.2] S_T9A   ||
+            cTrack, tLedger, tCommon, tRunner), runFilter),                                                          // | || [B.2.2] S_T9    ||
+    }, nil                                                                                                           // | || [B.2.2] END_TRS ||
+}                                                                                                                    // | || [B.2.2] TRS_FIN ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: <Triangle> Out-of-Source Baton Ledger Persistence & Freshness Guard | Z=0 LEDGER ]---------------------+ || [B.3] LEDGER    ||
 // || | DOC: WHAT - Loads, checks, increments reuse counters, mints & atomically writes `target/test_batons/ledger.toml`| || [B.3] DOC_WHAT  ||
