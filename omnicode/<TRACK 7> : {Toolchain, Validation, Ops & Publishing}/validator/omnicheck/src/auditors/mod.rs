@@ -98,18 +98,18 @@
 // || | ---[ O.1.1: Closed Multi-Line Hub Documentation ([MIN/REQ]) ]-------------------------------------------------- | || [O.1.1] DOC_STD ||
 // || | - - [ Group O.1.1.a: Rung-8 Auditors Capstone Hub Rustdoc & DAR Codes ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 /*!
- * Zero-heap Rung-8 (`0x0400`) 3-wing, 25-capsule auditors portal (`omnicheck::auditors`).
+ * Zero-heap Rung-8 (`0x0400`) 3-wing, 28-capsule auditors portal (`omnicheck::auditors`).
  *
  * # Purpose
- * Organizes `omnicheck`'s 25 domain auditors across `framework/` (`5` block capsules),
- * `languages/` (`13` traditional + `6` native OmniCode capsules), and `track/` (`1` whole-Track
+ * Organizes `omnicheck`'s 28 domain auditors across `framework/` (`5` block capsules),
+ * `languages/` (`16` traditional + `6` native OmniCode capsules), and `track/` (`1` whole-Track
  * sweeper), re-exporting flat paths and cascading O(1) self-audits into `auditors_self_audit()`.
  *
  * # Diagnostic & DAR Codes
  * - `[E-TRCK-0701 | Tryte5 243/0xF3 Halt]`: 3-wing auditors hub ABI or self-audit halt.
  * - `[E-TRCK-0702 | Tryte5 244/0xF4 Rollback]`: Zero ready auditor wings (`active_mask == 0`).
  * - `[W-TRCK-0703 | Tryte5 245/0xF5 Await]`: Partial auditor wing mask (`0 < active < 0x07`).
- * - `[E-TRCK-0704 | Tryte5 251/0xFB TrapParityCrc]`: `ACTIVE_AUDITORS` 25-capsule roster drift.
+ * - `[E-TRCK-0704 | Tryte5 251/0xFB TrapParityCrc]`: `ACTIVE_AUDITORS` 28-capsule roster drift.
  */                                                                                                                  // | || [O.1] HUB_DOCE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Downward-DAG 3-Wing Submodule Firewall | Z=0 FIREWALL ]------------------------------------------------+ || [O.2] FIREWALL  ||
@@ -120,7 +120,7 @@
 // || | - - [ Group O.2.1.a: `framework`, `languages`, `track` & `DIAG_TRCK_SUITE_0701..0704` ] - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 /** Rung-6 (`0x0040`) 5-Block structural framework auditor wing (`metadata..closing`). */                            // | || [O.2] DOC_W1    ||
 pub mod framework;                                                                                                   // | || [O.2] MOD_FW    ||
-/** Wings 7B+7C (`0x0300`) dual-wing language auditor umbrella (`13` traditional + `6` OmniCode). */                 // | || [O.2] DOC_W2    ||
+/** Wings 7B+7C (`0x0300`) dual-wing language auditor umbrella (`16` traditional + `6` OmniCode). */                 // | || [O.2] DOC_W2    ||
 pub mod languages;                                                                                                   // | || [O.2] MOD_LG    ||
 /** Rung-8 (`0x0400`) whole-Track contract, data-pair, CMake & polyglot sweeper wing. */                             // | || [O.2] DOC_W3    ||
 pub mod track;                                                                                                       // | || [O.2] MOD_TR    ||
@@ -129,12 +129,12 @@ pub use crate::error::{                                                         
 };                                                                                                                   // | || [O.2] RE_ERE    ||
 use crate::error::ERROR_SEALED;                                                                                    // ==| || [O.2] USE_ERR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-// || +---[ O.3: Immutable Hub Revision, 3-Wing Masks & 23-Capsule Pins | Z=0 PINS ]------------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Locks Rev 5, 3 wing bits (`0x01|0x02|0x04 == 0x07`), `23` capsules & `0x0400` Rung-8 baton.         | || [O.3] DOC_WHAT  ||
-// || | DOC: WHY  - Pinpoints all 3 wings and matches `src/registry.toml` `auditor_capsule_count = 23` 1:1.             | || [O.3] DOC_WHY   ||
+// || +---[ O.3: Immutable Hub Revision, 3-Wing Masks & 28-Capsule Pins | Z=0 PINS ]------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Locks Rev 5, 3 wing bits (`0x01|0x02|0x04 == 0x07`), `28` capsules & `0x0400` Rung-8 baton.         | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Pinpoints all 3 wings and matches `src/registry.toml` `auditor_capsule_count = 28` 1:1.             | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Compile-time `pub const` pins verified statically in Block 4 `A.1`.                                 | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Hub ABI, Wing Bitmasks & Capsule Quota ([MIN/REQ]) ]----------------------------------------------- | || [O.3.1] MASKS   ||
-// || | - - [ Group O.3.1.a: Three Wing Bits, Full 0x07 Mask & 23-Capsule Pin ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+// || | - - [ Group O.3.1.a: Three Wing Bits, Full 0x07 Mask & 28-Capsule Pin ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Hub interface ABI revision pin (`Rev 5`).
  *
@@ -156,15 +156,15 @@ pub const AUDITORS_HUB_INTERFACE_REV: u32 = 5;                                  
  */                                                                                                                  // | || [O.3] DOC_WCT   ||
 pub const AUDITORS_WING_COUNT: usize = 3;                                                                          // ==| || [PIN] WINGS=3   ||
 /**
- * Exact count of registered auditor capsules across all 3 wings (`25`).
+ * Exact count of registered auditor capsules across all 3 wings (`28`).
  *
  * # Value & Invariants
- * - `5` framework + `13` traditional + `6` omnicode + `1` track `== 25`, matching `registry.toml`.
+ * - `5` framework + `16` traditional + `6` omnicode + `1` track `== 28`, matching `registry.toml`.
  *
  * # Diagnostic & DAR Codes
  * - `[E-TRCK-0704 | Tryte5 251/0xFB TrapParityCrc]`: `ACTIVE_AUDITORS` length mismatch.
  */                                                                                                                  // | || [O.3] DOC_CCT   ||
-pub const AUDITORS_CAPSULE_COUNT: usize = 25;                                                                      // ==| || [PIN] CAPS=25   ||
+pub const AUDITORS_CAPSULE_COUNT: usize = 28;                                                                      // ==| || [PIN] CAPS=28   ||
 /**
  * Intra-portal wing readiness bit assigned to `framework/` (`0x01`).
  *
@@ -353,15 +353,15 @@ pub use framework::{                                                            
 };                                                                                                                   // | || [B.1] EXP_FW    ||
 pub use languages::omnicode::{frame, omni, omni_tape, slate, tablet, tape};                                          // | || [B.1] EXP_OM    ||
 pub use languages::traditional::{                                                                                    // | || [B.1] EXP_TR0   ||
-    adoc, asm, c, c as c_src, cmake, go, go as go_src, json, jsonc, ld, makefile, md, rust,                          // | || [B.1] EXP_TR1   ||
-    rust as rust_src, shell, toml,                                                                                   // | || [B.1] EXP_TR2   ||
+    adoc, asm, c, c as c_src, cmake, go, go as go_src, json, jsonc, ld, makefile, md, modelfile,                     // | || [B.1] EXP_TR1   ||
+    rust, rust as rust_src, shell, systemd, toml, yaml,                                                              // | || [B.1] EXP_TR2   ||
 };                                                                                                                   // | || [B.1] EXP_TRE   ||
 /**
- * Ordered canonical registry of all 25 active domain auditor identifiers across 3 wings.
+ * Ordered canonical registry of all 28 active domain auditor identifiers across 3 wings.
  *
  * # Value & Invariants
- * Preserves legacy indices `0..18` verbatim (`adoc..makefile`), Wing 7B/7C indices `18..22`
- * (`shell..tape`), and assembly/linker capsules (`asm`, `ld`) at indices `23..24`; verified
+ * Preserves legacy indices `0..18` (`adoc..makefile`), Wing 7B/7C indices `18..24`
+ * (`shell..ld`), and systemd/yaml/modelfile capsules at indices `25..27`; verified
  * non-empty and pairwise unique inside `auditors_self_audit()`.
  *
  * # Diagnostic & DAR Codes
@@ -393,6 +393,9 @@ pub const ACTIVE_AUDITORS: [&str; AUDITORS_CAPSULE_COUNT] = [                   
     tape::TAPE_AUDITOR_ID,                                                                                           // | || [B.1] RST_22    ||
     asm::ASM_AUDITOR_ID,                                                                                             // | || [B.1] RST_23    ||
     ld::LD_AUDITOR_ID,                                                                                               // | || [B.1] RST_24    ||
+    systemd::SYSTEMD_AUDITOR_ID,                                                                                     // | || [B.1] RST_25    ||
+    yaml::YAML_AUDITOR_ID,                                                                                           // | || [B.1] RST_26    ||
+    modelfile::MODELFILE_AUDITOR_ID,                                                                                 // | || [B.1] RST_27    ||
 ];                                                                                                                 // ==| || [B.1] RST_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Three-Wing Active Readiness Rollup & Pure Quad-State Portal Gate | Z=0 ROLLUP ]-------------+ || [B.2] ROLLUP    ||
@@ -500,7 +503,7 @@ const _: () = assert!(core::mem::align_of::<AuditorsHubFlightCard>() == 4);     
 const _: () = assert!(core::mem::size_of::<AuditorsHubProofSheet>() == 16);                                          // | || [A.1] SZ_PS     ||
 const _: () = assert!(core::mem::align_of::<AuditorsHubProofSheet>() == 4);                                          // | || [A.1] AL_PS     ||
 const _: () = assert!(AUDITORS_HUB_INTERFACE_REV == 5 && AUDITORS_WING_COUNT == 3);                                  // | || [A.1] PIN_REV   ||
-const _: () = assert!(AUDITORS_CAPSULE_COUNT == 25 && ACTIVE_AUDITORS.len() == 25);                                  // | || [A.1] PIN_CAP   ||
+const _: () = assert!(AUDITORS_CAPSULE_COUNT == 28 && ACTIVE_AUDITORS.len() == 28);                                  // | || [A.1] PIN_CAP   ||
 const _: () = assert!(AUDITORS_FULL_WING_MASK == 0x07 && AUDITORS_CRATE_BATON_RUNG8 == 0x0400);                      // | || [A.1] PIN_MSK   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_DN0   ||
     ERROR_SEALED == 1 && framework::FRAMEWORK_SEALED == 1                                                            // | || [A.1] PIN_DN1   ||
@@ -530,7 +533,7 @@ pub const fn auditors_hub_static_proof() -> bool {                              
     core::mem::size_of::<AuditorsHubFlightCard>() == 12                                                              // | || [A.1] SP_FC     ||
         && core::mem::size_of::<AuditorsHubProofSheet>() == 16                                                       // | || [A.1] SP_PS     ||
         && AUDITORS_HUB_INTERFACE_REV == 5 && AUDITORS_WING_COUNT == 3                                               // | || [A.1] SP_REV    ||
-        && AUDITORS_CAPSULE_COUNT == 25 && ACTIVE_AUDITORS.len() == 25                                               // | || [A.1] SP_CAP    ||
+        && AUDITORS_CAPSULE_COUNT == 28 && ACTIVE_AUDITORS.len() == 28                                               // | || [A.1] SP_CAP    ||
         && AUDITORS_FULL_WING_MASK == 0x07 && AUDITORS_CRATE_BATON_RUNG8 == 0x0400                                   // | || [A.1] SP_MSK    ||
         && ERROR_SEALED == 1 && framework::FRAMEWORK_SEALED == 1                                                     // | || [A.1] SP_DN1    ||
         && languages::LANGUAGES_SEALED == 1 && track::TRACK_SEALED == 1                                            // ==| || [A.1] SP_DN2    ||
@@ -634,6 +637,9 @@ mod tests {                                                                     
         assert_eq!(ACTIVE_AUDITORS[22], tape::TAPE_AUDITOR_ID);                                                      // | || [A.4] T1_22     ||
         assert_eq!(ACTIVE_AUDITORS[23], asm::ASM_AUDITOR_ID);                                                        // | || [A.4] T1_23     ||
         assert_eq!(ACTIVE_AUDITORS[24], ld::LD_AUDITOR_ID);                                                          // | || [A.4] T1_24     ||
+        assert_eq!(ACTIVE_AUDITORS[25], systemd::SYSTEMD_AUDITOR_ID);                                                // | || [A.4] T1_25     ||
+        assert_eq!(ACTIVE_AUDITORS[26], yaml::YAML_AUDITOR_ID);                                                      // | || [A.4] T1_26     ||
+        assert_eq!(ACTIVE_AUDITORS[27], modelfile::MODELFILE_AUDITOR_ID);                                            // | || [A.4] T1_27     ||
     }                                                                                                                // | || [A.4] FN_T1E    ||
     /**
      * Section 2 (Never Fail): Verifies all 23 capsules are ready and degraded masks invert.
@@ -655,7 +661,8 @@ mod tests {                                                                     
         assert!(shell::is_shell_auditor_ready() && json::is_json_auditor_ready());                                   // | || [A.4] T2_10     ||
         assert!(jsonc::is_jsonc_auditor_ready() && omni::is_omni_auditor_ready());                                   // | || [A.4] T2_11     ||
         assert!(tape::is_tape_auditor_ready() && asm::is_asm_auditor_ready());                                       // | || [A.4] T2_12     ||
-        assert!(ld::is_ld_auditor_ready());                                                                          // | || [A.4] T2_12B    ||
+        assert!(ld::is_ld_auditor_ready() && systemd::is_systemd_auditor_ready());                                   // | || [A.4] T2_12B    ||
+        assert!(yaml::is_yaml_auditor_ready() && modelfile::is_modelfile_auditor_ready());                           // | || [A.4] T2_12C    ||
         assert_eq!(eval_auditors_hub_status(5, 0x07, 0), AuditorsHubStatus::Halt);                                   // | || [A.4] T2_13     ||
         assert_eq!(eval_auditors_hub_status(5, 0, 0x07), AuditorsHubStatus::Rollback);                               // | || [A.4] T2_14     ||
         assert_eq!(eval_auditors_hub_status(5, 0x03, 0x07), AuditorsHubStatus::Await);                               // | || [A.4] T2_15     ||
@@ -669,7 +676,7 @@ mod tests {                                                                     
     #[test]                                                                                                          // | || [A.4] ATTR_T3   ||
     fn test_auditors_sec3_invariants_unique_ids_and_count() {                                                        // | || [A.4] FN_T3     ||
         assert!(auditors_hub_static_proof());                                                                        // | || [A.4] T3_1      ||
-        assert_eq!(ACTIVE_AUDITORS.len(), 25);                                                                       // | || [A.4] T3_2      ||
+        assert_eq!(ACTIVE_AUDITORS.len(), 28);                                                                       // | || [A.4] T3_2      ||
         for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {                                                        // | || [A.4] T3_3      ||
             assert!(!id_a.is_empty());                                                                               // | || [A.4] T3_4      ||
             for id_b in ACTIVE_AUDITORS.iter().skip(i + 1) { assert_ne!(id_a, id_b); }                               // | || [A.4] T3_5      ||

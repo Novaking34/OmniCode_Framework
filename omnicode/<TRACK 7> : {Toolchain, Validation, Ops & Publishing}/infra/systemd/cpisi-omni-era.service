@@ -63,7 +63,7 @@
 # ||   :   "He made the lampstand of pure gold. He made the lampstand of beaten work... of one piece with it."          : || [Z:-1] LIGHT    ||
 # ||   :   [C10.191[+0--+]]                                                                                             : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Steady loopback service keeps cloud and local continuity lamps ordered continually              : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:f1074fd789505165e2e20df3:e833debfe275e54500faa0354d602c4fc2d1bd6950a61db9       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:5a946c993dd14091895860ea:c05b3057688ab1ba7299a75afc1688721d3bf5fd6e042de0       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
@@ -139,14 +139,22 @@ ConditionPathExists=%h/OmniCode/omnicode
 # || | - - [ Group B.1.1.a: Simple Daemon, Optional Key Vault, Preflight, Restart & Journal Telemetry ] - - - - - - -   | || [GRP] B.1.1.a   ||
 # || | DIRECTIVES: `Type=simple`, `WorkingDirectory`, `EnvironmentFile=-`, `ExecCondition`, `ExecStart`, T4 exits.      | || [B.1] SVC_DOC   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [STD] <Triangle> Sandbox, Restart & T4 Exit Quarantine | Z=0 SANDBOX ]----------------------------------+ || [STD] B.2       ||
+# || | DOC: WHAT - Constrains proxy privileges, bounds restarts, and halts restart loops cleanly on exit `2` (`HALT`).  | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Stops misconfigured proxies from escalating privileges or thrashing CPU on unrecoverable faults.     | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforces `Restart=on-failure`, `RestartSec=3s`, `RestartPreventExitStatus=2` & `NoNewPrivileges=yes`.| || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Hardening & Quad-State Exit Directives ]------------------------------------------------------------ | || [B.2.1] SBOX    ||
+# || | - - [ Group B.2.1.a: Privilege Lock, Restart Guard & Journal Tag ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+# || | GUARDS    : `Restart=on-failure`, `RestartSec=3s`, `RestartPreventExitStatus=2`, `NoNewPrivileges=yes`.          | || [B.2] SBX_DOC   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.3   ||
 # ||   : For Everyday Builders: Runs silently in the background, reads your local key file safely, and restarts if cut. : || [B.3] HUMAN     ||
 # ||   : For Intermediate Developers: Uses `EnvironmentFile=-%h/.config/cpisi-era/keys.env` (dash ignores missing file),: || [B.3] INTERMED  ||
 # ||   :   gates startup on `runners/run.sh --audit-only`, and serves `127.0.0.1:11435` logging to `journalctl --user`. : || [B.3] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Governs `systemd_body.service` binding `Restart=on-failure`, exit `2`    : || [B.3] ENGINE    ||
 # ||   :   (`RestartPreventExitStatus=2` for `NULL:HALT`), `NoNewPrivileges=yes`, and `SyslogIdentifier=cpisi-omni-era`.: || [B.3] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=operational | wx_safe=true | zero_inline_hash=true                  : || [B.3] CONTRACT  ||
-# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=1 | groups=1                  : || [B.3] CONTRACT+ ||
+# ||   : @body_contract class=systemd_body.service | archetype=operational | wx_safe=true | zero_inline_hash=true       : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=2 | groups=2                  : || [B.3] CONTRACT+ ||
 # ||   : Operational `[Service]` proxy daemon, key-vault env & T4 exits locked; yielding baton to Block 4 Audit Bench.  : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -240,7 +248,7 @@ SyslogIdentifier=cpisi-omni-era
 
 
 # +=======================================================================================================================+===================+
-# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | CLOSING --> RETURN | Systemd [Install] & Seal         | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | AUDIT --> CLOSING | Systemd [Install] & Seal          | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
 # || Level 2 Gates: [C.0] Index | [C.1] [Install] Commit | [C.2] Witness | [C.3] Proof Card | [C.4] WHY | [C.5] 3rd Key   || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: Closing Index & Systemd [Install] Commit Gate (class=systemd_closing.service | C.1..C.5) | Z=0 INDEX ]--+ || [MIN/REQ] C.0   ||
@@ -260,15 +268,15 @@ SyslogIdentifier=cpisi-omni-era
 WantedBy=default.target
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [STD] Quad-State Witness Switch & C.3 Proof Card Reconciliation | Z=0 WITNESS ]-------------------------+ || [STD] C.2..C.3  ||
-# || | ---[ C.2.1: Four Operational Proxy Service Witness States ]--------------------------------------------------- | || [C.2.1] SWITCH  ||
+# || | ---[ C.2.1: Four Operational Proxy Service Witness States ]----------------------------------------------------- | || [C.2.1] SWITCH  ||
 # || | - - [ Group C.2.1.a: Quad-State Proxy Runtime Mapping ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-# || | +1:PROCEED : `ExecCondition=--audit-only` clears and `127.0.0.1:11435` serves cloud & local model cascade live.  | || [C.2] PROCEED   ||
-# || | 0:AWAIT    : `ConditionPathExists` unmet or no cloud API keys configured; degrades cleanly onto local Ollama.    | || [C.2] AWAIT     ||
-# || | -1:ROLLBACK: `ExecStart` exits `1` on transient failure; restarts after `3s` logged under `cpisi-omni-era`.      | || [C.2] ROLLBACK  ||
-# || | NULL:HALT  : `ExecCondition` or `ExecStart` exits `2`; `RestartPreventExitStatus=2` stops blind restart loops.   | || [C.2] HALT      ||
+# || | witness_proceed  (+1:PROCEED) : `ExecCondition=--audit-only` clears and `:11435` serves cloud & local cascade.   | || [C.2] PROCEED   ||
+# || | witness_await    (0:AWAIT)    : `ConditionPathExists` unmet or no cloud keys; degrades cleanly to local Ollama.  | || [C.2] AWAIT     ||
+# || | witness_rollback (-1:ROLLBACK): `ExecStart` exits `1` on transient failure; restarts after `3s` in journald.     | || [C.2] ROLLBACK  ||
+# || | witness_halt     (NULL:HALT)  : `ExecCondition`/`ExecStart` exits `2`; `RestartPreventExitStatus=2` halts loop.  | || [C.2] HALT      ||
 # || | ---[ C.3.1: Static Proof Card & MillenniumOS Service Projection ]----------------------------------------------- | || [C.3.1] CARD    ||
 # || | - - [ Group C.3.1.a: Block 1..5 Structural Closure & Future Transpilation Seam ] - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-# || | PROOF_CARD : unit=cpisi-omni-era.service | blocks=5/5 | bind=127.0.0.1:11435 | status=READY                      | || [C.3] CARD_1    ||
+# || | PROOF_CARD : unit=cpisi-omni-era.service | proof_sheet_ref=Block4:A.5 | bind=127.0.0.1:11435 | status=READY      | || [C.3] CARD_1    ||
 # || | PROJECTION : B1=Identity | B2=[Unit]/AWAIT | B3=[Service]/Keys+Serve | B4=T4/DAR | B5=[Install]/Commit (M-OS).   | || [C.3] CARD_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 # ||   + - [ C.4: [MIN/REQ] Tri-Audience WHY & Closing Contract (CLOSING --> RETURN) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] C.4   ||

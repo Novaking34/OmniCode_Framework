@@ -1,0 +1,37 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Systemd [Unit] Intake & Guards    | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 [Unit] Identity | O.2 Ordering | O.3 Condition Guard | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Systemd [Unit] Threshold Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------+ || [MIN/REQ] O.0   ||
+# || | - [class]  systemd_opening.<service|timer> : Maps `[Unit]` identity, ordering & `ConditionPathExists` to Intake. | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [MIN/REQ] Unit Identity : Declares `Description=` and canonical Track `Documentation=` URI.           | || [O.0] ITEM_1    ||
+# || | - [O.2]    [STD]     Baton Ordering: Orders `After=network.target` / `Wants=` for deterministic startup.         | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] 0:AWAIT Guard : `ConditionPathExists=` skips cleanly when workspace or socket is absent.    | || [O.0] ITEM_3    ||
+# || | - [O.5..6] [STD]     Tri-Aud/Gate  : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.          | || [O.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1..O.3: [MIN/REQ] Systemd [Unit] Identity, Ordering & 0:AWAIT Precondition | Z=0 THRESHOLD ]---------------+ || [MIN/REQ] O.1   ||
+# || | DOC: WHAT - Binds unit description, boot ordering, and workspace existence precondition cleanly.                 | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures daemon/timer starts in causal order and holds calmly at `0:AWAIT` if prerequisites vanish.   | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Bare column-1 INI directives (`<=100` cols, zero inline `#`) emitted directly below Opening floor.   | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Systemd [Unit] Intake Stanza (Emitted Directly Below Opening Floor) ]------------------------------- | || [O.1.1] UNIT    ||
+# || | - - [ Group O.1.1.a: Description, Network Ordering & Workspace Condition ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+# || | DIRECTIVES: `[Unit]`, `Description=`, `Documentation=`, `After=network.target`, `ConditionPathExists=`.          | || [O.1] UNIT_DOC  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
+# ||   : For Everyday Builders: Names the service plainly and checks that its workspace is ready before starting.       : || [O.5] HUMAN     ||
+# ||   : For Intermediate Developers: Places `[Unit]` in Block 2 with `After=` ordering and `ConditionPathExists=` so   : || [O.5] INTERMED  ||
+# ||   :   unmounted workspaces skip cleanly (`0:AWAIT`) instead of crashing in a restart loop.                         : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Governs `systemd_opening.service` (`zero_inline_hash=true`, `<=100` INI) : || [O.5] ENGINE    ||
+# ||   :   verified by `languages/traditional/systemd` (`[E-LANG-1501..1504]`) ahead of Block 3 `[Service]`/`[Timer]`.  : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=systemd_opening.service | wx_safe=true | zero_inline_hash=true | ceiling_cols=100        : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ no_leak=true | audience=tri | schema_tier=template_schema | subsections=1 | groups=1          : || [O.6] PROMISE+  ||
+# ||   : Equilibrium Confirmed: `[Unit]` identity, ordering baton & `0:AWAIT` path guard locked ahead of Block 3.       : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+[Unit]
+Description=OmniCode Template Systemd Unit
+Documentation=https://github.com/Novaking34/OmniCode_Framework
+After=network.target
+ConditionPathExists=%h/OmniCode/omnicode

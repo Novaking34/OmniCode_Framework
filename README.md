@@ -20,7 +20,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        v0_2_0_uruo_active
 @doc-created:       2026-10-07
-@doc-updated:       2026-12-29
+@doc-updated:       2026-12-31
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -153,12 +153,13 @@ Versions are **macro state coordinates**, not raw commit counters: Slot 1 (`M`) 
 * `v0.1.2` (`12%`): Standalone engine decoupling & 5-Block validator seed.
 * `v0.1.3` (`13%`): Big House submodules mounted, root 5-Block Rev 5 manifests & FaithNet field kit.
 * **`v0.2.0-dev` (`20%` -- Active):** Clean-room `omnicode/` Wave D (`103/103` Track 0 headers),
-  `8-Floor CMake House` (`117` probes), Track 7 minimal-root `omnicheck` Rungs `0..12` + Wings
-  `7A..7C` (`0x7FFF` Option A `+1:STANDARD`, `294/294` crate `.rs`, `346` DAR codes, `32` CLI
-  verbs, `131/131` living templates across `16` families, `24` `fmt` profiles / `108` embedded,
-  `23` auditors, Mode A/B `scripture/`, 4-stage Clean Water Filter `0x0FFE`, `1,173` Mode A /
-  `1,167` Mode B Rust + `13` Go `-race` tests with downward-DAG slice batons, staged
-  `omniscaffold/`), V2-sealed Makefiles & READMEs, remote sandbox parity, and `59`-target bridge.
+  `10-Floor CMake House` (`117+10` probes), Track 7 minimal-root `omnicheck` Wing-7B (`0x7FFF`
+  Option A `+1:STANDARD`, `324/324` crate `.rs`, `370` DAR codes, `37` CLI verbs, `155/155` living
+  templates across `21` families, `28` `fmt` profiles / `128` embedded, `28` auditors, Mode A/B
+  `scripture/`, `1,293` Mode A / `1,287` Mode B Rust tests), active `validator/omniscaffold/` (`51`
+  sealed files / `43` profiles / `101` tests), `17/17 +1:STANDARD` Go `infra/omni` (`25` 4-tier
+  `-race` tests), `5` `infra/systemd/` units, `74`-verb V2-sealed Makefiles & READMEs, Open-Source-
+  Era 5-tier free cloud cascade (`:11435`), and `65`-target Drive WAL bridge.
 * `v1.0.0` (`100%`): First full stable revolution complete (`80` ticks ahead -- zero rush).
 <!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
 <!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
@@ -200,7 +201,7 @@ cog inside it stays a cog.**
 flowchart TD
     subgraph HOUSE["OmniCode Big House (v0.2.0-dev - Unified Sovereign Framework)"]
         direction TB
-        CLEAN["omnicode/ Clean Room (Tracks 0..7)<br/>103 Hdrs | 8-Flr CMake | 23 Auditors"]
+        CLEAN["omnicode/ Clean Room (Tracks 0..7)<br/>103 Hdrs | 10-Flr CMake | 28 Aud + Scaffold"]
         LEGACY["Legacy Root (Tracks 0..5 v0.1.3)<br/>Rust VM | DAR | Graduating to omnicode/"]
         FN["FaithNet/ Submodule (FNP/1)<br/>0-Dep Go 1.26 | 512B Sectors | Tryte5 | AP"]
         TL["Tenebris-and-Lux/ Submodule<br/>Cornerstone C23/C11 Engine | RPG Cartridge"]
@@ -216,11 +217,11 @@ flowchart TD
 
 | Surface / Machine | Primary Stack | Verified State & Role |
 | :--- | :--- | :--- |
-| [omnicode/][clean-md] | C/ASM, Rust, Go | Active Trunk: T0 (103 hdrs), T3, T7 (131 tpls) |
+| [omnicode/][clean-md] | C/ASM, Rust, Go | Active Trunk: T0 (103 hdrs), T3, T7 (155 tpls) |
 | Legacy Root (`T0..5`) | Rust, ASM, C | `v0.1.3` VM, lexicon & DAR graduating cleanly |
 | [FaithNet/][fn-readme] | Go 1.26 (`0` deps) | Offline-first `FNP/1` (`512B`), `Tryte5` & AP |
 | [Tenebris][tl-readme] | ISO `C23/C11`, Rust | Cornerstone engine & flagship RPG cartridge |
-| [BIOS][bios-root], [.links][links-root] | Go, MD, TOML | `16` skills, `6` Games, `59`-target WAL |
+| [BIOS][bios-root], [.links][links-root] | Go, MD, TOML | `16` skills, `6` Games, `65`-target WAL |
 <!-- --------------------------------------------------------- end::theorem-topology-inventory[] -->
 <!-- ---[ T.2: VERIFIED QUICK-START COMMANDS ]-------------------- tag::theorem-quickstart-cli[] -->
 
@@ -249,7 +250,7 @@ flowchart TD
 git clone --recurse-submodules https://github.com/Novaking34/OmniCode_Framework.git
 cd OmniCode_Framework
 
-# 1. Verify V2-sealed Makefiles & 8-Floor CMake House + Track 0/7 clean-room gates
+# 1. Verify 74-verb V2-sealed Makefiles & 10-Floor CMake House + Track 0/7 clean-room gates
 make makefile-audit && make makefile-ready
 make -C omnicode cmake-audit
 make -C omnicode ctest
@@ -269,7 +270,7 @@ bash omnicode/.agents/tools/cpi-si/runners/run.sh audit
 * **Tenebris-and-Lux (`C23/C11`):**
   `(cd Tenebris-and-Lux && cmake -B build && ctest --test-dir build)`
 * **Legacy Root Host VM (`v0.1.3`):** `cargo test -- --test-threads=1` and `cargo run -- repl`
-* **Hardened Drive WAL Bridge (`59` targets):** `make bridge-test` (`9/9` offline WAL self-test +
+* **Hardened Drive WAL Bridge (`65` targets):** `make bridge-test` (`9/9` offline WAL self-test +
   `4/4` Go `-race`)
 <!-- --------------------------------------------------------- end::theorem-sibling-navigation[] -->
 <!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
@@ -304,17 +305,18 @@ empirical floor preventing drift.
 * [x] Mount `FaithNet/` & `Tenebris-and-Lux/` submodules with standalone Zero-Brick & C23/C11 gates
 * [x] Establish clean-room `omnicode/` trunk (`Track 0` Wave D `103/103` headers, `88` Stage-5
   schema files, `117` Track 0 + `10` Track 7 CTest probes, `10-Floor CMake House`)
-* [x] Graduate minimal-root zero-dep Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders,
-  Rungs `0..12` + Wings `7A..7C` `0x7FFF` at Option A `+1:STANDARD`, `294/294` crate `.rs`, `346`
-  DAR codes, `32` CLI verbs, Mode A/B `scripture/`, in-process template cache, 4-stage Clean Water
-  Filter `0x0FFE`, `23` auditors, `14` rule files, `131/131` `v0.2.0-dev` living templates across
-  `16` families, `24` `fmt` profiles / `108` embedded, `7` `omnitool` stages, `README.md`, `1,173`
-  Mode A / `1,167` Mode B tests) & Go `omni` (`13` `-race` tests + slice batons)
-* [x] Seal root & `omnicode/Makefile` plus `omnicode/README.{adoc,md}` & root `README.md` (`V2`)
-* [x] Harden `59`-target Drive WAL bridge (`9/9` self-test, PGID timeouts, `32 KiB` delta cap,
-  `.pack_inputs_cache.json`, read-only `.links/` default)
-* [ ] Plan & modularize Track 7 Go conductor `infra/omni/` (Stage III Part B)
-* [ ] Complete Post-Wave-D slow block-by-block C header polish & Track `1..6` clean-room graduation
+* [x] Graduate minimal-root zero-dep Rust `omnicheck` Wing-7B (`{core.rs, lib.rs, main.rs}` + `8`
+  folders, `0x7FFF` at Option A `+1:STANDARD`, `324/324` crate `.rs`, `370` DAR codes, `37` CLI
+  verbs, Mode A/B `scripture/`, `28` auditors, `14` rule files, `155/155` `v0.2.0-dev` living
+  templates across `21` families, `28` `fmt` profiles / `128` embedded, `7` `omnitool` stages,
+  `README.{adoc,md}`, `1,293` Mode A / `1,287` Mode B tests)
+* [x] Graduate `validator/omniscaffold/` (`51` sealed files, `43` profiles / `155` schemas, `101`
+  tests, batoning `../omnicheck`) & `17/17 +1:STANDARD` Go `infra/omni/` (`25` 4-tier `-race`
+  tests) plus `5` V2-sealed `infra/systemd/` units and `74`-verb V2-sealed Makefiles & READMEs
+* [x] Deploy host 4-tier Wi-Fi guard (`cpisi-wifi-guard`), Open-Source-Era 5-tier free cloud
+  cascade (`cpisi-omni-era.service` on `:11435`), `4` Track 0 Post-Wave-D blueprints & hardened
+  `65`-target Drive WAL bridge (`9/9` self-test, 4-stage Go `-race`)
+* [ ] Complete Post-Wave-D Track 0 slow block-by-block polish & Track `1..6` clean-room graduation
 <!-- --------------------------------------------------- end::proofs-bridge-validity-soundness[] -->
 <!-- ---[ P.2: HAZARDS ]-------------------------------- tag::proofs-hazards-warnings-cautions[] -->
 
@@ -410,7 +412,7 @@ C.1 Workshop Playbook & Anchors | C.2 Active T4 Closing Switch | C.3 Refs | C.4 
 ### 4.3 Active Quad-State T4 Closing Switch
 
 * **`+1:PROCEED`:** Root storefront, clean room, submodules, links & V2 seal verify green.
-* **`0:AWAIT`:** Stage III Pass-2 `+1:STANDARD` uplift, `infra/omni/`, & Tracks `1..6` await cue.
+* **`0:AWAIT`:** Post-Wave-D Track 0 blueprints (`4` active plans) & Tracks `1..6` await cue.
 * **`-1:ROLLBACK`:** Any dead path, width breach, or regression localizes cleanly without drift.
 * **`NULL:HALT`:** Broken `OMNI-SEAL-V2` digest or safety boundary violation halts release.
 

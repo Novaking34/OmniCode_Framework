@@ -673,6 +673,42 @@ pub struct RuleSet {                                                            
      */                                                                                                              // | || [O.4] F_061F    ||
     pub ld_require_sections: bool,                                                                                   // | || [O.4] V_061F    ||
     /**
+     * When `true`, systemd unit files forbid inline `#` comments on active INI directive lines.
+     */                                                                                                              // | || [O.4] F_061G    ||
+    pub systemd_forbid_inline_hash: bool,                                                                            // | || [O.4] V_061G    ||
+    /**
+     * When `true`, systemd unit files must declare an explicit `[Unit]` section.
+     */                                                                                                              // | || [O.4] F_061H    ||
+    pub systemd_require_unit_section: bool,                                                                          // | || [O.4] V_061H    ||
+    /**
+     * When `true`, systemd unit files must declare an explicit `[Install]` section.
+     */                                                                                                              // | || [O.4] F_061I    ||
+    pub systemd_require_install_section: bool,                                                                       // | || [O.4] V_061I    ||
+    /**
+     * When `true`, YAML configuration and workflow files forbid literal TAB indentation.
+     */                                                                                                              // | || [O.4] F_061J    ||
+    pub yaml_forbid_tabs: bool,                                                                                      // | || [O.4] V_061J    ||
+    /**
+     * Maximum line width permitted inside modern `.yaml`/`.yml` files (`100`).
+     */                                                                                                              // | || [O.4] F_061K    ||
+    pub yaml_max_line_cols: usize,                                                                                   // | || [O.4] V_061K    ||
+    /**
+     * Preferred open-border style for modern YAML files (`"hash_open"`).
+     */                                                                                                              // | || [O.4] F_061L    ||
+    pub yaml_border_style: String,                                                                                   // | || [O.4] V_061L    ||
+    /**
+     * When `true`, Ollama Modelfiles must declare an explicit `FROM <base>` instruction.
+     */                                                                                                              // | || [O.4] F_061M    ||
+    pub modelfile_require_from: bool,                                                                                // | || [O.4] V_061M    ||
+    /**
+     * Maximum line width permitted inside modern Modelfile `#` comment beams (`100`).
+     */                                                                                                              // | || [O.4] F_061N    ||
+    pub modelfile_max_line_cols: usize,                                                                              // | || [O.4] V_061N    ||
+    /**
+     * Preferred open-border style for modern Ollama Modelfiles (`"hash_open"`).
+     */                                                                                                              // | || [O.4] F_061O    ||
+    pub modelfile_border_style: String,                                                                              // | || [O.4] V_061O    ||
+    /**
      * Maximum line width permitted inside modern `.adoc` documents (`100`).
      */                                                                                                              // | || [O.4] F_062     ||
     pub adoc_max_line_cols: usize,                                                                                   // | || [O.4] V_062     ||

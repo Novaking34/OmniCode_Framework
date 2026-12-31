@@ -246,11 +246,11 @@ pub struct FuncCliCatalogProofSheet {                                           
 #[must_use]                                                                                                          // | || [B.1] MU_CLN    ||
 pub fn sample_clean_cli_catalog_probes() -> bool {                                                                   // | || [B.1] FN_CLN    ||
     let cnt_ok = CLI_COMMAND_CATALOG.len() == CLI_REGISTERED_COMMAND_COUNT                                           // | || [B.1] CLN_C1    ||
-        && CLI_REGISTERED_COMMAND_COUNT == 34                                                                        // | || [B.1] CLN_C2    ||
-        && CLI_REGISTERED_AUDITOR_COUNT == 25                                                                        // | || [B.1] CLN_C3    ||
-        && CLI_REGISTERED_FMT_PROFILES == 27                                                                         // | || [B.1] CLN_C4    ||
-        && CLI_REGISTERED_FMT_TEMPLATES == 123                                                                       // | || [B.1] CLN_C5    ||
-        && auditor_command_count() == 25                                                                             // | || [B.1] CLN_C6    ||
+        && CLI_REGISTERED_COMMAND_COUNT == 37                                                                        // | || [B.1] CLN_C2    ||
+        && CLI_REGISTERED_AUDITOR_COUNT == 28                                                                        // | || [B.1] CLN_C3    ||
+        && CLI_REGISTERED_FMT_PROFILES == 28                                                                         // | || [B.1] CLN_C4    ||
+        && CLI_REGISTERED_FMT_TEMPLATES == 128                                                                       // | || [B.1] CLN_C5    ||
+        && auditor_command_count() == 28                                                                             // | || [B.1] CLN_C6    ||
         && has_all_active_auditors();                                                                                // | || [B.1] CLN_C7    ||
     let route_ok = is_registered_command("shell")                                                                    // | || [B.1] CLN_R1    ||
         && is_registered_command("jsonc")                                                                            // | || [B.1] CLN_R2    ||
@@ -258,9 +258,12 @@ pub fn sample_clean_cli_catalog_probes() -> bool {                              
         && is_registered_command("tape")                                                                             // | || [B.1] CLN_R4    ||
         && is_registered_command("asm")                                                                              // | || [B.1] CLN_R4B   ||
         && is_registered_command("ld")                                                                               // | || [B.1] CLN_R4C   ||
+        && is_registered_command("systemd")                                                                          // | || [B.1] CLN_R4D   ||
+        && is_registered_command("yaml")                                                                             // | || [B.1] CLN_R4E   ||
+        && is_registered_command("modelfile")                                                                        // | || [B.1] CLN_R4F   ||
         && canonical_command_name("sh") == Some("shell")                                                             // | || [B.1] CLN_R5    ||
         && lookup_command_spec("fmt").is_some()                                                                      // | || [B.1] CLN_R6    ||
-        && eval_catalog_status(34, 25, false) == CliCatalogStatus::Proceed;                                          // | || [B.1] CLN_R7    ||
+        && eval_catalog_status(37, 28, false) == CliCatalogStatus::Proceed;                                          // | || [B.1] CLN_R7    ||
     cnt_ok && route_ok                                                                                             // ==| || [B.1] CLN_RET   ||
 }                                                                                                                    // | || [B.1] FN_CLNE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -284,9 +287,9 @@ pub fn sample_clean_cli_catalog_probes() -> bool {                              
 pub fn sample_fault_cli_catalog_probes() -> bool {                                                                   // | || [B.2] FN_FLT    ||
     let neg_ok = !is_registered_command("no_such_verb_xyz")                                                          // | || [B.2] FLT_N1    ||
         && lookup_command_spec("no_such_verb_xyz").is_none()                                                         // | || [B.2] FLT_N2    ||
-        && eval_catalog_status(0, 25, false) == CliCatalogStatus::Halt                                               // | || [B.2] FLT_N3    ||
-        && eval_catalog_status(1, 25, false) == CliCatalogStatus::Rollback                                           // | || [B.2] FLT_N4    ||
-        && eval_catalog_status(34, 25, true) == CliCatalogStatus::Await;                                             // | || [B.2] FLT_N5    ||
+        && eval_catalog_status(0, 28, false) == CliCatalogStatus::Halt                                               // | || [B.2] FLT_N3    ||
+        && eval_catalog_status(1, 28, false) == CliCatalogStatus::Rollback                                           // | || [B.2] FLT_N4    ||
+        && eval_catalog_status(37, 28, true) == CliCatalogStatus::Await;                                             // | || [B.2] FLT_N5    ||
     let codes_ok = DIAG_CLI_CATALOG_UNKNOWN_CMD.is_valid()                                                           // | || [B.2] FLT_C1    ||
         && DIAG_CLI_CATALOG_ARITY_MISMATCH.is_valid()                                                                // | || [B.2] FLT_C2    ||
         && DIAG_CLI_CATALOG_HELP_TOPIC.is_valid()                                                                    // | || [B.2] FLT_C3    ||

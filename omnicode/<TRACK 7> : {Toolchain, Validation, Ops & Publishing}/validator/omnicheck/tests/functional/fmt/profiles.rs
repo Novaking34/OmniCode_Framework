@@ -276,7 +276,7 @@ pub struct FuncFmtProfilesProofSheet {                                          
 pub fn sample_clean_fmt_profiles_probes() -> bool {                                                                  // | || [B.1] FN_CLN    ||
     let Ok(set) = FmtTemplateSet::load_embedded() else { return false; };                                            // | || [B.1] CLN_LD    ||
     let all = set.all_profiles_with_exec();                                                                          // | || [B.1] CLN_ALL   ||
-    let shape_ok = all.len() == 27                                                                                   // | || [B.1] CLN_S1    ||
+    let shape_ok = all.len() == 28                                                                                   // | || [B.1] CLN_S1    ||
         && all.iter().all(|(p, ex)| p.target_cols == 143 && p.expects_exec_port == *ex);                             // | || [B.1] CLN_S2    ||
     let lookup_ok = set.profile_for_path(Path::new("scripts/a.sh")).family == TemplateFamily::Shell                  // | || [B.1] CLN_L1    ||
         && set.profile_for_path(Path::new("ir/a.omni")).family == TemplateFamily::Omni                               // | || [B.1] CLN_L2    ||
@@ -284,9 +284,10 @@ pub fn sample_clean_fmt_profiles_probes() -> bool {                             
         && set.profile_for_path(Path::new("boot/a.asm")).family == TemplateFamily::Asm                               // | || [B.1] CLN_L3B   ||
         && set.profile_for_path(Path::new("boot/a.S")).family == TemplateFamily::AsmGas                              // | || [B.1] CLN_L3C   ||
         && set.profile_for_path(Path::new("link/k.ld")).family == TemplateFamily::Ld                                 // | || [B.1] CLN_L3D   ||
+        && set.profile_for_path(Path::new("svc/a.service")).family == TemplateFamily::Systemd                        // | || [B.1] CLN_L3E   ||
         && set.profile_for_path_and_text(Path::new("x.sh"), "shell_opening.runner").family                           // | || [B.1] CLN_L4A   ||
             == TemplateFamily::ShellRunner                                                                           // | || [B.1] CLN_L4    ||
-        && fmt_profiles_eval_status(27, 27) == FmtProfilesStatus::Proceed;                                           // | || [B.1] CLN_L5    ||
+        && fmt_profiles_eval_status(28, 28) == FmtProfilesStatus::Proceed;                                           // | || [B.1] CLN_L5    ||
     shape_ok && lookup_ok                                                                                          // ==| || [B.1] CLN_RET   ||
 }                                                                                                                    // | || [B.1] FN_CLNE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -310,9 +311,9 @@ pub fn sample_clean_fmt_profiles_probes() -> bool {                             
 pub fn sample_fault_fmt_profiles_probes() -> bool {                                                                  // | || [B.2] FN_FLT    ||
     let missing = Path::new("/nonexistent/omnicode/templates");                                                      // | || [B.2] FLT_P     ||
     let neg_ok = FmtTemplateSet::load_from_dir(missing).is_err()                                                     // | || [B.2] FLT_N1    ||
-        && fmt_profiles_eval_status(0, 27) == FmtProfilesStatus::Rollback                                            // | || [B.2] FLT_N2    ||
-        && fmt_profiles_eval_status(12, 27) == FmtProfilesStatus::Await                                              // | || [B.2] FLT_N3    ||
-        && fmt_profiles_eval_status(27, 0) == FmtProfilesStatus::Halt;                                               // | || [B.2] FLT_N4    ||
+        && fmt_profiles_eval_status(0, 28) == FmtProfilesStatus::Rollback                                            // | || [B.2] FLT_N2    ||
+        && fmt_profiles_eval_status(12, 28) == FmtProfilesStatus::Await                                              // | || [B.2] FLT_N3    ||
+        && fmt_profiles_eval_status(28, 0) == FmtProfilesStatus::Halt;                                               // | || [B.2] FLT_N4    ||
     let codes_ok = DIAG_FMT_PROF_MISSING_CAP_OR_BLK.is_valid()                                                       // | || [B.2] FLT_C1    ||
         && DIAG_FMT_PROF_GEOM_OR_DOC_ERR.is_valid()                                                                  // | || [B.2] FLT_C2    ||
         && DIAG_FMT_PROF_DISK_READ_FAIL.is_valid()                                                                   // | || [B.2] FLT_C3    ||

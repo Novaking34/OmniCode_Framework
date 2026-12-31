@@ -444,6 +444,7 @@ pub fn audit_audit_scoped(                                                      
     }                                                                                                                // | || [B.1] SCP_CPE   ||
     let enforce_guard = !matches!(                                                                                   // | || [B.1] SCP_EG    ||
         kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc                                // | || [B.1] SCP_EG1   ||
+            | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                                   // | || [B.1] SCP_EG1B  ||
     );                                                                                                               // | || [B.1] SCP_EG2   ||
     if rules.audit_forbid_block_leakage && enforce_guard && profile.has_block_leakage {                              // | || [B.1] SCP_LK0   ||
         hard_errors.push((None, DIAG_AUDT_DESTRUCTIVE_LEAK,                                                          // | || [B.1] SCP_LK1   ||
@@ -498,6 +499,8 @@ fn audit_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {       
     match kind {                                                                                                     // | || [B.2] AOC_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.2] AOC_MD    ||
         MetadataFileKind::Jsonc => JSON_OPEN_CEILING_COLS,                                                           // | || [B.2] AOC_JC    ||
+        MetadataFileKind::Yaml => rules.yaml_max_line_cols,                                                          // | || [B.2] AOC_YM    ||
+        MetadataFileKind::Modelfile => rules.modelfile_max_line_cols,                                                // | || [B.2] AOC_MF    ||
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.2] AOC_DF    ||
     }                                                                                                                // | || [B.2] AOC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_AOCE   ||
@@ -578,7 +581,7 @@ fn collect_audit_gaps(                                                          
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::Makefile                  // | || [B.2] CAG_CD0   ||
         | MetadataFileKind::C | MetadataFileKind::Rust                                                               // | || [B.2] CAG_CD1   ||
         | MetadataFileKind::Go | MetadataFileKind::Shell                                                             // | || [B.2] CAG_CD1B  ||
-        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] CAG_CD1C  ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd)                                  // | || [B.2] CAG_CD1C  ||
         && profile.has_140_frame                                                                                     // | || [B.2] CAG_CD2   ||
     {                                                                                                                // | || [B.2] CAG_CD3   ||
         if !profile.declared_contract.contains_key("class") {                                                        // | || [B.2] CAG_CD4   ||
@@ -675,7 +678,7 @@ fn collect_v02_audit_gaps(                                                      
         | MetadataFileKind::Tablet | MetadataFileKind::Cmake | MetadataFileKind::Makefile                            // | || [B.2] V02_T1    ||
         | MetadataFileKind::C | MetadataFileKind::Rust | MetadataFileKind::Go                                        // | || [B.2] V02_T2    ||
         | MetadataFileKind::Shell | MetadataFileKind::Jsonc                                                          // | || [B.2] V02_T2B   ||
-        | MetadataFileKind::Asm | MetadataFileKind::Ld);                                                             // | || [B.2] V02_T2C   ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd);                                 // | || [B.2] V02_T2C   ||
     if !tracked || !profile.has_140_frame { return; }                                                                // | || [B.2] V02_SK    ||
     if let Some(cls) = profile.declared_contract.get("class").map(String::as_str) {                                  // | || [B.2] V02_C0    ||
         if kind == MetadataFileKind::Tablet && !cls.starts_with("tablet_audit.") {                                   // | || [B.2] V02_C1    ||

@@ -470,7 +470,7 @@ const _: () = assert!(                                                          
 );                                                                                                                 // ==| || [A.1] SLD_PIN   ||
 const _: () = assert!(core::mem::size_of::<CliHubFlightCard>() == 12);                                             // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(core::mem::size_of::<CliHubProofSheet>() == 16);                                             // ==| || [A.1] PS_SIZE   ||
-const _: () = assert!(CLI_REGISTERED_COMMAND_COUNT == 34 && CLI_REGISTERED_AUDITOR_COUNT == 25);                   // ==| || [A.1] CNT_PIN   ||
+const _: () = assert!(CLI_REGISTERED_COMMAND_COUNT == 37 && CLI_REGISTERED_AUDITOR_COUNT == 28);                   // ==| || [A.1] CNT_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] T4_OPEN   ||
     (CliHubStatus::Proceed as i8) == 1 && (CliHubStatus::Await as i8) == 0                                           // | || [A.1] T4_POS    ||
         && (CliHubStatus::Rollback as i8) == -1 && (CliHubStatus::Halt as i8) == -2                                  // | || [A.1] T4_NEG    ||

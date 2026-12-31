@@ -890,7 +890,7 @@ func RunSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Self-Test Harness 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]-----------+ || [A.0] QA_INDEX  ||
 // || | - [class] go_audit.pkg : Zero-I/O calipers, full 6-leaf readiness gate, Signal Triad & 16B `SelfTestProofSheet`.| || [A.0] HOST_CLS  ||
-// || | - [A.1]   [VERIFY]   Always Pass : `VerifySelfTestCalipers()` checking Rev 5, 9 sections & 59 target count.     | || [A.0] ITEM_1    ||
+// || | - [A.1]   [VERIFY]   Always Pass : `VerifySelfTestCalipers()` checking Rev 5, 9 sections & 65 target count.     | || [A.0] ITEM_1    ||
 // || | - [A.2]   [VALIDATE] Never Fail  : `PreflightSelfTest()` certifying all 6 peer bridge leaves earned batons.     | || [A.0] ITEM_2    ||
 // || | - [A.3]   [TRIAD]    Assertions  : `SelfTestTriadGate()` + 4-Signal Quad + `DAR_MAP` fault repair table.        | || [A.0] ITEM_3    ||
 // || | - [A.4]   [EMERGE]   Bench Cmds  : Companion `-race` tests & `--self-test` proving all 9 fire-drill sections.   | || [A.0] ITEM_4    ||
@@ -899,21 +899,21 @@ func RunSelfTest(realRepoRoot string, realManifestPath string, out io.Writer) er
 // || | T4 Tripwires: +1:PROCEED | 0:AWAIT (idle harness) | -1:ROLLBACK (drill fail) | NULL:HALT (leaf/caliper fail).   | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Self-Test Harness Calipers) | Z=0 CALIBERS ]-------------------------+ || [A.1] PINS      ||
-// || | DOC: WHAT - Verifies `SelfTestInterfaceRev == 5`, `SelfTestSectionCount == 9`, and `ExpectedTargets == 59`.     | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Verifies `SelfTestInterfaceRev == 5`, `SelfTestSectionCount == 9`, and `ExpectedTargets == 65`.     | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Ensures no future edit silently drops one of the 9 offline drills or alters target count parity.    | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Pure O(1) predicate enforcing explicit `>=`/`<=` calipers with zero disk or network calls.          | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Always Pass Caliper Verifier ([MIN/REQ]) ]--------------------------------------------------------- | || [A.1.1] CAL_FN  ||
 // || | - - [ Group A.1.1.a: VerifySelfTestCalipers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 // VerifySelfTestCalipers checks Block 2 fire-drill pins and downward mobile relay readiness.                        // | || [A.1] DOC_VC1   ||
 //   Parameters: none.                                                                                               // | || [A.1] DOC_VC2   ||
-//   Returns: true when Rev 5, 9 sections, 59 targets, and IsMobileReady() hold.                                     // | || [A.1] DOC_VC3   ||
+//   Returns: true when Rev 5, 9 sections, 65 targets, and IsMobileReady() hold.                                     // | || [A.1] DOC_VC3   ||
 //   Invariants: Pure O(1) read-only check; zero disk or network I/O.                                                // | || [A.1] DOC_VC4   ||
 //   DAR: [E-LANG-0304 | Tryte5 243/0xF3 Halt] on harness pin or downward leaf readiness failure.                    // | || [A.1] DOC_VC5   ||
 func VerifySelfTestCalipers() bool {                                                                                 // | || [A.1] FN_VC     ||
     return SelfTestInterfaceRev == 5 && SelfTestSectionCount >= 9 && SelfTestSectionCount <= 9 &&                    // | || [A.1] VC_1      ||
-        ExpectedTargets >= 59 && ExpectedTargets <= 59 && IsMobileReady()                                          // ==| || [A.1] VC_2      ||
+        ExpectedTargets >= 65 && ExpectedTargets <= 65 && IsMobileReady()                                          // ==| || [A.1] VC_2      ||
 }                                                                                                                    // | || [A.1] FN_VCE    ||
-// || | Bounds   : min/max/parity calipers verified non-destructively (rev=5, sections=9, targets=59, zero disk I/O)    | || [A.1] BOUNDS    ||
+// || | Bounds   : min/max/parity calipers verified non-destructively (rev=5, sections=9, targets=65, zero disk I/O)    | || [A.1] BOUNDS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Full 6-Leaf Downward Closure Gate) | Z=0 VALIDATION ]---------------+ || [A.2] VALIDATE  ||
 // || | DOC: WHAT - Verifies all 6 peer bridge leaves (`types`..`mobile`) earned valid batons before CLI runs.          | || [A.2] DOC_WHAT  ||

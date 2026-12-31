@@ -1,3 +1,77 @@
+# ===[ BLOCK 1: METADATA ]============================================ tag::block-1-metadata[]
+# ---[ M.0: METADATA INDEX & YAML WORKFLOW LAW ]---------------------------- tag::meta-index[]
+#   Grain       : OpenTaggedBorder (100-col single-line `#` beams; zero closed `||` walls).
+#   Mitigation 1: Zero literal TAB indentation (strict 2-space YAML workflow indentation).
+#   Mitigation 2: Zero hardcoded tokens or credentials (process-env / secrets references only).
+#   Mitigation 3: Explicit `permissions: contents: read` least-privilege lock in Block 2.
+#   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags.
+# -------------------------------------------------------------------------- end::meta-index[]
+# ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]------------------------ tag::meta-identity[]
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          .github/workflows/bridge-links-check.yml
+# @id            root.github.workflows.bridge_links_check
+# @group         workspace.root.ci
+# @layer         Workspace Root CI - Mode B Cloud-Safe Verification & Drift Workflow
+# @archetype     yaml_workflow | wx_safe | open_border_100 | zero_tabs
+# @ontology      <ACTIVE> <passive> [ yaml_workflow ] | 100-col `#` open beams | LF
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-12-21
+# @updated       2026-12-31
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# ----------------------------------------------------------------------- end::meta-identity[]
+# ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]-------------------- tag::meta-placement[]
+# @system        OmniCode Workspace Root GitHub Actions Mode B Gate (`.github/workflows/`)
+# @role          Verify .links/ Atlas, 0-Dep Go BIOS/Era, Option A Makefiles & Track 0/7 Gates
+# @maturity      Open-Border 100-Col Active (`#` Beams; +1:STANDARD CI Workflow)
+# @chassis       yaml | 100-col open-border `#` | 7-bit ASCII | LF | zero_tabs | wx_safe=true
+# @scale         O(J) 2-job cloud CI matrix (`bridge-and-bios-check` + `remote-agent-gate`)
+# @wx_safe       true
+# @envelope      NULL:HALT (-2) | MIN=5-Block `#` banners | IDEAL=+1:STANDARD | MAX=2 Jobs
+# @tags          domain:yaml class:yaml_metadata.workflow open_border:100 wx_safe:true
+# @seams         in: Makefile + omnicode/Makefile | out: GitHub Actions Mode B CI Checks
+# @invariants    1. Universal 5-Block Protocol (`# ===[ BLOCK 1..5 ]===`; <= 100 cols; LF).
+#                2. Strictly 2-space indentation; zero literal TAB bytes (`E-LANG-1601`).
+#                3. Zero closed `||` walls (`E-LANG-1602`) and zero raw secrets (`E-LANG-1603`).
+# ---------------------------------------------------------------------- end::meta-placement[]
+# ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]-------------------------- tag::meta-grounding[]
+# @scripture_kjv Isaiah 25:1
+#   "O Lord, thou art my God; I will exalt thee, I will praise thy name; for thou hast done
+#    wonderful things; thy counsels of old are faithfulness and truth." [C74.137[0+--+]]
+# @scripture_web Psalms 40:10
+#   "I have not hidden your righteousness within my heart. I have declared your faithfulness
+#    and your salvation. I have not concealed your loving kindness and your truth from the
+#    great assembly." [C59.201[+000-]]
+# @principle     Ordered CI workflow gates verify every cloud build honestly with zero secret
+#   leakage.
+# @scripture_seal OMNI-SEAL-V2:O:8fcb311f0bfc231b31909256:f4bef2289433501f5a74e889e7b6cf69882ce43b03aa0a03
+# ---------------------------------------------------------------------- end::meta-grounding[]
+# ---[ M.8: TRI-AUDIENCE PURPOSE ]---------------------------------------- tag::meta-purpose[]
+# For Everyday Builders: Runs automated cloud checks on every push so broken builds get caught.
+# For Intermediate Developers: Verifies `.links/` drift=0, 0-dep Go suites (`cpi-si`, `omni`,
+#   `links`, `bridge`, `pdf`, `era`), CTest matrices, Mode B `omnicheck`, and `omniscaffold`.
+# For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Yaml` (`yaml_workflow`)
+#   under `DIAG_LANG_YAML_1601..1604` with least-privilege `contents: read` Mode B parity.
+# ------------------------------------------------------------------------ end::meta-purpose[]
+# ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+# @metadata_contract archetype=yaml_metadata.workflow | ceiling_cols=100 | open_sides=true
+# @metadata_contract+ zero_tabs=true | wx_safe=true | seal=V2 | no_leak=true
+# @metadata_contract+ audience=tri | schema_tier=standard
+# ----------------------------------------------------------------------- end::meta-contract[]
+# ==================================================================== end::block-1-metadata[]
+
+# ===[ BLOCK 2: OPENING - TRIGGERS & LEAST-PRIVILEGE PERMISSIONS ]===== tag::block-2-opening[]
+# ---[ O.0: OPENING INDEX ]---------------------------------------------- tag::opening-index[]
+#   O.1 Workflow Name & Triggers | O.2 Least-Privilege Permissions | O.3 Branch Scope
+#   O.5 Tri-Audience Model | O.6 @intake_posture
+# ----------------------------------------------------------------------- end::opening-index[]
+# ---[ O.1..O.3: WORKFLOW NAME, TRIGGERS & PERMISSIONS ]---------------- tag::opening-bounds[]
+#   DOC: WHAT - Declares workflow name, push/PR triggers, and read-only `contents: read`.
+#   DOC: WHY  - Least-privilege permissions fail closed before any CI job runner starts.
+#   DOC: HOW  - Clean 2-space YAML mappings under 100-col open `#` borders with zero tabs.
+# ---------------------------------------------------------------------- end::opening-bounds[]
 name: Bridge Links & Portable BIOS Drift Check
 
 on:
@@ -7,6 +81,28 @@ on:
       - 'remote/**'
   pull_request:
 
+permissions:
+  contents: read
+
+# ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]------------------ tag::intake-posture[]
+# For Everyday Builders: Says when cloud checks run and locks read-only repository access.
+# For Intermediate Developers: Keeps triggers & permissions isolated ahead of Block 3 jobs.
+# For Senior Engineers & CPI-SI Agents: Confines Static Hemisphere X under `yaml_opening`.
+# @intake_posture class=yaml_opening.workflow | ceiling_cols=100 | open_sides=true
+# @intake_posture+ zero_tabs=true | wx_safe=true | no_leak=true | audience=tri
+# @intake_posture+ schema_tier=standard
+# ---------------------------------------------------------------------- end::intake-posture[]
+# ===================================================================== end::block-2-opening[]
+
+# ===[ BLOCK 3: BODY - VERIFICATION PIPELINE JOBS ]======================= tag::block-3-body[]
+# ---[ B.0: ORDER MAP ]--------------------------------------------------- tag::body-order[]
+#   B.1 Bridge & BIOS Drift Job | B.2 Remote-Agent Track 0/7 & Era Gate | B.3 Contract
+# ------------------------------------------------------------------------ end::body-order[]
+# ---[ B.1..B.2: BRIDGE/BIOS & CLOUD TRACK 0/7 VERIFICATION JOBS ]------ tag::body-entries[]
+#   DOC: WHAT - Runs `.links/` parity, 0-dep Go suites, CTests, Mode B `omnicheck` & scaffold.
+#   DOC: WHY  - Delegates CI steps directly to canonical `Makefile` and zero-dep Track 7 tools.
+#   DOC: HOW  - 2-space YAML steps <= 100 cols using zero raw secrets and zero Python scripts.
+# ---------------------------------------------------------------------- end::body-entries[]
 jobs:
   bridge-and-bios-check:
     name: Verify .links/ Atlas, 0-Dep Go BIOS & Option A Makefiles
@@ -63,17 +159,22 @@ jobs:
       - name: Install C/C++/CMake/Ninja/jq/SQLite3/Asciidoctor toolchain
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends build-essential clang cmake ninja-build jq ripgrep shellcheck sqlite3 libsqlite3-dev ruby-full asciidoctor
+          sudo apt-get install -y --no-install-recommends \
+            build-essential clang cmake ninja-build jq ripgrep \
+            shellcheck sqlite3 libsqlite3-dev ruby-full asciidoctor
 
       - name: Bootstrap sandbox environment (Track 7 agy_cloud_setup.sh --calibrate)
-        run: bash "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh" --calibrate
+        run: |
+          T7="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+          bash "$T7/infra/scripts/agy_cloud_setup.sh" --calibrate
 
       - name: Verify submodules, Asciidoctor >= 2.0.26, SQLite3 FTS5 & Mode-B omnicheck
         run: |
           test -f FaithNet/README.md
           test -f Tenebris-and-Lux/README.md
           asciidoctor --version
-          sqlite3 :memory: "CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();"
+          sqlite3 :memory: \
+            "CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();"
           test -x omnicode/target/release/omnicheck
           omnicode/target/release/omnicheck --help >/dev/null
 
@@ -92,16 +193,19 @@ jobs:
       - name: Run Track 0 Clang verification matrix
         run: make -C omnicode cmake-clang
 
-      - name: Run Track 7 0-dep Go omni race tests
+      - name: Run Track 7 0-dep Go omni 4-tier race tests
         run: |
-          cd "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni"
-          go test -race ./...
+          T7="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+          cd "$T7/infra/omni"
+          go test -count=1 -race ./...
 
-      - name: Run Track 7 Mode-B omnicheck Rust tests (cloud-safe)
+      - name: Run Track 7 Mode-B omnicheck & omniscaffold Rust tests (cloud-safe)
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}/omnicode/target
         run: |
-          cargo test --manifest-path "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml"
+          T7="omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+          cargo test --manifest-path "$T7/validator/omnicheck/Cargo.toml"
+          cargo test --manifest-path "$T7/validator/omniscaffold/Cargo.toml"
 
       - name: Run .[open-source-era] 0-dep Go tests (with SQLite3 FTS5 WAL)
         run: |
@@ -112,4 +216,58 @@ jobs:
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}/omnicode/target
         run: |
-          cargo test --manifest-path "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --lib --bins
+          T0="omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+          cargo test --manifest-path "$T0/Cargo.toml" --lib --bins
+
+# ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------- tag::body-contract[]
+# For Everyday Builders: Runs the exact same safety checks in the cloud as on your laptop.
+# For Intermediate Developers: Verifies `.links/`, Go `-race`, CTests, `omnicheck` & scaffold.
+# For Senior Engineers & CPI-SI Agents: Governs `yaml_body.workflow` (`OpenTaggedBorder`).
+# @body_contract class=yaml_body.workflow | archetype=data_contract | ceiling_cols=100
+# @body_contract+ open_sides=true | zero_tabs=true | wx_safe=true | no_leak=true
+# @body_contract+ audience=tri | schema_tier=standard
+# --------------------------------------------------------------------- end::body-contract[]
+# ======================================================================== end::block-3-body[]
+
+# ===[ BLOCK 4: AUDIT - VERIFICATION & DAR BENCH ]======================== tag::block-4-audit[]
+# ---[ A.0: QA INDEX ]---------------------------------------------------- tag::audit-index[]
+#   A.1 Verify | A.2 Validate | A.3 Assert | A.4 Emerge | A.5 Proof Sheet | A.6 Contract
+# ------------------------------------------------------------------------ end::audit-index[]
+# ---[ A.1..A.4: VERIFICATION COMMANDS & DAR MAP ]----------------------- tag::audit-checks[]
+#   VERIFY_1   : `omnicheck yaml -v .github/workflows/bridge-links-check.yml` exits `0`.
+#   VALIDATE_1 : Rejects literal TAB (`E-LANG-1601`), closed `||` wall (`E-LANG-1602`), and
+#                raw credentials (`E-LANG-1603`, zero inline API keys or tokens).
+#   ASSERT_1   : Explicit `permissions: contents: read`; all lines <= 100 cols; 0 Python.
+#   EMERGE_1   : Mode B CI jobs mirror local `Makefile`, `omni`, `omnicheck`, `omniscaffold`.
+#   DAR_MAP    : A.1=E-LANG-1601 | A.2=E-LANG-1602 | A.3=E-LANG-1603 | A.4=E-LANG-1604
+# ----------------------------------------------------------------------- end::audit-checks[]
+# ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]------------------------- tag::audit-contract[]
+#   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+#   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+#   WHY        : Proves CI workflow YAML stays tab-free, least-privilege & secret-safe.
+# For Everyday Builders: Confirms cloud build checks run safely using your exact local rules.
+# For Intermediate Developers: Verifies 2-space YAML, `permissions: read` & `E-LANG-1601..04`.
+# For Senior Engineers & CPI-SI Agents: Governs `yaml_audit.workflow` (`OpenTaggedBorder`).
+# @audit_contract class=yaml_audit.workflow | verify=true | validate=true | four_sections=true
+# @audit_contract+ proof_sheet=true | dar_table=true | ceiling_cols=100 | open_sides=true
+# @audit_contract+ zero_tabs=true | no_leak=true | audience=tri | schema_tier=standard
+# ---------------------------------------------------------------------- end::audit-contract[]
+# ======================================================================== end::block-4-audit[]
+
+# ===[ BLOCK 5: CLOSING - WITNESS & CONTRACT ]========================== tag::block-5-closing[]
+# ---[ C.0..C.5: TRI-AUDIENCE WHY, QUAD-STATE WITNESS & 3RD KEY ]------- tag::closing-seal[]
+#   WHY: Locks least-privilege Mode B CI workflow YAML and T4 outcomes before runner dispatch.
+# For Everyday Builders: Guarantees automated checks mirror your laptop without exposing keys.
+# For Intermediate Developers: Pairs 4 T4 states with `E-LANG-1601..1604` & V2 3rd key.
+# For Senior Engineers & CPI-SI Agents: Completes `yaml_closing.workflow` (`OpenTagged`).
+#   - witness_proceed  (+1:PROCEED)  : CI workflow verified (`E-LANG-1601..1604` clear).
+#   - witness_await    (0:AWAIT)     : Workflow parked calmly until push or PR trigger.
+#   - witness_rollback (-1:ROLLBACK) : Literal TAB, `||` wall, or width >100 routed to DAR.
+#   - witness_halt     (NULL:HALT)   : Hardcoded secret or missing permissions halts CI.
+# @closing_contract class=yaml_closing.workflow | t4_state=+1:PROCEED | t4_positions=4
+# @closing_contract+ ceiling_cols=100 | open_sides=true | zero_tabs=true | no_leak=true
+# @closing_contract+ third_key=true | audience=tri | schema_tier=standard
+# @scripture_third_key Numbers 22:21 (open:WEB) [C18.22[--+00]]
+# Status: ROOT_GITHUB_WORKFLOW_BRIDGE_LINKS_SEALED (+1:PROCEED) -> CPI- : -SI (CLEAR:AWAIT)
+# ---------------------------------------------------------------------- end::closing-seal[]
+# ====================================================================== end::block-5-closing[]

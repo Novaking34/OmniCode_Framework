@@ -145,7 +145,7 @@ pub const FUNC_LANGUAGES_BIT_OMNICODE: u32 = 0x0002;                            
 pub const FUNC_LANGUAGES_FULL_MASK: u32 =                                                                            // | || [PIN] MSK_0     ||
     FUNC_LANGUAGES_BIT_TRADITIONAL | FUNC_LANGUAGES_BIT_OMNICODE;                                                  // ==| || [PIN] MASK=0003 ||
 /** Exact total diagnostic code links across Wing 7B (`56`) + Wing 7C (`28`) + hub (`4`) = `88`. */                  // | || [O.3] DOC_LNK   ||
-pub const FUNC_LANGUAGES_EXPECTED_LINKS: u16 = 88;                                                                 // ==| || [PIN] LNK=88    ||
+pub const FUNC_LANGUAGES_EXPECTED_LINKS: u16 = 100;                                                                // ==| || [PIN] LNK=100   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet PODs | Z=0 ONTOLOGY ]------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `FuncLanguagesStatus`, 12B `FuncLanguagesFlightCard` & 16B `FuncLanguagesProofSheet` PODs.  | || [O.4] DOC_WHAT  ||
@@ -362,7 +362,7 @@ pub const fn func_languages_eval_status(active: u32, expected: u32) -> FuncLangu
 // || | - - [ Group A.1.1.a: Six Compile-Time Functional Languages Hub Invariants ] - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
     FUNC_LANGUAGES_REV == 5 && FUNC_LANGUAGES_FULL_MASK == 0x0003                                                    // | || [A.1] REV_1     ||
-        && FUNC_LANGUAGES_EXPECTED_LINKS == 88                                                                       // | || [A.1] REV_1B    ||
+        && FUNC_LANGUAGES_EXPECTED_LINKS == 100                                                                      // | || [A.1] REV_1B    ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] DISJ_0    ||
     FUNC_LANGUAGES_BIT_TRADITIONAL.count_ones() == 1                                                                 // | || [A.1] DISJ_1    ||

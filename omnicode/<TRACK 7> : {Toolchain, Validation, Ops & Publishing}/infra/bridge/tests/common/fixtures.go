@@ -41,7 +41,7 @@
 // || | @scale         O(N) offline TempDir fixture helpers with zero Google Drive/Docs network egress                  | || [M.5] SCALE     ||
 // || | @format        go_test_common                                                                                   | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT (-2) | MIN=4 | IDEAL=9 | MAX=59                                                        | || [EXT] ENVELOPE  ||
+// || | @envelope      NULL:HALT (-2) | MIN=4 | IDEAL=9 | MAX=65                                                        | || [EXT] ENVELOPE  ||
 // || | @tags          domain:tests class:go_metadata.pkg schema_tier:standard clean_water:common                       | || [EXT] CUSTOM    ||
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
 // || | @seams         in: internal/bridge | out: tests/{functional,unit,integrated,system} | strictly siloed in bridge | || [M.6] WIRING    ||
@@ -85,7 +85,7 @@
 // || | - [class]  go_opening.pkg : Silo-local shared fixture package (`package common`) for `infra/bridge` tests.      | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [MIN/REQ] Package & GoDoc     : Package doc comment + `package common` cleanly inside Block 2.       | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Stdlib Firewall     : Go stdlib (`errors`, `os`, `path/filepath`, `testing`, `time`).      | || [O.0] ITEM_2    ||
-// || | - [O.3]    [MIN/REQ] Workbench Pins      : Rev 5, expected target count (`59`), section count (`9`) & DAR pins. | || [O.0] ITEM_3    ||
+// || | - [O.3]    [MIN/REQ] Workbench Pins      : Rev 5, expected target count (`65`), section count (`9`) & DAR pins. | || [O.0] ITEM_3    ||
 // || | - [O.4]    [STD]     Workbench PODs      : `CommonStatus`, `CommonCfg`, `CommonFlightCard` & 16B Proof Sheet.   | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Audience & Gate : Everyday/Intermediate/Systems model + verified `@intake_posture`.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -115,13 +115,13 @@ import (                                                                        
 )                                                                                                                    // | || [O.2] IMP_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Workbench Revision & Caliper Pins | Z=0 PINS ]-----------------------------------------------+ || [REQ] O.3 PINS  ||
-// || | DOC: WHAT - Locks Rev 5, expected 59 Drive targets, 9 self-test sections, 7 bridge files & DAR error codes.     | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks Rev 5, expected 65 Drive targets, 9 self-test sections, 7 bridge files & DAR error codes.     | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives all 4 bridge test stages one verified source of expected bounds before assertions run.        | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Exported typed constants verified by `VerifyCommonCalipers()` in Block 4.                           | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Workbench Revision, Target Counts & Error Pins ([MIN/REQ]) ]--------------------------------------- | || [O.3.1] CONSTS  ||
 // || | - - [ Group O.3.1.a: Revision, Expected Limits & Error Pins ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 const CommonInterfaceRev uint32 = 5                                                                                // ==| || [PIN] REV=5     ||
-const ExpectedTargets int = 59                                                                                       // | || [PIN] TGT=59    ||
+const ExpectedTargets int = 65                                                                                       // | || [PIN] TGT=65    ||
 const ExpectedSelfTestSections int = 9                                                                               // | || [PIN] SEC=9     ||
 const ExpectedBridgeFiles uint32 = 7                                                                                 // | || [PIN] FILES=7   ||
 const CommonErrOk uint16 = 0                                                                                         // | || [ERR] OK=0      ||
@@ -299,7 +299,7 @@ func WriteSampleSweepDir(t *testing.T) (string, string) {                       
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Silo Workbench Bench (class=go_audit.pkg | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----+ || [REQ] A.0 INDEX ||
 // || | - [class]   go_audit.pkg : Non-destructive verification bench for `infra/bridge/tests/common`.                  | || [A.0] HOST_CLS  ||
-// || | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass  : `VerifyCommonCalipers` locks Rev 5, 59 targets & 9 sections.    | || [A.0] STEP_1    ||
+// || | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass  : `VerifyCommonCalipers` locks Rev 5, 65 targets & 9 sections.    | || [A.0] STEP_1    ||
 // || | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail   : `PreflightCommon` checks sample v1/v2 docs & WAL construction.  | || [A.0] STEP_2    ||
 // || | - [A.3]     [STD]     [ASSERT]   Signal Triad : `CommonTriadGate`, Quad-State signals & `DAR_MAP`.              | || [A.0] STEP_3    ||
 // || | - [A.4]     [STD]     [EMERGE]   Silo Seam    : Supplies Stage 1/3/4 test suites strictly in `infra/bridge`.    | || [A.0] STEP_4    ||
@@ -308,12 +308,12 @@ func WriteSampleSweepDir(t *testing.T) (string, string) {                       
 // || | T4 Tripwires: +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT (non-destructive self_audit bench).                | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Workbench Calipers) | Z=0 ALWAYS_PASS ]------------------------------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Verifies Rev 5, expected target count `59`, self-test count `9`, and 7 bridge files.                | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Verifies Rev 5, expected target count `65`, self-test count `9`, and 7 bridge files.                | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Stops stale expected counts from masking regressions across Clean Water stages 1..4.                | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Pure O(1) predicate matching `internal/bridge` exported constants.                                  | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Static Workbench Calipers ([MIN/REQ]) ]------------------------------------------------------------ | || [A.1.1] CAL_FN  ||
 // || | - - [ Group A.1.1.a: VerifyCommonCalipers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
-// VerifyCommonCalipers verifies Rev 5, 59 targets, 9 self-test sections & DAR error pins.                           // | || [A.1] DOC_VC1   ||
+// VerifyCommonCalipers verifies Rev 5, 65 targets, 9 self-test sections & DAR error pins.                           // | || [A.1] DOC_VC1   ||
 //   Parameters: none.                                                                                               // | || [A.1] DOC_VC2   ||
 //   Returns: true when workbench pins match internal/bridge invariants.                                             // | || [A.1] DOC_VC3   ||
 //   Invariants: Zero filesystem writes and zero network RPCs.                                                       // | || [A.1] DOC_VC4   ||

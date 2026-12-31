@@ -407,7 +407,7 @@ set(OMNI_TRACK7_FAULT_MSG "${_t7_fault_msg}")                                   
 # || | - [C.2] [PROJECT]  : 4 safe-stop exit positions (`[C.2.1] POS_1..POS_4`) matching live `BUILD_TESTING` state.    | || [C.0] ITEM_2    ||
 # || | - [C.3] [RECORD]   : Floor 9 Proof Card synced with `TRACK_7_CMAKE_ORCHESTRATOR_SEALED` & cleanup boundary.      | || [C.0] ITEM_3    ||
 # || | - [C.4] [COMMIT]   : `@closing_contract` commit gate locking `pass_on` / `rest` / `refused`.                     | || [C.0] ITEM_4    ||
-# || | - [C.5] [WITNESS]  : Tri-Audience WHY, 4 witness clauses & `@scripture_third_key` (`PENDING_MINT`).              | || [C.0] ITEM_5    ||
+# || | - [C.5] [WITNESS]  : Tri-Audience WHY, 4 witness clauses & `@scripture_third_key` (`Deuteronomy 14:14`).         | || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] [EXEC] Live 4-Way Root Baton Router & Triple-Rail Airlock | Z=0 EXEC ]---------------------------+ || [C.1] EXEC      ||
 # || | DOC: WHAT - Routes `OMNI_TRACK7_T4_VERDICT` across `+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`.          | || [C.1] DOC_WHAT  ||

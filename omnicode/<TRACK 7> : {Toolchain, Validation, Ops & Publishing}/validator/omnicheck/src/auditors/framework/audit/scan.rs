@@ -522,6 +522,24 @@ fn scan_audit_frame_geometry(                                                   
         }                                                                                                            // | || [B.1] AFG_JCE   ||
         return;                                                                                                      // | || [B.1] AFG_JCR   ||
     }                                                                                                                // | || [B.1] AFG_JCF   ||
+    if matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile) {                                        // | || [B.1] AFG_HO0   ||
+        let b4_idx = b4_line.saturating_sub(1);                                                                      // | || [B.1] AFG_HO1   ||
+        let b5_idx = b5_line.saturating_sub(1).min(lines.len());                                                     // | || [B.1] AFG_HO2   ||
+        let ceil = if kind == MetadataFileKind::Yaml { rules.yaml_max_line_cols }                                    // | || [B.1] AFG_HO3   ||
+            else { rules.modelfile_max_line_cols };                                                                  // | || [B.1] AFG_HO4   ||
+        if let Some(end_rel) = lines[b4_idx..b5_idx].iter()                                                          // | || [B.1] AFG_HO5   ||
+            .position(|l| l.contains("end::block-4-audit[]"))                                                        // | || [B.1] AFG_HO6   ||
+        {                                                                                                            // | || [B.1] AFG_HO7   ||
+            let span = &lines[b4_idx..=b4_idx + end_rel];                                                            // | || [B.1] AFG_HO8   ||
+            prof.has_140_frame = true; prof.is_open_border_doc = true;                                               // | || [B.1] AFG_HO9   ||
+            prof.detected_vault_cols = ceil;                                                                         // | || [B.1] AFG_HOA   ||
+            prof.frame_geometry_errors =                                                                             // | || [B.1] AFG_HOB   ||
+                crate::auditors::framework::metadata::scan::inspect_open_border_hash_span(                           // | || [B.1] AFG_HOC   ||
+                    span, b4_line, "BLOCK 4 (Audit Frame)", ceil,                                                    // | || [B.1] AFG_HOD   ||
+                );                                                                                                   // | || [B.1] AFG_HOE   ||
+        }                                                                                                            // | || [B.1] AFG_HOF   ||
+        return;                                                                                                      // | || [B.1] AFG_HOR   ||
+    }                                                                                                                // | || [B.1] AFG_HOG   ||
     if !kind.supports_vault_140() { return; }                                                                        // | || [B.1] AFG_SK    ||
     if let Some((start_ln, end_ln)) = find_audit_frame_span(                                                         // | || [B.1] AFG_F0    ||
         text, b4_line, b5_line, rules.max_line_cols, rules.vault_cols)                                               // | || [B.1] AFG_F1    ||
@@ -976,7 +994,9 @@ fn scan_block4_slice(                                                           
             && is_tagged_open_border_adoc_seam(raw_line, rules.adoc_ceiling_cols))                                   // | || [B.2] SB4_OS1   ||
             || (kind == MetadataFileKind::Md                                                                         // | || [B.2] SB4_OS2   ||
                 && is_tagged_open_border_md_seam(raw_line, rules.md_ceiling_cols))                                   // | || [B.2] SB4_OS2B  ||
-            || (kind == MetadataFileKind::Jsonc && raw_line.trim_start().starts_with("// ---[")));                   // | || [B.2] SB4_OS3   ||
+            || (kind == MetadataFileKind::Jsonc && raw_line.trim_start().starts_with("// ---["))                     // | || [B.2] SB4_OS3   ||
+            || (matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile)                                 // | || [B.2] SB4_OS4   ||
+                && raw_line.trim_start().starts_with("# ---[")));                                                    // | || [B.2] SB4_OS5   ||
         if is_open_seam && raw_line.contains(" end::") { in_a0_box = false; }                                        // | || [B.2] SB4_OSE   ||
         if prof.has_140_frame && raw_line.ends_with("||                 ||") {                                       // | || [B.2] SB4_BG    ||
             prof.blank_gutter_lines.push(line_no);                                                                   // | || [B.2] SB4_BG1   ||
@@ -999,7 +1019,9 @@ fn scan_block4_slice(                                                           
         if prof.is_open_border_doc {                                                                                 // | || [B.2] SB4_OB0   ||
             if is_open_seam && (raw_line.contains("P.0:") || raw_line.contains("A.0:")) {                            // | || [B.2] SB4_OB1   ||
                 prof.has_qa_map = true; in_a0_box = true;                                                            // | || [B.2] SB4_OB2   ||
-            } else if kind == MetadataFileKind::Jsonc && is_open_seam {                                              // | || [B.2] SB4_OB3   ||
+            } else if matches!(                                                                                      // | || [B.2] SB4_OB3   ||
+                kind, MetadataFileKind::Jsonc | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                 // | || [B.2] SB4_OB3B  ||
+            ) && is_open_seam {                                                                                      // | || [B.2] SB4_OB3C  ||
                 in_a0_box = false; push_jsonc_audit_rooms(raw_line, line_no, &mut last_room, prof);                  // | || [B.2] SB4_OB4   ||
             } else if !in_a0_box && is_open_seam && let Some(p_pos) = raw_line.find("[ P.")                          // | || [B.2] SB4_OB5   ||
                 && let Some(c_rel) = raw_line[p_pos + 4..].find(':')                                                 // | || [B.2] SB4_OB6   ||
@@ -1193,7 +1215,7 @@ fn scan_block4_slice(                                                           
     prof.has_qa_class_tags = prof.qa_index_rooms.iter().any(|(_, c)| c.is_some());                                   // | || [B.2] SB4_QCT   ||
     if prof.has_140_frame && prof.has_qa_class_tags                                                                  // | || [B.2] SB4_A0C0  ||
         && !matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md                                             // | || [B.2] SB4_A0C1  ||
-            | MetadataFileKind::Jsonc)                                                                               // | || [B.2] SB4_A0C1B ||
+            | MetadataFileKind::Jsonc | MetadataFileKind::Yaml | MetadataFileKind::Modelfile)                        // | || [B.2] SB4_A0C1B ||
         && !(kind == MetadataFileKind::Shell                                                                         // | || [B.2] SB4_A0C2  ||
             && !prof.declared_contract.contains_key("schema_tier"))                                                  // | || [B.2] SB4_A0C2B ||
     { verify_a0_room_contract(scan_start_ln, prof); }                                                                // | || [B.2] SB4_A0C3  ||
@@ -1862,7 +1884,10 @@ fn detect_qa_room_and_markers(                                                  
  * Active lines feed leakage (`[E-AUDT-0404]`), destructive-op (`[E-AUDT-0404]`), and CTest checks.
  */                                                                                                                  // | || [B.2] DOC_EAC   ||
 fn extract_active_code_line(raw_line: &str, kind: MetadataFileKind) -> Option<&str> {                                // | || [B.2] FN_EAC    ||
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc) {                     // | || [B.2] EAC_DC    ||
+    if matches!(                                                                                                     // | || [B.2] EAC_DC    ||
+        kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc                                // | || [B.2] EAC_DC0   ||
+            | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                                   // | || [B.2] EAC_DC0B  ||
+    ) {                                                                                                              // | || [B.2] EAC_DC0C  ||
         return None;                                                                                                 // | || [B.2] EAC_DC1   ||
     }                                                                                                                // | || [B.2] EAC_DCE   ||
     if kind == MetadataFileKind::Tablet {                                                                            // | || [B.2] EAC_TB0   ||
@@ -2093,6 +2118,36 @@ fn validate_audit_class_value(                                                  
                     "@audit_contract declares unknown LD subclass '{s}' ({subs:?})"));                               // | || [B.3] VAC_LD7   ||
             }                                                                                                        // | || [B.3] VAC_LD8   ||
         }                                                                                                            // | || [B.3] VAC_LDE   ||
+        MetadataFileKind::Systemd => {                                                                               // | || [B.3] VAC_SY0   ||
+            let subs = &["service", "timer", "socket", "target", "path", "mount"][..];                               // | || [B.3] VAC_SY1   ||
+            if root != "systemd_audit" {                                                                             // | || [B.3] VAC_SY2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_SY3   ||
+                    "@audit_contract declares unknown Systemd class '{v}'"));                                        // | || [B.3] VAC_SY4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VAC_SY5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_SY6   ||
+                    "@audit_contract declares unknown Systemd subclass '{s}' ({subs:?})"));                          // | || [B.3] VAC_SY7   ||
+            }                                                                                                        // | || [B.3] VAC_SY8   ||
+        }                                                                                                            // | || [B.3] VAC_SYE   ||
+        MetadataFileKind::Yaml => {                                                                                  // | || [B.3] VAC_YM0   ||
+            let subs = &["config", "workflow", "schema"][..];                                                        // | || [B.3] VAC_YM1   ||
+            if root != "yaml_audit" {                                                                                // | || [B.3] VAC_YM2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_YM3   ||
+                    "@audit_contract declares unknown YAML class '{v}'"));                                           // | || [B.3] VAC_YM4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VAC_YM5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_YM6   ||
+                    "@audit_contract declares unknown YAML subclass '{s}' ({subs:?})"));                             // | || [B.3] VAC_YM7   ||
+            }                                                                                                        // | || [B.3] VAC_YM8   ||
+        }                                                                                                            // | || [B.3] VAC_YME   ||
+        MetadataFileKind::Modelfile => {                                                                             // | || [B.3] VAC_MF0   ||
+            let subs = &["vocal_organ", "verifier", "agent"][..];                                                    // | || [B.3] VAC_MF1   ||
+            if root != "modelfile_audit" {                                                                           // | || [B.3] VAC_MF2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_MF3   ||
+                    "@audit_contract declares unknown Modelfile class '{v}'"));                                      // | || [B.3] VAC_MF4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VAC_MF5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_MF6   ||
+                    "@audit_contract declares unknown Modelfile subclass '{s}' ({subs:?})"));                        // | || [B.3] VAC_MF7   ||
+            }                                                                                                        // | || [B.3] VAC_MF8   ||
+        }                                                                                                            // | || [B.3] VAC_MFE   ||
         MetadataFileKind::Generic | MetadataFileKind::Adoc | MetadataFileKind::Md => {}                              // | || [B.3] VAC_GN    ||
         MetadataFileKind::Cmake => validate_cmake_audit_class(                                                       // | || [B.3] VAC_CM    ||
             v, root, sub, cmake_mod, rules, prof),                                                                   // | || [B.3] VAC_CM1   ||

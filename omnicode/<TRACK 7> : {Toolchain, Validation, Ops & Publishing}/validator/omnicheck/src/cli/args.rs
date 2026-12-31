@@ -415,6 +415,21 @@ pub enum CheckCmd {                                                             
         /** File or directory bundle paths to audit. */                                                              // | || [O.4] C_F18C    ||
         paths: Vec<PathBuf>,                                                                                         // | || [O.4] C_P18C    ||
     },                                                                                                               // | || [O.4] C_E18C    ||
+    /** Audit one or more systemd unit files (`.service`/`.timer`/..) (`systemd`). */                                // | || [O.4] C_D18D    ||
+    Systemd {                                                                                                        // | || [O.4] C_V18D    ||
+        /** File or directory bundle paths to audit. */                                                              // | || [O.4] C_F18D    ||
+        paths: Vec<PathBuf>,                                                                                         // | || [O.4] C_P18D    ||
+    },                                                                                                               // | || [O.4] C_E18D    ||
+    /** Audit one or more YAML 1.2 files (`.yaml`/`.yml`) (`yaml`). */                                               // | || [O.4] C_D18E    ||
+    Yaml {                                                                                                           // | || [O.4] C_V18E    ||
+        /** File or directory bundle paths to audit. */                                                              // | || [O.4] C_F18E    ||
+        paths: Vec<PathBuf>,                                                                                         // | || [O.4] C_P18E    ||
+    },                                                                                                               // | || [O.4] C_E18E    ||
+    /** Audit one or more Ollama Modelfiles (`Modelfile*`/`.modelfile`) (`modelfile`). */                            // | || [O.4] C_D18F    ||
+    Modelfile {                                                                                                      // | || [O.4] C_V18F    ||
+        /** File or directory bundle paths to audit. */                                                              // | || [O.4] C_F18F    ||
+        paths: Vec<PathBuf>,                                                                                         // | || [O.4] C_P18F    ||
+    },                                                                                                               // | || [O.4] C_E18F    ||
     /** Audit one or more `.omni` files (or paired `.omni`/`.tape` bundles) (`omni`). */                             // | || [O.4] C_D19     ||
     Omni {                                                                                                           // | || [O.4] C_V19     ||
         /** File or directory bundle paths to audit. */                                                              // | || [O.4] C_F19     ||
@@ -1138,6 +1153,13 @@ pub fn parse_check_args(args: &[String]) -> Result<CheckInvocation, CliError> { 
         "go" => CheckCmd::Go { paths: require_paths("go", rest)? },                                                  // | || [B.2] M_18      ||
         "asm" | "nasm" | "gas" | "s" => CheckCmd::Asm { paths: require_paths("asm", rest)? },                        // | || [B.2] M_18B     ||
         "ld" | "linker" | "lds" => CheckCmd::Ld { paths: require_paths("ld", rest)? },                               // | || [B.2] M_18C     ||
+        "systemd" | "unit" | "service" => {                                                                          // | || [B.2] M_18D0    ||
+            CheckCmd::Systemd { paths: require_paths("systemd", rest)? }                                             // | || [B.2] M_18D1    ||
+        }                                                                                                            // | || [B.2] M_18D     ||
+        "yaml" | "yml" => CheckCmd::Yaml { paths: require_paths("yaml", rest)? },                                    // | || [B.2] M_18E     ||
+        "modelfile" | "ollama" => {                                                                                  // | || [B.2] M_18F0    ||
+            CheckCmd::Modelfile { paths: require_paths("modelfile", rest)? }                                         // | || [B.2] M_18F1    ||
+        }                                                                                                            // | || [B.2] M_18F     ||
         "omni" => CheckCmd::Omni { paths: require_paths("omni", rest)? },                                            // | || [B.2] M_19      ||
         "tape" => CheckCmd::Tape { paths: require_paths("tape", rest)? },                                            // | || [B.2] M_20      ||
         "omni-tape" => CheckCmd::OmniTape { paths: require_paths("omni-tape", rest)? },                              // | || [B.2] M_21      ||

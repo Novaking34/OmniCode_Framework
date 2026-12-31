@@ -1,0 +1,82 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | <TRACK N> <SYSTEMD UNIT LIVING SCHEMA>  | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Tri-Aud | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & 5-BLOCK SYSTEMD UNIT MAP (M.0 -> M.1..M.9) | Z=0 INDEX ]----------------+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional systemd unit drawer.         | || [M.0] TIER_KEY  ||
+# || | - [ladder] 5-Block OS Unit Anatomy: B1=Metadata/Seal | B2=[Unit] | B3=[Service|Timer] | B4=T4 Audit | B5=[Inst]. | || [M.0] HIERARCHY ||
+# || | - [syntax] Pure column-1 `#` comment framing (`143` cols); bare active INI lines (`<=100` cols, zero inline `#`).| || [M.0] SYNTAX    ||
+# || | - [M.1..6] Identity/Seams: @project..@wx_safe [MIN/REQ] + @format/@envelope/@tags [OPT/EXT].                     | || [M.0] ITEM_1    ||
+# || | - [M.7..9] Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Everyday+Intermediate+Senior/CPI-SI brief & @metadata_cntrct.| || [M.0] ITEM_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & Systemd Unit Lineage ([MIN/REQ]) ]-------------------------------------------------------- | || [M.1.1] LINEAGE ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK N> : {<TRACK_NAME>}/infra/systemd/<UNIT_NAME>.<service|timer>                              | || [M.1] FILE      ||
+# || | ---[ M.2.1: Identity, Strata & Service Unit Ontology ([STD]) ]-------------------------------------------------- | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+# || | @id            omnicode.track<N>.infra.systemd.<UNIT_SLUG>                                                       | || [M.2] ID        ||
+# || | @group         track<N>.infra.systemd                                                                            | || [M.2] GROUP     ||
+# || | @layer         Track <N> Layer <K> - Systemd <User|System> <Service|Timer> Unit                                  | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Passive Unit Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+# || | @archetype     operational | systemd_service_unit | wx_safe                                                      | || [M.2] KIND      ||
+# || | @ontology      PASSIVE <unit> [ systemd_service_unit ] | Option A 143+1 LF = 144 B | systemd >= 250              | || [M.2] ONTOLOGY  ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ([STD]) ]------------------------------------------------ | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+# || | @created       <YYYY-MM-DD>                                                                                      | || [M.3] CREATED   ||
+# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: Service Ownership & Maturity Posture ([MIN/REQ]) ]-------------------------------------------------- | || [M.4.1] ROLE    ||
+# || | @system        <SUBSYSTEM OR DAEMON SERVICE NAME>                                                                | || [M.4] SYSTEM    ||
+# || | @role          <ONE-LINE OPERATIONAL SERVICE OR TIMER RESPONSIBILITY STATEMENT>                                  | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; <MATURITY STATE>)                                              | || [M.4] MATURITY  ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Unit Drawers ([STD]/[OPT/EXT]) ]---------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Systemd Unit Chassis & Hardening Posture ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
+# || | @chassis       systemd >=250 | Type=<simple|oneshot> | NoNewPrivileges=yes | RestartPreventExitStatus=2          | || [M.5] PROFILE   ||
+# || | @scale         O(1) deterministic host/user daemon or timer schedule with untracked secret isolation             | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ([OPT/EXT]) ] - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        systemd_service_unit                                                                              | || [OPT/EXT] FMT   ||
+# || | @envelope      NULL:HALT (2) | MIN=offline_local | IDEAL=primary_daemon | MAX=full_telemetry                     | || [OPT/EXT] ENV   ||
+# || | @tags          domain:systemd class:systemd_metadata.service five_block:true wx_safe:true                        | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Service Invariants ([MIN/REQ]) ]------------------------------------------- | || [M.6.1] SEAMS   ||
+# || | @seams         in: <ENV_OR_RUNNER> | out: <TARGET_OR_SOCKET> | check: omnicheck systemd -v                       | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (column-1 `#` comments 143 cols; bare <=100-col INI; no inline #).  | || [M.6] INVAR 1   ||
+# || |                2. Zero raw secrets in unit file; use optional `EnvironmentFile=-%h/.config/...` strictly.        | || [M.6] INVAR 2   ||
+# || |                3. DAR codes `[E-LANG-1501..1504]` enforce valid INI sections, zero inline `#` & hardening.       | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||
+# ||   : @scripture_kjv <Book Chapter:Verse>                                                                            : || [Z:-1] KJV (0)  ||
+# ||   :   "<Exact Track 3 KJV witness verse text>" [<KJV_COORD>]                                                       : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web <Book Chapter:Verse>                                                                            : || [Z:-1] WEB (+1) ||
+# ||   :   "<Exact Track 3 WEB witness verse text>" [<WEB_COORD>]                                                       : || [Z:-1] LIGHT    ||
+# ||   : @principle     <Single-line governing principle bridging Scripture witness to faithful daemon stewardship>     : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:<O|C>:<24-HEX-HMAC96>:<48-HEX-CAPSULE>                                            : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: <Plain everyday summary of what background task or timer this unit runs safely.>      : || [M.8] HUMAN     ||
+# ||   :   For Intermediate Developers: Maps `[Unit]` -> Block 2, `[Service|Timer]` -> Block 3, T4/DAR verification ->  : || [M.8] INTERMED  ||
+# ||   :     Block 4, and `[Install]` -> Block 5 with pure column-1 `#` frames and zero inline `#` traps.               : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Governs `systemd_metadata.service` (`MetadataFileKind::Systemd`) with  : || [M.8] ENGINE    ||
+# ||   :     `DIAG_LANG_SYSTEMD_1501..1504` enforcement, untracked key isolation, and V2 witness sealing cleanly.       : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+# ||   : @metadata_contract archetype=systemd_service_unit | modules=10 | tags=24 | seal=V2 | wx_safe=true              : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ no_leak=true | audience=tri | schema_tier=template_schema | subsections=6 | groups=6       : || [M.9] CONTRACT+ ||
+# ||   : Identity, 5-Block systemd unit anatomy, secret quarantine & V2 witness locked; yielding Static X to Block 2.   : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+

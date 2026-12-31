@@ -124,7 +124,7 @@ use self::profiles::{                                                           
     EMBEDDED_OMNI_BLOCKS, EMBEDDED_RUST_BIN_BLOCKS, EMBEDDED_RUST_BLOCKS,                                            // | || [O.1] USE_E5    ||
     EMBEDDED_RUST_MOD_HUB_BLOCKS, EMBEDDED_RUST_TEST_BLOCKS, EMBEDDED_SHELL_BLOCKS,                                  // | || [O.1] USE_E6    ||
     EMBEDDED_SHELL_RUNNER_BLOCKS, EMBEDDED_SLATE_BLOCKS, EMBEDDED_SLATE_CMAKE_BLOCKS,                                // | || [O.1] USE_E7    ||
-    EMBEDDED_TABLET_BLOCKS, EMBEDDED_TAPE_BLOCKS, EMBEDDED_TOML_BLOCKS,                                              // | || [O.1] USE_E8    ||
+    EMBEDDED_SYSTEMD_BLOCKS, EMBEDDED_TABLET_BLOCKS, EMBEDDED_TAPE_BLOCKS, EMBEDDED_TOML_BLOCKS,                     // | || [O.1] USE_E8    ||
     EMBEDDED_TOML_CARGO_BLOCKS, EMBEDDED_TOML_CARGO_CONFIG_BLOCKS,                                                   // | || [O.1] USE_E9    ||
 };                                                                                                                   // | || [O.1] USE_EE    ||
 use crate::core::SOVEREIGN_VAULT_COLS;                                                                               // | || [O.1] USE_CORE  ||
@@ -409,6 +409,7 @@ pub(crate) fn fmt_embedded_profile_table(                                       
         (&set.asm, EMBEDDED_ASM_BLOCKS),                                                                             // | || [B.2] TB_25     ||
         (&set.asm_gas, EMBEDDED_ASM_GAS_BLOCKS),                                                                     // | || [B.2] TB_26     ||
         (&set.ld, EMBEDDED_LD_BLOCKS),                                                                               // | || [B.2] TB_27     ||
+        (&set.systemd, EMBEDDED_SYSTEMD_BLOCKS),                                                                     // | || [B.2] TB_28     ||
     ]                                                                                                              // ==| || [B.2] TB_RET    ||
 }                                                                                                                    // | || [B.2] FN_TBLE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
@@ -496,7 +497,7 @@ const _: () = assert!(core::mem::size_of::<FmtHubProofSheet>() == 16);          
 const _: () = assert!(core::mem::align_of::<FmtHubProofSheet>() == 4);                                               // | || [A.1] AL_PS     ||
 const _: () = assert!(FMT_HUB_REV == 5 && FMT_LEAF_COUNT == 6);                                                      // | || [A.1] PIN_REV   ||
 const _: () = assert!(FMT_FULL_MASK == 0x003F && FMT_CRATE_BATON_WING7A == 0x0080);                                  // | || [A.1] PIN_MSK   ||
-const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123);                           // | || [A.1] PIN_CNT   ||
+const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 28 && ACTIVE_FMT_TEMPLATE_FILES == 128);                           // | || [A.1] PIN_CNT   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_LF0   ||
     types::FMT_TYPES_SEALED == 1 && zones::FMT_ZONES_SEALED == 1                                                     // | || [A.1] PIN_LF1   ||
         && profiles::FMT_PROFILES_SEALED == 1 && repair::FMT_REPAIR_SEALED == 1                                      // | || [A.1] PIN_LF2   ||
@@ -527,7 +528,7 @@ pub const fn fmt_hub_static_proof() -> bool {                                   
         && core::mem::size_of::<FmtHubProofSheet>() == 16                                                            // | || [A.1] SP_PS     ||
         && FMT_HUB_REV == 5 && FMT_LEAF_COUNT == 6                                                                   // | || [A.1] SP_REV    ||
         && FMT_FULL_MASK == 0x003F && FMT_CRATE_BATON_WING7A == 0x0080                                               // | || [A.1] SP_MSK    ||
-        && ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123                                        // | || [A.1] SP_CNT    ||
+        && ACTIVE_FMT_PROFILE_COUNT == 28 && ACTIVE_FMT_TEMPLATE_FILES == 128                                        // | || [A.1] SP_CNT    ||
         && types::FMT_TYPES_SEALED == 1 && zones::FMT_ZONES_SEALED == 1                                              // | || [A.1] SP_L12    ||
         && profiles::FMT_PROFILES_SEALED == 1 && repair::FMT_REPAIR_SEALED == 1                                      // | || [A.1] SP_L34    ||
         && assess::FMT_ASSESS_SEALED == 1 && engine::FMT_ENGINE_SEALED == 1                                        // ==| || [A.1] SP_L56    ||
@@ -560,6 +561,7 @@ fn sample_path_for_family(family: TemplateFamily) -> &'static std::path::Path { 
         TemplateFamily::Asm => "sample.asm",                                                                         // | || [A.2] SPTH_8A   ||
         TemplateFamily::AsmGas => "sample.S",                                                                        // | || [A.2] SPTH_8B   ||
         TemplateFamily::Ld => "sample.ld",                                                                           // | || [A.2] SPTH_8C   ||
+        TemplateFamily::Systemd => "sample.service",                                                                 // | || [A.2] SPTH_8D   ||
         _ => "sample.rs",                                                                                            // | || [A.2] SPTH_8    ||
     };                                                                                                               // | || [A.2] SPTH_ME   ||
     std::path::Path::new(p)                                                                                        // ==| || [A.2] SPTH_RET  ||

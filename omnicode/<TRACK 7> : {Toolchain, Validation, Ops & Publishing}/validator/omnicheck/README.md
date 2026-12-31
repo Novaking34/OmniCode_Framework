@@ -38,7 +38,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-chapter:    validator/omnicheck
 @doc-role:       Complete Operational Manual for `omnicheck` and `omnitool` (Rust 2024)
 @doc-audience:   Everyday Builders, Intermediate Developers & Systems Architects / CPI-SI Agents
-@doc-maturity:   Pass-2 Active (0x7FFF; 306/306 +1:STANDARD; 25 Auditors; 27 Fmt; 5 Caches)
+@doc-maturity:   Pass-2 Active (0x7FFF; 324/324 +1:STANDARD; 28 Auditors; 28 Fmt; 5 Caches)
 @doc-seams:      adoc: README.adoc | cargo: Cargo.toml | slate: cargo.slate | reg: registry.toml |
                  track: ../../TRACK.adoc | rules: ../rules/ | templates: ../templates/
 @doc-invariants: <=100 cols; zero side walls; 7-bit ASCII; LF; 0 external crates; V2 seal
@@ -63,8 +63,8 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 <!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
 <!--
 @purpose-layman:       Explains what `omnicheck` and `omnitool` check and how to run safe gates.
-@purpose-intermediate: Details 34 verbs, 7 omnitool stages, 25 auditors, 27 fmt profiles & 5 caches.
-@purpose-expert:       Pins Mode A/B parity, 354 Tryte5 DAR codes, 0x7FFF/0x0FFE & Framework IR.
+@purpose-intermediate: Details 37 verbs, 7 omnitool stages, 28 auditors, 28 fmt profiles & 5 caches.
+@purpose-expert:       Pins Mode A/B parity, 370 Tryte5 DAR codes, 0x7FFF/0x0FFE & Framework IR.
 -->
 <!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
 <!-- ---[ M.9: MARKDOWN DIALECT & CONTRACT ]------------------------------- tag::meta-markdown[] -->
@@ -101,16 +101,16 @@ O.4 Scope & GFM Alerts | O.5 Vocabulary | O.6 Verified Bounds | O.7 Tri-Audience
 `omnicheck` is OmniCode's zero-dependency Rust 2024 **Framework Linter**, Option A formatter, and
 ALGO-02 Scripture ledger tool, paired with the unified `omnitool` 7-stage validator CLI. Before
 inner Track 1+ AST or semantic linters exist, `omnicheck` verifies the **architectural envelope**
-of every source, schema, config, and documentation file across `18` file families.
+of every source, schema, config, and documentation file across `21` file families.
 
 * **Coordinate (`0.2.0-dev`):** Pass-2 Rungs `0..12` + Wings `7A..7C` (`0x7FFF` crate baton /
-  `0x3FFF` build-time Proof Sheet; `306/306` Mode A / `305/305` public `.rs` at `5/5 +1:STANDARD`).
-* **Active Coverage:** `34` CLI commands, `7` `omnitool` stages, `25` active auditors (`5`
-  framework + `13` traditional + `6` omnicode + `1` track), `27` Option A `fmt` profiles (`123`
-  embedded / `146/146` disk living schemas across `18` families), and `354` Tryte5 DAR presets.
+  `0x3FFF` build-time Proof Sheet; `324/324` Mode A / `323/323` public `.rs` at `5/5 +1:STANDARD`).
+* **Active Coverage:** `37` CLI commands, `7` `omnitool` stages, `28` active auditors (`5`
+  framework + `16` traditional + `6` omnicode + `1` track), `28` Option A `fmt` profiles (`128`
+  embedded / `155/155` disk living schemas across `21` families), and `370` Tryte5 DAR presets.
 * **Performance & Verification:** `5` in-process caches + `[profile.dev] opt-level = 1` + external
-  `infra/omni` slice batons driving the `0x0FFE` Clean Water Filter (`1,221` Mode A / `1,215` Mode
-  B tests in `~33s`, `0` external crates, `#![forbid(unsafe_code)]`).
+  `infra/omni` slice batons driving the `0x0FFE` Clean Water Filter (`1,293` Mode A / `1,287` Mode
+  B tests, `0` external crates, `#![forbid(unsafe_code)]`).
 
 <details>
 <!-- no toc -->
@@ -139,7 +139,7 @@ of every source, schema, config, and documentation file across `18` file familie
 > **Framework Linting First, AST Linting Later:** `omnicheck` does not yet perform full Track 1+
 > inner-language semantic or AST linting. Instead, it enforces the **Universal 5-Block coordinate
 > lattice** (`Metadata -> Opening -> Body -> Audit -> Closing`), `143+1` / `100`-col geometry,
-> boundary contracts, `354` Tryte5 DAR error links, and triadic `OMNI-SEAL-V2` seals across every
+> boundary contracts, `370` Tryte5 DAR error links, and triadic `OMNI-SEAL-V2` seals across every
 > language -- creating a uniform Framework IR ready for cross-language transpilation.
 
 > [!IMPORTANT]
@@ -153,7 +153,7 @@ of every source, schema, config, and documentation file across `18` file familie
 ### 1.1 Shared Crate Vocabulary
 
 * **Framework Linter:** A structural verifier checking 5-Block boundaries, contracts, geometry,
-  and witness seals across `18` file families before inner compilers run.
+  and witness seals across `21` file families before inner compilers run.
 * **Three-Tier Living Grading:** Scores every block as `+1:STANDARD` (`[MIN/REQ]` + `[STD]`),
   `0:MINIMAL`, `-1:OUTDATED` (error-free prior-gen artifact), or `NULL:MISALIGNED`.
 * **Clean Water Filter (`0x0FFE`):** Four-tier test ladder (`functional -> unit -> integrated ->
@@ -165,17 +165,17 @@ of every source, schema, config, and documentation file across `18` file familie
 
 ### 1.2 Verified Crate Bounds (`v0.2.0-dev`)
 
-* [x] `306/306` Mode A (`305/305` public) `.rs` files at `5/5 +1:STANDARD` (`0` warnings/unsafe).
-* [x] `34` CLI commands, `7` `omnitool` stages, `25` auditors, `27` `fmt` profiles (`123`/`146`).
-* [x] `354` Tryte5 DAR diagnostic presets, `5` in-process caches & `[profile.dev] opt-level = 1`.
-* [x] `1,221` Mode A / `1,215` Mode B Rust tests passing (`~33s` full Mode A run, `0` ext crates).
+* [x] `324/324` Mode A (`323/323` public) `.rs` files at `5/5 +1:STANDARD` (`0` warnings/unsafe).
+* [x] `37` CLI commands, `7` `omnitool` stages, `28` auditors, `28` `fmt` profiles (`128`/`155`).
+* [x] `370` Tryte5 DAR diagnostic presets, `5` in-process caches & `[profile.dev] opt-level = 1`.
+* [x] `1,293` Mode A / `1,287` Mode B Rust tests passing cleanly (`0` external crates).
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
 > **For Everyday Builders, Intermediate Developers & Systems Architects:** Everyday builders run
 > `omnicheck status` and `omnitool gate` for instant green/red truth; intermediate developers use
-> the 34-verb CLI, 25-auditor, 27-profile, sealing, and caching tables in Block 3; systems
-> architects verify Mode A/B parity, `354` DAR codes, and `0x7FFF` proof contracts in Block 4.
+> the 37-verb CLI, 28-auditor, 28-profile, sealing, and caching tables in Block 3; systems
+> architects verify Mode A/B parity, `370` DAR codes, and `0x7FFF` proof contracts in Block 4.
 
 <!-- :intake-posture: archetype=md_axioms|ceiling_cols=100|open_sides=true|no_leak=true -->
 <!-- ---------------------------------------------------------------- end::axioms-mental-model[] -->
@@ -184,9 +184,9 @@ of every source, schema, config, and documentation file across `18` file familie
 <!-- ===[ BLOCK 3: BODY - THEOREM ]====================================== tag::block-3-theorem[] -->
 <!-- ---[ T.0: THEOREM INDEX ]--------------------------------------------- tag::theorem-index[] -->
 <!--
-T.1 Minimal-Root Topology (Rungs 0..12) | T.2 Complete 34-Verb CLI & 7-Stage omnitool Reference
-T.3 25 Auditors & 3-Tier Grading | T.4 27 Option A fmt Profiles & Sanctuary Locks
-T.5 Mode A/B ALGO-02 Sealing | T.6 5 In-Process Caches, 354 DAR & 0x0FFE | T.7 Contract
+T.1 Minimal-Root Topology (Rungs 0..12) | T.2 Complete 37-Verb CLI & 7-Stage omnitool Reference
+T.3 28 Auditors & 3-Tier Grading | T.4 28 Option A fmt Profiles & Sanctuary Locks
+T.5 Mode A/B ALGO-02 Sealing | T.6 5 In-Process Caches, 370 DAR & 0x0FFE | T.7 Contract
 -->
 <!-- ---------------------------------------------------------------------- end::theorem-index[] -->
 <!-- ---[ T.1: WORKSPACE TOPOLOGY & MERMAID ]----------------- tag::theorem-topology-inventory[] -->
@@ -203,34 +203,34 @@ before releasing its bit into the `0x7FFF` crate baton (`0x3FFF` compile-time Pr
 
 ```mermaid
 flowchart LR
-    R0["R0 error (354 DAR)"] --> R1["R1 common (IO/Text)"]
+    R0["R0 error (370 DAR)"] --> R1["R1 common (IO/Text)"]
     R1 --> R2["R2 core (5-Block)"]
     R2 --> R3["R3 rules (7 Twins)"]
     R3 --> R4["R4-5 scripture (A/B)"]
-    R4 --> R6["R6-7 auditors (25)"]
-    R6 --> R8["R7A fmt (27 Prof)"]
-    R8 --> R9["R9 cli (34 Verbs)"]
+    R4 --> R6["R6-7 auditors (28)"]
+    R6 --> R8["R7A fmt (28 Prof)"]
+    R8 --> R9["R9 cli (37 Verbs)"]
     R9 --> R10["R10-12 omnitool/lib/main"]
     R10 --> CW["0x0FFE 4-Tier Filter"]
 ```
 
 | Rung (Bit) | Module Path | Responsibility & Verified Scope (`v0.2.0-dev`) |
 | :--- | :--- | :--- |
-| `R0 (0x0001)` | [error/mod.rs](src/error/mod.rs) | `354` Tryte5 DAR codes, tickets & logs |
+| `R0 (0x0001)` | [error/mod.rs](src/error/mod.rs) | `370` Tryte5 DAR codes, tickets & logs |
 | `R1 (0x0002)` | [common/mod.rs](src/common/mod.rs) | Text, ASCII, lines, decor & file I/O |
 | `R2 (0x0004)` | [core.rs](src/core.rs) | `CheckReport`, `ScopeMode` & 5-Block core |
 | `R3 (0x0008)` | [rules/mod.rs](src/rules/mod.rs) | `7` `.toml`/`.tablet` twins + parity cache |
 | `R4-5 (0x0030)` | [scripture/](src/scripture/mod.rs) | Track 3 study, Cube math & Mode A/B seam |
 | `R6 (0x0040)` | [framework/](src/auditors/framework/mod.rs) | `5` Universal Blocks (`B1..B5`) |
-| `R7A (0x0080)` | [fmt/mod.rs](src/fmt/mod.rs) | `27` Option A profiles, `123` cached tpls |
-| `R7B (0x0100)` | [languages/](src/auditors/languages/mod.rs) | `13` trad + `6` omnicode capsules |
-| `R7C (0x0200)` | [track/](src/auditors/track/mod.rs) | Whole-track sweep & `25`-auditor hub |
-| `R9 (0x0800)` | [cli/mod.rs](src/cli/mod.rs) | `34` POSIX CLI verbs, bundles & JSON/text |
+| `R7A (0x0080)` | [fmt/mod.rs](src/fmt/mod.rs) | `28` Option A profiles, `128` cached tpls |
+| `R7B (0x0100)` | [languages/](src/auditors/languages/mod.rs) | `16` trad + `6` omnicode capsules |
+| `R7C (0x0200)` | [track/](src/auditors/track/mod.rs) | Whole-track sweep & `28`-auditor hub |
+| `R9 (0x0800)` | [cli/mod.rs](src/cli/mod.rs) | `37` POSIX CLI verbs, bundles & JSON/text |
 | `R10-12 (0x7000)` | [lib.rs](src/lib.rs) | `omnitool` (`7` stages), `main.rs`, `build.rs` |
 <!-- --------------------------------------------------------- end::theorem-topology-inventory[] -->
 <!-- ---[ T.2: COMPLETE CLI & OMNITOOL REFERENCE ]---------------- tag::theorem-quickstart-cli[] -->
 
-### 2.2 Complete `omnicheck` (34 Verbs) & `omnitool` (7 Stages) CLI Reference
+### 2.2 Complete `omnicheck` (37 Verbs) & `omnitool` (7 Stages) CLI Reference
 
 * **Global Flags (Accepted Before or After Subcommands Until `--`):**
   * `-v` / `--verbose`: Emit per-file `[TRACE]` provenance and `[META]`..`[CLOSING]` tier counts.
@@ -242,12 +242,13 @@ flowchart LR
 * **Deterministic POSIX Exit Codes:** `0` (`EXIT_PROCEED`, `+1:PROCEED` / read-only `0:AWAIT`),
   `1` (`EXIT_ROLLBACK`, audit error or strict warning), `2` (`EXIT_USAGE`, syntax/arity/preflight).
 
-| Family | Commands & Aliases (`34` Total) | Scope & Duty |
+| Family | Commands & Aliases (`37` Total) | Scope & Duty |
 | :--- | :--- | :--- |
 | **System (5)** | `status`, `self-audit`, `auditors`, `version`, `help` | Self-audit & help |
 | **Trad: Docs (2)** | `doc` (`adoc`), `md` | 100-col `.adoc`/`.md` |
 | **Trad: Build (4)** | `toml`, `cmake`, `make` (`makefile`), `shell` (`sh`) | Build & shell |
 | **Trad: Data (2)** | `json`, `jsonc` | JSON & JSONC configs |
+| **Trad: Ops (3)** | `systemd` (`unit`), `yaml` (`yml`), `modelfile` | Units, YAML & Ollama |
 | **Trad: Code (5)** | `rust`, `c`, `go`, `asm` (`nasm`/`gas`), `ld` (`linker`) | Rust/C/Go/ASM/LD |
 | **OmniCode (6)** | `tablet`, `frame`, `slate`, `omni`, `tape`, `omni-tape` | Native formats |
 | **Framework (1)** | `framework` (`fw`) | All 5 Blocks (`B1..B5`) |
@@ -266,8 +267,11 @@ BIN="omnicode/target/release/omnicheck"
 TOOL="omnicode/target/release/omnitool"
 
 "$BIN" status                                   # Self-audit, rule parity & telemetry card
-"$BIN" auditors                                 # List all 25 active auditors & 27 fmt profiles
+"$BIN" auditors                                 # List all 28 active auditors & 28 fmt profiles
 "$BIN" fmt --check validator/omnicheck/src      # Check 143+1 Option A framing across src/
+"$BIN" systemd infra/systemd                    # Audit 5-Block systemd .service/.timer units
+"$BIN" yaml -v validator/templates/yaml         # Audit open-border YAML config/CI wireframes
+"$BIN" modelfile validator/templates/modelfile  # Audit 5-Block Ollama Modelfile vocal organs
 "$BIN" --block asm validator/templates/asm      # Audit 1-block NASM/GAS prefabs in Block scope
 "$BIN" --block ld validator/templates/ld        # Audit 1-block GNU ld/lld prefabs in Block scope
 "$BIN" --block omni validator/templates/omni    # Audit 1-block .omni prefabs in Block scope
@@ -276,18 +280,18 @@ TOOL="omnicode/target/release/omnitool"
 "$TOOL" stages && "$TOOL" gate                  # List 7 stages & run composite Track 7 gate
 ```
 
-### 2.3 All 25 Active Auditors, 27 Option A `fmt` Profiles & Mode A/B Sealing
+### 2.3 All 28 Active Auditors, 28 Option A `fmt` Profiles & Mode A/B Sealing
 
-* **25 Active Auditors & 3-Tier Grading:** Every directory argument works as a native **Directory
+* **28 Active Auditors & 3-Tier Grading:** Every directory argument works as a native **Directory
   Bundle** (transparently listing auditable vs. skipped siblings). Each block grades as
   `+1:STANDARD` (`[MIN/REQ]` + `[STD]` + 4-level `Subsection -> Group`), `0:MINIMAL`,
   `-1:OUTDATED` (error-free prior-gen artifact, `errors=0`), or `NULL:MISALIGNED` (`-1:ROLLBACK`).
-* **27 Option A `fmt` Profiles (`123` Embedded / `146` Disk Schemas across `18` Families):**
+* **28 Option A `fmt` Profiles (`128` Embedded / `155` Disk Schemas across `21` Families):**
   * `C` (`2`): `C`, `CSubOrch` | `Rust` (`4`): `Rust`, `RustModHub`, `RustBin`, `RustTest`
   * `Go` (`3`): `Go`, `GoCmd`, `GoMod` | `Shell` (`2`): `Shell`, `ShellRunner`
   * `ASM/LD` (`3`): `Asm` (NASM `;`), `AsmGas` (GAS `/* */`), `Ld` (GNU ld / LLVM lld `/* */`)
-  * `TOML/Build` (`7`): `Toml`, `TomlCargo`, `TomlCargoConfig`, `CMake`, `CMakeModule`, `Makefile`,
-    `MakefileForwarder`
+  * `TOML/Build/Ops` (`8`): `Toml`, `TomlCargo`, `TomlCargoConfig`, `CMake`, `CMakeModule`,
+    `Makefile`, `MakefileForwarder`, `Systemd` (column-1 `#` + bare INI `<= 100` cols)
   * `OmniCode` (`6`): `Frame`, `Slate`, `SlateCmake`, `Tablet`, `Omni`, `Tape`
   * **Three-Tier Sanctuary Locks:** **Tier 1 (`AutoFixable`)** fixes horizontal rail padding to
     exact `143+1` cols; **Tier 2 (`ReportOnly`)** reports `> 100`-col active code/docstrings
@@ -299,22 +303,23 @@ TOOL="omnicode/target/release/omnitool"
   `src/scripture/cipher.rs` (kept at `5/5 +1:STANDARD` via ephemeral `/tmp` `--close` sealing, `0`
   public ledger rows) and refuse cleanly with `[W-SEAL-0701 | 0:AWAIT]` in Mode B.
 
-### 2.4 Five In-Process Caches, `354` Tryte5 DAR Codes & `0x0FFE` Clean Water Filter
+### 2.4 Five In-Process Caches, `370` Tryte5 DAR Codes & `0x0FFE` Clean Water Filter
 
 | Cache Layer | Source File | Key / Invalidation & Role |
 | :--- | :--- | :--- |
-| **1. `fmt` Profiles** | `fmt/profiles.rs` | `(dir, profile, len, mtime)` on `27`/`123` tpls |
+| **1. `fmt` Profiles** | `fmt/profiles.rs` | `(dir, profile, len, mtime)` on `28`/`128` tpls |
 | **2. `RuleSet` Parity** | `rules/parity.rs` | Dir + `(len, mtime)` of `14` files; replays report |
 | **3. Scripture Corpus** | `scripture/study.rs` | CSV `(len, mtime)` -> pre-lowercased `Arc<Vec>` |
 | **4. Indexed Ledger** | `scripture/ledger.rs` | `(path, len, mtime)` -> `O(log N)` map index |
 | **5. V2 Unseal Cache** | `cipher_seam.rs` | Bounded (`<= 4096`) Mode A verified V2 memo |
 | **External Batons** | `infra/omni/baton.go` | SHA-256 tool stamps + `9` domain slice batons |
 
-Every diagnostic emits a `6B` `OmniDiagCode` (`354` presets across `13` Tryte5 sentinels
-`243..255`, incl. `1301..1304` ASM and `1401..1404` LD), a `DarRepairTicket`, and structured log
-records. The **`0x0FFE` 4-Tier Clean Water Filter** layers `functional` (`316` tests / `316` diag
-links) -> `unit` (`154` / `76`) -> `integrated` (`56` / `88`) -> `system` (`56` / `86`) plus `619`
-`--lib` and `20` `--bins` tests (`1,221` Mode A / `1,215` Mode B).
+Every diagnostic emits a `6B` `OmniDiagCode` (`370` presets across `13` Tryte5 sentinels
+`243..255`, incl. `1301..1304` ASM, `1401..1404` LD, `1501..1504` Systemd, `1601..1604` YAML, and
+`1701..1704` Modelfile), a `DarRepairTicket`, and structured log records. The **`0x0FFE` 4-Tier
+Clean Water Filter** layers `functional` (`328` tests / `328` diag links) -> `unit` (`166` / `88`)
+-> `integrated` (`56` / `88`) -> `system` (`56` / `86`) plus `667` `--lib` and `20` `--bins` tests
+(`1,293` Mode A / `1,287` Mode B).
 <!-- ------------------------------------------------------------- end::theorem-quickstart-cli[] -->
 <!-- ---[ T.3: SIBLING NAVIGATION ]--------------------------- tag::theorem-sibling-navigation[] -->
 
@@ -326,13 +331,13 @@ links) -> `unit` (`154` / `76`) -> `integrated` (`56` / `88`) -> `system` (`56` 
   [build.rs](build.rs)
 * Track 7 specification: [TRACK.adoc](../../TRACK.adoc)
 * Active rules & living templates: [../rules/](../rules/) (`14` files) and
-  [../templates/](../templates/) (`146` files across `18` families)
+  [../templates/](../templates/) (`155` files across `21` families)
 <!-- --------------------------------------------------------- end::theorem-sibling-navigation[] -->
 <!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
 
 * **For Everyday Builders:** Run `omnicheck status` and `omnitool gate` for plain green/red truth
   without touching internal crate plumbing.
-* **For Systems Architects:** Enforce Rung `0..12` acyclic layering, `354` DAR codes, `5`
+* **For Systems Architects:** Enforce Rung `0..12` acyclic layering, `370` DAR codes, `5`
   in-process caches, Mode A/B parity, and `0x0FFE` Clean Water Filter contracts inside Block 4.
 
 <!-- :body-contract: archetype=documentation.theorem|rooms=4|ceiling_cols=100|no_leak=true -->
@@ -343,7 +348,7 @@ links) -> `unit` (`154` / `76`) -> `integrated` (`56` / `88`) -> `system` (`56` 
 <!--
 WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 4 - AUDIT: PROOFS):
   WHY : Everyday builders rely on reproducible green commands; Systems architects verify Mode A/B
-        parity, 306/306 +1:STANDARD framing, 1,221/1,215 Rust tests, and ALGO-02 V2 ledger seals.
+        parity, 324/324 +1:STANDARD framing, 1,293/1,287 Rust tests, and ALGO-02 V2 ledger seals.
 -->
 <!-- ---[ P.0: PROOFS INDEX ]----------------------------------------------- tag::proofs-index[] -->
 <!--
@@ -356,8 +361,8 @@ P.1 Validity vs Soundness | P.2 Hazards | P.3 Verification Bench | P.4 Falsify |
 
 * **Structural Validity:** Zero lines `> 143` cols in Option A code (`<= 100` active cols) and
   `<= 100` cols in Markdown/AsciiDoc, zero third-party crates, zero `unsafe`, exact `5/5` block
-  tags across `306/306` Mode A (`305/305` public) `.rs` files, and clean `cargo clippy -D warnings`.
-* **Semantic Soundness:** All `1,221` Mode A tests and `1,215` Mode B isolated tests pass across
+  tags across `324/324` Mode A (`323/323` public) `.rs` files, and clean `cargo clippy -D warnings`.
+* **Semantic Soundness:** All `1,293` Mode A tests and `1,287` Mode B isolated tests pass across
   the `0x0FFE` 4-stage Clean Water Filter (`functional -> unit -> integrated -> system`) while
   `omnicheck seal --verify` confirms intact ALGO-02 V2 hashes with `0` `cipher.rs` ledger leaks.
 
@@ -365,7 +370,7 @@ P.1 Validity vs Soundness | P.2 Hazards | P.3 Verification Bench | P.4 Falsify |
 called all five framework block auditors without checking `scope.has_block(1..=5)`, causing
 `omnicheck --block omni validator/templates/omni/metadata_block.omni` to fail on missing Blocks
 `2..5`. Adding explicit block-scope guards plus per-block `.tape` spine filtering fixed single-
-block template verification immediately across all `18` families.
+block template verification immediately across all `21` families.
 
 ### 3.1 Baseline Caching & Test Optimization Speedup (Mode A, 1,173-Test Baseline)
 
@@ -414,9 +419,9 @@ RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "$OC/Cargo.toml" --no-deps 
 
 ### 3.4 Falsification Criteria
 
-* [x] `306/306` Mode A (`305/305` public) `.rs` files score `5/5 +1:STANDARD` with `0` errors.
+* [x] `324/324` Mode A (`323/323` public) `.rs` files score `5/5 +1:STANDARD` with `0` errors.
 * [x] `cargo test --all-targets`, `clippy -D warnings`, and `cargo doc -D warnings` exit `0`.
-* [x] Mode B isolated build without `src/scripture/cipher.rs` passes all `1,215` public tests.
+* [x] Mode B isolated build without `src/scripture/cipher.rs` passes all `1,287` public tests.
 * [x] `omnicheck doc -v README.adoc`, `md -v README.md`, and `seal --verify` report `+1:STANDARD`.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
@@ -425,7 +430,7 @@ RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "$OC/Cargo.toml" --no-deps 
 
 | Signal | Closing | Observable Crate State | Required Action |
 | :--- | :---: | :--- | :--- |
-| `+1:CLEAR` | `+1:PROCEED` | `0x7FFF`, `306/306` std, Mode A/B & seals green | Release baton |
+| `+1:CLEAR` | `+1:PROCEED` | `0x7FFF`, `324/324` std, Mode A/B & seals green | Release baton |
 | `0:CATCH` | `0:AWAIT` | Mode B sandbox running without local `cipher.rs` | Defer V2 mint to PC |
 | `-1:THROW` | `-1:ROLLBACK` | Framing, clippy, or DAR code (`E-CLI/FMT/LANG`) | Fix single block |
 | `NULL:TRIPWIRE` | `NULL:HALT` | External crate, `unsafe`, or `cipher.rs` leak | Lock & isolate |
@@ -455,11 +460,11 @@ Closing Pass-2 `Rungs 0..12` (`0x7FFF`) proves four foundational guarantees for 
 coming Track `0..6` compiler and transpiler layers:
 
 1. **Framework Linting Creates a Coordinate IR:** Enforcing identical 5-Block boundaries, contracts,
-   and `16B` Proof Sheets across `18` file families prepares every host language for cell-by-cell
+   and `16B` Proof Sheets across `21` file families prepares every host language for cell-by-cell
    cross-language transpilation (`Metadata -> Opening -> Body -> Audit -> Closing`).
 2. **Zero-Dependency Sovereignty (Mode A & Mode B):** Compiling strictly against Rust `std` keeps
-   local V2 sealing intact while letting cloud sandboxes build and test `1,215` checks offline.
-3. **Structured DAR Partnership:** `354` Tryte5 diagnostic codes and the `0x0FFE` 4-stage Clean
+   local V2 sealing intact while letting cloud sandboxes build and test `1,287` checks offline.
+3. **Structured DAR Partnership:** `370` Tryte5 diagnostic codes and the `0x0FFE` 4-stage Clean
    Water Filter localize structural drift to exact `(File, Block, Chamber, Code)` coordinates.
 4. **Measured `~7.0x` Speedup (`~231.2s -> 33.09s`):** Five in-process mtime/bounded caches,
    `[profile.dev] opt-level = 1`, and deduplicated Track sweeps accelerate development without
@@ -469,7 +474,7 @@ coming Track `0..6` compiler and transpiler layers:
 
 ### 4.1 Active Quad-State T4 Closing Switch
 
-* **`+1:PROCEED`:** `0x7FFF` crate baton, `306/306` `.rs` `+1:STANDARD`, `5` caches, Mode A/B &
+* **`+1:PROCEED`:** `0x7FFF` crate baton, `324/324` `.rs` `+1:STANDARD`, `5` caches, Mode A/B &
   V2 seals green alongside canonical [README.adoc](README.adoc).
 * **`0:AWAIT`:** Cloud Mode B sandbox builds & tests cleanly while deferring local V2 minting.
 * **`-1:ROLLBACK`:** Any framing drift, clippy warning, or DAR fault returns to single-block repair.

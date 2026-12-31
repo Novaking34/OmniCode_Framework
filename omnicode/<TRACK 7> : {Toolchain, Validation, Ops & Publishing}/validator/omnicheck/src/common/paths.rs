@@ -889,6 +889,72 @@ pub fn is_asm_path(path: &Path) -> bool {                                       
 pub fn is_linker_script_path(path: &Path) -> bool {                                                                  // | || [B.2] FN_LD     ||
     matches!(lower_extension(path).as_str(), "ld" | "lds")                                                         // ==| || [B.2] LD_RET    ||
 }                                                                                                                    // | || [B.2] FN_LDE    ||
+/**
+ * Returns `true` when `path` targets a systemd unit file (`.service`, `.timer`, `.socket`,
+ * `.target`, `.path`, or `.mount`).
+ *
+ * # Arguments
+ * - `path`: Target path whose lowercase extension is tested.
+ *
+ * # Returns
+ * - `true` iff `lower_extension(path)` matches a supported systemd unit suffix.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-1501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: systemd unit routing.
+ */                                                                                                                  // | || [B.2] DOC_SYS   ||
+#[must_use]                                                                                                          // | || [B.2] MU_SYS    ||
+pub fn is_systemd_unit_path(path: &Path) -> bool {                                                                   // | || [B.2] FN_SYS    ||
+    matches!(                                                                                                        // | || [B.2] SYS_M0    ||
+        lower_extension(path).as_str(),                                                                              // | || [B.2] SYS_M1    ||
+        "service" | "timer" | "socket" | "target" | "path" | "mount"                                                 // | || [B.2] SYS_M2    ||
+    )                                                                                                              // ==| || [B.2] SYS_RET   ||
+}                                                                                                                    // | || [B.2] FN_SYSE   ||
+/**
+ * Returns `true` when `path` targets a YAML configuration or workflow file (`.yaml` or `.yml`).
+ *
+ * # Arguments
+ * - `path`: Target path whose lowercase extension is tested.
+ *
+ * # Returns
+ * - `true` iff `lower_extension(path)` is `"yaml"` or `"yml"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-1601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: YAML routing.
+ */                                                                                                                  // | || [B.2] DOC_YML   ||
+#[must_use]                                                                                                          // | || [B.2] MU_YML    ||
+pub fn is_yaml_path(path: &Path) -> bool {                                                                           // | || [B.2] FN_YML    ||
+    matches!(lower_extension(path).as_str(), "yaml" | "yml")                                                       // ==| || [B.2] YML_RET   ||
+}                                                                                                                    // | || [B.2] FN_YMLE   ||
+/**
+ * Returns `true` when `path` targets an Ollama Modelfile (`.modelfile` or filename `Modelfile*`).
+ *
+ * # Arguments
+ * - `path`: Target path inspected for `.modelfile` suffix or `modelfile` filename prefix.
+ *
+ * # Returns
+ * - `true` iff `path` is an Ollama Modelfile; otherwise `false`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O; case-insensitive ASCII matching.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-1701 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Modelfile routing.
+ */                                                                                                                  // | || [B.2] DOC_MDF   ||
+#[must_use]                                                                                                          // | || [B.2] MU_MDF    ||
+pub fn is_modelfile_path(path: &Path) -> bool {                                                                      // | || [B.2] FN_MDF    ||
+    if lower_extension(path) == "modelfile" {                                                                        // | || [B.2] MDF_EXT   ||
+        return true;                                                                                                 // | || [B.2] MDF_T1    ||
+    }                                                                                                                // | || [B.2] MDF_E1    ||
+    let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");                                              // | || [B.2] MDF_NM    ||
+    let low = name.to_ascii_lowercase();                                                                             // | || [B.2] MDF_LO    ||
+    low == "modelfile" || low.starts_with("modelfile.") || low.starts_with("modelfile_")                           // ==| || [B.2] MDF_RET   ||
+}                                                                                                                    // | || [B.2] FN_MDFE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Pure Quad-State Path Target Evaluator | Z=0 PROTOCOL SURFACE ]--------------------------------+ || [B.3] DISPATCH  ||
 // || | DOC: WHAT - Classifies `Option<&Path>` into `(PathsStatus, comp_count, kind_flags, dar_code)` without disk I/O. | || [B.3] DOC_WHAT  ||

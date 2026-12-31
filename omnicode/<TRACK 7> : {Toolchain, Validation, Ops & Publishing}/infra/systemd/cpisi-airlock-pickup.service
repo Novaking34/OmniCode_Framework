@@ -63,7 +63,7 @@
 # ||   : @scripture_web Ezekiel 46:13                                                                                   : || [Z:-1] WEB (+1) ||
 # ||   :   "morning by morning shall you prepare it." [C89.46[-0+-0]]                                                   : || [Z:-1] LIGHT    ||
 # ||   : @principle     Measured service doors open on verified preflight and serve phone-to-PC pickup faithfully       : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:a45ba68cc84638c7692056a5:a64d4bbb86704320168aa0d7a31c3f1c2ff92568375f26d0       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:80924c2348de9523fbb41ab0:1b72064a3508607a161670189be99c0dc14175c7d4f0eecd       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
@@ -140,6 +140,14 @@ ConditionPathExists=%h/OmniCode/omnicode
 # || | - - [ Group B.1.1.a: Oneshot Preflight, Pickup, Sandbox & Journal Telemetry ] - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
 # || | DIRECTIVES: `Type=oneshot`, `WorkingDirectory`, `ExecCondition=--self-audit`, `ExecStart=--pickup`, T4 exits.    | || [B.1] SVC_DOC   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [STD] <Triangle> Sandbox, Timeout & T4 Exit Quarantine | Z=0 SANDBOX ]----------------------------------+ || [STD] B.2       ||
+# || | DOC: WHAT - Constrains oneshot runtime, isolates `/tmp`, locks privileges, and prevents exit-2 restart loops.    | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Stops misconfigured pickups from escalating privileges, leaking temp files, or thrashing on HALT.    | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforces `Nice=10`, `TimeoutStartSec=180s`, `PrivateTmp=yes`, `NoNewPrivileges=yes` & journal logs.  | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Hardening & Quad-State Exit Directives ]------------------------------------------------------------ | || [B.2.1] SBOX    ||
+# || | - - [ Group B.2.1.a: Privilege Lock, Timeout Guard & Journal Tag ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+# || | GUARDS    : `SuccessExitStatus=0`, `RestartPreventExitStatus=2`, `PrivateTmp=yes`, `NoNewPrivileges=yes`.        | || [B.2] SBX_DOC   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.3   ||
 # ||   : For Everyday Builders: Runs a quick health check before syncing phone notes quietly at low CPU priority so     : || [B.3] HUMAN     ||
 # ||   :   background pickups never slow down your desktop or leave stray temporary files behind.                       : || [B.3] HUMAN+    ||
@@ -147,8 +155,8 @@ ConditionPathExists=%h/OmniCode/omnicode
 # ||   :   of `ExecStart=--pickup`, isolates `/tmp` (`PrivateTmp=yes`), and logs cleanly to `journalctl --user`.        : || [B.3] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Governs `systemd_body.service` binding POSIX exit `0` (`SuccessExit`),   : || [B.3] ENGINE    ||
 # ||   :   exit `2` (`RestartPreventExitStatus=2` for `NULL:HALT`), `NoNewPrivileges=yes`, and `SyslogIdentifier`.      : || [B.3] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=operational | wx_safe=true | zero_inline_hash=true                  : || [B.3] CONTRACT  ||
-# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=1 | groups=1                  : || [B.3] CONTRACT+ ||
+# ||   : @body_contract class=systemd_body.service | archetype=operational | wx_safe=true | zero_inline_hash=true       : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=2 | groups=2                  : || [B.3] CONTRACT+ ||
 # ||   : Operational `[Service]` preflight, pickup & T4 exit bindings locked; yielding baton to Block 4 Audit Bench.    : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -241,7 +249,7 @@ SyslogIdentifier=cpisi-airlock-pickup
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | CLOSING --> RETURN | Systemd [Install] & Seal         | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | AUDIT --> CLOSING | Systemd [Install] & Seal          | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
 # || Level 2 Gates: [C.0] Index | [C.1] [Install] Commit | [C.2] Witness | [C.3] Proof Card | [C.4] WHY | [C.5] 3rd Key   || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: Closing Index & Systemd [Install] Commit Gate (class=systemd_closing.service | C.1..C.5) | Z=0 INDEX ]--+ || [MIN/REQ] C.0   ||
@@ -263,13 +271,13 @@ WantedBy=default.target
 # || +---[ C.2: [STD] Quad-State Witness Switch & C.3 Proof Card Reconciliation | Z=0 WITNESS ]-------------------------+ || [STD] C.2..C.3  ||
 # || | ---[ C.2.1: Four Operational Service Witness States ]----------------------------------------------------------- | || [C.2.1] SWITCH  ||
 # || | - - [ Group C.2.1.a: Quad-State Service Runtime Mapping ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-# || | +1:PROCEED : `ExecCondition=--self-audit` + `ExecStart=--pickup` exit `0`; inbox synced to `_PHONE_REVIEW/`.     | || [C.2] PROCEED   ||
-# || | 0:AWAIT    : `ConditionPathExists` unmet or Drive offline; holds calmly with exit `0` and zero error storm.      | || [C.2] AWAIT     ||
-# || | -1:ROLLBACK: `ExecStart` exits `1` on transient failure; logged under `SyslogIdentifier=cpisi-airlock-pickup`.   | || [C.2] ROLLBACK  ||
-# || | NULL:HALT  : `ExecCondition` or `ExecStart` exits `2`; `RestartPreventExitStatus=2` stops blind restart loops.   | || [C.2] HALT      ||
+# || | witness_proceed  (+1:PROCEED) : `ExecCondition` + `ExecStart` exit `0`; inbox synced to `_PHONE_REVIEW/`.        | || [C.2] PROCEED   ||
+# || | witness_await    (0:AWAIT)    : `ConditionPathExists` unmet or Drive offline; holds calmly with exit `0`.        | || [C.2] AWAIT     ||
+# || | witness_rollback (-1:ROLLBACK): `ExecStart` exits `1` on transient failure; logged under `cpisi-airlock-pickup`. | || [C.2] ROLLBACK  ||
+# || | witness_halt     (NULL:HALT)  : `ExecCondition`/`ExecStart` exits `2`; `RestartPreventExitStatus=2` halts loop.  | || [C.2] HALT      ||
 # || | ---[ C.3.1: Static Proof Card & MillenniumOS Service Projection ]----------------------------------------------- | || [C.3.1] CARD    ||
 # || | - - [ Group C.3.1.a: Block 1..5 Structural Closure & Future Transpilation Seam ] - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-# || | PROOF_CARD : unit=cpisi-airlock-pickup.service | blocks=5/5 | pair=cpisi-airlock-pickup.timer | status=READY     | || [C.3] CARD_1    ||
+# || | PROOF_CARD : unit=cpisi-airlock-pickup.service | proof_sheet_ref=Block4:A.5 | blocks=5/5 | status=READY          | || [C.3] CARD_1    ||
 # || | PROJECTION : B1=Identity | B2=[Unit]/AWAIT | B3=[Service]/Preflight | B4=T4/DAR | B5=[Install]/Commit (M-OS).    | || [C.3] CARD_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 # ||   + - [ C.4: [MIN/REQ] Tri-Audience WHY & Closing Contract (CLOSING --> RETURN) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] C.4   ||

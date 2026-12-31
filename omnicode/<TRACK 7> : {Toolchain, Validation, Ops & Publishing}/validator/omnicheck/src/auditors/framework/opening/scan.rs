@@ -410,6 +410,25 @@ pub fn extract_opening_profile_with_rules(                                      
     let block3_line = block3_idx + 1;                                                                                // | || [B.1] EXT_B3L   ||
     if kind == MetadataFileKind::Jsonc {                                                                             // | || [B.1] EXT_JC0   ||
         inspect_jsonc_opening_geometry(&lines, block2_idx, block3_idx, &mut prof);                                   // | || [B.1] EXT_JC1   ||
+    } else if matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile) {                                 // | || [B.1] EXT_HO0   ||
+        let ceil = if kind == MetadataFileKind::Yaml { rules.yaml_max_line_cols }                                    // | || [B.1] EXT_HO1   ||
+            else { rules.modelfile_max_line_cols };                                                                  // | || [B.1] EXT_HO2   ||
+        let sl = &lines[block2_idx..block3_idx];                                                                     // | || [B.1] EXT_HO3   ||
+        let op = sl.iter().position(|l| {                                                                            // | || [B.1] EXT_HO4   ||
+            let t = l.trim(); t.starts_with("# ===") && t.contains("BLOCK 2:")                                       // | || [B.1] EXT_HO5   ||
+        });                                                                                                          // | || [B.1] EXT_HO6   ||
+        let cl = sl.iter().position(|l| {                                                                            // | || [B.1] EXT_HO7   ||
+            let t = l.trim(); t.starts_with("# ===") && t.contains("end::block-2-opening[]")                         // | || [B.1] EXT_HO8   ||
+        });                                                                                                          // | || [B.1] EXT_HO9   ||
+        if let (Some(o), Some(c)) = (op, cl) && c > o {                                                              // | || [B.1] EXT_HOA   ||
+            prof.has_140_vestibule = true; prof.is_open_border_doc = true;                                           // | || [B.1] EXT_HOB   ||
+            prof.detected_vault_cols = ceil;                                                                         // | || [B.1] EXT_HOC   ||
+            prof.vestibule_geometry_errors.extend(                                                                   // | || [B.1] EXT_HOD   ||
+                crate::auditors::framework::metadata::scan::inspect_open_border_hash_span(                           // | || [B.1] EXT_HOE   ||
+                    &sl[o..=c], block2_idx + o + 1, "Opening Image", ceil,                                           // | || [B.1] EXT_HOF   ||
+                ),                                                                                                   // | || [B.1] EXT_HOG   ||
+            );                                                                                                       // | || [B.1] EXT_HOH   ||
+        }                                                                                                            // | || [B.1] EXT_HOI   ||
     } else if kind.supports_vault_140() {                                                                            // | || [B.1] EXT_V0    ||
         inspect_opening_vestibule_geometry(                                                                          // | || [B.1] EXT_V1    ||
             text, &lines, kind, block2_line, block3_line, rules, &mut prof,                                          // | || [B.1] EXT_V1B   ||
@@ -678,6 +697,7 @@ fn count_orphan_preamble_lines(                                                 
     if matches!(kind,                                                                                                // | || [B.1] COP_SK0   ||
         MetadataFileKind::Tablet | MetadataFileKind::OmniTape | MetadataFileKind::Adoc                               // | || [B.1] COP_SK1A  ||
         | MetadataFileKind::Md | MetadataFileKind::Json | MetadataFileKind::Jsonc                                    // | || [B.1] COP_SK1B  ||
+        | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                                       // | || [B.1] COP_SK1C  ||
         | MetadataFileKind::Generic)                                                                                 // | || [B.1] COP_SK1   ||
     { return 0; }                                                                                                    // | || [B.1] COP_SK2   ||
     let is_wide_cap = |l: &str| -> bool {                                                                            // | || [B.1] COP_WC0   ||
@@ -1084,7 +1104,13 @@ fn scan_block2_chambers_and_wiring(                                             
                     rules.adoc_ceiling_cols))                                                                        // | || [B.2] SB2_OS2   ||
                 || (kind == MetadataFileKind::Md && is_tagged_open_border_md_seam(raw_line,                          // | || [B.2] SB2_OS3   ||
                     rules.md_ceiling_cols))                                                                          // | || [B.2] SB2_OS4   ||
-                || (kind == MetadataFileKind::Jsonc && is_jsonc_open_seam(raw_line)));                               // | || [B.2] SB2_OS5   ||
+                || (kind == MetadataFileKind::Jsonc && is_jsonc_open_seam(raw_line))                                 // | || [B.2] SB2_OS5   ||
+                || (matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile)                             // | || [B.2] SB2_OS6   ||
+                    && {                                                                                             // | || [B.2] SB2_OS7A  ||
+                        let tr = raw_line.trim();                                                                    // | || [B.2] SB2_OS7B  ||
+                        tr.starts_with("# ---") || tr.starts_with("# ===")                                           // | || [B.2] SB2_OS7C  ||
+                    }                                                                                                // | || [B.2] SB2_OS7D  ||
+                    && (raw_line.contains("tag::") || raw_line.contains("end::"))));                                 // | || [B.2] SB2_OS8   ||
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);                                           // | || [B.2] SB2_CL    ||
         if is_open_seam && raw_line.contains(" end::") { in_o0_box = false; }                                        // | || [B.2] SB2_EO0   ||
         if !in_adoc_fence && ((clean.starts_with("+---") && !clean.starts_with("+---["))                             // | || [B.2] SB2_EO1   ||
@@ -1318,7 +1344,9 @@ fn inspect_active_wiring_line(                                                  
             *active_toml_sec = sec.to_string();                                                                      // | || [B.2] IAW_SL6   ||
             return;                                                                                                  // | || [B.2] IAW_SL7   ||
         }                                                                                                            // | || [B.2] IAW_SL8   ||
-        if *in_deps { prof.observed_has_external_deps = true; }                                                      // | || [B.2] IAW_SL9   ||
+        if *in_deps && !(*active_toml_sec == "dependencies"                                                          // | || [B.2] IAW_SL9A  ||
+            && is_internal_workspace_dep_line(kind, active))                                                         // | || [B.2] IAW_SL9B  ||
+        { prof.observed_has_external_deps = true; }                                                                  // | || [B.2] IAW_SL9   ||
         if let Some((lhs, rhs)) = active.split_once("=>") && lhs.trim() == "external_libs"                           // | || [B.2] IAW_SLA   ||
             && !rhs.trim().starts_with("[]")                                                                         // | || [B.2] IAW_SLB   ||
         { prof.observed_has_external_deps = true; }                                                                  // | || [B.2] IAW_SLC   ||
@@ -1342,7 +1370,9 @@ fn inspect_active_wiring_line(                                                  
             { prof.observed_cargo_config_open_table = Some(sec.to_string()); }                                       // | || [B.2] IAW_TMF   ||
             return;                                                                                                  // | || [B.2] IAW_TMR   ||
         }                                                                                                            // | || [B.2] IAW_TMG   ||
-        if *in_deps { prof.observed_has_external_deps = true; }                                                      // | || [B.2] IAW_TMH   ||
+        if *in_deps && !(*active_toml_sec == "dependencies"                                                          // | || [B.2] IAW_TMHA  ||
+            && is_internal_workspace_dep_line(kind, active))                                                         // | || [B.2] IAW_TMHB  ||
+        { prof.observed_has_external_deps = true; }                                                                  // | || [B.2] IAW_TMH   ||
         if let Some((lhs, rhs)) = active.split_once('=') {                                                           // | || [B.2] IAW_TMI   ||
             match lhs.trim() {                                                                                       // | || [B.2] IAW_TMJ   ||
                 "python_allowed" => prof.observed_python_allowed = parse_bool_prefix(rhs),                           // | || [B.2] IAW_TMK   ||
@@ -1363,6 +1393,57 @@ fn inspect_active_wiring_line(                                                  
         }                                                                                                            // | || [B.2] IAW_TME2  ||
     }                                                                                                                // | || [B.2] IAW_TME3  ||
 }                                                                                                                    // | || [B.2] FN_IAWE   ||
+/**
+ * Checks whether a `[dependencies]` line declares strictly a relative internal workspace crate
+ * (`foo = { path = "../foo" }` in TOML or `. foo => "../foo"` in Slate) with zero registry deps.
+ *
+ * # Arguments
+ * - `kind`: Active [`MetadataFileKind`] (`Toml` or `Slate`).
+ * - `active`: Comment-stripped trimmed active line inside `[dependencies]`.
+ *
+ * # Returns
+ * `true` only when the line binds strictly a relative local path (`"../"` or `"./"`).
+ *
+ * # Panics & Invariants
+ * Pure ASCII string scan; rejects SemVer, git, registry, comma-extended, or absolute paths.
+ *
+ * # Diagnostic & DAR Codes
+ * Guards `zero_deps=true` honesty under `[E-OPEN-0203 | Tryte5 251/0xFB TrapParityCrc]`.
+ */                                                                                                                  // | || [B.2] DOC_IWD   ||
+fn is_internal_workspace_dep_line(kind: MetadataFileKind, active: &str) -> bool {                                    // | || [B.2] FN_IWD    ||
+    match kind {                                                                                                     // | || [B.2] IWD_M     ||
+        MetadataFileKind::Toml => {                                                                                  // | || [B.2] IWD_T0    ||
+            let Some((lhs, rhs)) = active.split_once('=') else { return false; };                                    // | || [B.2] IWD_T1    ||
+            let key = lhs.trim();                                                                                    // | || [B.2] IWD_T2    ||
+            if key.is_empty()                                                                                        // | || [B.2] IWD_T3A   ||
+                || !key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')                         // | || [B.2] IWD_T3B   ||
+            { return false; }                                                                                        // | || [B.2] IWD_T3C   ||
+            let Some(inner) = rhs.trim().strip_prefix('{').and_then(|s| s.strip_suffix('}'))                         // | || [B.2] IWD_T4A   ||
+            else { return false; };                                                                                  // | || [B.2] IWD_T4B   ||
+            let inner = inner.trim();                                                                                // | || [B.2] IWD_T5    ||
+            if inner.contains(',') || inner.contains("://") { return false; }                                        // | || [B.2] IWD_T6    ||
+            let Some((k, v)) = inner.split_once('=') else { return false; };                                         // | || [B.2] IWD_T7    ||
+            if k.trim() != "path" { return false; }                                                                  // | || [B.2] IWD_T8    ||
+            let raw = v.trim();                                                                                      // | || [B.2] IWD_T9    ||
+            let val = raw.strip_prefix('"').and_then(|s| s.strip_suffix('"'))                                        // | || [B.2] IWD_TAA   ||
+                .or_else(|| raw.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')));                              // | || [B.2] IWD_TAB   ||
+            val.is_some_and(|p| (p.starts_with("../") || p.starts_with("./")) && p.len() > 3)                        // | || [B.2] IWD_TAC   ||
+        }                                                                                                            // | || [B.2] IWD_TE    ||
+        MetadataFileKind::Slate => {                                                                                 // | || [B.2] IWD_S0    ||
+            let Some((lhs, rhs)) = active.split_once("=>") else { return false; };                                   // | || [B.2] IWD_S1    ||
+            let key = lhs.trim().strip_prefix('.').map_or(lhs.trim(), str::trim);                                    // | || [B.2] IWD_S2    ||
+            if key.is_empty()                                                                                        // | || [B.2] IWD_S3A   ||
+                || !key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')                         // | || [B.2] IWD_S3B   ||
+            { return false; }                                                                                        // | || [B.2] IWD_S3C   ||
+            let raw = rhs.trim();                                                                                    // | || [B.2] IWD_S4    ||
+            if raw.contains("://") { return false; }                                                                 // | || [B.2] IWD_S5    ||
+            let val = raw.strip_prefix('"').and_then(|s| s.strip_suffix('"'))                                        // | || [B.2] IWD_S6A   ||
+                .or_else(|| raw.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')));                              // | || [B.2] IWD_S6B   ||
+            val.is_some_and(|p| (p.starts_with("../") || p.starts_with("./")) && p.len() > 3)                        // | || [B.2] IWD_S6C   ||
+        }                                                                                                            // | || [B.2] IWD_SE    ||
+        _ => false,                                                                                                  // | || [B.2] IWD_OTH   ||
+    }                                                                                                                // | || [B.2] IWD_ME    ||
+}                                                                                                                    // | || [B.2] FN_IWDE   ||
 /**
  * Inspects one comment-stripped Block 2 C/C++ line for ABI guards, hosted includes, and heap.
  *

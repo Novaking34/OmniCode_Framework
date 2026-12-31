@@ -30,7 +30,7 @@
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-31                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -38,20 +38,20 @@
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Track 7 Policy Manifest & Validator Governance Truth Source                              | || [M.4] SYSTEM    ||
-# || | @role          Pin Track 7 Toolchains, 6-Layer DAG, 25 Auditors, 146 Templates & Rule Pair Paths                 | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; v0.2.0 Living Schemas + 25 Auditors + Slice Batons)            | || [M.4] MATURITY  ||
+# || | @role          Pin Track 7 Toolchains, 6-Layer DAG, 28 Auditors, 155 Templates & Omniscaffold + Omni Paths       | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; v0.2.0 Wing-7B 28 Auditors, Omniscaffold & 17-File Go Omni)    | || [M.4] MATURITY  ||
 # || | ---[ M.5.1: Chassis Profile, Scale & Optional Policy Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
 # || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 # || | @chassis       clean-room | Rust 2024 | Go 1.26 | zero external crates | C99..23 + C++20..23 | wx_safe           | || [M.5] PROFILE   ||
-# || | @scale         O(L) 6-layer downward DAG over 7 rule pairs, 25 auditors, 146 templates & Go slice batons         | || [M.5] SCALE     ||
+# || | @scale         O(L) 6-layer downward DAG over 7 rule pairs, 28 auditors, 155 templates, scaffold & Go batons     | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
 # || | @format        toml_track_policy                                                                                 | || [EXT] FORMAT    ||
 # || | @schema_kind   track_policy_frame                                                                                | || [EXT] SCHEMA    ||
 # || | @envelope      NULL:HALT | MIN=16 | IDEAL=64 | MAX=256                                                           | || [EXT] ENVELOPE  ||
-# || | @tags          domain:toolchain track:7 policy:dagger auditors:25 templates:146 wx_safe:true                     | || [EXT] CUSTOM    ||
+# || | @tags          domain:toolchain track:7 policy:dagger auditors:28 templates:155 scaffolder:active wx_safe:true   | || [EXT] CUSTOM    ||
 # || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
-# || | @seams         pairs: track.frame | doc: TRACK.adoc | validator/omnicheck | infra/omni | validator/{rules,ledger}| || [M.6] WIRING    ||
+# || | @seams         pairs: track.frame | doc: TRACK.adoc | validator/{omnicheck,omniscaffold,rules} | infra/omni      | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; max_line_cols=100; banner=80).          | || [M.6] INVAR 1   ||
 # || |                2. Zero external crates, zero operational Python (`python_allowed=false`), strict W^X passivity.  | || [M.6] INVAR 2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -68,8 +68,8 @@
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Lists Track 7's approved tools, directory rules, and safety checks in plain view      : || [M.8] HUMAN     ||
 # ||   :     so automated builds stay simple, offline, and free of hidden dependencies.                                 : || [M.8] HUMAN+    ||
-# ||   :   For Intermediate Developers: Binds 25 `omnicheck` auditors, 7 rule pairs, 146/146 v0.2.0 templates (27 fmt)  : || [M.8] INTERMED  ||
-# ||   :     and Go `infra/omni` (`baton.go`) 1:1 with shaped `track.frame` across Option A `143+1` columns.            : || [M.8] INTERMED+ ||
+# ||   :   For Intermediate Developers: Binds 28 `omnicheck` auditors, 7 rule pairs, 155/155 v0.2.0 templates (28 fmt), : || [M.8] INTERMED  ||
+# ||   :     `omniscaffold` (43 profiles) & Go `infra/omni` (17/17 +1:STANDARD) 1:1 with `track.frame` (143+1 cols).    : || [M.8] INTERMED+ ||
 # ||   :   For Senior Engineers & CPI-SI Agents: Governs Track 7's `TrackPolicy` truth table (`toml_<blk>.track`),      : || [M.8] ENGINE    ||
 # ||   :     6-layer acyclic DAG (`standards` -> `infra`), `WholeFile|BlockUnit` scoring & 4-level hierarchy rules.     : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
@@ -90,7 +90,7 @@
 # || | - [O.1]    [REQ] Track Identity & Toolchains : Folded `[track]` & `[toolchains]` pins (zero-orphan at t = 0).    | || [O.0] ITEM_1    ||
 # || | - [O.2]    Zero-Bloat & W^X Firewall         : Zero external Rust deps (`0`), zero Python, strict `wx_safe`.     | || [O.0] ITEM_2    ||
 # || | - [O.3]    [REQ] Geometry & Extensions       : `[filesystem]` isolating `.tablet` data vs `.omni`/`.tape` code.  | || [O.0] ITEM_3    ||
-# || | - [O.4]    Standalone Toolchain Units        : `[toolchain_units]` listing `omnicheck`, `omnitool`, `omni`, 25.  | || [O.0] ITEM_4    ||
+# || | - [O.4]    Standalone Toolchain Units        : `[toolchain_units]` listing `omnicheck`, `omniscaffold`, `omni`.  | || [O.0] ITEM_4    ||
 # || | - [O.5..6] Tri-Audience Model & Intake Gate  : Everyday + Intermediate + Senior/CPI-SI & `toml_opening.track`.   | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: Folded Track Identity & Supported Toolchains | Z=0 VESTIBULE SURFACE ]----------------------------------+ || [REQ] O.1 TRACK ||
@@ -156,23 +156,24 @@ registry_toml = "../cmake/registry.toml"                                        
 registry_frame = "../cmake/registry.frame"                                                                            # | || [O.3] CM_RFRM   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Standalone Toolchain Units | Z=0 TOOL UNITS ]-----------------------------------------------------------+ || [O.4] UNITS     ||
-# || | DOC: WHAT - Declares `omnicheck`, `omnitool`, `omni` Go conductor, and all 25 active auditor domain modules.     | || [O.4] DOC_WHAT  ||
+# || | DOC: WHAT - Declares `omnicheck`, `omnitool`, `omniscaffold`, Go `omni`, and all 28 active auditor domains.      | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Dynamic Structure Principle: new auditor domains register here without changing Track 7 layer flow.  | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - `[toolchain_units]` maps cleanly to `omnicheck::auditors::ACTIVE_AUDITORS` and `cli.rs` dispatch.    | || [O.4] DOC_HOW   ||
-# || | ---[ O.4.1: Standalone Binaries & 25 Active Auditors ([toolchain_units]) ]-------------------------------------- | || [O.4.1] UNITS   ||
-# || | - - [ Group O.4.1.a: Core CLI Binaries & 25 Active Auditors ([toolchain_units]) ] - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+# || | ---[ O.4.1: Standalone Binaries & 28 Active Auditors ([toolchain_units]) ]-------------------------------------- | || [O.4.1] UNITS   ||
+# || | - - [ Group O.4.1.a: Core CLI Binaries & 28 Active Auditors ([toolchain_units]) ] - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 [toolchain_units]                                                                                                     # | || [O.4] UNITS_SEC ||
 standalone_validator = "omnicheck"                                                                                    # | || [O.4] VALIDATOR ||
 unified_chain = "omnitool"                                                                                            # | || [O.4] CHAIN_CLI ||
+scaffolder = "omniscaffold"                                                                                           # | || [O.4] SCAFFOLD  ||
 conductor = "omni"                                                                                                    # | || [O.4] CONDUCTOR ||
 auditors = ["adoc", "toml", "tablet", "frame", "slate", "rust_src", "c_src",                                          # | || [O.4] AUDIT_A   ||
             "go_src", "omni_tape", "cmake", "makefile", "md", "shell", "json",                                        # | || [O.4] AUDIT_B   ||
-            "jsonc", "omni", "tape", "asm", "ld", "track", "metadata",                                                # | || [O.4] AUDIT_C   ||
-            "opening", "body", "audit", "closing"]                                                                    # | || [O.4] AUDIT_D   ||
+            "jsonc", "omni", "tape", "asm", "ld", "systemd", "yaml",                                                  # | || [O.4] AUDIT_C   ||
+            "modelfile", "track", "metadata", "opening", "body", "audit", "closing"]                                  # | || [O.4] AUDIT_D   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] MODEL     ||
 # ||   : For Everyday Builders: Declares all approved compilers, folders, and rules cleanly up front before layers run. : || [O.5] HUMAN     ||
-# ||   : For Intermediate Developers: Maps `[track]`, `[toolchains]`, `[filesystem]` & 25 `[toolchain_units]` auditors  : || [O.5] INTERMED  ||
+# ||   : For Intermediate Developers: Maps `[track]`, `[toolchains]`, `[filesystem]` & 28 `[toolchain_units]` auditors  : || [O.5] INTERMED  ||
 # ||   :   1:1 to `track.frame` so compiler baselines, Go `omni` and rule paths stay synchronized automatically.        : || [O.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Folding `[track]` and `[toolchains]` into O.1 keeps zero orphan lines    : || [O.5] ENGINE    ||
 # ||   :   while locking exact 1:1 `TrackPolicy` parity & co-located `DOC:` lines (`toml_opening.track`).               : || [O.5] ENGINE+   ||
@@ -190,7 +191,7 @@ auditors = ["adoc", "toml", "tablet", "frame", "slate", "rust_src", "c_src",    
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Org Chart (class=toml_body.track | B.0->B.1..B.5 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------+ || [B.0] ORG_CHART ||
 # || | - [B.1] [Square]   Rank 0 (`standards`, `validator_rules`): Pure passive W^X documentation & rule truth tables.  | || [B.0] ROOM_1    ||
-# || | - [B.2] <Triangle> Rank 1 (`validator`): `omnicheck` / `omnitool` library depending only strictly downward.      | || [B.0] ROOM_2    ||
+# || | - [B.2] <Triangle> Rank 1 (`validator`): `omnicheck`, `omnitool` & `omniscaffold` crates depending downward.     | || [B.0] ROOM_2    ||
 # || | - [B.3] {Circle}   Rank 2..3 (`validator_tests`, `publishing`, `infra`): Verification suites & release conduits. | || [B.0] ROOM_3    ||
 # || | - [B.4] {Circle}   Cross-Track `[seams]`: Inbound rules -> Outbound governance over Tracks 0..6.                 | || [B.0] ROOM_4    ||
 # || | - [B.5] {Circle}   Tri-Audience WHY & `@body_contract` (`toml_body.track`, `layers=6`, `acyclic_dag=true`).      | || [B.0] ROOM_5    ||
@@ -262,8 +263,8 @@ outbound = ["track_0", "track_1", "track_2", "track_3", "track_4", "track_5", "t
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
 # ||   + - [ B.5: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Clear ranked layers stop test tools or publishing scripts from leaking down.            : || [B.5] HUMAN     ||
-# ||   : For Intermediate Developers: Separates passive rule twins (`Rank 0`) from `omnicheck` (`Rank 1`), 4-tier tests : || [B.5] INTERMED  ||
-# ||   :   (`Rank 2`) and Go `infra/omni` (`Rank 3`) with explicit `[seams]` into Tracks 0..6.                          : || [B.5] INTERMED+ ||
+# ||   : For Intermediate Developers: Separates passive rules (`Rank 0`) from `omnicheck`/`omniscaffold` (`Rank 1`),    : || [B.5] INTERMED  ||
+# ||   :   4-tier tests (`Rank 2`) and Go `infra/omni` (`Rank 3`) with explicit `[seams]` into Tracks 0..6.             : || [B.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Guarantees acyclic rank dependency order across 6 Track 7 subsystems.    : || [B.5] ENGINE    ||
 # ||   : @body_contract class=toml_body.track | archetype=operational | layers=6 | acyclic_dag=true | no_leak=true      : || [B.5] CONTRACT  ||
 # ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                                 : || [B.5] CONTR_2   ||
@@ -326,6 +327,7 @@ omni_gate = "../target/release/omni gate t7"                                    
 doc_check = "asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc"                                                # | || [A.3.1] DOC_CHK ||
 rust_clippy = "cargo clippy --all-targets -- -D warnings"                                                             # | || [A.3.1] CLIPPY  ||
 rust_test = "cargo test"                                                                                              # | || [A.3.1] TEST    ||
+scaffold_test = "cargo test --manifest-path validator/omniscaffold/Cargo.toml"                                        # | || [A.3.1] SCF_TST ||
 rust_doc = "cargo docs"                                                                                               # | || [A.3.1] RUSTDOC ||
 go_test = "cd infra/omni && go test -race ./..."                                                                      # | || [A.3.1] GO_TEST ||
 # || | - - [ Group A.3.1.b: Relational Parity Assertions ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.b   ||
@@ -375,7 +377,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Clear rules check Track 7 safely without deleting or rewriting code automatically.      : || [A.6] HUMAN     ||
-# ||   : For Intermediate Developers: Binds `omnicheck rules`, `cargo test` (`1221`), `go test -race` (`13`) & DAR map. : || [A.6] INTERMED  ||
+# ||   : For Intermediate Developers: Binds `omnicheck`, `omniscaffold` (`1293+101`), Go `-race` (`25`) & DAR map.      : || [A.6] INTERMED  ||
 # ||   : For Senior Engineers & CPI-SI Agents: Keeps `.rs` 100-col limit intact while contracts run Option A 143+1 LF.  : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit.track | archetype=operational | verify=true | validate=true                   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
@@ -408,9 +410,9 @@ lifecycle = "stateless_exempt"                                                  
 orchestrator = "track_7:validator/omnicheck"                                                                          # | || [C.1.1] ORCHEST ||
 baton_consumers = ["track_0", "track_1", "track_2", "track_3", "track_4", "track_5", "track_6"]                       # | || [C.1.1] BATONS  ||
 # || | - - [ Group C.1.1.b: CLI Binaries & Primary Artifacts ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.b   ||
-binaries = ["omnicheck", "omnitool", "omni"]                                                                          # | || [C.1.1] BIN     ||
+binaries = ["omnicheck", "omnitool", "omniscaffold", "omni"]                                                          # | || [C.1.1] BIN     ||
 primary_artifacts = ["validator/rules", "validator/ledger", "validator/templates",                                    # | || [C.1.1] ART_1   ||
-  "validator/omnicheck", "infra/omni"]                                                                                # | || [C.1.1] ART_2   ||
+  "validator/omnicheck", "validator/omniscaffold", "infra/omni", "infra/systemd"]                                     # | || [C.1.1] ART_2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
 # || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
@@ -420,7 +422,7 @@ primary_artifacts = ["validator/rules", "validator/ledger", "validator/templates
 # || | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Exit Positions ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> Track 7 policies, 6-layer DAG & 0-dep CLI aligned 143+1 Option A"                       # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> Stage III Pass-2 uplift & validator/omniscaffold staged"                                        # | || [C.2.1] POS_2   ||
+await_0 = "0:AWAIT -> Post-Wave-D Track 0 polish & Tracks 1..6 awaiting graduation"                                   # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches leak, dep, or skew"                            # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Track 7 gate"                           # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
@@ -442,7 +444,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Track 7 release for 
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
 body_ref = "Block 3 B.1..B.4 (Track 7 6-layer DAG & [seams])"                                                         # | || [C.3.1] BODY    ||
 active_phase = "living_schemas_and_batons_v0_2_0"                                                                     # | || [C.3.1] PHASE   ||
-next_gate = "track7_stage3_pass2_option_a_uplift"                                                                     # | || [C.3.1] NEXT    ||
+next_gate = "track0_post_wave_d_and_track1_prep"                                                                      # | || [C.3.1] NEXT    ||
 coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
@@ -458,7 +460,7 @@ status = "TRACK_7_CONTRACT_TOML_SEALED"                                         
 # ||   + - [ C.5: [WITNESS] Tri-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms Track 7's safety charter, binaries, and rule books agree cleanly end-to-end.   : || [C.5] HUMAN     ||
 # ||   : For Intermediate Developers: Pairs `[closing.handoff]`, `[closing.positions]`, `[closing.rails]` & `[seal]`    : || [C.5] INTERMED  ||
-# ||   :   1:1 with `track.frame` so all 7 Tracks consume `omnicheck`, `omnitool` & `omni` batons deterministically.    : || [C.5] INTERMED+ ||
+# ||   :   1:1 with `track.frame` so all 7 Tracks consume `omnicheck`, `omniscaffold` & `omni` batons deterministically.: || [C.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Closes Block 5 inside one 143-col frame with honest rails & 4 witnesses. : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Track 7 charter, binaries & rules aligned; passing baton to Tracks 0..6.    : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Tracks 0..6 stand calm at equilibrium while staged uplift continues.        : || [C.5] WIT_0     ||

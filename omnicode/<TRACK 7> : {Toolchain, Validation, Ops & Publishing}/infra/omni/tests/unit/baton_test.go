@@ -6,7 +6,7 @@
 // || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
 // || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, chassis, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
 // || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
-// || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect `-race` guarantees.     | || [M.0] ITEM_4    ||
+// || | - [M.8]      Tri-Audience Purpose  : Everyday Builder, Intermediate Dev & Senior/CPI-SI `-race` guarantees.     | || [M.0] ITEM_4    ||
 // || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
@@ -16,20 +16,20 @@
 // || | @id            omnicode.track7.infra.omni.tests.unit.baton                                                      | || [M.2] ID        ||
 // || | @group         track7.infra.omni                                                                                | || [M.2] GROUP     ||
 // || | @layer         Track 7 Layer 3 - Toolchain Go Verification Bench                                                | || [M.2] LAYER     ||
-// || | @archetype     operational | unit_test_suite                                                                    | || [M.2] KIND      ||
+// || | @archetype     go_pkg | operational | cgo_disabled | std_only | zero_deps | tier_1_working                      | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <unit_bench> [ go_test_baton ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
 // || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-20                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-23                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-31                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                          | || [M.4] SYSTEM    ||
-// || | @role          Verify Two-Rail Digests, Track 0 Include DAG Closures, Cycle Traps & Freshness Ledger Bounds     | || [M.4] ROLE      ||
+// || | @role          Verify Two-Rail Digests, Track 0 DAG, 14 Track 7 Rungs, Slice Batons & Freshness Ledger Bounds   | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 5/5 +1:STANDARD Target)                                       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | Go 1.26.8 stdlib-only (`testing`) | `-race` verified | static                        | || [M.5] PROFILE   ||
@@ -52,17 +52,20 @@
 // ||   :   "Let your eyes look straight ahead. Fix your gaze directly before you." [C67.238[+++00]]                    : || [WEB +1] TXT    ||
 // ||   :   Coordinates: [C8.127[00+-0]] (Exodus 20:20) | [C67.238[+++00]] (Proverbs 4:25) dual-witness anchor          : || [M.7] ANCHOR    ||
 // ||   : @principle     Directed proof tests verify acyclic closures straight ahead without stale baton drift.         : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:c1b46244ff391f9ac1f6944d:a0a8eda2baaf1e28dbc62ee2a32fef00828a18d9d96e4acb      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:185620af75192bab3c30b0ad:458e88caa091d5236f3ff764c0957de1eddba5d693a44bec      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
 // ||   :   For Everyday Builders: Proves the earned baton cache catches real code changes, ignores harmless comment or : || [M.8] HUMAN     ||
 // ||   :     seal remints, and forces a fresh live check once the 12-reuse ceiling is reached.                         : || [M.8] HUMAN+    ||
-// ||   :   For Systems Programmers & Architects: Exercises `BuildTrack0DAG` against live Track 0 headers, synthetic    : || [M.8] ENGINE    ||
+// ||   :   For Intermediate Developers: Verifies 14 Track 7 test rungs (`omnicheck`, `omniscaffold`, 4 Go modules),    : || [M.8] INTERMED  ||
+// ||   :     9 Rust slices, 6 module slices, live Track 0 DAG closures, and `BatonLedger` `-race` persistence.         : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Exercises `BuildTrack0DAG` against live Track 0 headers, synthetic    : || [M.8] ENGINE    ||
 // ||   :     cycles, corrupted TOML ledgers, concurrent `-race` reuse increments & `--dry-run verify` CLI plans.       : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
-// ||   : @metadata_contract archetype=go_metadata | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true     : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract archetype=go_metadata.pkg | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard                                                       : || [M.9] CONTR_2   ||
 // ||   : Identity, 4-Section `-race` baton bench & ALGO-02 witness locked; yielding Static Hemisphere X to Block 2.    : || [M.9] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
@@ -71,12 +74,12 @@
 // || Level 2 Chambers: [O.0] Index | O.1 Imports | O.2 Fixtures | O.3 Geometry Pins | O.4 Corridor | O.5..6 Gate         || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Baton Bench Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------------+ || [REQ] O.0 INDEX ||
-// || | - [class]  go_pkg : Sibling `package omni_test` suite proving two-rail hashing, DAG closures & ledger bounds.   | || [O.0] HOST_CLS  ||
+// || | - [class]  go_opening.pkg : Sibling `package omni_test` suite proving two-rail hashing, DAG & ledger bounds.    | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] Package & Imports  : Pure Go stdlib (`testing`, `sync`, `os`, `strings`) + `runner`/`workspace`| || [O.0] ITEM_1    ||
 // || | - [O.2]    [REQ] Sample Fixtures    : Deterministic reuse-ceiling & sample key constants for temp-dir benches.  | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5 & 16-bit/8-trit ladder constants matching `baton.go`.     | || [O.0] ITEM_3    ||
 // || | - [O.4]    Elastic Corridor         : MIN=16 / IDEAL=64 / MAX=256 bounds for Block 4 triad verification.        | || [O.0] ITEM_4    ||
-// || | - [O.5..6] Dual Model & Intake Gate : Plain builder + systems architecture model & `@intake_posture` gate.      | || [O.0] ITEM_5    ||
+// || | - [O.5..6] Tri-Aud & Intake Gate    : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture` gate.   | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Package Identity & Pure Go Stdlib Test Imports | Z=0 THRESHOLD ]---------------------------------------+ || [REQ] O.1 IMPORT||
 // || | DOC: WHAT - Joins `package omni_test` with Go stdlib `testing`, `sync`, `os`, `strings` & internal packages.    | || [O.1] DOC_WHAT  ||
@@ -124,15 +127,18 @@ const (                                                                         
     BatonBenchMaxCap         uint32 = 256                                                                            // | || [O.4] MAX=256   ||
 )                                                                                                                    // | || [O.4] E_END     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-// ||   + - [ O.5: Dual-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
+// ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Tests the baton ledger inside throwaway temp folders while reading real Track 0 headers: || [O.5] HUMAN     ||
 // ||   :   read-only to confirm dependency tracking stays sharp before running real builds or analyzers.               : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Pins pure stdlib imports and corridor calipers ahead of Block 3 helpers : || [O.5] ENGINE    ||
+// ||   : For Intermediate Developers: Pins reuse fixtures (`max=3`), sample keys, and calipers in Block 2 before       : || [O.5] INTERMED  ||
+// ||   :   Block 4 verifies 14 Track 7 test rungs, 6 module slices, live Track 0 DAGs, and `-race` ledger persistence. : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Pins pure stdlib imports and corridor calipers ahead of Block 3 helpers : || [O.5] ENGINE    ||
 // ||   :   and Block 4 four-section `-race` verification suites (`TestBatonSec1..TestBatonSec4`).                      : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
-// ||   : @intake_posture class=go_pkg | archetype=operational | zero_deps=true | cgo=false | wx_safe=true              : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                           : || [O.6] POSTURE+  ||
+// ||   : @intake_posture class=go_opening.pkg | archetype=operational | zero_deps=true | cgo=false | wx_safe=true      : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true | audience=tri            : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ schema_tier=standard                                                                         : || [O.6] POSTURE2  ||
 // ||   : Equilibrium Confirmed: Fixture pins, calipers & stdlib imports locked cleanly ahead of Block 3 helpers.       : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -164,11 +170,14 @@ func locateTrack0Dir(t *testing.T) string {                                     
     return ""                                                                                                        // | || [B.1.1] RET_EMP ||
 }                                                                                                                    // | || [B.1.1] END_LOC ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.2] Z=-1 BOX  ||
+// ||   + - [ B.2: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Reads real Track 0 headers without changing a byte and puts test ledgers in temp dirs. : || [B.2] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Isolates Track 0 workspace lookup cleanly in Y-Space ahead of Block 4   : || [B.2] ENGINE    ||
-// ||   :   four-section `-race` verification suites (`TestBatonSec1..TestBatonSec4`).                                  : || [B.2] ENGINE+   ||
-// ||   : @body_contract class=go_pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true               : || [B.2] CONTRACT  ||
+// ||   : For Intermediate Developers: Resolves live Track 0 directories read-only in Block 3 so Block 4 unit tests     : || [B.2] INTERMED  ||
+// ||   :   verify 14 Track 7 rungs, 6 module slices, cycle rejection & freshness expiry without mutating tracked files.: || [B.2] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep `go_body.pkg` test fixture boundary isolating helper lookups   : || [B.2] ENGINE    ||
+// ||   :   ahead of Block 4 four-section `-race` verification suites (`TestBatonSec1..TestBatonSec4`).                 : || [B.2] ENGINE+   ||
+// ||   : @body_contract class=go_body.pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true          : || [B.2] CONTRACT  ||
+// ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=1                                           : || [B.2] CONTRACT+ ||
 // ||   : Fixture helper sealed inside 143+1 cols; yielding cleanly to Block 4 Four-Section Baton Bench.                : || [B.2] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.2] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -176,13 +185,13 @@ func locateTrack0Dir(t *testing.T) string {                                     
 // || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Baton 4-Section Bench  | [Z:+1] AUDIT    || [Z:+1] AUDIT    ||
 // || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// || +---[ A.0: QA INDEX & Baton 4-Section Unit Bench (class=go_test | A.0->A.1..A.6) | Z=0 BENCH ]--------------------+ || [A.0] QA_INDEX  ||
+// || +---[ A.0: QA INDEX & Baton 4-Section Unit Bench (class=go_audit.pkg | A.0->A.1..A.6) | Z=0 BENCH ]---------------+ || [A.0] QA_INDEX  ||
 // || | - [A.1] [VERIFY]   Always Pass  : `verifyBatonBenchCalipers()` + `TestBatonSec1AlwaysPassDAGAndDryRun`.         | || [A.0] ITEM_1    ||
 // || | - [A.2] [VALIDATE] Never Fail   : `TestBatonSec2NeverFailCyclesAndCorruptLedger` traps cycles & garbage TOML.   | || [A.0] ITEM_2    ||
-// || | - [A.3] [ASSERT]   Assertions   : `TestBatonSec3InvariantsTwoRailDigestsAndFreshness` checks seal invariance.   | || [A.0] ITEM_3    ||
+// || | - [A.3] [ASSERT]   Assertions   : `TestBatonSec3*` checks two-rail digests, 14 Track 7 rungs & 6 module slices. | || [A.0] ITEM_3    ||
 // || | - [A.4] [EMERGE]   Triad & DAR  : `TestBatonSec4EmergenceConcurrentLedgerAndTriad` + `DAR_MAP 1..4`.            | || [A.0] ITEM_4    ||
 // || | - [A.5] [PROOF]    Proof Sheet  : Synthesized VALID / SOUND proof record handed across Audit --> Closing.       | || [A.0] ITEM_5    ||
-// || | - [A.6] [WHY]      Dual WHY     : Everyday + Verifier contract (`class=go_pkg`, `no_leak=true`).                | || [A.0] ITEM_6    ||
+// || | - [A.6] [WHY]      Contract     : Tri-Audience WHY & `@audit_contract` (`class=go_audit.pkg`, `no_leak=true`).  | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Live Track 0 DAG Closures & Dry-Run) | Z=0 ALWAYS_PASS ]-------------+ || [A.1] VERIFY    ||
 // || | DOC: WHAT - Verifies calipers, `IsBatonReady()`, live Track 0 acyclic DAG closures & `--dry-run verify` plan.   | || [A.1] DOC_WHAT  ||
@@ -308,12 +317,12 @@ func TestBatonSec3InvariantsTwoRailDigestsAndFreshness(t *testing.T) {          
         t.Fatal("force=true did not bypass baton cache")                                                             // | || [A.3.1] FAT_FRC ||
     }                                                                                                                // | || [A.3.1] END_FRC ||
 }                                                                                                                    // | || [A.3.1] END_T3  ||
-// TestBatonSec3Track7RungConeIsolation proves single-cone Track 7 rung baton isolation.                             // | || [A.3.1] DOC_T7I ||
+// TestBatonSec3Track7RungConeIsolation proves single-cone Track 7 rung & 6-slice baton isolation.                   // | || [A.3.1] DOC_T7I ||
 func TestBatonSec3Track7RungConeIsolation(t *testing.T) {                                                            // | || [A.3.1] FN_T7I  ||
     rungs := runner.Track7TestRungs()                                                                                // | || [A.3.1] GET_T7R ||
-    if len(rungs) != 10 || rungs[0].Label != "rust_lib" ||                                                           // | || [A.3.1] CHK_T7L ||
-        rungs[7].Label != "rust_sys_auditors" ||                                                                     // | || [A.3.1] CHK_T72 ||
-        rungs[8].Ladder != "go" || rungs[9].Ladder != "go" {                                                         // | || [A.3.1] CHK_T73 ||
+    if len(rungs) != 14 || rungs[0].Label != "rust_lib" ||                                                           // | || [A.3.1] CHK_T7L ||
+        rungs[7].Label != "rust_sys_auditors" || rungs[8].Label != "rust_scaffold" ||                                // | || [A.3.1] CHK_T72 ||
+        rungs[9].Ladder != "go" || rungs[13].Label != "go_pdf_race" {                                                // | || [A.3.1] CHK_T73 ||
         t.Fatalf("unexpected Track 7 test rung order: %+v", rungs)                                                   // | || [A.3.1] FAT_T7L ||
     }                                                                                                                // | || [A.3.1] END_T7L ||
     ws := t.TempDir()                                                                                                // | || [A.3.1] T7_TMP  ||
@@ -361,6 +370,12 @@ func TestBatonSec3Track7RungConeIsolation(t *testing.T) {                       
     wr("t7/validator/omnicheck/tests/system/auditors/auditors.rs", "fn a() {}\n")                                    // | || [A.3.1] F_SAU   ||
     wr("t7/infra/omni/go.mod", "module test/omni\n")                                                                 // | || [A.3.1] F_GMD   ||
     wr("t7/infra/omni/internal/runner/foo.go", "package runner\nfunc Foo() int { return 1 }\n")                      // | || [A.3.1] F_GOF   ||
+    wr("t7/validator/omniscaffold/Cargo.toml", "[package]\nname = \"omniscaffold\"\n")                               // | || [A.3.1] F_SFCG  ||
+    wr("t7/validator/omniscaffold/src/lib.rs", "pub fn s() -> u8 { 1 }\n")                                           // | || [A.3.1] F_SFLB  ||
+    wr("t7/infra/links/go.mod", "module test/links\n")                                                               // | || [A.3.1] F_LKMD  ||
+    wr("t7/infra/links/internal/atlas/a.go", "package atlas\nfunc A() int { return 1 }\n")                           // | || [A.3.1] F_LKGO  ||
+    wr("t7/infra/bridge/go.mod", "module test/bridge\n")                                                             // | || [A.3.1] F_BRMD  ||
+    wr("t7/publishing/pdf_pipeline/go.mod", "module test/pdf\n")                                                     // | || [A.3.1] F_PDMD  ||
     tracks := map[string]workspace.TrackDir{"t7": {ID: "t7", AbsPath: t7}}                                           // | || [A.3.1] T7_MAP  ||
     snap := func() map[string]string {                                                                               // | || [A.3.1] T7_SNP  ||
         m := make(map[string]string, len(rungs))                                                                     // | || [A.3.1] T7_SM   ||
@@ -482,6 +497,28 @@ func TestBatonSec3Track7RungConeIsolation(t *testing.T) {                       
             t.Fatalf("src/fmt edit falsely invalidated independent slice %s", keep)                                  // | || [A.3.1] FAT_KFM ||
         }                                                                                                            // | || [A.3.1] END_KFM ||
     }                                                                                                                // | || [A.3.1] END_LKF ||
+    modSnap := func() map[string]string {                                                                            // | || [A.3.1] FN_MSNP ||
+        ms, mErr := runner.Track7ModuleSlices(ws, tracks)                                                            // | || [A.3.1] DO_MS   ||
+        if mErr != nil || len(ms) != 6 {                                                                             // | || [A.3.1] CHK_MS  ||
+            t.Fatalf("expected 6 Track 7 module slices, got %d err=%v", len(ms), mErr)                               // | || [A.3.1] FAT_MS  ||
+        }                                                                                                            // | || [A.3.1] END_MS  ||
+        out := make(map[string]string, len(ms))                                                                      // | || [A.3.1] MK_MSM  ||
+        for _, item := range ms {                                                                                    // | || [A.3.1] LP_MSM  ||
+            out[item.Label] = item.Digest                                                                            // | || [A.3.1] PUT_MSM ||
+        }                                                                                                            // | || [A.3.1] END_LM  ||
+        return out                                                                                                   // | || [A.3.1] RET_MSM ||
+    }                                                                                                                // | || [A.3.1] END_MSF ||
+    msBase := modSnap()                                                                                              // | || [A.3.1] MS_BASE ||
+    wr("t7/infra/links/internal/atlas/a.go", "package atlas\nfunc A() int { return 2 }\n")                           // | || [A.3.1] MUT_LK  ||
+    msLinks := modSnap()                                                                                             // | || [A.3.1] MS_LKS  ||
+    if msLinks["links"] == msBase["links"] {                                                                         // | || [A.3.1] CHK_MLK ||
+        t.Fatal("infra/links edit did not invalidate links module slice")                                            // | || [A.3.1] FAT_MLK ||
+    }                                                                                                                // | || [A.3.1] END_MLK ||
+    for _, keep := range []string{"omnicheck", "omniscaffold", "bridge", "pdf_pipeline", "omni"} {                   // | || [A.3.1] LP_MKL  ||
+        if msLinks[keep] != msBase[keep] {                                                                           // | || [A.3.1] CHK_MKL ||
+            t.Fatalf("infra/links edit falsely invalidated module slice %s", keep)                                   // | || [A.3.1] FAT_MKL ||
+        }                                                                                                            // | || [A.3.1] END_MKL ||
+    }                                                                                                                // | || [A.3.1] END_LMK ||
 }                                                                                                                    // | || [A.3.1] END_T7I ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - Concurrent `-race` Ledger Stress, Triad & DAR_MAP | Z=0 EMERGENCE ]---------------+ || [A.4] EMERGENCE ||
@@ -554,14 +591,16 @@ func TestBatonSec4EmergenceConcurrentLedgerAndTriad(t *testing.T) {             
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
 // || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-// ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Confirms earned verification batons never miss real edits and expire on schedule.      : || [A.6] HUMAN     ||
-// ||   : For Verifiers & Systems Architects: Non-destructive 4-Section Go `-race` test bench proving live Track 0 DAG  : || [A.6] ENGINE    ||
-// ||   :   closures, cycle rejection, two-rail SHA-256 invariance & mutex safety with `DAR_MAP 1..4` localization.     : || [A.6] ENGINE+   ||
+// ||   : For Intermediate Developers: Proves live Track 0 DAG closures, cycle traps, 14 Track 7 test rungs, 6 module   : || [A.6] INTERMED  ||
+// ||   :   slices, two-rail SHA-256 invariance, and concurrent ledger safety inside `t.TempDir()` under `-race`.       : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Non-destructive 4-Section Go `-race` test bench (`go_audit.pkg`)        : || [A.6] ENGINE    ||
+// ||   :   locking earned baton isolation with explicit `DAR_MAP 1..4` localization pointers.                          : || [A.6] ENGINE+   ||
 // ||   : Signal Triad: Catch=TempDir isolation | Throw=t.Fatalf on drift | Tripwire=cycle/corrupt/ceiling (+1/0/-1/N)  : || [A.6] TRIAD     ||
-// ||   : @audit_contract class=go_pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race                : || [A.6] CONTRACT  ||
+// ||   : @audit_contract class=go_audit.pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ four_sections=true | self_audit=true | signal_triad=true | t4_tripwires=true | dar_cell=true : || [A.6] CONTR_2   ||
-// ||   : @audit_contract+ non_destructive=true | no_leak=true                                                          : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ non_destructive=true | no_leak=true | audience=tri | schema_tier=standard                    : || [A.6] CONTR_3   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
@@ -609,15 +648,17 @@ func BatonBenchStatus() string {                                                
 // BatonBenchModuleID publishes the canonical dot-separated baton bench identity.                                    // | || [C.3] DOC_ID    ||
 const BatonBenchModuleID string = "omnicode.track7.infra.omni.tests.unit.baton"                                      // | || [C.3] SEAL_ID   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
-// || +---[ C.4: [COMMIT] Dual-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]------------------------+ || [C.4] COMMIT    ||
+// || +---[ C.4: [COMMIT] Tri-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]-------------------------+ || [C.4] COMMIT    ||
 // || | DOC: WHAT - Locks closing commitment contract and all 4 T4 witness statements inside Block 5 Sanctuary.         | || [C.4] DOC_WHAT  ||
 // || | DOC: WHY  - Satisfies `closing.rs` 5/5 `+1:STANDARD` verification and binds outward behavior honestly.          | || [C.4] DOC_WHY   ||
-// || | DOC: HOW  - Declares `@closing_contract class=go_pkg` and `witness_proceed..witness_halt` clauses.              | || [C.4] DOC_HOW   ||
-// ||   + - [ Dual-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [C.4] Z=-1 BOX  ||
+// || | DOC: HOW  - Declares closing contract fields (`go_closing.pkg`) and `witness_proceed..witness_halt` clauses.    | || [C.4] DOC_HOW   ||
+// ||   + - [ Tri-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [C.4] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Confirms all 4 earned-baton & DAG test sections stay green before runs ship.           : || [C.4] HUMAN     ||
+// ||   : For Intermediate Developers: Covers 14 Track 7 test rungs, 6 module slices & concurrent ledger safety.        : || [C.4] INTERMED  ||
 // ||   : For Systems Programmers & Consumers: Publishes `IsBatonBenchReady`, `BatonBenchStatus` & `BatonBenchModuleID`.: || [C.4] ENGINE    ||
-// ||   : @closing_contract class=go_pkg | archetype=go_closing | readiness_probe=true | module_id=true                 : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4 | third_key=true | zero_deps=true | cgo=false | no_leak=true                : || [C.4] CONTR_2   ||
+// ||   : @closing_contract class=go_closing.pkg | audience=tri | schema_tier=standard | archetype=go_closing           : || [C.4] CONTRACT  ||
+// ||   : @closing_contract+ readiness_probe=true | module_id=true | t4_positions=4 | third_key=true | zero_deps=true   : || [C.4] CONTR_2   ||
+// ||   : @closing_contract+ cgo=false | no_leak=true                                                                   : || [C.4] CONTR_3   ||
 // ||   : witness_proceed: All 4 baton sections pass under `-race` proving DAG closures, two-rail SHA-256 & mutex locks.: || [C.4] WIT_PRO   ||
 // ||   : witness_await: Corrupt ledgers, reuse ceiling exhaustion, and `--force` flags reset cleanly without panic.    : || [C.4] WIT_AWT   ||
 // ||   : witness_rollback: Escaped include cycles, bad baton subcommands, or stale hits fail tests immediately.        : || [C.4] WIT_RBK   ||

@@ -2,7 +2,7 @@
 // Track 7 Master Specification -- Volume 7 Spine (Toolchain, Validation, Ops & Publishing)
 = Track 7: Toolchain, Validation, Ops, and Publishing
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.2.0-dev, 2026-12-30
+v0.2.0-dev, 2026-12-31
 // ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
 // Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
 //   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Seams & Invariants
@@ -21,15 +21,15 @@ v0.2.0-dev, 2026-12-30
 :doc-interface-rev: Rev 5
 :doc-status: living_schemas_and_batons_active
 :doc-created: 2026-11-21
-:doc-updated: 2026-12-30
+:doc-updated: 2026-12-31
 :doc-repository: https://github.com/Novaking34/OmniCode_Framework
 // ---------------------------------------------------------------------------- end::meta-identity[]
 // ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
 :doc-book: track-7-toolchain-and-validation
 :doc-chapter: root
-:doc-role: Canonical Specification of Track 7 Policies, 25 Auditors, Templates & Go CLI
+:doc-role: Canonical Specification of Track 7 Policies, 28 Auditors, Omniscaffold & Go CLI
 :doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
-:doc-maturity: 25 Auditors, 7 Rule Twins, 146/146 v0.2.0 Templates, 27 Fmt Profiles, 1221+13 Tests
+:doc-maturity: 28 Auditors, 155/155 Templates, 28 Fmt, Omniscaffold (43 Profs), 17/17 Go Omni
 :doc-seams: in: track.toml, track.frame, validator/rules/* | out: Track 0..6 + publishing
 :doc-invariants: 100-col open ADOC/MD; 143+1 LF Option A code rules; 0 crates; 0 Python; tier1 open
 // --------------------------------------------------------------------------- end::meta-placement[]
@@ -41,13 +41,13 @@ v0.2.0-dev, 2026-12-30
 :scripture-web-text: I left you in Crete for this reason, that you would set in order the \
   things that were lacking... [C123.8]
 :scripture-principle: Clear track blueprints teach the work to be done before tools run
-:seal-head: OMNI-SEAL-V2:O:cedea3714b56f05d6aa520c1
-:seal-body: 9ccb2e4875b7f079f030edfaf285c78d6c16ac2276c726c6
+:seal-head: OMNI-SEAL-V2:O:fe3bb2835546d992848c322e
+:seal-body: 5e616deefaf2c89a8c48566f1a8185c40927192cecc0cbe7
 :scripture-seal: {seal-head}:{seal-body}
 // --------------------------------------------------------------------------- end::meta-grounding[]
 // ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
 :purpose-layman: Explains Track 7 inspectors, rule pairs, and template checks without guesswork.
-:purpose-intermediate: Maps 25 auditors, 146/146 templates, 27 fmt profiles, ScopeMode & Go batons.
+:purpose-intermediate: Maps 28 auditors, 155/155 templates, 28 fmt, omniscaffold & 4-tier Go omni.
 :purpose-expert: Pins zero-dep Rust omnicheck, Go 1.26 omni CLI, 6-layer DAG & 143/100 width laws.
 // ----------------------------------------------------------------------------- end::meta-purpose[]
 // ---[ M.9: ASCIIDOC ENGINE SETTINGS & CONTRACT ]----------------------------- tag::meta-asciidoc[]
@@ -116,11 +116,12 @@ Code and rule contracts follow stricter layout rules than human docs, so `[langu
 tracks two geometries explicitly:
 
 * *Closed Option A (`143+1 LF = 144 B`):* `.toml`, `.tablet`, `.frame`, `.slate`, `.c`/`.h`, `.go`,
-  `.rs`, `.sh`, `.asm`/`.S`, `.ld`, CMake, and Makefile block shells lock aligned pillars
-  (`+<= 100+` active cols).
+  `.rs`, `.sh`, `.asm`/`.S`, `.ld`, `.service`/`.timer`, CMake, and Makefile block shells lock
+  aligned pillars (`+<= 100+` active cols).
 * *Tagged Open-Border (`100` cols, zero `||` walls):* Canonical `.adoc` (`[adoc_policy]`), `.md`
-  (`[md_policy]`), and inside-root `//` `.jsonc` frame blocks with `100`-col beams so prose and
-  tool configs wrap naturally while `.agents/` `80`-col BIOS compatibility stays intact.
+  (`[md_policy]`), `.yml`/`.yaml` (`[yaml_policy]`), `Modelfile*` (`[modelfile_policy]`), and
+  inside-root `//` `.jsonc` frame blocks with `100`-col beams so prose and tool configs wrap
+  naturally while `.agents/` `80`-col BIOS compatibility stays intact.
 * *Commentless RFC-8259 JSON (`.json`):* Encodes Blocks `1..5` as strict JSON objects (`_doc`,
   `_tiers`, `block_1_metadata..block_5_closing`) without `//` comments so `jq -e` stays valid.
 // ---------------------------------------------------------------------- end::axioms-width-bounds[]
@@ -128,9 +129,9 @@ tracks two geometries explicitly:
 [#track7-consumers]
 === Governance Scope Across Tracks 0..7
 
-Track 7 serves Tracks `0` through `6` plus itself read-only via `omnicheck`, `omnitool`, and
-`omni`. Rules live in plain text under `validator/rules/` rather than hiding inside opaque CI
-scripts, so any builder can inspect why a file passed or rolled back.
+Track 7 serves Tracks `0` through `6` plus itself read-only via `omnicheck`, `omnitool`,
+`omniscaffold`, and `omni`. Rules live in plain text under `validator/rules/` rather than hiding
+inside opaque CI scripts, so any builder can inspect why a file passed or rolled back.
 // ------------------------------------------------------------------------- end::axioms-consumers[]
 // ---[ O.6: BOUNDS & MENTAL MODEL ]----------------------------------- tag::axioms-bounds-posture[]
 .How Rules Data and Rust Auditors Stay Honest
@@ -152,8 +153,8 @@ auditors. If rules drift from Rust or derived `.md` drifts from `.adoc`, inspect
 // ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
 // ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
 // Maps Track 7 Body rooms (plain prose paired with architectural tables and tool metrics):
-//   T.1 Six-Layer Acyclic DAG | T.2 Seven Rule Twins & 146/146 v0.2.0 Living Schema Templates
-//   T.3 Rust Validator (25 Auditors, WholeFile|BlockUnit) & Go CLI (baton.go) | T.4 Validation Loop
+//   T.1 Six-Layer Acyclic DAG | T.2 Seven Rule Twins & 155/155 v0.2.0 Living Schema Templates
+//   T.3 Rust Validators (28 Auditors + Omniscaffold) & Go CLI (17/17 +1:STANDARD) | T.4 Loop
 // ---------------------------------------------------------------------------- end::theorem-index[]
 // ---[ T.1: LAYER TOPOLOGY ]-------------------------------------------------- tag::track7-layers[]
 [#track7-layers]
@@ -178,40 +179,39 @@ marked honestly below:
 | `7` 1:1 paired `.toml` + `.tablet` contracts matching `RuleSet::builtin_rev5()` (`deps = []`).
 
 | `1`
-| `validator` (`validator/omnicheck/src/`)
-| *Active* (`25` auditors, Pass 2)
-| Core minimal-root zero-dep Rust validator (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/`
-`354` Tryte5 DAR codes, `common/`, `rules/`, `fmt/` with in-process template cache, Mode A/B
-public/private `scripture/`, `auditors/{framework (5), languages/{traditional (13), omnicode (6)},
-track (1)}`, `cli/` `34` verbs, `bin/omnitool/` `7` stages), `ScopeMode::Whole` / `Block`, and
-4-level `Subsection -> Group` auditing. Houses `README.{adoc,md}`, `templates/` (`146/146`
-`v0.2.0-dev` living schemas across `18` families incl. `asm/`, `ld/`, `shell/`, `json/`, `jsonc/`,
-`omni/`, `tape/`, `RustBin`, `27` `fmt` profiles / `123` embedded templates),
-`ledger/scripture_hash_ledger.toml`, and staged `validator/omniscaffold/` (`21` dirs, zero code
-yet). Pass-2 Rungs `0..12` + Wings `7A..7C` (`0x7FFF`: `306/306` Mode A / `305/305` public crate
-`.rs` at Option A `143+1` `+1:STANDARD` incl. local `cipher.rs`).
+| `validator` (`validator/{omnicheck,omniscaffold}/`)
+| *Active* (`28` auditors + `omniscaffold`)
+| Minimal-root zero-dep Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/`
+`370` Tryte5 DAR codes, `common/`, `rules/`, `fmt/` with template cache, Mode A/B `scripture/`,
+`auditors/{framework (5), languages/{traditional (16), omnicode (6)}, track (1)}` = `28` capsules,
+`cli/` `37` verbs, `bin/omnitool/` `7` stages), `ScopeMode::Whole` / `Block`, `324/324` Mode A /
+`323/323` public `.rs` at Option A `+1:STANDARD` (`0x7FFF`), `templates/` (`155/155` `v0.2.0-dev`
+living schemas across `21` families, `28` `fmt` profiles / `128` embedded), and active sibling
+`validator/omniscaffold/` (`51` sealed files, `46` `.rs`, `43` profiles / `155` schemas, batoning
+`../omnicheck`, `0` external crates).
 
 | `2`
-| `validator_tests` (`validator/omnicheck/tests/`)
-| *Active* (`1,221` Mode A / `1,215` Mode B Rust tests)
+| `validator_tests` (`validator/*/tests/`)
+| *Active* (`1,293` Mode A / `1,287` Mode B + `101` scaffold)
 | Stratified 4-tier Clean Water Filter suites (`0x0FFE` across `functional -> unit -> integrated ->
-system`, `316` Stage-1, `76` Stage-2, `88` Stage-3, `86` Stage-4 diag links, `25/25` auditor
-parity) over `standards`, `validator_rules`, `validator`.
+system`, `28/28` auditor parity + `101` `omniscaffold` Cargo tests) over `standards`,
+`validator_rules`, `validator`.
 
 | `2`
 | `publishing` (`publishing/`)
 | *Active* (`pdf_pipeline` 0-dep Go)
-| `publishing/pdf_pipeline/` NotebookLM HTML/PDF exporter (`4` Go `-race` tests, zero Python);
-`asset_synth`, `guide_builder` staged (`standards..validator`).
+| `publishing/pdf_pipeline/` NotebookLM HTML/PDF exporter (siloed 4-stage Go `-race` tests, zero
+Python); `asset_synth`, `guide_builder` staged (`standards..validator`).
 
 | `3`
 | `infra` (`infra/`)
 | *Active* (`omni`, `links`, `bridge`, `scripts`, `systemd`)
-| Go `1.26.8` workspace conductor (`infra/omni/` + `baton.go`, `13` `-race` tests), static
-`.links/` generator (`infra/links/`, `4` `-race` tests), 59-target Drive WAL bridge
-(`infra/bridge/`, `4` `-race` tests), 4 Option A Bash scripts (`infra/scripts/`), and 5-Block
-systemd units (`infra/systemd/`); `CMakeLists.txt` + `cmake.slate` mount Floors `8..9` (`10`
-polyglot CTest probes) of the 10-Floor CMake House (`dist/`, `dns/`, `docker/` staged).
+| Go `1.26.8` workspace conductor (`infra/omni/` `17/17 +1:STANDARD` with `baton.go`, `25` 4-tier
+`-race` tests), static `.links/` generator (`infra/links/`, siloed 4-stage `-race`), 65-target
+Drive WAL bridge (`infra/bridge/`, siloed 4-stage `-race`), Option A Bash scripts
+(`infra/scripts/`), and `5` V2-sealed 5-Block systemd units (`infra/systemd/`); `CMakeLists.txt` +
+`cmake.slate` mount Floors `8..9` (`10` polyglot CTest probes) of the 10-Floor CMake House
+(`dist/`, `dns/`, `docker/` staged).
 |===
 // ---------------------------------------------------------------------------- end::track7-layers[]
 // ---[ T.2: RULE FLEET & TEMPLATES ]--------------------------------- tag::track7-rules-templates[]
@@ -225,33 +225,38 @@ native `[makefile_policy]` governance:
 * `structural_rulers/` -- Option A geometry (`143+1 LF = 144 B`), Block boundaries, banners.
 * `language_policies/` -- Cross-language sections `[c_policy]`, `[omni_policy]`, `[rust_policy]`,
   `[data_contract_policy]`, `[adoc_policy]`, `[go_policy]`, `[toml_policy]`, `[md_policy]`,
-  `[makefile_policy]`, `[asm_policy]`, and `[ld_policy]`.
+  `[makefile_policy]`, `[asm_policy]`, `[ld_policy]`, `[systemd_policy]`, `[yaml_policy]`, and
+  `[modelfile_policy]`.
 * `metadata_standard/` through `closing_standard/` -- Block `1..5` invariants, `ScopeMode`,
   `-1:OUTDATED` backward-compatibility posture, and 4-level `Subsection -> Group` schemas.
 
-Authoring starts from `146/146` upgraded `v0.2.0-dev` living-schema templates under
-`validator/templates/` across `18` families (`adoc/` `2`, `asm/` `10`, `c/` `24`, `cmake/` `9`,
+Authoring starts from `155/155` upgraded `v0.2.0-dev` living-schema templates under
+`validator/templates/` across `21` families (`adoc/` `2`, `asm/` `10`, `c/` `24`, `cmake/` `9`,
 `frame/` `5`, `go/` `13`, `json/` `2`, `jsonc/` `2`, `ld/` `5`, `makefile/` `9`, `md/` `2`,
-`omni/` `5`, `rust/` `17` incl. `RustBin`, `shell/` `9`, `slate/` `9`, `tablet/` `5`, `tape/` `5`,
-and `toml/` `13`), marked with `[MIN/REQ]`, `[STD]`, and `[OPT/EXT]` tiers and verified by `27`
-`fmt/` Option A profiles (`123` unique embedded Option A templates) plus bounded 5-axis taxonomies.
+`modelfile/` `2`, `omni/` `5`, `rust/` `17` incl. `RustBin`, `shell/` `9`, `slate/` `9`,
+`systemd/` `5`, `tablet/` `5`, `tape/` `5`, `toml/` `13`, and `yaml/` `2`), marked with
+`[MIN/REQ]`, `[STD]`, and `[OPT/EXT]` tiers and verified by `28` `fmt/` Option A profiles (`128`
+unique embedded Option A templates) plus bounded 5-axis taxonomies.
 // ------------------------------------------------------------------- end::track7-rules-templates[]
 // ---[ T.3: RUST & GO TOOLING ]--------------------------------------------- tag::track7-binaries[]
 [#track7-binaries]
-=== Rust Inspector and Go Orchestrator Binaries
+=== Rust Inspector, Scaffolder, and Go Orchestrator Binaries
 
-* *`omnicheck` and `omnitool` (`validator/omnicheck/`):* Std-only Rust `2024` crate exporting `25`
+* *`omnicheck` and `omnitool` (`validator/omnicheck/`):* Std-only Rust `2024` crate exporting `28`
   specialized auditors -- `adoc`, `asm`, `audit`, `body`, `c_src`, `closing`, `cmake`, `frame`,
-  `go_src`, `json`, `jsonc`, `ld`, `makefile`, `md`, `metadata`, `omni`, `omni_tape`, `opening`,
-  `rust_src`, `shell`, `slate`, `tablet`, `tape`, `toml`, and `track` -- supporting
-  directory-bundle discovery, `ScopeMode::WholeFile | BlockUnit`, `ALGO-02` V2 3-regime combinator
-  sealing, in-process template caching, and native ASM/LD/Makefile/Shell/Omni/Tape formatting (`27`
-  profiles).
-* *`omni` (`infra/omni/`):* Std-only Go `1.26.8` CLI conductor (`presets.toml`, `baton.go`,
-  `commands_ext.go`, `commands_ops.go`) driving the `64`-verb Makefile Command Base, 10-Floor CMake
-  House (`117` Track 0 + `10` Track 7 probes), `infra/links`, `infra/bridge`,
-  `publishing/pdf_pipeline`, and `infra/scripts` with content-hashed Earned Verification Batons
-  (`13` Go `-race` tests pass).
+  `go_src`, `json`, `jsonc`, `ld`, `makefile`, `md`, `metadata`, `modelfile`, `omni`, `omni_tape`,
+  `opening`, `rust_src`, `shell`, `slate`, `systemd`, `tablet`, `tape`, `toml`, `track`, and
+  `yaml` -- supporting directory-bundle discovery, `ScopeMode::WholeFile | BlockUnit`, `ALGO-02`
+  V2 3-regime combinator sealing, template caching, and `28` Option A `fmt` profiles (`37` verbs).
+* *`omniscaffold` (`validator/omniscaffold/`):* Std-only Rust `2024` block-by-block template
+  scaffolder (`51` sealed files, `43` profiles across `21` families / `155` disk schemas, `101`
+  Cargo tests) batoning sibling `../omnicheck` directly (`0` third-party crates) so both humans
+  and local/cloud models generate clean single-block scaffolds (`init`, `next`, `block`, `plan`).
+* *`omni` (`infra/omni/`):* Std-only Go `1.26.8` CLI conductor (`17/17 +1:STANDARD`,
+  `presets.toml`, `baton.go`, `commands_ext.go`, `commands_ops.go`) driving the `74`-verb Makefile
+  Command Base, 10-Floor CMake House (`117` Track 0 + `10` Track 7 probes), `omniscaffold`,
+  `infra/{links,bridge,scripts,systemd}`, `publishing/pdf_pipeline`, and Open-Source-Era checks
+  with content-hashed Earned Verification Batons (`25` Go `-race` tests across `4` tiers).
 // -------------------------------------------------------------------------- end::track7-binaries[]
 // ---[ T.4: VALIDATION LOOP ]-------------------------------------------------- tag::track7-pulse[]
 [#track7-pulse]
@@ -270,7 +275,7 @@ Every verification pass returns one deterministic `T4` signal (`+1:PROCEED`, `0:
 
 // Plain prose explanations paired directly with architect-checked layer and tool boundaries.
 // Written for everyday builders learning Track 7 and for systems architects auditing contracts.
-// :body-contract: archetype=documentation.theorem|layers=6|rule_pairs=7|templates=146|no_leak=true
+// :body-contract: archetype=documentation.theorem|layers=6|rule_pairs=7|templates=155|no_leak=true
 // ----------------------------------------------------------------------------- end::track7-pulse[]
 // ========================================================================== end::block-3-theorem[]
 
@@ -292,14 +297,19 @@ cd /home/professorseanex/OmniCode/omnicode
 T0="<TRACK 0> : {Silicon, Boot & Hardware Probes}"
 T7="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
 M7="$T7/validator/omnicheck/Cargo.toml"
+MS="$T7/validator/omniscaffold/Cargo.toml"
 
 cargo clippy --manifest-path "$M7" --all-targets -- -D warnings
 cargo test --manifest-path "$M7"
+cargo clippy --manifest-path "$MS" --all-targets -- -D warnings
+cargo test --manifest-path "$MS"
 RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "$M7" --no-deps --document-private-items
-(cd "$T7/infra/omni" && go test -race ./...)
+(cd "$T7/infra/omni" && go test -count=1 -race ./...)
 
 ./target/release/omnicheck status -v
 ./target/release/omnicheck rules -v
+./target/release/omni scaffold-audit
+./target/release/omni systemd-audit && ./target/release/omni yaml-audit
 ./target/release/omnicheck doc -v "$T0/TRACK.adoc" "$T7/TRACK.adoc" \
   "$T7/validator/templates/adoc/document_wireframe.adoc"
 ./target/release/omnicheck md -v "$T7/validator/templates/md/document_wireframe.md"
@@ -327,13 +337,13 @@ and never modify Block 1 `@scripture_*` / Block 5 third-key fields manually -- u
 
 | *Proceed*
 | `+1:PROCEED`
-| `RuleSet` parity exact, `1,221` Mode A / `1,215` Mode B Rust + `13` Go `-race` tests green, zero
-clippy/doc warnings, Mode A/B scripture split verified, and doc/seal checks pass.
+| `RuleSet` parity exact, `1,293` Mode A / `1,287` Mode B + `101` `omniscaffold` Rust + `25` Go
+`-race` tests green, zero clippy/doc warnings, Mode A/B scripture split verified, and seals pass.
 
 | *Awaiting*
 | `0:AWAIT`
-| Staged empty directories (`standards/`, `publishing/`, `validator/git_hooks/`) or `-1:OUTDATED`
-prior-generation files held open cleanly.
+| Staged empty directories (`standards/`, `validator/git_hooks/`, unpopulated `publishing/` and
+`infra/` shelves) held open cleanly.
 
 | *Rollback*
 | `-1:ROLLBACK`
@@ -359,20 +369,20 @@ prior-generation files held open cleanly.
 == Closing Statement: Active T4 Switch and Connected Anchors
 
 Track 7 settles at **`+1:PROCEED`** across its active validation spine (`validator/rules/`,
-`validator/templates/`, `validator/ledger/`, `validator/omnicheck/`, and `infra/omni/`) while
-keeping staged downstream shelves (`standards/`, `publishing/`, `validator/git_hooks/`, and
-unpopulated `infra/` bays) explicitly marked at **`0:AWAIT`**:
+`validator/templates/`, `validator/ledger/`, `validator/omnicheck/`, `validator/omniscaffold/`,
+`infra/omni/`, and `infra/systemd/`) while keeping staged downstream shelves (`standards/`,
+`validator/git_hooks/`, and unpopulated `publishing/`/`infra/` bays) explicitly at **`0:AWAIT`**:
 
-* **`+1:PROCEED` (Active Validator Spine):** Minimal-root `omnicheck` (`25` Rust auditors, Pass-2
-  Rungs `0..12` + Wings `7A..7C` `0x7FFF` at Option A `+1:STANDARD` incl. `README.{adoc,md}` &
-  local `--close` V2-sealed `cipher.rs`, `306/306` crate `.rs`, `354` DAR codes, `34` CLI
-  commands, `7` `omnitool` stages, in-process template cache, `1,221` Mode A / `1,215` Mode B
-  tests, 4-stage Clean Water Filter `0x0FFE`), `7` `.toml`/`.tablet` rule twins (`14` files),
-  `146/146` `v0.2.0-dev` living templates across `18` families (`27` `fmt` profiles / `123`
-  embedded), and `Go 1.26.8` `omni` CLI (`13` `-race` tests, `baton.go` downward-DAG slice batons)
-  pass clean.
-* **`0:AWAIT` (Staged Surfaces):** Staged `omniscaffold/`, `infra/omni/` uplift, and `publishing/`
-  pipelines remain staged cleanly.
+* **`+1:PROCEED` (Active Validator Spine):** Minimal-root `omnicheck` Wing-7B (`28` Rust auditors,
+  `0x7FFF` at Option A `+1:STANDARD` incl. `README.{adoc,md}` & local `--close` V2-sealed
+  `cipher.rs`, `324/324` crate `.rs`, `370` DAR codes, `37` CLI verbs, `7` `omnitool` stages,
+  `1,293` Mode A / `1,287` Mode B tests), active `validator/omniscaffold/` (`51` sealed files, `43`
+  profiles / `155` schemas, `101` tests, batoning `../omnicheck`), `7` `.toml`/`.tablet` rule twins
+  (`14` files), `155/155` `v0.2.0-dev` living templates across `21` families (`28` `fmt` profiles /
+  `128` embedded), `17/17 +1:STANDARD` `Go 1.26.8` `infra/omni/` (`25` 4-tier `-race` tests,
+  `baton.go`), and `5` V2-sealed `infra/systemd/` units pass clean.
+* **`0:AWAIT` (Staged Surfaces):** Staged `standards/`, `validator/git_hooks/`, and unpopulated
+  `publishing/`/`infra/` bays remain staged cleanly.
 * **`-1:ROLLBACK` / `NULL:HALT`:** Any rule mismatch, dep leak, operational Python, CR byte, or
   broken `OMNI-SEAL-V2` ledger entry blocks promotion before bad docs or code spread.
 // ---------------------------------------------------------------- end::statement-premise-verdict[]
@@ -384,6 +394,10 @@ unpopulated `infra/` bays) explicitly marked at **`0:AWAIT`**:
   link:validator/omnicheck/README.md[omnicheck README.md] |
   link:validator/omnicheck/Cargo.toml[omnicheck Cargo.toml] |
   link:validator/omnicheck/cargo.slate[cargo.slate] |
+  xref:validator/omniscaffold/README.adoc[omniscaffold README.adoc] |
+  link:validator/omniscaffold/README.md[omniscaffold README.md] |
+  link:validator/omniscaffold/Cargo.toml[omniscaffold Cargo.toml] |
+  link:validator/omniscaffold/cargo.slate[omniscaffold cargo.slate] |
   link:validator/rules/structural_rulers/structural_rulers.toml[structural_rulers.toml] |
   link:validator/rules/language_policies/language_policies.toml[language_policies.toml] |
   link:validator/ledger/scripture_hash_ledger.toml[scripture_hash_ledger.toml] |

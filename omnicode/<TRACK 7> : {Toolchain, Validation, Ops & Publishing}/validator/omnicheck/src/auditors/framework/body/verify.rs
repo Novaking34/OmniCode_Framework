@@ -531,7 +531,10 @@ fn collect_body_gaps(                                                           
     }                                                                                                                // | || [B.2] CBG_CTE   ||
     let pre_v02_asm = kind == MetadataFileKind::Asm && profile.declared_contract.is_empty();                         // | || [B.2] CBG_IHA   ||
     if profile.has_140_frame && !gaps.is_empty() && !pre_v02_asm                                                     // | || [B.2] CBG_IH0   ||
-        && !matches!(kind, MetadataFileKind::Shell | MetadataFileKind::Jsonc)                                        // | || [B.2] CBG_IH1   ||
+        && !matches!(                                                                                                // | || [B.2] CBG_IH1   ||
+            kind, MetadataFileKind::Shell | MetadataFileKind::Jsonc                                                  // | || [B.2] CBG_IH1B  ||
+                | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                               // | || [B.2] CBG_IH1C  ||
+        )                                                                                                            // | || [B.2] CBG_IH1D  ||
     {                                                                                                                // | || [B.2] CBG_IH2   ||
         hard_errors.push((None, DIAG_BODY_CLASS_CONFLICT, format!(                                                   // | || [B.2] CBG_IH3   ||
             "Incomplete {}-col Body Image missing: {}",                                                              // | || [B.2] CBG_IH4   ||
@@ -583,7 +586,7 @@ fn collect_v02_body_gaps(                                                       
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::Makefile                  // | || [B.2] V02_CD0   ||
         | MetadataFileKind::C | MetadataFileKind::Rust                                                               // | || [B.2] V02_CD1   ||
         | MetadataFileKind::Go | MetadataFileKind::Shell                                                             // | || [B.2] V02_CD1B  ||
-        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] V02_CD1C  ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd)                                  // | || [B.2] V02_CD1C  ||
     {                                                                                                                // | || [B.2] V02_CD2   ||
         if !profile.declared_contract.contains_key("class") {                                                        // | || [B.2] V02_CL    ||
             gaps.push("body-class (missing class=... in @body_contract)".into());                                    // | || [B.2] V02_CL1   ||
@@ -690,6 +693,8 @@ fn body_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {        
     match kind {                                                                                                     // | || [B.3] BOC_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.3] BOC_MD    ||
         MetadataFileKind::Jsonc => JSON_OPEN_CEILING_COLS,                                                           // | || [B.3] BOC_JC    ||
+        MetadataFileKind::Yaml => rules.yaml_max_line_cols,                                                          // | || [B.3] BOC_YM    ||
+        MetadataFileKind::Modelfile => rules.modelfile_max_line_cols,                                                // | || [B.3] BOC_MF    ||
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.3] BOC_DF    ||
     }                                                                                                                // | || [B.3] BOC_MTE   ||
 }                                                                                                                    // | || [B.3] FN_BOCE   ||

@@ -518,7 +518,9 @@ pub fn scan_slate_content(lines: &[&str], rules: &RuleSet) -> SlateScanOutcome {
             if current_section == "package.metadata.closing" { out.has_pkg_closing = true; }                         // | || [B.2] SC_HD8    ||
             continue;                                                                                                // | || [B.2] SC_HDC    ||
         }                                                                                                            // | || [B.2] SC_HDE    ||
-        if rules.max_external_deps == 0                                                                              // | || [B.2] SC_DP0    ||
+        let allow_internal = current_section == "dependencies"                                                       // | || [B.2] SC_DPI0   ||
+            && is_local_path_only_slate_dep(trimmed);                                                                // | || [B.2] SC_DPI1   ||
+        if rules.max_external_deps == 0 && !allow_internal                                                           // | || [B.2] SC_DP0    ||
             && (current_section == "dependencies" || current_section == "dev-dependencies")                          // | || [B.2] SC_DP1    ||
         {                                                                                                            // | || [B.2] SC_DP2    ||
             out.dep_issues.push((line_no, current_section.clone(), trimmed.to_string()));                            // | || [B.2] SC_DP3    ||
@@ -536,6 +538,34 @@ pub fn scan_slate_content(lines: &[&str], rules: &RuleSet) -> SlateScanOutcome {
     }                                                                                                                // | || [B.2] SC_ELP    ||
     out                                                                                                            // ==| || [B.2] SC_RET    ||
 }                                                                                                                    // | || [B.2] FN_SCE    ||
+/**
+ * Checks whether a Slate `[ [dependencies] ]` entry binds strictly a relative local workspace
+ * crate (`. name => "../crate"`) with zero external registry or SemVer dependencies.
+ *
+ * # Arguments
+ * - `trimmed`: Comment-stripped trimmed Slate entry line inside `[ [dependencies] ]`.
+ *
+ * # Returns
+ * `true` strictly for `. <ident> => "../..."` or `./...` relative sibling workspace crate paths.
+ *
+ * # Panics & Invariants
+ * Pure ASCII scan; never panics; rejects `:=` version strings, URLs, and absolute paths.
+ *
+ * # Diagnostic & DAR Codes
+ * Preserves `[E-OMNI-0603 | Tryte5 243/0xF3 Halt]` for every external third-party dependency.
+ */                                                                                                                  // | || [B.2] DOC_LSD   ||
+fn is_local_path_only_slate_dep(trimmed: &str) -> bool {                                                             // | || [B.2] FN_LSD    ||
+    let Some((lhs, rhs)) = trimmed.split_once("=>") else { return false; };                                          // | || [B.2] LSD_1     ||
+    let key = lhs.trim().strip_prefix('.').map_or(lhs.trim(), str::trim);                                            // | || [B.2] LSD_2     ||
+    if key.is_empty() || !key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-') {                 // | || [B.2] LSD_3A    ||
+        return false;                                                                                                // | || [B.2] LSD_3B    ||
+    }                                                                                                                // | || [B.2] LSD_3E    ||
+    let raw = rhs.trim();                                                                                            // | || [B.2] LSD_4     ||
+    if raw.contains("://") { return false; }                                                                         // | || [B.2] LSD_5     ||
+    let val = raw.strip_prefix('"').and_then(|s| s.strip_suffix('"'))                                                // | || [B.2] LSD_6A    ||
+        .or_else(|| raw.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')));                                      // | || [B.2] LSD_6B    ||
+    val.is_some_and(|p| (p.starts_with("../") || p.starts_with("./")) && p.len() > 3)                                // | || [B.2] LSD_6C    ||
+}                                                                                                                    // | || [B.2] FN_LSDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Pure Quad-State Scanner Status Evaluator | Z=0 GATE ]-----------------------------------------+ || [B.3] GATE      ||
 // || | DOC: WHAT - Evaluates Rev 5 and readiness into `SlateLeafStatus` (`Proceed/Rollback/Halt`).                     | || [B.3] DOC_WHAT  ||

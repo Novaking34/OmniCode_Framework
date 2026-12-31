@@ -127,7 +127,8 @@
 use std::collections::BTreeMap;                                                                                      // | || [O.2] USE_MAP   ||
 use std::path::Path;                                                                                                 // | || [O.2] USE_PATH  ||
 use crate::common::{                                                                                                 // | || [O.2] USE_CM0   ||
-    is_asm_path, is_json_path, is_jsonc_path, is_linker_script_path, is_shell_script_path,                           // | || [O.2] USE_CM1   ||
+    is_asm_path, is_json_path, is_jsonc_path, is_linker_script_path, is_modelfile_path,                              // | || [O.2] USE_CM1   ||
+    is_shell_script_path, is_systemd_unit_path, is_yaml_path,                                                        // | || [O.2] USE_CM2   ||
 };                                                                                                                   // | || [O.2] USE_CMN   ||
 use crate::core::{CORE_SEALED, GroupCoord, MetadataTier, SubsectionCoord};                                           // | || [O.2] USE_CORE  ||
 pub use crate::error::{                                                                                              // | || [O.2] USE_E0    ||
@@ -333,9 +334,21 @@ pub enum MetadataFileKind {                                                     
      */                                                                                                              // | || [O.4] FK_D17    ||
     Ld,                                                                                                              // | || [O.4] FK_V17    ||
     /**
-     * Non-templated plain-text file evaluated via universal 5-Block banners (`.gitignore`).
+     * Systemd unit file (`.service`, `.timer`, `.socket`, `.target`, `.path`, `.mount`).
      */                                                                                                              // | || [O.4] FK_D18    ||
-    Generic,                                                                                                         // | || [O.4] FK_V18    ||
+    Systemd,                                                                                                         // | || [O.4] FK_V18    ||
+    /**
+     * Open-border YAML configuration or CI workflow (`.yaml`, `.yml`).
+     */                                                                                                              // | || [O.4] FK_D19    ||
+    Yaml,                                                                                                            // | || [O.4] FK_V19    ||
+    /**
+     * Open-border Ollama local vocal-organ Modelfile (`Modelfile*`, `.modelfile`).
+     */                                                                                                              // | || [O.4] FK_D20    ||
+    Modelfile,                                                                                                       // | || [O.4] FK_V20    ||
+    /**
+     * Non-templated plain-text file evaluated via universal 5-Block banners (`.gitignore`).
+     */                                                                                                              // | || [O.4] FK_D21    ||
+    Generic,                                                                                                         // | || [O.4] FK_V21    ||
 }                                                                                                                    // | || [O.4] FK_END    ||
 /**
  * Extracted Block 1 and Block 5 Sovereign Metadata attributes for a single file.
@@ -776,6 +789,15 @@ impl MetadataFileKind {                                                         
         if is_linker_script_path(path) {                                                                             // | || [B.2] FP_LD     ||
             return Self::Ld;                                                                                         // | || [B.2] FP_LDR    ||
         }                                                                                                            // | || [B.2] FP_LDE    ||
+        if is_systemd_unit_path(path) {                                                                              // | || [B.2] FP_SYS    ||
+            return Self::Systemd;                                                                                    // | || [B.2] FP_SYSR   ||
+        }                                                                                                            // | || [B.2] FP_SYSE   ||
+        if is_yaml_path(path) {                                                                                      // | || [B.2] FP_YML    ||
+            return Self::Yaml;                                                                                       // | || [B.2] FP_YMLR   ||
+        }                                                                                                            // | || [B.2] FP_YMLE   ||
+        if is_modelfile_path(path) {                                                                                 // | || [B.2] FP_MDF    ||
+            return Self::Modelfile;                                                                                  // | || [B.2] FP_MDFR   ||
+        }                                                                                                            // | || [B.2] FP_MDFE   ||
         match path.extension().and_then(|s| s.to_str()).unwrap_or("") {                                              // | || [B.2] FP_MT     ||
             "adoc" => Self::Adoc,                                                                                    // | || [B.2] FP_AD     ||
             "md" | "markdown" => Self::Md,                                                                           // | || [B.2] FP_MD     ||
@@ -810,12 +832,14 @@ impl MetadataFileKind {                                                         
     #[must_use]                                                                                                      // | || [B.2] MU_GR     ||
     pub const fn grain(self) -> FrameworkGrain {                                                                     // | || [B.2] FN_GR     ||
         match self {                                                                                                 // | || [B.2] GR_MT     ||
-            Self::Adoc | Self::Md | Self::Jsonc => FrameworkGrain::OpenTaggedBorder,                                 // | || [B.2] GR_OP     ||
+            Self::Adoc | Self::Md | Self::Jsonc | Self::Yaml | Self::Modelfile => {                                  // | || [B.2] GR_OP     ||
+                FrameworkGrain::OpenTaggedBorder                                                                     // | || [B.2] GR_OP2    ||
+            }                                                                                                        // | || [B.2] GR_OPE    ||
             Self::Json => FrameworkGrain::StructuredJsonObject,                                                      // | || [B.2] GR_JS     ||
             Self::Generic => FrameworkGrain::GenericFiveBlockBanner,                                                 // | || [B.2] GR_GN     ||
             Self::Toml | Self::Tablet | Self::Frame | Self::Slate | Self::Cmake                                      // | || [B.2] GR_CL0    ||
             | Self::Makefile | Self::Rust | Self::Go | Self::C | Self::OmniTape | Self::Shell                        // | || [B.2] GR_CL1    ||
-            | Self::Asm | Self::Ld => {                                                                              // | || [B.2] GR_CL1B   ||
+            | Self::Asm | Self::Ld | Self::Systemd => {                                                              // | || [B.2] GR_CL1B   ||
                 FrameworkGrain::ClosedOptionAVault                                                                   // | || [B.2] GR_CL2    ||
             }                                                                                                        // | || [B.2] GR_CLE    ||
         }                                                                                                            // | || [B.2] GR_MTE    ||
@@ -883,6 +907,7 @@ impl MetadataFileKind {                                                         
         matches!(                                                                                                    // | || [B.2] WX_MT     ||
             self,                                                                                                    // | || [B.2] WX_0      ||
             Self::Toml | Self::Tablet | Self::Frame | Self::Slate | Self::Json | Self::Jsonc                         // | || [B.2] WX_1      ||
+            | Self::Systemd | Self::Yaml | Self::Modelfile                                                           // | || [B.2] WX_2      ||
         )                                                                                                            // | || [B.2] WX_MTE    ||
     }                                                                                                                // | || [B.2] FN_WXE    ||
     /**
@@ -922,6 +947,9 @@ impl MetadataFileKind {                                                         
             Self::Jsonc => "jsonc",                                                                                  // | || [B.2] ST_JC     ||
             Self::Asm => "asm",                                                                                      // | || [B.2] ST_ASM    ||
             Self::Ld => "ld",                                                                                        // | || [B.2] ST_LD     ||
+            Self::Systemd => "systemd",                                                                              // | || [B.2] ST_SYS    ||
+            Self::Yaml => "yaml",                                                                                    // | || [B.2] ST_YML    ||
+            Self::Modelfile => "modelfile",                                                                          // | || [B.2] ST_MDF    ||
             Self::Generic => "generic",                                                                              // | || [B.2] ST_GN     ||
         }                                                                                                            // | || [B.2] ST_MTE    ||
     }                                                                                                                // | || [B.2] FN_STE    ||

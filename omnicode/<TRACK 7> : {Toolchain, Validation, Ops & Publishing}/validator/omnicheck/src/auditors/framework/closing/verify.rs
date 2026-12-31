@@ -450,6 +450,7 @@ pub fn audit_closing_scoped(                                                    
     }                                                                                                                // | || [B.1] SCP_FGE   ||
     let enforce_guard = !matches!(                                                                                   // | || [B.1] SCP_EG    ||
         kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc                                // | || [B.1] SCP_EG1   ||
+            | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                                   // | || [B.1] SCP_EG1B  ||
     );                                                                                                               // | || [B.1] SCP_EG2   ||
     if rules.closing_forbid_block_leakage && enforce_guard && profile.has_block_leakage {                            // | || [B.1] SCP_LK0   ||
         hard_errors.push((None, DIAG_CLOS_LEAK_OR_COMMIT,                                                            // | || [B.1] SCP_LK1   ||
@@ -498,6 +499,8 @@ fn closing_open_ceiling(kind: MetadataFileKind, rules: &RuleSet) -> usize {     
     match kind {                                                                                                     // | || [B.2] COC_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.2] COC_MD    ||
         MetadataFileKind::Jsonc => JSON_OPEN_CEILING_COLS,                                                           // | || [B.2] COC_JC    ||
+        MetadataFileKind::Yaml => rules.yaml_max_line_cols,                                                          // | || [B.2] COC_YM    ||
+        MetadataFileKind::Modelfile => rules.modelfile_max_line_cols,                                                // | || [B.2] COC_MF    ||
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.2] COC_DF    ||
     }                                                                                                                // | || [B.2] COC_MTE   ||
 }                                                                                                                    // | || [B.2] FN_COCE   ||
@@ -581,7 +584,7 @@ fn collect_closing_gaps(                                                        
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::Makefile                  // | || [B.2] CCG_CD0   ||
         | MetadataFileKind::C | MetadataFileKind::Rust                                                               // | || [B.2] CCG_CD1   ||
         | MetadataFileKind::Go | MetadataFileKind::Shell                                                             // | || [B.2] CCG_CD1B  ||
-        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] CCG_CD1C  ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd)                                  // | || [B.2] CCG_CD1C  ||
         && profile.detected_vault_cols == rules.vault_cols                                                           // | || [B.2] CCG_CD2   ||
     {                                                                                                                // | || [B.2] CCG_CD3   ||
         if !profile.declared_contract.contains_key("class") {                                                        // | || [B.2] CCG_CD4   ||
@@ -598,7 +601,7 @@ fn collect_closing_gaps(                                                        
         }                                                                                                            // | || [B.2] CCG_CDD   ||
         if matches!(kind, MetadataFileKind::Cmake | MetadataFileKind::Makefile | MetadataFileKind::C                 // | || [B.2] CCG_CDE   ||
             | MetadataFileKind::Rust | MetadataFileKind::Go | MetadataFileKind::Shell                                // | || [B.2] CCG_CDF   ||
-            | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                          // | || [B.2] CCG_CDFB  ||
+            | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd)                              // | || [B.2] CCG_CDFB  ||
         {                                                                                                            // | || [B.2] CCG_CDG   ||
             if !profile.has_room_doc {                                                                               // | || [B.2] CCG_CDH   ||
                 gaps.push("room-doc (missing room-welded DOC: WHAT/WHY/HOW lines)".into());                          // | || [B.2] CCG_CDI   ||
@@ -679,7 +682,7 @@ fn collect_v02_closing_gaps(                                                    
         | MetadataFileKind::Tablet | MetadataFileKind::Cmake | MetadataFileKind::Makefile                            // | || [B.2] V02_T1    ||
         | MetadataFileKind::C | MetadataFileKind::Rust | MetadataFileKind::Go                                        // | || [B.2] V02_T2    ||
         | MetadataFileKind::Shell | MetadataFileKind::Jsonc                                                          // | || [B.2] V02_T2B   ||
-        | MetadataFileKind::Asm | MetadataFileKind::Ld);                                                             // | || [B.2] V02_T2C   ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd);                                 // | || [B.2] V02_T2C   ||
     if !tracked || !profile.has_140_frame { return; }                                                                // | || [B.2] V02_SK    ||
     if let Some(cls) = profile.declared_contract.get("class").map(String::as_str) {                                  // | || [B.2] V02_C0    ||
         if kind == MetadataFileKind::Tablet && !cls.starts_with("tablet_closing.") {                                 // | || [B.2] V02_C1    ||

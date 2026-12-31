@@ -477,7 +477,7 @@ pub const fn eval_languages_hub_status(                                         
 // || | - - [ Group A.1.1.a: Ten Compile-Time Dual-Wing Calipers ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(ERROR_SEALED == 1 && LANGUAGES_HUB_INTERFACE_REV == 5);                                      // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(traditional::TRADITIONAL_SEALED == 1 && omnicode::OMNICODE_SEALED == 1);                     // ==| || [A.1] WNG_PIN   ||
-const _: () = assert!(LANGUAGE_AUDITOR_COUNT == 19 && LANGUAGES_WING_COUNT == 2);                                  // ==| || [A.1] CNT_PIN   ||
+const _: () = assert!(LANGUAGE_AUDITOR_COUNT == 22 && LANGUAGES_WING_COUNT == 2);                                  // ==| || [A.1] CNT_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] MSK_0     ||
     (traditional::TRADITIONAL_WING_BATON_BIT & omnicode::OMNICODE_WING_BATON_BIT) == 0                               // | || [A.1] MSK_1     ||
         && LANGUAGES_WING_MASK == 0x0300                                                                             // | || [A.1] MSK_2     ||
@@ -590,7 +590,7 @@ mod tests {                                                                     
      */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_AT     ||
     fn test_languages_hub_sec1_always_pass_count_and_masks() {                                                       // | || [A.4] T1_FN     ||
-        assert_eq!(LANGUAGE_AUDITOR_COUNT, 19);                                                                      // | || [A.4] T1_A1     ||
+        assert_eq!(LANGUAGE_AUDITOR_COUNT, 22);                                                                      // | || [A.4] T1_A1     ||
         assert_eq!(languages_active_mask(), LANGUAGES_WING_MASK);                                                    // | || [A.4] T1_A2     ||
         assert_eq!(LANGUAGES_CUMULATIVE_MASK, 0x037F);                                                               // | || [A.4] T1_A3     ||
         assert!(languages_self_audit().is_ok());                                                                     // | || [A.4] T1_A4     ||
@@ -617,7 +617,7 @@ mod tests {                                                                     
         assert_eq!(eval_languages_hub_status(5, 0x0100, 0x0300), LanguagesHubStatus::Await);                         // | || [A.4] T2_A3     ||
         let partial = LanguagesHubFlightCard {                                                                       // | || [A.4] T2_P0     ||
             active_mask: 0x0100, expected_mask: LANGUAGES_WING_MASK,                                                 // | || [A.4] T2_P1     ||
-            macro_cpi: 1, micro_si: 0, auditor_count: 19, reserved: 0,                                               // | || [A.4] T2_P2     ||
+            macro_cpi: 1, micro_si: 0, auditor_count: 22, reserved: 0,                                               // | || [A.4] T2_P2     ||
         };                                                                                                           // | || [A.4] T2_PE     ||
         assert_eq!(project_languages_missing_mask(&partial), 0x0200);                                                // | || [A.4] T2_A4     ||
         assert_eq!(commit_languages_wing_baton(&partial), Err("W-OMNI-0803"));                                       // | || [A.4] T2_A5     ||

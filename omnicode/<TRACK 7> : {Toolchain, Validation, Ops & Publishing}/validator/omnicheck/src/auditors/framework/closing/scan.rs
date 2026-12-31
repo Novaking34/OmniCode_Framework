@@ -515,6 +515,23 @@ fn scan_closing_frame_geometry(                                                 
         }                                                                                                            // | || [B.1] CFG_JCE   ||
         return;                                                                                                      // | || [B.1] CFG_JCR   ||
     }                                                                                                                // | || [B.1] CFG_JCF   ||
+    if matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile) {                                        // | || [B.1] CFG_HO0   ||
+        let b5_idx = b5_line.saturating_sub(1);                                                                      // | || [B.1] CFG_HO1   ||
+        let ceil = if kind == MetadataFileKind::Yaml { rules.yaml_max_line_cols }                                    // | || [B.1] CFG_HO2   ||
+            else { rules.modelfile_max_line_cols };                                                                  // | || [B.1] CFG_HO3   ||
+        if let Some(end_rel) = lines[b5_idx..].iter()                                                                // | || [B.1] CFG_HO4   ||
+            .position(|l| l.contains("end::block-5-closing[]"))                                                      // | || [B.1] CFG_HO5   ||
+        {                                                                                                            // | || [B.1] CFG_HO6   ||
+            let span = &lines[b5_idx..=b5_idx + end_rel];                                                            // | || [B.1] CFG_HO7   ||
+            prof.has_140_frame = true; prof.is_open_border_doc = true;                                               // | || [B.1] CFG_HO8   ||
+            prof.detected_vault_cols = ceil;                                                                         // | || [B.1] CFG_HO9   ||
+            prof.frame_geometry_errors =                                                                             // | || [B.1] CFG_HOA   ||
+                crate::auditors::framework::metadata::scan::inspect_open_border_hash_span(                           // | || [B.1] CFG_HOB   ||
+                    span, b5_line, "BLOCK 5 (Closing Frame)", ceil,                                                  // | || [B.1] CFG_HOC   ||
+                );                                                                                                   // | || [B.1] CFG_HOD   ||
+        }                                                                                                            // | || [B.1] CFG_HOE   ||
+        return;                                                                                                      // | || [B.1] CFG_HOR   ||
+    }                                                                                                                // | || [B.1] CFG_HOF   ||
     if !kind.supports_vault_140() { return; }                                                                        // | || [B.1] CFG_SK    ||
     let total = lines.len();                                                                                         // | || [B.1] CFG_TL    ||
     if let Some((s, e)) = find_closing_frame_span(                                                                   // | || [B.1] CFG_F0    ||
@@ -969,7 +986,9 @@ fn scan_block5_slice(                                                           
             && is_tagged_open_border_adoc_seam(raw_line, rules.adoc_ceiling_cols))                                   // | || [B.2] SB5_OS1   ||
             || (kind == MetadataFileKind::Md                                                                         // | || [B.2] SB5_OS2   ||
                 && is_tagged_open_border_md_seam(raw_line, rules.md_ceiling_cols))                                   // | || [B.2] SB5_OS2B  ||
-            || (kind == MetadataFileKind::Jsonc && raw_line.trim_start().starts_with("// ---[")));                   // | || [B.2] SB5_OS3   ||
+            || (kind == MetadataFileKind::Jsonc && raw_line.trim_start().starts_with("// ---["))                     // | || [B.2] SB5_OS3   ||
+            || (matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile)                                 // | || [B.2] SB5_OS4   ||
+                && raw_line.trim_start().starts_with("# ---[")));                                                    // | || [B.2] SB5_OS5   ||
         if is_open_seam && raw_line.contains(" end::") { in_c0_box = false; }                                        // | || [B.2] SB5_OSE   ||
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);                                           // | || [B.2] SB5_CL    ||
         parse_closing_contract_directives(raw_line, &clean, &mut prof.declared_contract);                            // | || [B.2] SB5_CD    ||
@@ -1006,7 +1025,9 @@ fn scan_block5_slice(                                                           
             prof.has_omitted_marker = true;                                                                          // | || [B.2] SB5_OM1   ||
         }                                                                                                            // | || [B.2] SB5_OME   ||
         if prof.is_open_border_doc {                                                                                 // | || [B.2] SB5_OB0   ||
-            if kind == MetadataFileKind::Jsonc && is_open_seam {                                                     // | || [B.2] SB5_OB1   ||
+            if matches!(                                                                                             // | || [B.2] SB5_OB1   ||
+                kind, MetadataFileKind::Jsonc | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                 // | || [B.2] SB5_OB1B  ||
+            ) && is_open_seam {                                                                                      // | || [B.2] SB5_OB1C  ||
                 push_jsonc_closing_rooms(raw_line, line_no, &mut last_room, prof);                                   // | || [B.2] SB5_OB2   ||
             } else if is_open_seam {                                                                                 // | || [B.2] SB5_OB3   ||
                 detect_closing_room_and_markers(                                                                     // | || [B.2] SB5_OB4   ||
@@ -1563,7 +1584,10 @@ fn detect_closing_room_and_markers(                                             
  * Pure slicer feeding Block 5 leakage and state scanners (`[Tryte5 246/0xF6 Proceed]`).
  */                                                                                                                  // | || [B.2] DOC_EAC   ||
 fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option<&str> {                             // | || [B.2] FN_EAC    ||
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc) {                     // | || [B.2] EAC_DC    ||
+    if matches!(                                                                                                     // | || [B.2] EAC_DC    ||
+        kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc                                // | || [B.2] EAC_DC0   ||
+            | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                                   // | || [B.2] EAC_DC0B  ||
+    ) {                                                                                                              // | || [B.2] EAC_DC0C  ||
         return None;                                                                                                 // | || [B.2] EAC_DC1   ||
     }                                                                                                                // | || [B.2] EAC_DCE   ||
     if kind == MetadataFileKind::Tablet {                                                                            // | || [B.2] EAC_TB0   ||
@@ -1870,6 +1894,36 @@ fn validate_closing_class_value(                                                
                     "@closing_contract declares unknown LD subclass '{s}' ({subs:?})"));                             // | || [B.3] VCC_LD7   ||
             }                                                                                                        // | || [B.3] VCC_LD8   ||
         }                                                                                                            // | || [B.3] VCC_LDE   ||
+        MetadataFileKind::Systemd => {                                                                               // | || [B.3] VCC_SY0   ||
+            let subs = &["service", "timer", "socket", "target", "path", "mount"][..];                               // | || [B.3] VCC_SY1   ||
+            if root != "systemd_closing" {                                                                           // | || [B.3] VCC_SY2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_SY3   ||
+                    "@closing_contract declares unknown Systemd class '{v}'"));                                      // | || [B.3] VCC_SY4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VCC_SY5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_SY6   ||
+                    "@closing_contract declares unknown Systemd subclass '{s}' ({subs:?})"));                        // | || [B.3] VCC_SY7   ||
+            }                                                                                                        // | || [B.3] VCC_SY8   ||
+        }                                                                                                            // | || [B.3] VCC_SYE   ||
+        MetadataFileKind::Yaml => {                                                                                  // | || [B.3] VCC_YM0   ||
+            let subs = &["config", "workflow", "schema"][..];                                                        // | || [B.3] VCC_YM1   ||
+            if root != "yaml_closing" {                                                                              // | || [B.3] VCC_YM2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_YM3   ||
+                    "@closing_contract declares unknown YAML class '{v}'"));                                         // | || [B.3] VCC_YM4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VCC_YM5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_YM6   ||
+                    "@closing_contract declares unknown YAML subclass '{s}' ({subs:?})"));                           // | || [B.3] VCC_YM7   ||
+            }                                                                                                        // | || [B.3] VCC_YM8   ||
+        }                                                                                                            // | || [B.3] VCC_YME   ||
+        MetadataFileKind::Modelfile => {                                                                             // | || [B.3] VCC_MF0   ||
+            let subs = &["vocal_organ", "verifier", "agent"][..];                                                    // | || [B.3] VCC_MF1   ||
+            if root != "modelfile_closing" {                                                                         // | || [B.3] VCC_MF2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_MF3   ||
+                    "@closing_contract declares unknown Modelfile class '{v}'"));                                    // | || [B.3] VCC_MF4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VCC_MF5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_MF6   ||
+                    "@closing_contract declares unknown Modelfile subclass '{s}' ({subs:?})"));                      // | || [B.3] VCC_MF7   ||
+            }                                                                                                        // | || [B.3] VCC_MF8   ||
+        }                                                                                                            // | || [B.3] VCC_MFE   ||
         MetadataFileKind::Generic | MetadataFileKind::Adoc | MetadataFileKind::Md => {}                              // | || [B.3] VCC_GN    ||
         MetadataFileKind::Cmake => validate_cmake_closing_class(                                                     // | || [B.3] VCC_CM    ||
             v, root, sub, cmake_mod, rules, prof),                                                                   // | || [B.3] VCC_CM1   ||

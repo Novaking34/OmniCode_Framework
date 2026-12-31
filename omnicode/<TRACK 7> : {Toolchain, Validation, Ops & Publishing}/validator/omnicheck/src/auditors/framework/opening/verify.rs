@@ -503,6 +503,14 @@ fn verify_opening_class_policy(                                                 
         MetadataFileKind::Ld => verify_static_class(                                                                 // | || [B.2] VCP_LD0   ||
             profile, "ld_opening", &["linker", "kernel", "firmware", "script"], "LD",                                // | || [B.2] VCP_LD1   ||
             hard_errors),                                                                                            // | || [B.2] VCP_LD2   ||
+        MetadataFileKind::Systemd => verify_static_class(                                                            // | || [B.2] VCP_SY0   ||
+            profile, "systemd_opening",                                                                              // | || [B.2] VCP_SY1   ||
+            &["service", "timer", "socket", "target", "path", "mount"], "Systemd", hard_errors),                     // | || [B.2] VCP_SY2   ||
+        MetadataFileKind::Yaml => verify_static_class(                                                               // | || [B.2] VCP_YM0   ||
+            profile, "yaml_opening", &["config", "workflow", "schema"], "YAML", hard_errors),                        // | || [B.2] VCP_YM1   ||
+        MetadataFileKind::Modelfile => verify_static_class(                                                          // | || [B.2] VCP_MD0   ||
+            profile, "modelfile_opening", &["vocal_organ", "verifier", "agent"], "Modelfile",                        // | || [B.2] VCP_MD1   ||
+            hard_errors),                                                                                            // | || [B.2] VCP_MD2   ||
         _ => {}                                                                                                      // | || [B.2] VCP_OT    ||
     }                                                                                                                // | || [B.2] VCP_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VCPE   ||
@@ -1193,7 +1201,10 @@ fn collect_opening_gaps(                                                        
                 "vestibule-{} (missing 140-col Block 2 Vestibule)", rules.vault_cols));                              // | || [B.2] COG_VS1B  ||
         }                                                                                                            // | || [B.2] COG_VSE   ||
         for c in &rules.open_standard_chambers {                                                                     // | || [B.2] COG_CH0   ||
-            if kind == MetadataFileKind::Jsonc && c == "O.4" { continue; }                                           // | || [B.2] COG_CHJ   ||
+            if matches!(                                                                                             // | || [B.2] COG_CHJ   ||
+                kind, MetadataFileKind::Jsonc | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                 // | || [B.2] COG_CHJ2  ||
+                    | MetadataFileKind::Systemd                                                                      // | || [B.2] COG_CHJ3  ||
+            ) && c == "O.4" { continue; }                                                                            // | || [B.2] COG_CHJ4  ||
             if !profile.chambers_found.contains(c) && !profile.omitted_chambers.contains(c) {                        // | || [B.2] COG_CH1   ||
                 gaps.push(format!("chamber:{c}"));                                                                   // | || [B.2] COG_CH2   ||
             }                                                                                                        // | || [B.2] COG_CH3   ||
@@ -1216,7 +1227,10 @@ fn collect_opening_gaps(                                                        
             && !profile.declared_posture.contains_key("class")                                                       // | || [B.2] COG_IHB   ||
             && !profile.declared_posture.contains_key("schema_tier");                                                // | || [B.2] COG_IHC   ||
         if profile.has_140_vestibule && !gaps.is_empty() && !pre_v02_asm                                             // | || [B.2] COG_IH0   ||
-            && !matches!(kind, MetadataFileKind::Shell | MetadataFileKind::Jsonc)                                    // | || [B.2] COG_IH1   ||
+            && !matches!(                                                                                            // | || [B.2] COG_IH1   ||
+                kind, MetadataFileKind::Shell | MetadataFileKind::Jsonc                                              // | || [B.2] COG_IH1B  ||
+                    | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                           // | || [B.2] COG_IH1C  ||
+            )                                                                                                        // | || [B.2] COG_IH1D  ||
         {                                                                                                            // | || [B.2] COG_IH2   ||
             hard_errors.push((None, DIAG_OPEN_INCOMPLETE_HULL, format!(                                              // | || [B.2] COG_IH3   ||
                 "Incomplete {}-col Opening Vestibule missing: {}",                                                   // | || [B.2] COG_IH4   ||
@@ -1230,7 +1244,7 @@ fn collect_opening_gaps(                                                        
             && matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake                                       // | || [B.2] COG_RD1   ||
                 | MetadataFileKind::Makefile | MetadataFileKind::C | MetadataFileKind::Rust                          // | || [B.2] COG_RD2   ||
                 | MetadataFileKind::Go | MetadataFileKind::Shell                                                     // | || [B.2] COG_RD2B  ||
-                | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                      // | || [B.2] COG_RD2C  ||
+                | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd)                          // | || [B.2] COG_RD2C  ||
             && (!profile.has_room_connected_doc || profile.has_detached_doc_subbox)                                  // | || [B.2] COG_RD3   ||
         {                                                                                                            // | || [B.2] COG_RD4   ||
             gaps.push(concat!("room-doc (weld DOC: WHAT/WHY/HOW inside Z=0 chambers; ",                              // | || [B.2] COG_RD5A  ||
@@ -1250,7 +1264,7 @@ fn collect_opening_gaps(                                                        
             | MetadataFileKind::Tablet | MetadataFileKind::Cmake | MetadataFileKind::Makefile                        // | || [B.2] COG_V21   ||
             | MetadataFileKind::C | MetadataFileKind::Rust                                                           // | || [B.2] COG_V22   ||
             | MetadataFileKind::Go | MetadataFileKind::Shell                                                         // | || [B.2] COG_V22B  ||
-            | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                          // | || [B.2] COG_V22C  ||
+            | MetadataFileKind::Asm | MetadataFileKind::Ld | MetadataFileKind::Systemd)                              // | || [B.2] COG_V22C  ||
             && profile.has_140_vestibule && hard_errors.is_empty()                                                   // | || [B.2] COG_V23   ||
         {                                                                                                            // | || [B.2] COG_V24   ||
             collect_v02_opening_gaps(kind, profile, gaps);                                                           // | || [B.2] COG_V25   ||
@@ -1353,6 +1367,8 @@ fn open_ceiling_for_kind(kind: MetadataFileKind, rules: &RuleSet) -> usize {    
     match kind {                                                                                                     // | || [B.3] OCF_MT    ||
         MetadataFileKind::Md => rules.md_ceiling_cols,                                                               // | || [B.3] OCF_MD    ||
         MetadataFileKind::Jsonc => JSON_OPEN_CEILING_COLS,                                                           // | || [B.3] OCF_JC    ||
+        MetadataFileKind::Yaml => rules.yaml_max_line_cols,                                                          // | || [B.3] OCF_YM    ||
+        MetadataFileKind::Modelfile => rules.modelfile_max_line_cols,                                                // | || [B.3] OCF_MF    ||
         _ => rules.adoc_ceiling_cols,                                                                                // | || [B.3] OCF_DF    ||
     }                                                                                                                // | || [B.3] OCF_MTE   ||
 }                                                                                                                    // | || [B.3] FN_OCFE   ||

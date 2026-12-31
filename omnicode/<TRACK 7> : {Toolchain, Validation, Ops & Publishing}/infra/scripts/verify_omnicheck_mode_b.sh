@@ -39,7 +39,7 @@
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
 # || | ---[ M.4.1: Script Ownership & Maturity Posture ([MIN/REQ]) ]--------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Track 7 Operational Verification Harness (Mode B Public Parity Runner)                   | || [M.4] SYSTEM    ||
-# || | @role          Stage Cipher-Free /tmp Parity Workspace, Build Mode B Bins & Verify All 1215 Public Rust Tests    | || [M.4] ROLE      ||
+# || | @role          Stage Cipher-Free /tmp Parity Workspace, Build Mode B Bins & Verify All 1287 Public Rust Tests    | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B lines 2..EOF; bare line-1 shebang; strict `set -euo pipefail`)  | || [M.4] MATURITY  ||
 # || | ---[ M.5.1: Chassis Profile, Scale & Optional Shell Drawers ([STD]/[OPT/EXT]) ]--------------------------------- | || [M.5.1] CHASSIS ||
 # || | - - [ Group M.5.1.a: Core Shell Chassis & Executable Posture ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
@@ -48,7 +48,7 @@
 # || | @wx_safe       false                                                                                             | || [M.5] WX_SAFE   ||
 # || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ([OPT/EXT]) ] - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
 # || | @format        shell_operational_script                                                                          | || [OPT/EXT] FMT   ||
-# || | @envelope      NULL:HALT (-2) | MIN=status/self-audit | IDEAL=stage-only | MAX=full-1215-mode-b-verify           | || [OPT/EXT] ENV   ||
+# || | @envelope      NULL:HALT (-2) | MIN=status/self-audit | IDEAL=stage-only | MAX=full-1287-mode-b-verify           | || [OPT/EXT] ENV   ||
 # || | @tags          domain:shell class:shell_script zero_python:true bare_line1_shebang:true                          | || [OPT/EXT] TAGS  ||
 # || | ---[ M.6.1: Directional Seams & Hard Shell Invariants ([MIN/REQ]) ]--------------------------------------------- | || [M.6.1] SEAMS   ||
 # || | @seams         in: CLI flags | uses: POSIX tools, cargo, rustc | out: isolated /tmp Mode B report & exit 0..2    | || [M.6] WIRING    ||
@@ -73,7 +73,7 @@
 # ||   :   For Everyday Builders: Runs one safe command to verify public Mode B `omnicheck` in a clean temp folder      : || [M.8] HUMAN     ||
 # ||   :     without ever touching your local cipher key or leaving stray temporary build folders behind.               : || [M.8] HUMAN+    ||
 # ||   :   For Intermediate Developers: Stages exact repo symlink parity for Track 0..7, copies `validator/omnicheck`   : || [M.8] INTERMED  ||
-# ||   :     without `target/` or `cipher.rs`, builds Mode B binaries, and runs all 1215 public Cargo tests cleanly.    : || [M.8] INTERMED+ ||
+# ||   :     without `target/` or `cipher.rs`, builds Mode B binaries, and runs all 1287 public Cargo tests cleanly.    : || [M.8] INTERMED+ ||
 # ||   :   For Senior Engineers & CPI-SI Agents: Sovereign Track 7 Rank 3 `shell_metadata.script` (`wx_safe=false`)     : || [M.8] ENGINE    ||
 # ||   :     swept natively by `omnicheck track` & invoked via `make mode-b` / `omni mode-b` to seal Mode B CI parity.  : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
@@ -93,7 +93,7 @@
 # || | - [class]  shell_opening.script : Operational Mode B parity staging & isolated Cargo verification harness.       | || [O.0] HOST_CLS  ||
 # || | - [O.1]    [MIN/REQ] Strict Latch : Locks `set -euo pipefail`, `IFS=$'\n\t'`, `LC_ALL=C` & user-local `PATH`.    | || [O.0] ITEM_1    ||
 # || | - [O.2]    [STD]     Tool Airlock : Declares required POSIX/Cargo utilities and forbids durable Python.          | || [O.0] ITEM_2    ||
-# || | - [O.3]    [MIN/REQ] Readonly Pins: Locks Rev 5, repo/Track 7 paths, `EXPECTED_MODE_B_TESTS=1215` & default.     | || [O.0] ITEM_3    ||
+# || | - [O.3]    [MIN/REQ] Readonly Pins: Locks Rev 5, repo/Track 7 paths, `EXPECTED_MODE_B_TESTS=1287` & default.     | || [O.0] ITEM_3    ||
 # || | - [O.4]    [STD]     T4 Exit Pins : Maps `+1:PROCEED` (`0`), `0:AWAIT` (`0`), `-1:ROLLBACK` (`1`), `HALT` (`2`). | || [O.0] ITEM_4    ||
 # || | - [O.5..6] [STD]     Tri-Aud/Gate : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.           | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -122,7 +122,7 @@ readonly SHELL_PYTHON_ALLOWED="false"                                           
 readonly SHELL_REQUIRED_BINS="awk cp grep ln mktemp rm sed uname cargo rustc"                                         # | || [O.2] REQ_BINS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: [MIN/REQ] Immutable Revision, Workspace Path & Mode Pins | Z=0 PINS ]-----------------------------------+ || [MIN/REQ] O.3   ||
-# || | DOC: WHAT - Locks Rev 5, repo/Track 7 paths, expected Mode B test count (`1215`) & default `--verify` mode.      | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Locks Rev 5, repo/Track 7 paths, expected Mode B test count (`1287`) & default `--verify` mode.      | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps parity staging and Cargo execution relocatable regardless of caller current working directory. | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Derives `SHELL_SCRIPT_DIR` & `REPO_ROOT` (`../../../..`) via quoted `cd`/`dirname`/`pwd` readonly.   | || [O.3] DOC_HOW   ||
 # || | ---[ O.3.1: Interface Revision, Workspace Anchors & Expected Count ]-------------------------------------------- | || [O.3.1] PINS    ||
@@ -134,7 +134,7 @@ readonly OMNI_ROOT="$REPO_ROOT/omnicode"                                        
 readonly T7_REL="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"                                               # | || [O.3] T7_REL    ||
 readonly T7_DIR="$OMNI_ROOT/$T7_REL"                                                                                  # | || [O.3] T7_DIR    ||
 readonly CRATE_DIR="$T7_DIR/validator/omnicheck"                                                                      # | || [O.3] CRATE_DR  ||
-readonly EXPECTED_MODE_B_TESTS=1215                                                                                   # | || [O.3] EXP_CNT   ||
+readonly EXPECTED_MODE_B_TESTS=1287                                                                                   # | || [O.3] EXP_CNT   ||
 readonly SHELL_DEFAULT_MODE="--verify"                                                                                # | || [O.3] DEF_MODE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: [STD] Quad-State T4 Verdict & POSIX Exit Code Map | Z=0 ONTOLOGY ]--------------------------------------+ || [STD] O.4 PODS  ||
@@ -218,7 +218,7 @@ link_if_present() {                                                             
 }                                                                                                                     # | || [B.1] FN_LPE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: [STD] <Triangle> Mode B Workspace Stager & Isolated Cargo Verifier | Z=0 WORKFLOW ]---------------------+ || [STD] B.2 WORK  ||
-# || | DOC: WHAT - Stages public Mode B parity tree in `/tmp`, strips `cipher.rs`, builds bins & runs 1215 Cargo tests. | || [B.2] DOC_WHAT  ||
+# || | DOC: WHAT - Stages public Mode B parity tree in `/tmp`, strips `cipher.rs`, builds bins & runs 1287 Cargo tests. | || [B.2] DOC_WHAT  ||
 # || | DOC: WHY  - Gives CI, remote agents & local developers deterministic Mode B verification with zero repo dirt.    | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Copies strictly crate sources (skipping stale `target/`), links Tracks 0..7 & verifies test counts.  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Parity Stager, Isolated Cargo Runner & CLI Action Dispatcher ]-------------------------------------- | || [B.2.1] WORK    ||
@@ -290,9 +290,9 @@ stage_mode_b_workspace() {                                                      
     fi                                                                                                                # | || [B.2] SM_VE     ||
     return "$T4_EXIT_PROCEED"                                                                                         # | || [B.2] SM_OK     ||
 }                                                                                                                     # | || [B.2] FN_SME    ||
-# DOC: verify_mode_b_in_stage compiles Mode B bins and runs all 1215 public tests.                                    # | || [B.2] DOC_VS1   ||
+# DOC: verify_mode_b_in_stage compiles Mode B bins and runs all 1287 public tests.                                    # | || [B.2] DOC_VS1   ||
 #   Parameters: $1 - staged Mode B root directory created by mktemp.                                                  # | || [B.2] DOC_VS2   ||
-#   Returns / Exit Codes: 0 when all 1215 tests pass and failed == 0, else 1/2.                                       # | || [B.2] DOC_VS3   ||
+#   Returns / Exit Codes: 0 when all 1287 tests pass and failed == 0, else 1/2.                                       # | || [B.2] DOC_VS3   ||
 #   Invariants: Uses isolated CARGO_TARGET_DIR inside $1; never touches host target/.                                 # | || [B.2] DOC_VS4   ||
 #   DAR: [E-LANG-0902 | Rollback] on test/count fail; [E-LANG-0904 | Halt] on leak.                                   # | || [B.2] DOC_VS5   ||
 verify_mode_b_in_stage() {                                                                                            # | || [B.2] FN_VS     ||
@@ -389,7 +389,7 @@ shell_run_action() {                                                            
 # ||   + - [ B.3: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.3   ||
 # ||   : For Everyday Builders: Runs isolated Mode B checks in a clean temp folder and deletes it automatically after.  : || [B.3] HUMAN     ||
 # ||   : For Intermediate Developers: Mirrors every public Track 0..7 parity anchor via read-only symlinks, copies      : || [B.3] INTERMED  ||
-# ||   :   only tracked `validator/omnicheck` crate files without `cipher.rs`, and checks all 1215 public tests.        : || [B.3] INTERMED+ ||
+# ||   :   only tracked `validator/omnicheck` crate files without `cipher.rs`, and checks all 1287 public tests.        : || [B.3] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Implements `shell_body.script` (`zero_python=true`, `no_leak=true`) with : || [B.3] ENGINE    ||
 # ||   :   isolated `CARGO_TARGET_DIR`, trap-safe cleanup & exact T4 exit codes ready for Block 4 & Block 5 dispatch.   : || [B.3] ENGINE+   ||
 # ||   : @body_contract class=shell_body.script | archetype=operational | zero_python=true | no_leak=true               : || [B.3] CONTRACT  ||

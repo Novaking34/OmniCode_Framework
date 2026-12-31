@@ -1017,7 +1017,7 @@ mod tests {                                                                     
         assert!(txt.contains("\"code\":\"E-CLI-0302\"") && txt.contains("\"tryte5\":248"));                          // | || [A.4] T1_CHK    ||
         let mut cat = Vec::new();                                                                                    // | || [A.4] T1_CAT    ||
         render_auditors_catalog(&opts, &mut cat);                                                                    // | || [A.4] T1_CRND   ||
-        assert!(String::from_utf8_lossy(&cat).contains("\"auditor_count\":25"));                                     // | || [A.4] T1_CCK    ||
+        assert!(String::from_utf8_lossy(&cat).contains("\"auditor_count\":28"));                                     // | || [A.4] T1_CCK    ||
     }                                                                                                                // | || [A.4] T1_END    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_render_sec2_never_fail_strict_and_write_faults() {                                                       // | || [A.4] SEC2_FAIL ||

@@ -1,0 +1,445 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+= `omniscaffold` & `omniscaffold_tool` -- Track 7 Zero-Dependency 5-Block Template Stamper Manual
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.2.0-dev, 2026-12-30
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Tri-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: <TRACK 7> : \{Toolchain, Validation, Ops & Publishing}
+:doc-file: validator/omniscaffold/README.adoc
+:doc-id: omnicode.track7.validator.omniscaffold.readme.adoc
+:doc-group: track7.validator.omniscaffold
+:doc-layer: Track 7 Layer 1 - Standalone Template Stamper & Block-by-Block Scaffold Manual
+:doc-archetype: documentation | crate-manual | scaffold-architecture | template-stamper
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-30
+:doc-updated: 2026-12-30
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: track-7-publishing-and-validation
+:doc-chapter: validator/omniscaffold
+:doc-role: Canonical Operator, CLI, Catalog, Block-Slicer & Safety Manual for omniscaffold
+:doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
+:doc-maturity: Option A Open-Border Active (100-Col Tagged Ceiling/Floor; 0x03FF Crate Sealed)
+:doc-seams: twin: README.md | cargo: Cargo.toml | slate: cargo.slate | reg: src/registry.toml | \
+  track: ../../TRACK.adoc | templates: ../templates/ | validator: ../omnicheck/
+:doc-invariants: +<= 100+ cols; zero side walls; 7-bit ASCII; Unix LF; 0 external crates; V2 seal
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: 2 Chronicles 2:10
+:scripture-kjv-text: And, behold, I will give to thy servants, the hewers that cut timber, twenty \
+  thousand measures of beaten wheat...
+:scripture-web: 2 Chronicles 2:14
+:scripture-web-text: ...skillful to work in gold, and in silver, in brass, in iron, in stone, \
+  and in timber... to engrave any manner of engraving, and to devise any device...
+:scripture-principle: Skilled scaffolding prepares every template block in exact measure so human \
+  builders and local CPI-SI models start on square foundations.
+:seal-head: OMNI-SEAL-V2:O:33434ec02b085ea0bcc2bfc0
+:seal-body: bfe0a793315208e5ae682a2db9458bdd2b8351f249368464
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains how omniscaffold creates ready-to-edit 5-Block starter files across all \
+  21 OmniCode file families in one clean command.
+:purpose-intermediate: Documents list, show, stamp (--block / --append-block / --dry-run), \
+  verify-templates, self-audit, and Era MCP RunOmniscaffold flag compatibility.
+:purpose-expert: Pins zero-dep Rust 2024 Rung 0..9 crate architecture, 143-col rail-preserving \
+  placeholder rendering, quarantine path refusal, and omnicheck round-trip proofs.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// Everyday builders scan the stamp commands first; systems architects check exact CLI & rail laws.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph ([quote]) | O.2 Lead, Tri-Audience Abstract & toc::[] | O.3 Backend Conditionals
+// O.4 Scope & Ground Rules | O.5 Shared Vocabulary | O.6 Verified Bounds | O.7 Tri-Audience Model
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TABLE OF CONTENTS ]--------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+`omniscaffold` is OmniCode's zero-dependency Rust 2024 *5-Block Template Stamper*, paired with
+`omniscaffold_tool`. It reads the 155 living schemas across 21 families in `validator/templates/`
+and emits rail-aligned full files or individual blocks (`--block 1..5`, `--append-block 2..5`).
+
+[abstract]
+--
+icon:book[] *For Everyday Builders ({doc-version}, `{doc-status}`):* {purpose-layman} +
+icon:wrench[] *For Intermediate Developers:* {purpose-intermediate} +
+icon:compass[] *For Senior Engineers & CPI-SI Agents:* {purpose-expert}
+--
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & EDITION NOTES ]----------------------- tag::preamble-book-conditionals[]
+
+ifdef::backend-pdf[]
+_Print Edition:_ Compiled from `{doc-id}` (`{doc-version}`, `{doc-interface-rev}`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Live clean-room manual at `{doc-file}` (`{doc-coordinate}`).
+endif::[]
+
+'''
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & GROUND RULES ]--------------------------------- tag::axioms-scope-admonitions[]
+
+[#axioms-scope]
+== Template Stamping Scope, Quarantine Laws, and Crate Boundaries
+
+This manual documents the standalone Rust crate at `validator/omniscaffold/`, pairing 1:1 with
+link:README.md[README.md], link:Cargo.toml[Cargo.toml], link:cargo.slate[cargo.slate],
+link:src/registry.toml[src/registry.toml], and xref:../../TRACK.adoc[Track 7 TRACK.adoc].
+
+[IMPORTANT]
+====
+*Zero-Secret & Zero-Traversal Law:* `omniscaffold` rejects any `--out` path containing `..`,
+backslashes, `.env`, `keys.env`, `_INCOMING`, `_PHONE_REVIEW`, or `cipher.rs`, and refuses to
+overwrite existing files unless `--force` is passed explicitly.
+====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+[#axioms-vocabulary]
+=== Shared Scaffolding Vocabulary
+
+((Single-Block Stamp))(((Scaffolding, Single-Block Stamp)))::
+  Emits exactly one block (`1..5`) from a living template family to uphold the Strict Single-Block
+  Editing Law across human and local-model authoring sessions.
+((Monotonic Append))(((Scaffolding, Monotonic Append)))::
+  Appends Block `K` (`2..5`) onto an existing file only after confirming Block `K-1` exists and
+  Block `K` is absent, preventing out-of-order or duplicated block corruption.
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: VERIFIED BOUNDS ]--------------------------------------- tag::axioms-bounds-checklist[]
+
+[#axioms-bounds]
+=== Verified Crate Bounds
+
+* 21/21 template families and 155/155 living schemas discovered cleanly from `validator/templates/`.
+* Zero external Rust crates, `#![forbid(unsafe_code)]`, and 4-tier external Cargo verification.
+* Closed-wall (`143+1`) and open-border (`+<= 100+`) stamped files pass `omnicheck` at 0 errors.
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------------ tag::axioms-mental-model[]
+
+// Everyday builders orient with list/stamp; systems architects verify 143-col padding & proofs.
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// For everyday builders this body maps the stamper; for systems architects it locks exact seams.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Crate Architecture & Catalog | T.2 CLI Verbs | T.3 Sibling Navigation | T.4 Body Contract
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: WORKSPACE OR TRACK TOPOLOGY TABLE ]------------------ tag::theorem-topology-inventory[]
+
+[#cover-topology]
+== Crate Architecture, Rung 0..9 Ladder, and 21-Family Catalog
+
+`omniscaffold` mounts ten strictly ascending rungs (`0x0001..0x03FF`) over zero third-party crates:
+`build.rs` (Rung 0) -> `error/` (Rung 1) -> `common/` (Rung 2) -> `core.rs` (Rung 3) -> `catalog/`
+(Rung 4) -> `blocks/` (Rung 5) -> `stamp/` (Rung 6) -> `cli/` (Rung 7) -> `lib.rs` (Rung 8) ->
+`main.rs` & `bin/omniscaffold_tool.rs` (Rung 9).
+
+.Verified 21-Family Living Schema Inventory (`validator/templates/`)
+[cols="<2,<4,<2,<2",options="header",stripes=even]
+|===
+| Family Group | Template Directories (`21` Total) | Profiles | Schemas
+
+| Systems Code
+| `c`, `rust`, `go`, `asm`, `ld`
+| `15`
+| `69`
+
+| Build & Ops
+| `cmake`, `makefile`, `shell`, `systemd`, `toml`, `slate`, `frame`
+| `14`
+| `63`
+
+| OmniCode Native
+| `omni`, `tape`, `tablet`
+| `3`
+| `15`
+
+| Docs & Config
+| `adoc`, `md`, `json`, `jsonc`, `yaml`, `modelfile`
+| `11`
+| `12`
+|===
+// --------------------------------------------------------------- end::theorem-topology-inventory[]
+// ---[ T.2: VERIFIED QUICK-START COMMANDS ]-------------------------- tag::theorem-quickstart-cli[]
+
+[#cover-quickstart]
+=== CLI Verbs and Era MCP Compatibility
+
+Every verb supports both positional `<profile>` syntax and `--family`/`--profile` flags so human
+operators, `omni`, and Era MCP (`RunOmniscaffold`) invoke one identical binary contract:
+
+.Template Listing, Single-Block Stamping, and Verification
+[source,bash,linenums]
+----
+omnicode/target/release/omniscaffold list                               # <1>
+omnicode/target/release/omniscaffold stamp --family go --block 1        # <2>
+omnicode/target/release/omniscaffold verify-templates                   # <3>
+omnicode/target/release/omniscaffold_tool --summary                     # <4>
+----
+<1> Prints all 21 living families and 43 profiles discovered from `validator/templates/`.
+<2> Emits Block 1 of a Go source module to stdout with zero disk writes.
+<3> Verifies every one of the 155 disk templates is readable, 7-bit ASCII, and Unix LF.
+<4> Runs the companion catalog and crate baton self-audit binary cleanly.
+// ------------------------------------------------------------------- end::theorem-quickstart-cli[]
+// ---[ T.3: SIBLING NAVIGATION & BEDFRAMING ]-------------------- tag::theorem-sibling-navigation[]
+
+[#cover-navigation]
+=== Sibling Navigation and Bedframing Links
+
+* Track 7 master manifest & governance cover: xref:../../TRACK.adoc#cover-scope[Track 7 TRACK.adoc]
+* Validator peer manual: xref:../omnicheck/README.adoc#cover-scope[omnicheck Manual]
+* Markdown storefront twin: link:README.md[README.md]
+* Crate manifests & ladder SSOT: link:Cargo.toml[Cargo.toml] | link:cargo.slate[cargo.slate] |
+  link:src/registry.toml[src/registry.toml]
+// --------------------------------------------------------------- end::theorem-sibling-navigation[]
+// ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------------- tag::theorem-contract[]
+
+Clean rung ordering, exact 21-family counts, and verified CLI examples orient everyday builders
+while giving systems architects concrete claims to test inside Block 4.
+
+// :body-contract: archetype=documentation.theorem|rooms=4|ceiling_cols=100|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY : Everyday builders verify starter stamps in one command; Systems engineers audit zero
+//       external crates, clippy -D warnings, 4-tier tests, omnicheck batoning & ALGO-02 V2 seals.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Validity vs Soundness | P.2 Hazards | P.3 Bench | P.4 Falsification | P.5 T4 | P.6 Contract
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------ tag::proofs-bridge-validity-soundness[]
+
+[#audit-proofs]
+== Verification Suite, Validity vs. Soundness, and Falsification Proof
+
+Because `omniscaffold` batons up the lower-rung `../omnicheck` library crate in-process, every
+rendered block passes structural verification before writing to disk. *Validity vs. Soundness*
+stays explicitly separated: *Validity* proves Option A framing, `100`-col / `143`-col geometry,
+and ALGO-02 V2 seals (`omnicheck fmt --check`, `rust/toml/slate/md/doc -v`, `seal --verify`);
+*Soundness* proves live stamping, monotonic `--append-block`, `omnicheck` pre-write gating, and
+quarantine refusals across all 4 Clean Water Filter test suites and Era MCP Go `-race` tests.
+
+*Worked Counterexample:* A template file with clean `143`-col rails (`VALID`) that attempts to
+stamp `--out ../.env` is *UNSOUND* and trips fail-closed `[E-SCAF-0202]` / `[E-SCAF-0203]`
+(`NULL:HALT`, exit `2`) even when `--force` is passed.
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: HAZARDS ]-------------------------------------- tag::proofs-hazards-warnings-cautions[]
+
+[#audit-hazards]
+=== Failure Traps: WARNING and CAUTION
+
+[WARNING%unbreakable]
+====
+*Explicit `CARGO_TARGET_DIR` Required:* The Track 7 directory contains colons (`:`). Always export
+`CARGO_TARGET_DIR="${OMNI}/target"` when invoking Cargo directly against `omniscaffold/Cargo.toml`.
+====
+
+[CAUTION%unbreakable]
+====
+*Fail-Closed Secret & Traversal Quarantine:* `omniscaffold` never writes to paths containing `..`,
+backslashes, `.env`, `keys.env`, `_INCOMING`, `_PHONE_REVIEW`, or `cipher.rs`.
+====
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE BENCH ]---------------------------------- tag::proofs-reproducible-bench[]
+
+[#audit-bench]
+=== Reproducible Verification Bench
+
+.Full Build, Clippy, 4-Tier Cargo Tests, Self-Audit & 43-Profile Sweep
+[source,bash,linenums]
+----
+export OMNI="/home/professorseanex/OmniCode/omnicode"
+export T7="${OMNI}/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+export OS="${T7}/validator/omniscaffold"
+export CARGO_TARGET_DIR="${OMNI}/target"
+cargo build --release --manifest-path "$OS/Cargo.toml" --bins && \
+cargo clippy --manifest-path "$OS/Cargo.toml" --all-targets -- -D warnings && \
+cargo test --manifest-path "$OS/Cargo.toml" --lib --bins --tests && \
+cargo test --manifest-path "$OS/Cargo.toml" --doc && \
+"${OMNI}/target/release/omniscaffold" verify-templates && \
+"${OMNI}/target/release/omniscaffold" self-audit && \
+"${OMNI}/target/release/omniscaffold_tool"
+----
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CHECKLIST ]-------------------- tag::proofs-falsification-accessibility[]
+
+[#audit-falsification]
+=== Falsification Criteria
+
+* `cargo clippy --all-targets -- -D warnings`, `--lib --bins --tests`, and `--doc` exit `0`.
+* `omniscaffold list`, `verify-templates`, `self-audit`, and `omniscaffold_tool` exit `0`.
+* `omnicheck fmt --check`, `rust/toml/slate/md/doc -v`, and `seal --verify` report `0` errors.
+* Era MCP `go test -count=1 -race ./tests/...` passes `RunOmniscaffold("list")` cleanly.
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: T4 PROOF MATRIX ]-------------------------------------- tag::proofs-t4-verdict-matrix[]
+
+[#audit-t4-matrix]
+=== Quad-State T4 Scaffolding Proof Matrix
+
+.Quad-State T4 Verification Matrix for `omniscaffold`
+[cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Signal | Closing | Observable State | Required Action
+
+| `+1:CLEAR`
+| `+1:PROCEED`
+| 43 profiles clean, 4 test tiers & V2 seals green
+| Stamp & commit
+
+| `0:CATCH`
+| `0:AWAIT`
+| `--dry-run`, `--help`, or standby probe
+| Hold cleanly
+
+| `-1:THROW`
+| `-1:ROLLBACK`
+| Unknown profile, block order miss, or overwrite
+| Repair CLI / block
+
+| `NULL:TRIPWIRE`
+| `NULL:HALT`
+| Traversal (`..`), `.env*`, `keys.env`, `cipher.rs`
+| Halt fail-closed
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+// :audit-contract: archetype=adoc_proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Premise Verdict Statements | C.2 Downstream Consumers, T4 Switch & 3rd Key Quote
+// C.3 Appendix A (CLI Cheatsheet) & Bibliography | C.4 Reconciliation & Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICT STATEMENTS ]-------------------------- tag::statement-premise-verdict[]
+
+[#statement-verdict]
+== Closing Statement: Verified Track 7 Template Stamper Foundation
+
+Passing Blocks `1..4` locks four structural guarantees for Track 7 and the Track `0..6` layers
+stamped directly through `omniscaffold` and `omniscaffold_tool`:
+
+1. *Batoned Library Architecture (`omnicheck -> omniscaffold`):* Rather than duplicating formatting
+   or auditing parsers, `omniscaffold` consumes the sibling `../omnicheck` crate in-process with
+   zero third-party dependencies and `#![forbid(unsafe_code)]`, proving every stamped block passes
+   structural gates before touching disk (cf. <<omnicode_rust2024>>).
+2. *Strict Single-Block Discipline (`--block` & `--append-block`):* Every one of the `21` living
+   families (`43` profiles / `155` unique schemas) supports single-block extraction and monotonic
+   append ordering (`Block 1 -> 2 -> 3 -> 4 -> 5`) without breaking `143`-col closed walls.
+3. *Fail-Closed Secret & Path Quarantine:* Traversal (`..`), Windows backslashes, `.env*`,
+   `keys.env`, `_INCOMING/`, `_PHONE_REVIEW/`, `.git/`, and `cipher.rs` halt immediately under
+   `[E-SCAF-0202]` / `[E-SCAF-0203]` (`NULL:HALT`, exit `2`) even when `--force` is set.
+4. *Unified CLI & Era MCP Parity:* Both positional `<profile>` and `--family`/`--profile` flags
+   compile into `omnicode/target/release/omniscaffold`, powering `omni`, Era MCP, and human
+   operators from one verified binary (cf. <<omnicode_algo02>>).
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & T4 CLOSING SWITCH ]---------------------- tag::statement-switch-consumers[]
+
+[#statement-handoff]
+=== Downstream Consumers, Active T4 Switch, and Closing Witness
+
+[horizontal,labelwidth=26,itemwidth=74]
+Track 7 `infra/omni`:: Orchestrates `omniscaffold` & `omniscaffold_tool` under content-SHA256
+stamps and the `t7:omniscaffold` slice baton (`make scaffold-audit`, `make scaffold-test`).
+Open-Source-Era MCP:: Invokes `omnicode/target/release/omniscaffold` (`list`, `stamp --family go
+--block 1`) directly from `era/toolbelt/track7.go` during offline-first local agent work.
+Track 0..6 Authors:: Copy verified Blocks `1..5` across C/C++, Rust, Go, ASM, LD, TOML, CMake,
+Makefile, Shell, Systemd, JSON/JSONC, YAML, Modelfile, `.omni`, `.tape`, `.frame`, `.slate`, and
+`.tablet` files with zero manual rail-counting drift.
+Crate Companions:: Pairs 1:1 with link:README.md[README.md], link:Cargo.toml[Cargo.toml],
+link:cargo.slate[cargo.slate], link:src/registry.toml[src/registry.toml], and
+xref:../../TRACK.adoc[TRACK.adoc].
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** `0x03FF` crate baton, `51/51` files `+1:STANDARD`, `43/43` profiles verified,
+  4-tier Clean Water Filter suites, Era MCP Go `-race` tests & `ALGO-02 V2` seals all green.
+* **`0:AWAIT`:** `--dry-run`, `--help`, or stdout preview resting cleanly with zero disk writes.
+* **`-1:ROLLBACK`:** Unknown profile, out-of-order `--append-block`, or existing-file refusal
+  returns cleanly to single-block repair without mutating disk.
+* **`NULL:HALT`:** Path traversal, sovereign-secret path, or internal self-audit trip hard-locks
+  fail-closed at exit `2`.
+
+[quote, "Joshua 2:22 (open:WEB) [C24.60[-+-+-]] -- Derived Block 5 Third Key"]
+____
+They went, and came to the mountain, and stayed there three days, until the pursuers had returned.
+The pursuers sought them throughout all the way, but didn't find them.
+____
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: APPENDIX A & BIBLIOGRAPHY ]------------------------------- tag::statement-back-matter[]
+
+[appendix]
+[#appendix-cli-cheatsheet]
+== Everyday Operator CLI Cheatsheet (`omniscaffold` & `omniscaffold_tool`)
+
+.Compact Daily Commands (Run From `omnicode/`)
+[source,bash]
+----
+BIN="./target/release/omniscaffold"
+TOOL="./target/release/omniscaffold_tool"
+
+"$BIN" list                                    # List 21 families / 43 profiles
+"$BIN" inspect rust.mod                        # Inspect 5 block files & bounds
+"$BIN" block go 1                              # Print Block 1 Go template
+"$BIN" stamp --family rust --block 1           # Era MCP flag-compatible stamp
+"$BIN" stamp rust --id demo.x --out /tmp/x.rs  # Stamp full 5-Block Rust file
+"$BIN" verify-templates                        # Verify all 155 disk templates
+"$BIN" self-audit                              # Run crate 0x03FF self-audit
+"$TOOL"                                        # Run 4-stage live 43-profile sweep
+----
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[omnicode_rust2024,1]]] The Rust Project Developers. _The Rust Edition Guide: Rust 2024_.
+  Rust Foundation Documentation, 2024.
+* [[[omnicode_algo02,2]]] CreativeWorkzStudio LLC (Seanje Lenox-Wise & Silas Oren). _ALGO-02:
+  Scripture Dual-Witness Hash Ledger Algorithm & Mode A/B Specification_. OmniCode BIOS, 2026.
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// WHY: Everyday builders and Systems architects confirm Block 5 matches Block 1 and V2 seals 1:1.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Joshua 2:22 (open:WEB) [C24.60[-+-+-]]
+// :scripture-third-key-text: "They went, and came to the mountain, and stayed there three days,
+//   until the pursuers had returned. The pursuers sought them throughout all the way, but didn't
+//   find them."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

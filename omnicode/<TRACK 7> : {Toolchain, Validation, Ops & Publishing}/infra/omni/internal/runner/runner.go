@@ -6,7 +6,7 @@
 // || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
 // || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, chassis, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
 // || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
-// || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect 0-dep Go guarantees.    | || [M.0] ITEM_4    ||
+// || | - [M.8]      Tri-Audience Purpose  : Everyday Builder, Intermediate Dev & Senior/CPI-SI 0-dep Go guarantees.    | || [M.0] ITEM_4    ||
 // || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
@@ -16,30 +16,30 @@
 // || | @id            omnicode.track7.infra.omni.runner                                                                | || [M.2] ID        ||
 // || | @group         track7.infra.omni                                                                                | || [M.2] GROUP     ||
 // || | @layer         Track 7 Layer 3 - Toolchain Autonomic Nervous System Conductor                                   | || [M.2] LAYER     ||
-// || | @archetype     operational | zero_dep_go_package                                                                | || [M.2] KIND      ||
+// || | @archetype     go_pkg | operational | std_only | zero_deps | cgo_disabled | tier_1_working                      | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <conductor> [ go_runner_core ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
 // || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-30                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-31                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                          | || [M.4] SYSTEM    ||
-// || | @role          Dispatch Status, Alias, Elastic CMake/Ninja, Cargo, Go, Analyze, Format, Seal & Gate Commands    | || [M.4] ROLE      ||
+// || | @role          Dispatch Status, Alias, Elastic CMake/Ninja, Cargo, Go, Scaffold, Era, Format, Seal & Gate Verbs | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 5/5 +1:STANDARD Target)                                       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | || [M.5] PROFILE   ||
-// || | @scale         O(P + N) over command pipeline steps and discovered Track files                                  | || [M.5] SCALE     ||
+// || | @scale         O(P + N) over command pipeline steps and discovered Track 0/7 files                              | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
 // || | @tags          domain:toolchain lang:go pkg:runner ninja:cached ram_elastic:true cgo:false zero_deps:true       | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
-// || | @seams         in: workspace + presets + concurrency | out: cmd/omni + tests/unit                               | || [M.6] WIRING    ||
+// || | @seams         in: workspace + presets + concurrency | out: cmd/omni + tests/{common,functional,unit,int,sys}   | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | || [M.6] INVAR 1   ||
 // || |                2. Injects `CARGO_TARGET_DIR=<wsRoot>/target` and RAM-elastic `--parallel`/`-j` caps cleanly.    | || [M.6] INVAR 2   ||
 // || |                3. Reconfigures CMake only on missing cache, `--reconfigure`, or colon-bearing `CMAKE_HOME`.     | || [M.6] INVAR 3   ||
@@ -52,17 +52,20 @@
 // ||   :   "A wicked messenger falls into trouble, but a trustworthy envoy gains healing." [C68.240[++++-]]            : || [WEB +1] TXT    ||
 // ||   :   Coordinates: [C70.116[00-++]] (Proverbs 25:13) | [C68.240[++++-]] (Proverbs 13:17) dual-witness anchor      : || [M.7] ANCHOR    ||
 // ||   : @principle     A faithful runner dispatches exact cached steps with zero path drift or stale rebuilds.        : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:93baafda9af3b0331d5f62cc:632b7ad1168b407af777be8427f819cf80a087d1381274b4      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:b7d87865dec891c1c2309c29:d2a97d2495abe8a24bf76ce369af07c27f7e11acb8420d55      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
-// ||   :   For Everyday Builders: Turns multi-line CMake, Cargo, Go, analyze, format, seal, and audit commands into    : || [M.8] HUMAN     ||
-// ||   :     short, predictable invocations (`omni status`, `omni build t0`, `omni analyze t0`, `omni gate t0`).       : || [M.8] HUMAN+    ||
-// ||   :   For Systems Programmers & Architects: Serves as the CPI-SI autonomic nerve across Track 0 and 7,            : || [M.8] ENGINE    ||
-// ||   :     eliminating Track 0 Ninja 62/62 rebuild loops via colon-free aliases and RAM-elastic baton staging.       : || [M.8] ENGINE+   ||
+// ||   :   For Everyday Builders: Turns multi-line CMake, Cargo, Go, scaffold, Wi-Fi, Era, format, seal & gate tasks   : || [M.8] HUMAN     ||
+// ||   :     into short, predictable commands (`omni status`, `omni build t7`, `omni scaffold-audit`, `omni gate t7`). : || [M.8] HUMAN+    ||
+// ||   :   For Intermediate Developers: Routes 14 Track 7 test rungs (`omnicheck`, `omniscaffold`, 4 Go `-race` suites): || [M.8] INTERMED  ||
+// ||   :     5 Track 7 lint rungs, 20 ops/era verbs, `OMNI_FORCE=1`, and passthrough `ExtraArgs` cleanly.              : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Serves as the CPI-SI autonomic nerve across Track 0 and 7,            : || [M.8] ENGINE    ||
+// ||   :     eliminating Ninja rebuild loops via colon-free aliases, RAM-elastic pools, and earned slice batons.       : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
-// ||   : @metadata_contract archetype=go_metadata | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true     : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract archetype=go_metadata.pkg | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard                                                       : || [M.9] CONTR_2   ||
 // ||   : Identity, 0-dep Go boundary & ALGO-02 witness locked; yielding Static Hemisphere X to Block 2 Opening.        : || [M.9] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
@@ -71,12 +74,12 @@
 // || Level 2 Chambers: [O.0] Index | O.1 Imports | O.2 Status | O.3 Pins | O.4 Corridor | O.5 Types | O.6 Gate           || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Core Runner Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [REQ] O.0 INDEX ||
-// || | - [class]  go_pkg : Core `package runner` file parsing flags, caching CMake & dispatching Track 0/7 gates.      | || [O.0] HOST_CLS  ||
+// || | - [class]  go_opening.pkg : Core `package runner` file parsing flags, caching CMake & dispatching Track 0/7.    | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] Package & Imports  : Pure Go 1.26 stdlib + internal `presets` & `workspace` packages only.     | || [O.0] ITEM_1    ||
 // || | - [O.2]    [REQ] Status & Exits     : Quad-state `StatusCode` (-2..-1..0..+1) & POSIX exit constants (0/1/2).   | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5 & bit/trit ladder constants matching sibling Go files.    | || [O.0] ITEM_3    ||
 // || | - [O.4]    Elastic Corridor         : MIN=16 / IDEAL=64 / MAX=256 bounds for Block 4 triad verification.        | || [O.0] ITEM_4    ||
-// || | - [O.5..6] Types, Model & Gate      : `Options` (incl. `Jobs`), `Context`, dual model & `@intake_posture` gate. | || [O.0] ITEM_5    ||
+// || | - [O.5..6] Types, Model & Gate      : `Options` (incl. `ExtraArgs`), `Context`, Tri-Audience & Intake Gate.     | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Package Identity & Pure Go Stdlib Imports | Z=0 THRESHOLD ]--------------------------------------------+ || [REQ] O.1 IMPORT||
 // || | DOC: WHAT - Declares `package runner` with pure Go stdlib I/O, exec, strconv & internal preset/workspace pkgs.  | || [O.1] DOC_WHAT  ||
@@ -141,8 +144,8 @@ const (                                                                         
     RunnerBufferCap      uint32 = 64                                                                                 // | || [O.4] BUF=64    ||
 )                                                                                                                    // | || [O.4] ENV_E     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-// || +---[ O.5: Parsed Options, Context & Dual-Audience Projection | Z=0 TYPES ]---------------------------------------+ || [O.5] TYPES     ||
-// || | DOC: WHAT - Defines CLI `Options` (including RAM-capped `Jobs`) and discovered runtime `Context` struct.        | || [O.5] DOC_WHAT  ||
+// || +---[ O.5: Parsed Options, Context & Tri-Audience Projection | Z=0 TYPES ]----------------------------------------+ || [O.5] TYPES     ||
+// || | DOC: WHAT - Defines CLI `Options` (incl. `Jobs` & `ExtraArgs`) and discovered runtime `Context` struct.         | || [O.5] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps CLI flag state and discovered workspace handles strictly typed ahead of Block 3 dispatch.     | || [O.5] DOC_WHY   ||
 // || | DOC: HOW  - Exports `Options` and `Context` structs populated by `ParseArgs()` and `openContext()`.             | || [O.5] DOC_HOW   ||
 // Options configures CLI execution flags parsed across `omni` invocations.                                          // | || [O.5] DOC_OPT   ||
@@ -150,6 +153,7 @@ type Options struct {                                                           
     Command     string                                                                                               // | || [O.5] OPT_CMD   ||
     Target      string                                                                                               // | || [O.5] OPT_TGT   ||
     SubArg      string                                                                                               // | || [O.5] OPT_SUB   ||
+    ExtraArgs   []string                                                                                             // | || [O.5] OPT_EXT   ||
     Preset      string                                                                                               // | || [O.5] OPT_PRE   ||
     Label       string                                                                                               // | || [O.5] OPT_LBL   ||
     StartDir    string                                                                                               // | || [O.5] OPT_DIR   ||
@@ -172,13 +176,16 @@ type Context struct {                                                           
     ErrOut   io.Writer                                                                                               // | || [O.5] CTX_ERR   ||
 }                                                                                                                    // | || [O.5] CTX_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.5] END       ||
-// ||   + - [ O.5b: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+// ||   + - [ O.5b: Tri-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Sets pure stdlib imports, exit codes, and CLI flags upfront before any tool runs.      : || [O.5] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Isolates Static Hemisphere X contracts ahead of Block 3 orchestration.  : || [O.5] ENGINE    ||
+// ||   : For Intermediate Developers: Locks `Options` (incl. passthrough `ExtraArgs` & `Force`), `Context`, and POSIX  : || [O.5] INTERMED  ||
+// ||   :   exit constants cleanly inside Block 2 ahead of Block 3 parsing, Track 0/7 builds, and Block 5 dispatch.     : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Isolates Static Hemisphere X contracts ahead of Block 3 orchestration.  : || [O.5] ENGINE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
-// ||   : @intake_posture class=go_pkg | archetype=operational | wx_safe=true | zero_deps=true | cgo=false              : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                           : || [O.6] POSTURE+  ||
+// ||   : @intake_posture class=go_opening.pkg | archetype=operational | wx_safe=true | zero_deps=true | cgo=false      : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true | audience=tri            : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ schema_tier=standard                                                                         : || [O.6] POSTURE2  ||
 // ||   : Equilibrium Confirmed: All runner option flags, exit codes, and pure stdlib imports locked at t = 0.          : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -186,10 +193,10 @@ type Context struct {                                                           
 // || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Subcommand Engine & Cache Controller     | [Z:+1] BODY     || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Org | [B.1] Args & Context | [B.2] Cache & Exec | [B.3] Commands | [B.4] WHY & Contract         || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// || +---[ B.0: Internal Org Chart & Structural Flow (class=go_pkg | B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]-----------+ || [B.0] ORG CHART ||
-// || | - [B.1] [Square]   Args & Context : `ParseArgs()` (incl. `-j`/`--jobs`), `openContext()`, `resolveTargets()`.   | || [B.0] ITEM_1    ||
+// || +---[ B.0: Internal Org Chart & Structural Flow (class=go_body.pkg | B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]------+ || [B.0] ORG CHART ||
+// || | - [B.1] [Square]   Args & Context : `ParseArgs()` (incl. `ExtraArgs` & `OMNI_FORCE`), `openContext`, targets.   | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> Cache & Exec   : `NeedsCMakeConfigure()`, elastic `runCMakeBuild()`, `runCmd()` helpers.     | || [B.0] ITEM_2    ||
-// || | - [B.3] <Triangle> Subcommands    : `cmdStatus` (headroom), `cmdAlias`, `build`, `test`, `lint`, `fmt`, `gate`. | || [B.0] ITEM_3    ||
+// || | - [B.3] <Triangle> Subcommands    : `status`, `alias`, `env`, `build`, 14-rung `test`, 5-rung `lint`, `gate`.   | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   WHY & Contract : Zero-rebuild cache discipline & `@body_contract` yielding cleanly to Audit. | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Argument Parsing, Help Text & Context Resolution | Z=0 PARSE ]--------------------------------+ || [B.1] ARGS      ||
@@ -224,6 +231,18 @@ func writeHelp(out io.Writer) {                                                 
     _, _ = fmt.Fprintln(out, "  cloud [status|audit|calibrate] Run agy_cloud_setup.sh ops")                          // | || [B.1] HLP_13E6  ||
     _, _ = fmt.Fprintln(out, "  airlock-pickup [status|pickup|tunnel|install-systemd] Pickup ops")                   // | || [B.1] HLP_13E7  ||
     _, _ = fmt.Fprintln(out, "  tui [status|self-audit] Inspect CPI-SI TUI workbench posture")                       // | || [B.1] HLP_13E8  ||
+    _, _ = fmt.Fprintln(out, "  scaffold [args...]    Invoke Track 7 omniscaffold stamper")                          // | || [B.1] HLP_13E9  ||
+    _, _ = fmt.Fprintln(out, "  scaffold-list [fam]   List 43 omniscaffold profiles & families")                     // | || [B.1] HLP_13EA  ||
+    _, _ = fmt.Fprintln(out, "  scaffold-audit        Run omniscaffold self-audit & rust audit")                     // | || [B.1] HLP_13EB  ||
+    _, _ = fmt.Fprintln(out, "  scaffold-test         Run omniscaffold Cargo 4-stage test suite")                    // | || [B.1] HLP_13EC  ||
+    _, _ = fmt.Fprintln(out, "  systemd-audit         Audit Track 7 infra/systemd units")                            // | || [B.1] HLP_13ED  ||
+    _, _ = fmt.Fprintln(out, "  yaml-audit            Audit .github/workflows YAML files")                           // | || [B.1] HLP_13EE  ||
+    _, _ = fmt.Fprintln(out, "  modelfile-audit       Audit .[open-source-era]/modelfiles/*")                        // | || [B.1] HLP_13EF  ||
+    _, _ = fmt.Fprintln(out, "  wifi-status           Show NetworkManager 4-tier Wi-Fi status")                      // | || [B.1] HLP_13EG  ||
+    _, _ = fmt.Fprintln(out, "  wifi-guard [sub]      Run cpi_si_wifi_guard.sh (status|check|dry)")                  // | || [B.1] HLP_13EH  ||
+    _, _ = fmt.Fprintln(out, "  era-status            Show Open-Source-Era substrate status")                        // | || [B.1] HLP_13EI  ||
+    _, _ = fmt.Fprintln(out, "  era-doctor            Run Open-Source-Era doctor readiness check")                   // | || [B.1] HLP_13EJ  ||
+    _, _ = fmt.Fprintln(out, "  era-tui [args...]     Launch or inspect Open-Source-Era TUI")                        // | || [B.1] HLP_13EK  ||
     _, _ = fmt.Fprintln(out, "  analyze [t0]          Run baton-staged gcc -fanalyzer + clang-tidy")                 // | || [B.1] HLP_13F   ||
     _, _ = fmt.Fprintln(out, "  verify [auto|t0|t7]   Run DAG-smart baton-gated full verification")                  // | || [B.1] HLP_13G   ||
     _, _ = fmt.Fprintln(out, "  baton [status|clean]  Inspect or clear test_batons receipts")                        // | || [B.1] HLP_13H   ||
@@ -242,8 +261,18 @@ func parsePositiveJobs(raw string) (int, error) {                               
 // ParseArgs validates POSIX flags and subcommand arguments deterministically.                                       // | || [B.1] DOC_PA    ||
 func ParseArgs(args []string) (Options, error) {                                                                     // | || [B.1] FN_PA     ||
     opts := Options{Target: "all", SubArg: "list"}                                                                   // | || [B.1] DEF_OPT   ||
+    if v, ok := workspace.LookupConfigEnv("OMNI_FORCE"); ok && v == "1" {                                            // | || [B.1] PA_EFRC   ||
+        opts.Force = true                                                                                            // | || [B.1] PA_SFRC   ||
+    }                                                                                                                // | || [B.1] PA_ENDF   ||
     var pos []string                                                                                                 // | || [B.1] SL_POS    ||
     for i := 0; i < len(args); i++ {                                                                                 // | || [B.1] LP_ARG    ||
+        if len(pos) == 1 {                                                                                           // | || [B.1] CHK_PAS   ||
+            cmd0 := strings.ToLower(pos[0])                                                                          // | || [B.1] CMD0_LW   ||
+            if cmd0 == "scaffold" || cmd0 == "era-tui" {                                                             // | || [B.1] IF_PAS    ||
+                opts.ExtraArgs = append([]string{}, args[i:]...)                                                     // | || [B.1] CAP_EXT   ||
+                break                                                                                                // | || [B.1] BRK_PAS   ||
+            }                                                                                                        // | || [B.1] END_PAS   ||
+        }                                                                                                            // | || [B.1] END_CPAS  ||
         a := args[i]                                                                                                 // | || [B.1] CUR_ARG   ||
         switch a {                                                                                                   // | || [B.1] SW_ARG    ||
         case "-h", "--help":                                                                                         // | || [B.1] FL_HLP    ||
@@ -346,7 +375,7 @@ func openContext(opts Options, out, errOut io.Writer) (*Context, error) {       
     if err != nil {                                                                                                  // | || [B.1] CHK_ME    ||
         return nil, err                                                                                              // | || [B.1] RET_ME    ||
     }                                                                                                                // | || [B.1] END_ME    ||
-    if strings.TrimSpace(os.Getenv("OMNI_FORCE")) == "1" {                                                           // | || [B.1] ENV_FRC   ||
+    if v, ok := workspace.LookupConfigEnv("OMNI_FORCE"); ok && v == "1" {                                            // | || [B.1] ENV_FRC   ||
         opts.Force = true                                                                                            // | || [B.1] SET_EFRC  ||
     }                                                                                                                // | || [B.1] END_EFRC  ||
     return &Context{                                                                                                 // | || [B.1] RET_CTX   ||
@@ -629,6 +658,7 @@ func (c *Context) cmdEnv() error {                                              
     _, _ = fmt.Fprintf(c.Out, "CARGO_TARGET_DIR=%s\n", ctd)                                                          // | || [B.3] E_CTD     ||
     _, _ = fmt.Fprintf(c.Out, "OMNI_ALIASES_DIR=%s\n", workspace.AliasesRoot(c.Root))                                // | || [B.3] E_AL      ||
     _, _ = fmt.Fprintf(c.Out, "OMNICHECK_BIN=%s\n", c.omnicheckPath())                                               // | || [B.3] E_OC      ||
+    _, _ = fmt.Fprintf(c.Out, "OMNISCAFFOLD_BIN=%s\n", c.omniscaffoldPath())                                         // | || [B.3] E_OS      ||
     _, _ = fmt.Fprintf(c.Out, "GO_BIN=%s\nCARGO_BIN=%s\nCMAKE_BIN=%s\nNINJA_BIN=%s\n",                               // | || [B.3] E_BINS    ||
         tools.Go, tools.Cargo, tools.CMake, tools.Ninja)                                                             // | || [B.3] E_ARGS    ||
     return nil                                                                                                       // | || [B.3] ENV_OK    ||
@@ -662,10 +692,16 @@ func (c *Context) buildTrack(tid string) error {                                
             manifest, "--release", "--bins"); err != nil {                                                           // | || [B.3] T7_C2     ||
             return err                                                                                               // | || [B.3] ERR_T7C   ||
         }                                                                                                            // | || [B.3] END_T7C   ||
+        scfMan := filepath.Join(td.AbsPath, opsRelScaffoldDir, "Cargo.toml")                                         // | || [B.3] T7_SMAN   ||
+        if err := c.runCmd(td.AbsPath, nil, "cargo", "build", "--manifest-path",                                     // | || [B.3] T7_SCRG   ||
+            scfMan, "--release", "--bins"); err != nil {                                                             // | || [B.3] T7_SC2    ||
+            return err                                                                                               // | || [B.3] ERR_T7S   ||
+        }                                                                                                            // | || [B.3] END_T7S   ||
         goDir := filepath.Join(td.AbsPath, ts.GoModule)                                                              // | || [B.3] GO_DIR    ||
         dstBin := filepath.Join(c.Root, c.Manifest.Workspace.OmniBin)                                                // | || [B.3] DST_BIN   ||
         tmpBin := dstBin + ".new"                                                                                    // | || [B.3] TMP_BIN   ||
-        if err := c.runCmd(goDir, []string{"CGO_ENABLED=0"}, "go", "build",                                          // | || [B.3] DO_GOB    ||
+        goEnv := []string{"CGO_ENABLED=0", "GOPROXY=off"}                                                            // | || [B.3] GO_BENV   ||
+        if err := c.runCmd(goDir, goEnv, "go", "build",                                                              // | || [B.3] DO_GOB    ||
             "-trimpath", "-o", tmpBin, "./cmd/omni"); err != nil {                                                   // | || [B.3] GOB_ARGS  ||
             return err                                                                                               // | || [B.3] ERR_GOB   ||
         }                                                                                                            // | || [B.3] END_GOB   ||
@@ -874,10 +910,26 @@ func (c *Context) runTrack7TestRung(                                            
     case "rust_sys_auditors":                                                                                        // | || [B.3] R_SYSA    ||
         return c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", manifest,                               // | || [B.3] RUN_SA1   ||
             "--test", "system_tests", "auditors::")                                                                  // | || [B.3] RUN_SA2   ||
+    case "rust_scaffold":                                                                                            // | || [B.3] R_SCF     ||
+        scfMan := filepath.Join(td.AbsPath, opsRelScaffoldDir, "Cargo.toml")                                         // | || [B.3] SCF_MAN   ||
+        return c.runCmd(td.AbsPath, nil, "cargo", "test", "--manifest-path", scfMan)                                 // | || [B.3] RUN_SCF   ||
     case "go_vet":                                                                                                   // | || [B.3] R_GV      ||
-        return c.runCmd(goDir, nil, "go", "vet", "./...")                                                            // | || [B.3] RUN_GV    ||
+        return c.runCmd(goDir, []string{"CGO_ENABLED=0", "GOPROXY=off"}, "go", "vet", "./...")                       // | || [B.3] RUN_GV    ||
     case "go_race":                                                                                                  // | || [B.3] R_GR      ||
-        return c.runCmd(goDir, nil, "go", "test", "-count=1", "-race", "./tests/...")                                // | || [B.3] RUN_GR    ||
+        return c.runCmd(goDir, []string{"GOPROXY=off"},                                                              // | || [B.3] RUN_GR    ||
+            "go", "test", "-count=1", "-race", "./tests/...")                                                        // | || [B.3] RUN_GR2   ||
+    case "go_links_race":                                                                                            // | || [B.3] R_GLK     ||
+        lkDir := filepath.Join(td.AbsPath, opsRelLinksDir)                                                           // | || [B.3] LK_DIR    ||
+        return c.runCmd(lkDir, []string{"GOPROXY=off"},                                                              // | || [B.3] RUN_GLK   ||
+            "go", "test", "-count=1", "-race", "./tests/...")                                                        // | || [B.3] RUN_GLK2  ||
+    case "go_bridge_race":                                                                                           // | || [B.3] R_GBR     ||
+        brDir := filepath.Join(td.AbsPath, opsRelBridgeDir)                                                          // | || [B.3] BR_DIR    ||
+        return c.runCmd(brDir, []string{"GOPROXY=off"},                                                              // | || [B.3] RUN_GBR   ||
+            "go", "test", "-count=1", "-race", "./tests/...")                                                        // | || [B.3] RUN_GBR2  ||
+    case "go_pdf_race":                                                                                              // | || [B.3] R_GPDF    ||
+        pdDir := filepath.Join(td.AbsPath, opsRelPDFDir)                                                             // | || [B.3] PD_DIR    ||
+        return c.runCmd(pdDir, []string{"GOPROXY=off"},                                                              // | || [B.3] RUN_GPDF  ||
+            "go", "test", "-count=1", "-race", "./tests/...")                                                        // | || [B.3] RUN_GPDF2 ||
     default:                                                                                                         // | || [B.3] R_DEF     ||
         return fmt.Errorf("unsupported Track 7 test rung %q", label)                                                 // | || [B.3] ERR_DEF   ||
     }                                                                                                                // | || [B.3] END_SW7   ||
@@ -1014,6 +1066,7 @@ func (c *Context) lintTrack7(ts presets.TrackSpec, td workspace.TrackDir) error 
         ldg = LoadBatonLedger(c.Root)                                                                                // | || [B.3] LD_LLDG   ||
     }                                                                                                                // | || [B.3] END_LDR   ||
     manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                          // | || [B.3] L7_MAN    ||
+    scfMan := filepath.Join(td.AbsPath, opsRelScaffoldDir, "Cargo.toml")                                             // | || [B.3] L7_SMAN   ||
     goDir := filepath.Join(td.AbsPath, ts.GoModule)                                                                  // | || [B.3] L7_GO     ||
     type lintSpec struct {                                                                                           // | || [B.3] L7_SPEC   ||
         label, key, rail string                                                                                      // | || [B.3] L7_FLD    ||
@@ -1027,14 +1080,28 @@ func (c *Context) lintTrack7(ts presets.TrackSpec, td workspace.TrackDir) error 
                     manifest, "--all-targets", "--", "-D", "warnings")                                               // | || [B.3] L7_R1C2   ||
             },                                                                                                       // | || [B.3] L7_R1E    ||
         },                                                                                                           // | || [B.3] L7_R1X    ||
+        {                                                                                                            // | || [B.3] L7_R1SB   ||
+            label: "rust_scaffold_clippy", key: "t7:lint:rust_scaffold_clippy", rail: "semantic",                    // | || [B.3] L7_R1SM   ||
+            run: func() error {                                                                                      // | || [B.3] L7_R1SF   ||
+                return c.runCmd(td.AbsPath, nil, "cargo", "clippy", "--manifest-path",                               // | || [B.3] L7_R1SC   ||
+                    scfMan, "--all-targets", "--", "-D", "warnings")                                                 // | || [B.3] L7_R1SC2  ||
+            },                                                                                                       // | || [B.3] L7_R1SE   ||
+        },                                                                                                           // | || [B.3] L7_R1SX   ||
         {                                                                                                            // | || [B.3] L7_R2B    ||
             label: "go_vet", key: "t7:test:go_vet", rail: "semantic",                                                // | || [B.3] L7_R2M    ||
-            run: func() error { return c.runCmd(goDir, nil, "go", "vet", "./...") },                                 // | || [B.3] L7_R2F    ||
+            run: func() error {                                                                                      // | || [B.3] L7_R2F    ||
+                env := []string{"CGO_ENABLED=0", "GOPROXY=off"}                                                      // | || [B.3] L7_R2E0   ||
+                return c.runCmd(goDir, env, "go", "vet", "./...")                                                    // | || [B.3] L7_R2C    ||
+            },                                                                                                       // | || [B.3] L7_R2E    ||
         },                                                                                                           // | || [B.3] L7_R2X    ||
         {                                                                                                            // | || [B.3] L7_R3B    ||
             label: "self_audit", key: "t7:lint:self_audit", rail: "mixed",                                           // | || [B.3] L7_R3M    ||
             run: func() error { return c.runCmd(c.Root, nil, c.omnicheckPath(), "self-audit") },                     // | || [B.3] L7_R3F    ||
         },                                                                                                           // | || [B.3] L7_R3X    ||
+        {                                                                                                            // | || [B.3] L7_R4B    ||
+            label: "scaffold_self_audit", key: "t7:lint:scaffold_self_audit", rail: "mixed",                         // | || [B.3] L7_R4M    ||
+            run: func() error { return c.runCmd(c.Root, nil, c.omniscaffoldPath(), "self-audit") },                  // | || [B.3] L7_R4F    ||
+        },                                                                                                           // | || [B.3] L7_R4X    ||
     }                                                                                                                // | || [B.3] L7_REND   ||
     cached, executed := 0, 0                                                                                         // | || [B.3] L7_CNT    ||
     for _, r := range rungs {                                                                                        // | || [B.3] LP_L7     ||
@@ -1043,6 +1110,8 @@ func (c *Context) lintTrack7(ts presets.TrackSpec, td workspace.TrackDir) error 
             toolBin := ""                                                                                            // | || [B.3] TB_L7     ||
             if r.label == "self_audit" {                                                                             // | || [B.3] IF_SA     ||
                 toolBin = c.omnicheckPath()                                                                          // | || [B.3] SET_TB    ||
+            } else if r.label == "scaffold_self_audit" {                                                             // | || [B.3] IF_SSA    ||
+                toolBin = c.omniscaffoldPath()                                                                       // | || [B.3] SET_STB   ||
             }                                                                                                        // | || [B.3] END_SA    ||
             if d, dErr := Track7LintRungDigest(c.Root, td, r.label, toolBin); dErr == nil {                          // | || [B.3] DIG_L7    ||
                 dig = d                                                                                              // | || [B.3] SET_LD7   ||
@@ -1066,7 +1135,7 @@ func (c *Context) lintTrack7(ts presets.TrackSpec, td workspace.TrackDir) error 
         }                                                                                                            // | || [B.3] END_ML7   ||
     }                                                                                                                // | || [B.3] END_LPL   ||
     _, _ = fmt.Fprintf(c.Out,                                                                                        // | || [B.3] PRT_LS    ||
-        "OMNI [lint t7] rungs=3 cached=%d executed=%d VERDICT: +1:PROCEED\n", cached, executed)                      // | || [B.3] PRT_LS2   ||
+        "OMNI [lint t7] rungs=5 cached=%d executed=%d VERDICT: +1:PROCEED\n", cached, executed)                      // | || [B.3] PRT_LS2   ||
     return nil                                                                                                       // | || [B.3] OK_LT7    ||
 }                                                                                                                    // | || [B.3] END_LT7   ||
                                                                                                                      // | || [B.3] SP_B3E    ||
@@ -1128,10 +1197,12 @@ func isOptionACandidate(path string, raw []byte) bool {                         
     base := filepath.Base(path)                                                                                      // | || [B.3] BASE_N    ||
     ext := strings.ToLower(filepath.Ext(base))                                                                       // | || [B.3] EXT_N     ||
     supported := base == "CMakeLists.txt" || base == "go.mod" || base == "Makefile" ||                               // | || [B.3] SUP_B     ||
+        strings.HasPrefix(base, "Modelfile") ||                                                                      // | || [B.3] SUP_MF    ||
         ext == ".h" || ext == ".c" || ext == ".cpp" || ext == ".hpp" ||                                              // | || [B.3] SUP_E1    ||
         ext == ".go" || ext == ".rs" || ext == ".toml" || ext == ".tablet" ||                                        // | || [B.3] SUP_E2    ||
         ext == ".frame" || ext == ".slate" || ext == ".cmake" ||                                                     // | || [B.3] SUP_E3    ||
-        ext == ".sh" || ext == ".omni" || ext == ".tape"                                                             // | || [B.3] SUP_E4    ||
+        ext == ".sh" || ext == ".omni" || ext == ".tape" ||                                                          // | || [B.3] SUP_E4    ||
+        ext == ".service" || ext == ".timer"                                                                         // | || [B.3] SUP_E5    ||
     if !supported {                                                                                                  // | || [B.3] NOT_SUP   ||
         return false                                                                                                 // | || [B.3] RET_NSUP  ||
     }                                                                                                                // | || [B.3] END_NSUP  ||
@@ -1482,11 +1553,14 @@ func (c *Context) gateTrack(tid string) error {                                 
     return nil                                                                                                       // | || [B.3] GATE_OK   ||
 }                                                                                                                    // | || [B.3] GATE_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-// ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
-// ||   : For Everyday Builders: Runs every Track's build, test, format, and seal checks through short `omni` commands. : || [B.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Eliminates host-path coupling via `target/.aliases/` symlinks, checks   : || [B.4] ENGINE    ||
-// ||   :   `CMakeCache.txt` against colons, skips 0-byte stubs in `fmt`, and enforces RAM-elastic `--parallel`/`-j`.   : || [B.4] ENGINE+   ||
-// ||   : @body_contract class=go_pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true               : || [B.4] CONTRACT  ||
+// ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+// ||   : For Everyday Builders: Runs every Track's build, test, lint, format, seal, scaffold, Wi-Fi & Era checks.      : || [B.4] HUMAN     ||
+// ||   : For Intermediate Developers: Orchestrates 14 Track 7 test rungs, 5 lint rungs, `omniscaffold` release builds, : || [B.4] INTERMED  ||
+// ||   :   colon-free `target/.aliases/` CMake warmth, env-guarded `OMNI_FORCE`, and RAM-elastic `--parallel`/`-j`.    : || [B.4] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep `go_body.pkg` conductor core (`CGO_ENABLED=0`, `GOPROXY=off`)  : || [B.4] ENGINE    ||
+// ||   :   isolating subcommand implementations from Block 4 preflight calipers and Block 5 `ExecuteFrom` dispatch.    : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=go_body.pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true          : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=3                                           : || [B.4] CONTRACT+ ||
 // ||   : Core runner subcommands sealed inside 143+1 cols; yielding cleanly to Block 4 Cell-Level DAR Bench.           : || [B.4] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -1494,13 +1568,13 @@ func (c *Context) gateTrack(tid string) error {                                 
 // || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Core Runner Bench      | [Z:+1] AUDIT    || [Z:+1] AUDIT    ||
 // || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// || +---[ A.0: QA INDEX & Core Runner Cell Bench (class=go_pkg | A.0->A.1..A.6) | Z=0 BENCH ]-------------------------+ || [A.0] QA_INDEX  ||
+// || +---[ A.0: QA INDEX & Core Runner Cell Bench (class=go_audit.pkg | A.0->A.1..A.6) | Z=0 BENCH ]-------------------+ || [A.0] QA_INDEX  ||
 // || | - [A.1] [VERIFY]   Always Pass  : `VerifyRunnerCalipers()` checks Rev 5, trit/bit ladder & MIN..MAX bounds.     | || [A.0] ITEM_1    ||
 // || | - [A.2] [VALIDATE] Never Fail   : `RunnerBoundsProbe()` proves out-of-corridor values fail closed to ROLLBACK.  | || [A.0] ITEM_2    ||
-// || | - [A.3] [ASSERT]   Assertions   : `PreflightRunner()` cascades workspace, presets, commands_ext & concurrency.  | || [A.0] ITEM_3    ||
+// || | - [A.3] [ASSERT]   Assertions   : `PreflightRunner()` cascades workspace, presets, ext, ops, conc & baton.      | || [A.0] ITEM_3    ||
 // || | - [A.4] [EMERGE]   Triad & DAR  : `RunnerTriadGate()` + `DAR_MAP 1..4` recovery coordinates.                    | || [A.0] ITEM_4    ||
 // || | - [A.5] [PROOF]    Proof Sheet  : Synthesized VALID / SOUND proof record handed across Audit --> Closing.       | || [A.0] ITEM_5    ||
-// || | - [A.6] [WHY]      Dual WHY     : Everyday + Verifier contract (`class=go_pkg`, `no_leak=true`).                | || [A.0] ITEM_6    ||
+// || | - [A.6] [WHY]      Contract     : Tri-Audience WHY & `@audit_contract` (`class=go_audit.pkg`, `no_leak=true`).  | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (O.3..O.4 Caliper Verification) | Z=0 ALWAYS_PASS ]-------------------+ || [A.1] VERIFY    ||
 // || | DOC: WHAT - Checks Rev 5, bit/trit symmetry, and MIN..IDEAL..MAX buffer corridor constants.                     | || [A.1] DOC_WHAT  ||
@@ -1564,6 +1638,10 @@ func PreflightRunner() error {                                                  
     if err != nil || !o.DryRun || o.Jobs != 2 || o.Command != "analyze" || o.Target != "t0" {                        // | || [A.3.1] CHK_PA  ||
         return errors.New("runner preflight failed: ParseArgs nominal drifted")                                      // | || [A.3.1] ERR_PA  ||
     }                                                                                                                // | || [A.3.1] END_PA  ||
+    ps, pErr := ParseArgs([]string{"--dry-run", "scaffold", "list", "--json"})                                       // | || [A.3.1] PA_SCF  ||
+    if pErr != nil || !ps.DryRun || ps.Command != "scaffold" || len(ps.ExtraArgs) != 2 {                             // | || [A.3.1] CHK_PS  ||
+        return errors.New("runner preflight failed: scaffold ExtraArgs passthrough drifted")                         // | || [A.3.1] ERR_PS  ||
+    }                                                                                                                // | || [A.3.1] END_PS  ||
     if _, err := ParseArgs([]string{"--unknown-flag"}); err == nil {                                                 // | || [A.3.1] CHK_BAD ||
         return errors.New("runner preflight failed: unknown flag escaped")                                           // | || [A.3.1] ERR_BAD ||
     }                                                                                                                // | || [A.3.1] END_BAD ||
@@ -1604,13 +1682,15 @@ func RunnerTriadGate(capVal uint32) StatusCode {                                
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
 // || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-// ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Confirms option flags, RAM headroom & cache guards work before any build tool starts.  : || [A.6] HUMAN     ||
-// ||   : For Verifiers & Systems Architects: Cascades Workspace, Presets, CommandsExt & Concurrency preflights cleanly : || [A.6] ENGINE    ||
-// ||   :   via `RunnerTriadGate()` with 4x4 coverage, `go test -race` checks & explicit `DAR_MAP 1..4` localization.   : || [A.6] ENGINE+   ||
-// ||   : @audit_contract class=go_pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race                : || [A.6] CONTRACT  ||
+// ||   : For Intermediate Developers: Cascades Workspace, Presets, CommandsExt, CommandsOps, Concurrency & Baton       : || [A.6] INTERMED  ||
+// ||   :   preflights plus `ExtraArgs` passthrough and cache-header probes under `go_audit.pkg` ahead of Block 5.      : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Non-destructive Go QA bench verified under 4-tier `go test -race` and   : || [A.6] ENGINE    ||
+// ||   :   locked by `RunnerTriadGate()` with 4x4 coverage and explicit `DAR_MAP 1..4` localization pointers.          : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=go_audit.pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ four_sections=true | self_audit=true | signal_triad=true | t4_tripwires=true | dar_cell=true : || [A.6] CONTR_2   ||
-// ||   : @audit_contract+ non_destructive=true | no_leak=true                                                          : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ non_destructive=true | no_leak=true | audience=tri | schema_tier=standard                    : || [A.6] CONTR_3   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
@@ -1649,7 +1729,7 @@ func ExecuteFrom(startDir string, args []string, out, errOut io.Writer) int {   
         return ExitProceed                                                                                           // | || [C.1] RET_HELP  ||
     }                                                                                                                // | || [C.1] END_HLP   ||
     if opts.Command == "version" {                                                                                   // | || [C.1] IF_VER    ||
-        _, _ = fmt.Fprintln(out, "omni v0.1.3-dev (Track 7 Zero-Dep Go 1.26 Autonomic Conductor)")                   // | || [C.1] PRT_VER   ||
+        _, _ = fmt.Fprintln(out, "omni v0.2.0-dev (Track 7 Zero-Dep Go 1.26 Autonomic Conductor)")                   // | || [C.1] PRT_VER   ||
         return ExitProceed                                                                                           // | || [C.1] RET_VER   ||
     }                                                                                                                // | || [C.1] END_VER   ||
     ctx, err := openContext(opts, out, errOut)                                                                       // | || [C.1] CALL_CTX  ||
@@ -1702,6 +1782,30 @@ func dispatchContext(ctx *Context) error {                                      
         return ctx.cmdAirlockPickup()                                                                                // | || [C.1] D_PKP     ||
     case "tui":                                                                                                      // | || [C.1] C_TUI     ||
         return ctx.cmdTUI()                                                                                          // | || [C.1] D_TUI     ||
+    case "scaffold":                                                                                                 // | || [C.1] C_SCF     ||
+        return ctx.cmdScaffold()                                                                                     // | || [C.1] D_SCF     ||
+    case "scaffold-list":                                                                                            // | || [C.1] C_SCFL    ||
+        return ctx.cmdScaffoldList()                                                                                 // | || [C.1] D_SCFL    ||
+    case "scaffold-audit":                                                                                           // | || [C.1] C_SCFA    ||
+        return ctx.cmdScaffoldAudit()                                                                                // | || [C.1] D_SCFA    ||
+    case "scaffold-test":                                                                                            // | || [C.1] C_SCFT    ||
+        return ctx.cmdScaffoldTest()                                                                                 // | || [C.1] D_SCFT    ||
+    case "systemd-audit":                                                                                            // | || [C.1] C_SYSA    ||
+        return ctx.cmdSystemdAudit()                                                                                 // | || [C.1] D_SYSA    ||
+    case "yaml-audit":                                                                                               // | || [C.1] C_YMLA    ||
+        return ctx.cmdYAMLAudit()                                                                                    // | || [C.1] D_YMLA    ||
+    case "modelfile-audit":                                                                                          // | || [C.1] C_MFLA    ||
+        return ctx.cmdModelfileAudit()                                                                               // | || [C.1] D_MFLA    ||
+    case "wifi-status":                                                                                              // | || [C.1] C_WFS     ||
+        return ctx.cmdWifiStatus()                                                                                   // | || [C.1] D_WFS     ||
+    case "wifi-guard":                                                                                               // | || [C.1] C_WFG     ||
+        return ctx.cmdWifiGuard()                                                                                    // | || [C.1] D_WFG     ||
+    case "era-status":                                                                                               // | || [C.1] C_ERS     ||
+        return ctx.cmdEraStatus()                                                                                    // | || [C.1] D_ERS     ||
+    case "era-doctor":                                                                                               // | || [C.1] C_ERD     ||
+        return ctx.cmdEraDoctor()                                                                                    // | || [C.1] D_ERD     ||
+    case "era-tui":                                                                                                  // | || [C.1] C_ERT     ||
+        return ctx.cmdEraTUI()                                                                                       // | || [C.1] D_ERT     ||
     case "analyze":                                                                                                  // | || [C.1] C_ANLZ    ||
         return ctx.cmdAnalyze()                                                                                      // | || [C.1] D_ANLZ    ||
     case "verify":                                                                                                   // | || [C.1] C_VFY     ||
@@ -1757,13 +1861,13 @@ func RunnerStatus() string {                                                    
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // || +---[ C.2: [PROJECT] Quad-State T4 Safe-Stop Positions (+1 / 0 / -1 / NULL) | Z=0 T4_SWITCH ]---------------------+ || [C.2] PROJECT   ||
 // || | DOC: WHAT - Defines the 4 T4 exit states and downstream consumers for `runner.go`.                              | || [C.2] DOC_WHAT  ||
-// || | DOC: WHY  - Keeps CLI exit codes (0/1/2) predictable across cached builds, static analysis, and track gates.    | || [C.2] DOC_WHY   ||
+// || | DOC: WHY  - Keeps CLI exit codes (0/1/2) predictable across cached builds, scaffold, audits & track gates.      | || [C.2] DOC_WHY   ||
 // || | DOC: HOW  - Maps `+1`, `0`, `-1`, and `NULL` cleanly to `ExitProceed`, `ExitRollback`, and `ExitUsage`.         | || [C.2] DOC_HOW   ||
-// || | - proceed  : +1:PROCEED  ( All subcommand pipelines passed + cached Ninja/Cargo/Go targets & analyzer green )   | || [C.2.1] POS_1   ||
+// || | - proceed  : +1:PROCEED  ( All subcommand pipelines passed + cached Ninja/Cargo/Go/scaffold & audits green )    | || [C.2.1] POS_1   ||
 // || | - await    : 0:AWAIT     ( Healthy dry-run plan or MIN-cap / tight-RAM j=1 fallback without mutating disk )     | || [C.2.1] POS_2   ||
-// || | - rollback : -1:ROLLBACK ( Failing build, test, analyze, lint, format, seal, or gate exits cleanly code 1 )     | || [C.2.1] POS_3   ||
+// || | - rollback : -1:ROLLBACK ( Failing build, test, analyze, lint, scaffold, format, seal, or gate exits code 1 )   | || [C.2.1] POS_3   ||
 // || | - halt     : NULL:HALT   ( Runner preflight tripwire or invalid CLI flag usage fails fast with exit code 2 )    | || [C.2.1] POS_4   ||
-// || | - batons   : cmd/omni/main.go | tests/unit/omni_test.go | tests/unit/concurrency_test.go | Makefiles            | ||[C.2.1] CONSUMERS||
+// || | - batons   : cmd/omni/main.go | tests/{common,functional,unit,integrated,system} | Makefiles                    | ||[C.2.1] CONSUMERS||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card Binding & Module Identity Seal | Z=0 SEAL ]----------------------------------------+ || [C.3] RECORD    ||
 // || | DOC: WHAT - Binds Block 4 `PROOF_SHEET` to `PROOF_CARD` and publishes `RunnerModuleID`.                         | || [C.3] DOC_WHAT  ||
@@ -1773,16 +1877,18 @@ func RunnerStatus() string {                                                    
 // RunnerModuleID publishes the canonical dot-separated runner package identity.                                     // | || [C.3] DOC_ID    ||
 const RunnerModuleID string = "omnicode.track7.infra.omni.runner"                                                    // | || [C.3] SEAL_ID   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
-// || +---[ C.4: [COMMIT] Dual-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]------------------------+ || [C.4] COMMIT    ||
+// || +---[ C.4: [COMMIT] Tri-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]-------------------------+ || [C.4] COMMIT    ||
 // || | DOC: WHAT - Locks closing commitment contract and all 4 T4 witness statements inside Block 5 Sanctuary.         | || [C.4] DOC_WHAT  ||
 // || | DOC: WHY  - Satisfies `closing.rs` 5/5 `+1:STANDARD` verification and binds outward behavior honestly.          | || [C.4] DOC_WHY   ||
-// || | DOC: HOW  - Declares `@closing_contract class=go_pkg` and `witness_proceed..witness_halt` clauses.              | || [C.4] DOC_HOW   ||
-// ||   + - [ Dual-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [C.4] Z=-1 BOX  ||
+// || | DOC: HOW  - Declares closing contract fields (`go_closing.pkg`) and `witness_proceed..witness_halt` clauses.    | || [C.4] DOC_HOW   ||
+// ||   + - [ Tri-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [C.4] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Exposes checked CLI command dispatch, RAM headroom & readiness cleanly to `cmd/omni`.  : || [C.4] HUMAN     ||
+// ||   : For Intermediate Developers: Routes all 32+ Track 0/7, `omniscaffold`, Wi-Fi, Era & audit verbs cleanly.      : || [C.4] INTERMED  ||
 // ||   : For Systems Programmers & Consumers: Publishes `Execute`, `IsRunnerReady`, `RunnerStatus` & `RunnerModuleID`. : || [C.4] ENGINE    ||
-// ||   : @closing_contract class=go_pkg | archetype=go_closing | readiness_probe=true | module_id=true                 : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4 | third_key=true | zero_deps=true | cgo=false | no_leak=true                : || [C.4] CONTR_2   ||
-// ||   : witness_proceed: All runner commands execute with cached Ninja aliases, elastic jobs & zero source-tree leak. : || [C.4] WIT_PRO   ||
+// ||   : @closing_contract class=go_closing.pkg | audience=tri | schema_tier=standard | archetype=go_closing           : || [C.4] CONTRACT  ||
+// ||   : @closing_contract+ readiness_probe=true | module_id=true | t4_positions=4 | third_key=true | zero_deps=true   : || [C.4] CONTR_2   ||
+// ||   : @closing_contract+ cgo=false | no_leak=true                                                                   : || [C.4] CONTR_3   ||
+// ||   : witness_proceed: All runner commands execute with cached Ninja aliases, elastic jobs & 14 Track 7 test rungs. : || [C.4] WIT_PRO   ||
 // ||   : witness_await: Dry-run plans and tight-RAM fallbacks report clearly without mutating workspace files.         : || [C.4] WIT_AWT   ||
 // ||   : witness_rollback: Failing subcommands or invalid targets exit cleanly with code 1 and structured diagnostics. : || [C.4] WIT_RBK   ||
 // ||   : witness_halt: Broken preflight invariants or malformed CLI flags lock execution closed with exit code 2.      : || [C.4] WIT_HLT   ||

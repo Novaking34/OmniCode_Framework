@@ -384,6 +384,7 @@ func IsPlaceholderSecret(val string) bool {                                     
     return strings.HasPrefix(low, "your_") ||                                                                        // | || [B.1] PFX_YOUR  ||
         strings.HasPrefix(low, "replace_") ||                                                                        // | || [B.1] PFX_REP   ||
         strings.Contains(low, "_here") ||                                                                            // | || [B.1] CNT_HERE  ||
+        strings.Contains(low, "/path/to/your/") ||                                                                   // | || [B.1] CNT_PATH  ||
         strings.Contains(low, "placeholder") ||                                                                      // | || [B.1] CNT_PLH   ||
         low == "changeme" || low == "none"                                                                           // | || [B.1] EQ_NONE   ||
 }                                                                                                                    // | || [B.1] FN_PLE    ||
@@ -458,12 +459,31 @@ func readCachedDotEnv(dotEnvPath string) map[string]string {                    
     dotEnvCacheMu.Unlock()                                                                                           // | || [B.1] WUN_C     ||
     return parsed                                                                                                    // | || [B.1] RET_PAR   ||
 }                                                                                                                    // | || [B.1] FN_RCDE   ||
-// LookupEnvSecret reads key from process env first, then mtime-cached .env cleanly.                                 // | || [B.1] DOC_LK1   ||
+func resolveUserKeysEnvPath(dotEnvPath string) string {                                                              // | || [B.1] FN_RKP    ||
+    if ov := strings.TrimSpace(os.Getenv("CPISI_KEYS_ENV")); ov != "" {                                              // | || [B.1] RKP_OV    ||
+        if strings.EqualFold(ov, "none") {                                                                           // | || [B.1] RKP_NN    ||
+            return ""                                                                                                // | || [B.1] RKP_RN    ||
+        }                                                                                                            // | || [B.1] RKP_NNE   ||
+        return ov                                                                                                    // | || [B.1] RKP_ROV   ||
+    }                                                                                                                // | || [B.1] RKP_OVE   ||
+    cln := filepath.Clean(strings.TrimSpace(dotEnvPath))                                                             // | || [B.1] RKP_CLN   ||
+    tmp := filepath.Clean(os.TempDir())                                                                              // | || [B.1] RKP_TMP   ||
+    tmpPfx := tmp + string(os.PathSeparator)                                                                         // | || [B.1] RKP_TPX   ||
+    if cln != "" && cln != "." && tmp != "" && strings.HasPrefix(cln, tmpPfx) {                                      // | || [B.1] RKP_IT    ||
+        return ""                                                                                                    // | || [B.1] RKP_RT    ||
+    }                                                                                                                // | || [B.1] RKP_ITE   ||
+    home, err := os.UserHomeDir()                                                                                    // | || [B.1] RKP_HM    ||
+    if err != nil || strings.TrimSpace(home) == "" {                                                                 // | || [B.1] RKP_HMC   ||
+        return ""                                                                                                    // | || [B.1] RKP_RH    ||
+    }                                                                                                                // | || [B.1] RKP_HME   ||
+    return filepath.Join(home, ".config", "cpisi-era", "keys.env")                                                   // | || [B.1] RKP_RET   ||
+}                                                                                                                    // | || [B.1] FN_RKPE   ||
+// LookupEnvSecret reads key from process env, ~/.config/cpisi-era/keys.env, then mtime-cached .env.                 // | || [B.1] DOC_LK1   ||
 //                                                                                                                   // | || [B.1] DOC_LK2   ||
 // Parameters: dotEnvPath string, key string.                                                                        // | || [B.1] DOC_LK3   ||
 // Returns   : (secret, true) when non-placeholder, or ("", false).                                                  // | || [B.1] DOC_LK4   ||
-// Invariants: callers must NEVER log or serialize the returned secret string.                                       // | || [B.1] DOC_LK5   ||
-// DAR       : [E-ERA-0102] race-safe secret resolver backed by mtime/size .env cache.                               // | || [B.1] DOC_LK6   ||
+// Invariants: callers must NEVER log or serialize the returned secret string; skips .env.example.                   // | || [B.1] DOC_LK5   ||
+// DAR       : [E-ERA-0102] race-safe secret resolver backed by mtime/size keys.env + .env caches.                   // | || [B.1] DOC_LK6   ||
 func LookupEnvSecret(dotEnvPath, key string) (string, bool) {                                                        // | || [B.1] FN_LK     ||
     k := strings.TrimSpace(key)                                                                                      // | || [B.1] TRIM_K    ||
     if k == "" {                                                                                                     // | || [B.1] CHK_K     ||
@@ -472,6 +492,10 @@ func LookupEnvSecret(dotEnvPath, key string) (string, bool) {                   
     if v := strings.TrimSpace(os.Getenv(k)); v != "" && !IsPlaceholderSecret(v) {                                    // | || [B.1] CHK_OS    ||
         return v, true                                                                                               // | || [B.1] RET_OS    ||
     }                                                                                                                // | || [B.1] END_OS    ||
+    keyEntries := readCachedDotEnv(resolveUserKeysEnvPath(dotEnvPath))                                               // | || [B.1] GET_KE    ||
+    if val, ok := keyEntries[k]; ok && !IsPlaceholderSecret(val) {                                                   // | || [B.1] HIT_KE    ||
+        return val, true                                                                                             // | || [B.1] RET_KE    ||
+    }                                                                                                                // | || [B.1] END_KE    ||
     entries := readCachedDotEnv(dotEnvPath)                                                                          // | || [B.1] GET_CDE   ||
     if val, ok := entries[k]; ok && !IsPlaceholderSecret(val) {                                                      // | || [B.1] HIT_CDE   ||
         return val, true                                                                                             // | || [B.1] RET_REAL  ||
@@ -480,22 +504,32 @@ func LookupEnvSecret(dotEnvPath, key string) (string, bool) {                   
         if v := strings.TrimSpace(os.Getenv("GOOGLE_API_KEY")); v != "" && !IsPlaceholderSecret(v) {                 // | || [B.1] ALT_OS    ||
             return v, true                                                                                           // | || [B.1] ALT_RET1  ||
         }                                                                                                            // | || [B.1] ALT_OSE   ||
+        if val, ok := keyEntries["GOOGLE_API_KEY"]; ok && !IsPlaceholderSecret(val) {                                // | || [B.1] ALT_KE    ||
+            return val, true                                                                                         // | || [B.1] ALT_RET1B ||
+        }                                                                                                            // | || [B.1] ALT_KEE   ||
         if val, ok := entries["GOOGLE_API_KEY"]; ok && !IsPlaceholderSecret(val) {                                   // | || [B.1] ALT_DE    ||
             return val, true                                                                                         // | || [B.1] ALT_RET2  ||
         }                                                                                                            // | || [B.1] ALT_DEE   ||
     }                                                                                                                // | || [B.1] END_GALT  ||
     return "", false                                                                                                 // | || [B.1] RET_MISS  ||
 }                                                                                                                    // | || [B.1] FN_LKE    ||
-// LookupEnvValue reads a non-secret config value (host, port, family) with fallback default.                        // | || [B.1] DOC_LV1   ||
+// LookupEnvValue reads a non-secret config value via env -> keys.env -> .env -> .env.example -> fb.                 // | || [B.1] DOC_LV1   ||
 //                                                                                                                   // | || [B.1] DOC_LV2   ||
 // Parameters: dotEnvPath string, key string, fallback string.                                                       // | || [B.1] DOC_LV3   ||
-// Returns   : resolved config string or fallback when absent.                                                       // | || [B.1] DOC_LV4   ||
-// Invariants: read-only env lookup.                                                                                 // | || [B.1] DOC_LV5   ||
-// DAR       : [E-ERA-0102] resolves runtime bind/model preferences.                                                 // | || [B.1] DOC_LV6   ||
+// Returns   : resolved non-placeholder config string or fallback when absent.                                       // | || [B.1] DOC_LV4   ||
+// Invariants: read-only env lookup; placeholder secrets in .env.example are filtered out cleanly.                   // | || [B.1] DOC_LV5   ||
+// DAR       : [E-ERA-0102] resolves runtime bind/model preferences without requiring local .env.                    // | || [B.1] DOC_LV6   ||
 func LookupEnvValue(dotEnvPath, key, fallback string) string {                                                       // | || [B.1] FN_LV     ||
     if v, ok := LookupEnvSecret(dotEnvPath, key); ok {                                                               // | || [B.1] CHK_LV    ||
         return v                                                                                                     // | || [B.1] RET_LV    ||
     }                                                                                                                // | || [B.1] END_LV    ||
+    cln := filepath.Clean(strings.TrimSpace(dotEnvPath))                                                             // | || [B.1] LV_CLN    ||
+    if cln != "" && cln != "." {                                                                                     // | || [B.1] LV_EX     ||
+        exEntries := readCachedDotEnv(cln + ".example")                                                              // | || [B.1] LV_RD     ||
+        if val, ok := exEntries[strings.TrimSpace(key)]; ok && !IsPlaceholderSecret(val) {                           // | || [B.1] LV_HIT    ||
+            return val                                                                                               // | || [B.1] LV_RET    ||
+        }                                                                                                            // | || [B.1] LV_HITE   ||
+    }                                                                                                                // | || [B.1] LV_EXE    ||
     return fallback                                                                                                  // | || [B.1] RET_FB    ||
 }                                                                                                                    // | || [B.1] FN_LVE    ||
 // RedactSecretStatus formats safe boolean presence telemetry without exposing secret bytes.                         // | || [B.1] DOC_RSB1  ||

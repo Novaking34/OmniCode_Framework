@@ -1,74 +1,95 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | TRACK 7 WORKSPACE & ALIAS RESOLVER (Option A 143+1 LF = 144 B Go)     | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Workspace, Alias & Env Secret Guards   | [Z:+1] METADATA || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | TRACK 7 AUTONOMIC WORKSPACE ROOT, TRACK & DECOUPLED ALIAS RESOLVER (0-DEP GO 1.26) ]========+ || [Z:+1] IDENTITY ||
-// ||                                                                                                                     ||                 ||
-// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
-// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
-// || | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/internal/workspace/workspace.go | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
-// || | @id            omnicode.track7.infra.omni.workspace                                                             | ||                 ||
-// || | @group         track7.infra.omni                                                                                | ||                 ||
-// || | @layer         Track 7 Layer 3 - Toolchain Workspace Discovery & Alias Nerve                                    | ||                 ||
-// || | @archetype     operational | zero_dep_go_package                                                                | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
-// || | @version       0.1.3-dev                                                                                        | ||                 ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
-// || | @interface_rev Rev 5                                                                                            | ||                 ||
-// || | @created       2026-11-27                                                                                       | ||                 ||
-// || | @updated       2026-11-27                                                                                       | ||                 ||
-// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
-// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [M.0] INDEX     ||
+// || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, chassis, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+// || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
+// || | - [M.8]      Tri-Audience Purpose  : Everyday Builder, Intermediate Dev & Senior/CPI-SI 0-dep Go guarantees.    | || [M.0] ITEM_4    ||
+// || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/internal/workspace/workspace.go | || [M.1] FILE      ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.2] IDENTITY  ||
+// || | @id            omnicode.track7.infra.omni.workspace                                                             | || [M.2] ID        ||
+// || | @group         track7.infra.omni                                                                                | || [M.2] GROUP     ||
+// || | @layer         Track 7 Layer 3 - Toolchain Workspace Discovery, Alias & Env Secret-Guard Nerve                  | || [M.2] LAYER     ||
+// || | @archetype     go_pkg | operational | std_only | zero_deps | cgo_disabled | tier_1_working                      | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> <workspace_nerve> [ go_pkg_workspace ] | Option A 143+1 LF = 144 B                      | || [M.2] ONTOLOGY  ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-31                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
-// || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                          | ||                 ||
-// || | @role          Discover `omnicode/` Root, Track Directories, Host Compilers & Ephemeral `.aliases/` Symlinks    | ||                 ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Target)                                           | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
-// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | ||                 ||
-// || | @scale         O(D + T) over ancestor directory depth and local Track entries                                   | ||                 ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                          | || [M.4] SYSTEM    ||
+// || | @role          Discover Root, Tracks, Tools, Ephemeral `.aliases/` Symlinks & Enforce Env-Only Secret Guards    | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; 5/5 +1:STANDARD Target)                                       | || [M.4] MATURITY  ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
+// || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | || [M.5] PROFILE   ||
+// || | @scale         O(D + T) over ancestor directory depth and local Track entries                                   | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
-// || | @tags          domain:toolchain lang:go pkg:workspace zero_deps:true cgo:false                                  | || [EXT] CUSTOM    ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: OS filesystem & PATH | out: internal/runner + tests/unit                                     | ||                 ||
-// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | ||                 ||
-// || |                2. Strictly Go stdlib-only (zero external modules, zero CGO_ENABLED=1).                          | ||                 ||
-// || |                3. Ephemeral `.aliases/` symlinks stay strictly inside gitignored `target/.aliases/`.            | ||                 ||
+// || | @tags          domain:toolchain lang:go pkg:workspace zero_deps:true cgo:false secret_guard:true                | || [EXT] CUSTOM    ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
+// || | @seams         in: OS filesystem, PATH & process env | out: internal/runner + tests/{common..system}            | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | || [M.6] INVAR 1   ||
+// || |                2. Strictly Go stdlib-only (`CGO_ENABLED=0`); secret lookups read process env ONLY (0 disk .env).| || [M.6] INVAR 2   ||
+// || |                3. Ephemeral `.aliases/` symlinks stay strictly inside gitignored `target/.aliases/`.            | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// ||                                                                                                                     ||                 ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
 // ||   : @scripture_kjv Isaiah 58:12                                                                                   : || [KJV 0] ANCHOR  ||
-// ||   :   "And they that shall be of thee shall build the old waste places: thou shalt raise up the foundations of    : ||                 ||
-// ||   :   many generations; and thou shalt be called, The repairer of the breach, The restorer of paths to dwell in." : ||                 ||
-// ||   :   [C77.87[0--+-]]                                                                                             : ||                 ||
+// ||   :   "And they that shall be of thee shall build the old waste places: thou shalt raise up the foundations of    : || [KJV 0] TXT     ||
+// ||   :   many generations; and thou shalt be called, The repairer of the breach, The restorer of paths to dwell in." : || [KJV 0] TXT+    ||
+// ||   :   [C77.87[0--+-]]                                                                                             : || [KJV 0] COORD   ||
 // ||   : @scripture_web Deuteronomy 19:14                                                                              : || [WEB +1] LIGHT  ||
-// ||   :   "You shall not remove your neighbor's landmark, which they of old time have set, in your inheritance which  : ||                 ||
-// ||   :   you shall inherit, in the land that Yahweh your God gives you to possess it." [C22.74[-++-+]]               : ||                 ||
-// ||   :   Coordinates: [C77.87[0--+-]] (Isaiah 58:12) | [C22.74[-++-+]] (Deuteronomy 19:14) dual-witness anchor       : ||                 ||
-// ||   : @principle     Isolated aliases restore clean build paths without moving Track landmarks.                     : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:35d43762e680fbc99091891e:cb200334e1d8fd3733704e0da599ba3d0c99b3cb0422292e      : || [SEAL] ALGO-02  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
-// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
-// ||   :   For Everyday Builders: Finds your OmniCode folder automatically from any terminal directory and creates     : || [M.8] HUMAN     ||
-// ||   :     temporary colon-free shortcut links inside `target/.aliases/` so Ninja keeps cached builds fast.          : ||                 ||
-// ||   :   For Systems Programmers & Architects: Implements non-coupling decoupled symlink aliases inside gitignored   : || [M.8] ENGINE    ||
-// ||   :     `target/.aliases/`, validates safe names, and probes host compilers cleanly.                              : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   :   "You shall not remove your neighbor's landmark, which they of old time have set, in your inheritance which  : || [WEB +1] TXT    ||
+// ||   :   you shall inherit, in the land that Yahweh your God gives you to possess it." [C22.74[-++-+]]               : || [WEB +1] TXT+   ||
+// ||   :   Coordinates: [C77.87[0--+-]] (Isaiah 58:12) | [C22.74[-++-+]] (Deuteronomy 19:14) dual-witness anchor       : || [M.7] ANCHOR    ||
+// ||   : @principle     Isolated aliases restore clean build paths without moving Track landmarks.                     : || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:c7f7e40feecf16733735b405:2e7fa79b4c8fb2544bf3bbd3c010fb032121d4e6025613e2      : || [SEAL] ALGO-02  ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+// ||   :   For Everyday Builders: Finds your OmniCode folder automatically from any directory, maintains safe build    : || [M.8] HUMAN     ||
+// ||   :     shortcuts inside `target/.aliases/`, and rejects placeholder API keys before any command uses them.       : || [M.8] HUMAN+    ||
+// ||   :   For Intermediate Developers: Implements `DiscoverRoot`, `DiscoverTracks`, `EnsureAlias`, `ProbeHostTools`,  : || [M.8] INTERMED  ||
+// ||   :     and process-env-only `IsPlaceholderSecret`, `LookupSecretEnv` & `LookupConfigEnv` guards cleanly.         : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Zero-dep `go_*.pkg` workspace nerve keeping `.aliases/` inside        : || [M.8] ENGINE    ||
+// ||   :     `target/` and guaranteeing `.env` / `keys.env` are never parsed from disk by Track 7 tooling.             : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=go_metadata.pkg | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard                                                       : || [M.9] CONTR_2   ||
+// ||   : Identity, alias containment, env-only secret guards & V2 witness locked; yielding Static Hemisphere X.        : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
 // || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | PACKAGE IMPORTS, PINS & TYPES | [Z:+1] THRESHOLD   || [Z:+1] OPENING  ||
-// || Level 2 Chambers: O.1 Package/Imports | O.2 Status Constants | O.3 Pins | O.4 Corridor | O.5 Types | O.6 Gate       || [Z:0] BLUEPRINT ||
+// || Level 2 Chambers: [O.0] Index | O.1 Imports | O.2 Status/Errs | O.3 Pins | O.4 Corridor | O.5 Types | O.6 Gate      || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
+// || +---[ O.0: Opening Index & Workspace Nerve Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [REQ] O.0 INDEX ||
+// || | - [class]  go_opening.pkg : Zero-dep Go 1.26 workspace discovery, alias containment & env-only secret guards.   | || [O.0] HOST_CLS  ||
+// || | - [O.1]    [MIN/REQ] Package & Imports : `package workspace` + pure Go stdlib OS, path, exec & string pkgs.     | || [O.0] ITEM_1    ||
+// || | - [O.2]    [MIN/REQ] Status & Errors   : Quad-state `StatusCode`, alias errors & env-secret sentinel errors.    | || [O.0] ITEM_2    ||
+// || | - [O.3]    [MIN/REQ] Geometry & Rev    : Immutable Rev 5 & 16..64-bit <=> 8..32-trit width ladder constants.    | || [O.0] ITEM_3    ||
+// || | - [O.4]    [STD]     Elastic Corridor  : MIN=16 / IDEAL=64 / MAX=256 bounds for Block 4 triad verification.     | || [O.0] ITEM_4    ||
+// || | - [O.5..6] [STD]     Types, Model/Gate : `TrackDir`, `AliasStatus`, `HostTools`, Tri-Audience & Intake Gate.    | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Package Identity & Pure Go Stdlib Imports | Z=0 THRESHOLD ]--------------------------------------------+ || [O.1] IMPORTS   ||
-// Package workspace discovers OmniCode roots, Tracks, tools, and ephemeral target aliases.                          // | || [O.1] DOC_PKG   ||
+// || | DOC: WHAT - Declares `package workspace` with pure Go stdlib OS, exec, filepath, sort, strconv & strings pkgs.  | || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Preserves 100% zero-external-dep offline builds and zero CGO bridges across workspace discovery.    | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Imports standard library packages only and never touches disk `.env` or `keys.env` files.           | || [O.1] DOC_HOW   ||
+// || | ---[ O.1.1: Package Declaration & Stdlib Import Block ([MIN/REQ]) ]-------------------------------------------- | || [O.1.1] IMPORTS ||
+// Package workspace discovers OmniCode roots, Tracks, tools, ephemeral aliases & env guards.                        // | || [O.1] DOC_PKG   ||
 package workspace                                                                                                    // | || [O.1] PKG_DECL  ||
-                                                                                                                     // | || [O.1] SPACER    ||
 import (                                                                                                             // | || [O.1] IMP_OPEN  ||
     "errors"                                                                                                         // | || [O.1] STD_ERR   ||
     "fmt"                                                                                                            // | || [O.1] STD_FMT   ||
@@ -79,27 +100,33 @@ import (                                                                        
     "strconv"                                                                                                        // | || [O.1] STD_CONV  ||
     "strings"                                                                                                        // | || [O.1] STD_STR   ||
 )                                                                                                                    // | || [O.1] IMP_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: T4 Status Sentinels & Error Definitions | Z=0 SENTINELS ]----------------------------------------------+ || [O.2] ERRORS    ||
+// || | DOC: WHAT - Locks Quad-State `StatusCode` (-2..+1) plus workspace, alias & env-secret placeholder errors.       | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Gives callers deterministic sentinel errors for missing roots, escaping aliases, and placeholder env| || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Declares exported sentinel `errors.New` values checked across `internal/runner` and 4-tier tests.   | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Quad-State Status Enum & Exported Sentinel Errors ([MIN/REQ]) ]------------------------------------ | || [O.2.1] ERRORS  ||
 // StatusCode models the Quad-State T4 operational ladder across workspace checks.                                   // | || [O.2] DOC_SC    ||
 type StatusCode int8                                                                                                 // | || [O.2] TYPE_SC   ||
-                                                                                                                     // | || [O.2] SPACER    ||
 const (                                                                                                              // | || [O.2] CONST_B   ||
     StatusHalt     StatusCode = -2                                                                                   // | || [O.2] HALT      ||
     StatusRollback StatusCode = -1                                                                                   // | || [O.2] ROLLBACK  ||
     StatusAwait    StatusCode = 0                                                                                    // | || [O.2] AWAIT     ||
     StatusProceed  StatusCode = 1                                                                                    // | || [O.2] PROCEED   ||
 )                                                                                                                    // | || [O.2] CONST_E   ||
-                                                                                                                     // | || [O.2] SPACER_E  ||
 var (                                                                                                                // | || [O.2] ERR_OPEN  ||
-    ErrWorkspaceNotFound = errors.New("omnicode workspace root not found")                                           // | || [O.2] ERR_ROOT  ||
-    ErrInvalidAlias      = errors.New("invalid colon-free alias identifier")                                         // | || [O.2] ERR_ALIAS ||
-    ErrAliasUnsafe       = errors.New("alias path violates gitignored target containment")                           // | || [O.2] ERR_CONT  ||
+    ErrWorkspaceNotFound  = errors.New("omnicode workspace root not found")                                          // | || [O.2] ERR_ROOT  ||
+    ErrInvalidAlias       = errors.New("invalid colon-free alias identifier")                                        // | || [O.2] ERR_ALIAS ||
+    ErrAliasUnsafe        = errors.New("alias path violates gitignored target containment")                          // | || [O.2] ERR_CONT  ||
+    ErrSecretPlaceholder  = errors.New("secret env holds unconfigured placeholder")                                  // | || [O.2] ERR_PLHD  ||
+    ErrSecretKeyForbidden = errors.New("secret key refused by non-secret config lookup")                             // | || [O.2] ERR_SKEY  ||
 )                                                                                                                    // | || [O.2] ERR_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Option A Geometry & ABI Revision Pins | Z=0 PINS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Pins Rev 5 ABI revision and 16..64-bit <=> 8..32-trit width ladder constants.                       | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives Block 4 `VerifyWorkspaceCalipers()` exact compile-time anchors for drift detection.           | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Declares exported uint32 constants matching sibling `presets` and `runner` packages.                | || [O.3] DOC_HOW   ||
+// || | ---[ O.3.1: ABI Revision & Width Ladder Pins ([MIN/REQ]) ]----------------------------------------------------- | || [O.3.1] PINS    ||
 const (                                                                                                              // | || [O.3] PINS_B    ||
     WorkspaceInterfaceRev uint32 = 5                                                                                 // | || [O.3] REV5      ||
     WorkspaceWordMinBits  uint32 = 16                                                                                // | || [O.3] BITS_MIN  ||
@@ -107,18 +134,24 @@ const (                                                                         
     WorkspaceTritMinLanes uint32 = 8                                                                                 // | || [O.3] TRIT_MIN  ||
     WorkspaceTritMaxLanes uint32 = 32                                                                                // | || [O.3] TRIT_MAX  ||
 )                                                                                                                    // | || [O.3] PINS_E    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Elastic Fallback Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]-----------------------------------------+ || [O.4] ENVELOPE  ||
+// || | DOC: WHAT - Declares MIN=16, IDEAL=64, MAX=256 & buffer capacity corridor constants for Block 4 triad checks.   | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps workspace audit bounds uniform across every Track 7 `infra/omni` Go package.                  | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - Sets immutable corridor pins checked directly by `WorkspaceBoundsProbe` and `WorkspaceTriadGate`.   | || [O.4] DOC_HOW   ||
+// || | ---[ O.4.1: Elastic Capacity Corridor Constants ([STD]) ]------------------------------------------------------ | || [O.4.1] CORRIDOR||
 const (                                                                                                              // | || [O.4] ENV_B     ||
     WorkspaceFallbackMinCap uint32 = 16                                                                              // | || [O.4] MIN=16    ||
     WorkspaceIdealCap       uint32 = 64                                                                              // | || [O.4] IDEAL=64  ||
     WorkspaceMaxCap         uint32 = 256                                                                             // | || [O.4] MAX=256   ||
     WorkspaceBufferCap      uint32 = 64                                                                              // | || [O.4] BUF=64    ||
 )                                                                                                                    // | || [O.4] ENV_E     ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // || +---[ O.5: Domain Types & Tool Probe Records | Z=0 TYPES ]--------------------------------------------------------+ || [O.5] TYPES     ||
+// || | DOC: WHAT - Defines value structs `TrackDir`, `AliasStatus`, and `HostTools` for workspace discovery telemetry. | || [O.5] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps discovered track metadata, alias states, and PATH tool locations strongly typed across pkgs.  | || [O.5] DOC_WHY   ||
+// || | DOC: HOW  - Populated purely by Block 3 `DiscoverTracks`, `InspectAliases`, and `ProbeHostTools`.               | || [O.5] DOC_HOW   ||
+// || | ---[ O.5.1: Track, Alias & Host Tool Telemetry Structs ([STD]) ]----------------------------------------------- | || [O.5.1] TYPES   ||
 // TrackDir describes a discovered Track directory inside the OmniCode workspace.                                    // | || [O.5] DOC_TD    ||
 type TrackDir struct {                                                                                               // | || [O.5] TYPE_TD   ||
     Number  int                                                                                                      // | || [O.5] TD_NUM    ||
@@ -128,7 +161,6 @@ type TrackDir struct {                                                          
     DirName string                                                                                                   // | || [O.5] TD_DIR    ||
     AbsPath string                                                                                                   // | || [O.5] TD_ABS    ||
 }                                                                                                                    // | || [O.5] TD_END    ||
-                                                                                                                     // | || [O.5] SP_1      ||
 // AliasStatus describes one ephemeral symlink state inside target/.aliases.                                         // | || [O.5] DOC_AS    ||
 type AliasStatus struct {                                                                                            // | || [O.5] TYPE_AS   ||
     Alias      string                                                                                                // | || [O.5] AS_NAME   ||
@@ -137,7 +169,6 @@ type AliasStatus struct {                                                       
     Exists     bool                                                                                                  // | || [O.5] AS_EX     ||
     Valid      bool                                                                                                  // | || [O.5] AS_VAL    ||
 }                                                                                                                    // | || [O.5] AS_END    ||
-                                                                                                                     // | || [O.5] SP_2      ||
 // HostTools summarizes external compiler and build tool paths resolved on PATH.                                     // | || [O.5] DOC_HT    ||
 type HostTools struct {                                                                                              // | || [O.5] TYPE_HT   ||
     Go      string                                                                                                   // | || [O.5] HT_GO     ||
@@ -150,32 +181,38 @@ type HostTools struct {                                                         
     GXX     string                                                                                                   // | || [O.5] HT_GXX    ||
     Clang   string                                                                                                   // | || [O.5] HT_CLANG  ||
 }                                                                                                                    // | || [O.5] HT_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.5b: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
-// ||   : For Everyday Builders: Sets pure stdlib imports, constants, and data structs upfront before code runs.        : || [O.5] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Isolates Static Hemisphere X contracts ahead of Block 3 logic.          : || [O.5] ENGINE    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.5] END       ||
+// ||   + - [ O.5b: Tri-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
+// ||   : For Everyday Builders: Sets pure stdlib imports, safe error checks, and folder records before anything runs.  : || [O.5] HUMAN     ||
+// ||   : For Intermediate Developers: Pins `TrackDir`, `AliasStatus`, `HostTools`, and env-only secret sentinel errors : || [O.5] INTERMED  ||
+// ||   :   cleanly inside Block 2 so Block 3 discovery, symlink containment, and secret lookups stay deterministic.    : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Isolates Static Hemisphere X contracts (`CGO_ENABLED=0`, zero disk      : || [O.5] ENGINE    ||
+// ||   :   `.env` parsing) ahead of Block 3 discovery and Block 4 self-audit probes.                                   : || [O.5] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
-// ||   : @intake_posture archetype=go_opening | wx_safe=true | zero_deps=true | cgo=false                              : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144                                          : || [O.6] POSTURE+  ||
+// ||   : @intake_posture class=go_opening.pkg | archetype=operational | wx_safe=true | zero_deps=true | cgo=false      : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true | audience=tri            : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ schema_tier=standard                                                                         : || [O.6] POSTURE2  ||
 // ||   : Equilibrium Confirmed: All pure Go stdlib imports, T4 sentinels, and domain structs locked at intake t = 0.   : || [O.6] READY     ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Workspace, Track & Alias Engine       | [Z:+1] BODY        || [Z:+1] BODY     ||
-// || Level 2 Cogs: [B.0] Org | [B.1] Discovery | [B.2] Alias Engine | [B.3] Tool Probes | [B.4] WHY & Contract           || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Workspace, Alias & Env Secret Guards      | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Org | [B.1] Discovery | [B.2] Alias | [B.3] Tools | [B.4] Env Secret Guards | [B.5] WHY/Gate    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Org Chart & Structural Flow (B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
+// || +---[ B.0: Internal Org Chart & Structural Flow (B.0 -> B.1..B.5 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]---------+ || [B.0] ORG CHART ||
+// || | - [class] go_body.pkg : Zero-dep workspace root discovery, alias containment, PATH probes & env-only guards.    | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Discovery      : `isWorkspaceCandidate`, `DiscoverRoot`, `DiscoverTracks`, `parseTrackDir`.  | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> Alias Engine   : `AliasesRoot`, `ValidateAliasName`, `EnsureAlias`, `InspectAliases`, Clean. | || [B.0] ITEM_2    ||
 // || | - [B.3] <Triangle> Tool Probes    : `ProbeHostTools` inspecting PATH non-destructively via `exec.LookPath`.     | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   WHY & Contract : Body implementation notes + `@body_contract` yielding cleanly to Block 4.   | || [B.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || | - [B.4] <Triangle> Secret Guards  : `IsPlaceholderSecret`, `IsSecretEnvKey`, `LookupSecretEnv`, `LookupConfig`. | || [B.0] ITEM_4    ||
+// || | - [B.5] {Circle}   WHY & Contract : Tri-Audience notes + `@body_contract` yielding cleanly to Block 4 QA.       | || [B.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Workspace Root & Track Directory Discovery | Z=0 DISCOVERY ]----------------------------------+ || [B.1] DISCOVERY ||
+// || | DOC: WHAT - Walks ancestor dirs for `.cargo/config.toml` + `<TRACK N> : {...}` entries ordered by track number. | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Lets `omni` run cleanly from repo root, `omnicode/`, or any deep Track 0..7 subfolder.              | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Uses pure Go stdlib `os.ReadDir` + `filepath.Abs` with zero disk mutations.                         | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Root Discovery & Track Folder Parser ([MIN/REQ]) ]------------------------------------------------- | || [B.1.1] DISC_FN ||
 func isWorkspaceCandidate(dir string) bool {                                                                         // | || [B.1] FN_CAND   ||
     cargoCfg := filepath.Join(dir, ".cargo", "config.toml")                                                          // | || [B.1] CARGO_CHK ||
     if info, err := os.Stat(cargoCfg); err != nil || info.IsDir() {                                                  // | || [B.1] STAT_CFG  ||
@@ -263,9 +300,12 @@ func DiscoverTracks(wsRoot string) ([]TrackDir, error) {                        
     sort.Slice(tracks, func(i, j int) bool { return tracks[i].Number < tracks[j].Number })                           // | || [B.1] SORT_TRK  ||
     return tracks, nil                                                                                               // | || [B.1] RET_TRKS  ||
 }                                                                                                                    // | || [B.1] TRKS_END  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Decoupled Ephemeral Alias Symlink Engine (`target/.aliases/`) | Z=0 ALIAS ]-----------------+ || [B.2] ALIAS_ENG ||
+// || | DOC: WHAT - Validates colon-free alias names and maintains idempotent symlinks inside `target/.aliases/`.       | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps CMake/Ninja paths free of `:` colons without renaming tracked `<TRACK N> : {...}` folders.    | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Enforces strict `isContainedChild` confinement before any symlink creation or removal.              | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Alias Sanitizer, Containment & Idempotent Symlink Helpers ([MIN/REQ]) ]---------------------------- | || [B.2.1] ALIAS   ||
 // AliasesRoot returns the gitignored `<wsRoot>/target/.aliases` directory path.                                     // | || [B.2] DOC_AROOT ||
 func AliasesRoot(wsRoot string) string {                                                                             // | || [B.2] FN_AROOT  ||
     return filepath.Join(wsRoot, "target", ".aliases")                                                               // | || [B.2] RET_AROOT ||
@@ -402,9 +442,12 @@ func CleanAliases(wsRoot string) (int, error) {                                 
     }                                                                                                                // | || [B.2] LOOP_RME  ||
     return removed, nil                                                                                              // | || [B.2] RET_RM    ||
 }                                                                                                                    // | || [B.2] CLN_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: <Triangle> Non-Destructive Host Toolchain Probes | Z=0 PROBES ]----------------------------------------+ || [B.3] PROBES    ||
+// || | DOC: WHAT - Resolves Go, Cargo, CMake, Ninja, sccache, mold, GCC, G++ & Clang binaries on host PATH.            | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Gives `omni status` and `omni env` honest host visibility with zero subprocess execution.           | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Wraps `exec.LookPath` returning empty string cleanly for absent optional tools.                     | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Host Binary Lookups ([MIN/REQ]) ]------------------------------------------------------------------ | || [B.3.1] PROBE   ||
 func lookupBin(name string) string {                                                                                 // | || [B.3] FN_LOOK   ||
     if p, err := exec.LookPath(name); err == nil {                                                                   // | || [B.3] HIT_BIN   ||
         return p                                                                                                     // | || [B.3] RET_BIN   ||
@@ -426,28 +469,102 @@ func ProbeHostTools() HostTools {                                               
         Clang:   lookupBin("clang"),                                                                                 // | || [B.3] SET_CLG   ||
     }                                                                                                                // | || [B.3] END_HT    ||
 }                                                                                                                    // | || [B.3] PHT_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
-// ||   : For Everyday Builders: Finds workspace folders and maintains safe colon-free build links in one module.       : || [B.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Keeps all alias mutations idempotent and symlink-only inside gitignored : || [B.4] ENGINE    ||
-// ||   :   `target/.aliases/`, decoupling Ninja paths without modifying tracked source directories.                    : ||                 ||
-// ||   : @body_contract archetype=operational|cgo=false|zero_deps=true|no_leak=true                                    : || [B.4] CONTRACT  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+// || +---[ B.4: <Triangle> Process-Env-Only Secret & Placeholder Guards | Z=0 SECRET_GUARD ]---------------------------+ || [B.4] SEC_GRD   ||
+// || | DOC: WHAT - Rejects placeholder secret values, flags sensitive env keys, and enforces process-env-only reads.   | || [B.4] DOC_WHAT  ||
+// || | DOC: WHY  - Guarantees `omni` NEVER reads disk `.env` / `keys.env` files or mistakes `<PLACEHOLDER>` for keys.  | || [B.4] DOC_WHY   ||
+// || | DOC: HOW  - Uses `os.LookupEnv` exclusively with case-insensitive placeholder and secret-suffix classifiers.    | || [B.4] DOC_HOW   ||
+// || | ---[ B.4.1: Placeholder, Secret-Key & Process-Env Lookup Guards ([MIN/REQ]) ]---------------------------------- | || [B.4.1] SEC_FNS ||
+// IsPlaceholderSecret returns true when val is empty, bracketed <...>, or holds placeholder tokens.                 // | || [B.4] DOC_IPS   ||
+func IsPlaceholderSecret(val string) bool {                                                                          // | || [B.4] FN_IPS    ||
+    s := strings.TrimSpace(val)                                                                                      // | || [B.4] IPS_TRM   ||
+    if s == "" {                                                                                                     // | || [B.4] IPS_EMP   ||
+        return true                                                                                                  // | || [B.4] IPS_RETE  ||
+    }                                                                                                                // | || [B.4] IPS_EE    ||
+    if strings.HasPrefix(s, "<") && strings.HasSuffix(s, ">") {                                                      // | || [B.4] IPS_ANG   ||
+        return true                                                                                                  // | || [B.4] IPS_RETA  ||
+    }                                                                                                                // | || [B.4] IPS_EA    ||
+    up := strings.ToUpper(s)                                                                                         // | || [B.4] IPS_UP    ||
+    markers := []string{                                                                                             // | || [B.4] IPS_MRK0  ||
+        "YOUR_", "REPLACE_ME", "PLACEHOLDER", "CHANGEME",                                                            // | || [B.4] IPS_MRK1  ||
+        "REDACTED", "TODO", "EXAMPLE", "DUMMY", "XXXX",                                                              // | || [B.4] IPS_MRK2  ||
+    }                                                                                                                // | || [B.4] IPS_MRKE  ||
+    for _, m := range markers {                                                                                      // | || [B.4] IPS_LP    ||
+        if strings.Contains(up, m) {                                                                                 // | || [B.4] IPS_HIT   ||
+            return true                                                                                              // | || [B.4] IPS_RETM  ||
+        }                                                                                                            // | || [B.4] IPS_EH    ||
+    }                                                                                                                // | || [B.4] IPS_ELP   ||
+    return false                                                                                                     // | || [B.4] IPS_OK    ||
+}                                                                                                                    // | || [B.4] IPS_END   ||
+// IsSecretEnvKey returns true when an env var name represents a credential, token, or secret.                       // | || [B.4] DOC_ISEK  ||
+func IsSecretEnvKey(key string) bool {                                                                               // | || [B.4] FN_ISEK   ||
+    up := strings.ToUpper(strings.TrimSpace(key))                                                                    // | || [B.4] ISEK_UP   ||
+    if up == "" {                                                                                                    // | || [B.4] ISEK_EMP  ||
+        return false                                                                                                 // | || [B.4] ISEK_RE   ||
+    }                                                                                                                // | || [B.4] ISEK_EE   ||
+    tokens := []string{                                                                                              // | || [B.4] ISEK_TK0  ||
+        "_KEY", "_TOKEN", "_SECRET", "_PASSWORD", "_PASSWD",                                                         // | || [B.4] ISEK_TK1  ||
+        "_CREDENTIAL", "_CREDENTIALS", "_PAT", "BEARER", "OAUTH",                                                    // | || [B.4] ISEK_TK2  ||
+    }                                                                                                                // | || [B.4] ISEK_TKE  ||
+    for _, tok := range tokens {                                                                                     // | || [B.4] ISEK_LP   ||
+        if strings.Contains(up, tok) {                                                                               // | || [B.4] ISEK_HIT  ||
+            return true                                                                                              // | || [B.4] ISEK_RT   ||
+        }                                                                                                            // | || [B.4] ISEK_EH   ||
+    }                                                                                                                // | || [B.4] ISEK_ELP  ||
+    return false                                                                                                     // | || [B.4] ISEK_OK   ||
+}                                                                                                                    // | || [B.4] ISEK_END  ||
+// LookupSecretEnv reads a secret strictly from process env (never disk) rejecting placeholders.                     // | || [B.4] DOC_LSE   ||
+func LookupSecretEnv(key string) (string, bool) {                                                                    // | || [B.4] FN_LSE    ||
+    k := strings.TrimSpace(key)                                                                                      // | || [B.4] LSE_KEY   ||
+    if k == "" {                                                                                                     // | || [B.4] LSE_EMP   ||
+        return "", false                                                                                             // | || [B.4] LSE_RE    ||
+    }                                                                                                                // | || [B.4] LSE_EE    ||
+    raw, ok := os.LookupEnv(k)                                                                                       // | || [B.4] LSE_ENV   ||
+    if !ok || IsPlaceholderSecret(raw) {                                                                             // | || [B.4] LSE_CHK   ||
+        return "", false                                                                                             // | || [B.4] LSE_BAD   ||
+    }                                                                                                                // | || [B.4] LSE_EC    ||
+    return strings.TrimSpace(raw), true                                                                              // | || [B.4] LSE_OK    ||
+}                                                                                                                    // | || [B.4] LSE_END   ||
+// LookupConfigEnv reads a non-secret process env setting, refusing any secret-named env key.                        // | || [B.4] DOC_LCE   ||
+func LookupConfigEnv(key string) (string, bool) {                                                                    // | || [B.4] FN_LCE    ||
+    k := strings.TrimSpace(key)                                                                                      // | || [B.4] LCE_KEY   ||
+    if k == "" || IsSecretEnvKey(k) {                                                                                // | || [B.4] LCE_CHK   ||
+        return "", false                                                                                             // | || [B.4] LCE_RE    ||
+    }                                                                                                                // | || [B.4] LCE_EC    ||
+    raw, ok := os.LookupEnv(k)                                                                                       // | || [B.4] LCE_ENV   ||
+    if !ok {                                                                                                         // | || [B.4] LCE_MISS  ||
+        return "", false                                                                                             // | || [B.4] LCE_RM    ||
+    }                                                                                                                // | || [B.4] LCE_EM    ||
+    return strings.TrimSpace(raw), true                                                                              // | || [B.4] LCE_OK    ||
+}                                                                                                                    // | || [B.4] LCE_END   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+// ||   + - [ B.5: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+// ||   : For Everyday Builders: Finds workspace folders, maintains safe build links & blocks fake placeholder keys.    : || [B.5] HUMAN     ||
+// ||   : For Intermediate Developers: Keeps alias mutations symlink-only inside `target/.aliases/` and splits secret   : || [B.5] INTERMED  ||
+// ||   :   env lookups (`LookupSecretEnv`) from non-secret config lookups (`LookupConfigEnv`) strictly in memory.      : || [B.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep `go_body.pkg` workspace nerve guaranteeing `.env`/`keys.env`   : || [B.5] ENGINE    ||
+// ||   :   are never parsed from disk and placeholder tokens never leak across Track 7 toolchain subprocesses.         : || [B.5] ENGINE+   ||
+// ||   : @body_contract class=go_body.pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true          : || [B.5] CONTRACT  ||
+// ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=4                                           : || [B.5] CONTRACT+ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.5] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Cell-Level DAR Bench    | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
-// || Level 2 Rooms: [A.0] QA Index | [A.1] Const Pins | [A.2] Self-Audit | [A.3] Signal Triad | [A.4] Test Bench Spec    || [Z:0] BLUEPRINT ||
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Workspace DAR Bench     | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.4) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Calipers        : `VerifyWorkspaceCalipers()` checks Rev 5, trit/bit ladder & MIN..MAX.      | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Self-Audit      : `WorkspaceBoundsProbe()` + `PreflightWorkspace()` pure memory audit.       | || [A.0] ITEM_2    ||
-// || | - [A.3] [TRIAD]    Signal Triad    : `WorkspaceTriadGate()` returns +1:PROCEED | 0:AWAIT | -1:ROLLBACK | HALT.  | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   Test Spec       : `tests/unit/omni_test.go` (`go test -race`) & `@audit_contract`.           | || [A.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.1: [VERIFY] O.3..O.4 Caliper Bounds Verification | Z=0 CALIBERS ]-----------------------------------------+ || [A.1] PINS      ||
+// || +---[ A.0: QA INDEX & Workspace Cell Bench (class=go_audit.pkg | A.0->A.1..A.6) | Z=0 BENCH ]---------------------+ || [A.0] QA_INDEX  ||
+// || | - [A.1] [VERIFY]   Always Pass  : `VerifyWorkspaceCalipers()` checks Rev 5, trit/bit ladder & MIN..MAX bounds.  | || [A.0] ITEM_1    ||
+// || | - [A.2] [VALIDATE] Never Fail   : `WorkspaceBoundsProbe()` rejects out-of-corridor values cleanly to ROLLBACK.  | || [A.0] ITEM_2    ||
+// || | - [A.3] [ASSERT]   Assertions   : `PreflightWorkspace()` proves track parser, alias & env-secret guards.        | || [A.0] ITEM_3    ||
+// || | - [A.4] [EMERGE]   Triad & DAR  : `WorkspaceTriadGate()` + `DAR_MAP 1..4` recovery coordinates.                 | || [A.0] ITEM_4    ||
+// || | - [A.5] [PROOF]    Proof Sheet  : Synthesized VALID / SOUND proof record handed across Audit --> Closing.       | || [A.0] ITEM_5    ||
+// || | - [A.6] [WHY]      Contract     : Tri-Audience WHY & `@audit_contract` (`class=go_audit.pkg`, `no_leak=true`).  | || [A.0] ITEM_6    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (O.3..O.4 Caliper Verification) | Z=0 ALWAYS_PASS ]-------------------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Checks Rev 5, bit/trit symmetry, and MIN..IDEAL..MAX buffer corridor constants.                     | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures workspace pins cannot drift out of sync with sibling `presets` and `runner` packages.       | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Evaluates pure arithmetic invariants inside `VerifyWorkspaceCalipers()` with zero I/O.              | || [A.1] DOC_HOW   ||
+// || | ---[ A.1.1: Immutable Geometry & Corridor Caliper Check (`VerifyWorkspaceCalipers`) ]-------------------------- | || [A.1.1] CALIPER ||
 // VerifyWorkspaceCalipers checks immutable O.3..O.4 revision, bit/trit symmetry, and bounds.                        // | || [A.1] DOC_CAL   ||
 func VerifyWorkspaceCalipers() bool {                                                                                // | || [A.1] FN_CAL    ||
     return WorkspaceInterfaceRev == 5 &&                                                                             // | || [A.1] REV_PIN   ||
@@ -459,9 +576,12 @@ func VerifyWorkspaceCalipers() bool {                                           
         WorkspaceBufferCap >= WorkspaceFallbackMinCap &&                                                             // | || [A.1] CORR_MIN  ||
         WorkspaceBufferCap <= WorkspaceMaxCap                                                                      // ==| || [A.1] CORR_PIN  ||
 }                                                                                                                    // | || [A.1] CAL_END   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Non-Destructive In-Memory Workspace Self-Audit | Z=0 RUNTIME PROBE ]------------------------+ || [A.2] AUDIT     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Corridor Bounds Trap) | Z=0 NEVER_FAIL ]----------------------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Verifies caller capacity lies inside `[WorkspaceFallbackMinCap ..= WorkspaceMaxCap]`.               | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Rejects out-of-corridor values cleanly with `StatusRollback` before workspace discovery runs.       | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Evaluates pure range bounds inside `WorkspaceBoundsProbe()`.                                        | || [A.2] DOC_HOW   ||
+// || | ---[ A.2.1: Corridor Bounds Trap Verification (`WorkspaceBoundsProbe`) ]--------------------------------------- | || [A.2.1] BOUNDS  ||
 // WorkspaceBoundsProbe checks capVal against [WorkspaceFallbackMinCap ..= WorkspaceMaxCap].                         // | || [A.2] DOC_BP    ||
 func WorkspaceBoundsProbe(capVal uint32) StatusCode {                                                                // | || [A.2] FN_BP     ||
     if capVal < WorkspaceFallbackMinCap || capVal > WorkspaceMaxCap {                                                // | || [A.2] CORR_CHK  ||
@@ -469,69 +589,96 @@ func WorkspaceBoundsProbe(capVal uint32) StatusCode {                           
     }                                                                                                                // | || [A.2] CORR_END  ||
     return StatusProceed                                                                                             // | || [A.2] CORR_OK   ||
 }                                                                                                                    // | || [A.2] BP_END    ||
-                                                                                                                     // | || [A.2] SP_A2     ||
-// PreflightWorkspace validates calipers, track-name parsing, and alias sanitization in memory.                      // | || [A.2] DOC_PF    ||
-func PreflightWorkspace() error {                                                                                    // | || [A.2] FN_PF     ||
-    if !VerifyWorkspaceCalipers() {                                                                                  // | || [A.2] CAL_CHK   ||
-        return errors.New("workspace preflight failed: static caliper bounds drifted")                               // | || [A.2] CAL_ERR   ||
-    }                                                                                                                // | || [A.2] CAL_END   ||
-    td, ok := parseTrackDirName("<TRACK 0> : {Silicon, Boot & Hardware Probes}", "/tmp/ws")                          // | || [A.2] PAR_OK    ||
-    if !ok || td.ID != "t0" || td.Alias != "track0" {                                                                // | || [A.2] CHK_PAR   ||
-        return errors.New("workspace preflight failed: track dir parser drifted")                                    // | || [A.2] ERR_PAR   ||
-    }                                                                                                                // | || [A.2] END_PAR   ||
-    if ValidateAliasName("track0") != nil || ValidateAliasName("bad:0") == nil ||                                    // | || [A.2] CHK_VAN   ||
-        ValidateAliasName("../escape") == nil {                                                                      // | || [A.2] CHK_TRV   ||
-        return errors.New("workspace preflight failed: alias sanitizer drifted")                                     // | || [A.2] ERR_VAN   ||
-    }                                                                                                                // | || [A.2] END_VAN   ||
-    return nil                                                                                                     // ==| || [A.2] PF_OK     ||
-}                                                                                                                    // | || [A.2] PF_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Catch / Throw / Tripwire Signal Triad & T4 Interlock | AUDIT --> CLOSING ]---------------------+ || [A.3] TRIAD     ||
-// WorkspaceTriadGate gates Block 5 execution through preflight tripwires and corridor bounds.                       // | || [A.3] DOC_TG    ||
-func WorkspaceTriadGate(capVal uint32) StatusCode {                                                                  // | || [A.3] FN_TG     ||
-    if PreflightWorkspace() != nil {                                                                                 // | || [A.3] GATE_WIRE ||
-        return StatusHalt                                                                                            // | || [A.3] RET_HALT  ||
-    }                                                                                                                // | || [A.3] END_WIRE  ||
-    if WorkspaceBoundsProbe(capVal) != StatusProceed {                                                               // | || [A.3] THROW_CHK ||
-        return StatusRollback                                                                                        // | || [A.3] RET_RBK   ||
-    }                                                                                                                // | || [A.3] END_THW   ||
-    if capVal == WorkspaceFallbackMinCap {                                                                           // | || [A.3] AWAIT_CHK ||
-        return StatusAwait                                                                                           // | || [A.3] RET_AWAIT ||
-    }                                                                                                                // | || [A.3] END_AW    ||
-    return StatusProceed                                                                                           // ==| || [A.3] RET_PRO   ||
-}                                                                                                                    // | || [A.3] TG_END    ||
-// ||   + - [ Signal Triad & DAR Interlock | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] TRIAD    ||
-// ||   : Catch  (+1 / 0 adapt)     : Returns Proceed (+1) on valid input or Await (0) on nominal fallback state.       : || [A.3] CATCH     ||
-// ||   : Throw  (-1:ROLLBACK)      : Rejects out-of-corridor capacity or bad input cleanly with Rollback (-1).         : || [A.3] THROW     ||
-// ||   : Tripwire (NULL:HALT)      : Static caliper or Preflight failure traps closed cleanly with Halt (-2).          : || [A.3] TRIPWIRE  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.4: [EMERGE] External Four-Section Go Test Spec & @audit_contract | Z=0 EMERGENCE ]------------------------+ || [A.4] EMERGE    ||
-// ||   + - [ Dual WHY & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Confirms path discovery and alias safety in memory without creating stray files.       : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Gates Workspace operations behind non-destructive preflight checks.     : || [A.4] ENGINE    ||
-// ||   : @audit_contract archetype=go_qa_bench|verify=calipers|validate=go_test_race                                   : || [A.4] CONTRACT  ||
-// ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true        : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ non_destructive=true|no_leak=true                                                            : || [A.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Track Parser, Alias & Secret-Guard Preflight) | Z=0 ASSERT ]-----+ || [A.3] ASSERT    ||
+// || | DOC: WHAT - Validates calipers, track-dir parsing, alias sanitization & process-env secret guards in memory.    | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Traps any traversal bypass or placeholder/secret-key leak before `omni` inspects disk paths.        | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Runs pure in-memory positive and negative assertions inside `PreflightWorkspace()`.                 | || [A.3] DOC_HOW   ||
+// || | ---[ A.3.1: Composite Non-Destructive Preflight Assertion (`PreflightWorkspace`) ]----------------------------- | ||[A.3.1] PREFLIGHT||
+// PreflightWorkspace validates calipers, track-name parsing, aliases & secret guards in memory.                     // | || [A.3] DOC_PF    ||
+func PreflightWorkspace() error {                                                                                    // | || [A.3] FN_PF     ||
+    if !VerifyWorkspaceCalipers() {                                                                                  // | || [A.3] CAL_CHK   ||
+        return errors.New("workspace preflight failed: static caliper bounds drifted")                               // | || [A.3] CAL_ERR   ||
+    }                                                                                                                // | || [A.3] CAL_END   ||
+    td, ok := parseTrackDirName("<TRACK 0> : {Silicon, Boot & Hardware Probes}", "/tmp/ws")                          // | || [A.3] PAR_OK    ||
+    if !ok || td.ID != "t0" || td.Alias != "track0" {                                                                // | || [A.3] CHK_PAR   ||
+        return errors.New("workspace preflight failed: track dir parser drifted")                                    // | || [A.3] ERR_PAR   ||
+    }                                                                                                                // | || [A.3] END_PAR   ||
+    if ValidateAliasName("track0") != nil || ValidateAliasName("bad:0") == nil ||                                    // | || [A.3] CHK_VAN   ||
+        ValidateAliasName("../escape") == nil {                                                                      // | || [A.3] CHK_TRV   ||
+        return errors.New("workspace preflight failed: alias sanitizer drifted")                                     // | || [A.3] ERR_VAN   ||
+    }                                                                                                                // | || [A.3] END_VAN   ||
+    if !IsPlaceholderSecret("") || !IsPlaceholderSecret("<API_KEY>") ||                                              // | || [A.3] CHK_PL1   ||
+        !IsPlaceholderSecret("YOUR_TOKEN_HERE") || IsPlaceholderSecret("live_val_987654") {                          // | || [A.3] CHK_PL2   ||
+        return errors.New("workspace preflight failed: placeholder secret guard drifted")                            // | || [A.3] ERR_PL    ||
+    }                                                                                                                // | || [A.3] END_PL    ||
+    if !IsSecretEnvKey("GEMINI_API_KEY") || !IsSecretEnvKey("GITHUB_TOKEN") ||                                       // | || [A.3] CHK_SK1   ||
+        IsSecretEnvKey("OMNI_FORCE") {                                                                               // | || [A.3] CHK_SK2   ||
+        return errors.New("workspace preflight failed: secret env key classifier drifted")                           // | || [A.3] ERR_SK    ||
+    }                                                                                                                // | || [A.3] END_SK    ||
+    if _, ok := LookupConfigEnv("GEMINI_API_KEY"); ok {                                                              // | || [A.3] CHK_LCE   ||
+        return errors.New("workspace preflight failed: LookupConfigEnv leaked secret key")                           // | || [A.3] ERR_LCE   ||
+    }                                                                                                                // | || [A.3] END_LCE   ||
+    return nil                                                                                                     // ==| || [A.3] PF_OK     ||
+}                                                                                                                    // | || [A.3] PF_END    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - Signal Triad, T4 Interlock & DAR_MAP | Z=0 EMERGENCE ]----------------------------+ || [A.4] EMERGE    ||
+// || | DOC: WHAT - Runs `WorkspaceTriadGate()` (Catch/Throw/Tripwire +1/0/-1/NULL) & maps `DAR_MAP 1..4` coords.       | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Fails closed (`StatusHalt`) on preflight breach before Block 5 snapshots inspect the filesystem.    | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Evaluates `PreflightWorkspace()` (HALT), corridor bounds (ROLLBACK), MIN cap (AWAIT), else PROCEED. | || [A.4] DOC_HOW   ||
+// || | ---[ A.4.1: Quad-State Signal Triad Gate (`WorkspaceTriadGate`) ]---------------------------------------------- | || [A.4.1] TRIAD_FN||
+// WorkspaceTriadGate gates Block 5 execution through preflight tripwires and corridor bounds.                       // | || [A.4] DOC_TG    ||
+func WorkspaceTriadGate(capVal uint32) StatusCode {                                                                  // | || [A.4] FN_TG     ||
+    if PreflightWorkspace() != nil {                                                                                 // | || [A.4] GATE_WIRE ||
+        return StatusHalt                                                                                            // | || [A.4] RET_HALT  ||
+    }                                                                                                                // | || [A.4] END_WIRE  ||
+    if WorkspaceBoundsProbe(capVal) != StatusProceed {                                                               // | || [A.4] THROW_CHK ||
+        return StatusRollback                                                                                        // | || [A.4] RET_RBK   ||
+    }                                                                                                                // | || [A.4] END_THW   ||
+    if capVal == WorkspaceFallbackMinCap {                                                                           // | || [A.4] AWAIT_CHK ||
+        return StatusAwait                                                                                           // | || [A.4] RET_AWAIT ||
+    }                                                                                                                // | || [A.4] END_AW    ||
+    return StatusProceed                                                                                           // ==| || [A.4] RET_PRO   ||
+}                                                                                                                    // | || [A.4] TG_END    ||
+// || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------ | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 -> target=ws_calipers | fix=restore O.3..O.4 Rev 5, bit/trit ladder & corridor pins          | || [A.4.2] DAR_1   ||
+// || | DAR_MAP 2: sec=A.2 -> target=ws_bounds | fix=pass capacity inside [WorkspaceFallbackMinCap ..= WorkspaceMaxCap] | || [A.4.2] DAR_2   ||
+// || | DAR_MAP 3: sec=A.3 -> target=ws_guards | fix=repair B.1 track parser, B.2 alias guard & B.4 env secret guards   | || [A.4.2] DAR_3   ||
+// || | DAR_MAP 4: sec=A.4 -> target=ws_triad | fix=verify WorkspaceTriadGate fails closed on preflight drift           | || [A.4.2] DAR_4   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]------------+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes `A.1..A.4` workspace verdicts into a unified Block 4 Proof Sheet.                       | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Anchors Block 5 `PROOF_CARD` directly to audited calipers, alias guards & env-secret checks.        | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - Records static section states and hands control cleanly across the Audit --> Closing airlock.       | || [A.5] DOC_HOW   ||
+// || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
+// || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   : For Everyday Builders: Confirms path discovery, alias safety & secret guards hold with zero stray disk files. : || [A.6] HUMAN     ||
+// ||   : For Intermediate Developers: Pairs `VerifyWorkspaceCalipers()` with in-memory track parser, alias sanitizer & : || [A.6] INTERMED  ||
+// ||   :   `IsPlaceholderSecret`/`LookupConfigEnv` assertions under `go_audit.pkg` ahead of Block 5 snapshots.         : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Non-destructive Go QA bench verified under 4-tier `go test -race` and   : || [A.6] ENGINE    ||
+// ||   :   locked by `WorkspaceTriadGate()` with 4x4 coverage and explicit `DAR_MAP 1..4` localization pointers.       : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=go_audit.pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race          : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ four_sections=true | self_audit=true | signal_triad=true | t4_tripwires=true | dar_cell=true : || [A.6] CONTR_2   ||
+// ||   : @audit_contract+ non_destructive=true | no_leak=true | audience=tri | schema_tier=standard                    : || [A.6] CONTR_3   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] EXEC PORT, READINESS & 3RD KEY | AUDIT --> CLOSING         | [Z:+1] CLOSE           || [Z:+1] CLOSING  ||
-// || Level 2 Rooms: [C.0] Index | [C.1] Exec | [C.2] Readiness | [C.3] T4 Switch | [C.4] Seal | [C.5] 3rd Key            || [Z:0] BLUEPRINT ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING        | [Z:+1] CLOSE    || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | C.1 Exec+Ready | C.2 Safe-Stop | C.3 Proof Card | C.4 Commit | C.5 Witness & 3rd Key   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ C.0: CLOSING INDEX & Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]---------------------------------------------+ || [C.0] INDEX     ||
-// || | - [C.1] [EXEC] Workspace Snapshot : `DiscoverWorkspaceSnapshot()` gated by `WorkspaceTriadGate`.                | || [C.0] ITEM_1    ||
-// || | - [C.2] Readiness Probe & Status  : `IsWorkspaceReady()`, `WorkspaceStatus()` ("READY" / "UNAVAILABLE").        | || [C.0] ITEM_2    ||
-// || | - [C.3] Quad-State T4 Switch      : +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT & downstream consumers.      | || [C.0] ITEM_3    ||
-// || | - [C.4] Canonical Seal & WHY      : `WorkspaceModuleID` + Dual WHY + honest `@closing_contract`.                | || [C.0] ITEM_4    ||
-// || | - [C.5] Outward 3rd Key           : Derived `@scripture_third_key` sealed inside Sanctuary.                     | || [C.0] ITEM_5    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.1: [EXEC] Audited Workspace Snapshot Execution Port | Z=0 EXEC ]------------------------------------------+ || [C.1] EXEC      ||
+// || +---[ C.0: CLOSING INDEX & Output Map (C.0 -> C.1..C.5 | AUDIT --> CLOSING) | Z=0 PORT ]--------------------------+ || [C.0] INDEX     ||
+// || | - [C.1] [PLAY]     : `DiscoverWorkspaceSnapshot()`, `IsWorkspaceReady()` & `WorkspaceStatus()`.                 | || [C.0] ITEM_1    ||
+// || | - [C.2] [PROJECT]  : 4 safe-stop T4 positions (`POS_1..POS_4`) & downstream `runner`/test consumers.            | || [C.0] ITEM_2    ||
+// || | - [C.3] [RECORD]   : `PROOF_CARD` binding + canonical `WorkspaceModuleID` identity constant.                    | || [C.0] ITEM_3    ||
+// || | - [C.4] [COMMIT]   : Tri-Audience WHY, `@closing_contract` (`go_closing.pkg`) & 4 witness clauses.              | || [C.0] ITEM_4    ||
+// || | - [C.5] [WITNESS]  : Outward derived 3rd Scripture key (`Jeremiah 50:37`) sealed cleanly inside Sanctuary.      | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] Audited Workspace Snapshot & Readiness Handshake | Z=0 PLAY ]-----------------------------------+ || [C.1] PLAY      ||
+// || | DOC: WHAT - Publishes `DiscoverWorkspaceSnapshot()`, `IsWorkspaceReady()` & `WorkspaceStatus()`.                | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Gates filesystem discovery behind Block 4 caliper, alias & process-env secret-guard checks.         | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - Runs `WorkspaceTriadGate` before `DiscoverRoot`/`DiscoverTracks` and exposes boolean readiness.     | || [C.1] DOC_HOW   ||
 // DiscoverWorkspaceSnapshot validates preflight gates before returning workspace root and tracks.                   // | || [C.1] DOC_EX    ||
 func DiscoverWorkspaceSnapshot(startDir string) (string, []TrackDir, error) {                                        // | || [C.1] FN_EX     ||
     st := WorkspaceTriadGate(WorkspaceIdealCap)                                                                      // | || [C.1] EX_GATE   ||
@@ -545,49 +692,64 @@ func DiscoverWorkspaceSnapshot(startDir string) (string, []TrackDir, error) {   
     tracks, err := DiscoverTracks(root)                                                                              // | || [C.1] CALL_TRK  ||
     return root, tracks, err                                                                                         // | || [C.1] RET_SNAP  ||
 }                                                                                                                    // | || [C.1] EX_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.2: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.2] PORT      ||
-// IsWorkspaceReady returns true when PreflightWorkspace() passes without errors.                                    // | || [C.2] DOC_RDY   ||
-func IsWorkspaceReady() bool {                                                                                       // | || [C.2] FN_RDY    ||
-    return PreflightWorkspace() == nil                                                                               // | || [C.2] RDY_RET   ||
-}                                                                                                                    // | || [C.2] RDY_END   ||
-                                                                                                                     // | || [C.2] SP_C2     ||
-// WorkspaceStatus returns "READY" or "UNAVAILABLE" for startup health handshakes.                                   // | || [C.2] DOC_STS   ||
-func WorkspaceStatus() string {                                                                                      // | || [C.2] FN_STS    ||
-    if IsWorkspaceReady() {                                                                                          // | || [C.2] STS_CHK   ||
-        return "READY"                                                                                               // | || [C.2] STS_OK    ||
-    }                                                                                                                // | || [C.2] STS_END   ||
-    return "UNAVAILABLE"                                                                                             // | || [C.2] STS_BAD   ||
-}                                                                                                                    // | || [C.2] FN_STSE   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.3: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) & Batons | Z=0 T4 ]--------------------------------+ || [C.3] T4_SWITCH ||
-// || | - proceed  : +1:PROCEED   ( Root & Track dirs discovered; decoupled alias validated inside target/.aliases/ )   | || [C.3] POS_1     ||
-// || | - await    : 0:AWAIT      ( Healthy MIN-cap fallback waiting on host tool discovery )                           | || [C.3] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Invalid colon/traversal alias name or missing workspace root caught )               | || [C.3] POS_3     ||
-// || | - halt     : NULL:HALT    ( Static caliper drift or unsafe alias containment fault traps closed )               | || [C.3] POS_4     ||
-// || | - batons   : internal/runner | cmd/omni | tests/unit/omni_test.go                                               | || [C.3] CONSUMERS ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.4: Canonical Module Identity Seal, Dual WHY & Contract | Z=0 SEAL ]---------------------------------------+ || [C.4] SEAL      ||
-// WorkspaceModuleID publishes the canonical dot-separated workspace package ID.                                     // | || [C.4] DOC_ID    ||
-const WorkspaceModuleID string = "omnicode.track7.infra.omni.workspace"                                              // | || [C.4] SEAL_ID   ||
-// ||   + - [ T4 Dual-Audience WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WHY_SEAL  ||
-// ||   : For Everyday Builders: Exposes readiness checks and snapshots safely once Block 4 passes self-audit.          : || [C.4] HUMAN     ||
-// ||   : For Systems Programmers & Consumers: Publishes `IsWorkspaceReady`, `WorkspaceStatus`, ID & zero-dep guarantees: || [C.4] ENGINE    ||
-// ||   : @closing_contract archetype=go_closing|readiness_probe=true|module_id=true                                    : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4|third_key=true|zero_deps=true|cgo=false|no_leak=true                        : || [C.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.5: Outward 3rd Key Witness (Derived from M.7) | Z=-1 SANCTUARY ]------------------------------------------+ || [C.5] THIRD_KEY ||
-// ||   + - [ SCRIPTURE:THIRD:KEY | DERIVED FROM BLOCK 1 M.7 WITNESSES ] - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+// IsWorkspaceReady returns true when PreflightWorkspace() passes without errors.                                    // | || [C.1] DOC_RDY   ||
+func IsWorkspaceReady() bool {                                                                                       // | || [C.1] FN_RDY    ||
+    return PreflightWorkspace() == nil                                                                               // | || [C.1] RDY_RET   ||
+}                                                                                                                    // | || [C.1] RDY_END   ||
+// WorkspaceStatus returns "READY" or "UNAVAILABLE" for startup health handshakes.                                   // | || [C.1] DOC_STS   ||
+func WorkspaceStatus() string {                                                                                      // | || [C.1] FN_STS    ||
+    if IsWorkspaceReady() {                                                                                          // | || [C.1] STS_CHK   ||
+        return "READY"                                                                                               // | || [C.1] STS_OK    ||
+    }                                                                                                                // | || [C.1] STS_END   ||
+    return "UNAVAILABLE"                                                                                             // | || [C.1] STS_BAD   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Quad-State T4 Safe-Stop Positions (+1 / 0 / -1 / NULL) | Z=0 T4_SWITCH ]---------------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Defines the 4 T4 exit states and downstream consumers for `workspace.go`.                           | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps root discovery, symlink alias isolation, and process-env secret guards strictly bounded.      | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - Maps `+1`, `0`, `-1`, and `NULL` cleanly across `runner` and 4-tier Clean Water Filter suites.      | || [C.2] DOC_HOW   ||
+// || | - proceed  : +1:PROCEED  ( Root & Track dirs discovered; aliases safe; process-env secret guards active )       | || [C.2.1] POS_1   ||
+// || | - await    : 0:AWAIT     ( Healthy MIN-cap fallback waiting on host tool discovery with zero disk mutation )    | || [C.2.1] POS_2   ||
+// || | - rollback : -1:ROLLBACK ( Invalid colon/traversal alias name, placeholder secret, or missing root caught )     | || [C.2.1] POS_3   ||
+// || | - halt     : NULL:HALT   ( Static caliper drift, alias containment escape, or secret-guard breach locks shut )  | || [C.2.1] POS_4   ||
+// || | - batons   : internal/runner | cmd/omni | tests/{common,functional,unit,integrated}                             | ||[C.2.1] CONSUMERS||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Proof Card Binding & Module Identity Seal | Z=0 SEAL ]----------------------------------------+ || [C.3] RECORD    ||
+// || | DOC: WHAT - Binds Block 4 `PROOF_SHEET` to `PROOF_CARD` and publishes `WorkspaceModuleID`.                      | || [C.3] DOC_WHAT  ||
+// || | DOC: WHY  - Provides deterministic provenance and module identity for Track 7 audits and tests.                 | || [C.3] DOC_WHY   ||
+// || | DOC: HOW  - References `A.5` proof verdict and exports constant dot-separated package ID string.                | || [C.3] DOC_HOW   ||
+// || | PROOF_CARD: proof_sheet_ref=A.5 | verdict=+1:PROCEED | validity=VALID | soundness=SOUND | env_only=true | deps=0| || [C.3] CARD      ||
+// WorkspaceModuleID publishes the canonical dot-separated workspace package ID.                                     // | || [C.3] DOC_ID    ||
+const WorkspaceModuleID string = "omnicode.track7.infra.omni.workspace"                                              // | || [C.3] SEAL_ID   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// || +---[ C.4: [COMMIT] Tri-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]-------------------------+ || [C.4] COMMIT    ||
+// || | DOC: WHAT - Locks closing commitment contract and all 4 T4 witness statements inside Block 5 Sanctuary.         | || [C.4] DOC_WHAT  ||
+// || | DOC: WHY  - Satisfies `closing.rs` 5/5 `+1:STANDARD` verification and binds outward behavior honestly.          | || [C.4] DOC_WHY   ||
+// || | DOC: HOW  - Declares closing contract fields (`go_closing.pkg`) and `witness_proceed..witness_halt` clauses.    | || [C.4] DOC_HOW   ||
+// ||   + - [ Tri-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [C.4] Z=-1 BOX  ||
+// ||   : For Everyday Builders: Exposes safe folder discovery, clean aliases & placeholder-key blocking automatically. : || [C.4] HUMAN     ||
+// ||   : For Intermediate Developers: Publishes `DiscoverWorkspaceSnapshot`, `LookupSecretEnv`, `LookupConfigEnv` &    : || [C.4] INTERMED  ||
+// ||   :   readiness probes strictly in memory with zero disk `.env` / `keys.env` file parsing.                        : || [C.4] INTERMED+ ||
+// ||   : For Systems Programmers & Consumers: Pins `IsWorkspaceReady`, `WorkspaceStatus`, ID & zero-dep guarantees.    : || [C.4] ENGINE    ||
+// ||   : @closing_contract class=go_closing.pkg | audience=tri | schema_tier=standard | archetype=go_closing           : || [C.4] CONTRACT  ||
+// ||   : @closing_contract+ readiness_probe=true | module_id=true | t4_positions=4 | third_key=true | zero_deps=true   : || [C.4] CONTR_2   ||
+// ||   : @closing_contract+ cgo=false | no_leak=true                                                                   : || [C.4] CONTR_3   ||
+// ||   : witness_proceed: Workspace root, Track dirs, contained aliases & process-env secret guards verify cleanly.    : || [C.4] WIT_PRO   ||
+// ||   : witness_await: MIN-cap standby and read-only host probes report cleanly with zero disk writes.                : || [C.4] WIT_AWT   ||
+// ||   : witness_rollback: Traversal aliases, placeholder secrets, or missing workspace roots reject fail-closed.      : || [C.4] WIT_RBK   ||
+// ||   : witness_halt: Broken workspace calipers or secret-guard regression lock preflight closed before discovery.    : || [C.4] WIT_HLT   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// || +---[ C.5: [WITNESS] Outward 3rd Key Witness (Derived from M.7) | Z=-1 SANCTUARY ]--------------------------------+ || [C.5] THIRD_KEY ||
+// || | DOC: WHAT - Carries the ALGO-02 derived 3rd Scripture key anchoring outward stewardship to Block 1 M.7.         | || [C.5] DOC_WHAT  ||
+// || | DOC: WHY  - Completes the triadic witness chain (`KJV=0 + WEB=+1 -> 3rd Key`) verified by `omnicheck seal`.     | || [C.5] DOC_WHY   ||
+// || | DOC: HOW  - Populated deterministically by `omnicheck seal` from Block 1 M.7 witnesses.                         | || [C.5] DOC_HOW   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | DERIVED FROM BLOCK 1 M.7 WITNESSES ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] Z=-1 BOX  ||
 // ||   : @scripture_third_key Jeremiah 50:37 (open:WEB) [C83.38[-00-+]]                                                : || [C.5] THIRD_REF ||
 // ||   :   "A sword is on their horses, and on their chariots, and on all the mixed people                             : || [C.5] THIRD_TXT ||
 // ||   :   who are in the midst of her; and they shall become as women: a sword is on her                              : || [C.5] THIRD_TX2 ||
 // ||   :   treasures, and they shall be robbed."                                                                       : || [C.5] THIRD_TX3 ||
 // ||   :   Triadic origin: [C77.87[0--+-]] + [C22.75[-++0-]] -> [C83.38[-00-+]]                                        : || [C.5] ANCHOR    ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.5] END       ||
 // +======================================================================================================================+===================+

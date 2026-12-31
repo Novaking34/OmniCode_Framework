@@ -417,7 +417,7 @@ fn test_sys_cli_sec1_always_pass_live_workspace_binaries() {                    
     assert!(o_st.contains("VERDICT: +1:PROCEED"));                                                                   // | || [A.4] T1_A2     ||
     let (c_au, o_au, _) = common::run_bin("omnicheck", &["auditors"]);                                               // | || [A.4] T1_AU     ||
     assert_eq!(c_au, 0, "omnicheck auditors failed:\n{o_au}");                                                       // | || [A.4] T1_A3     ||
-    assert!(o_au.contains("auditors=25"));                                                                           // | || [A.4] T1_A4     ||
+    assert!(o_au.contains("auditors=28"));                                                                           // | || [A.4] T1_A4     ||
     let rdir = rules_dir().display().to_string();                                                                    // | || [A.4] T1_RD     ||
     let (c_rl, o_rl, _) = common::run_bin("omnicheck", &["rules", &rdir]);                                           // | || [A.4] T1_RL     ||
     assert_eq!(c_rl, 0, "omnicheck rules failed:\n{o_rl}");                                                          // | || [A.4] T1_A5     ||

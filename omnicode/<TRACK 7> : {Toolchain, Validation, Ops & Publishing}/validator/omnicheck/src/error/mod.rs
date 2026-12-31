@@ -472,13 +472,19 @@ pub use self::codes::{                                                          
     DIAG_LANG_LD_WX_OR_OVERLAP, DIAG_LANG_MAKE_CLASS_OR_FORWARD, DIAG_LANG_MAKE_PHONY_OR_SHELL,                      // | || [B.1] EXP_L10   ||
     DIAG_LANG_MAKE_RECIPE_OR_TAB, DIAG_LANG_MAKE_SELF_AUDIT_HALT, DIAG_LANG_MD_BORDER_OR_FENCE,                      // | || [B.1] EXP_L11   ||
     DIAG_LANG_MD_FRONTMATTER_OR_SEAM, DIAG_LANG_MD_LINK_OR_LEAK, DIAG_LANG_MD_SELF_AUDIT_HALT,                       // | || [B.1] EXP_L11B  ||
+    DIAG_LANG_MODELFILE_BORDER_OR_WIDTH, DIAG_LANG_MODELFILE_CHASSIS_OR_DOC_WARN,                                    // | || [B.1] EXP_L11C  ||
+    DIAG_LANG_MODELFILE_FROM_OR_SYNTAX, DIAG_LANG_MODELFILE_SELF_AUDIT_HALT,                                         // | || [B.1] EXP_L11D  ||
     DIAG_LANG_RUST_DOCSTRING_WARN,                                                                                   // | || [B.1] EXP_L12   ||
     DIAG_LANG_RUST_GEOMETRY_OR_LEAK, DIAG_LANG_RUST_SELF_AUDIT_HALT, DIAG_LANG_RUST_UNSAFE_OR_DEP,                   // | || [B.1] EXP_L13   ||
     DIAG_LANG_SHELL_DOCBLOCK_WARN, DIAG_LANG_SHELL_PYTHON_FORBIDDEN,                                                 // | || [B.1] EXP_L14   ||
     DIAG_LANG_SHELL_SELF_AUDIT_HALT, DIAG_LANG_SHELL_SHEBANG_OR_STRICT,                                              // | || [B.1] EXP_L15   ||
+    DIAG_LANG_SYSTEMD_HARDENING_OR_DOC_WARN, DIAG_LANG_SYSTEMD_INLINE_HASH_OR_SECRET,                                // | || [B.1] EXP_L15B  ||
+    DIAG_LANG_SYSTEMD_SELF_AUDIT_HALT, DIAG_LANG_SYSTEMD_UNIT_OR_SECTION,                                            // | || [B.1] EXP_L15C  ||
     DIAG_LANG_TOML_CARGO_POLICY, DIAG_LANG_TOML_CLASS_DRIFT, DIAG_LANG_TOML_SELF_AUDIT_HALT,                         // | || [B.1] EXP_L16   ||
     DIAG_LANG_TOML_SYNTAX_OR_KEY, DIAG_LANG_TRAD_HUB_EMPTY, DIAG_LANG_TRAD_HUB_HALT,                                 // | || [B.1] EXP_L17   ||
-    DIAG_LANG_TRAD_HUB_PARTIAL, DIAG_LANG_TRAD_HUB_REGISTRY, DIAG_LEX_DEPTH_OVERFLOW,                                // | || [B.1] EXP_C4F   ||
+    DIAG_LANG_TRAD_HUB_PARTIAL, DIAG_LANG_TRAD_HUB_REGISTRY, DIAG_LANG_YAML_BORDER_OR_WIDTH,                         // | || [B.1] EXP_L17B  ||
+    DIAG_LANG_YAML_SECRET_OR_DOC_WARN, DIAG_LANG_YAML_SELF_AUDIT_HALT, DIAG_LANG_YAML_SYNTAX_OR_TAB,                 // | || [B.1] EXP_L17C  ||
+    DIAG_LEX_DEPTH_OVERFLOW,                                                                                         // | || [B.1] EXP_C4F   ||
     DIAG_LEX_MALFORMED_FENCE, DIAG_LEX_SELF_AUDIT, DIAG_LEX_UNCLOSED_BLOCK,                                          // | || [B.1] EXP_C4G   ||
     DIAG_LIB_INVARIANTS_HALT, DIAG_LIB_PREFLIGHT_ROLLBACK, DIAG_LIB_RULE_PARITY_DRIFT,                               // | || [B.1] EXP_K12   ||
     DIAG_LIB_SELF_READ_FAIL, DIAG_MAIN_BIN_PREFLIGHT_HALT, DIAG_MAIN_BIN_PROCEED,                                    // | || [B.1] EXP_K13   ||

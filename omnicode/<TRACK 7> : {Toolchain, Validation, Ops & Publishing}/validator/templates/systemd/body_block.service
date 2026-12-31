@@ -1,0 +1,50 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Systemd [Service] Operational Execution     | [Z:+1] BODY   || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] Execution & Key Vault | [B.2] Sandbox & T4 Exits | [B.3] Tri-Aud WHY & Contract  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & [Service] Execution Map (class=systemd_body.service | B.1..B.2 -> B.3) | Z=0 INDEX ]---+ || [MIN/REQ] B.0   ||
+# || | - [class]  systemd_body.<service|timer> : Maps `[Service]` (or `[Timer]`) execution, key isolation & T4 exits.   | || [B.0] HOST_CLS  ||
+# || | - [B.1]    [MIN/REQ] [Square]   Exec & Vault    : `Type=simple|oneshot`, `EnvironmentFile=-`, `ExecStart=`.      | || [B.0] ITEM_1    ||
+# || | - [B.2]    [STD]     <Triangle> Sandbox & T4    : `Restart=on-failure`, `RestartPreventExitStatus=2`, hardening. | || [B.0] ITEM_2    ||
+# || | - [B.3]    [MIN/REQ] {Circle}   Tri-Aud/Seal    : Everyday + Intermediate + Senior/CPI-SI WHY & `@body_contract`.| || [B.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [MIN/REQ] [Service] Operational Execution, Key Vault & Hardening | Z=0 WORKFLOW ]-----------------------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Loads optional untracked `EnvironmentFile=-`, runs preflight `ExecCondition`, and starts daemon.     | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps secrets out of git and maps exit `2` (`NULL:HALT`) onto `RestartPreventExitStatus=2` cleanly.  | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Bare column-1 INI lines (`<=100` cols, zero inline `#`) emitted directly below the Body floor.       | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Systemd [Service] Operational & T4 Exit Stanza (Emitted Directly Below Body Floor) ]---------------- | || [B.1.1] SVC     ||
+# || | - - [ Group B.1.1.a: Daemon Type, Optional Key Vault, Preflight, Restart & Journal Telemetry ] - - - - - - - -   | || [GRP] B.1.1.a   ||
+# || | DIRECTIVES: `Type=`, `WorkingDirectory=`, `EnvironmentFile=-`, `ExecCondition=`, `ExecStart=`, `NoNewPrivileges`.| || [B.1] SVC_DOC   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [STD] <Triangle> Sandbox, Restart & T4 Exit Quarantine | Z=0 SANDBOX ]----------------------------------+ || [STD] B.2       ||
+# || | DOC: WHAT - Constrains daemon privileges and isolates exit `2` (`NULL:HALT`) from infinite restart loops.        | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Stops misconfigured units from thrashing CPU or escalating privileges silently under systemd.        | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforces `NoNewPrivileges=yes`, `RestartPreventExitStatus=2`, and journald `SyslogIdentifier=`.      | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Hardening & Quad-State Exit Directives ]------------------------------------------------------------ | || [B.2.1] SBOX    ||
+# || | - - [ Group B.2.1.a: Privilege Lock, Restart Guard & Journal Tag ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+# || | GUARDS    : `Restart=on-failure`, `RestartSec=3s`, `RestartPreventExitStatus=2`, `NoNewPrivileges=yes`.          | || [B.2] SBX_DOC   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# ||   + - [ B.3: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.3   ||
+# ||   : For Everyday Builders: Runs the background helper safely, reads keys from a private file, and logs cleanly.    : || [B.3] HUMAN     ||
+# ||   : For Intermediate Developers: Uses `EnvironmentFile=-` (dash ignores missing file), gates startup on preflight  : || [B.3] INTERMED  ||
+# ||   :   `ExecCondition=`, and maps transient exit `1` to restart while halting restart loops cleanly on exit `2`.    : || [B.3] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Governs `systemd_body.service` with `NoNewPrivileges=yes`, zero raw      : || [B.3] ENGINE    ||
+# ||   :   secrets (`[E-LANG-1502]`), zero inline `#`, and journald `SyslogIdentifier=` ahead of Block 4 Audit Bench.   : || [B.3] ENGINE+   ||
+# ||   : @body_contract class=systemd_body.service | archetype=operational | wx_safe=true | zero_inline_hash=true       : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=template_schema | subsections=2 | groups=2           : || [B.3] CONTRACT+ ||
+# ||   : Operational `[Service]` execution, secret isolation & T4 exit gates locked; yielding baton to Block 4 Audit.   : || [B.3] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+[Service]
+Type=simple
+WorkingDirectory=%h/OmniCode/omnicode
+EnvironmentFile=-%h/.config/cpisi-era/keys.env
+ExecCondition=/usr/bin/env true
+ExecStart=/usr/bin/env true
+Restart=on-failure
+RestartSec=3s
+RestartPreventExitStatus=2
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cpisi-template

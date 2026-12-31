@@ -114,7 +114,7 @@ use super::types::{                                                             
 use super::zones::{                                                                                                  // | || [O.1] USE_ZN0   ||
     extract_block1_at_tag_key, extract_chamber_tokens, has_block_marker_line,                                        // | || [O.1] USE_ZN1   ||
     has_bounded_chamber_token, has_contract_marker_line, has_z_relief_line, is_bare_shebang_line,                    // | || [O.1] USE_ZN2   ||
-    is_bedrock_chamber, is_hull_cap_candidate, split_comment_prefix,                                                 // | || [O.1] USE_ZN3   ||
+    is_bare_systemd_ini_line, is_bedrock_chamber, is_hull_cap_candidate, split_comment_prefix,                       // | || [O.1] USE_ZN3   ||
 };                                                                                                                   // | || [O.1] USE_ZNE   ||
 use crate::core::{                                                                                                   // | || [O.1] USE_CR0   ||
     ColumnZoneMetrics, LEGACY_VAULT_COLS, detect_framed_code_rail, is_block_banner_line,                             // | || [O.1] USE_CR1   ||
@@ -404,7 +404,8 @@ pub(super) fn count_legacy_framed_lines(raw_lines: &[&str], family: TemplateFami
             let line = l.strip_suffix('\r').unwrap_or(l);                                                            // | || [B.1] CLF_4     ||
             let t = line.trim();                                                                                     // | || [B.1] CLF_5     ||
             let is_shb = idx == 0 && is_bare_shebang_line(family, line);                                             // | || [B.1] CLF_6     ||
-            !t.is_empty() && !is_shb && !(t.starts_with("#endif") && !t.contains("||"))                              // | || [B.1] CLF_7     ||
+            let is_sdi = is_bare_systemd_ini_line(family, line);                                                     // | || [B.1] CLF_6B    ||
+            !t.is_empty() && !is_shb && !is_sdi && !(t.starts_with("#endif") && !t.contains("||"))                   // | || [B.1] CLF_7     ||
         })                                                                                                           // | || [B.1] CLF_8     ||
         .count()                                                                                                   // ==| || [B.1] CLF_RET   ||
 }                                                                                                                    // | || [B.1] FN_CLFE   ||

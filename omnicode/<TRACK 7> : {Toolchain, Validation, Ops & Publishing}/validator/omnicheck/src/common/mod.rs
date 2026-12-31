@@ -503,8 +503,9 @@ pub use self::paths::{                                                          
     is_asm_path, is_c_sub_orchestrator_path, is_cargo_config_toml_path,                                              // | || [B.1] EXP_P5    ||
     is_cargo_manifest_toml_path, is_cargo_strict_toml_path, is_cmake_module_path, is_gas_asm_path,                   // | || [B.1] EXP_P6    ||
     is_json_path, is_jsonc_path, is_linker_script_path, is_makefile_forwarder_path,                                  // | || [B.1] EXP_P6B   ||
-    is_nasm_asm_path, is_paths_ready, is_shell_script_path, is_template_schema_buffer,                               // | || [B.1] EXP_P7    ||
-    is_templates_dir_path, lower_extension, paths_flight_card, paths_proof_sheet, paths_self_audit,                  // | || [B.1] EXP_P8    ||
+    is_modelfile_path, is_nasm_asm_path, is_paths_ready, is_shell_script_path,                                       // | || [B.1] EXP_P7    ||
+    is_systemd_unit_path, is_template_schema_buffer, is_templates_dir_path, is_yaml_path,                            // | || [B.1] EXP_P7B   ||
+    lower_extension, paths_flight_card, paths_proof_sheet, paths_self_audit,                                         // | || [B.1] EXP_P8    ||
     paths_static_proof, paths_status, paths_triad_gate, project_paths_diag_tag,                                      // | || [B.1] EXP_P9    ||
     project_paths_rail_label, project_paths_tryte5,                                                                  // | || [B.1] EXP_P10   ||
 };                                                                                                                   // | || [B.1] EXP_PE    ||

@@ -875,7 +875,7 @@ mod tests {                                                                     
         let ok_card = execute_omnicheck_dump_card(&ok_report);                                                       // | || [A.4] T3_OKC    ||
         assert!(ok_card.is_ascii());                                                                                 // | || [A.4] T3_OKA    ||
         assert!(ok_card.contains("READY (+1:PROCEED)"));                                                             // | || [A.4] T3_OKS    ||
-        assert!(ok_card.contains("25 auditors"));                                                                    // | || [A.4] T3_OKG    ||
+        assert!(ok_card.contains("28 auditors"));                                                                    // | || [A.4] T3_OKG    ||
         assert!(ok_card.lines().all(|l| l.len() == 62));                                                             // | || [A.4] T3_OK62   ||
         let mut bad_report = CheckReport { items_checked: 1, ..Default::default() };                                 // | || [A.4] T3_BDR    ||
         bad_report.push_error(Path::new("bad.tablet"), Some(1), "column fracture");                                  // | || [A.4] T3_BDE    ||
@@ -1097,7 +1097,7 @@ pub fn execute_omnicheck_dump_card(report: &CheckReport) -> String {            
         "OMNICODE TRACK 7 OMNICHECK VALIDATOR CARD",                                                                 // | || [C.1] DMP_A1    ||
         "omnicode.track7.validator.omnicheck",                                                                       // | || [C.1] DMP_A2    ||
         "7-bit ASCII | 5-Block | [80, 100, 143+1] cols",                                                             // | || [C.1] DMP_A3    ||
-        "25 auditors | 27 fmt | seal V2 | tablet | track",                                                           // | || [C.1] DMP_A4    ||
+        "28 auditors | 28 fmt | seal V2 | tablet | track",                                                           // | || [C.1] DMP_A4    ||
         counts,                                                                                                      // | || [C.1] DMP_A5    ||
         status,                                                                                                      // | || [C.1] DMP_A6    ||
     )                                                                                                              // ==| || [C.1] DMP_RET   ||

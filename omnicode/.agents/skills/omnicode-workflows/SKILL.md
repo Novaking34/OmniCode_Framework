@@ -38,7 +38,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-11-26
-@doc-updated:       2026-12-29
+@doc-updated:       2026-12-31
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -68,7 +68,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 <!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
 <!--
 @purpose-layman:       Explains why building OmniCode block-by-block from templates prevents drift.
-@purpose-intermediate: Maps 131/131 schemas, 7-Phase wave flow, Include House & 8-Floor CMake.
+@purpose-intermediate: Maps 155/155 schemas, omniscaffold, 7-Phase wave flow & 10-Floor CMake.
 @purpose-expert:       Pins Option A Rust/C/Go rules, cipher.rs stewardship & ALGO-02 V2 sealing.
 -->
 <!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
@@ -134,8 +134,9 @@ climbing higher.
 ### Verified Track 0..7 Bounds
 
 * [x] `103/103` Track 0 Wave-D bedrock headers (`0` stubs, `bedrock.h` `0xFFFF`, `117` CTests).
-* [x] `131/131` `v0.2.0-dev` living schemas across `16` families (`24` `fmt` profiles / `108` tpl).
-* [x] `8-Floor CMake House` + V2-sealed `Makefile` pair & `.devcontainer/` verified via `omni`.
+* [x] `155/155` `v0.2.0-dev` living schemas across `21` families (`28` `fmt` / `128` tpl) +
+  active `omniscaffold` (`43` profiles / `101` tests) & `17/17 +1:STANDARD` Go `infra/omni`.
+* [x] `10-Floor CMake House` (`117+10` probes) + `74`-verb V2-sealed `Makefile` pair via `omni`.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
@@ -158,16 +159,16 @@ T.3 4-Tier Testing, Open-Border AsciiDoc & ALGO-02 Sealing | T.4 Handoff & Body 
 
 ## 1. Template-Backed Block-by-Block Copy & Append Standard
 
-Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`16` families
-(`131/131` `v0.2.0-dev` living schemas)**: `toml` (`13`), `cmake` (`9`), `frame` (`5`), `slate`
-(`9`), `tablet` (`5`), `makefile` (`9`), `c` (`24`), `rust` (`17` incl. `RustBin`), `go` (`13`),
-`adoc` (`2`), `md` (`2`), `shell` (`9`), `json` (`2`), `jsonc` (`2`), `omni` (`5`), and `tape`
-(`5`), wired into minimal-root `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Rungs
-`0..12` + Wings `7A..7C` `0x7FFF`, `294/294` crate `.rs` at `5/5 +1:STANDARD`, `346` DAR codes,
-`32` CLI commands, `7` `omnitool` stages, `23` auditors, `24` `fmt/` profiles / `108` embedded
-templates, `5` in-process caches + `[profile.dev] opt-level = 1` (`~7.0x` test speedup), dual
-`README.{adoc,md}` manuals, `0x0FFE` Clean Water Filter, `1,173` Mode A / `1,167` Mode B tests,
-finishing `omnicheck -> infra/omni -> omniscaffold` before returning to Track 0):
+Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`21` families
+(`155/155` `v0.2.0-dev` living schemas)**: `adoc` (`2`), `asm` (`10`), `c` (`24`), `cmake` (`9`),
+`frame` (`5`), `go` (`13`), `json` (`2`), `jsonc` (`2`), `ld` (`5`), `makefile` (`9`), `md` (`2`),
+`modelfile` (`2`), `omni` (`5`), `rust` (`17` incl. `RustBin`), `shell` (`9`), `slate` (`9`),
+`systemd` (`5`), `tablet` (`5`), `tape` (`5`), `toml` (`13`), and `yaml` (`2`), wired into
+minimal-root `omnicheck` Wing-7B (`{core.rs, lib.rs, main.rs}` + `8` folders, `0x7FFF`, `324/324`
+crate `.rs` at `5/5 +1:STANDARD`, `370` DAR codes, `37` CLI verbs, `7` `omnitool` stages, `28`
+auditors, `28` `fmt/` profiles / `128` embedded templates, `1,293` Mode A / `1,287` Mode B tests),
+sibling `validator/omniscaffold/` (`51` sealed files, `43` profiles / `155` schemas, `101` tests,
+batoning `../omnicheck`), and `17/17 +1:STANDARD` Go `infra/omni` (`25` 4-tier `-race` tests):
 
 1. **Copy One Block at a Time:** `metadata -> opening -> body -> audit -> closing` directly from
    `validator/templates/` at most **one block (`Block 1..5`) per file per turn**, slimming
@@ -176,7 +177,7 @@ finishing `omnicheck -> infra/omni -> omniscaffold` before returning to Track 0)
    `include/bedrock/scan/scan.h`) as re-entrant split-guard orchestrators, leaving only root
    foundations and top dispatchers at `include/bedrock/` root.
 3. **3-Tier Living Schemas, Dotted Subclasses & Directory Bundles:** Support `[MIN/REQ]` / `[STD]`
-   / `[OPT/EXT]` (`audience=tri`), dotted `<root>.<subclass>` across all `24` profiles, and native
+   / `[OPT/EXT]` (`audience=tri`), dotted `<root>.<subclass>` across all `28` profiles, and native
    directory-bundle CLI paths (`omnicheck toml -v .cargo`) without shell-glob paper-overs.
 4. **Minimal-Root Option A Rust, Hidden-Chamber `cipher.rs` & Executable Coding Templates:** Build
    every tracked Track `0..7` `.rs` file up to Option A `143+1` `+1:STANDARD` with ALGO-02 V2
@@ -228,7 +229,7 @@ sealing; [journals/][silas-journals] `journal_037`).
   `22`) -> Floor `5` (`readers/` `18/18` `0x1FFFF`) -> Floor `6` (`bedrock.h` `0xFFFF` `16/16`
   `"BDK5"`, preserving `OMNI_BEDROCK_MASK_PASS1 == 0x003F`). Backed by `88` Stage-5 schema files
   (`43` `.toml`/`.tablet` pairs, `19` error shards / `599` codes, `328` valves, `142` ASM consts)
-  and the **8-Floor CMake House (`0..7`)** (`117` GCC/Clang probes + V2-sealed `Makefile` pair).
+  and the **10-Floor CMake House (`0..9`)** (`117+10` GCC/Clang probes + `74`-verb Makefiles).
 <!-- ------------------------------------------------------------------ end::theorem-mechanics[] -->
 <!-- ---[ T.3: FIELD LAWS & SEAMS ]---------------------------------------- tag::theorem-seams[] -->
 
@@ -252,7 +253,7 @@ sealing; [journals/][silas-journals] `journal_037`).
 * **For Everyday Builders:** Use one-word `Makefile` verbs (`make status`, `make ctest`, `make
   gate-t0`, `make gate-t7`) and copy one template block at a time for clean structure.
 * **For Systems Engineers:** Enforce `143+1` Option A framing, strict single-block edits, Wave-D
-  `0xFFFF` closure, 8-Floor CMake parity, and Block 4 Master Command Base gates.
+  `0xFFFF` closure, 10-Floor CMake parity, and Block 4 Master Command Base gates.
 
 <!-- :body-contract: archetype=documentation.theorem|rooms=4|ceiling_cols=100|no_leak=true -->
 <!-- ------------------------------------------------------------------- end::theorem-contract[] -->
@@ -262,7 +263,7 @@ sealing; [journals/][silas-journals] `journal_037`).
 <!--
 WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 4 - AUDIT: PROOFS):
   WHY : Everyday builders rely on one-word Makefile verbs; Systems engineers verify V2 Makefiles,
-        8-Floor CMake, 117 GCC+Clang CTests, Rust no_std, Track gates & ALGO-02 V2 seals.
+        10-Floor CMake, 117+10 CTests, omnicheck + omniscaffold, Track gates & ALGO-02 V2 seals.
 -->
 <!-- ---[ P.0: PROOFS INDEX ]----------------------------------------------- tag::proofs-index[] -->
 <!--
@@ -297,9 +298,10 @@ Reach FIRST for the canonical **Master `Makefile` + 0-dep Go `omni` Command Base
 
 ```bash
 make status
-make makefile-audit && make makefile-ready # V2-sealed root + omnicode Makefiles
-make cmake-audit                           # 11/11 fmt + seal + cmake + frame + slate
-make ctest && make ctest-config            # 117/117 GCC probes + 328 config valves
+make makefile-audit && make makefile-ready # 74-verb V2-sealed root + omnicode Makefiles
+make cmake-audit                           # 14/14 fmt + seal + cmake + frame + slate
+make ctest && make ctest-t7                # 117+10 GCC probes + 328 config valves
+make scaffold-audit && make scaffold-test  # 43-profile omniscaffold (101 Cargo tests)
 make cmake-clang && make cmake-release     # 117/117 Clang + Release suites
 make analyze && make bare-metal && make playtest && make watchman-sync
 make track-fast && make gate-t0 && make gate-t7 && make bios-sync
@@ -367,13 +369,13 @@ C.1 Play, Project & Anchors | C.2 Active T4 Closing Switch | C.3 Refs | C.4 3rd 
   [cpi-si-deliberation-and-reporting][sk-delib] | [cpi-si-covenant][sk-cov] |
   [omnicode-language-and-lineage][sk-lang] | [GRAMMAR.md][ref-gram] | [dive_03][lin-d03] |
   [ALGO-02][algo-02] | [.agents/README.md][bios-root] | [journals/][silas-journals]
-  (`journal_022..024`, `028`, `036..037`, `039..041`)
+  (`journal_022..024`, `028`, `036..037`, `039..041`, `044`)
 <!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
 <!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->
 
 ### 5.3 Active Quad-State T4 Closing Switch
 
-* **`+1:PROCEED`:** `131/131` schemas, Option A `143+1`, CTest, Rust `no_std` & V2 seals green
+* **`+1:PROCEED`:** `155/155` schemas, `omniscaffold` (`43` profiles), Option A, CTest & V2 green
   (`OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE`).
 * **`0:AWAIT`:** Working outside `omnicode/` or holding `0.5`-beat look-back pause cleanly.
 * **`-1:ROLLBACK`:** Alignment drift, CTest fail, or generational shear repaired single-block.

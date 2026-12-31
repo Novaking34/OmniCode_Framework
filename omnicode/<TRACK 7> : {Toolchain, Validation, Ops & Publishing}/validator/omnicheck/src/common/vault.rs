@@ -1644,7 +1644,10 @@ pub fn is_md_v2_seal_exempt_line(line: &str) -> bool {                          
     {                                                                                                                // | || [B.3] MDV2_JS2  ||
         return true;                                                                                                 // | || [B.3] MDV2_JS3  ||
     }                                                                                                                // | || [B.3] MDV2_JSE  ||
-    let t = raw.strip_prefix("//").map_or(raw, str::trim_start);                                                     // | || [B.3] MDV2_TR   ||
+    let t = raw                                                                                                      // | || [B.3] MDV2_TR0  ||
+        .strip_prefix("//")                                                                                          // | || [B.3] MDV2_TR1  ||
+        .or_else(|| raw.strip_prefix('#'))                                                                           // | || [B.3] MDV2_TR2  ||
+        .map_or(raw, str::trim_start);                                                                               // | || [B.3] MDV2_TR   ||
     line.len() <= MD_V2_SEAL_MAX_COLS                                                                                // | || [B.3] MDV2_C1   ||
         && (t.starts_with("@scripture_seal ") || t.starts_with("@scripture-seal:"))                                  // | || [B.3] MDV2_C2   ||
         && t.contains("OMNI-SEAL-V2:")                                                                             // ==| || [B.3] MDV2_C3   ||

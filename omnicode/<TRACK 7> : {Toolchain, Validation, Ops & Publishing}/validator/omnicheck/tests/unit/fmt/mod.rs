@@ -333,7 +333,7 @@ pub fn unit_fmt_probe_24_profiles() -> bool {                                   
     let Ok(set) = FmtTemplateSet::load_embedded() else { return false; };                                            // | || [B.3] PRB_LD    ||
     let all = set.all_profiles_with_exec();                                                                          // | || [B.3] PRB_ALL   ||
     let shapes_ok = all.len() == ACTIVE_FMT_PROFILE_COUNT                                                            // | || [B.3] PRB_S1    ||
-        && ACTIVE_FMT_TEMPLATE_FILES == 123                                                                          // | || [B.3] PRB_S2    ||
+        && ACTIVE_FMT_TEMPLATE_FILES == 128                                                                          // | || [B.3] PRB_S2    ||
         && all.iter().all(|(p, ex)| p.target_cols == 143 && matches!(p.pillar_idx, 119 | 122)                        // | || [B.3] PRB_S3A   ||
             && p.expects_exec_port == *ex);                                                                          // | || [B.3] PRB_S3    ||
     let route_ok = TemplateFamily::for_path(Path::new("scripts/a.sh")) == TemplateFamily::Shell                      // | || [B.3] PRB_R1    ||
@@ -341,6 +341,7 @@ pub fn unit_fmt_probe_24_profiles() -> bool {                                   
         && TemplateFamily::for_path(Path::new("a.asm")) == TemplateFamily::Asm                                       // | || [B.3] PRB_R2A   ||
         && TemplateFamily::for_path(Path::new("a.S")) == TemplateFamily::AsmGas                                      // | || [B.3] PRB_R2B   ||
         && TemplateFamily::for_path(Path::new("kernel.ld")) == TemplateFamily::Ld                                    // | || [B.3] PRB_R2C   ||
+        && TemplateFamily::for_path(Path::new("a.service")) == TemplateFamily::Systemd                               // | || [B.3] PRB_R2D   ||
         && TemplateFamily::for_path(Path::new("a.omni")) == TemplateFamily::Omni                                     // | || [B.3] PRB_R3    ||
         && TemplateFamily::for_path(Path::new("a.tape")) == TemplateFamily::Tape                                     // | || [B.3] PRB_R4    ||
         && TemplateFamily::for_path(Path::new("src/main.rs")) == TemplateFamily::RustBin                             // | || [B.3] PRB_R5    ||
@@ -477,8 +478,8 @@ fn test_unit_fmt_sec2_never_fail_tier3_non_ascii_and_bad_tolerance() {          
 }                                                                                                                    // | || [A.4] T2_END    ||
 #[test]                                                                                                              // | || [A.4] T3_ATTR   ||
 fn test_unit_fmt_sec3_invariants_counts_and_hub_polarities() {                                                       // | || [A.4] T3_FN     ||
-    assert_eq!(ACTIVE_FMT_PROFILE_COUNT, 27);                                                                        // | || [A.4] T3_A1     ||
-    assert_eq!(ACTIVE_FMT_TEMPLATE_FILES, 123);                                                                      // | || [A.4] T3_A2     ||
+    assert_eq!(ACTIVE_FMT_PROFILE_COUNT, 28);                                                                        // | || [A.4] T3_A1     ||
+    assert_eq!(ACTIVE_FMT_TEMPLATE_FILES, 128);                                                                      // | || [A.4] T3_A2     ||
     assert_tryte5_polarity(DIAG_FMT_HUB_HALT, Tryte5Trunk::Halt, -2, "0701");                                        // | || [A.4] T3_P1     ||
     assert_tryte5_polarity(DIAG_FMT_HUB_EMPTY, Tryte5Trunk::Rollback, -1, "0702");                                   // | || [A.4] T3_P2     ||
     assert_tryte5_polarity(DIAG_FMT_HUB_PARTIAL, Tryte5Trunk::Await, 0, "0703");                                     // | || [A.4] T3_P3     ||

@@ -150,7 +150,13 @@ pub mod toml;                                                                   
 /** Functional Clean Water Filter leaf screening `traditional/asm/` (`0x0800`). */                                   // | || [O.2] DOC_ASM   ||
 pub mod asm;                                                                                                         // | || [O.2] MOD_ASM   ||
 /** Functional Clean Water Filter leaf screening `traditional/ld/` (`0x1000`). */                                    // | || [O.2] DOC_LD    ||
-pub mod ld;                                                                                                        // ==| || [O.2] MOD_LD    ||
+pub mod ld;                                                                                                          // | || [O.2] MOD_LD    ||
+/** Functional Clean Water Filter leaf screening `traditional/systemd/` (`0x2000`). */                               // | || [O.2] DOC_SYSD  ||
+pub mod systemd;                                                                                                     // | || [O.2] MOD_SYSD  ||
+/** Functional Clean Water Filter leaf screening `traditional/yaml/` (`0x4000`). */                                  // | || [O.2] DOC_YAML  ||
+pub mod yaml;                                                                                                        // | || [O.2] MOD_YAML  ||
+/** Functional Clean Water Filter leaf screening `traditional/modelfile/` (`0x8000`). */                             // | || [O.2] DOC_MDF   ||
+pub mod modelfile;                                                                                                 // ==| || [O.2] MOD_MDF   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Hub Revision & Baton Bitmask Pins | Z=0 PINS ]-----------------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks hub Rev 5, 11 leaf bit positions (`0x0001..0x0400`), full `0x07FF` mask & `48` error links.   | || [O.3] DOC_WHAT  ||
@@ -186,14 +192,21 @@ pub const FUNC_TRAD_HUB_BIT_TOML: u32 = toml::FUNC_TRAD_TOML_BIT as u32;        
 pub const FUNC_TRAD_HUB_BIT_ASM: u32 = asm::FUNC_TRAD_ASM_BIT as u32;                                                // | || [PIN] BIT_800   ||
 /** Earned child bit assigned to `ld` (`0x1000`). */                                                                 // | || [O.3] DOC_B13   ||
 pub const FUNC_TRAD_HUB_BIT_LD: u32 = ld::FUNC_TRAD_LD_BIT as u32;                                                   // | || [PIN] BIT_1000  ||
-/** Complete cumulative functional Wing-7B mask certifying all 13 leaves (`0x1FFF`). */                              // | || [O.3] DOC_FULL  ||
+/** Earned child bit assigned to `systemd` (`0x2000`). */                                                            // | || [O.3] DOC_B14   ||
+pub const FUNC_TRAD_HUB_BIT_SYSTEMD: u32 = systemd::FUNC_TRAD_SYSTEMD_BIT as u32;                                    // | || [PIN] BIT_2000  ||
+/** Earned child bit assigned to `yaml` (`0x4000`). */                                                               // | || [O.3] DOC_B15   ||
+pub const FUNC_TRAD_HUB_BIT_YAML: u32 = yaml::FUNC_TRAD_YAML_BIT as u32;                                             // | || [PIN] BIT_4000  ||
+/** Earned child bit assigned to `modelfile` (`0x8000`). */                                                          // | || [O.3] DOC_B16   ||
+pub const FUNC_TRAD_HUB_BIT_MODELFILE: u32 = modelfile::FUNC_TRAD_MODELFILE_BIT as u32;                              // | || [PIN] BIT_8000  ||
+/** Complete cumulative functional Wing-7B mask certifying all 16 leaves (`0xFFFF`). */                              // | || [O.3] DOC_FULL  ||
 pub const FUNC_TRADITIONAL_FULL_MASK: u32 = FUNC_TRAD_HUB_BIT_ADOC | FUNC_TRAD_HUB_BIT_C                             // | || [PIN] MSK_0     ||
     | FUNC_TRAD_HUB_BIT_CMAKE | FUNC_TRAD_HUB_BIT_GO | FUNC_TRAD_HUB_BIT_JSON                                        // | || [PIN] MSK_1     ||
     | FUNC_TRAD_HUB_BIT_JSONC | FUNC_TRAD_HUB_BIT_MAKEFILE | FUNC_TRAD_HUB_BIT_MD                                    // | || [PIN] MSK_2     ||
     | FUNC_TRAD_HUB_BIT_RUST | FUNC_TRAD_HUB_BIT_SHELL | FUNC_TRAD_HUB_BIT_TOML                                      // | || [PIN] MSK_2B    ||
-    | FUNC_TRAD_HUB_BIT_ASM | FUNC_TRAD_HUB_BIT_LD;                                                                // ==| || [PIN] MASK=1FFF ||
-/** Exact total diagnostic code links across 13 leaves (`52`) + 4 hub codes (`56`). */                               // | || [O.3] DOC_LNK   ||
-pub const FUNC_TRADITIONAL_EXPECTED_LINKS: u16 = 56;                                                               // ==| || [PIN] LNK=56    ||
+    | FUNC_TRAD_HUB_BIT_ASM | FUNC_TRAD_HUB_BIT_LD | FUNC_TRAD_HUB_BIT_SYSTEMD                                       // | || [PIN] MSK_3     ||
+    | FUNC_TRAD_HUB_BIT_YAML | FUNC_TRAD_HUB_BIT_MODELFILE;                                                        // ==| || [PIN] MASK=FFFF ||
+/** Exact total diagnostic code links across 16 leaves (`64`) + 4 hub codes (`68`). */                               // | || [O.3] DOC_LNK   ||
+pub const FUNC_TRADITIONAL_EXPECTED_LINKS: u16 = 68;                                                               // ==| || [PIN] LNK=68    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet PODs | Z=0 ONTOLOGY ]------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `FuncTraditionalStatus`, 12B FlightCard & 16B ProofSheet PODs.                              | || [O.4] DOC_WHAT  ||
@@ -298,9 +311,12 @@ pub use self::jsonc::func_trad_jsonc_filter_receipt;                            
 pub use self::ld::func_trad_ld_filter_receipt;                                                                       // | || [B.1] EXP_LD    ||
 pub use self::makefile::func_trad_makefile_filter_receipt;                                                           // | || [B.1] EXP_MK    ||
 pub use self::md::func_trad_md_filter_receipt;                                                                       // | || [B.1] EXP_MD    ||
+pub use self::modelfile::func_trad_modelfile_filter_receipt;                                                         // | || [B.1] EXP_MDF   ||
 pub use self::rust::func_trad_rust_filter_receipt;                                                                   // | || [B.1] EXP_RS    ||
 pub use self::shell::func_trad_shell_filter_receipt;                                                                 // | || [B.1] EXP_SH    ||
-pub use self::toml::func_trad_toml_filter_receipt;                                                                 // ==| || [B.1] EXP_TM    ||
+pub use self::systemd::func_trad_systemd_filter_receipt;                                                             // | || [B.1] EXP_SYSD  ||
+pub use self::toml::func_trad_toml_filter_receipt;                                                                   // | || [B.1] EXP_TM    ||
+pub use self::yaml::func_trad_yaml_filter_receipt;                                                                 // ==| || [B.1] EXP_YAML  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Single-Pass Stage-1 Wing-7B Folder Convergence | Z=0 BATON_ROLLUP ]-------------------------+ || [B.2] MASK_ROLL ||
 // || | DOC: WHAT - Rolls all 11 `traditional/` leaf receipts into `0x07FF` and `func_traditional_filter_receipt()`.    | || [B.2] DOC_WHAT  ||
@@ -317,7 +333,7 @@ pub use self::toml::func_trad_toml_filter_receipt;                              
 #[must_use]                                                                                                          // | || [B.2] MSK_MU    ||
 pub fn func_traditional_active_mask() -> u32 {                                                                       // | || [B.2] FN_MSK    ||
     let mut mask: u32 = 0;                                                                                           // | || [B.2] MSK_INIT  ||
-    let pairs: [(CleanWaterFilterReceipt, u32); 13] = [                                                              // | || [B.2] P_0       ||
+    let pairs: [(CleanWaterFilterReceipt, u32); 16] = [                                                              // | || [B.2] P_0       ||
         (adoc::func_trad_adoc_filter_receipt(), FUNC_TRAD_HUB_BIT_ADOC),                                             // | || [B.2] P_1       ||
         (c::func_trad_c_filter_receipt(), FUNC_TRAD_HUB_BIT_C),                                                      // | || [B.2] P_2       ||
         (cmake::func_trad_cmake_filter_receipt(), FUNC_TRAD_HUB_BIT_CMAKE),                                          // | || [B.2] P_3       ||
@@ -331,6 +347,9 @@ pub fn func_traditional_active_mask() -> u32 {                                  
         (toml::func_trad_toml_filter_receipt(), FUNC_TRAD_HUB_BIT_TOML),                                             // | || [B.2] P_11      ||
         (asm::func_trad_asm_filter_receipt(), FUNC_TRAD_HUB_BIT_ASM),                                                // | || [B.2] P_12      ||
         (ld::func_trad_ld_filter_receipt(), FUNC_TRAD_HUB_BIT_LD),                                                   // | || [B.2] P_13      ||
+        (systemd::func_trad_systemd_filter_receipt(), FUNC_TRAD_HUB_BIT_SYSTEMD),                                    // | || [B.2] P_14      ||
+        (yaml::func_trad_yaml_filter_receipt(), FUNC_TRAD_HUB_BIT_YAML),                                             // | || [B.2] P_15      ||
+        (modelfile::func_trad_modelfile_filter_receipt(), FUNC_TRAD_HUB_BIT_MODELFILE),                              // | || [B.2] P_16      ||
     ];                                                                                                               // | || [B.2] P_E       ||
     for (r, bit) in pairs {                                                                                          // | || [B.2] LP_0      ||
         if r.earned_baton != 0 && r.t4_verdict >= 0 { mask |= bit; }                                                 // | || [B.2] LP_1      ||
@@ -357,7 +376,8 @@ pub fn func_traditional_filter_receipt() -> CleanWaterFilterReceipt {           
         makefile::func_trad_makefile_filter_receipt(), md::func_trad_md_filter_receipt(),                            // | || [B.2] FR_A4     ||
         rust::func_trad_rust_filter_receipt(), shell::func_trad_shell_filter_receipt(),                              // | || [B.2] FR_A5     ||
         toml::func_trad_toml_filter_receipt(), asm::func_trad_asm_filter_receipt(),                                  // | || [B.2] FR_A6     ||
-        ld::func_trad_ld_filter_receipt(),                                                                           // | || [B.2] FR_A7     ||
+        ld::func_trad_ld_filter_receipt(), systemd::func_trad_systemd_filter_receipt(),                              // | || [B.2] FR_A7     ||
+        yaml::func_trad_yaml_filter_receipt(), modelfile::func_trad_modelfile_filter_receipt(),                      // | || [B.2] FR_A8     ||
     ];                                                                                                               // | || [B.2] FR_AE     ||
     let ps = traditional_hub_proof_sheet(TRADITIONAL_FULL_CHILD_MASK);                                               // | || [B.2] FR_PS     ||
     let mut dom: u16 = 0;                                                                                            // | || [B.2] FR_D0     ||
@@ -447,8 +467,8 @@ pub const fn func_traditional_eval_status(active: u32, expected: u32) -> FuncTra
 // || | ---[ A.1.1: Static Bitmask, Child Seal & POD Layout Calipers ([MIN/REQ]) ]------------------------------------- | || [A.1.1] ASSERTS ||
 // || | - - [ Group A.1.1.a: Six Compile-Time Functional Wing-7B Hub Invariants ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
-    FUNC_TRADITIONAL_REV == 5 && FUNC_TRADITIONAL_FULL_MASK == 0x1FFF                                                // | || [A.1] REV_1     ||
-        && FUNC_TRADITIONAL_EXPECTED_LINKS == 56                                                                     // | || [A.1] REV_1B    ||
+    FUNC_TRADITIONAL_REV == 5 && FUNC_TRADITIONAL_FULL_MASK == 0xFFFF                                                // | || [A.1] REV_1     ||
+        && FUNC_TRADITIONAL_EXPECTED_LINKS == 68                                                                     // | || [A.1] REV_1B    ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] DISJ_0    ||
     FUNC_TRAD_HUB_BIT_ADOC.count_ones() == 1 && FUNC_TRAD_HUB_BIT_C.count_ones() == 1                                // | || [A.1] DISJ_1    ||
@@ -457,7 +477,10 @@ const _: () = assert!(                                                          
         && FUNC_TRAD_HUB_BIT_MAKEFILE.count_ones() == 1 && FUNC_TRAD_HUB_BIT_MD.count_ones() == 1                    // | || [A.1] DISJ_4    ||
         && FUNC_TRAD_HUB_BIT_RUST.count_ones() == 1 && FUNC_TRAD_HUB_BIT_SHELL.count_ones() == 1                     // | || [A.1] DISJ_5    ||
         && FUNC_TRAD_HUB_BIT_TOML.count_ones() == 1 && FUNC_TRAD_HUB_BIT_ASM.count_ones() == 1                       // | || [A.1] DISJ_6    ||
-        && FUNC_TRAD_HUB_BIT_LD.count_ones() == 1 && FUNC_TRADITIONAL_FULL_MASK.count_ones() == 13                   // | || [A.1] DISJ_7    ||
+        && FUNC_TRAD_HUB_BIT_LD.count_ones() == 1 && FUNC_TRAD_HUB_BIT_SYSTEMD.count_ones() == 1                     // | || [A.1] DISJ_7    ||
+        && FUNC_TRAD_HUB_BIT_YAML.count_ones() == 1                                                                  // | || [A.1] DISJ_8    ||
+        && FUNC_TRAD_HUB_BIT_MODELFILE.count_ones() == 1                                                             // | || [A.1] DISJ_9    ||
+        && FUNC_TRADITIONAL_FULL_MASK.count_ones() == 16                                                             // | || [A.1] DISJ_10   ||
 );                                                                                                                 // ==| || [A.1] DISJ_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
     TRADITIONAL_SEALED == 1 && adoc::FUNC_TRAD_ADOC_SEALED == 1 && c::FUNC_TRAD_C_SEALED == 1                        // | || [A.1] SLD_1     ||
@@ -466,7 +489,8 @@ const _: () = assert!(                                                          
         && makefile::FUNC_TRAD_MAKE_SEALED == 1 && md::FUNC_TRAD_MD_SEALED == 1                                      // | || [A.1] SLD_4     ||
         && rust::FUNC_TRAD_RUST_SEALED == 1 && shell::FUNC_TRAD_SHELL_SEALED == 1                                    // | || [A.1] SLD_5     ||
         && toml::FUNC_TRAD_TOML_SEALED == 1 && asm::FUNC_TRAD_ASM_SEALED == 1                                        // | || [A.1] SLD_6     ||
-        && ld::FUNC_TRAD_LD_SEALED == 1                                                                              // | || [A.1] SLD_7     ||
+        && ld::FUNC_TRAD_LD_SEALED == 1 && systemd::FUNC_TRAD_SYSTEMD_SEALED == 1                                    // | || [A.1] SLD_7     ||
+        && yaml::FUNC_TRAD_YAML_SEALED == 1 && modelfile::FUNC_TRAD_MODELFILE_SEALED == 1                            // | || [A.1] SLD_8     ||
 );                                                                                                                 // ==| || [A.1] SLD_PIN   ||
 const _: () = assert!(std::mem::size_of::<FuncTraditionalFlightCard>() == 12);                                     // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(std::mem::size_of::<FuncTraditionalProofSheet>() == 16);                                     // ==| || [A.1] PS_SIZE   ||
@@ -505,6 +529,9 @@ pub fn func_traditional_self_audit() -> Result<(), &'static str> {              
     toml::func_trad_toml_self_audit()?;                                                                              // | || [A.2] SA_TM     ||
     asm::func_trad_asm_self_audit()?;                                                                                // | || [A.2] SA_ASM    ||
     ld::func_trad_ld_self_audit()?;                                                                                  // | || [A.2] SA_LD     ||
+    systemd::func_trad_systemd_self_audit()?;                                                                        // | || [A.2] SA_SYSD   ||
+    yaml::func_trad_yaml_self_audit()?;                                                                              // | || [A.2] SA_YAML   ||
+    modelfile::func_trad_modelfile_self_audit()?;                                                                    // | || [A.2] SA_MDF    ||
     let fm = FUNC_TRADITIONAL_FULL_MASK;                                                                             // | || [A.2] SA_FM     ||
     if func_traditional_eval_status(fm, fm) != FuncTraditionalStatus::Proceed                                        // | || [A.2] SA_M0     ||
         || func_traditional_eval_status(FUNC_TRAD_HUB_BIT_ADOC, fm) != FuncTraditionalStatus::Await                  // | || [A.2] SA_M1     ||
@@ -627,7 +654,8 @@ pub fn func_traditional_proof_sheet(expected_mask: u32) -> FuncTraditionalProofS
         && makefile::FUNC_TRAD_MAKE_SEALED == 1 && md::FUNC_TRAD_MD_SEALED == 1                                      // | || [A.5] PS_S1E    ||
         && rust::FUNC_TRAD_RUST_SEALED == 1 && shell::FUNC_TRAD_SHELL_SEALED == 1                                    // | || [A.5] PS_S1F    ||
         && toml::FUNC_TRAD_TOML_SEALED == 1 && asm::FUNC_TRAD_ASM_SEALED == 1                                        // | || [A.5] PS_S1G    ||
-        && ld::FUNC_TRAD_LD_SEALED == 1                                                                              // | || [A.5] PS_S1H    ||
+        && ld::FUNC_TRAD_LD_SEALED == 1 && systemd::FUNC_TRAD_SYSTEMD_SEALED == 1                                    // | || [A.5] PS_S1H    ||
+        && yaml::FUNC_TRAD_YAML_SEALED == 1 && modelfile::FUNC_TRAD_MODELFILE_SEALED == 1                            // | || [A.5] PS_S1I    ||
     { 1 } else { -2 };                                                                                               // | || [A.5] PS_S1     ||
     let active = func_traditional_active_mask();                                                                     // | || [A.5] PS_ACT    ||
     let sec2: i8 = if active == FUNC_TRADITIONAL_FULL_MASK && traditional_self_audit().is_ok() {                     // | || [A.5] PS_S2A    ||
@@ -722,7 +750,7 @@ pub fn func_traditional_flight_card() -> FuncTraditionalFlightCard {            
         expected_mask: FUNC_TRADITIONAL_FULL_MASK,                                                                   // | || [C.1] FC_EM     ||
         macro_cpi: ps.sec2_validate,                                                                                 // | || [C.1] FC_MC     ||
         micro_si: ps.t4_verdict,                                                                                     // | || [C.1] FC_MS     ||
-        child_count: 13,                                                                                             // | || [C.1] FC_CNT    ||
+        child_count: 16,                                                                                             // | || [C.1] FC_CNT    ||
         reserved: 0,                                                                                                 // | || [C.1] FC_PAD    ||
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||

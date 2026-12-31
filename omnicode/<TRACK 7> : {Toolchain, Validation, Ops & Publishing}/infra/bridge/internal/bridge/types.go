@@ -85,7 +85,7 @@
 // || | - [class]  go_opening.pkg : Zero-dep Go 1.26 foundation package (`bridge/types.go`) for Living Drive Bridge.    | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [MIN/REQ] Package & GoDoc     : Package doc comment + `package bridge` inside Block 2.               | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Stdlib Firewall     : Strictly Go stdlib (`encoding/json`, `errors`, `io`, `time`).        | || [O.0] ITEM_2    ||
-// || | - [O.3]    [MIN/REQ] Constants & Caps    : Manifest path, 59 targets, WAL v1.2.0, delta caps & PGID timeouts.   | || [O.0] ITEM_3    ||
+// || | - [O.3]    [MIN/REQ] Constants & Caps    : Manifest path, 65 targets, WAL v1.2.0, delta caps & PGID timeouts.   | || [O.0] ITEM_3    ||
 // || | - [O.4]    [STD]     Models & Proof PODs : Manifest, WAL, Delta, Quota, Outbox, SyncEngine, FlightCard & Proof. | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Audience & Gate : Everyday/Intermediate/Systems model + verified `@intake_posture`.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -113,7 +113,7 @@ import (                                                                        
 )                                                                                                                    // | || [O.2] IMP_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Bridge Constants, Delta Caps & Timeout Tiers | Z=0 CONSTANTS ]-------------------------------+ || [O.3] CONSTANTS ||
-// || | DOC: WHAT - Locks Rev 5, canonical manifest path, 59 target pin, WAL v1.2.0, delta caps, and PGID timeouts.     | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks Rev 5, canonical manifest path, 65 target pin, WAL v1.2.0, delta caps, and PGID timeouts.     | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Centralizes every operational threshold so manifest, quota, delta, engine, and tests never diverge. | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Exported Go constants verified statically in Block 4 calipers (`VerifyTypesCalipers`).              | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Canonical Paths, Modes, Caps & Timeouts ([MIN/REQ]) ]---------------------------------------------- | || [O.3.1] PINS    ||
@@ -130,8 +130,8 @@ const DefaultLinksDirRel string = "omnicode/" +                                 
     "infra/links"                                                                                                    // | || [O.3] LNK_P2    ||
 // DefaultMaxRetries caps per-target transient retry attempts (4).                                                   // | || [O.3] DOC_RET   ||
 const DefaultMaxRetries int = 4                                                                                      // | || [PIN] RET=4     ||
-// ExpectedTargets locks the workspace-owned Living Bridge target count (59).                                        // | || [O.3] DOC_EXP   ||
-const ExpectedTargets int = 59                                                                                       // | || [PIN] TGT=59    ||
+// ExpectedTargets locks the workspace-owned Living Bridge target count (65).                                        // | || [O.3] DOC_EXP   ||
+const ExpectedTargets int = 65                                                                                       // | || [PIN] TGT=65    ||
 // PendingCreateDriveID marks a manifest row queued for first-time Drive upload/import.                              // | || [O.3] DOC_PND   ||
 const PendingCreateDriveID string = "PENDING_CREATE"                                                                 // | || [PIN] PENDING   ||
 // WALSchemaVersion pins the atomic WAL JSON schema revision ("1.2.0").                                              // | || [O.3] DOC_WAL   ||
@@ -493,7 +493,7 @@ func BridgeStatusLabel(st BridgeStatus) string {                                
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Bridge Types 4x4 DAR Map (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]----------------+ || [A.0] QA_INDEX  ||
 // || | - [class] go_audit.pkg : Pure in-memory calipers, types preflight, Signal Triad & 16B `TypesProofSheet`.        | || [A.0] HOST_CLS  ||
-// || | - [A.1]   [VERIFY]   Always Pass : `VerifyTypesCalipers()` checking Rev 5, target pin (59) & delta/timeout caps.| || [A.0] ITEM_1    ||
+// || | - [A.1]   [VERIFY]   Always Pass : `VerifyTypesCalipers()` checking Rev 5, target pin (65) & delta/timeout caps.| || [A.0] ITEM_1    ||
 // || | - [A.2]   [VALIDATE] Never Fail  : `PreflightTypes()` proving invalid kinds & bad bounds fail closed cleanly.   | || [A.0] ITEM_2    ||
 // || | - [A.3]   [TRIAD]    Assertions  : `TypesTriadGate()` + 4-Signal Quad + `DAR_MAP` fault repair table.           | || [A.0] ITEM_3    ||
 // || | - [A.4]   [EMERGE]   Bench Cmds  : Companion `-race` Go unit suite (`tests/unit/bridge_test.go`).               | || [A.0] ITEM_4    ||
@@ -502,7 +502,7 @@ func BridgeStatusLabel(st BridgeStatus) string {                                
 // || | T4 Tripwires: +1:PROCEED | 0:AWAIT (pure types) | -1:ROLLBACK (filter skew) | NULL:HALT (caliper breach).       | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Bridge Types Caliper Bounds) | Z=0 CALIBERS ]------------------------+ || [A.1] PINS      ||
-// || | DOC: WHAT - Verifies `TypesInterfaceRev == 5`, `ExpectedTargets == 59`, delta caps & timeout ordering.          | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Verifies `TypesInterfaceRev == 5`, `ExpectedTargets == 65`, delta caps & timeout ordering.          | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Ensures core constants and delta/timeout ceilings stay locked before downstream packages load.      | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Pure O(1) predicate verifying min/max/parity invariants with zero heap allocations.                 | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Always Pass Caliper Verifier ([MIN/REQ]) ]--------------------------------------------------------- | || [A.1.1] CAL_FN  ||
@@ -514,11 +514,11 @@ func BridgeStatusLabel(st BridgeStatus) string {                                
 //   DAR: [E-LANG-0304 | Tryte5 243/0xF3 Halt] on caliper mismatch.                                                  // | || [A.1] DOC_VC5   ||
 func VerifyTypesCalipers() bool {                                                                                    // | || [A.1] FN_VC     ||
     return TypesInterfaceRev == 5 && ExpectedTargets >= 1 && ExpectedTargets <= 256 &&                               // | || [A.1] VC_1      ||
-        ExpectedTargets == 59 && MaxDeltaEditSpans >= 1 && MaxDeltaEditSpans <= 16 &&                                // | || [A.1] VC_2      ||
+        ExpectedTargets == 65 && MaxDeltaEditSpans >= 1 && MaxDeltaEditSpans <= 16 &&                                // | || [A.1] VC_2      ||
         MaxSingleSpanBytes <= MaxDeltaBatchBytes && TimeoutReadonly <= TimeoutMutateUpload &&                        // | || [A.1] VC_3      ||
         DefaultMaxRetries >= 1 && WALSchemaVersion != "" && DefaultManifestRel != ""                               // ==| || [A.1] VC_4      ||
 }                                                                                                                    // | || [A.1] FN_VCE    ||
-// || | Bounds   : min/max/parity calipers verified non-destructively (targets=59, spans<=6, rev=5, zero disk writes)   | || [A.1] BOUNDS    ||
+// || | Bounds   : min/max/parity calipers verified non-destructively (targets=65, spans<=6, rev=5, zero disk writes)   | || [A.1] BOUNDS    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Kind & Label Validation) | Z=0 VALIDATION ]-------------+ || [A.2] VALIDATE  ||
 // || | DOC: WHAT - Proves unknown kinds fail closed and unknown status values map safely to `"NULL:HALT"`.             | || [A.2] DOC_WHAT  ||

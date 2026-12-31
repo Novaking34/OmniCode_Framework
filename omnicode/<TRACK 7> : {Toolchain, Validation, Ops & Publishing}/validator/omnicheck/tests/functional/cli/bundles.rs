@@ -242,7 +242,7 @@ pub struct FuncCliBundlesProofSheet {                                           
  */                                                                                                                  // | || [B.1] DOC_CLN   ||
 #[must_use]                                                                                                          // | || [B.1] MU_CLN    ||
 pub fn sample_clean_cli_bundles_probes() -> bool {                                                                   // | || [B.1] FN_CLN    ||
-    let skip_ok = CLI_BUNDLE_KIND_COUNT == 23                                                                        // | || [B.1] CLN_S1    ||
+    let skip_ok = CLI_BUNDLE_KIND_COUNT == 26                                                                        // | || [B.1] CLN_S1    ||
         && SKIPPED_BUNDLE_DIRS.len() == 4                                                                            // | || [B.1] CLN_S2    ||
         && is_skipped_bundle_dir(".git")                                                                             // | || [B.1] CLN_S3    ||
         && is_skipped_bundle_dir("target")                                                                           // | || [B.1] CLN_S4    ||

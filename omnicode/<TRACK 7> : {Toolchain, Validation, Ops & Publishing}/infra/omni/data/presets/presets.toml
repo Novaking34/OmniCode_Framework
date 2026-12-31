@@ -26,7 +26,7 @@
 # || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-31                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -149,7 +149,7 @@ max_cap = 256                                                                   
 fallback_tier = "min"                                                                                                 # | || [O.4] FALLBACK  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # || +---[ [EXT] O.4.1: Shared Colon-Free Workspace Output & Alias Roots | Z=0 WORKSPACE ]------------------------------+ || [O.4.1] WORKSPC ||
-# || | DOC: WHAT - Pins `target/`, `.aliases/`, release bin dir & `omnicheck`/`omnitool`/`omni` binary output routes.   | || [O.4.1] DOC_WHT ||
+# || | DOC: WHAT - Pins `target/`, `.aliases/`, release bin dir & `omnicheck`/`omniscaffold`/`omni` binary routes.      | || [O.4.1] DOC_WHT ||
 # || | DOC: WHY  - Separating workspace output roots in `[EXT] O.4.1` keeps Block 3 track/CMake presets 100% portable.  | || [O.4.1] DOC_WHY ||
 # || | DOC: HOW  - `[workspace]` paths avoid colons (`<TRACK N> : ...`) for clean Ninja, CMake & Cargo invocations.     | || [O.4.1] DOC_HOW ||
 # || | ---[ O.4.2: Shared Colon-Free Workspace Output & Alias Roots ([workspace]) ]------------------------------------ | || [O.4.2] WORKSPC ||
@@ -160,6 +160,8 @@ aliases_dir = "target/.aliases"                                                 
 release_bin_dir = "target/release"                                                                                    # | || [O.4.1] BIN_DIR ||
 omnicheck_bin = "target/release/omnicheck"                                                                            # | || [O.4.1] CHK_BIN ||
 omnitool_bin = "target/release/omnitool"                                                                              # | || [O.4.1] TL_BIN  ||
+omniscaffold_bin = "target/release/omniscaffold"                                                                      # | || [O.4.1] SCF_BIN ||
+omniscaffold_tool_bin = "target/release/omniscaffold_tool"                                                            # | || [O.4.1] SCT_BIN ||
 omni_bin = "target/release/omni"                                                                                      # | || [O.4.1] OM_BIN  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4.1] END     ||
 # ||   + - [ O.5: Tri-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - - + || [O.5] Z=-1 BOX  ||

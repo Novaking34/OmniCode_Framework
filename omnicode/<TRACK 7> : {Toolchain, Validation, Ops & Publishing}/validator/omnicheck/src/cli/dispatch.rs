@@ -149,16 +149,19 @@ use crate::auditors::ld::audit_ld_content_scoped;                               
 use crate::auditors::makefile::audit_makefile_content_scoped;                                                        // | || [O.2] IMP_MK    ||
 use crate::auditors::md::audit_md_content_scoped;                                                                    // | || [O.2] IMP_MD    ||
 use crate::auditors::metadata::audit_metadata_with_rules;                                                            // | || [O.2] IMP_B1    ||
+use crate::auditors::modelfile::audit_modelfile_content_scoped;                                                      // | || [O.2] IMP_MF    ||
 use crate::auditors::omni::audit_omni_content_scoped;                                                                // | || [O.2] IMP_OMNI  ||
 use crate::auditors::omni_tape::audit_omni_tape_content_with_rules;                                                  // | || [O.2] IMP_OT    ||
 use crate::auditors::opening::audit_opening_with_rules;                                                              // | || [O.2] IMP_B2    ||
 use crate::auditors::rust_src::audit_rust_content_scoped;                                                            // | || [O.2] IMP_RS    ||
 use crate::auditors::shell::audit_shell_content_scoped;                                                              // | || [O.2] IMP_SH    ||
 use crate::auditors::slate::audit_slate_with_pair_scoped;                                                            // | || [O.2] IMP_SLT   ||
+use crate::auditors::systemd::audit_systemd_content_scoped;                                                          // | || [O.2] IMP_SD    ||
 use crate::auditors::tablet::audit_tablet_with_pair_scoped;                                                          // | || [O.2] IMP_TBL   ||
 use crate::auditors::tape::audit_tape_content_scoped;                                                                // | || [O.2] IMP_TAPE  ||
 use crate::auditors::toml::audit_toml_content_scoped;                                                                // | || [O.2] IMP_TOML  ||
 use crate::auditors::track::audit_track_dir_with_options;                                                            // | || [O.2] IMP_TRK   ||
+use crate::auditors::yaml::audit_yaml_content_scoped;                                                                // | || [O.2] IMP_YML   ||
 use crate::error::{                                                                                                  // | || [O.2] IMP_ERR0  ||
     DIAG_CLI_DISPATCH_FILE_READ, DIAG_CLI_DISPATCH_SELF_AUDIT_HALT, DIAG_CLI_DISPATCH_TEMPLATE_ERR,                  // | || [O.2] IMP_ERR1  ||
     DIAG_CLI_DISPATCH_VERDICT_FAIL,                                                                                  // | || [O.2] IMP_ERR2  ||
@@ -609,6 +612,30 @@ pub fn run_check_invocation(                                                    
             });                                                                                                      // | || [B.2] R_LD5     ||
             label = "ld";                                                                                            // | || [B.2] R_LD6     ||
         }                                                                                                            // | || [B.2] R_LDE     ||
+        CheckCmd::Systemd { paths } => {                                                                             // | || [B.2] R_SD0     ||
+            let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);                            // | || [B.2] R_SD1     ||
+            let sc = inv.opts.scope;                                                                                 // | || [B.2] R_SD2     ||
+            audit_file_list(paths, BundleKind::Systemd, &rules, &mut report, |p, raw, rl, r| {                       // | || [B.2] R_SD3     ||
+                audit_systemd_content_scoped(p, raw, rl, sc, r);                                                     // | || [B.2] R_SD4     ||
+            });                                                                                                      // | || [B.2] R_SD5     ||
+            label = "systemd";                                                                                       // | || [B.2] R_SD6     ||
+        }                                                                                                            // | || [B.2] R_SDE     ||
+        CheckCmd::Yaml { paths } => {                                                                                // | || [B.2] R_YM0     ||
+            let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);                            // | || [B.2] R_YM1     ||
+            let sc = inv.opts.scope;                                                                                 // | || [B.2] R_YM2     ||
+            audit_file_list(paths, BundleKind::Yaml, &rules, &mut report, |p, raw, rl, r| {                          // | || [B.2] R_YM3     ||
+                audit_yaml_content_scoped(p, raw, rl, sc, r);                                                        // | || [B.2] R_YM4     ||
+            });                                                                                                      // | || [B.2] R_YM5     ||
+            label = "yaml";                                                                                          // | || [B.2] R_YM6     ||
+        }                                                                                                            // | || [B.2] R_YME     ||
+        CheckCmd::Modelfile { paths } => {                                                                           // | || [B.2] R_MF0     ||
+            let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);                            // | || [B.2] R_MF1     ||
+            let sc = inv.opts.scope;                                                                                 // | || [B.2] R_MF2     ||
+            audit_file_list(paths, BundleKind::Modelfile, &rules, &mut report, |p, raw, rl, r| {                     // | || [B.2] R_MF3     ||
+                audit_modelfile_content_scoped(p, raw, rl, sc, r);                                                   // | || [B.2] R_MF4     ||
+            });                                                                                                      // | || [B.2] R_MF5     ||
+            label = "modelfile";                                                                                     // | || [B.2] R_MF6     ||
+        }                                                                                                            // | || [B.2] R_MFE     ||
         CheckCmd::Omni { paths } => {                                                                                // | || [B.2] R_OM0     ||
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);                            // | || [B.2] R_OM1     ||
             let sc = inv.opts.scope;                                                                                 // | || [B.2] R_OM2     ||
@@ -958,7 +985,7 @@ mod tests {                                                                     
         let mut err = Vec::new();                                                                                    // | || [A.4] T1_ERR    ||
         let c = run_standalone_cli(&v(&["auditors", "--format=json"]), &mut out, &mut err);                          // | || [A.4] T1_RUN    ||
         assert_eq!(c, ExitCode::from(EXIT_PROCEED));                                                                 // | || [A.4] T1_EX     ||
-        assert!(String::from_utf8_lossy(&out).contains("\"auditor_count\":25") && err.is_empty());                   // | || [A.4] T1_CHK    ||
+        assert!(String::from_utf8_lossy(&out).contains("\"auditor_count\":28") && err.is_empty());                   // | || [A.4] T1_CHK    ||
     }                                                                                                                // | || [A.4] T1_END    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_dispatch_sec2_never_fail_usage_and_rollback_states() {                                                   // | || [A.4] SEC2_FAIL ||

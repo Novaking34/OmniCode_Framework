@@ -594,7 +594,7 @@ mod tests {                                                                     
         out.clear();                                                                                                 // | || [A.4] T1_CLR2   ||
         let aud_args = vec!["auditors".to_string()];                                                                 // | || [A.4] T1_AUD    ||
         assert_eq!(dispatch_cli_to_streams(&aud_args, &mut out, &mut err), ExitCode::from(0));                       // | || [A.4] T1_AEC    ||
-        assert!(String::from_utf8_lossy(&out).contains("auditors=25"));                                              // | || [A.4] T1_ACHK   ||
+        assert!(String::from_utf8_lossy(&out).contains("auditors=28"));                                              // | || [A.4] T1_ACHK   ||
     }                                                                                                                // | || [A.4] T1_END    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_cli_sec2_never_fail_missing_args_and_unknown_flags() {                                                   // | || [A.4] SEC2_FAIL ||

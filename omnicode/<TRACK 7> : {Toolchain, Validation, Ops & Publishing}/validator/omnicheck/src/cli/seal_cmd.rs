@@ -543,6 +543,7 @@ fn evaluate_file_before_mint(                                                   
         | MetadataFileKind::Tablet                                                                                   // | || [B.2] EF_K10    ||
         | MetadataFileKind::Asm                                                                                      // | || [B.2] EF_K10A   ||
         | MetadataFileKind::Ld                                                                                       // | || [B.2] EF_K10B   ||
+        | MetadataFileKind::Systemd                                                                                  // | || [B.2] EF_K10C   ||
         | MetadataFileKind::OmniTape => match FmtTemplateSet::load_default() {                                       // | || [B.2] EF_K11    ||
             Ok(tpls) => {                                                                                            // | || [B.2] EF_TP0    ||
                 let profile = tpls.profile_for_path_and_text(target, &text);                                         // | || [B.2] EF_TP1    ||
@@ -631,6 +632,8 @@ fn evaluate_file_before_mint(                                                   
         MetadataFileKind::Md                                                                                         // | || [B.2] EF_OT0    ||
         | MetadataFileKind::Json                                                                                     // | || [B.2] EF_OT1    ||
         | MetadataFileKind::Jsonc                                                                                    // | || [B.2] EF_OT2    ||
+        | MetadataFileKind::Yaml                                                                                     // | || [B.2] EF_OT2B   ||
+        | MetadataFileKind::Modelfile                                                                                // | || [B.2] EF_OT2C   ||
         | MetadataFileKind::Generic => {                                                                             // | || [B.2] EF_OT3    ||
             template_summary = format!(                                                                              // | || [B.2] EF_OT4    ||
                 "blocks open={} body={} audit={} closing={}",                                                        // | || [B.2] EF_OT5    ||

@@ -118,7 +118,8 @@ use super::repair::{                                                            
     try_repair_hull_cap, try_repair_hull_interior,                                                                   // | || [O.1] USE_RP2   ||
 };                                                                                                                   // | || [O.1] USE_RPE   ||
 use super::zones::{                                                                                                  // | || [O.1] USE_ZN0   ||
-    is_bare_shebang_line, is_tier3_immutable_line, should_enforce_cap_junction,                                      // | || [O.1] USE_ZN1   ||
+    is_bare_shebang_line, is_bare_systemd_ini_line, is_tier3_immutable_line,                                         // | || [O.1] USE_ZN1   ||
+    should_enforce_cap_junction,                                                                                     // | || [O.1] USE_ZN2   ||
 };                                                                                                                   // | || [O.1] USE_ZNE   ||
 use crate::common::lex::is_multiline_doc_window_open;                                                                // | || [O.1] USE_LEX   ||
 use crate::core::{                                                                                                   // | || [O.1] USE_CR0   ||
@@ -366,6 +367,36 @@ pub fn format_option_a_content_with_options(                                    
             }                                                                                                        // | || [B.1] SHB_Q     ||
             continue;                                                                                                // | || [B.1] SHB_C2    ||
         }                                                                                                            // | || [B.1] SHB_E     ||
+        if is_bare_systemd_ini_line(profile.family, line) {                                                          // | || [B.1] SDI_0     ||
+            if !line.is_ascii() {                                                                                    // | || [B.1] SDI_1     ||
+                res.diagnostics.push(FmtDiagnostic {                                                                 // | || [B.1] SDI_2     ||
+                    line: line_no, tier: FmtTier::Tier3Locked,                                                       // | || [B.1] SDI_3     ||
+                    message: "non-ASCII byte(s) refuse auto-formatting".to_string(),                                 // | || [B.1] SDI_4     ||
+                });                                                                                                  // | || [B.1] SDI_5     ||
+                out_lines.push(line.to_string());                                                                    // | || [B.1] SDI_6     ||
+            } else {                                                                                                 // | || [B.1] SDI_7     ||
+                let trimmed_end = line.trim_end();                                                                   // | || [B.1] SDI_8     ||
+                if trimmed_end.len() > MAX_LINE_COLS {                                                               // | || [B.1] SDI_9     ||
+                    res.diagnostics.push(FmtDiagnostic {                                                             // | || [B.1] SDI_A     ||
+                        line: line_no, tier: FmtTier::Tier2ReportOnly,                                               // | || [B.1] SDI_B     ||
+                        message: format!(                                                                            // | || [B.1] SDI_C0    ||
+                            "Systemd INI line is {}/{MAX_LINE_COLS} cols", trimmed_end.len()                         // | || [B.1] SDI_C     ||
+                        ),                                                                                           // | || [B.1] SDI_CE    ||
+                    });                                                                                              // | || [B.1] SDI_D     ||
+                    out_lines.push(line.to_string());                                                                // | || [B.1] SDI_F     ||
+                } else if trimmed_end.len() < line.len() {                                                           // | || [B.1] SDI_G     ||
+                    res.changed = true;                                                                              // | || [B.1] SDI_H     ||
+                    res.lines_fixed += 1;                                                                            // | || [B.1] SDI_I     ||
+                    res.diffs.push(FmtLineDiff {                                                                     // | || [B.1] SDI_J     ||
+                        line: line_no, before: line.to_string(), after: trimmed_end.to_string(),                     // | || [B.1] SDI_K     ||
+                    });                                                                                              // | || [B.1] SDI_L     ||
+                    out_lines.push(trimmed_end.to_string());                                                         // | || [B.1] SDI_M     ||
+                } else {                                                                                             // | || [B.1] SDI_N     ||
+                    out_lines.push(line.to_string());                                                                // | || [B.1] SDI_O     ||
+                }                                                                                                    // | || [B.1] SDI_P     ||
+            }                                                                                                        // | || [B.1] SDI_Q     ||
+            continue;                                                                                                // | || [B.1] SDI_C2    ||
+        }                                                                                                            // | || [B.1] SDI_E     ||
         if trimmed.is_empty() || (trimmed.starts_with("#endif") && !line.contains("||")) {                           // | || [B.1] LP_SK0    ||
             out_lines.push(line.to_string());                                                                        // | || [B.1] LP_SK1    ||
             continue;                                                                                                // | || [B.1] LP_SK2    ||

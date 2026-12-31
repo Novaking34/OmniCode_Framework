@@ -443,6 +443,25 @@ pub(crate) fn extract_body_profile_inner(                                       
     let block4_line = block4_idx + 1;                                                                                // | || [B.1] INN_B4L   ||
     if kind == MetadataFileKind::Jsonc {                                                                             // | || [B.1] INN_JC0   ||
         inspect_jsonc_body_geometry(&lines, block3_idx, block4_idx, &mut prof);                                      // | || [B.1] INN_JC1   ||
+    } else if matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile) {                                 // | || [B.1] INN_HO0   ||
+        let ceil = if kind == MetadataFileKind::Yaml { rules.yaml_max_line_cols }                                    // | || [B.1] INN_HO1   ||
+            else { rules.modelfile_max_line_cols };                                                                  // | || [B.1] INN_HO2   ||
+        let sl = &lines[block3_idx..block4_idx];                                                                     // | || [B.1] INN_HO3   ||
+        let op = sl.iter().position(|l| {                                                                            // | || [B.1] INN_HO4   ||
+            let t = l.trim(); t.starts_with("# ===") && t.contains("BLOCK 3:")                                       // | || [B.1] INN_HO5   ||
+        });                                                                                                          // | || [B.1] INN_HO6   ||
+        let cl = sl.iter().position(|l| {                                                                            // | || [B.1] INN_HO7   ||
+            let t = l.trim(); t.starts_with("# ===") && t.contains("end::block-3-body[]")                            // | || [B.1] INN_HO8   ||
+        });                                                                                                          // | || [B.1] INN_HO9   ||
+        if let (Some(o), Some(c)) = (op, cl) && c > o {                                                              // | || [B.1] INN_HOA   ||
+            prof.has_140_frame = true; prof.is_open_border_doc = true;                                               // | || [B.1] INN_HOB   ||
+            prof.detected_vault_cols = ceil;                                                                         // | || [B.1] INN_HOC   ||
+            prof.frame_geometry_errors.extend(                                                                       // | || [B.1] INN_HOD   ||
+                crate::auditors::framework::metadata::scan::inspect_open_border_hash_span(                           // | || [B.1] INN_HOE   ||
+                    &sl[o..=c], block3_idx + o + 1, "Body Image", ceil,                                              // | || [B.1] INN_HOF   ||
+                ),                                                                                                   // | || [B.1] INN_HOG   ||
+            );                                                                                                       // | || [B.1] INN_HOH   ||
+        }                                                                                                            // | || [B.1] INN_HOI   ||
     } else if kind.supports_vault_140() {                                                                            // | || [B.1] INN_V0    ||
         inspect_body_frame_geometry(text, &lines, kind, block3_line, block4_line, rules, &mut prof);                 // | || [B.1] INN_V1    ||
     }                                                                                                                // | || [B.1] INN_VE    ||
@@ -1131,7 +1150,13 @@ fn scan_block3_cogs_and_wiring(                                                 
                     rules.adoc_ceiling_cols))                                                                        // | || [B.2] SB3_OS2   ||
                 || (kind == MetadataFileKind::Md && is_tagged_open_border_md_seam(raw_line,                          // | || [B.2] SB3_OS3   ||
                     rules.md_ceiling_cols))                                                                          // | || [B.2] SB3_OS4   ||
-                || (kind == MetadataFileKind::Jsonc && is_jsonc_open_seam(raw_line)));                               // | || [B.2] SB3_OS5   ||
+                || (kind == MetadataFileKind::Jsonc && is_jsonc_open_seam(raw_line))                                 // | || [B.2] SB3_OS5   ||
+                || (matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile)                             // | || [B.2] SB3_OS6   ||
+                    && {                                                                                             // | || [B.2] SB3_OS7A  ||
+                        let tr = raw_line.trim();                                                                    // | || [B.2] SB3_OS7B  ||
+                        tr.starts_with("# ---") || tr.starts_with("# ===")                                           // | || [B.2] SB3_OS7C  ||
+                    }                                                                                                // | || [B.2] SB3_OS7D  ||
+                    && (raw_line.contains("tag::") || raw_line.contains("end::"))));                                 // | || [B.2] SB3_OS8   ||
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);                                           // | || [B.2] SB3_CL    ||
         if clean.starts_with("+ - [ DOC:") || clean.starts_with("+ - [DOC:") {                                       // | || [B.2] SB3_DD0   ||
             prof.has_detached_doc_subbox = true;                                                                     // | || [B.2] SB3_DD1   ||
@@ -1173,7 +1198,10 @@ fn scan_block3_cogs_and_wiring(                                                 
                     && let Some(c) = raw_line[p + 4..].find(':')                                                     // | || [B.2] SB3_OB4   ||
                     && let Ok(n) = raw_line[p + 4..p + 4 + c].trim().parse::<usize>() && n >= 1                      // | || [B.2] SB3_OB5   ||
                 { found_n = Some(('T', n)); }                                                                        // | || [B.2] SB3_OB6   ||
-                else if kind == MetadataFileKind::Jsonc {                                                            // | || [B.2] SB3_OB7   ||
+                else if matches!(                                                                                    // | || [B.2] SB3_OB7   ||
+                    kind,                                                                                            // | || [B.2] SB3_OB7A  ||
+                    MetadataFileKind::Jsonc | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                   // | || [B.2] SB3_OB7B  ||
+                ) {                                                                                                  // | || [B.2] SB3_OB7C  ||
                     push_jsonc_body_rooms(raw_line, line_no, &mut st.last_room, prof);                               // | || [B.2] SB3_OB8   ||
                 }                                                                                                    // | || [B.2] SB3_OB9   ||
                 if let Some((ch, n)) = found_n {                                                                     // | || [B.2] SB3_OBA   ||
@@ -1348,7 +1376,11 @@ fn inspect_block3_active_line(                                                  
     raw_line: &str, line_no: usize, path: Option<&Path>, kind: MetadataFileKind, cargo_strict: bool,                 // | || [B.2] IB3_A1    ||
     rules: &RuleSet, st: &mut BodyScanState, prof: &mut BodyContractProfile,                                         // | || [B.2] IB3_A2    ||
 ) {                                                                                                                  // | || [B.2] IB3_SIG   ||
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc) {                     // | || [B.2] IB3_DOC   ||
+    if matches!(                                                                                                     // | || [B.2] IB3_DOC0  ||
+        kind,                                                                                                        // | || [B.2] IB3_DOC1  ||
+        MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc                                      // | || [B.2] IB3_DOC2  ||
+            | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                                   // | || [B.2] IB3_DOC3  ||
+    ) {                                                                                                              // | || [B.2] IB3_DOC   ||
         return;                                                                                                      // | || [B.2] IB3_DOCR  ||
     }                                                                                                                // | || [B.2] IB3_DOCE  ||
     if kind == MetadataFileKind::Tablet {                                                                            // | || [B.2] IB3_TB    ||
@@ -2284,6 +2316,14 @@ fn verify_body_class_claim(                                                     
             cls, "asm_body", &["nasm", "gas", "boot", "probe", "include"], "ASM", out),                              // | || [B.3] VCC_AS1   ||
         MetadataFileKind::Ld => check_static_body_class(                                                             // | || [B.3] VCC_LD0   ||
             cls, "ld_body", &["linker", "kernel", "firmware", "script"], "LD", out),                                 // | || [B.3] VCC_LD1   ||
+        MetadataFileKind::Systemd if cls != "toml_body" => check_static_body_class(                                  // | || [B.3] VCC_SY0   ||
+            cls, "systemd_body", &["service", "timer", "socket", "target", "path", "mount"],                         // | || [B.3] VCC_SY1   ||
+            "Systemd", out),                                                                                         // | || [B.3] VCC_SY2   ||
+        MetadataFileKind::Systemd => {}                                                                              // | || [B.3] VCC_SY3   ||
+        MetadataFileKind::Yaml => check_static_body_class(                                                           // | || [B.3] VCC_YM0   ||
+            cls, "yaml_body", &["config", "workflow", "schema"], "YAML", out),                                       // | || [B.3] VCC_YM1   ||
+        MetadataFileKind::Modelfile => check_static_body_class(                                                      // | || [B.3] VCC_MF0   ||
+            cls, "modelfile_body", &["vocal_organ", "verifier", "agent"], "Modelfile", out),                         // | || [B.3] VCC_MF1   ||
         MetadataFileKind::Cmake => check_cmake_body_class(cls, cmake_mod, rules, out),                               // | || [B.3] VCC_CM    ||
         MetadataFileKind::Makefile => check_makefile_body_class(cls, path, rules, out),                              // | || [B.3] VCC_MK    ||
         MetadataFileKind::C => check_c_body_class(cls, path, rules, out),                                            // | || [B.3] VCC_C     ||

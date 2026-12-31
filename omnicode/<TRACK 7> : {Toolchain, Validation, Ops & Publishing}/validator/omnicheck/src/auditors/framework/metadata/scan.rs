@@ -423,6 +423,8 @@ pub fn extract_metadata_with_rules(                                             
         .any(|l| is_block_banner_line(l, "BLOCK 1:"));                                                               // | || [B.1] EXT_HB12  ||
     if kind == MetadataFileKind::Jsonc {                                                                             // | || [B.1] EXT_JC0   ||
         inspect_jsonc_block1_geometry(&lines, block1_lines, &mut meta);                                              // | || [B.1] EXT_JC1   ||
+    } else if matches!(kind, MetadataFileKind::Yaml | MetadataFileKind::Modelfile) {                                 // | || [B.1] EXT_HO0   ||
+        inspect_hash_open_block1_geometry(block1_lines, kind, rules, &mut meta);                                     // | || [B.1] EXT_HO1   ||
     } else if kind.supports_vault_140() {                                                                            // | || [B.1] EXT_V0    ||
         inspect_block1_vault_geometry(block1_lines, kind, rules, &mut meta);                                         // | || [B.1] EXT_V1    ||
     }                                                                                                                // | || [B.1] EXT_VE    ||
@@ -527,6 +529,7 @@ pub fn extract_metadata_with_rules(                                             
             let parsed_key = parse_at_tag_line(after_at, line_no, kind, &mut meta);                                  // | || [B.1] EXT_AT1   ||
             if matches!(                                                                                             // | || [B.1] EXT_AT2   ||
                 kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc                        // | || [B.1] EXT_AT2B  ||
+                    | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                           // | || [B.1] EXT_AT2D  ||
             ) {                                                                                                      // | || [B.1] EXT_AT2C  ||
                 if meta.tags.contains_key("purpose_layman") {                                                        // | || [B.1] EXT_AT3   ||
                     has_purpose = true; has_everyday = true;                                                         // | || [B.1] EXT_AT3B  ||
@@ -801,7 +804,10 @@ fn expand_module_range_tokens(line: &str, std_mods: &[String], out: &mut Vec<Str
  */                                                                                                                  // | || [B.1] DOC_NDK   ||
 fn normalize_doc_meta_key(raw_key: &str, kind: MetadataFileKind) -> String {                                         // | || [B.1] FN_NDK    ||
     let norm = raw_key.trim_end_matches(':').replace('-', "_");                                                      // | || [B.1] NDK_0     ||
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc) {                     // | || [B.1] NDK_1     ||
+    if matches!(                                                                                                     // | || [B.1] NDK_1     ||
+        kind, MetadataFileKind::Adoc | MetadataFileKind::Md | MetadataFileKind::Jsonc                                // | || [B.1] NDK_1B    ||
+            | MetadataFileKind::Yaml | MetadataFileKind::Modelfile                                                   // | || [B.1] NDK_1C    ||
+    ) {                                                                                                              // | || [B.1] NDK_1D    ||
         let mapped = norm.strip_prefix("doc_").unwrap_or(&norm);                                                     // | || [B.1] NDK_2     ||
         match mapped {                                                                                               // | || [B.1] NDK_3     ||
             "meta_contract" => "metadata_contract".to_string(),                                                      // | || [B.1] NDK_4     ||
@@ -1204,6 +1210,76 @@ pub(crate) fn inspect_open_border_jsonc_span(                                   
     }                                                                                                                // | || [B.2] IJS_LPE   ||
     errs                                                                                                             // | || [B.2] IJS_RET   ||
 }                                                                                                                    // | || [B.2] FN_IJSE   ||
+/**
+ * Validates `#` 100-col open-border Block 1 spans on YAML and Ollama Modelfile buffers.
+ *
+ * # Arguments
+ * - `block1_lines`: Slice of lines belonging to Block 1.
+ * - `kind`: Classified [`MetadataFileKind`] (`Yaml` or `Modelfile`).
+ * - `rules`: Active [`RuleSet`] supplying `yaml_max_line_cols` / `modelfile_max_line_cols`.
+ * - `meta`: Mutable [`ExtractedMetadata`] updated with open-border flags and faults.
+ *
+ * # Returns
+ * `()` after setting `has_140_vault_hull`, `is_open_border_doc`, and recording width/wall faults.
+ *
+ * # Diagnostic & DAR Codes
+ * Faults map to `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` (`DIAG_META_GEOMETRY_DRIFT`).
+ */                                                                                                                  // | || [B.2] DOC_IHO   ||
+fn inspect_hash_open_block1_geometry(                                                                                // | || [B.2] FN_IHO    ||
+    block1_lines: &[&str], kind: MetadataFileKind, rules: &RuleSet, meta: &mut ExtractedMetadata,                    // | || [B.2] IHO_A1    ||
+) {                                                                                                                  // | || [B.2] IHO_SIG   ||
+    let ceil = if kind == MetadataFileKind::Yaml { rules.yaml_max_line_cols }                                        // | || [B.2] IHO_CL0   ||
+        else { rules.modelfile_max_line_cols };                                                                      // | || [B.2] IHO_CL1   ||
+    let open_pos = block1_lines.iter().position(|l| {                                                                // | || [B.2] IHO_OP0   ||
+        let t = l.trim();                                                                                            // | || [B.2] IHO_OP1   ||
+        t.starts_with("# ===[ BLOCK 1:") && t.contains("tag::block-1-metadata[]")                                    // | || [B.2] IHO_OP2   ||
+    });                                                                                                              // | || [B.2] IHO_OPE   ||
+    let close_pos = block1_lines.iter().position(|l| {                                                               // | || [B.2] IHO_CL2   ||
+        let t = l.trim();                                                                                            // | || [B.2] IHO_CL3   ||
+        t.starts_with("# ===") && t.contains("end::block-1-metadata[]")                                              // | || [B.2] IHO_CL4   ||
+    });                                                                                                              // | || [B.2] IHO_CLE   ||
+    if let (Some(op), Some(cl)) = (open_pos, close_pos) && cl > op {                                                 // | || [B.2] IHO_SP0   ||
+        meta.has_140_vault_hull = true;                                                                              // | || [B.2] IHO_SP1   ||
+        meta.is_open_border_doc = true;                                                                              // | || [B.2] IHO_SP2   ||
+        meta.detected_vault_cols = ceil;                                                                             // | || [B.2] IHO_SP3   ||
+        meta.vault_geometry_errors.extend(inspect_open_border_hash_span(                                             // | || [B.2] IHO_SP4   ||
+            &block1_lines[op..=cl], op + 1, "Vault", ceil,                                                           // | || [B.2] IHO_SP5   ||
+        ));                                                                                                          // | || [B.2] IHO_SP6   ||
+    }                                                                                                                // | || [B.2] IHO_SPE   ||
+}                                                                                                                    // | || [B.2] FN_IHOE   ||
+/**
+ * Validates a `100`-col `#` open-border block span for YAML and Ollama Modelfiles.
+ *
+ * # Arguments
+ * - `span`: Contiguous slice of lines from opening `# ===` beam to closing `# ===` floor.
+ * - `start_ln`: One-based source line number for `span[0]`.
+ * - `label`: Human-readable block label (`"Vault"`, `"Opening"`, etc.).
+ * - `ceiling_cols`: Maximum visible column width (normally `100`).
+ *
+ * # Returns
+ * `Vec<(usize, String)>` of `(line_no, message)` faults (empty when compliant).
+ *
+ * # Diagnostic & DAR Codes
+ * Faults map to `[E-META-0102 | Tryte5 249/0xF9 TrapBounds]` and Blocks `2..5` geometry codes.
+ */                                                                                                                  // | || [B.2] DOC_IHS   ||
+pub(crate) fn inspect_open_border_hash_span(                                                                         // | || [B.2] FN_IHS    ||
+    span: &[&str], start_ln: usize, label: &str, ceiling_cols: usize,                                                // | || [B.2] IHS_A1    ||
+) -> Vec<(usize, String)> {                                                                                          // | || [B.2] IHS_SIG   ||
+    let mut errs = Vec::new();                                                                                       // | || [B.2] IHS_E     ||
+    for (rel_idx, &raw_line) in span.iter().enumerate() {                                                            // | || [B.2] IHS_LP    ||
+        let ln = start_ln + rel_idx;                                                                                 // | || [B.2] IHS_LN    ||
+        let stripped = raw_line.trim().strip_prefix('#').unwrap_or(raw_line).trim();                                 // | || [B.2] IHS_ST    ||
+        if raw_line.len() > ceiling_cols && !is_md_v2_seal_exempt_line(stripped) {                                   // | || [B.2] IHS_W0    ||
+            errs.push((ln, format!("{label} hash open-border line {} cols exceeds {ceiling_cols}",                   // | || [B.2] IHS_W1    ||
+                raw_line.len())));                                                                                   // | || [B.2] IHS_W2    ||
+        }                                                                                                            // | || [B.2] IHS_WE    ||
+        let tr = raw_line.trim();                                                                                    // | || [B.2] IHS_TR    ||
+        if tr.starts_with("||") || tr.ends_with("||") {                                                              // | || [B.2] IHS_WL0   ||
+            errs.push((ln, format!("{label} hash open-border frame forbids vertical '||' walls")));                  // | || [B.2] IHS_WL1   ||
+        }                                                                                                            // | || [B.2] IHS_WLE   ||
+    }                                                                                                                // | || [B.2] IHS_LPE   ||
+    errs                                                                                                             // | || [B.2] IHS_RET   ||
+}                                                                                                                    // | || [B.2] FN_IHSE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Shared Option A & Open-Border Span Geometry Inspectors | Z=0 GEOMETRY ]-----------------------+ || [B.3] GEOM      ||
 // || | DOC: WHAT - Implements Block 1 Vault detection plus shared `inspect_sovereign_140_span` & `framed_image_span`.  | || [B.3] DOC_WHAT  ||

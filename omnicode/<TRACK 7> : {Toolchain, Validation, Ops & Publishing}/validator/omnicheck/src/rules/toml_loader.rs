@@ -1046,6 +1046,33 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
             ("ld_policy", "ld_require_sections") => {                                                                // | || [B.2] LP_50A    ||
                 out.ld_require_sections = parse_bool_field(expect_scalar(v, k)?, k)?;                                // | || [B.2] LP_50B    ||
             }                                                                                                        // | || [B.2] LP_50E    ||
+            ("systemd_policy", "systemd_forbid_inline_hash") => {                                                    // | || [B.2] LP_51A    ||
+                out.systemd_forbid_inline_hash = parse_bool_field(expect_scalar(v, k)?, k)?;                         // | || [B.2] LP_51B    ||
+            }                                                                                                        // | || [B.2] LP_51E    ||
+            ("systemd_policy", "systemd_require_unit_section") => {                                                  // | || [B.2] LP_52A    ||
+                out.systemd_require_unit_section = parse_bool_field(expect_scalar(v, k)?, k)?;                       // | || [B.2] LP_52B    ||
+            }                                                                                                        // | || [B.2] LP_52E    ||
+            ("systemd_policy", "systemd_require_install_section") => {                                               // | || [B.2] LP_53A    ||
+                out.systemd_require_install_section = parse_bool_field(expect_scalar(v, k)?, k)?;                    // | || [B.2] LP_53B    ||
+            }                                                                                                        // | || [B.2] LP_53E    ||
+            ("yaml_policy", "yaml_forbid_tabs") => {                                                                 // | || [B.2] LP_54A    ||
+                out.yaml_forbid_tabs = parse_bool_field(expect_scalar(v, k)?, k)?;                                   // | || [B.2] LP_54B    ||
+            }                                                                                                        // | || [B.2] LP_54E    ||
+            ("yaml_policy", "yaml_max_line_cols") => {                                                               // | || [B.2] LP_55A    ||
+                out.yaml_max_line_cols = parse_usize_field(expect_scalar(v, k)?, k)?;                                // | || [B.2] LP_55B    ||
+            }                                                                                                        // | || [B.2] LP_55E    ||
+            ("yaml_policy", "yaml_border_style") => {                                                                // | || [B.2] LP_56A    ||
+                out.yaml_border_style = expect_scalar(v, k)?.to_string();                                            // | || [B.2] LP_56B    ||
+            }                                                                                                        // | || [B.2] LP_56E    ||
+            ("modelfile_policy", "modelfile_require_from") => {                                                      // | || [B.2] LP_57A    ||
+                out.modelfile_require_from = parse_bool_field(expect_scalar(v, k)?, k)?;                             // | || [B.2] LP_57B    ||
+            }                                                                                                        // | || [B.2] LP_57E    ||
+            ("modelfile_policy", "modelfile_max_line_cols") => {                                                     // | || [B.2] LP_58A    ||
+                out.modelfile_max_line_cols = parse_usize_field(expect_scalar(v, k)?, k)?;                           // | || [B.2] LP_58B    ||
+            }                                                                                                        // | || [B.2] LP_58E    ||
+            ("modelfile_policy", "modelfile_border_style") => {                                                      // | || [B.2] LP_59A    ||
+                out.modelfile_border_style = expect_scalar(v, k)?.to_string();                                       // | || [B.2] LP_59B    ||
+            }                                                                                                        // | || [B.2] LP_59E    ||
             _ => {}                                                                                                  // | || [B.2] LP_OT     ||
         }                                                                                                            // | || [B.2] LP_ME     ||
     }                                                                                                                // | || [B.2] LP_LE     ||

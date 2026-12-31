@@ -1,0 +1,47 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | AUDIT --> CLOSING | Systemd [Install] & Seal          | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+# || Level 2 Gates: [C.0] Index | [C.1] [Install] Commit | [C.2] Witness | [C.3] Proof Card | [C.4] WHY | [C.5] 3rd Key   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: Closing Index & Systemd [Install] Commit Gate (class=systemd_closing.service | C.1..C.5) | Z=0 INDEX ]--+ || [MIN/REQ] C.0   ||
+# || | - [class]  systemd_closing.<service|timer> : Maps `[Install]` enablement, T4 witness states & 3rd-key seal.      | || [C.0] HOST_CLS  ||
+# || | - [C.1]    [MIN/REQ] [Install]     : Registers `WantedBy=default.target` (or `timers.target`) on `+1:PROCEED`.   | || [C.0] ITEM_1    ||
+# || | - [C.2]    [STD]     Witness Quad  : Locks `+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT` unit states.      | || [C.0] ITEM_2    ||
+# || | - [C.3]    [STD]     Proof Card    : Reconciles Block 1 (`M.7`), Block 4 (`A.5`) & live activation telemetry.    | || [C.0] ITEM_3    ||
+# || | - [C.4..5] [MIN/REQ] WHY & 3rd Key : Tri-Audience closing brief, `@closing_contract` & derived Track 3 3rd key.  | || [C.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [MIN/REQ] Systemd [Install] Target Commit Stanza | Z=0 COMMIT_GATE ]------------------------------------+ || [MIN/REQ] C.1   ||
+# || | DOC: WHAT - Binds this verified systemd service or timer to its session/system target on enablement.             | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - `[Install]` IS Block 5 Closing: only after Blocks 1..4 pass does systemd register the unit target.   | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Bare column-1 INI directives (`<=100` cols, zero inline `#`) enabled via `systemctl enable`.         | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Systemd [Install] Target Binding ]------------------------------------------------------------------ | || [C.1.1] INST    ||
+# || | - - [ Group C.1.1.a: Session or System Target Commitment ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
+[Install]
+WantedBy=default.target
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [STD] Quad-State Witness Switch & C.3 Proof Card Reconciliation | Z=0 WITNESS ]-------------------------+ || [STD] C.2..C.3  ||
+# || | ---[ C.2.1: Four Operational Systemd Unit Witness States ]------------------------------------------------------ | || [C.2.1] SWITCH  ||
+# || | - - [ Group C.2.1.a: Quad-State Unit Runtime Mapping ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
+# || | witness_proceed  (+1:PROCEED) : `ExecCondition` clears and daemon/timer serves cleanly under journald.           | || [C.2] PROCEED   ||
+# || | witness_await    (0:AWAIT)    : `ConditionPathExists` unmet or optional vault absent; holds calmly without fail. | || [C.2] AWAIT     ||
+# || | witness_rollback (-1:ROLLBACK): `ExecStart` exits `1` on transient fault; restarts cleanly logged to journald.   | || [C.2] ROLLBACK  ||
+# || | witness_halt     (NULL:HALT)  : `ExecCondition`/`ExecStart` exits `2`; `RestartPreventExitStatus=2` halts loop.  | || [C.2] HALT      ||
+# || | ---[ C.3.1: Static Proof Card & MillenniumOS Service Projection ]----------------------------------------------- | || [C.3.1] CARD    ||
+# || | - - [ Group C.3.1.a: Block 1..5 Structural Closure & Future Transpilation Seam ] - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+# || | PROOF_CARD : unit=<UNIT_NAME>.<service|timer> | proof_sheet_ref=Block4:A.5 | zero_inline_hash=true | status=OK   | || [C.3] CARD_1    ||
+# || | PROJECTION : B1=Identity | B2=[Unit]/AWAIT | B3=[Service|Timer] | B4=T4/DAR | B5=[Install]/Commit (M-OS seam).   | || [C.3] CARD_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# ||   + - [ C.4: [MIN/REQ] Tri-Audience WHY & Closing Contract (CLOSING --> RETURN) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] C.4   ||
+# ||   : For Everyday Builders: Turns the background helper on automatically at login once all safety checks pass.      : || [C.4] HUMAN     ||
+# ||   : For Intermediate Developers: Places `[Install]` inside Block 5 Closing so target registration follows `[Unit]` : || [C.4] INTERMED  ||
+# ||   :   intake, `[Service|Timer]` execution, and Block 4 syntax/DAR audit in strict causal order.                    : || [C.4] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Completes `systemd_closing.service` with V2 witness sealing, untracked   : || [C.4] ENGINE    ||
+# ||   :   key isolation (`E-LANG-1502`), and clean 5-Block portability to future MillenniumOS daemons.                 : || [C.4] ENGINE+   ||
+# ||   : @closing_contract class=systemd_closing.service | archetype=operational | t4_states=4 | third_key=true         : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ wx_safe=true | zero_inline_hash=true | no_leak=true | audience=tri                          : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ schema_tier=template_schema | subsections=3 | groups=3                                      : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [MIN/REQ] Triadic 3rd Key Closing Witness (M.7 KJV + WEB --> C.5) | Z=-1 SANCTUARY ] - - - - - - - - -+ || [MIN/REQ] C.5   ||
+# ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
+# ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

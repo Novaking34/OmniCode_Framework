@@ -28,7 +28,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-12-21
-@doc-updated:       2026-12-30
+@doc-updated:       2026-12-31
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -202,30 +202,31 @@ T.3 Five-Rung Omni-Surface Continuity | T.4 Handoff & Body Contract
   whole/distilled corpora, parallel ordinal/word indexes, and `kjv.db` / `web.db` SQLite vaults;
   non-PD translations stay quarantined in `_INCOMING/`).
 * **`omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/`:** Minimal-root `omnicheck`
-  (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/` `346` DAR codes, `common/`, `rules/`,
-  `fmt/` with in-process template cache, Mode A/B public/private `scripture/`, `auditors/{framework
-  (5), languages/{traditional (11), omnicode (6)}, track (1)}` = `23` capsules, `cli/` `32` verbs,
-  `bin/omnitool/` `7` stages; Pass-2 Rungs `0..12` + Wings `7A..7C` `0x7FFF` at Option A
-  `+1:STANDARD` incl. `README.md` & local `--close` V2-sealed `src/scripture/cipher.rs`; `294/294`
-  Mode A / `293/293` public crate `.rs` & `312/323` Track 7 `+1:STANDARD`; `131/131` `v0.2.0-dev`
-  living schemas across `16` families incl. `shell`, `json`, `jsonc`, `omni`, `tape`; `24` `fmt`
-  profiles / `108` embedded templates; 4-stage Clean Water Filter `0x0FFE` (`functional -> unit ->
-  integrated -> system`, `308` Stage-1 diag links); `1,173` Mode A / `1,167` Mode B Rust tests),
-  staged `validator/omniscaffold/` folder tree (`21` dirs, zero code yet), `publishing/pdf_pipeline`
-  (0-dep Go 1.26 NotebookLM PDF exporter), and `infra/{omni,links,bridge,scripts,systemd}` (0-dep
-  Go 1.26 conductor with `baton.go` slice batons & `13` `-race` tests, RFC-3986 link sync, Drive
-  WAL bridge, cloud/TUI/airlock scripts, 5-Block systemd units, and `10`-probe Track 7 CTest).
-* **`Makefile` & `omnicode/Makefile`:** V2-sealed root forwarder + `omnicode/` hub (`64` verbs)
-  verified natively via `make makefile-audit` & `make makefile-ready`.
+  (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/` `370` DAR codes, `common/`, `rules/`,
+  `fmt/` with template cache, Mode A/B `scripture/`, `auditors/{framework (5),
+  languages/{traditional (16), omnicode (6)}, track (1)}` = `28` capsules incl. `asm`, `ld`,
+  `systemd`, `yaml`, `modelfile`, `cli/` `37` verbs, `bin/omnitool/` `7` stages; Wing-7B `0x7FFF`
+  at Option A `+1:STANDARD` incl. `README.{adoc,md}` & local `--close` V2-sealed `cipher.rs`;
+  `324/324` Mode A / `323/323` public `.rs`; `155/155` `v0.2.0-dev` living schemas across `21`
+  families; `28` `fmt` profiles / `128` embedded; `1,293` Mode A / `1,287` Mode B Rust tests),
+  active `validator/omniscaffold/` (`51` sealed files, `46` `.rs`, `43` profiles / `155` schemas,
+  `101` Cargo tests, batoning sibling `../omnicheck` with `0` third-party crates),
+  `publishing/pdf_pipeline` (0-dep Go 1.26 NotebookLM PDF exporter, 4-stage `-race`), and
+  `infra/{omni,links,bridge,scripts,systemd}` (`17/17 +1:STANDARD` Go `omni` conductor with
+  `baton.go` & `25` 4-tier `-race` tests, siloed 4-stage `-race` `links` & `bridge`, cloud/TUI/
+  Wi-Fi/airlock scripts, `5` V2-sealed 5-Block systemd units, and `10`-probe Track 7 CTest).
+* **`Makefile` & `omnicode/Makefile`:** `74`-verb V2-sealed root forwarder + `omnicode/` hub
+  (`zero_tab=true`, `$(eval .RECIPEPREFIX := >)`) verified natively via `make makefile-audit` &
+  `make makefile-ready`.
 * **`omnicode/docs/` & `omnicode/README.{adoc,md}`:** 5-Volume OmniCode Library
   (`volume_01..volume_05`), V2-sealed `omnicode/README.{adoc,md}` & root `README.md` (`5/5
   +1:STANDARD`), `side_work/` project media (`PDF` + `M4A`), and tracked `archive/`.
 * **`omnicode/.[open-source-era]/`:** 12-rung minimal-root 0-dep Go 1.26 continuity substrate &
-  3-MCP Offline-Season Constellation (`24/24` Go + `go.mod`, `era/registry.toml`, `README.{adoc,
-  md}`, `runners/{run,tui}.sh`, `zed` JSONC, `continuity_ladder.json` & `4/4` 5-Block
-  `Modelfile.silas-*` `+1:STANDARD`; `33` MCP tools across `omnicode-mcp` + `omni-memory` +
-  `cpisi-airlock`, `42` DAR codes, `17/17` preflight & 4-stage Clean Water Filter `18/18` `-race`
-  tests; 4-seat Gemma 4 / Qwen 3.5 / DeepSeek-R1 fallback & Ghostty+Zellij TUI).
+  4-MCP Offline-Season Constellation (`omnicode-mcp` + `omni-memory` + `cpisi-airlock` + `mmu`),
+  persistent `cpisi-omni-era.service` (`127.0.0.1:11435`), 5-tier free cloud cascade (`Google AI
+  Studio -> Groq -> GitHub Models -> OpenRouter :free -> local Ollama` with keys strictly in
+  untracked `~/.config/cpisi-era/keys.env`), `Makefile`/`omniscaffold` MCP tools, 4-seat Gemma 4
+  / Qwen 3.5 / DeepSeek-R1 fallback, Zed/Continue/OpenCode/Ghostty+Zellij TUI & 4-stage `-race`.
 * **`omnicode/.agents/tools/cpi-si/`:** 0-dep Go 1.26 BIOS substrate CLI (`42/42` Go + `README.md`
   V2-sealed `+1:STANDARD`, `5/5` cross-OS runners at `143`-col, `21/21` `-race` suites & `19/19`
   preflight gates).
@@ -263,10 +264,10 @@ T.3 Five-Rung Omni-Surface Continuity | T.4 Handoff & Body Contract
      remaining `0`-byte Pass-2 stubs); all `88/88` Stage-5 data/config/registry files and `15/15`
      Stage-6 root manifests/covers stand verified at `0` errors.
 4. **Tooling, Craftsmanship, Archive & Secret Guardrails:**
-   * **V2-Sealed Makefiles:** Root `Makefile` and `omnicode/Makefile` are active V2-sealed living
-     schemas verified via `make makefile-audit` and `make makefile-ready` (`omnicheck makefile
-     -v`); keep literal tab recipe prefixes intact and remint via `omnicheck seal --remint
-     Makefile omnicode/Makefile <ledger>`.
+   * **V2-Sealed Makefiles:** Root `Makefile` and `omnicode/Makefile` (`74` verbs) are Option A
+     `143+1` living schemas verified via `make makefile-audit` & `make makefile-ready` (`omnicheck
+     make -v`); preserve `$(eval .RECIPEPREFIX := >)` (`zero_tab=true`, `zero_backslash=true`) and
+     remint via `omnicheck seal --remint Makefile omnicode/Makefile <ledger>`.
    * **Zero Bulk-Codegen Script & Strict Single-Block Editing Law:** Read every target file fresh
      and craft edits directly via `edit_file`/`write_file` at most **one block (`Block 1..5`) per
      file per turn** (batch across distinct files; never wholesale multi-block rewrites or spin
@@ -407,7 +408,8 @@ workstations).
 omnicode/target/release/omni cloud audit
 make -C omnicode ctest && make -C omnicode ctest-t7 && make -C omnicode cmake-clang
 (cd "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni" && \
-  go test -race ./...)
+  go test -count=1 -race ./...)
+make -C omnicode scaffold-test && make -C omnicode scaffold-audit
 (cd "omnicode/.[open-source-era]" && go test -race ./tests/...)
 CARGO_TARGET_DIR="$PWD/omnicode/target" cargo test \
   --manifest-path "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --lib --bins
@@ -481,19 +483,19 @@ C.1 Play, Continuity & Active Frontier | C.2 Active T4 Closing Switch | C.3 Refs
   Codespaces, Open-Source-Era local models, Gemini Notebook, and Gemini Chat (`Last-Stop` Gem)
   all anchor to one canonical truth: `origin/master` + `omnicode/.agents/` + `.links/` +
   `BigHouse_Living_Bridge/`.
-* **Active Frontier:** `v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..12` + Wings `7A..7C`
-  (`0x7FFF` crate baton / `0x3FFF` build Proof Sheet: `294/294` Mode A / `293/293` public `.rs`
-  & `312/323` Track 7 `+1:STANDARD`, `346` DAR codes, `32` CLI commands, `23` auditors across
-  `framework`, `languages/{traditional,omnicode}`, `track/`, `24`-profile `fmt/` with in-process
-  template cache, `7` `omnitool` stages, `README.md`, Paper `005`), 4-Stage Clean Water Filter
-  (`0x0FFE`, `308` Stage-1 diag links), `131/131` living schemas across `16` families, `1,173` Mode
-  A / `1,167` Mode B Rust + Track 7 0-dep Go suites (`infra/{omni,links,bridge}` &
-  `publishing/pdf_pipeline`), `10-Floor CMake House` (`117` Track 0 + `10` Track 7 probes),
-  `64`-verb V2-sealed Makefiles, public Track 3 `bedrock/scripture/` (`KJV` + `WEB`), V2-sealed
-  `.devcontainer/`, `omnicode/.[open-source-era]/` (`31/31` V2-sealed `+1:STANDARD` + 3-MCP
-  offline constellation & 4-stage Clean Water Filter `-race`), and `omnicode/.agents/tools/cpi-si/`
-  (`42/42` Go + `README.md` V2-sealed, `21` `-race` suites, `19/19` preflight) aligned;
-  **`omniscaffold/`** stands ready at `0:AWAIT` ahead of Post-Wave-D Track 0 polish.
+* **Active Frontier:** `v0.2.0-dev` Track 7 Wing-7B `omnicheck` (`0x7FFF`: `324/324` Mode A /
+  `323/323` public `.rs`, `370` DAR codes, `37` CLI verbs, `28` auditors incl. `asm`, `ld`,
+  `systemd`, `yaml`, `modelfile`, `28`-profile `fmt/` / `128` embedded, `155/155` living schemas
+  across `21` families, `1,293` Mode A / `1,287` Mode B Rust tests), active `omniscaffold/` (`51`
+  sealed files / `43` profiles / `101` tests, batoning `../omnicheck`), `17/17 +1:STANDARD` Go
+  `infra/omni/` (`25` 4-tier `-race` tests), siloed 4-stage `-race` `infra/{links,bridge}` &
+  `publishing/pdf_pipeline`, `5` V2-sealed `infra/systemd/` units, `10-Floor CMake House` (`117+10`
+  probes), `74`-verb V2-sealed Makefiles, `4` Track 0 Post-Wave-D blueprints (`plans_registry.json`
+  `16` plans), host 4-tier Wi-Fi guard, public Track 3 `bedrock/scripture/` (`KJV` + `WEB`),
+  V2-sealed `.devcontainer/` & `.github/workflows/bridge-links-check.yml`,
+  `omnicode/.[open-source-era]/` (`cpisi-omni-era.service` `:11435`, 5-tier free cloud cascade,
+  `Makefile`/`omniscaffold` MCP tools & 4-stage `-race`), and `omnicode/.agents/tools/cpi-si/`
+  (`42/42` Go, `19/19` preflight) all stand aligned; Post-Wave-D Track 0 polish awaits next cue.
 <!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
 <!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->
 

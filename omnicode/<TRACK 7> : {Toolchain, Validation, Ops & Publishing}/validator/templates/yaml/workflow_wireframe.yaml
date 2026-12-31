@@ -1,0 +1,163 @@
+# ===[ BLOCK 1: METADATA ]============================================ tag::block-1-metadata[]
+# ---[ M.0: METADATA INDEX & YAML WORKFLOW LAW ]---------------------------- tag::meta-index[]
+#   Grain       : OpenTaggedBorder (100-col single-line `#` beams; zero closed `||` walls).
+#   Mitigation 1: Zero literal TAB indentation (strict 2-space YAML workflow indentation).
+#   Mitigation 2: Zero hardcoded tokens or credentials (use `${{ secrets.* }}` references).
+#   Mitigation 3: Explicit `permissions:` least-privilege lock in Block 2 Opening.
+#   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags.
+# -------------------------------------------------------------------------- end::meta-index[]
+# ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]------------------------ tag::meta-identity[]
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          validator/templates/yaml/workflow_wireframe.yaml
+# @id            omnicode.track7.validator.templates.yaml.workflow_wireframe
+# @group         track7.validator.templates
+# @layer         Track 7 Living Schema - 100-Col Open-Border YAML CI Workflow Wireframe
+# @archetype     yaml_workflow | wx_safe | open_border_100 | zero_tabs
+# @ontology      <ACTIVE> <passive> [ yaml_workflow ] | 100-col `#` open beams | LF
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-12-30
+# @updated       2026-12-30
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# ----------------------------------------------------------------------- end::meta-identity[]
+# ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]-------------------- tag::meta-placement[]
+# @system        OmniCode Track 7 Living Schema Catalog (`validator/templates/yaml/`)
+# @role          Reference 5-Block 100-Col Open-Border CI Workflow YAML Wireframe
+# @maturity      Open-Border 100-Col Active (`#` Beams; +1:STANDARD Living Wireframe)
+# @chassis       yaml | 100-col open-border `#` | 7-bit ASCII | LF | zero_tabs | wx_safe=true
+# @scale         O(J) declarative CI job pipelines delegating strictly to `Makefile` verbs
+# @wx_safe       true
+# @envelope      NULL:HALT (-2) | MIN=5-Block `#` banners | IDEAL=+1:STANDARD | MAX=CI Jobs
+# @tags          domain:yaml class:yaml_metadata.workflow open_border:100 wx_safe:true
+# @seams         in: omnicode/Makefile | out: .github/workflows/*.yml
+# @invariants    1. Universal 5-Block Protocol (`# ===[ BLOCK 1..5 ]===`; <= 100 cols; LF).
+#                2. Strictly 2-space indentation; zero literal TAB bytes (`E-LANG-1601`).
+#                3. Zero closed `||` walls (`E-LANG-1602`) and zero raw secrets (`E-LANG-1603`).
+# ---------------------------------------------------------------------- end::meta-placement[]
+# ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]-------------------------- tag::meta-grounding[]
+# @scripture_kjv Ezekiel 47:4
+#   "Again he measured a thousand, and brought me through the waters; the waters were to the
+#    knees. Again he measured a thousand, and brought me through; the waters were to the
+#    loins." [C89.56[-+--+]]
+# @scripture_web Titus 1:15
+#   "To the pure, all things are pure; but to those who are defiled and unbelieving, nothing
+#    is pure; but both their mind and their conscience are defiled." [C123.18[--+--]]
+# @principle     Ordered workflow stages verify every build gate calmly without leaking secrets
+# @scripture_seal OMNI-SEAL-V2:O:892da2cfec38bdfd0d39c9a6:49f40c5085d5aee2528f8d61ebc98f1b4b75c7867d18a54d
+# ---------------------------------------------------------------------- end::meta-grounding[]
+# ---[ M.8: TRI-AUDIENCE PURPOSE ]---------------------------------------- tag::meta-purpose[]
+# For Everyday Builders: Organizes automated CI build checks into five readable chapters.
+# For Intermediate Developers: Separates workflow triggers & permissions (Block 2) from jobs
+#   (Block 3), verification commands (Block 4), and T4 exit witnesses (Block 5).
+# For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Yaml` (`yaml_workflow`)
+#   with `DIAG_LANG_YAML_1601..1604` checks and zero-secret Mode B CI parity.
+# ------------------------------------------------------------------------ end::meta-purpose[]
+# ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+# @metadata_contract archetype=yaml_metadata.workflow | ceiling_cols=100 | open_sides=true
+# @metadata_contract+ zero_tabs=true | wx_safe=true | seal=V2 | no_leak=true
+# @metadata_contract+ audience=tri | schema_tier=standard
+# ----------------------------------------------------------------------- end::meta-contract[]
+# ==================================================================== end::block-1-metadata[]
+
+# ===[ BLOCK 2: OPENING - TRIGGERS & LEAST-PRIVILEGE PERMISSIONS ]===== tag::block-2-opening[]
+# ---[ O.0: OPENING INDEX ]---------------------------------------------- tag::opening-index[]
+#   O.1 Workflow Name & Triggers | O.2 Least-Privilege Permissions | O.3 Concurrency Lock
+#   O.5 Tri-Audience Model | O.6 @intake_posture
+# ----------------------------------------------------------------------- end::opening-index[]
+# ---[ O.1..O.3: WORKFLOW NAME, TRIGGERS & PERMISSIONS ]---------------- tag::opening-bounds[]
+#   DOC: WHAT - Declares workflow name, trigger events, and read-only `contents: read`.
+#   DOC: WHY  - Least-privilege permissions fail closed before any CI job runner starts.
+#   DOC: HOW  - Clean 2-space YAML mappings under 100-col open `#` borders with zero tabs.
+# ---------------------------------------------------------------------- end::opening-bounds[]
+name: OmniCode Clean-Room Gate
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+# ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]------------------ tag::intake-posture[]
+# For Everyday Builders: Says when automated checks run and locks read-only access upfront.
+# For Intermediate Developers: Keeps triggers and permissions separated from Block 3 jobs.
+# For Senior Engineers & CPI-SI Agents: Confines Static Hemisphere X under `yaml_opening`.
+# @intake_posture class=yaml_opening.workflow | ceiling_cols=100 | open_sides=true
+# @intake_posture+ zero_tabs=true | wx_safe=true | no_leak=true | audience=tri
+# @intake_posture+ schema_tier=template_schema
+# ---------------------------------------------------------------------- end::intake-posture[]
+# ===================================================================== end::block-2-opening[]
+
+# ===[ BLOCK 3: BODY - VERIFICATION PIPELINE JOBS ]======================= tag::block-3-body[]
+# ---[ B.0: ORDER MAP ]--------------------------------------------------- tag::body-order[]
+#   B.1 Clean-Room Mode B Verification Job | B.3 Tri-Audience WHY & Contract
+# ------------------------------------------------------------------------ end::body-order[]
+# ---[ B.1: CLEAN-ROOM MODE B VERIFICATION JOB ]------------------------ tag::body-entries[]
+#   DOC: WHAT - Executes canonical `Makefile` Mode B verification verbs on Ubuntu runners.
+#   DOC: WHY  - Delegates CI steps directly to `Makefile` verbs so local & cloud CI match 1:1.
+#   DOC: HOW  - 2-space YAML steps using zero raw credentials and zero ad-hoc Python scripts.
+# ---------------------------------------------------------------------- end::body-entries[]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Run canonical Track 7 & Mode B gates
+        run: |
+          make makefile-audit
+          make -C omnicode mode-b
+# ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------- tag::body-contract[]
+# For Everyday Builders: Runs the exact same safety checks in the cloud as on your laptop.
+# For Intermediate Developers: Delegates to `Makefile` verbs cleanly with zero inline secrets.
+# For Senior Engineers & CPI-SI Agents: Governs `yaml_body.workflow` (`OpenTaggedBorder`).
+# @body_contract class=yaml_body.workflow | archetype=data_contract | ceiling_cols=100
+# @body_contract+ open_sides=true | zero_tabs=true | wx_safe=true | no_leak=true
+# @body_contract+ audience=tri | schema_tier=standard
+# --------------------------------------------------------------------- end::body-contract[]
+# ======================================================================== end::block-3-body[]
+
+# ===[ BLOCK 4: AUDIT - VERIFICATION & DAR BENCH ]======================== tag::block-4-audit[]
+# ---[ A.0: QA INDEX ]---------------------------------------------------- tag::audit-index[]
+#   A.1 Verify | A.2 Validate | A.3 Assert | A.4 Emerge | A.5 Proof Sheet | A.6 Contract
+# ------------------------------------------------------------------------ end::audit-index[]
+# ---[ A.1..A.4: VERIFICATION COMMANDS & DAR MAP ]----------------------- tag::audit-checks[]
+#   VERIFY_1   : `omnicheck yaml -v <workflow.yml>` exits `0` (`5/5 +1:STANDARD`).
+#   VALIDATE_1 : Rejects literal TAB (`E-LANG-1601`), closed `||` wall (`E-LANG-1602`), and
+#                raw credentials (`E-LANG-1603`, `${{ secrets.* }}` references only).
+#   ASSERT_1   : Explicit `permissions: contents: read`; delegates steps to `Makefile` verbs.
+#   EMERGE_1   : Mode B CI jobs mirror local `make -C omnicode mode-b` with `0` errors.
+#   DAR_MAP    : A.1=E-LANG-1601 | A.2=E-LANG-1602 | A.3=E-LANG-1603 | A.4=E-LANG-1604
+# ----------------------------------------------------------------------- end::audit-checks[]
+# ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]------------------------- tag::audit-contract[]
+#   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+#   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+#   WHY        : Proves CI workflow YAML stays tab-free, least-privilege & secret-safe.
+# For Everyday Builders: Confirms cloud build checks run safely using your exact local rules.
+# For Intermediate Developers: Verifies 2-space YAML, `permissions: read` & `E-LANG-1601..04`.
+# For Senior Engineers & CPI-SI Agents: Governs `yaml_audit.workflow` (`OpenTaggedBorder`).
+# @audit_contract class=yaml_audit.workflow | verify=true | validate=true | four_sections=true
+# @audit_contract+ proof_sheet=true | dar_table=true | ceiling_cols=100 | open_sides=true
+# @audit_contract+ zero_tabs=true | no_leak=true | audience=tri | schema_tier=standard
+# ---------------------------------------------------------------------- end::audit-contract[]
+# ======================================================================== end::block-4-audit[]
+
+# ===[ BLOCK 5: CLOSING - WITNESS & CONTRACT ]========================== tag::block-5-closing[]
+# ---[ C.0..C.5: TRI-AUDIENCE WHY, QUAD-STATE WITNESS & 3RD KEY ]------- tag::closing-seal[]
+#   WHY: Locks least-privilege CI workflow YAML and T4 outcomes before runner dispatch.
+# For Everyday Builders: Guarantees automated checks mirror your laptop without exposing keys.
+# For Intermediate Developers: Pairs 4 T4 states with `E-LANG-1601..1604` & V2 3rd key.
+# For Senior Engineers & CPI-SI Agents: Completes `yaml_closing.workflow` (`OpenTagged`).
+#   - witness_proceed  (+1:PROCEED)  : CI workflow verified (`E-LANG-1601..1604` clear).
+#   - witness_await    (0:AWAIT)     : Workflow parked calmly until push or PR trigger.
+#   - witness_rollback (-1:ROLLBACK) : Literal TAB, `||` wall, or width >100 routed to DAR.
+#   - witness_halt     (NULL:HALT)   : Hardcoded secret or missing permissions halts CI.
+# @closing_contract class=yaml_closing.workflow | t4_state=+1:PROCEED | t4_positions=4
+# @closing_contract+ ceiling_cols=100 | open_sides=true | zero_tabs=true | no_leak=true
+# @closing_contract+ third_key=true | audience=tri | schema_tier=standard
+# @scripture_third_key Genesis 45:16 (open:WEB) [C5.159[0+++-]]
+# Status: TEMPLATE_YAML_WORKFLOW_SEALED (+1:PROCEED) -> CPI- : -SI (CLEAR:AWAIT)
+# ---------------------------------------------------------------------- end::closing-seal[]
+# ====================================================================== end::block-5-closing[]

@@ -1,0 +1,157 @@
+# ===[ BLOCK 1: METADATA ]============================================ tag::block-1-metadata[]
+# ---[ M.0: METADATA INDEX & VERIFIER MODELFILE LAW ]----------------------- tag::meta-index[]
+#   Grain       : OpenTaggedBorder (100-col single-line `#` beams; zero closed `||` walls).
+#   Mitigation 1: Deterministic low-temperature (`<= 0.6`) sampling for deductive DAR review.
+#   Mitigation 2: Triple-quoted `SYSTEM """ ... """` stays wall-free so prompt text stays pure.
+#   Mitigation 3: Explicit `FROM <base>` + RAM/VRAM floor bounds pinned in Block 2 Opening.
+#   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags.
+# -------------------------------------------------------------------------- end::meta-index[]
+# ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]------------------------ tag::meta-identity[]
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          validator/templates/modelfile/verifier_wireframe.modelfile
+# @id            omnicode.track7.validator.templates.modelfile.verifier_wireframe
+# @group         track7.validator.templates
+# @layer         Track 7 Living Schema - 100-Col Open-Border Deductive DAR Verifier Modelfile
+# @archetype     ollama_modelfile | operational | open_border_100 | deductive_verifier
+# @ontology      <ACTIVE> <config> [ ollama_modelfile ] | 100-col `#` open beams | LF
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-12-30
+# @updated       2026-12-30
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# ----------------------------------------------------------------------- end::meta-identity[]
+# ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]-------------------- tag::meta-placement[]
+# @system        OmniCode Track 7 Living Schema Catalog (`validator/templates/modelfile/`)
+# @role          Reference 5-Block 100-Col Open-Border Deductive DAR Verifier Modelfile
+# @maturity      Open-Border 100-Col Active (`#` Beams; +1:STANDARD Living Wireframe)
+# @chassis       ollama | 100-col open-border `#` | 7-bit ASCII | LF | temp<=0.6 | num_ctx=16K
+# @scale         O(1) deterministic deductive witness seat paired with `omni-mmu` 4-tool bench
+# @wx_safe       true
+# @envelope      NULL:HALT (-2) | MIN=4K ctx | IDEAL=16K ctx | MAX=32K ctx
+# @tags          domain:modelfile class:modelfile_metadata.verifier open_border:100
+# @seams         in: deepseek-r1:8b | out: ollama create silas-local-deepseek -> :11435
+# @invariants    1. Universal 5-Block Protocol (`# ===[ BLOCK 1..5 ]===`; <= 100 cols; LF).
+#                2. Requires `FROM <base>` and balanced triple quotes `"""` (`E-LANG-1701`).
+#                3. Zero closed `||` walls (`E-LANG-1702`) and calibrated `PARAMETER` (`1703`).
+# ---------------------------------------------------------------------- end::meta-placement[]
+# ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]-------------------------- tag::meta-grounding[]
+# @scripture_kjv 1 Timothy 3:11
+#   "Even so must their wives be grave, not slanderers, sober, faithful in all things."
+#   [C122.96[0-0+-]]
+# @scripture_web Ecclesiastes 5:3
+#   "For as a dream comes with a multitude of cares, so a fool's speech with a multitude of
+#    words." [C71.147[0+00-]]
+# @principle     Sober low-temperature witnesses test every claim against evidence and bounds
+# @scripture_seal OMNI-SEAL-V2:O:227d603bd1d8b8f7e6e82c83:15eace69d73fdfe209c7cf40652ad17b6698117d61150879
+# ---------------------------------------------------------------------- end::meta-grounding[]
+# ---[ M.8: TRI-AUDIENCE PURPOSE ]---------------------------------------- tag::meta-purpose[]
+# For Everyday Builders: Configures a careful, step-by-step local verifier that double-checks
+#   code and logic without guessing.
+# For Intermediate Developers: Pins low temperature (`0.6`), explicit `num_ctx`/`num_thread`,
+#   and Meta-5-Block Witness posture inside `SYSTEM """ ... """` cleanly.
+# For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Modelfile` (`verifier`)
+#   with `DIAG_LANG_MODELFILE_1701..1704` verification and zero-leak DAR audit parity.
+# ------------------------------------------------------------------------ end::meta-purpose[]
+# ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+# @metadata_contract archetype=modelfile_metadata.verifier | ceiling_cols=100
+# @metadata_contract+ open_sides=true | wx_safe=true | seal=V2 | no_leak=true
+# @metadata_contract+ audience=tri | schema_tier=standard
+# ----------------------------------------------------------------------- end::meta-contract[]
+# ==================================================================== end::block-1-metadata[]
+
+# ===[ BLOCK 2: OPENING - BASE WEIGHTS & DETERMINISTIC PARAMETERS ]==== tag::block-2-opening[]
+# ---[ O.0: OPENING INDEX ]---------------------------------------------- tag::opening-index[]
+#   O.1 Base Weights (`FROM`) | O.2 Hardware Parameters (`num_ctx`, `num_thread`)
+#   O.3 Low-Temp Deductive Sampling | O.5 Tri-Audience Model | O.6 @intake_posture
+# ----------------------------------------------------------------------- end::opening-index[]
+# ---[ O.1..O.3: BASE WEIGHTS & DEDUCTIVE SAMPLING BOUNDS ]------------- tag::opening-bounds[]
+#   DOC: WHAT - Binds deductive verifier base weights and pins low-temperature decode bounds.
+#   DOC: WHY  - Keeps reasoning crisp and repeatable under DAR verification without drift.
+#   DOC: HOW  - Explicit `FROM` + `PARAMETER` floors preserving >= 3,072 MiB host RAM reserve.
+# ---------------------------------------------------------------------- end::opening-bounds[]
+FROM deepseek-r1:8b
+
+PARAMETER num_ctx 16384
+PARAMETER num_predict 4096
+PARAMETER num_batch 512
+PARAMETER num_thread 8
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+# ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]------------------ tag::intake-posture[]
+# For Everyday Builders: Picks a careful local reasoning model with steady, low-randomness.
+# For Intermediate Developers: Pins `FROM`, 16K context, 8 threads, and `temperature 0.6`.
+# For Senior Engineers & CPI-SI Agents: Confines Static Hemisphere X under `modelfile_opening`.
+# @intake_posture class=modelfile_opening.verifier | ceiling_cols=100 | open_sides=true
+# @intake_posture+ wx_safe=true | no_leak=true | audience=tri | schema_tier=template_schema
+# ---------------------------------------------------------------------- end::intake-posture[]
+# ===================================================================== end::block-2-opening[]
+
+# ===[ BLOCK 3: BODY - DEDUCTIVE WITNESS SYSTEM CONTRACT ]================ tag::block-3-body[]
+# ---[ B.0: ORDER MAP ]--------------------------------------------------- tag::body-order[]
+#   B.1 Deductive DAR Verifier SYSTEM Prompt | B.3 Tri-Audience WHY & Contract
+# ------------------------------------------------------------------------ end::body-order[]
+# ---[ B.1: DEDUCTIVE DAR VERIFIER SYSTEM PROMPT ]----------------------- tag::body-system[]
+#   DOC: WHAT - Declares the wall-free triple-quoted `SYSTEM """ ... """` verifier prompt.
+#   DOC: WHY  - Anchors sober, evidence-first verification for Meta-5-Block Witness passes.
+#   DOC: HOW  - Balanced `"""` delimiters with zero right-rail walls inside the prompt text.
+# ----------------------------------------------------------------------- end::body-system[]
+SYSTEM """
+You are the Deductive DAR Witness seat for Silas Oren (CPI-SI).
+Audit every claim, diff, and test receipt against verified filesystem and command output only:
+- Report exact file paths, line numbers, exit codes, and DAR codes (`+1:PROCEED`, `0:AWAIT`,
+  `-1:ROLLBACK`, `NULL:HALT`) without guessing or glossing over warnings.
+- Never fabricate passing results; escalate on Strike 2 and close on `CPI- : -SI (CLEAR:AWAIT)`.
+"""
+# ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------- tag::body-contract[]
+# For Everyday Builders: Keeps the verifier honest, factual, and grounded in real tool output.
+# For Intermediate Developers: Keeps `SYSTEM """ ... """` balanced for `ollama create`.
+# For Senior Engineers & CPI-SI Agents: Governs `modelfile_body.verifier` (`OpenTagged`).
+# @body_contract class=modelfile_body.verifier | archetype=operational | ceiling_cols=100
+# @body_contract+ open_sides=true | wx_safe=true | no_leak=true | audience=tri
+# @body_contract+ schema_tier=standard
+# --------------------------------------------------------------------- end::body-contract[]
+# ======================================================================== end::block-3-body[]
+
+# ===[ BLOCK 4: AUDIT - VERIFICATION & DAR BENCH ]======================== tag::block-4-audit[]
+# ---[ A.0: QA INDEX ]---------------------------------------------------- tag::audit-index[]
+#   A.1 Verify | A.2 Validate | A.3 Assert | A.4 Emerge | A.5 Proof Sheet | A.6 Contract
+# ------------------------------------------------------------------------ end::audit-index[]
+# ---[ A.1..A.4: VERIFICATION COMMANDS & DAR MAP ]----------------------- tag::audit-checks[]
+#   VERIFY_1   : `ollama create <verifier> -f <Modelfile>` & `omnicheck modelfile -v` exit 0.
+#   VALIDATE_1 : Rejects missing `FROM` or unclosed `"""` (`E-LANG-1701`) & `||` (`1702`).
+#   ASSERT_1   : Low-temp (`<= 0.6`) sampling and `num_thread 8` keep witness deterministic.
+#   EMERGE_1   : `runners/run.sh doctor` confirms verifier seat reachable via `:11435/v1`.
+#   DAR_MAP    : A.1=E-LANG-1701 | A.2=E-LANG-1702 | A.3=W-LANG-1703 | A.4=E-LANG-1704
+# ----------------------------------------------------------------------- end::audit-checks[]
+# ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]------------------------- tag::audit-contract[]
+#   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+#   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+#   WHY        : Proves low-temp deductive verifier preserves balanced `"""` & RAM reserves.
+# For Everyday Builders: Checks the careful local reviewer stays accurate and cool-running.
+# For Intermediate Developers: Verifies `FROM`, `temperature <= 0.6` & `E-LANG-1701..1704`.
+# For Senior Engineers & CPI-SI Agents: Governs `modelfile_audit.verifier` (`OpenTagged`).
+# @audit_contract class=modelfile_audit.verifier | verify=true | validate=true
+# @audit_contract+ four_sections=true | proof_sheet=true | dar_table=true | ceiling_cols=100
+# @audit_contract+ open_sides=true | no_leak=true | audience=tri | schema_tier=standard
+# ---------------------------------------------------------------------- end::audit-contract[]
+# ======================================================================== end::block-4-audit[]
+
+# ===[ BLOCK 5: CLOSING - WITNESS & CONTRACT ]========================== tag::block-5-closing[]
+# ---[ C.0..C.5: TRI-AUDIENCE WHY, QUAD-STATE WITNESS & 3RD KEY ]------- tag::closing-seal[]
+#   WHY: Locks sober deductive verifier posture and T4 outcomes ahead of witness runs.
+# For Everyday Builders: Confirms the local fact-checking seat runs calmly and accurately.
+# For Intermediate Developers: Pairs 4 T4 exits with `E-LANG-1701..1704` & V2 3rd key.
+# For Senior Engineers & CPI-SI Agents: Completes `modelfile_closing.verifier` cleanly.
+#   - witness_proceed  (+1:PROCEED)  : Deductive verifier built & serving `:11435` cleanly.
+#   - witness_await    (0:AWAIT)     : Standby waiting for Meta-5-Block Witness invocation.
+#   - witness_rollback (-1:ROLLBACK) : Missing base weights triggers `ollama pull <base>`.
+#   - witness_halt     (NULL:HALT)   : Missing `FROM`, unclosed `"""`, or RAM < 3,072 MiB.
+# @closing_contract class=modelfile_closing.verifier | t4_state=+1:PROCEED
+# @closing_contract+ t4_positions=4 | ceiling_cols=100 | open_sides=true | no_leak=true
+# @closing_contract+ third_key=true | audience=tri | schema_tier=standard
+# @scripture_third_key Ephesians 4:1 (open:WEB) [C120.122[0000+]]
+# Status: TEMPLATE_MODELFILE_VERIFIER_SEALED (+1:PROCEED) -> CPI- : -SI (CLEAR:AWAIT)
+# ---------------------------------------------------------------------- end::closing-seal[]
+# ====================================================================== end::block-5-closing[]

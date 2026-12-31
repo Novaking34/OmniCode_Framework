@@ -57,7 +57,7 @@
 # ||   :    day, to do them."                                                                                           : || [Z:-1] LIGHT+   ||
 # ||   :   Coordinates: [C58.85] (Psalms 19:11) | [C21.19] (Deuteronomy 7:11) dual-witness policy coordinates           : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Explicit boundaries guard C, Rust, and tape without freezing Tier 1                             : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:b159f45fbbfbbb0cd8afee02:02b09d3d0a0ea111d7d52782f67f7cbc25a206039e1af48d       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:17303288996b86930500bc7f:60ff9dbdcbbea82d59d76e0139befec885ff3773f0f4dccf       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
@@ -157,7 +157,10 @@ keep_tier1_unfrozen = true                                                      
 # || | - [B.10] <Triangle> Makefile (`[makefile_policy]`): Zero-tab `.RECIPEPREFIX := >`, `.ONESHELL:` & zero-Python.   | || [B.0] ROOM_10   ||
 # || | - [B.11] <Triangle> Assembly (`[asm_policy]`): NASM (`;`) & GAS (`/* */`) W^X `.note.GNU-stack` & zero-heap.     | || [B.0] ROOM_11   ||
 # || | - [B.12] <Triangle> Linker (`[ld_policy]`): `ENTRY(...)`, `SECTIONS` & zero `RWX` (`FLAGS(7)`) `PHDRS` guard.    | || [B.0] ROOM_12   ||
-# || | - [B.13] {Circle}  Tri-Audience WHY & `@body_contract` Sanctuary (`class=toml_body.rule`, `no_leak=true`).       | || [B.0] ROOM_13   ||
+# || | - [B.13] <Triangle> Systemd (`[systemd_policy]`): `[Unit]`/`[Install]` & zero inline `#` on active INI lines.    | || [B.0] ROOM_13   ||
+# || | - [B.14] <Triangle> YAML (`[yaml_policy]`): Zero literal TABs, 100-col open `#` borders & zero raw secrets.      | || [B.0] ROOM_14   ||
+# || | - [B.15] <Triangle> Modelfile (`[modelfile_policy]`): `FROM <base>`, 100-col open `#` borders & balanced `"""`.  | || [B.0] ROOM_15   ||
+# || | - [B.16] {Circle}  Tri-Audience WHY & `@body_contract` Sanctuary (`class=toml_body.rule`, `no_leak=true`).       | || [B.0] ROOM_16   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] C / C++ Freestanding & Polyglot Matrix Policy ([c_policy]) | Z=0 COGS ]------------------------+ || [B.1] C_POLICY  ||
 # || | DOC: WHAT - Pins supported ISO C/C++ editions, zero-heap layers, forbidden includes/allocs & doc markers.        | || [B.1] DOC_WHAT  ||
@@ -307,15 +310,48 @@ ld_require_entry = true                                                         
 ld_forbid_rwx_phdr = true                                                                                             # | || [B.12.1] NO_RWX ||
 ld_require_sections = true                                                                                            # | || [B.12.1] SECT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.12] END      ||
-# ||   + - [ B.13: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.13] Z=-1 BOX ||
-# ||   : For Everyday Builders: Keeps each language checked by clear plain rules without mixing concerns cleanly.       : || [B.13] HUMAN    ||
-# ||   : For Intermediate Developers: Covers all 12 policy matrices (including `[asm_policy]` and `[ld_policy]`) so     : || [B.13] INTERMED ||
-# ||   :   every source, assembly, linker, build, config, and doc surface shares one data-driven truth sheet.           : || [B.13] INTERMED+||
-# ||   : For Senior Engineers & CPI-SI Agents: Pins C, Rust, Go, TOML, .tape, .adoc, .md, Make, ASM & LD gates 1:1.     : || [B.13] ENGINE   ||
-# ||   : @body_contract class=toml_body.rule | archetype=data_contract | no_leak=true | audience=tri                    : || [B.13] CONTRACT ||
-# ||   : @body_contract+ schema_tier=standard | subsections=13 | groups=13                                              : || [B.13] CONTR_2  ||
-# ||   : Cross-language policy tables sealed cleanly with DOC & subsections; yielding cleanly to Block 4 QA bench.      : || [B.13] HANDOFF  ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.13] FLOOR    ||
+# || +---[ B.13: <Triangle> Systemd Unit (.service/.timer) INI & Zero-Inline-Hash Policy ([systemd_policy]) | Z=0 ]-----+ || [B.13] SYS_POL  ||
+# || | DOC: WHAT - Enforces `[Unit]`/`[Install]` presence and strict zero inline `#` on bare systemd INI lines.         | || [B.13] DOC_WHAT ||
+# || | DOC: WHY  - Systemd parses inline `#` as literal directive text and needs clean `[Unit]`/`[Install]` lifecycle.  | || [B.13] DOC_WHY  ||
+# || | DOC: HOW  - Loaded into `RuleSet` for `traditional/systemd` (`omnicheck systemd`) & mirrored in ROOM 3.13.       | || [B.13] DOC_HOW  ||
+# || | ---[ B.13.1: Unit Sections & Zero-Inline-Hash Guards ([systemd_policy]) ]--------------------------------------- | || [B.13.1] SYS_TB ||
+# || | - - [ Group B.13.1.a: First-Class Systemd Unit Laws ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.13.1.a  ||
+[systemd_policy]                                                                                                      # | || [B.13.1] SYS_SC ||
+systemd_forbid_inline_hash = true                                                                                     # | || [B.13.1] NO_HSH ||
+systemd_require_unit_section = true                                                                                   # | || [B.13.1] UNIT   ||
+systemd_require_install_section = true                                                                                # | || [B.13.1] INST   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.13] END      ||
+# || +---[ B.14: <Triangle> YAML (.yaml/.yml) Zero-Tab & 100-Col Open-Border Policy ([yaml_policy]) | Z=0 COGS ]--------+ || [B.14] YML_POL  ||
+# || | DOC: WHAT - Enforces zero literal TABs, 100-col line cap & `#` open-border beams for YAML configs & workflows.   | || [B.14] DOC_WHAT ||
+# || | DOC: WHY  - Literal tabs break YAML parsers and open `#` borders keep 2-space indentation safe from wall drift.  | || [B.14] DOC_WHY  ||
+# || | DOC: HOW  - Loaded into `RuleSet` for `traditional/yaml` (`omnicheck yaml`) & mirrored 1:1 in ROOM 3.14 tablet.  | || [B.14] DOC_HOW  ||
+# || | ---[ B.14.1: Zero-Tab, Width Ceiling & Open-Border Style ([yaml_policy]) ]-------------------------------------- | || [B.14.1] YML_TB ||
+# || | - - [ Group B.14.1.a: First-Class YAML Configuration Laws ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.14.1.a  ||
+[yaml_policy]                                                                                                         # | || [B.14.1] YML_SC ||
+yaml_forbid_tabs = true                                                                                               # | || [B.14.1] NO_TAB ||
+yaml_max_line_cols = 100                                                                                              # | || [B.14.1] MX_100 ||
+yaml_border_style = "hash_open"                                                                                       # | || [B.14.1] STYLE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.14] END      ||
+# || +---[ B.15: <Triangle> Ollama Modelfile Base & 100-Col Open-Border Policy ([modelfile_policy]) | Z=0 COGS ]--------+ || [B.15] MDF_POL  ||
+# || | DOC: WHAT - Enforces explicit `FROM <base>`, 100-col open `#` borders & balanced triple quotes for Modelfiles.   | || [B.15] DOC_WHAT ||
+# || | DOC: WHY  - Protects local vocal-organ definitions so `SYSTEM """ ... """` prompts stay free of right walls.     | || [B.15] DOC_WHY  ||
+# || | DOC: HOW  - Loaded into `RuleSet` for `traditional/modelfile` (`omnicheck modelfile`) & mirrored in ROOM 3.15.   | || [B.15] DOC_HOW  ||
+# || | ---[ B.15.1: Base Directive, Width Ceiling & Open-Border Style ([modelfile_policy]) ]--------------------------- | || [B.15.1] MDF_TB ||
+# || | - - [ Group B.15.1.a: First-Class Ollama Modelfile Laws ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.15.1.a  ||
+[modelfile_policy]                                                                                                    # | || [B.15.1] MDF_SC ||
+modelfile_require_from = true                                                                                         # | || [B.15.1] FROM   ||
+modelfile_max_line_cols = 100                                                                                         # | || [B.15.1] MX_100 ||
+modelfile_border_style = "hash_open"                                                                                  # | || [B.15.1] STYLE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.15] END      ||
+# ||   + - [ B.16: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.16] Z=-1 BOX ||
+# ||   : For Everyday Builders: Keeps each language checked by clear plain rules without mixing concerns cleanly.       : || [B.16] HUMAN    ||
+# ||   : For Intermediate Developers: Covers all 15 policy matrices (including `systemd`, `yaml` & `modelfile`) so      : || [B.16] INTERMED ||
+# ||   :   every source, assembly, linker, daemon, YAML, Modelfile & doc surface shares one data-driven truth sheet.    : || [B.16] INTERMED+||
+# ||   : For Senior Engineers & CPI-SI Agents: Pins C..LD, Systemd, YAML & Modelfile policy gates 1:1 across twins.     : || [B.16] ENGINE   ||
+# ||   : @body_contract class=toml_body.rule | archetype=data_contract | no_leak=true | audience=tri                    : || [B.16] CONTRACT ||
+# ||   : @body_contract+ schema_tier=standard | subsections=16 | groups=16                                              : || [B.16] CONTR_2  ||
+# ||   : Cross-language policy tables sealed cleanly with DOC & subsections; yielding cleanly to Block 4 QA bench.      : || [B.16] HANDOFF  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.16] FLOOR    ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
@@ -344,7 +380,7 @@ tape_spine_count = 5                                                            
 flow_op_count = 5                                                                                                     # | || [A.1.1] FLOWCNT ||
 config_op_count = 2                                                                                                   # | || [A.1.1] CFG_CNT ||
 schema_key_count = 6                                                                                                  # | || [A.1.1] SCH_CNT ||
-expected_policy_matrix_count = 12                                                                                     # | || [A.1.1] MTX_CNT ||
+expected_policy_matrix_count = 15                                                                                     # | || [A.1.1] MTX_CNT ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Policy Injection) | Z=0 NEVER_FAIL ]---------------------+ || [A.2] VALIDATE  ||

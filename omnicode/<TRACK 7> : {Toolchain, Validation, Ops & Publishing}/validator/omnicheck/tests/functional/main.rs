@@ -155,7 +155,7 @@ pub const FUNC_STAGE1_EXPECTED_BATON: u32 = 0x0FFE;                             
  * # Value & Invariants
  * Verified against `func_runner_filter_receipt().error_code_links` in Block 4 `A.4` Sec 3.
  */                                                                                                                  // | || [O.3] DOC_LNK   ||
-pub const FUNC_STAGE1_EXPECTED_LINKS: u16 = 316;                                                                   // ==| || [PIN] LNK=316   ||
+pub const FUNC_STAGE1_EXPECTED_LINKS: u16 = 328;                                                                   // ==| || [PIN] LNK=328   ||
 /** Registered domain modules verified inside Tier-1 functional testing (`8`). */                                    // | || [O.3] DOC_DOM   ||
 pub const DOMAINS: [&str; 8] = [                                                                                     // | || [PIN] DOM_0     ||
     "error", "common", "core", "rules", "scripture", "fmt", "cli", "auditors",                                       // | || [PIN] DOM_1     ||

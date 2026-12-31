@@ -6,7 +6,7 @@
 // || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
 // || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, chassis, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
 // || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
-// || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect `-race` guarantees.     | || [M.0] ITEM_4    ||
+// || | - [M.8]      Tri-Audience Purpose  : Everyday Builder, Intermediate Dev & Senior/CPI-SI `-race` guarantees.     | || [M.0] ITEM_4    ||
 // || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
@@ -16,14 +16,14 @@
 // || | @id            omnicode.track7.infra.omni.tests.unit.concurrency                                                | || [M.2] ID        ||
 // || | @group         track7.infra.omni                                                                                | || [M.2] GROUP     ||
 // || | @layer         Track 7 Layer 3 - Toolchain Go Verification Bench                                                | || [M.2] LAYER     ||
-// || | @archetype     operational | unit_test_suite                                                                    | || [M.2] KIND      ||
+// || | @archetype     go_pkg | operational | cgo_disabled | std_only | zero_deps | tier_1_working                      | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <unit_bench> [ go_test_concurrency ] | Option A 143+1 LF = 144 B                        | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.2.0-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-21                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-31                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -53,17 +53,20 @@
 // ||   :   you." [C119.138[0+-0-]]                                                                                     : || [WEB +1] TXT+   ||
 // ||   :   Coordinates: [C119.26[--+++]] (2 Corinthians 8:11) | [C119.138[0+-0-]] (2 Corinthians 13:3) dual-witness    : || [M.7] ANCHOR    ||
 // ||   : @principle     Performance matched out of available host memory proves concurrency safe under live load.      : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:a67acbda91190c028494fdf9:4381e13b0507ebd274e7605eea19251c5ae9211508818fb8      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:e9ea9645f6600cffe89624af:4f49eb9d13355401788702e26cb90e3ce488a2c8b31661fb      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
 // ||   :   For Everyday Builders: Tests `omni`'s RAM-aware parallelism and `analyze t0` dry-run plans so memory caps   : || [M.8] HUMAN     ||
 // ||   :     and error stops stay verified before running live C static analyzers on your machine.                     : || [M.8] HUMAN+    ||
-// ||   :   For Systems Programmers & Architects: Exercises `ProbeHostHeadroomFrom`, `ComputeLadderJobs`,               : || [M.8] ENGINE    ||
+// ||   :   For Intermediate Developers: Drives `writeMockMemInfo` across nominal, tight, starving & absent RootFS      : || [M.8] INTERMED  ||
+// ||   :     fixtures plus `-j` validation and `RunBoundedPool` concurrency stress under `go test -race`.              : || [M.8] INTERMED+ ||
+// ||   :   For Senior Engineers & CPI-SI Agents: Exercises `ProbeHostHeadroomFrom`, `ComputeLadderJobs`,               : || [M.8] ENGINE    ||
 // ||   :     `RunBoundedPool`, `-j` clamping, and Stage 1 -> Stage 2 fail-closed gating under `go test -race`.         : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
-// ||   : @metadata_contract archetype=go_metadata | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true     : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract archetype=go_metadata.pkg | modules=10 | tags=24 | seal=V2 | zero_deps=true | no_leak=true : || [M.9] CONTRACT  ||
+// ||   : @metadata_contract+ audience=tri | schema_tier=standard                                                       : || [M.9] CONTR_2   ||
 // ||   : Identity, 4-Section `-race` unit bench & ALGO-02 witness locked; yielding Static Hemisphere X to Block 2.     : || [M.9] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
@@ -72,12 +75,12 @@
 // || Level 2 Chambers: [O.0] Index | O.1 Imports | O.2 Fixtures | O.3 Geometry Pins | O.4 Corridor | O.5..6 Gate         || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Concurrency Bench Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [REQ] O.0 INDEX ||
-// || | - [class]  go_pkg : Sibling `package omni_test` suite proving host-RAM-elastic parallelism under `-race`.       | || [O.0] HOST_CLS  ||
+// || | - [class]  go_opening.pkg : Sibling `package omni_test` suite proving RAM-elastic parallelism under `-race`.    | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] Package & Imports  : Pure Go stdlib (`testing`, `sync/atomic`, `time`) + internal `runner`.    | || [O.0] ITEM_1    ||
 // || | - [O.2]    [REQ] Synthetic Meminfo  : Deterministic MiB/KiB `/proc/meminfo` sample constants for mock RootFS.   | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Geometry & Rev     : Immutable Rev 5 & bit/trit ladder constants matching `concurrency.go`.    | || [O.0] ITEM_3    ||
 // || | - [O.4]    Elastic Corridor         : MIN=16 / IDEAL=64 / MAX=256 bounds for Block 4 triad verification.        | || [O.0] ITEM_4    ||
-// || | - [O.5..6] Dual Model & Intake Gate : Plain builder + systems architecture model & `@intake_posture` gate.      | || [O.0] ITEM_5    ||
+// || | - [O.5..6] Tri-Aud & Intake Gate    : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture` gate.   | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Package Identity & Pure Go Stdlib Test Imports | Z=0 THRESHOLD ]---------------------------------------+ || [REQ] O.1 IMPORT||
 // || | DOC: WHAT - Joins `package omni_test` with Go stdlib `testing`, `sync/atomic`, `os`, `strings` & `runner`.      | || [O.1] DOC_WHAT  ||
@@ -127,15 +130,18 @@ const (                                                                         
     ConcBenchMaxCap         uint32 = 256                                                                             // | || [O.4] MAX=256   ||
 )                                                                                                                    // | || [O.4] E_END     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-// ||   + - [ O.5: Dual-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
+// ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Prepares fake memory files inside temporary folders so tests never touch real system   : || [O.5] HUMAN     ||
 // ||   :   files while proving `omni` respects your desktop's 3072 MiB safety floor.                                   : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Pins deterministic RAM regimes and pure stdlib imports ahead of Block 3 : || [O.5] ENGINE    ||
+// ||   : For Intermediate Developers: Locks nominal/tight/starving mock RAM fixtures and calipers inside Block 2       : || [O.5] INTERMED  ||
+// ||   :   before Block 4 exercises `ProbeHostHeadroomFrom`, `-j` clamping, and `RunBoundedPool` under `-race`.        : || [O.5] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Pins deterministic RAM regimes and pure stdlib imports ahead of Block 3 : || [O.5] ENGINE    ||
 // ||   :   fixture helpers and Block 4 four-section `-race` verification suites.                                       : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
-// ||   : @intake_posture class=go_pkg | archetype=operational | zero_deps=true | cgo=false | wx_safe=true              : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true                           : || [O.6] POSTURE+  ||
+// ||   : @intake_posture class=go_opening.pkg | archetype=operational | zero_deps=true | cgo=false | wx_safe=true      : || [O.6] POSTURE   ||
+// ||   : @intake_posture+ python=false | width_ceiling=143 | record_bytes=144 | no_leak=true | audience=tri            : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ schema_tier=standard                                                                         : || [O.6] POSTURE2  ||
 // ||   : Equilibrium Confirmed: Mock RAM constants, calipers & stdlib imports locked cleanly ahead of Block 3 helpers. : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -167,11 +173,14 @@ func writeMockMemInfo(t *testing.T, totalMiB, availMiB int) string {            
     return root                                                                                                      // | || [B.1.1] RET_RT  ||
 }                                                                                                                    // | || [B.1.1] END_WMI ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.2] Z=-1 BOX  ||
+// ||   + - [ B.2: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Uses throwaway temporary directories to test RAM limits safely with zero system edits. : || [B.2] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Isolates synthetic `/proc/meminfo` fixtures cleanly in Y-Space ahead of : || [B.2] ENGINE    ||
-// ||   :   Block 4 four-section `-race` tests (`TestConcSec1..TestConcSec4`).                                          : || [B.2] ENGINE+   ||
-// ||   : @body_contract class=go_pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true               : || [B.2] CONTRACT  ||
+// ||   : For Intermediate Developers: Writes mock `/proc/meminfo` fixtures inside `t.TempDir()` in Block 3 so Block 4  : || [B.2] INTERMED  ||
+// ||   :   verifies reserve clamping, `-j` overrides & bounded pool ordering deterministically under `-race`.          : || [B.2] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Zero-dep `go_body.pkg` fixture helper boundary ahead of Block 4         : || [B.2] ENGINE    ||
+// ||   :   four-section `-race` verification suites (`TestConcSec1..TestConcSec4`).                                    : || [B.2] ENGINE+   ||
+// ||   : @body_contract class=go_body.pkg | archetype=operational | cgo=false | zero_deps=true | no_leak=true          : || [B.2] CONTRACT  ||
+// ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=1                                           : || [B.2] CONTRACT+ ||
 // ||   : Fixture helper sealed inside 143+1 cols; yielding cleanly to Block 4 Four-Section Concurrency Bench.          : || [B.2] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.2] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -179,13 +188,13 @@ func writeMockMemInfo(t *testing.T, totalMiB, availMiB int) string {            
 // || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Concurrency 4-Sec Bench| [Z:+1] AUDIT    || [Z:+1] AUDIT    ||
 // || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// || +---[ A.0: QA INDEX & Concurrency 4-Section Unit Bench (class=go_test | A.0->A.1..A.6) | Z=0 BENCH ]--------------+ || [A.0] QA_INDEX  ||
+// || +---[ A.0: QA INDEX & Concurrency 4-Section Unit Bench (class=go_audit.pkg | A.0->A.1..A.6) | Z=0 BENCH ]---------+ || [A.0] QA_INDEX  ||
 // || | - [A.1] [VERIFY]   Always Pass  : `verifyConcBenchCalipers()` + `TestConcSec1AlwaysPassNominalAndDryRun`.       | || [A.0] ITEM_1    ||
 // || | - [A.2] [VALIDATE] Never Fail   : `TestConcSec2NeverFailInvalidJobsAndTargets` rejects bad `-j` & `analyze t7`. | || [A.0] ITEM_2    ||
 // || | - [A.3] [ASSERT]   Assertions   : `TestConcSec3InvariantsSyntheticMeminfoAndClamps` verifies reserve clamps.    | || [A.0] ITEM_3    ||
 // || | - [A.4] [EMERGE]   Triad & DAR  : `TestConcSec4EmergencePoolRaceOrderAndBaton` + `DAR_MAP 1..4`.                | || [A.0] ITEM_4    ||
 // || | - [A.5] [PROOF]    Proof Sheet  : Synthesized VALID / SOUND proof record handed across Audit --> Closing.       | || [A.0] ITEM_5    ||
-// || | - [A.6] [WHY]      Dual WHY     : Everyday + Verifier contract (`class=go_test`, `no_leak=true`).               | || [A.0] ITEM_6    ||
+// || | - [A.6] [WHY]      Contract     : Tri-Audience WHY & `@audit_contract` (`class=go_audit.pkg`, `no_leak=true`).  | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Calipers, Readiness & Nominal Dry-Run) | Z=0 ALWAYS_PASS ]-----------+ || [A.1] VERIFY    ||
 // || | DOC: WHAT - Verifies bench calipers, `IsConcurrencyReady()`, nominal headroom math & `analyze t0` dry-run plan. | || [A.1] DOC_WHAT  ||
@@ -380,7 +389,7 @@ func TestConcSec4EmergencePoolRaceOrderAndBaton(t *testing.T) {                 
     }                                                                                                                // | || [A.4.1] END_FCL ||
 }                                                                                                                    // | || [A.4.1] END_T4  ||
 // || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------ | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 -> target=analyze_dry_run | fix=verify cmdAnalyze emits -c -o /dev/null & 12/14 stage counts | || [A.4.2] DAR_1   ||
+// || | DAR_MAP 1: sec=A.1 -> target=analyze_dry_run | fix=verify cmdAnalyze emits -c -o /dev/null & 17/19 stage counts | || [A.4.2] DAR_1   ||
 // || | DAR_MAP 2: sec=A.2 -> target=jobs_flag_guard | fix=keep parsePositiveJobs rejecting <=0 and non-integers (2)    | || [A.4.2] DAR_2   ||
 // || | DAR_MAP 3: sec=A.3 -> target=reserve_clamp | fix=keep ProbeHostHeadroomFrom clamping overrides above 3072 MiB   | || [A.4.2] DAR_3   ||
 // || | DAR_MAP 4: sec=A.4 -> target=bounded_pool | fix=keep RunBoundedPool atomic work index & fail-closed stop        | || [A.4.2] DAR_4   ||
@@ -392,13 +401,15 @@ func TestConcSec4EmergencePoolRaceOrderAndBaton(t *testing.T) {                 
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
 // || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
-// ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.6] WHY       ||
+// ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Confirms `omni` respects your desktop's RAM reserve before launching parallel tasks.   : || [A.6] HUMAN     ||
-// ||   : For Verifiers & Systems Architects: Non-destructive 4-Section Go `-race` test bench proving RAM headroom      : || [A.6] ENGINE    ||
-// ||   :   clamps, override safety, pool ordering & fail-closed stage batons with explicit `DAR_MAP 1..4` routes.      : || [A.6] ENGINE+   ||
-// ||   : @audit_contract class=go_pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race                : || [A.6] CONTRACT  ||
+// ||   : For Intermediate Developers: Drives mock `/proc/meminfo` fixtures across nominal, tight & starving regimes    : || [A.6] INTERMED  ||
+// ||   :   and stresses `RunBoundedPool` under `go test -race` with deterministic index ordering and fail-closed stop. : || [A.6] INTERMED+ ||
+// ||   : For Senior Engineers & CPI-SI Agents: Non-destructive 4-Section Go `-race` test bench (`go_audit.pkg`)        : || [A.6] ENGINE    ||
+// ||   :   locking RAM reserve protection with explicit `DAR_MAP 1..4` localization routes.                            : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=go_audit.pkg | archetype=go_qa_bench | verify=calipers | validate=go_test_race          : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ four_sections=true | self_audit=true | signal_triad=true | t4_tripwires=true | dar_cell=true : || [A.6] CONTR_2   ||
-// ||   : @audit_contract+ non_destructive=true | no_leak=true                                                          : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ non_destructive=true | no_leak=true | audience=tri | schema_tier=standard                    : || [A.6] CONTR_3   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 // +======================================================================================================================+===================+
@@ -446,15 +457,17 @@ func ConcBenchStatus() string {                                                 
 // ConcBenchModuleID publishes the canonical dot-separated concurrency bench identity.                               // | || [C.3] DOC_ID    ||
 const ConcBenchModuleID string = "omnicode.track7.infra.omni.tests.unit.concurrency"                                 // | || [C.3] SEAL_ID   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
-// || +---[ C.4: [COMMIT] Dual-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]------------------------+ || [C.4] COMMIT    ||
+// || +---[ C.4: [COMMIT] Tri-Audience WHY, Closing Contract & 4 Witness Clauses | Z=0 COMMIT ]-------------------------+ || [C.4] COMMIT    ||
 // || | DOC: WHAT - Locks closing commitment contract and all 4 T4 witness statements inside Block 5 Sanctuary.         | || [C.4] DOC_WHAT  ||
 // || | DOC: WHY  - Satisfies `closing.rs` 5/5 `+1:STANDARD` verification and binds outward behavior honestly.          | || [C.4] DOC_WHY   ||
-// || | DOC: HOW  - Declares `@closing_contract class=go_test` and `witness_proceed..witness_halt` clauses.             | || [C.4] DOC_HOW   ||
-// ||   + - [ Dual-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [C.4] Z=-1 BOX  ||
+// || | DOC: HOW  - Declares closing contract fields (`go_closing.pkg`) and `witness_proceed..witness_halt` clauses.    | || [C.4] DOC_HOW   ||
+// ||   + - [ Tri-Audience WHY, @closing_contract & Witness Clauses | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [C.4] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Confirms all 4 concurrency & memory-limit unit sections stay green before runs ship.   : || [C.4] HUMAN     ||
+// ||   : For Intermediate Developers: Drives mock `/proc/meminfo` fixtures & `RunBoundedPool` under `go test -race`.   : || [C.4] INTERMED  ||
 // ||   : For Systems Programmers & Consumers: Publishes `IsConcBenchReady`, `ConcBenchStatus` & `ConcBenchModuleID`.   : || [C.4] ENGINE    ||
-// ||   : @closing_contract class=go_pkg | archetype=go_closing | readiness_probe=true | module_id=true                 : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4 | third_key=true | zero_deps=true | cgo=false | no_leak=true                : || [C.4] CONTR_2   ||
+// ||   : @closing_contract class=go_closing.pkg | audience=tri | schema_tier=standard | archetype=go_closing           : || [C.4] CONTRACT  ||
+// ||   : @closing_contract+ readiness_probe=true | module_id=true | t4_positions=4 | third_key=true | zero_deps=true   : || [C.4] CONTR_2   ||
+// ||   : @closing_contract+ cgo=false | no_leak=true                                                                   : || [C.4] CONTR_3   ||
 // ||   : witness_proceed: All 4 concurrency sections pass under `-race` proving RAM caps & deterministic pool order.   : || [C.4] WIT_PRO   ||
 // ||   : witness_await: Tight/starving/missing meminfo regimes step down safely to `j=1` AWAIT posture cleanly.        : || [C.4] WIT_AWT   ||
 // ||   : witness_rollback: Invalid `-j` flags, unsupported targets & pool errors fail closed without launching Stage 2.: || [C.4] WIT_RBK   ||

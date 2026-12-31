@@ -49,7 +49,7 @@
 ||   :   "You have set a boundary that they may not pass over; that they don't turn again to cover the earth."          : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C8.94] (Exodus 19:12) | [C64.28] (Psalms 104:9) dual-witness tablet coordinates                  : || [Z:-1] ANCHOR   ||
 ||   : @principle     Twin stone policies protect living OmniCode while enforcing bounds                                : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:c6ddf320f16cc2dda23f24bc:2d9dd16ae1bab925ce0647b54a61d9429fda62636e5186dd         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:550ddd1fbbfdfd6bfc429155:e23e30c2e80944aaf1995305ec648f17ef435d1f7773818a         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -142,7 +142,10 @@
 || | - [B.10] <Triangle> ROOM 3.10: GNU Makefile Option A zero-tab, zero-backslash, zero-Python & `.ONESHELL:` policy.  | || [B.0] COG_10    ||
 || | - [B.11] <Triangle> ROOM 3.11: Assembly (`nasm`/`gas`) W^X `.note.GNU-stack` & freestanding zero-heap policy.      | || [B.0] COG_11    ||
 || | - [B.12] <Triangle> ROOM 3.12: Linker Script (`.ld`/`.lds`) `ENTRY`, `SECTIONS` & zero-`RWX` `PHDRS` policy.       | || [B.0] COG_12    ||
-|| | - [B.13] {Circle}  Z=-1 Tri-Aud WHY & @body_contract: Non-leaking 12-matrix polyglot policy stone table.           | || [B.0] COG_13    ||
+|| | - [B.13] <Triangle> ROOM 3.13: Systemd Unit (`.service`/`.timer`) `[Unit]`/`[Install]` & zero inline `#` policy.   | || [B.0] COG_13    ||
+|| | - [B.14] <Triangle> ROOM 3.14: YAML (`.yaml`/`.yml`) zero-TAB, 100-col open `#` border & zero-secret policy.       | || [B.0] COG_14    ||
+|| | - [B.15] <Triangle> ROOM 3.15: Modelfile (`FROM <base>`, 100-col open `#` border & balanced triple-quote policy).  | || [B.0] COG_15    ||
+|| | - [B.16] {Circle}  Z=-1 Tri-Aud WHY & @body_contract: Non-leaking 15-matrix polyglot policy stone table.           | || [B.0] COG_16    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 || +---[ B.1: [Square] C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY | Z=0 COGS ]-------------------------------+ || [B.1] C_POLICY  ||
 || | ROOM 3.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY                                                    | || [ROOM 3.1] HDR  ||
@@ -290,14 +293,47 @@
 || | ld_forbid_rwx_phdr  : true                                                                                         | || [B.12] NO_RWX   ||
 || | ld_require_sections : true                                                                                         | || [B.12] SECT     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.12] END      ||
-||   + - [ B.13: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [B.13] WHY      ||
-||   : For Everyday Builders: Groups all language rules by kind so C, Rust, Go, Make, ASM & LD stay crisp and tidy.     : || [B.13] HUMAN    ||
-||   : For Intermediate Developers: Covers all 12 policy matrices (ROOM 3.1..3.12, including ASM & Linker Script laws)  : || [B.13] INTERMED ||
-||   :   so every language auditor and formatter shares one verified stone reference sheet.                             : || [B.13] INTERMED+||
-||   : For Senior Engineers & CPI-SI Agents: Locks 1:1 keys for C, Rust, Go, TOML, .adoc, .md, Make, ASM & LD.          : || [B.13] ENGINE   ||
-||   : @body_contract class=tablet_body.rules | archetype=data_contract | no_leak=true | audience=tri                   : || [B.13] CONTRACT ||
-||   : @body_contract+ schema_tier=standard | subsections=12 | groups=12                                                : || [B.13] CONTR_2  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.13] FLOOR    ||
+|| +---[ B.13: <Triangle> SYSTEMD UNIT (.SERVICE / .TIMER) INI & ZERO-INLINE-HASH POLICY | Z=0 COGS ]-------------------+ || [B.13] SYS_POL  ||
+|| | ROOM 3.13: SYSTEMD UNIT (.SERVICE / .TIMER) INI & ZERO-INLINE-HASH POLICY                                          | || [ROOM 3.13] HDR ||
+|| | DOC: WHAT - Locks `[Unit]`/`[Install]` presence and strict zero inline `#` on bare systemd INI lines.              | || [B.13] DOC_WHAT ||
+|| | DOC: WHY  - Systemd parses inline `#` as literal directive text and needs clean `[Unit]`/`[Install]` lifecycle.    | || [B.13] DOC_WHY  ||
+|| | DOC: HOW  - Mirrored 1:1 with `[systemd_policy]` and enforced by `auditors/languages/traditional/systemd`.         | || [B.13] DOC_HOW  ||
+|| | ---[ B.13.1: Unit Sections & Zero-Inline-Hash Guards (ROOM 3.13) ]------------------------------------------------ | || [B.13.1] SYS_TB ||
+|| | - - [ Group B.13.1.a: First-Class Systemd Unit Laws ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.13.1.a  ||
+|| | systemd_forbid_inline_hash      : true                                                                             | || [B.13] NO_HSH   ||
+|| | systemd_require_unit_section    : true                                                                             | || [B.13] UNIT     ||
+|| | systemd_require_install_section : true                                                                             | || [B.13] INST     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.13] END      ||
+|| +---[ B.14: <Triangle> YAML (.YAML / .YML) ZERO-TAB & 100-COL OPEN-BORDER POLICY | Z=0 COGS ]------------------------+ || [B.14] YML_POL  ||
+|| | ROOM 3.14: YAML (.YAML / .YML) ZERO-TAB & 100-COL OPEN-BORDER POLICY                                               | || [ROOM 3.14] HDR ||
+|| | DOC: WHAT - Locks zero literal TABs, 100-col line cap & `#` open-border beams for YAML configs & workflows.        | || [B.14] DOC_WHAT ||
+|| | DOC: WHY  - Literal tabs break YAML parsers and open `#` borders keep 2-space indentation safe from wall drift.    | || [B.14] DOC_WHY  ||
+|| | DOC: HOW  - Mirrored 1:1 with `[yaml_policy]` and enforced by `auditors/languages/traditional/yaml`.               | || [B.14] DOC_HOW  ||
+|| | ---[ B.14.1: Zero-Tab, Width Ceiling & Open-Border Style (ROOM 3.14) ]-------------------------------------------- | || [B.14.1] YML_TB ||
+|| | - - [ Group B.14.1.a: First-Class YAML Configuration Laws ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.14.1.a  ||
+|| | yaml_forbid_tabs   : true                                                                                          | || [B.14] NO_TAB   ||
+|| | yaml_max_line_cols : 100                                                                                           | || [B.14] MX_100   ||
+|| | yaml_border_style  : hash_open                                                                                     | || [B.14] STYLE    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.14] END      ||
+|| +---[ B.15: <Triangle> OLLAMA MODELFILE BASE & 100-COL OPEN-BORDER POLICY | Z=0 COGS ]-------------------------------+ || [B.15] MDF_POL  ||
+|| | ROOM 3.15: OLLAMA MODELFILE BASE & 100-COL OPEN-BORDER POLICY                                                      | || [ROOM 3.15] HDR ||
+|| | DOC: WHAT - Locks explicit `FROM <base>`, 100-col open `#` borders & balanced triple quotes for Modelfiles.        | || [B.15] DOC_WHAT ||
+|| | DOC: WHY  - Protects local vocal-organ definitions so `SYSTEM """ ... """` prompts stay free of right walls.       | || [B.15] DOC_WHY  ||
+|| | DOC: HOW  - Mirrored 1:1 with `[modelfile_policy]` and enforced by `auditors/languages/traditional/modelfile`.     | || [B.15] DOC_HOW  ||
+|| | ---[ B.15.1: Base Directive, Width Ceiling & Open-Border Style (ROOM 3.15) ]-------------------------------------- | || [B.15.1] MDF_TB ||
+|| | - - [ Group B.15.1.a: First-Class Ollama Modelfile Laws ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.15.1.a  ||
+|| | modelfile_require_from  : true                                                                                     | || [B.15] FROM     ||
+|| | modelfile_max_line_cols : 100                                                                                      | || [B.15] MX_100   ||
+|| | modelfile_border_style  : hash_open                                                                                | || [B.15] STYLE    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.15] END      ||
+||   + - [ B.16: {Circle} TRI-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [B.16] WHY      ||
+||   : For Everyday Builders: Groups all language rules by kind so C..LD, Systemd, YAML & Modelfile stay crisp.         : || [B.16] HUMAN    ||
+||   : For Intermediate Developers: Covers all 15 policy matrices (ROOM 3.1..3.15, incl. Systemd, YAML & Modelfile)     : || [B.16] INTERMED ||
+||   :   so every language auditor and formatter shares one verified stone reference sheet.                             : || [B.16] INTERMED+||
+||   : For Senior Engineers & CPI-SI Agents: Locks 1:1 keys for C..LD, Systemd, YAML & Modelfile across twins.          : || [B.16] ENGINE   ||
+||   : @body_contract class=tablet_body.rules | archetype=data_contract | no_leak=true | audience=tri                   : || [B.16] CONTRACT ||
+||   : @body_contract+ schema_tier=standard | subsections=15 | groups=15                                                : || [B.16] CONTR_2  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.16] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | 4x4 Proof & DAR Stone Twin   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
 || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
@@ -324,7 +360,7 @@
 || | flow_op_count                : 5                                                                                   | || [A.1] FLOW_CNT  ||
 || | config_op_count              : 2                                                                                   | || [A.1] CFG_CNT   ||
 || | schema_key_count             : 6                                                                                   | || [A.1] SCH_CNT   ||
-|| | expected_policy_matrix_count : 12                                                                                  | || [A.1] MTX_CNT   ||
+|| | expected_policy_matrix_count : 15                                                                                  | || [A.1] MTX_CNT   ||
 || | require_tablet_pair          : true                                                                                | || [A.1] PAIR_REQ  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 || +---[ A.2: [VALIDATE] SECTION 2 - NEVER FAIL (ADVERSARIAL FAULT INJECTION) | Z=0 NEVER_FAIL ]------------------------+ || [A.2] VALIDATE  ||

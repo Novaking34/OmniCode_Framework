@@ -160,7 +160,7 @@ pub const CLI_CATALOG_BATON_BIT: u32 = 0x01;                                    
  * # Diagnostic & DAR Codes
  * Drift trips `[E-CLI-0502 | Tryte5 249/0xF9 TrapBounds]`.
  */                                                                                                                  // | || [O.3] DOC_CMD   ||
-pub const CLI_REGISTERED_COMMAND_COUNT: usize = 34;                                                                // ==| || [PIN] CMD=34    ||
+pub const CLI_REGISTERED_COMMAND_COUNT: usize = 37;                                                                // ==| || [PIN] CMD=37    ||
 /**
  * Exact count of active domain auditor capsules wired into the CLI (`23`).
  *
@@ -281,7 +281,7 @@ pub const CLI_COMMAND_CATALOG: [CliCommandSpec; CLI_REGISTERED_COMMAND_COUNT] = 
     },                                                                                                               // | || [O.4] C02_E     ||
     CliCommandSpec {                                                                                                 // | || [O.4] C03_0     ||
         name: "auditors", aliases: &[], family: CliCommandFamily::System, auditor_id: None,                          // | || [O.4] C03_1     ||
-        usage: "auditors", summary: "List all 25 active auditors and 27 Option A fmt profiles",                      // | || [O.4] C03_2     ||
+        usage: "auditors", summary: "List all 28 active auditors and 28 Option A fmt profiles",                      // | || [O.4] C03_2     ||
     },                                                                                                               // | || [O.4] C03_E     ||
     CliCommandSpec {                                                                                                 // | || [O.4] C04_0     ||
         name: "rules", aliases: &[], family: CliCommandFamily::Tooling, auditor_id: None,                            // | || [O.4] C04_1     ||
@@ -353,6 +353,23 @@ pub const CLI_COMMAND_CATALOG: [CliCommandSpec; CLI_REGISTERED_COMMAND_COUNT] = 
         auditor_id: Some(crate::auditors::ld::LD_AUDITOR_ID), usage: "ld <file|dir...>",                             // | || [O.4] C15C_2    ||
         summary: "Audit GNU ld/lld linker scripts (.ld/.lds) 5-Block & W^X laws",                                    // | || [O.4] C15C_3    ||
     },                                                                                                               // | || [O.4] C15C_E    ||
+    CliCommandSpec {                                                                                                 // | || [O.4] C15D_0    ||
+        name: "systemd", aliases: &["unit", "service"], family: CliCommandFamily::Traditional,                       // | || [O.4] C15D_1    ||
+        auditor_id: Some(crate::auditors::systemd::SYSTEMD_AUDITOR_ID),                                              // | || [O.4] C15D_2A   ||
+        usage: "systemd <file|dir...>",                                                                              // | || [O.4] C15D_2B   ||
+        summary: "Audit systemd units (.service/.timer/..) 143-col vault & INI rules",                               // | || [O.4] C15D_3    ||
+    },                                                                                                               // | || [O.4] C15D_E    ||
+    CliCommandSpec {                                                                                                 // | || [O.4] C15E_0    ||
+        name: "yaml", aliases: &["yml"], family: CliCommandFamily::Traditional,                                      // | || [O.4] C15E_1    ||
+        auditor_id: Some(crate::auditors::yaml::YAML_AUDITOR_ID), usage: "yaml <file|dir...>",                       // | || [O.4] C15E_2    ||
+        summary: "Audit YAML 1.2 (.yaml/.yml) 100-col open borders, tabs & safety",                                  // | || [O.4] C15E_3    ||
+    },                                                                                                               // | || [O.4] C15E_E    ||
+    CliCommandSpec {                                                                                                 // | || [O.4] C15F_0    ||
+        name: "modelfile", aliases: &["ollama"], family: CliCommandFamily::Traditional,                              // | || [O.4] C15F_1    ||
+        auditor_id: Some(crate::auditors::modelfile::MODELFILE_AUDITOR_ID),                                          // | || [O.4] C15F_2A   ||
+        usage: "modelfile <file|dir...>",                                                                            // | || [O.4] C15F_2B   ||
+        summary: "Audit Ollama Modelfile 5-Block framing, FROM pin & safety guards",                                 // | || [O.4] C15F_3    ||
+    },                                                                                                               // | || [O.4] C15F_E    ||
     CliCommandSpec {                                                                                                 // | || [O.4] C16_0     ||
         name: "tablet", aliases: &[], family: CliCommandFamily::OmniCode,                                            // | || [O.4] C16_1     ||
         auditor_id: Some(crate::auditors::tablet::TABLET_AUDITOR_ID),                                                // | || [O.4] C16_2     ||
@@ -422,7 +439,7 @@ pub const CLI_COMMAND_CATALOG: [CliCommandSpec; CLI_REGISTERED_COMMAND_COUNT] = 
     CliCommandSpec {                                                                                                 // | || [O.4] C29_0     ||
         name: "fmt", aliases: &[], family: CliCommandFamily::Tooling, auditor_id: None,                              // | || [O.4] C29_1     ||
         usage: "fmt [--check|--diff|--write] <file|dir...>",                                                         // | || [O.4] C29_2     ||
-        summary: "Template-driven 143-col Option A formatter across 24 profiles",                                    // | || [O.4] C29_3     ||
+        summary: "Template-driven 143-col Option A formatter across 28 profiles",                                    // | || [O.4] C29_3     ||
     },                                                                                                               // | || [O.4] C29_E     ||
     CliCommandSpec {                                                                                                 // | || [O.4] C30_0     ||
         name: "seal", aliases: &[], family: CliCommandFamily::Tooling, auditor_id: None,                             // | || [O.4] C30_1     ||
@@ -842,7 +859,7 @@ pub const fn catalog_diag_for_status(                                           
 const _: () = assert!(CLI_CATALOG_INTERFACE_REV == 5 && CLI_CATALOG_BATON_BIT == 0x01);                            // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(CLI_COMMAND_CATALOG.len() == CLI_REGISTERED_COMMAND_COUNT);                                  // ==| || [A.1] CMD_PIN   ||
 const _: () = assert!(auditor_command_count() == CLI_REGISTERED_AUDITOR_COUNT);                                    // ==| || [A.1] AUD_PIN   ||
-const _: () = assert!(CLI_REGISTERED_FMT_PROFILES == 27 && CLI_REGISTERED_FMT_TEMPLATES == 123);                   // ==| || [A.1] FMT_PIN   ||
+const _: () = assert!(CLI_REGISTERED_FMT_PROFILES == 28 && CLI_REGISTERED_FMT_TEMPLATES == 128);                   // ==| || [A.1] FMT_PIN   ||
 const _: () = assert!(core::mem::size_of::<CliCatalogFlightCard>() == 12);                                         // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(core::mem::size_of::<CliCatalogProofSheet>() == 16);                                         // ==| || [A.1] PS_SIZE   ||
 const _: () = assert!(                                                                                               // | || [A.1] T4_OPEN   ||
@@ -894,6 +911,9 @@ pub fn catalog_self_audit() -> Result<(), &'static str> {                       
         || canonical_command_name("makefile") != Some("make")                                                        // | || [A.2] SA_C3     ||
         || canonical_command_name("nasm") != Some("asm")                                                             // | || [A.2] SA_C3B    ||
         || canonical_command_name("linker") != Some("ld")                                                            // | || [A.2] SA_C3C    ||
+        || canonical_command_name("unit") != Some("systemd")                                                         // | || [A.2] SA_C3D    ||
+        || canonical_command_name("yml") != Some("yaml")                                                             // | || [A.2] SA_C3E    ||
+        || canonical_command_name("ollama") != Some("modelfile")                                                     // | || [A.2] SA_C3F    ||
         || canonical_command_name("fw") != Some("framework")                                                         // | || [A.2] SA_C4     ||
         || canonical_command_name("meta") != Some("metadata")                                                        // | || [A.2] SA_C5     ||
         || is_registered_command("python-legacy")                                                                    // | || [A.2] SA_C6     ||
@@ -952,15 +972,18 @@ mod tests {                                                                     
         assert_eq!(canonical_command_name("tape"), Some("tape"));                                                    // | || [A.4] T1_5      ||
         assert_eq!(canonical_command_name("nasm"), Some("asm"));                                                     // | || [A.4] T1_5B     ||
         assert_eq!(canonical_command_name("linker"), Some("ld"));                                                    // | || [A.4] T1_5C     ||
+        assert_eq!(canonical_command_name("unit"), Some("systemd"));                                                 // | || [A.4] T1_5D     ||
+        assert_eq!(canonical_command_name("yml"), Some("yaml"));                                                     // | || [A.4] T1_5E     ||
+        assert_eq!(canonical_command_name("ollama"), Some("modelfile"));                                             // | || [A.4] T1_5F     ||
         let mut buf = Vec::new();                                                                                    // | || [A.4] T1_BUF    ||
         write_command_catalog_lines(&mut buf);                                                                       // | || [A.4] T1_WRT    ||
-        assert_eq!(String::from_utf8_lossy(&buf).lines().count(), 34);                                               // | || [A.4] T1_LN     ||
+        assert_eq!(String::from_utf8_lossy(&buf).lines().count(), 37);                                               // | || [A.4] T1_LN     ||
     }                                                                                                                // | || [A.4] T1_END    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_catalog_sec2_never_fail_unknown_and_fault_states() {                                                     // | || [A.4] SEC2_FAIL ||
         assert!(!is_registered_command("python-legacy"));                                                            // | || [A.4] T2_1      ||
-        assert_eq!(eval_catalog_status(0, 25, false), CliCatalogStatus::Halt);                                       // | || [A.4] T2_2      ||
-        assert_eq!(eval_catalog_status(33, 25, false), CliCatalogStatus::Rollback);                                  // | || [A.4] T2_3      ||
+        assert_eq!(eval_catalog_status(0, 28, false), CliCatalogStatus::Halt);                                       // | || [A.4] T2_2      ||
+        assert_eq!(eval_catalog_status(36, 28, false), CliCatalogStatus::Rollback);                                  // | || [A.4] T2_3      ||
         assert_eq!(catalog_triad_gate(Some("bogus")), CliCatalogStatus::Await);                                      // | || [A.4] T2_4      ||
         assert_eq!(                                                                                                  // | || [A.4] T2_5A     ||
             catalog_diag_for_status(CliCatalogStatus::Rollback, true),                                               // | || [A.4] T2_5B     ||
@@ -970,8 +993,8 @@ mod tests {                                                                     
     #[test]                                                                                                          // | || [A.4] T3_ATTR   ||
     fn test_catalog_sec3_invariants_all_23_auditors_covered() {                                                      // | || [A.4] SEC3_INV  ||
         assert!(catalog_static_proof());                                                                             // | || [A.4] T3_1      ||
-        assert_eq!(CLI_COMMAND_CATALOG.len(), 34);                                                                   // | || [A.4] T3_2      ||
-        assert_eq!(auditor_command_count(), 25);                                                                     // | || [A.4] T3_3      ||
+        assert_eq!(CLI_COMMAND_CATALOG.len(), 37);                                                                   // | || [A.4] T3_2      ||
+        assert_eq!(auditor_command_count(), 28);                                                                     // | || [A.4] T3_3      ||
         assert!(has_all_active_auditors());                                                                          // | || [A.4] T3_4      ||
     }                                                                                                                // | || [A.4] T3_END    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||

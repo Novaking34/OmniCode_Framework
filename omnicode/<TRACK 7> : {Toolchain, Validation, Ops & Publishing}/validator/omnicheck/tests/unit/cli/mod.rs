@@ -321,12 +321,14 @@ pub fn unit_cli_active_mask() -> u32 {                                          
  */                                                                                                                  // | || [B.3] DOC_PRB   ||
 #[must_use]                                                                                                          // | || [B.3] MU_PRB    ||
 pub fn unit_cli_probe_surface() -> bool {                                                                            // | || [B.3] FN_PRB    ||
-    let cat_ok = CLI_COMMAND_CATALOG.len() == 34                                                                     // | || [B.3] PRB_C1    ||
-        && CLI_REGISTERED_COMMAND_COUNT == 34                                                                        // | || [B.3] PRB_C2    ||
-        && CLI_REGISTERED_AUDITOR_COUNT == 25                                                                        // | || [B.3] PRB_C3    ||
-        && CLI_REGISTERED_FMT_PROFILES == 27                                                                         // | || [B.3] PRB_C4    ||
-        && CLI_REGISTERED_FMT_TEMPLATES == 123                                                                       // | || [B.3] PRB_C5    ||
+    let cat_ok = CLI_COMMAND_CATALOG.len() == 37                                                                     // | || [B.3] PRB_C1    ||
+        && CLI_REGISTERED_COMMAND_COUNT == 37                                                                        // | || [B.3] PRB_C2    ||
+        && CLI_REGISTERED_AUDITOR_COUNT == 28                                                                        // | || [B.3] PRB_C3    ||
+        && CLI_REGISTERED_FMT_PROFILES == 28                                                                         // | || [B.3] PRB_C4    ||
+        && CLI_REGISTERED_FMT_TEMPLATES == 128                                                                       // | || [B.3] PRB_C5    ||
         && is_registered_command("asm") && is_registered_command("ld")                                               // | || [B.3] PRB_C5B   ||
+        && is_registered_command("systemd") && is_registered_command("yaml")                                         // | || [B.3] PRB_C5C   ||
+        && is_registered_command("modelfile")                                                                        // | || [B.3] PRB_C5D   ||
         && is_registered_command("shell") && is_registered_command("json")                                           // | || [B.3] PRB_C6    ||
         && is_registered_command("jsonc") && is_registered_command("omni")                                           // | || [B.3] PRB_C7    ||
         && is_registered_command("tape") && lookup_command_spec("seal").is_some();                                   // | || [B.3] PRB_C8    ||

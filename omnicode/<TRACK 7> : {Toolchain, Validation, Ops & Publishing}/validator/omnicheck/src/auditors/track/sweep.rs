@@ -131,7 +131,6 @@ use super::polyglot::{                                                          
     TRACK_POLYGLOT_SEALED, sweep_cpp_header_with_includes, sweep_polyglot_header_with_includes,                      // | || [O.2] USE_PL1   ||
 };                                                                                                                   // | || [O.2] USE_PLE   ||
 use super::types::{CODE_LAYER_DIRS, TRACK_TYPES_SEALED, TrackLeafStatus};                                            // | || [O.2] USE_TY    ||
-use crate::auditors::framework::evaluate_framework_content_with_rules;                                               // | || [O.2] USE_FWK   ||
 use crate::auditors::languages::omnicode::frame::audit_frame_with_pair_with_rules;                                   // | || [O.2] USE_FRM   ||
 use crate::auditors::languages::omnicode::omni_tape::audit_omni_tape_content_with_rules;                             // | || [O.2] USE_OMT   ||
 use crate::auditors::languages::omnicode::slate::audit_slate_with_pair_with_rules;                                   // | || [O.2] USE_SLT   ||
@@ -147,10 +146,12 @@ use crate::auditors::languages::traditional::go::{                              
 };                                                                                                                   // | || [O.2] USE_GOE   ||
 use crate::auditors::languages::traditional::json::audit_json_content_with_rules;                                    // | || [O.2] USE_JSN   ||
 use crate::auditors::languages::traditional::ld::audit_ld_content_with_rules;                                        // | || [O.2] USE_LD    ||
+use crate::auditors::languages::traditional::modelfile::audit_modelfile_content_with_rules;                          // | || [O.2] USE_MF    ||
 use crate::auditors::languages::traditional::rust::audit_rust_content_with_rules;                                    // | || [O.2] USE_RS    ||
 use crate::auditors::languages::traditional::shell::audit_shell_content_with_rules;                                  // | || [O.2] USE_SHL   ||
+use crate::auditors::languages::traditional::systemd::audit_systemd_content_with_rules;                              // | || [O.2] USE_SD    ||
 use crate::auditors::languages::traditional::toml::audit_toml_content_with_rules;                                    // | || [O.2] USE_TML   ||
-use crate::auditors::metadata::MetadataFileKind;                                                                     // | || [O.2] USE_MFK   ||
+use crate::auditors::languages::traditional::yaml::audit_yaml_content_with_rules;                                    // | || [O.2] USE_YML   ||
 use crate::core::{CheckReport, ScopeMode};                                                                           // | || [O.2] USE_CORE  ||
 pub use crate::error::{                                                                                              // | || [O.2] RE_ER0    ||
     DIAG_TRCK_SWEEP_LAYER_FAULT, DIAG_TRCK_SWEEP_MANIFEST_MISSING, DIAG_TRCK_SWEEP_POLICY_PARITY,                    // | || [O.2] RE_ER1    ||
@@ -371,6 +372,7 @@ pub fn sweep_track_layers_with(                                                 
     let (mut go_mod_files, mut omni_files, mut tape_files) = (Vec::new(), Vec::new(), Vec::new());                   // | || [B.1] LYR_V2    ||
     let (mut asm_files, mut ld_files) = (Vec::new(), Vec::new());                                                    // | || [B.1] LYR_V3    ||
     let (mut sh_files, mut json_files, mut unit_files) = (Vec::new(), Vec::new(), Vec::new());                       // | || [B.1] LYR_V4    ||
+    let (mut yaml_files, mut modelfile_files) = (Vec::new(), Vec::new());                                            // | || [B.1] LYR_V5    ||
     for dir in &scan_roots {                                                                                         // | || [B.1] LYR_CL0   ||
         collect_files_by_ext(dir, "rs", &mut rs_files);                                                              // | || [B.1] LYR_CL1   ||
         collect_files_by_ext(dir, "c", &mut c_files);                                                                // | || [B.1] LYR_CL2   ||
@@ -391,6 +393,14 @@ pub fn sweep_track_layers_with(                                                 
         collect_files_by_ext(dir, "json", &mut json_files);                                                          // | || [B.1] LYR_CL17  ||
         collect_files_by_ext(dir, "service", &mut unit_files);                                                       // | || [B.1] LYR_CL18  ||
         collect_files_by_ext(dir, "timer", &mut unit_files);                                                         // | || [B.1] LYR_CL19  ||
+        collect_files_by_ext(dir, "socket", &mut unit_files);                                                        // | || [B.1] LYR_CL20  ||
+        collect_files_by_ext(dir, "target", &mut unit_files);                                                        // | || [B.1] LYR_CL21  ||
+        collect_files_by_ext(dir, "path", &mut unit_files);                                                          // | || [B.1] LYR_CL22  ||
+        collect_files_by_ext(dir, "mount", &mut unit_files);                                                         // | || [B.1] LYR_CL23  ||
+        collect_files_by_ext(dir, "yaml", &mut yaml_files);                                                          // | || [B.1] LYR_CL24  ||
+        collect_files_by_ext(dir, "yml", &mut yaml_files);                                                           // | || [B.1] LYR_CL25  ||
+        collect_files_by_ext(dir, "modelfile", &mut modelfile_files);                                                // | || [B.1] LYR_CL26  ||
+        collect_files_by_name(dir, "Modelfile", &mut modelfile_files);                                               // | || [B.1] LYR_CL27  ||
     }                                                                                                                // | || [B.1] LYR_CLE   ||
     let root_gomod = track_dir.join("go.mod");                                                                       // | || [B.1] LYR_GM0   ||
     if root_gomod.is_file() { go_mod_files.push(root_gomod); }                                                       // | || [B.1] LYR_GM1   ||
@@ -405,6 +415,8 @@ pub fn sweep_track_layers_with(                                                 
     dedup_sorted(&mut sh_files);                                                                                     // | || [B.1] LYR_D9    ||
     dedup_sorted(&mut json_files);                                                                                   // | || [B.1] LYR_D10   ||
     dedup_sorted(&mut unit_files);                                                                                   // | || [B.1] LYR_D11   ||
+    dedup_sorted(&mut yaml_files);                                                                                   // | || [B.1] LYR_D12   ||
+    dedup_sorted(&mut modelfile_files);                                                                              // | || [B.1] LYR_D13   ||
     for p in rs_files {                                                                                              // | || [B.1] LYR_RS0   ||
         if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_RS1   ||
             report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte placeholder source skipped");                 // | || [B.1] LYR_RS2   ||
@@ -474,14 +486,30 @@ pub fn sweep_track_layers_with(                                                 
             report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte unit placeholder skipped");                   // | || [B.1] LYR_UN2   ||
             continue;                                                                                                // | || [B.1] LYR_UN3   ||
         }                                                                                                            // | || [B.1] LYR_UN4   ||
-        read_track_item_with_rules(&p, rules, collected_docs, report, |up, bytes, rl, rep| {                         // | || [B.1] LYR_UN5A  ||
-            rep.items_checked += 1;                                                                                  // | || [B.1] LYR_UN5B  ||
-            let txt = String::from_utf8_lossy(bytes);                                                                // | || [B.1] LYR_UN5C  ||
-            let _ = evaluate_framework_content_with_rules(                                                           // | || [B.1] LYR_UN5D  ||
-                up, &txt, MetadataFileKind::Generic, rl, rep,                                                        // | || [B.1] LYR_UN5E  ||
-            );                                                                                                       // | || [B.1] LYR_UN5F  ||
-        });                                                                                                          // | || [B.1] LYR_UN5G  ||
+        read_track_item_with_rules(                                                                                  // | || [B.1] LYR_UN5A  ||
+            &p, rules, collected_docs, report, audit_systemd_content_with_rules,                                     // | || [B.1] LYR_UN5B  ||
+        );                                                                                                           // | || [B.1] LYR_UN5C  ||
     }                                                                                                                // | || [B.1] LYR_UNE   ||
+    for p in yaml_files {                                                                                            // | || [B.1] LYR_YM0   ||
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_YM1   ||
+            report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte YAML placeholder skipped");                   // | || [B.1] LYR_YM2   ||
+            continue;                                                                                                // | || [B.1] LYR_YM3   ||
+        }                                                                                                            // | || [B.1] LYR_YM4   ||
+        read_track_item_with_rules(                                                                                  // | || [B.1] LYR_YM5A  ||
+            &p, rules, collected_docs, report, audit_yaml_content_with_rules,                                        // | || [B.1] LYR_YM5B  ||
+        );                                                                                                           // | || [B.1] LYR_YM5C  ||
+    }                                                                                                                // | || [B.1] LYR_YME   ||
+    for p in modelfile_files {                                                                                       // | || [B.1] LYR_MF0   ||
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_MF1   ||
+            report.push_trace(                                                                                       // | || [B.1] LYR_MF2A  ||
+                "track-stub", &p, "0:AWAIT staged 0-byte Modelfile placeholder skipped",                             // | || [B.1] LYR_MF2   ||
+            );                                                                                                       // | || [B.1] LYR_MF2E  ||
+            continue;                                                                                                // | || [B.1] LYR_MF3   ||
+        }                                                                                                            // | || [B.1] LYR_MF4   ||
+        read_track_item_with_rules(                                                                                  // | || [B.1] LYR_MF5A  ||
+            &p, rules, collected_docs, report, audit_modelfile_content_with_rules,                                   // | || [B.1] LYR_MF5B  ||
+        );                                                                                                           // | || [B.1] LYR_MF5C  ||
+    }                                                                                                                // | || [B.1] LYR_MFE   ||
     let mut omni_stems = Vec::with_capacity(omni_files.len());                                                       // | || [B.1] LYR_OM0   ||
     for p in &omni_files {                                                                                           // | || [B.1] LYR_OM1   ||
         if let Ok(rel) = p.strip_prefix(track_dir) {                                                                 // | || [B.1] LYR_OM2   ||

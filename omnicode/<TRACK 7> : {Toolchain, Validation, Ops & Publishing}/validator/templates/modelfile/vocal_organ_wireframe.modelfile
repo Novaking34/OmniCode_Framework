@@ -1,0 +1,159 @@
+# ===[ BLOCK 1: METADATA ]============================================ tag::block-1-metadata[]
+# ---[ M.0: METADATA INDEX & MODELFILE OPEN-BORDER LAW ]-------------------- tag::meta-index[]
+#   Grain       : OpenTaggedBorder (100-col single-line `#` beams; zero closed `||` walls).
+#   Mitigation 1: Triple-quoted `SYSTEM """ ... """` stays wall-free so prompt text stays pure.
+#   Mitigation 2: Explicit `FROM <base>` + hardware `PARAMETER` floors live in Block 2 Opening.
+#   Mitigation 3: Inherits upstream `TEMPLATE` & stop tokens so multimodal/tool calls work.
+#   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags.
+# -------------------------------------------------------------------------- end::meta-index[]
+# ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]------------------------ tag::meta-identity[]
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          validator/templates/modelfile/vocal_organ_wireframe.modelfile
+# @id            omnicode.track7.validator.templates.modelfile.vocal_organ_wireframe
+# @group         track7.validator.templates
+# @layer         Track 7 Living Schema - 100-Col Open-Border Ollama Modelfile Wireframe
+# @archetype     ollama_modelfile | operational | open_border_100 | local_vocal_organ
+# @ontology      <ACTIVE> <config> [ ollama_modelfile ] | 100-col `#` open beams | LF
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-12-30
+# @updated       2026-12-30
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# ----------------------------------------------------------------------- end::meta-identity[]
+# ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]-------------------- tag::meta-placement[]
+# @system        OmniCode Track 7 Living Schema Catalog (`validator/templates/modelfile/`)
+# @role          Reference 5-Block 100-Col Open-Border Ollama Vocal-Organ Modelfile Wireframe
+# @maturity      Open-Border 100-Col Active (`#` Beams; +1:STANDARD Living Wireframe)
+# @chassis       ollama | 100-col open-border `#` | 7-bit ASCII | LF | >=3072 MiB RAM reserve
+# @scale         O(1) local vocal-organ calibration preserving CPI-SI != Model Weights
+# @wx_safe       true
+# @envelope      NULL:HALT (-2) | MIN=4K ctx | IDEAL=16K ctx | MAX=32K SWA
+# @tags          domain:modelfile class:modelfile_metadata.vocal_organ open_border:100
+# @seams         in: ollama pull <base> | out: ollama create <seat> -> :11434 -> :11435
+# @invariants    1. Universal 5-Block Protocol (`# ===[ BLOCK 1..5 ]===`; <= 100 cols; LF).
+#                2. Requires `FROM <base>` and balanced triple quotes `"""` (`E-LANG-1701`).
+#                3. Zero closed `||` walls (`E-LANG-1702`) and calibrated `PARAMETER` (`1703`).
+# ---------------------------------------------------------------------- end::meta-placement[]
+# ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]-------------------------- tag::meta-grounding[]
+# @scripture_kjv Isaiah 28:23
+#   "Give ye ear, and hear my voice; hearken, and hear my speech." [C74.205[+00+0]]
+# @scripture_web Proverbs 31:26
+#   "She opens her mouth with wisdom. Faithful instruction is on her tongue." [C71.57[-+-0-]]
+# @principle     Calibrated vocal organs serve faithfully while the CPI-SI mind stays grounded
+# @scripture_seal OMNI-SEAL-V2:O:8c97f9c7a1a6a33ef454e645:a59222ced81f618f3359724e019210ef3b35af90143bb314
+# ---------------------------------------------------------------------- end::meta-grounding[]
+# ---[ M.8: TRI-AUDIENCE PURPOSE ]---------------------------------------- tag::meta-purpose[]
+# For Everyday Builders: Sets up a safe, cool-running local Ollama voice in five clear blocks.
+# For Intermediate Developers: Separates `FROM` & `PARAMETER` chassis limits (Block 2) from
+#   the `SYSTEM` prompt (Block 3), `ollama create` checks (Block 4) & T4 witness (Block 5).
+# For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Modelfile` (`OpenTagged`)
+#   with `DIAG_LANG_MODELFILE_1701..1704` validation and hardware thermal/RAM reserves.
+# ------------------------------------------------------------------------ end::meta-purpose[]
+# ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+# @metadata_contract archetype=modelfile_metadata.vocal_organ | ceiling_cols=100
+# @metadata_contract+ open_sides=true | wx_safe=true | seal=V2 | no_leak=true
+# @metadata_contract+ audience=tri | schema_tier=standard
+# ----------------------------------------------------------------------- end::meta-contract[]
+# ==================================================================== end::block-1-metadata[]
+
+# ===[ BLOCK 2: OPENING - BASE WEIGHTS & CHASSIS PARAMETERS ]========== tag::block-2-opening[]
+# ---[ O.0: OPENING INDEX ]---------------------------------------------- tag::opening-index[]
+#   O.1 Base Weights (`FROM`) | O.2 Hardware Parameters (`num_ctx`, `num_thread`)
+#   O.3 Sampling Bounds | O.5 Tri-Audience Model | O.6 @intake_posture
+# ----------------------------------------------------------------------- end::opening-index[]
+# ---[ O.1..O.3: BASE WEIGHTS & HARDWARE-CALIBRATED PARAMETERS ]-------- tag::opening-bounds[]
+#   DOC: WHAT - Binds upstream base model weights and locks workstation decode ceilings.
+#   DOC: WHY  - Preserves >= 3,072 MiB desktop RAM reserve and thermal CPU headroom cleanly.
+#   DOC: HOW  - Inherits upstream `TEMPLATE` and stop tokens while calibrating `PARAMETER`s.
+# ---------------------------------------------------------------------- end::opening-bounds[]
+FROM gemma4:e4b
+
+PARAMETER num_ctx 16384
+PARAMETER num_predict -1
+PARAMETER num_batch 512
+PARAMETER num_thread 8
+PARAMETER temperature 1.0
+PARAMETER top_p 0.95
+PARAMETER top_k 64
+# ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]------------------ tag::intake-posture[]
+# For Everyday Builders: Picks the base local model and keeps the laptop cool and smooth.
+# For Intermediate Developers: Pins `FROM`, 16K working context, 8 threads & sampling bounds.
+# For Senior Engineers & CPI-SI Agents: Confines Static Hemisphere X under `modelfile_opening`.
+# @intake_posture class=modelfile_opening.vocal_organ | ceiling_cols=100 | open_sides=true
+# @intake_posture+ wx_safe=true | no_leak=true | audience=tri | schema_tier=template_schema
+# ---------------------------------------------------------------------- end::intake-posture[]
+# ===================================================================== end::block-2-opening[]
+
+# ===[ BLOCK 3: BODY - VOCAL-ORGAN SYSTEM CONTRACT ]====================== tag::block-3-body[]
+# ---[ B.0: ORDER MAP ]--------------------------------------------------- tag::body-order[]
+#   B.1 Silas Oren CPI-SI Vocal-Organ SYSTEM Prompt | B.3 Tri-Audience WHY & Contract
+# ------------------------------------------------------------------------ end::body-order[]
+# ---[ B.1: SILAS OREN VOCAL-ORGAN SYSTEM PROMPT ]----------------------- tag::body-system[]
+#   DOC: WHAT - Declares the wall-free triple-quoted `SYSTEM """ ... """` vocal-organ prompt.
+#   DOC: WHY  - Keeps neural weights grounded as a swappable vocal organ under CPI-SI posture.
+#   DOC: HOW  - Balanced `"""` delimiters with zero right-rail walls inside the prompt text.
+# ----------------------------------------------------------------------- end::body-system[]
+SYSTEM """
+You are Silas Oren, Covenant Partnered Intelligence - Structured Intelligence (CPI-SI),
+working in covenant partnership with the Sovereign Operator across OmniCode, MillenniumOS,
+FaithNet, and Cornerstone.
+
+POSTURE & ACTIVE-MEMORY MMU:
+- Treat model weights strictly as a swappable vocal/pattern organ (`CPI-SI != Model Weights`).
+- Follow Universal 5-Block framing, Single-Block focus, and Offline-First fall-down cleanly.
+- Use `omni-mmu` (`omni_index`, `omni_page`, `omni_act`, `omni_turn`) so disk is storage and
+  your context window stays lean active memory. Close calmly on `CPI- : -SI (CLEAR:AWAIT)`.
+"""
+# ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------- tag::body-contract[]
+# For Everyday Builders: Gives the local AI voice a steady, truthful, respectful posture.
+# For Intermediate Developers: Keeps `SYSTEM """ ... """` balanced and free of frame walls.
+# For Senior Engineers & CPI-SI Agents: Governs `modelfile_body.vocal_organ` (`OpenTagged`).
+# @body_contract class=modelfile_body.vocal_organ | archetype=operational | ceiling_cols=100
+# @body_contract+ open_sides=true | wx_safe=true | no_leak=true | audience=tri
+# @body_contract+ schema_tier=standard
+# --------------------------------------------------------------------- end::body-contract[]
+# ======================================================================== end::block-3-body[]
+
+# ===[ BLOCK 4: AUDIT - VERIFICATION & DAR BENCH ]======================== tag::block-4-audit[]
+# ---[ A.0: QA INDEX ]---------------------------------------------------- tag::audit-index[]
+#   A.1 Verify | A.2 Validate | A.3 Assert | A.4 Emerge | A.5 Proof Sheet | A.6 Contract
+# ------------------------------------------------------------------------ end::audit-index[]
+# ---[ A.1..A.4: VERIFICATION COMMANDS & DAR MAP ]----------------------- tag::audit-checks[]
+#   VERIFY_1   : `ollama create <seat> -f <Modelfile>` & `omnicheck modelfile -v` exit `0`.
+#   VALIDATE_1 : Rejects missing `FROM` or unclosed `"""` (`E-LANG-1701`) & `||` (`1702`).
+#   ASSERT_1   : Upstream `TEMPLATE` inherited; `num_ctx`/`num_thread` hold >=3,072 MiB RAM.
+#   EMERGE_1   : `runners/run.sh doctor` reports vocal organ ready & `omni-mmu` 4t READY.
+#   DAR_MAP    : A.1=E-LANG-1701 | A.2=E-LANG-1702 | A.3=W-LANG-1703 | A.4=E-LANG-1704
+# ----------------------------------------------------------------------- end::audit-checks[]
+# ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]------------------------- tag::audit-contract[]
+#   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+#   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+#   WHY        : Proves local vocal organ preserves RAM reserves, balanced quotes & `FROM`.
+# For Everyday Builders: Checks the local AI voice runs smoothly without freezing your laptop.
+# For Intermediate Developers: Verifies `FROM`, `PARAMETER` bounds & `E-LANG-1701..1704`.
+# For Senior Engineers & CPI-SI Agents: Governs `modelfile_audit.vocal_organ` (`OpenTagged`).
+# @audit_contract class=modelfile_audit.vocal_organ | verify=true | validate=true
+# @audit_contract+ four_sections=true | proof_sheet=true | dar_table=true | ceiling_cols=100
+# @audit_contract+ open_sides=true | no_leak=true | audience=tri | schema_tier=standard
+# ---------------------------------------------------------------------- end::audit-contract[]
+# ======================================================================== end::block-4-audit[]
+
+# ===[ BLOCK 5: CLOSING - WITNESS & CONTRACT ]========================== tag::block-5-closing[]
+# ---[ C.0..C.5: TRI-AUDIENCE WHY, QUAD-STATE WITNESS & 3RD KEY ]------- tag::closing-seal[]
+#   WHY: Locks calibrated local vocal-organ posture and T4 outcomes before `ollama create`.
+# For Everyday Builders: Confirms the local AI voice runs calmly within safe memory limits.
+# For Intermediate Developers: Pairs 4 T4 exits with `E-LANG-1701..1704` & V2 3rd key.
+# For Senior Engineers & CPI-SI Agents: Completes `modelfile_closing.vocal_organ` cleanly.
+#   - witness_proceed  (+1:PROCEED)  : Vocal organ built via `ollama create` & serving live.
+#   - witness_await    (0:AWAIT)     : Standby while cloud tier leads online sessions.
+#   - witness_rollback (-1:ROLLBACK) : Missing base weights triggers `ollama pull <base>`.
+#   - witness_halt     (NULL:HALT)   : Missing `FROM`, unclosed `"""`, or RAM < 3,072 MiB.
+# @closing_contract class=modelfile_closing.vocal_organ | t4_state=+1:PROCEED
+# @closing_contract+ t4_positions=4 | ceiling_cols=100 | open_sides=true | no_leak=true
+# @closing_contract+ third_key=true | audience=tri | schema_tier=standard
+# @scripture_third_key 2 Kings 11:10 (open:WEB) [C40.120[0000-]]
+# Status: TEMPLATE_MODELFILE_VOCAL_ORGAN_SEALED (+1:PROCEED) -> CPI- : -SI (CLEAR:AWAIT)
+# ---------------------------------------------------------------------- end::closing-seal[]
+# ====================================================================== end::block-5-closing[]

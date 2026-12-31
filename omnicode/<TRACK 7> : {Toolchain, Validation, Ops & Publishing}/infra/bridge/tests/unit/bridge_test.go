@@ -38,16 +38,16 @@
 // || | @role          Run 4-Section Race-Checked Tests Over 5-Block Manifest, Timeouts, Headings & 9-Sec SelfTest      | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Rank 3 Infra Bridge Unit Test Suite)              | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Go 1.26 stdlib-only | go test -race | isolated t.TempDir                             | || [M.5] PROFILE   ||
-// || | @scale         4 race-checked Go test sections verifying 59-target 5-Block JSON + all 9 offline bridge drills   | || [M.5] SCALE     ||
+// || | @scale         4 race-checked Go test sections verifying 65-target 5-Block JSON + all 9 offline bridge drills   | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT (-2) | MIN=4 | IDEAL=9 | MAX=59                                                        | || [EXT] ENVELOPE  ||
+// || | @envelope      NULL:HALT (-2) | MIN=4 | IDEAL=9 | MAX=65                                                        | || [EXT] ENVELOPE  ||
 // || | @tags          domain:tests class:go_metadata.pkg schema_tier:standard zero_deps:true                           | || [EXT] CUSTOM    ||
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
 // || | @seams         in: internal/bridge + data/drive_bridge_targets.json | out: go test -race & infra/omni           | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; 4-level Sub->Group).     | || [M.6] INVAR 1   ||
 // || |                2. Zero live network RPCs and zero mutations to live Drive, live WAL, or tracked manifest.       | || [M.6] INVAR 2   ||
-// || |                3. Proves 5-Block JSON round-trip preserves all 5 blocks & 59 targets with SetEscapeHTML(false). | || [M.6] INVAR 3   ||
+// || |                3. Proves 5-Block JSON round-trip preserves all 5 blocks & 65 targets with SetEscapeHTML(false). | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
@@ -62,7 +62,7 @@
 // ||                                                                                                                     || [M.8] OPEN      ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
-// ||   :   For Everyday Builders: Proves offline that all 59 Drive targets load cleanly, timeouts kill hung children,  : || [M.8] HUMAN     ||
+// ||   :   For Everyday Builders: Proves offline that all 65 Drive targets load cleanly, timeouts kill hung children,  : || [M.8] HUMAN     ||
 // ||   :     and delta updates never lose headings before a single cloud upload runs.                                  : || [M.8] HUMAN+    ||
 // ||   :   For Intermediate Developers: Hosts 4 thin `-race` Go `TestBridgeSec1..4` entrypoints verifying readiness,   : || [M.8] INTERMED  ||
 // ||   :     5-Block manifest round-trip, timeout/heading bounds, and full 9-section `RunSelfTest` emergence.          : || [M.8] INTERMED+ ||
@@ -85,7 +85,7 @@
 // || | - [class]  go_opening.pkg : Zero-dep Go 1.26 4-section `-race` test suite (`tests/unit/bridge_test.go`).        | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [MIN/REQ] Package & GoDoc     : Package doc comment + `package unit_test` inside Block 2.            | || [O.0] ITEM_1    ||
 // || | - [O.2]    [MIN/REQ] Import Firewall     : Go stdlib `testing` + `omnicode/track7/infra/bridge/internal/bridge`.| || [O.0] ITEM_2    ||
-// || | - [O.3]    [MIN/REQ] Suite Caliper Pins  : Rev 5, expected target count (59), section count (9) & error codes.  | || [O.0] ITEM_3    ||
+// || | - [O.3]    [MIN/REQ] Suite Caliper Pins  : Rev 5, expected target count (65), section count (9) & error codes.  | || [O.0] ITEM_3    ||
 // || | - [O.4]    [STD]     Status & Proof PODs : `unitStatus`, `unitCfg`, `unitFlightCard` & 16B `unitProofSheet`.    | || [O.0] ITEM_4    ||
 // || | - [O.5..6] [STD]     Tri-Audience & Gate : Everyday/Intermediate/Systems model + verified `@intake_posture`.    | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -118,13 +118,13 @@ import (                                                                        
 )                                                                                                                    // | || [O.2] IMP_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Test Suite Caliper Constants | Z=0 CONSTANTS ]-----------------------------------------------+ || [O.3] CONSTANTS ||
-// || | DOC: WHAT - Locks Rev 5, expected 59 targets, 9 self-test sections, and DAR error codes for the bridge suite.   | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks Rev 5, expected 65 targets, 9 self-test sections, and DAR error codes for the bridge suite.   | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Verifies compile-time suite bounds before running 5-Block JSON and 9-section offline tests.         | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Typed Go constants verified by `verifyUnitSuiteCalipers()` in Block 4.                              | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Suite Revision & Expected Count Pins ([MIN/REQ]) ]------------------------------------------------- | || [O.3.1] CONSTS  ||
 // || | - - [ Group O.3.1.a: Revision, Expected Limits & Error Pins ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 const unitSuiteInterfaceRev uint32 = 5                                                                             // ==| || [PIN] REV=5     ||
-const unitExpectedTargets int = 59                                                                                   // | || [PIN] TGT=59    ||
+const unitExpectedTargets int = 65                                                                                   // | || [PIN] TGT=65    ||
 const unitExpectedSections int = 9                                                                                   // | || [PIN] SEC=9     ||
 const unitErrOk uint16 = 0                                                                                           // | || [ERR] OK=0      ||
 const unitErrFault uint16 = 1                                                                                        // | || [ERR] FAULT=1   ||
@@ -378,14 +378,14 @@ func checkBridgeEmergence(t *testing.T) {                                       
 // || | T4 Tripwires: +1:PROCEED | 0:AWAIT (idle suite) | -1:ROLLBACK (test fail) | NULL:HALT (manifest/JSON breach).   | || [A.0] T4_GATE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Calipers & Readiness/Timeout Test) | Z=0 ALWAYS_PASS ]---------------+ || [A.1] PINS      ||
-// || | DOC: WHAT - Verifies suite pins (`Rev 5`, `ExpectedTargets == 59`, `9` sections) & `TestBridgeSec1AlwaysPass`.  | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Verifies suite pins (`Rev 5`, `ExpectedTargets == 65`, `9` sections) & `TestBridgeSec1AlwaysPass`.  | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms readiness probes, timeout tiers, and heading normalization pass cleanly under `-race`.     | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - Thin `Test*` hook delegating to Block 3 `checkBridgeAlwaysPass(t)`.                                 | || [A.1] DOC_HOW   ||
 // || | ---[ A.1.1: Suite Calipers & Always-Pass Test Hook ([MIN/REQ]) ]----------------------------------------------- | || [A.1.1] S1_FN   ||
 // || | - - [ Group A.1.1.a: verifyUnitSuiteCalipers & TestBridgeSec1AlwaysPass ] - - - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
 // verifyUnitSuiteCalipers checks Block 2 suite pins against internal/bridge constants cleanly.                      // | || [A.1] DOC_VC1   ||
 //   Parameters: none.                                                                                               // | || [A.1] DOC_VC2   ||
-//   Returns: true when Rev 5, 59 targets, and 9 self-test sections hold within strict bounds.                       // | || [A.1] DOC_VC3   ||
+//   Returns: true when Rev 5, 65 targets, and 9 self-test sections hold within strict bounds.                       // | || [A.1] DOC_VC3   ||
 //   Invariants: Pure O(1) read-only check.                                                                          // | || [A.1] DOC_VC4   ||
 //   DAR: [E-LANG-0304 | Halt] on caliper mismatch.                                                                  // | || [A.1] DOC_VC5   ||
 func verifyUnitSuiteCalipers() bool {                                                                                // | || [A.1] FN_VC     ||
@@ -393,7 +393,7 @@ func verifyUnitSuiteCalipers() bool {                                           
         bridge.ExpectedTargets == unitExpectedTargets &&                                                             // | || [A.1] VC_2      ||
         bridge.SelfTestSectionCount == unitExpectedSections                                                        // ==| || [A.1] VC_2B     ||
 }                                                                                                                    // | || [A.1] FN_VCE    ||
-// || | Bounds   : min/max/parity calipers verified non-destructively (targets=59, sections=9, rev=5, zero live writes) | || [A.1] BOUNDS    ||
+// || | Bounds   : min/max/parity calipers verified non-destructively (targets=65, sections=9, rev=5, zero live writes) | || [A.1] BOUNDS    ||
 // TestBridgeSec1AlwaysPass executes Section 1 (Always Pass) readiness, timeout & heading checks.                    // | || [A.1] DOC_T1A   ||
 //   Parameters: t - Go test runner context.                                                                         // | || [A.1] DOC_T1B   ||
 //   Returns: none.                                                                                                  // | || [A.1] DOC_T1C   ||
@@ -442,7 +442,7 @@ func TestBridgeSec2NeverFail(t *testing.T) {                                    
 // || | DOC: HOW  - Thin `Test*` hook delegating to Block 3 `checkBridgeInvariants(t)` + `DAR_MAP`.                     | || [A.3] DOC_HOW   ||
 // || | ---[ A.3.1: Invariants Test Hook & DAR Table ([STD]) ]--------------------------------------------------------- | || [A.3.1] S3_FN   ||
 // || | - - [ Group A.3.1.a: TestBridgeSec3Invariants & DAR_MAP ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
-// || | Catch (+1/0)     : Clear when live 5-Block manifest round-trips cleanly with 59 targets & 0 `\u0026` escapes    | || [A.3] CATCH     ||
+// || | Catch (+1/0)     : Clear when live 5-Block manifest round-trips cleanly with 65 targets & 0 `\u0026` escapes    | || [A.3] CATCH     ||
 // || | Throw (-1)       : Rollback on block loss, target count skew, or ID extractor regression                        | || [A.3] THROW     ||
 // || | Tripwire (NULL)  : Halt fail-closed if calipers or malformed-JSON guards regress                                | || [A.3] TRIPWIRE  ||
 // || | +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE -> Quad-State Bridge Test Signal Semantics                        | || [A.3] SIG_QUAD  ||

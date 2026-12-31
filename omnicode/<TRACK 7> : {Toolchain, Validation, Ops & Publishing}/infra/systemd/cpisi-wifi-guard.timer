@@ -64,7 +64,7 @@
 # ||   :   "Or what woman, if she had ten drachma coins, if she lost one drachma coin, wouldn't light a lamp, sweep     : || [Z:-1] LIGHT    ||
 # ||   :   the house, and seek diligently until she found it?" [C105.81[0----]]                                         : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Minute-by-minute watchfulness sweeps the link diligently and restores the primary network       : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:036824d8d19521ff6b20601f:02eff4d55b2cc8cccce1acaf2e1461dd4ca0f46504bc8429       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:6cae95c1686232695a1965da:1487a27dc5696773c3d839d4394bac4cfa88ebd83e2798ec       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
@@ -86,15 +86,16 @@
 
 # +=======================================================================================================================+===================+
 # || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Systemd [Unit] Timer Intake       | [Z:+1] OPENING  || [Z:+1] OPENING  ||
-# || Level 2 Chambers: [O.0] Index | O.1 [Unit] Identity | O.2 Precondition | O.5 Model | O.6 Gate                        || [Z:0] BLUEPRINT ||
+# || Level 2 Chambers: [O.0] Index | O.1 [Unit] Identity | O.2 Ordering | O.3 Condition Guard | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Systemd Timer [Unit] Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [MIN/REQ] O.0   ||
 # || | - [class]  systemd_opening.timer : Maps timer `[Unit]` description & workspace condition onto Block 2 Intake.    | || [O.0] HOST_CLS  ||
 # || | - [O.1]    [MIN/REQ] Unit Identity : Declares `Description=` and canonical Track 7 `Documentation=` URI.         | || [O.0] ITEM_1    ||
-# || | - [O.2]    [MIN/REQ] 0:AWAIT Guard : `ConditionPathExists=%h/OmniCode/omnicode` skips cleanly when unmounted.    | || [O.0] ITEM_2    ||
-# || | - [O.5..6] [STD]     Tri-Aud/Gate  : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.          | || [O.0] ITEM_3    ||
+# || | - [O.2]    [STD]     Baton Ordering: Schedules under `timers.target` cleanly ahead of Block 3 `[Timer]`.         | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] 0:AWAIT Guard : `ConditionPathExists=%h/OmniCode/omnicode` skips cleanly when unmounted.    | || [O.0] ITEM_3    ||
+# || | - [O.5..6] [STD]     Tri-Aud/Gate  : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.          | || [O.0] ITEM_4    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
-# || +---[ O.1..O.2: [MIN/REQ] Systemd Timer [Unit] Identity & 0:AWAIT Precondition | Z=0 THRESHOLD ]-------------------+ || [MIN/REQ] O.1   ||
+# || +---[ O.1..O.3: [MIN/REQ] Systemd Timer [Unit] Identity & 0:AWAIT Precondition | Z=0 THRESHOLD ]-------------------+ || [MIN/REQ] O.1   ||
 # || | DOC: WHAT - Binds timer description, documentation URI, and workspace existence guard cleanly.                   | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - `[Unit]` IS Block 2 Opening: unmet `ConditionPathExists=` pauses scheduling calmly at `0:AWAIT`.     | || [O.1] DOC_WHY   ||
 # || | DOC: HOW  - Clean column-1 INI directives (`<=100` cols, zero inline `#`) parsed natively by systemd user init.  | || [O.1] DOC_HOW   ||
@@ -230,7 +231,7 @@ Unit=cpisi-wifi-guard.service
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | CLOSING --> RETURN | Systemd Timer [Install] & Seal   | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | AUDIT --> CLOSING | Systemd Timer [Install] & Seal    | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
 # || Level 2 Gates: [C.0] Index | [C.1] [Install] Commit | [C.2] Witness | [C.3] Proof Card | [C.4] WHY | [C.5] 3rd Key   || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: Closing Index & Systemd Timer [Install] Gate (class=systemd_closing.timer | C.1..C.5) | Z=0 INDEX ]-----+ || [MIN/REQ] C.0   ||
@@ -252,13 +253,13 @@ WantedBy=timers.target
 # || +---[ C.2: [STD] Quad-State Witness Switch & C.3 Proof Card Reconciliation | Z=0 WITNESS ]-------------------------+ || [STD] C.2..C.3  ||
 # || | ---[ C.2.1: Four Operational Timer Witness States ]------------------------------------------------------------- | || [C.2.1] SWITCH  ||
 # || | - - [ Group C.2.1.a: Quad-State Timer Runtime Mapping ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-# || | +1:PROCEED : Timer `active (waiting)` under `timers.target`; wakes `cpisi-wifi-guard.service` every 60s.         | || [C.2] PROCEED   ||
-# || | 0:AWAIT    : `ConditionPathExists` unmet; timer stays calmly unscheduled with zero error storm.                  | || [C.2] AWAIT     ||
-# || | -1:ROLLBACK: Timer `inactive` or drifted; re-arm cleanly via `cpi_si_wifi_guard.sh --install-systemd`.           | || [C.2] ROLLBACK  ||
-# || | NULL:HALT  : Unit syntax error or target `.service` missing; `systemd-analyze --user verify` flags exact stanza. | || [C.2] HALT      ||
+# || | witness_proceed  (+1:PROCEED) : Timer `active (waiting)` under `timers.target`; wakes wifi-guard every 60s.      | || [C.2] PROCEED   ||
+# || | witness_await    (0:AWAIT)    : `ConditionPathExists` unmet; timer stays calmly unscheduled with zero storm.     | || [C.2] AWAIT     ||
+# || | witness_rollback (-1:ROLLBACK): Timer `inactive` or drifted; re-arm via `cpi_si_wifi_guard.sh --install`.        | || [C.2] ROLLBACK  ||
+# || | witness_halt     (NULL:HALT)  : Syntax error or target `.service` missing; `systemd-analyze` flags exact stanza. | || [C.2] HALT      ||
 # || | ---[ C.3.1: Static Proof Card & MillenniumOS Scheduler Projection ]--------------------------------------------- | || [C.3.1] CARD    ||
 # || | - - [ Group C.3.1.a: Block 1..5 Structural Closure & Future Transpilation Seam ] - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
-# || | PROOF_CARD : unit=cpisi-wifi-guard.timer | blocks=5/5 | pair=cpisi-wifi-guard.service | status=READY             | || [C.3] CARD_1    ||
+# || | PROOF_CARD : unit=cpisi-wifi-guard.timer | proof_sheet_ref=Block4:A.5 | blocks=5/5 | status=READY                | || [C.3] CARD_1    ||
 # || | PROJECTION : B1=Identity | B2=[Unit]/AWAIT | B3=[Timer]/Cadence | B4=T4/DAR | B5=[Install]/timers.target (M-OS). | || [C.3] CARD_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 # ||   + - [ C.4: [MIN/REQ] Tri-Audience WHY & Closing Contract (CLOSING --> RETURN) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] C.4   ||

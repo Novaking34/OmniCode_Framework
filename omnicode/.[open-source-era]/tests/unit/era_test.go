@@ -465,6 +465,27 @@ func TestSec2NeverFailPlaceholdersKeyClassesAndBadCLI(t *testing.T) {           
     if _, ok := guard.LookupEnvSecret(envFile, "OLLAMA_API_KEY"); ok {                                               // | || [A.4] S2_EMP    ||
         t.Fatal("empty OLLAMA_API_KEY must be rejected as unset")                                                    // | || [A.4] S2_EMPF   ||
     }                                                                                                                // | || [A.4] S2_EMPE   ||
+    if !guard.IsPlaceholderSecret("/path/to/your/oracle_ssh.key") {                                                  // | || [A.4] S2_PTH    ||
+        t.Fatal("path placeholder must be rejected as unset")                                                        // | || [A.4] S2_PTHF   ||
+    }                                                                                                                // | || [A.4] S2_PTHE   ||
+    exFile := envFile + ".example"                                                                                   // | || [A.4] S2_EXF    ||
+    _ = os.WriteFile(exFile, []byte(strings.Join([]string{                                                           // | || [A.4] S2_EXW    ||
+        `OMNI_ERA_HOST="127.0.0.1"`,                                                                                 // | || [A.4] S2_EX1    ||
+        `GROQ_API_KEY="your_groq_key_here"`,                                                                         // | || [A.4] S2_EX2    ||
+    }, "\n")), 0o600)                                                                                                // | || [A.4] S2_EXE    ||
+    if got := guard.LookupEnvValue(envFile, "OMNI_ERA_HOST", "0.0.0.0"); got != "127.0.0.1" {                        // | || [A.4] S2_EXV    ||
+        t.Fatalf("expected .env.example fallback 127.0.0.1, got %s", got)                                            // | || [A.4] S2_EXVF   ||
+    }                                                                                                                // | || [A.4] S2_EXVE   ||
+    if _, ok := guard.LookupEnvSecret(envFile, "GROQ_API_KEY"); ok {                                                 // | || [A.4] S2_EXS    ||
+        t.Fatal("placeholder GROQ_API_KEY in .env.example must stay unset")                                          // | || [A.4] S2_EXSF   ||
+    }                                                                                                                // | || [A.4] S2_EXSE   ||
+    keysFile := filepath.Join(tmp, "keys.env")                                                                       // | || [A.4] S2_KYF    ||
+    _ = os.WriteFile(keysFile, []byte("GROQ_API_KEY=\"gsk_mock_from_keys_env\"\n"), 0o600)                           // | || [A.4] S2_KYW    ||
+    t.Setenv("CPISI_KEYS_ENV", keysFile)                                                                             // | || [A.4] S2_KYE    ||
+    kv, ok := guard.LookupEnvSecret(envFile, "GROQ_API_KEY")                                                         // | || [A.4] S2_KYV    ||
+    if !ok || kv != "gsk_mock_from_keys_env" {                                                                       // | || [A.4] S2_KYK    ||
+        t.Fatalf("expected keys.env precedence, got ok=%t val=%s", ok, kv)                                           // | || [A.4] S2_KYKF   ||
+    }                                                                                                                // | || [A.4] S2_KYKE   ||
     val, ok := guard.LookupEnvSecret(envFile, "OPENROUTER_API_KEY")                                                  // | || [A.4] S2_OR     ||
     if !ok || guard.ClassifyKeyFormat(val) != "openrouter_sk" {                                                      // | || [A.4] S2_ORC    ||
         t.Fatalf("expected openrouter_sk, got ok=%t cls=%s", ok, guard.ClassifyKeyFormat(val))                       // | || [A.4] S2_ORF    ||

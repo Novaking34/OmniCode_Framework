@@ -2,7 +2,7 @@
 // Clean-Room Publication Cover, 8-Track Omnibus Index & Tri-Audience Contract
 = OmniCode Framework: The Living System Library
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.2.0-dev, 2026-12-29
+v0.2.0-dev, 2026-12-31
 // ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
 // Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
 //   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Seams & Invariants
@@ -21,7 +21,7 @@ v0.2.0-dev, 2026-12-29
 :doc-interface-rev: Rev 5
 :doc-status: v0_2_0_uruo_active
 :doc-created: 2026-11-19
-:doc-updated: 2026-12-29
+:doc-updated: 2026-12-31
 :doc-repository: https://github.com/Novaking34/OmniCode_Framework
 // ---------------------------------------------------------------------------- end::meta-identity[]
 // ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
@@ -29,7 +29,7 @@ v0.2.0-dev, 2026-12-29
 :doc-chapter: root
 :doc-role: Omnibus Cover Page Compiling Track 0..7 Volumes, Build Spine & BIOS Inventory
 :doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
-:doc-maturity: Track 0 Wave D (103 Hdrs), Track 3 Scripture, Track 7 (23 Auditors) & 8-Flr CMake
+:doc-maturity: Track 0 Wave D (103 Hdrs), Track 3, Track 7 (28 Aud, Omniscaffold) & 10-Flr CMake
 :doc-seams: in: README.md, Makefile, .cargo/, cmake/, .agents/ | out: Track 0..7 + docs/
 :doc-invariants: 100-col open ADOC; 0 external crates in clean room; 0 Python; honest state tags
 // --------------------------------------------------------------------------- end::meta-placement[]
@@ -48,7 +48,7 @@ v0.2.0-dev, 2026-12-29
 // --------------------------------------------------------------------------- end::meta-grounding[]
 // ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
 :purpose-layman: Welcomes builders into OmniCode's 8 Tracks, build houses, and library volumes.
-:purpose-intermediate: Maps 103 headers, 8-Floor CMake, 23 auditors, 131 templates & Go conductors.
+:purpose-intermediate: Maps 103 headers, 10-Floor CMake, 28 auditors, 155 templates & omniscaffold.
 :purpose-expert: Pins Strangler-Fig clean-room invariants, Option A 143+1, ALGO-02 V2 & T4 gates.
 // ----------------------------------------------------------------------------- end::meta-purpose[]
 // ---[ M.9: ASCIIDOC ENGINE SETTINGS & CONTRACT ]----------------------------- tag::meta-asciidoc[]
@@ -123,13 +123,14 @@ validator crates never tangle with legacy host scaffolding or opaque scripts:
   only (`python_allowed = false`).
 * *Honest Active vs. Staged Separation:* Today, *Track 0* (Wave D closed: `103/103` headers, `0`
   stubs, `88` Stage-5 schema files, `328` valves, `599` error codes, `117` CTest probes), *Track 3*
-  (`KJV`/`WEB` Scripture Bedrock), *Track 7* (minimal-root `omnicheck` Rungs `0..12` + Wings
-  `7A..7C` `0x7FFF` at Option A `+1:STANDARD`: `294/294` crate `.rs`, `346` DAR codes, `32` CLI
-  verbs, `23` auditors, `131/131` `v0.2.0-dev` living templates across `16` families, `24` `fmt`
-  profiles / `108` embedded, Mode A/B `scripture/`, `7` rule pairs, `7` `omnitool` stages,
-  `README.md`, staged `validator/omniscaffold/`, Go `omni` conductor with downward-DAG slice
-  batons), the *8-Floor CMake House*, V2-sealed *Makefiles*, and the *Portable Cognitive BIOS*
-  (`.agents/`) are active; `infra/omni/` uplift and Tracks `1, 2, 4, 5, 6` remain staged cleanly.
+  (`KJV`/`WEB` Scripture Bedrock), *Track 7* (minimal-root `omnicheck` Wing-7B `0x7FFF` at Option A
+  `+1:STANDARD`: `324/324` crate `.rs`, `370` DAR codes, `37` CLI verbs, `28` auditors, `155/155`
+  `v0.2.0-dev` living templates across `21` families, `28` `fmt` profiles / `128` embedded, Mode
+  A/B `scripture/`, `7` rule pairs, `7` `omnitool` stages; active `validator/omniscaffold/` with
+  `51` sealed files, `43` profiles & `101` Cargo tests; `17/17 +1:STANDARD` Go `infra/omni` with
+  `25` 4-tier `-race` tests & `5` `infra/systemd/` units), the *10-Floor CMake House* (`117+10`
+  probes), `74`-verb V2-sealed *Makefiles*, and the *Portable Cognitive BIOS* (`.agents/`) are
+  active; Post-Wave-D Track 0 polish and Tracks `1, 2, 4, 5, 6` remain staged cleanly.
 * *Literacy Contract:* Every volume explicitly separates *`[STANDARD OS BEDROCK]`* (universal PC
   physics, POSIX `/proc`, C ABI, CMake/Cargo) from *`[OMNICODE ENHANCEMENT]`* (balanced ternary
   `T4`, `5-Block Rev 5`, `FNP/1`, `DAR`, `ALGO-02`, and `cornerstone_cartridge_v1`).
@@ -151,13 +152,14 @@ green stages in `O(1)` while re-running any modified seam.(((Build, Earned Baton
 
 * [*] Track 0 Wave D bedrock (`103/103` headers, `0` stubs, `117/117` CTest, `43/43` schema pairs)
   verified green on disk.
-* [*] Workspace `.cargo/`, `8-Floor CMake House` (`cmake/`), V2-sealed `Makefile` pair, and Track
-  7 `14` rule files (`7` pairs) + `131/131` upgraded `v0.2.0-dev` living templates across `16`
-  families (`24` `fmt` profiles / `108` embedded, minimal-root `omnicheck` Rungs `0..12` + Wings
-  `7A..7C` `0x7FFF`, `294/294` crate `.rs`, `23` auditors, `346` DAR codes, `32` CLI verbs,
-  4-stage Clean Water Filter `0x0FFE`, `1,173` Mode A / `1,167` Mode B Rust + `13` Go `-race`
-  tests) verified at `0` errors.
-* [ ] Post-Wave-D slow block-by-block C header polish and Track `1..6` runtime graduation stay
+* [*] Workspace `.cargo/`, `10-Floor CMake House` (`cmake/`, `117+10` probes), `74`-verb V2-sealed
+  `Makefile` pair, and Track 7 `14` rule files (`7` pairs) + `155/155` upgraded `v0.2.0-dev`
+  living templates across `21` families (`28` `fmt` profiles / `128` embedded, minimal-root
+  `omnicheck` Wing-7B `0x7FFF`, `324/324` crate `.rs`, `28` auditors, `370` DAR codes, `37` CLI
+  verbs, `1,293` Mode A / `1,287` Mode B Rust tests; active `omniscaffold` `51` sealed files / `43`
+  profiles / `101` tests; `17/17 +1:STANDARD` Go `infra/omni` with `25` 4-tier `-race` tests)
+  verified at `0` errors.
+* [ ] Post-Wave-D Track 0 blueprints (`4` active plans) and Track `1..6` runtime graduation stay
   honestly parked at `0:AWAIT`.
 
 // For Everyday builders, For Intermediate developers, and For Systems architects on one cover.
@@ -230,14 +232,13 @@ drivers -> security -> services -> bridges`).
 | *Vol 7*
 | *Active*
 | xref:{t7-spec}[Track 7: Toolchain, Validation, Ops & Publishing]
-| Minimal-root Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, `346` DAR codes,
-Mode A/B `scripture/`, `23` auditors, `32` CLI verbs, Rungs `0..12` + Wings `7A..7C` `0x7FFF` at
-Option A `+1:STANDARD`, `294/294` crate `.rs`, in-process template cache, `README.md`, 4-stage
-Clean Water Filter `0x0FFE`, `1,173` Mode A / `1,167` Mode B tests) + `omnitool` (`7` stages),
-staged `omniscaffold/`, `7` rule pairs (`14` files), `131/131` `v0.2.0-dev` living templates
-across `16` families (`24` `fmt` profiles / `108` embedded), Go `1.26.8` `omni` conductor
-(`baton.go` downward-DAG slice batons, `13` `-race` tests) & publishing (`standards -> validator
--> publishing -> infra -> archives`).
+| Minimal-root Rust `omnicheck` Wing-7B (`{core.rs, lib.rs, main.rs}` + `8` folders, `370` DAR
+codes, Mode A/B `scripture/`, `28` auditors, `37` CLI verbs, `0x7FFF` Option A `+1:STANDARD`,
+`324/324` crate `.rs`, `1,293` Mode A / `1,287` Mode B tests) + `omnitool` (`7` stages), active
+`omniscaffold` (`51` sealed files / `43` profiles / `101` tests, batoning `../omnicheck`), `7`
+rule pairs (`14` files), `155/155` `v0.2.0-dev` living templates across `21` families (`28` `fmt`
+profiles / `128` embedded), `17/17 +1:STANDARD` Go `1.26.8` `infra/omni` (`25` 4-tier `-race`
+tests), `5` `infra/systemd/` units & publishing (`standards -> validator -> publishing -> infra`).
 |===
 // ------------------------------------------------------------------------- end::omnicode-volumes[]
 // ---[ T.2: WORKSPACE BUILD SPINE ]------------------------------------------ tag::omnicode-spine[]
@@ -250,8 +251,8 @@ across `16` families (`24` `fmt` profiles / `108` embedded), Go `1.26.8` `omni` 
 
 | `Makefile` Pair
 | link:Makefile[omnicode/Makefile], link:../Makefile[Root Makefile]
-| V2-sealed master command base (`omnicheck makefile -v`, `make makefile-audit`) routing every
-build, CTest, static-analysis, BIOS-sync, and links-check target through Go `omni`.
+| `74`-verb V2-sealed master command base (`omnicheck make -v`, `make makefile-audit`) routing
+builds, CTests, `omniscaffold`, Era/Wi-Fi, BIOS-sync, and links-check through Go `omni`.
 
 | `.cargo/`
 | link:.cargo/config.toml[config.toml], link:.cargo/config.slate[config.slate],
@@ -259,12 +260,12 @@ xref:.cargo/README.adoc[.cargo/README.adoc]
 | Routes clean-room Cargo builds into colon-free `target/` (immune to `$LD_LIBRARY_PATH` colon
 splits), locks air-gapped `[net] offline = true`, and binds `14` portable aliases.
 
-| `cmake/` (`8-Floor House`)
+| `cmake/` (`10-Floor House`)
 | link:cmake/registry.toml[registry.toml], link:cmake/registry.frame[registry.frame],
 link:cmake/toolchain.cmake[toolchain.cmake], link:cmake/registry_reader.cmake[registry_reader.cmake]
-| Shared `8-Floor` (`0..7`) CMake House (`toolchain -> probe_factory -> registry_reader ->
-headers -> config_seam -> asm_probes -> probe_matrix -> CMakeLists.txt`) with `file(REAL_PATH)`
-Ninja out-of-source builds (`ninja: no work to do.` idempotent).
+| Shared `10-Floor` (`0..9`) CMake House (`117` Track 0 + `10` Track 7 polyglot probes,
+`toolchain -> probe_factory -> registry_reader -> headers..polyglot_probes -> CMakeLists.txt`)
+with `file(REAL_PATH)` Ninja out-of-source builds (`ninja: no work to do.` idempotent).
 
 | `docs/` (`5` Volumes)
 | xref:docs/archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision],
@@ -385,14 +386,15 @@ This cover contract is falsified (`-1:ROLLBACK` or `NULL:HALT`) if any of the fo
 == Closing Statement: Active T4 Switch and Connected Anchors
 
 * **`+1:PROCEED`:** Track `0` Wave D bedrock (`103/103` headers, `117` CTest probes), Track `3`
-  Scripture store, Track `7` minimal-root `omnicheck` Rungs `0..12` + Wings `7A..7C` (`0x7FFF`
-  Option A `+1:STANDARD`, `294/294` crate `.rs`, `346` DAR codes, `32` CLI verbs, `23` auditors,
-  `131/131` templates across `16` families, `24` `fmt` profiles / `108` embedded, `7` `omnitool`
-  stages, `README.md`, 4-stage Clean Water Filter `0x0FFE`, `1,173` Mode A / `1,167` Mode B Rust +
-  `13` Go `-race` tests with downward-DAG slice batons, staged `omniscaffold/`), the `8-Floor
-  CMake House`, V2-sealed Makefiles & `README.{adoc,md}`, and `.agents/` BIOS are green.
-* **`0:AWAIT`:** Staged `omniscaffold/`, `infra/omni/` uplift, staged organic skeletons (`Tracks
-  1, 2, 4, 5, 6`), and Post-Wave-D polish hold calmly in equilibrium.
+  Scripture store, Track `7` minimal-root `omnicheck` Wing-7B (`0x7FFF` Option A `+1:STANDARD`,
+  `324/324` crate `.rs`, `370` DAR codes, `37` CLI verbs, `28` auditors, `155/155` templates across
+  `21` families, `28` `fmt` profiles / `128` embedded, `7` `omnitool` stages, `1,293` Mode A /
+  `1,287` Mode B Rust tests), active `validator/omniscaffold/` (`51` sealed files / `43` profiles /
+  `101` tests), `17/17 +1:STANDARD` Go `infra/omni` (`25` 4-tier `-race` tests), `5`
+  `infra/systemd/` units, `10-Floor CMake House` (`117+10` probes), `74`-verb V2-sealed Makefiles &
+  `README.{adoc,md}`, and `.agents/` BIOS are green.
+* **`0:AWAIT`:** Post-Wave-D Track 0 blueprints (`4` active plans) and staged organic skeletons
+  (`Tracks 1, 2, 4, 5, 6`) hold calmly in equilibrium.
 * **`-1:ROLLBACK` / `NULL:HALT`:** Any broken link, stale count, operational Python script, or
   invalid `ALGO-02` seal blocks release before inconsistency reaches published volumes.
 // ---------------------------------------------------------------- end::statement-premise-verdict[]

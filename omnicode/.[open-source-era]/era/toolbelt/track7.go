@@ -501,6 +501,13 @@ func RunLanguageAwareOmnicheck(                                                 
             groups["omni"] = append(groups["omni"], p)                                                               // | || [B.1] AG_OM     ||
         case ext == ".tape":                                                                                         // | || [B.1] CS_TP     ||
             groups["tape"] = append(groups["tape"], p)                                                               // | || [B.1] AG_TP     ||
+        case ext == ".service" || ext == ".timer" || ext == ".socket" ||                                             // | || [B.1] CS_SY1    ||
+            ext == ".target" || ext == ".mount" || ext == ".path":                                                   // | || [B.1] CS_SY2    ||
+            groups["systemd"] = append(groups["systemd"], p)                                                         // | || [B.1] AG_SY     ||
+        case ext == ".yaml" || ext == ".yml":                                                                        // | || [B.1] CS_YM     ||
+            groups["yaml"] = append(groups["yaml"], p)                                                               // | || [B.1] AG_YM     ||
+        case ext == ".modelfile" || strings.HasPrefix(base, "Modelfile"):                                            // | || [B.1] CS_MF     ||
+            groups["modelfile"] = append(groups["modelfile"], p)                                                     // | || [B.1] AG_MF     ||
         default:                                                                                                     // | || [B.1] CS_DF     ||
             fmtList = append(fmtList, p)                                                                             // | || [B.1] AF_DF     ||
         }                                                                                                            // | || [B.1] END_SW    ||
@@ -524,6 +531,7 @@ func RunLanguageAwareOmnicheck(                                                 
     order := []string{                                                                                               // | || [B.1] ORD_G1    ||
         "c", "asm", "ld", "go", "rust", "md", "doc", "toml", "tablet", "frame",                                      // | || [B.1] ORD_G2    ||
         "slate", "cmake", "make", "shell", "json", "jsonc", "omni", "tape",                                          // | || [B.1] ORD_G3    ||
+        "systemd", "yaml", "modelfile",                                                                              // | || [B.1] ORD_G4    ||
     }                                                                                                                // | || [B.1] ORD_GE    ||
     for _, mode := range order {                                                                                     // | || [B.1] LP_ORD    ||
         files := groups[mode]                                                                                        // | || [B.1] GET_FS    ||
@@ -571,13 +579,20 @@ func (t *ToolbeltEngine) RunLanguageAudit(                                      
         fam = "asm"                                                                                                  // | || [B.2] AL_ASM2   ||
     case "linker", "lds":                                                                                            // | || [B.2] AL_LD     ||
         fam = "ld"                                                                                                   // | || [B.2] AL_LD2    ||
+    case "service", "timer", "unit":                                                                                 // | || [B.2] AL_SY     ||
+        fam = "systemd"                                                                                              // | || [B.2] AL_SY2    ||
+    case "yml":                                                                                                      // | || [B.2] AL_YM     ||
+        fam = "yaml"                                                                                                 // | || [B.2] AL_YM2    ||
+    case "ollama":                                                                                                   // | || [B.2] AL_MF     ||
+        fam = "modelfile"                                                                                            // | || [B.2] AL_MF2    ||
     }                                                                                                                // | || [B.2] AL_END    ||
     allowed := map[string]bool{                                                                                      // | || [B.2] MK_AL     ||
         "c": true, "asm": true, "ld": true, "rust": true, "go": true, "toml": true,                                  // | || [B.2] AL_1      ||
         "tablet": true, "doc": true, "md": true, "cmake": true, "make": true,                                        // | || [B.2] AL_2      ||
         "shell": true, "json": true, "jsonc": true, "frame": true, "slate": true,                                    // | || [B.2] AL_3      ||
-        "omni": true, "tape": true, "omni-tape": true, "track": true, "status": true,                                // | || [B.2] AL_4      ||
-        "self-audit": true, "auditors": true, "rules": true, "version": true,                                        // | || [B.2] AL_5      ||
+        "omni": true, "tape": true, "omni-tape": true, "systemd": true, "yaml": true,                                // | || [B.2] AL_4      ||
+        "modelfile": true, "track": true, "status": true, "self-audit": true,                                        // | || [B.2] AL_5      ||
+        "auditors": true, "rules": true, "version": true,                                                            // | || [B.2] AL_6      ||
     }                                                                                                                // | || [B.2] END_AL    ||
     if !allowed[fam] {                                                                                               // | || [B.2] CHK_AL    ||
         return common.ToolbeltExecReport{}, errcode.WrapError(                                                       // | || [B.2] ERR_AL1   ||
@@ -779,6 +794,12 @@ func (t *ToolbeltEngine) ReadValidatorTemplate(                                 
         fam = "asm"                                                                                                  // | || [B.2] AL_TASM2  ||
     case "linker", "lds":                                                                                            // | || [B.2] AL_TLD    ||
         fam = "ld"                                                                                                   // | || [B.2] AL_TLD2   ||
+    case "service", "timer", "unit":                                                                                 // | || [B.2] AL_TSY    ||
+        fam = "systemd"                                                                                              // | || [B.2] AL_TSY2   ||
+    case "yml":                                                                                                      // | || [B.2] AL_TYM    ||
+        fam = "yaml"                                                                                                 // | || [B.2] AL_TYM2   ||
+    case "ollama":                                                                                                   // | || [B.2] AL_TMF    ||
+        fam = "modelfile"                                                                                            // | || [B.2] AL_TMF2   ||
     }                                                                                                                // | || [B.2] AL_END    ||
     tplRoot := strings.TrimSpace(t.Paths.TemplatesDir)                                                               // | || [B.2] GET_TR    ||
     if tplRoot == "" && t.Paths.Track7Dir != "" {                                                                    // | || [B.2] DEF_TR    ||

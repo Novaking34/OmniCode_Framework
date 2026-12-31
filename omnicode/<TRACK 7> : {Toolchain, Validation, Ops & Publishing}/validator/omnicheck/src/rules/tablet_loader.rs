@@ -589,6 +589,21 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "ld_require_entry" => out.ld_require_entry = parse_bool_field(&v, &k)?,                                  // | || [B.2] LP_48     ||
             "ld_forbid_rwx_phdr" => out.ld_forbid_rwx_phdr = parse_bool_field(&v, &k)?,                              // | || [B.2] LP_49     ||
             "ld_require_sections" => out.ld_require_sections = parse_bool_field(&v, &k)?,                            // | || [B.2] LP_50     ||
+            "systemd_forbid_inline_hash" => {                                                                        // | || [B.2] LP_51A    ||
+                out.systemd_forbid_inline_hash = parse_bool_field(&v, &k)?;                                          // | || [B.2] LP_51B    ||
+            }                                                                                                        // | || [B.2] LP_51E    ||
+            "systemd_require_unit_section" => {                                                                      // | || [B.2] LP_52A    ||
+                out.systemd_require_unit_section = parse_bool_field(&v, &k)?;                                        // | || [B.2] LP_52B    ||
+            }                                                                                                        // | || [B.2] LP_52E    ||
+            "systemd_require_install_section" => {                                                                   // | || [B.2] LP_53A    ||
+                out.systemd_require_install_section = parse_bool_field(&v, &k)?;                                     // | || [B.2] LP_53B    ||
+            }                                                                                                        // | || [B.2] LP_53E    ||
+            "yaml_forbid_tabs" => out.yaml_forbid_tabs = parse_bool_field(&v, &k)?,                                  // | || [B.2] LP_54     ||
+            "yaml_max_line_cols" => out.yaml_max_line_cols = parse_usize_field(&v, &k)?,                             // | || [B.2] LP_55     ||
+            "yaml_border_style" => out.yaml_border_style = v,                                                        // | || [B.2] LP_56     ||
+            "modelfile_require_from" => out.modelfile_require_from = parse_bool_field(&v, &k)?,                      // | || [B.2] LP_57     ||
+            "modelfile_max_line_cols" => out.modelfile_max_line_cols = parse_usize_field(&v, &k)?,                   // | || [B.2] LP_58     ||
+            "modelfile_border_style" => out.modelfile_border_style = v,                                              // | || [B.2] LP_59     ||
             _ => {}                                                                                                  // | || [B.2] LP_OT     ||
         }                                                                                                            // | || [B.2] LP_ME     ||
     }                                                                                                                // | || [B.2] LP_LE     ||

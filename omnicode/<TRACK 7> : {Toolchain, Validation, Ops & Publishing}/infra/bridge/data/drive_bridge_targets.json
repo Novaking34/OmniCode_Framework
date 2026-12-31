@@ -1,8 +1,8 @@
 {
   "block_1_metadata": {
     "_doc": {
-      "room": "BLOCK 1: METADATA VAULT (M.0..M.9 | 59-Target Drive Bridge Contract JSON)",
-      "what": "Declares identity, seams, invariants & V2 witness for the 59-target Drive manifest.",
+      "room": "BLOCK 1: METADATA VAULT (M.0..M.9 | 65-Target Drive Bridge Contract JSON)",
+      "what": "Declares identity, seams, invariants & V2 witness for the 65-target Drive manifest.",
       "why": "Pure RFC-8259 JSON keeps targets machine-parseable while staying 5-Block auditable.",
       "how": "Maintain ordered block_1_metadata..block_5_closing keys; verify via jq & omnicheck."
     },
@@ -32,25 +32,25 @@
     "file": "<TRACK 7>/infra/bridge/data/drive_bridge_targets.json",
     "id": "omnicode.track7.infra.bridge.data.drive_bridge_targets",
     "group": "track7.infra.bridge",
-    "layer": "Track 7 Layer 3 (Rank 3) - Sovereign 59-Target Drive Bridge Manifest Contract",
+    "layer": "Track 7 Layer 3 (Rank 3) - Sovereign 65-Target Drive Bridge Manifest Contract",
     "archetype": "json_contract | bridge_manifest | sha256_wal_registry | wx_safe",
     "version": "0.2.0-dev",
     "coordinate": "20% of Cycle 0 toward 1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-12-16",
-    "updated": "2026-12-30",
+    "updated": "2026-12-31",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "repository": "https://github.com/Novaking34/OmniCode_Framework",
-    "system": "OmniCode Track 7 Living Drive Bridge (59 Workspace Targets + Atomic WAL)",
-    "role": "Canonical 59-Target Registry for Drive Docs, Raw Packs, Lang Ref & .links/ Mirrors",
+    "system": "OmniCode Track 7 Living Drive Bridge (65 Workspace Targets + Atomic WAL)",
+    "role": "Canonical 65-Target Registry for Drive Docs, Raw Packs, Lang Ref & .links/ Mirrors",
     "maturity": "RFC-8259 5-Block Active (<=100 cols; zero comments; V2-sealed +1:STANDARD)",
     "chassis": "pure-json | RFC-8259 | 7-bit-ASCII | LF | wx_safe=true | zero-secrets",
-    "scale": "O(N=59) deterministic workspace-to-Drive SHA-256 WAL targets across 6 Drive folders",
+    "scale": "O(N=65) deterministic workspace-to-Drive SHA-256 WAL targets across 6 Drive folders",
     "wx_safe": true,
     "envelope": {
       "halt": -2,
       "min": "1 valid Drive target entry",
-      "ideal": "exact 59 workspace-owned Drive targets",
+      "ideal": "exact 65 workspace-owned Drive targets",
       "max": "bounded per-folder Living Bridge manifest"
     },
     "tags": [
@@ -66,7 +66,7 @@
     },
     "invariants": [
       "1. Strictly valid RFC-8259 JSON (jq empty exit 0; zero comments; <= 100 cols).",
-      "2. Preserves all 59 Drive target IDs, folder IDs, gcp_project_id & wal_rel_path verbatim.",
+      "2. Preserves all 65 Drive target IDs, folder IDs, gcp_project_id & wal_rel_path verbatim.",
       "3. Pack 07_antigravity_skills_and_bridge.md stays owned externally by agy-bridge.",
       "4. Zero OAuth secrets or tokens stored here; Drive IDs are public workspace coordinates."
     ],
@@ -80,7 +80,7 @@
     },
     "tri_audience": {
       "everyday_builders": "Lists every synced Drive file so only changed items upload safely.",
-      "intermediate_developers": "Maps 59 local files to Drive Docs/Raw IDs & 6 parent folders.",
+      "intermediate_developers": "Maps 65 local files to Drive Docs/Raw IDs & 6 parent folders.",
       "senior_engineers_and_agents": "V2-sealed RFC-8259 5-Block JSON contract for infra/bridge."
     },
     "metadata_contract": {
@@ -96,7 +96,7 @@
   "block_2_opening": {
     "_doc": {
       "room": "BLOCK 2: OPENING BLOCK (O.0..O.6 | Bridge Scope, Airlock, Pins & Group Counts)",
-      "what": "Pins target totals (59), 6 Drive folders, GCP project & W^X zero-secret bounds.",
+      "what": "Pins target totals (65), 6 Drive folders, GCP project & W^X zero-secret bounds.",
       "why": "Detects dropped targets or folder drift immediately before reading Block 3 rows.",
       "how": "Keep pins.expected_targets equal to block_3_body.targets.length at all times."
     },
@@ -125,7 +125,7 @@
     "pins": {
       "interface_rev": 5,
       "max_line_cols": 100,
-      "expected_targets": 59,
+      "expected_targets": 65,
       "expected_folders": 6,
       "wal_schema_version": "1.2.0"
     },
@@ -135,12 +135,12 @@
       "lang_ref_docs": 4,
       "lang_ref_raw": 4,
       "links_root": 9,
-      "links_batches": 25
+      "links_batches": 31
     },
     "notes": "Pack 07_antigravity_skills_and_bridge.md stays externally owned by agy-bridge.",
     "tri_audience_model": {
       "everyday_builders": "Shows exact counts across all 6 synced Drive groups upfront.",
-      "intermediate_developers": "Pins target count (59), folder count (6) & WAL schema v1.2.0.",
+      "intermediate_developers": "Pins target count (65), folder count (6) & WAL schema v1.2.0.",
       "senior_engineers_and_agents": "Locks Static Hemisphere X manifest bounds ahead of Block 3."
     },
     "intake_posture": {
@@ -155,8 +155,8 @@
 
   "block_3_body": {
     "_doc": {
-      "room": "BLOCK 3: BODY BLOCK (B.0..B.3 | GCP Project, WAL Path, 6 Folders & 59 Targets)",
-      "what": "Hosts the authoritative 59 workspace-owned Drive targets & 6 Drive folder IDs.",
+      "room": "BLOCK 3: BODY BLOCK (B.0..B.3 | GCP Project, WAL Path, 6 Folders & 65 Targets)",
+      "what": "Hosts the authoritative 65 workspace-owned Drive targets & 6 Drive folder IDs.",
       "why": "Single-source target registry consumed by infra/bridge with zero hardcoded IDs.",
       "how": "Preserve every Drive ID, parent folder & local_path verbatim inside <= 100 cols."
     },
@@ -594,6 +594,54 @@
         "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
       },
       {
+        "id": "links_batch_05_p7",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p7.txt",
+        "drive_id": "PENDING_CREATE",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p8",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p8.txt",
+        "drive_id": "PENDING_CREATE",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p9",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p9.txt",
+        "drive_id": "PENDING_CREATE",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p10",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p10.txt",
+        "drive_id": "PENDING_CREATE",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p11",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p11.txt",
+        "drive_id": "PENDING_CREATE",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p12",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p12.txt",
+        "drive_id": "PENDING_CREATE",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
         "id": "links_batch_06",
         "group": "links_batches",
         "kind": "gdrive_raw",
@@ -675,8 +723,8 @@
       }
     ],
     "tri_audience_why": {
-      "everyday_builders": "Holds all 59 synced Drive targets in one organized, readable block.",
-      "intermediate_developers": "Exports GCP project, WAL path, 6 folders & 59 target rows.",
+      "everyday_builders": "Holds all 65 synced Drive targets in one organized, readable block.",
+      "intermediate_developers": "Exports GCP project, WAL path, 6 folders & 65 target rows.",
       "senior_engineers_and_agents": "Binds Drive bridge rows cleanly to json_body.contract."
     },
     "body_contract": {
@@ -712,12 +760,12 @@
     "a1_always_pass": [
       "jq empty exits 0 with zero parse errors or trailing commas.",
       "All five ordered root keys block_1_metadata..block_5_closing exist.",
-      "All 59 targets and 6 Drive folders parse cleanly via infra/bridge LoadManifest."
+      "All 65 targets and 6 Drive folders parse cleanly via infra/bridge LoadManifest."
     ],
     "a2_never_fail": [
       "Rejects //, /* */, or # comment lines inside pure RFC-8259 JSON.",
       "Rejects hardcoded OAuth tokens, passwords, API keys, or secret dumps.",
-      "Rejects target count drift from 59 or folder count drift from 6."
+      "Rejects target count drift from 65 or folder count drift from 6."
     ],
     "a3_live_invariants": {
       "rfc8259_valid": true,
@@ -725,7 +773,7 @@
       "max_line_cols": 100,
       "zero_secrets": true,
       "python_allowed": false,
-      "expected_targets": 59,
+      "expected_targets": 65,
       "expected_folders": 6
     },
     "a4_emergence_probes": [
@@ -736,7 +784,7 @@
       { "sec": "A.1", "diag": "E-LANG-1001", "target": "rfc8259", "restore": "jq empty" },
       { "sec": "A.2", "diag": "E-LANG-1002", "target": "5block", "restore": "order B1..B5" },
       { "sec": "A.3", "diag": "E-LANG-1003", "target": "width", "restore": "<= 100 & 0 sec" },
-      { "sec": "A.4", "diag": "E-LANG-1004", "target": "targets", "restore": "verify 59 rows" }
+      { "sec": "A.4", "diag": "E-LANG-1004", "target": "targets", "restore": "verify 65 rows" }
     ],
     "a5_proof_sheet": {
       "sec1_always_pass": "+1:CLEAR",
@@ -781,7 +829,7 @@
       "t4_state": "+1:PROCEED"
     },
     "c2_quad_state_verdicts": {
-      "proceed": "+1:PROCEED -> RFC-8259 valid, all 5 blocks ordered & 59 targets verified",
+      "proceed": "+1:PROCEED -> RFC-8259 valid, all 5 blocks ordered & 65 targets verified",
       "await": "0:AWAIT -> read-only --status or --dry-run inspection resting with zero writes",
       "rollback": "-1:ROLLBACK -> target count drift, missing Drive ID, or line > 100 cols caught",
       "halt": "NULL:HALT -> invalid JSON syntax, illegal comments, or secret leak tripped"
@@ -797,7 +845,7 @@
       "requires_zero_secrets": true
     },
     "c5_triadic_witness": {
-      "witness_proceed": "Valid RFC-8259 5-Block JSON holding all 59 Living Bridge targets.",
+      "witness_proceed": "Valid RFC-8259 5-Block JSON holding all 65 Living Bridge targets.",
       "witness_await": "Read-only inspection resting calmly without mutating Drive targets.",
       "witness_rollback": "Missing required block, target ID, or folder ID caught cleanly.",
       "witness_halt": "Illegal comment syntax, malformed JSON, or secret leak stops closed.",

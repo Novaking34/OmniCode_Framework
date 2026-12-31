@@ -1,0 +1,159 @@
+# ===[ BLOCK 1: METADATA ]============================================ tag::block-1-metadata[]
+# ---[ M.0: METADATA INDEX & YAML OPEN-BORDER LAW ]------------------------- tag::meta-index[]
+#   Grain       : OpenTaggedBorder (100-col single-line `#` beams; zero closed `||` walls).
+#   Mitigation 1: Zero literal TAB indentation (2-space YAML indent prevents parser errors).
+#   Mitigation 2: Zero closed `||` right walls stops YAML formatters from shattering frames.
+#   Mitigation 3: Zero hardcoded external API keys or bearer secrets (loopback placeholders).
+#   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags.
+# -------------------------------------------------------------------------- end::meta-index[]
+# ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]------------------------ tag::meta-identity[]
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          validator/templates/yaml/config_wireframe.yaml
+# @id            omnicode.track7.validator.templates.yaml.config_wireframe
+# @group         track7.validator.templates
+# @layer         Track 7 Living Schema - 100-Col Open-Border YAML Config Wireframe
+# @archetype     yaml_config | wx_safe | open_border_100 | zero_tabs
+# @ontology      <ACTIVE> <passive> [ yaml_config ] | 100-col `#` open beams | LF
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-12-30
+# @updated       2026-12-30
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# ----------------------------------------------------------------------- end::meta-identity[]
+# ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]-------------------- tag::meta-placement[]
+# @system        OmniCode Track 7 Living Schema Catalog (`validator/templates/yaml/`)
+# @role          Reference 5-Block 100-Col Open-Border YAML Configuration Wireframe
+# @maturity      Open-Border 100-Col Active (`#` Beams; +1:STANDARD Living Wireframe)
+# @chassis       yaml | 100-col open-border `#` | 7-bit ASCII | LF | zero_tabs | wx_safe=true
+# @scale         O(K) declarative YAML config mappings compatible with IDE & provider tools
+# @wx_safe       true
+# @envelope      NULL:HALT (-2) | MIN=5-Block `#` banners | IDEAL=+1:STANDARD | MAX=YAML Keys
+# @tags          domain:yaml class:yaml_metadata.config open_border:100 wx_safe:true
+# @seams         in: validator/templates/jsonc/ | out: ide/continue_provider_snippet.yaml
+# @invariants    1. Universal 5-Block Protocol (`# ===[ BLOCK 1..5 ]===`; <= 100 cols; LF).
+#                2. Strictly 2-space indentation; zero literal TAB bytes (`E-LANG-1601`).
+#                3. Zero closed `||` walls (`E-LANG-1602`) and zero raw secrets (`E-LANG-1603`).
+# ---------------------------------------------------------------------- end::meta-placement[]
+# ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]-------------------------- tag::meta-grounding[]
+# @scripture_kjv 2 Samuel 22:27
+#   "With the pure thou wilt shew thyself pure; and with the froward thou wilt shew thyself
+#    unsavoury." [C35.124[000+0]]
+# @scripture_web Psalms 18:26
+#   "With the pure, you will show yourself pure. With the crooked you will show yourself
+#    shrewd." [C58.50[-0+0+]]
+# @principle     Clean open-border YAML beams keep structured configs legible without tabs
+# @scripture_seal OMNI-SEAL-V2:O:eb820f62708f188ac1446068:6d8baaa3b63e687850f07868d17e2ca7dc4870ce95b58248
+# ---------------------------------------------------------------------- end::meta-grounding[]
+# ---[ M.8: TRI-AUDIENCE PURPOSE ]---------------------------------------- tag::meta-purpose[]
+# For Everyday Builders: Organizes YAML settings into five clear sections using plain `#`
+#   headings that stay neat in any editor.
+# For Intermediate Developers: Enforces 2-space indentation, 100-col open `#` banners, and
+#   zero raw secrets across IDE, provider, and tool configuration YAML files.
+# For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Yaml` (`OpenTaggedBorder`)
+#   with `DIAG_LANG_YAML_1601..1604` verification and ALGO-02 V2 witness sealing cleanly.
+# ------------------------------------------------------------------------ end::meta-purpose[]
+# ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+# @metadata_contract archetype=yaml_metadata.config | ceiling_cols=100 | open_sides=true
+# @metadata_contract+ zero_tabs=true | wx_safe=true | seal=V2 | no_leak=true
+# @metadata_contract+ audience=tri | schema_tier=standard
+# ----------------------------------------------------------------------- end::meta-contract[]
+# ==================================================================== end::block-1-metadata[]
+
+# ===[ BLOCK 2: OPENING - SCHEMA & CHASSIS BOUNDS ]==================== tag::block-2-opening[]
+# ---[ O.0: OPENING INDEX ]---------------------------------------------- tag::opening-index[]
+#   O.1 Endpoint & Loopback Identity | O.2 Secret Quarantine | O.3 Context & Hardware Bounds
+#   O.5 Tri-Audience Model | O.6 @intake_posture
+# ----------------------------------------------------------------------- end::opening-index[]
+# ---[ O.1..O.3: LOOPBACK ENDPOINT, SECRET QUARANTINE & BOUNDS ]-------- tag::opening-bounds[]
+#   DOC: WHAT - Declares loopback `127.0.0.1:11435/v1` binding and zero-secret policy.
+#   DOC: WHY  - Keeps local/cloud proxy endpoints explicit while barring hardcoded keys.
+#   DOC: HOW  - All 5-Block scaffolding uses `#` open beams `<= 100` cols with zero tabs.
+# ---------------------------------------------------------------------- end::opening-bounds[]
+schema_version: "0.2.0-dev"
+endpoint: "http://127.0.0.1:11435/v1"
+# ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]------------------ tag::intake-posture[]
+# For Everyday Builders: Sets the safe local connection address before listing models.
+# For Intermediate Developers: Keeps YAML keys 2-space indented with zero tabs or raw keys.
+# For Senior Engineers & CPI-SI Agents: Confines Static Hemisphere X under `yaml_opening`.
+# @intake_posture class=yaml_opening.config | ceiling_cols=100 | open_sides=true
+# @intake_posture+ zero_tabs=true | wx_safe=true | no_leak=true | audience=tri
+# @intake_posture+ schema_tier=template_schema
+# ---------------------------------------------------------------------- end::intake-posture[]
+# ===================================================================== end::block-2-opening[]
+
+# ===[ BLOCK 3: BODY - MODELS & LEAN MCP BINDINGS ]======================= tag::block-3-body[]
+# ---[ B.0: ORDER MAP ]--------------------------------------------------- tag::body-order[]
+#   B.1 Model Endpoints | B.2 Lean Active-Memory MCP Servers | B.3 Tri-Audience WHY & Seal
+# ------------------------------------------------------------------------ end::body-order[]
+# ---[ B.1..B.2: LOOPBACK MODELS & LEAN MCP SERVERS ]------------------- tag::body-entries[]
+#   DOC: WHAT - Declares local/cloud cascade model aliases and lean stdio MCP servers.
+#   DOC: WHY  - Keeps active context under 4 KB schema budget with zero raw API secrets.
+#   DOC: HOW  - Strictly 2-space YAML mappings using `omni-era-local` placeholder only.
+# ---------------------------------------------------------------------- end::body-entries[]
+models:
+  - name: Silas Open-Era (Free Cloud Cascade -> Local)
+    provider: openai
+    model: silas-gemma
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    capabilities: [tool_use, image_input]
+    roles: [chat, edit, apply]
+
+mcpServers:
+  - name: omni-mmu
+    command: omnicode/.[open-source-era]/runners/run.sh
+    args: [mcp-mmu]
+# ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------- tag::body-contract[]
+# For Everyday Builders: Connects your editor cleanly to Silas without pasting secret keys.
+# For Intermediate Developers: Keeps YAML 2-space indented with zero tabs or closed walls.
+# For Senior Engineers & CPI-SI Agents: Governs `yaml_body.config` (`OpenTaggedBorder`).
+# @body_contract class=yaml_body.config | archetype=data_contract | ceiling_cols=100
+# @body_contract+ open_sides=true | zero_tabs=true | wx_safe=true | no_leak=true
+# @body_contract+ audience=tri | schema_tier=standard
+# --------------------------------------------------------------------- end::body-contract[]
+# ======================================================================== end::block-3-body[]
+
+# ===[ BLOCK 4: AUDIT - VERIFICATION & DAR BENCH ]======================== tag::block-4-audit[]
+# ---[ A.0: QA INDEX ]---------------------------------------------------- tag::audit-index[]
+#   A.1 Verify | A.2 Validate | A.3 Assert | A.4 Emerge | A.5 Proof Sheet | A.6 Contract
+# ------------------------------------------------------------------------ end::audit-index[]
+# ---[ A.1..A.4: VERIFICATION COMMANDS & DAR MAP ]----------------------- tag::audit-checks[]
+#   VERIFY_1   : `omnicheck yaml -v <config.yaml>` exits `0` (`5/5 +1:STANDARD`).
+#   VALIDATE_1 : Rejects literal TAB (`E-LANG-1601`), closed `||` wall (`E-LANG-1602`), and
+#                hardcoded API keys (`E-LANG-1603`, `apiKey: omni-era-local` only).
+#   ASSERT_1   : Every line <= 100 ASCII cols; LF line endings; valid 2-space YAML mappings.
+#   EMERGE_1   : Sweeps clean under `omnicheck track -v` with zero schema regressions.
+#   DAR_MAP    : A.1=E-LANG-1601 | A.2=E-LANG-1602 | A.3=E-LANG-1603 | A.4=E-LANG-1604
+# ----------------------------------------------------------------------- end::audit-checks[]
+# ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]------------------------- tag::audit-contract[]
+#   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+#   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+#   WHY        : Proves YAML config stays tab-free, wall-free, and secret-safe before use.
+# For Everyday Builders: Double-checks your editor settings stay clean without leaking keys.
+# For Intermediate Developers: Verifies 2-space YAML, 100-col borders & `E-LANG-1601..1604`.
+# For Senior Engineers & CPI-SI Agents: Governs `yaml_audit.config` (`OpenTaggedBorder`).
+# @audit_contract class=yaml_audit.config | verify=true | validate=true | four_sections=true
+# @audit_contract+ proof_sheet=true | dar_table=true | ceiling_cols=100 | open_sides=true
+# @audit_contract+ zero_tabs=true | no_leak=true | audience=tri | schema_tier=standard
+# ---------------------------------------------------------------------- end::audit-contract[]
+# ======================================================================== end::block-4-audit[]
+
+# ===[ BLOCK 5: CLOSING - WITNESS & CONTRACT ]========================== tag::block-5-closing[]
+# ---[ C.0..C.5: TRI-AUDIENCE WHY, QUAD-STATE WITNESS & 3RD KEY ]------- tag::closing-seal[]
+#   WHY: Locks safe loopback YAML settings and T4 outcomes before editor or proxy load.
+# For Everyday Builders: Confirms your local assistant config is ready without leaking keys.
+# For Intermediate Developers: Pairs 4 T4 outcomes with `E-LANG-1601..1604` & V2 3rd key.
+# For Senior Engineers & CPI-SI Agents: Completes `yaml_closing.config` (`OpenTaggedBorder`).
+#   - witness_proceed  (+1:PROCEED)  : YAML config verified (`E-LANG-1601..1604` clear).
+#   - witness_await    (0:AWAIT)     : Optional reference config held cleanly on standby.
+#   - witness_rollback (-1:ROLLBACK) : Literal TAB, `||` wall, or width >100 routed to DAR.
+#   - witness_halt     (NULL:HALT)   : Hardcoded external API key or self-audit halt stops.
+# @closing_contract class=yaml_closing.config | t4_state=+1:PROCEED | t4_positions=4
+# @closing_contract+ ceiling_cols=100 | open_sides=true | zero_tabs=true | no_leak=true
+# @closing_contract+ third_key=true | audience=tri | schema_tier=standard
+# @scripture_third_key Ezekiel 23:28 (open:WEB) [C86.142[0+-+0]]
+# Status: TEMPLATE_YAML_CONFIG_SEALED (+1:PROCEED) -> CPI- : -SI (CLEAR:AWAIT)
+# ---------------------------------------------------------------------- end::closing-seal[]
+# ====================================================================== end::block-5-closing[]

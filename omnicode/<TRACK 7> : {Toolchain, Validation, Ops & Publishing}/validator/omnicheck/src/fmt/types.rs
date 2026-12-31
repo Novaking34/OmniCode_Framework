@@ -116,7 +116,7 @@ use std::fmt;                                                                   
 use std::path::{Path, PathBuf};                                                                                      // | || [O.1] USE_PATH  ||
 use crate::common::paths::{                                                                                          // | || [O.1] USE_PTH0  ||
     is_cargo_config_toml_path, is_cargo_manifest_toml_path, is_cmake_module_path,                                    // | || [O.1] USE_PTH1  ||
-    is_shell_script_path,                                                                                            // | || [O.1] USE_PTH2  ||
+    is_shell_script_path, is_systemd_unit_path,                                                                      // | || [O.1] USE_PTH2  ||
 };                                                                                                                   // | || [O.1] USE_PTHE  ||
 use crate::core::ColumnZoneMetrics;                                                                                  // | || [O.1] USE_CORE  ||
 use crate::error::{                                                                                                  // | || [O.1] USE_ERR0  ||
@@ -145,19 +145,19 @@ pub const FMT_TYPES_REV: u32 = 5;                                               
  */                                                                                                                  // | || [O.2] DOC_BIT   ||
 pub const FMT_TYPES_BIT: u32 = 0x0001;                                                                             // ==| || [O.2] PIN_BIT   ||
 /**
- * Total count of active Option A formatter template profiles (`27`).
+ * Total count of active Option A formatter template profiles (`28`).
  *
  * # Value & Invariants
- * Covers all `24` prior profiles plus `Asm` (NASM), `AsmGas` (GNU GAS), and `Ld` (`27`).
+ * Covers all `27` prior profiles plus `Systemd` (`28`).
  */                                                                                                                  // | || [O.2] DOC_CNT   ||
-pub const ACTIVE_FMT_PROFILE_COUNT: usize = 27;                                                                    // ==| || [O.2] PIN_CNT   ||
+pub const ACTIVE_FMT_PROFILE_COUNT: usize = 28;                                                                    // ==| || [O.2] PIN_CNT   ||
 /**
- * Total count of unique canonical Option A template files embedded across `27` profiles (`123`).
+ * Total count of unique canonical Option A template files embedded across `28` profiles (`128`).
  *
  * # Value & Invariants
- * Expands prior `108` unique templates by `+5` NASM, `+5` GAS, and `+5` LD files (`123`).
+ * Expands prior `123` unique templates by `+5` Systemd unit files (`128`).
  */                                                                                                                  // | || [O.2] DOC_TPL   ||
-pub const ACTIVE_FMT_TEMPLATE_FILES: usize = 123;                                                                  // ==| || [O.2] PIN_TPL   ||
+pub const ACTIVE_FMT_TEMPLATE_FILES: usize = 128;                                                                  // ==| || [O.2] PIN_TPL   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Core Formatter Enums (`TemplateFamily`, `FmtMode`, `FmtTier`) | Z=0 ENUMS ]----------------------------+ || [O.3] ENUMS     ||
 // || | DOC: WHAT - Defines `TemplateFamily` (27), `TemplateSource`, `TemplatePosture`, `FmtMode`, and `FmtTier`.       | || [O.3] DOC_WHAT  ||
@@ -230,6 +230,8 @@ pub enum TemplateFamily {                                                       
     AsmGas,                                                                                                          // | || [O.3] TF_26V    ||
     /** GNU ld / LLVM lld linker script Option A (C-block hull/rail, `.ld`/`.lds`, passive). */                      // | || [O.3] TF_27     ||
     Ld,                                                                                                              // | || [O.3] TF_27V    ||
+    /** Systemd unit/timer Option A (`#` hull, bare col-1 INI `<= 100`, passive). */                                 // | || [O.3] TF_28     ||
+    Systemd,                                                                                                         // | || [O.3] TF_28V    ||
 }                                                                                                                  // ==| || [O.3] TF_END    ||
 /**
  * Origin from which a target template profile was loaded.
@@ -625,6 +627,7 @@ impl TemplateFamily {                                                           
             Self::Asm => "asm",                                                                                      // | || [B.1] STR_25    ||
             Self::AsmGas => "asm_gas",                                                                               // | || [B.1] STR_26    ||
             Self::Ld => "ld",                                                                                        // | || [B.1] STR_27    ||
+            Self::Systemd => "systemd",                                                                              // | || [B.1] STR_28    ||
         }                                                                                                            // | || [B.1] STR_ME    ||
     }                                                                                                                // | || [B.1] FN_STRE   ||
     /**
@@ -680,6 +683,9 @@ impl TemplateFamily {                                                           
                 c.as_os_str().to_str().is_some_and(|s| s.eq_ignore_ascii_case(needle))                               // | || [B.1] FP_HD2    ||
             })                                                                                                       // | || [B.1] FP_HD3    ||
         };                                                                                                           // | || [B.1] FP_HDE    ||
+        if is_systemd_unit_path(path) {                                                                              // | || [B.1] FP_SD0    ||
+            return Self::Systemd;                                                                                    // | || [B.1] FP_SD1    ||
+        }                                                                                                            // | || [B.1] FP_SDE    ||
         if is_shell_script_path(path) {                                                                              // | || [B.1] FP_SH0    ||
             return if stem.ends_with("_runner") || name.eq_ignore_ascii_case("run.sh")                               // | || [B.1] FP_SH1    ||
                 || name.eq_ignore_ascii_case("hook.sh") || has_dir("runners")                                        // | || [B.1] FP_SH2    ||
@@ -938,7 +944,7 @@ const _: () = assert!(core::mem::align_of::<FmtTypesFlightCard>() == 4);        
 const _: () = assert!(core::mem::size_of::<FmtTypesProofSheet>() == 16);                                             // | || [A.1] SZ_PS     ||
 const _: () = assert!(core::mem::align_of::<FmtTypesProofSheet>() == 4);                                             // | || [A.1] AL_PS     ||
 const _: () = assert!(FMT_TYPES_REV == 5 && FMT_TYPES_BIT == 0x0001);                                                // | || [A.1] PIN_REV   ||
-const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123);                           // | || [A.1] PIN_CNT   ||
+const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 28 && ACTIVE_FMT_TEMPLATE_FILES == 128);                           // | || [A.1] PIN_CNT   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_D0    ||
     DIAG_FMT_TYPES_COUNT_DRIFT.subcode == 101                                                                        // | || [A.1] PIN_D1A   ||
         && DIAG_FMT_TYPES_POSTURE_DRIFT.subcode == 102                                                               // | || [A.1] PIN_D1B   ||
@@ -965,7 +971,7 @@ pub const fn fmt_types_static_proof() -> bool {                                 
     core::mem::size_of::<FmtTypesFlightCard>() == 12                                                                 // | || [A.1] SP_FC     ||
         && core::mem::size_of::<FmtTypesProofSheet>() == 16                                                          // | || [A.1] SP_PS     ||
         && FMT_TYPES_REV == 5 && FMT_TYPES_BIT == 0x0001                                                             // | || [A.1] SP_REV    ||
-        && ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123                                        // | || [A.1] SP_CNT    ||
+        && ACTIVE_FMT_PROFILE_COUNT == 28 && ACTIVE_FMT_TEMPLATE_FILES == 128                                        // | || [A.1] SP_CNT    ||
         && is_complete_profile_count(ACTIVE_FMT_PROFILE_COUNT)                                                     // ==| || [A.1] SP_OK     ||
 }                                                                                                                    // | || [A.1] FN_SPE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
@@ -1011,7 +1017,7 @@ pub fn fmt_types_self_audit() -> Result<(), &'static str> {                     
         ("setup.sh", TemplateFamily::Shell), ("runners/run.sh", TemplateFamily::ShellRunner),                        // | || [A.2] SA_CC     ||
         ("a.omni", TemplateFamily::Omni), ("a.tape", TemplateFamily::Tape),                                          // | || [A.2] SA_CD     ||
         ("boot.asm", TemplateFamily::Asm), ("entry.S", TemplateFamily::AsmGas),                                      // | || [A.2] SA_CD1    ||
-        ("kernel.ld", TemplateFamily::Ld),                                                                           // | || [A.2] SA_CD2    ||
+        ("kernel.ld", TemplateFamily::Ld), ("cpisi.service", TemplateFamily::Systemd),                               // | || [A.2] SA_CD2    ||
     ];                                                                                                               // | || [A.2] SA_CE     ||
     if !is_complete_profile_count(cases.len()) { return Err("E-FMT-0101"); }                                         // | || [A.2] SA_LN     ||
     for (p, want) in cases {                                                                                         // | || [A.2] SA_LP     ||

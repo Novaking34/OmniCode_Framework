@@ -1,0 +1,72 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Systemd Unit QA Bench      | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Emerge | [A.5] Proof | [A.6]    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Systemd Unit Bench (class=systemd_audit.service | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]-----+ || [MIN/REQ] A.0   ||
+# || | - [class]   systemd_audit.<service|timer> : Non-destructive unit verification, T4 exit map & Proof Sheet bench.  | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass  : `systemd-analyze verify` & `omnicheck systemd -v` exit `0`.      | || [A.0] STEP_1    ||
+# || | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail   : Rejects inline `#`, raw secrets & missing `[Unit]`/`[Service]`.  | || [A.0] STEP_2    ||
+# || | - [A.3]     [STD]     [ASSERT]   Signal Triad : Quad-State POSIX exits `0/1/2` + `DAR_MAP 1..4` `[E-LANG-150*]`. | || [A.0] STEP_3    ||
+# || | - [A.4]     [STD]     [EMERGE]   Unit Health  : `systemctl is-active` & `journalctl` liveness one layer up.      | || [A.0] STEP_4    ||
+# || | - [A.5]     [MIN/REQ] [PROOF]    Proof Sheet  : Valid + Sound static/runtime verification receipt pre-Closing.   | || [A.0] STEP_5    ||
+# || | - [A.6]     [MIN/REQ] [WHY]      Tri-Aud/Seal : Everyday + Intermediate + Senior/CPI-SI WHY & `@audit_contract`. | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (Systemd INI & Framework Verification) | Z=0 ALWAYS_PASS ]---+ || [MIN/REQ] A.1   ||
+# || | DOC: WHAT - Verifies column-1 `#` frames, bare `<=100`-col INI lines, `systemd-analyze verify` & `omnicheck`.    | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Syntax or inline `#` faults prevent systemd from activating the unit cleanly on boot or login.       | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Static non-destructive verification via `systemd-analyze verify` and `omnicheck systemd -v`.         | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Static Unit Syntax & Framework Verification Checks ]------------------------------------------------ | || [A.1.1] VERIFY  ||
+# || | - - [ Group A.1.1.a: `systemd-analyze verify` & `omnicheck systemd` ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+# || | VERIFY_1  : `systemd-analyze --user verify <unit.service>` exits `0` with zero INI syntax errors.                | || [A.1] VER_1     ||
+# || | VERIFY_2  : `omnicheck systemd -v` + `omnicheck seal --verify` score `5/5 +1:STANDARD` with V2 HMAC96 green.     | || [A.1] VER_2     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [MIN/REQ] [VALIDATE] Section 2 - Never Fail (Inline `#` & Secret Quarantine) | Z=0 NEVER_FAIL ]---------+ || [MIN/REQ] A.2   ||
+# || | DOC: WHAT - Rejects inline `#` on INI lines, raw API keys in `Environment=`, and missing `[Unit]`/`[Service]`.   | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Systemd treats inline `#` as literal value text and raw keys in git violate secret quarantine.       | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforced via `EnvironmentFile=-`, `ExecCondition`, `NoNewPrivileges=yes` & `[E-LANG-1501..1502]`.    | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Preflight & Secret Quarantine Checks ]-------------------------------------------------- | || [A.2.1] VALID   ||
+# || | - - [ Group A.2.1.a: Optional Vault, Zero Inline Hash & Hardening Invariants ] - - - - - - - - - - - - - - - -   | || [GRP] A.2.1.a   ||
+# || | VALIDATE_1: Inline `#` on active INI line triggers `[E-LANG-1502 | -1:ROLLBACK]` before installation.            | || [A.2] VAL_1     ||
+# || | VALIDATE_2: Missing optional `EnvironmentFile=-` degrades calmly; `NoNewPrivileges=yes` & exit `2` halt locked.  | || [A.2] VAL_2     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [STD] [ASSERT] Section 3 - Quad-State T4 Exit Lattice & DAR_MAP | Z=0 ASSERTIONS ]----------------------+ || [STD] A.3 TRIAD ||
+# || | DOC: WHAT - Maps systemd POSIX exit codes (`0`/`1`/`2`) onto OmniCode T4 states and 4 `DAR_MAP` repair targets.  | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Turns `journalctl` and `omnicheck systemd` failures directly into localized Block repairs.           | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Pairs `Restart=on-failure`, `RestartPreventExitStatus=2` & `SyslogIdentifier` with DAR table.        | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Four-Signal Quad & O(1) Service DAR_MAP Table ]----------------------------------------------------- | || [A.3.1] DAR_MAP ||
+# || | - - [ Group A.3.1.a: Signal Semantics & Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+# || | SIGNALS  : +1:CLEAR (unit active) | 0:CATCH (Condition/standby) | -1:THROW (exit 1) | NULL:TRIPWIRE (exit 2)     | || [A.3] SIG_QUAD  ||
+# || | DAR_MAP 1: sec=A.1 | code=E-LANG-1501 | target=unit_or_section  | res=R20 | restore=add [Unit]/[Service] | h=1   | || [A.3] DAR_1     ||
+# || | DAR_MAP 2: sec=A.2 | code=E-LANG-1502 | target=inline_hash_key  | res=R10 | restore=strip inline #/key   | h=1   | || [A.3] DAR_2     ||
+# || | DAR_MAP 3: sec=A.3 | code=W-LANG-1503 | target=hardening_doc    | res=R15 | restore=add NoNewPrivileges  | h=0   | || [A.3] DAR_3     ||
+# || | DAR_MAP 4: sec=A.4 | code=E-LANG-1504 | target=self_audit_halt  | res=R5  | restore=inspect journalctl   | h=2   | || [A.3] DAR_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [STD] [EMERGE] Section 4 - Live Activation & Track 7 Sweep Parity | Z=0 EMERGENCE ]---------------------+ || [STD] A.4 EMRG  ||
+# || | DOC: WHAT - Verifies installed unit activates cleanly under systemd and sweeps green in `omnicheck track`.       | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Confirms static unit structure matches live OS supervision one layer up without regression.          | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Non-destructive `systemctl is-active` + `omnicheck systemd -v` & `omnicheck track -v`.               | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Supervision & Track Sweep Composition ]------------------------------------------------ | || [A.4.1] EMERGE  ||
+# || | - - [ Group A.4.1.a: Unit Activation & Track 7 Parity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+# || | EMERGE_1  : `systemctl --user status <unit>` reports clean activation with zero journald syntax warnings.        | || [A.4] EMRG_1    ||
+# || | EMERGE_2  : `omnicheck track -v` sweeps every unit under `infra/systemd/` at `5/5 +1:STANDARD` with `0` errors.  | || [A.4] EMRG_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [MIN/REQ] [PROOF] Systemd Unit Proof Sheet | Z=0 PROOF_SHEET ]------------------------------------------+ || [MIN/REQ] A.5   ||
+# || | DOC: WHAT - Synthesizes Sections A.1..A.4 into one deterministic Proof Sheet receipt ahead of `[Install]`.       | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Certifies INI validity, secret quarantine, hardening, and supervision readiness pre-enablement.      | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Reconciled with Block 5 `C.3` Proof Card and verified by `omnicheck systemd -v` & `seal --verify`.   | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Receipt ]----------------------------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Quad-Section Systemd Unit Proof Verdict ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.5.1.a   ||
+# || | PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | VALIDITY=VALID | SOUNDNESS=SOUND    | || [A.5] PROOF_1   ||
+# || | T4_VERDICT : +1:PROCEED (systemd-analyze verify=0 | omnicheck systemd=5/5 +1:STANDARD | seal=V2)                 | || [A.5] PROOF_2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [MIN/REQ] [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - -+ || [MIN/REQ] A.6   ||
+# ||   : For Everyday Builders: Proves the background service is syntactically clean, safe, and free of leaked keys.    : || [A.6] HUMAN     ||
+# ||   : For Intermediate Developers: Pairs `systemd-analyze verify` with `omnicheck systemd -v` (`E-LANG-1501..1504`), : || [A.6] INTERMED  ||
+# ||   :   hardening checks, and `DAR_MAP 1..4` journal coordinates before enabling the unit in Block 5 `[Install]`.    : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `systemd_audit.service` bench gating 4-section proofs,   : || [A.6] ENGINE    ||
+# ||   :   zero inline `#`, secret quarantine, and T4 exit `2` halt protection across Track 7 & MillenniumOS units.     : || [A.6] ENGINE+   ||
+# ||   : @audit_contract class=systemd_audit.service | archetype=operational | verify=true | validate=true              : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | proof_sheet=true | dar_table=true | no_leak=true     : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | audience=tri | schema_tier=template_schema | subsections=5 | groups=5  : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+

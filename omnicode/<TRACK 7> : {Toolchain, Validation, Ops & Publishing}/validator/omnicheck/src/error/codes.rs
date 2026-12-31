@@ -2132,6 +2132,78 @@ pub const DIAG_LANG_LD_ASSERT_OR_DOC_WARN: OmniDiagCode = OmniDiagCode::with_tru
 pub const DIAG_LANG_LD_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] L1404_1   ||
     DiagLevel::Error, DiagDomain::TraditionalLang, 1404, Tryte5Trunk::Halt,                                          // | || [O.4] L1404_2   ||
 );                                                                                                                   // | || [O.4] L1404_E   ||
+/**
+ * `[E-LANG-1501 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Systemd unit/section or INI err.
+ */                                                                                                                  // | || [O.4] DOC_L1501 ||
+pub const DIAG_LANG_SYSTEMD_UNIT_OR_SECTION: OmniDiagCode = OmniDiagCode::with_trunk(                                // | || [O.4] L1501_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1501, Tryte5Trunk::Rollback,                                      // | || [O.4] L1501_2   ||
+);                                                                                                                   // | || [O.4] L1501_E   ||
+/**
+ * `[E-LANG-1502 | Tryte5 247/0xF7 EscapeDomain | -1:ROLLBACK]`: Systemd inline `#` or raw secret.
+ */                                                                                                                  // | || [O.4] DOC_L1502 ||
+pub const DIAG_LANG_SYSTEMD_INLINE_HASH_OR_SECRET: OmniDiagCode = OmniDiagCode::with_trunk(                          // | || [O.4] L1502_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1502, Tryte5Trunk::EscapeDomain,                                  // | || [O.4] L1502_2   ||
+);                                                                                                                   // | || [O.4] L1502_E   ||
+/**
+ * `[W-LANG-1503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Systemd missing hardening or docblock warning.
+ */                                                                                                                  // | || [O.4] DOC_L1503 ||
+pub const DIAG_LANG_SYSTEMD_HARDENING_OR_DOC_WARN: OmniDiagCode = OmniDiagCode::with_trunk(                          // | || [O.4] L1503_1   ||
+    DiagLevel::Warn, DiagDomain::TraditionalLang, 1503, Tryte5Trunk::Await,                                          // | || [O.4] L1503_2   ||
+);                                                                                                                   // | || [O.4] L1503_E   ||
+/**
+ * `[E-LANG-1504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `traditional::systemd` self-audit halt.
+ */                                                                                                                  // | || [O.4] DOC_L1504 ||
+pub const DIAG_LANG_SYSTEMD_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                // | || [O.4] L1504_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1504, Tryte5Trunk::Halt,                                          // | || [O.4] L1504_2   ||
+);                                                                                                                   // | || [O.4] L1504_E   ||
+/**
+ * `[E-LANG-1601 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: YAML literal TAB or mapping syntax err.
+ */                                                                                                                  // | || [O.4] DOC_L1601 ||
+pub const DIAG_LANG_YAML_SYNTAX_OR_TAB: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] L1601_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1601, Tryte5Trunk::Rollback,                                      // | || [O.4] L1601_2   ||
+);                                                                                                                   // | || [O.4] L1601_E   ||
+/**
+ * `[E-LANG-1602 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: YAML right wall or >100-col drift.
+ */                                                                                                                  // | || [O.4] DOC_L1602 ||
+pub const DIAG_LANG_YAML_BORDER_OR_WIDTH: OmniDiagCode = OmniDiagCode::with_trunk(                                   // | || [O.4] L1602_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1602, Tryte5Trunk::TrapBounds,                                    // | || [O.4] L1602_2   ||
+);                                                                                                                   // | || [O.4] L1602_E   ||
+/**
+ * `[E-LANG-1603 | Tryte5 247/0xF7 EscapeDomain | -1:ROLLBACK]`: YAML raw secret or missing docs.
+ */                                                                                                                  // | || [O.4] DOC_L1603 ||
+pub const DIAG_LANG_YAML_SECRET_OR_DOC_WARN: OmniDiagCode = OmniDiagCode::with_trunk(                                // | || [O.4] L1603_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1603, Tryte5Trunk::EscapeDomain,                                  // | || [O.4] L1603_2   ||
+);                                                                                                                   // | || [O.4] L1603_E   ||
+/**
+ * `[E-LANG-1604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `traditional::yaml` self-audit halt.
+ */                                                                                                                  // | || [O.4] DOC_L1604 ||
+pub const DIAG_LANG_YAML_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                   // | || [O.4] L1604_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1604, Tryte5Trunk::Halt,                                          // | || [O.4] L1604_2   ||
+);                                                                                                                   // | || [O.4] L1604_E   ||
+/**
+ * `[E-LANG-1701 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Modelfile missing FROM or `"""`.
+ */                                                                                                                  // | || [O.4] DOC_L1701 ||
+pub const DIAG_LANG_MODELFILE_FROM_OR_SYNTAX: OmniDiagCode = OmniDiagCode::with_trunk(                               // | || [O.4] L1701_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1701, Tryte5Trunk::Rollback,                                      // | || [O.4] L1701_2   ||
+);                                                                                                                   // | || [O.4] L1701_E   ||
+/**
+ * `[E-LANG-1702 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Modelfile wall or >100-col err.
+ */                                                                                                                  // | || [O.4] DOC_L1702 ||
+pub const DIAG_LANG_MODELFILE_BORDER_OR_WIDTH: OmniDiagCode = OmniDiagCode::with_trunk(                              // | || [O.4] L1702_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1702, Tryte5Trunk::TrapBounds,                                    // | || [O.4] L1702_2   ||
+);                                                                                                                   // | || [O.4] L1702_E   ||
+/**
+ * `[W-LANG-1703 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Modelfile missing PARAMETER chassis floor.
+ */                                                                                                                  // | || [O.4] DOC_L1703 ||
+pub const DIAG_LANG_MODELFILE_CHASSIS_OR_DOC_WARN: OmniDiagCode = OmniDiagCode::with_trunk(                          // | || [O.4] L1703_1   ||
+    DiagLevel::Warn, DiagDomain::TraditionalLang, 1703, Tryte5Trunk::Await,                                          // | || [O.4] L1703_2   ||
+);                                                                                                                   // | || [O.4] L1703_E   ||
+/**
+ * `[E-LANG-1704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `traditional::modelfile` self-audit halt.
+ */                                                                                                                  // | || [O.4] DOC_L1704 ||
+pub const DIAG_LANG_MODELFILE_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                              // | || [O.4] L1704_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1704, Tryte5Trunk::Halt,                                          // | || [O.4] L1704_2   ||
+);                                                                                                                   // | || [O.4] L1704_E   ||
 // || | - - [ Group O.4.2.i: Wing-7C OmniCode Native Language Presets (`E/W-OMNI-0101..0804`) ] - - - - - - - - - - -   | || [GRP] O.4.2.i   ||
 /**
  * `[E-OMNI-0101 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `.omni` transition or lane syntax.
@@ -2325,22 +2397,22 @@ pub const DIAG_OMNI_LANGS_HUB_PARTIAL: OmniDiagCode = OmniDiagCode::with_trunk( 
 pub const DIAG_OMNI_LANGS_HUB_REGISTRY: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] N0804_1   ||
     DiagLevel::Error, DiagDomain::OmniCodeLang, 804, Tryte5Trunk::TrapParityCrc,                                     // | || [O.4] N0804_2   ||
 );                                                                                                                   // | || [O.4] N0804_E   ||
-// || | - - [ Group O.4.2.j: Authoritative 88-Entry Rung-7 Language Wings Distinct Registry ] - - - - - - - - - - - -   | || [GRP] O.4.2.j   ||
+// || | - - [ Group O.4.2.j: Authoritative 100-Entry Rung-7 Language Wings Distinct Registry ] - - - - - - - - - - - -  | || [GRP] O.4.2.j   ||
 /**
- * Authoritative table of all `88` distinct `(DiagDomain, subcode)` presets across Wings `7B`/`7C`.
+ * Authoritative table of all `100` distinct `(DiagDomain, subcode)` presets across Wings `7B`/`7C`.
  *
- * Covers all `13` traditional capsules + `traditional/mod.rs` (`56` `LANG` codes) and all `6`
+ * Covers all `16` traditional capsules + `traditional/mod.rs` (`68` `LANG` codes) and all `6`
  * OmniCode capsules + `omnicode/mod.rs` + `languages/mod.rs` (`32` `OMNI` codes).
  *
  * # Value & Invariants
- * - Exact length `88` (`[OmniDiagCode; 88]`); verified valid, non-`TrapReserved` (`!= 254`), and
+ * - Exact length `100` (`[OmniDiagCode; 100]`); verified valid, non-`TrapReserved` (`!= 254`), and
  *   pairwise disjoint both internally and against [`ALL_RUNG0_TO_6_DIAG_CODES`] in Block 4.
  *
  * # Diagnostic & DAR Codes
  * - `[E-CORE-0103 | Tryte5 243/0xF3 Halt | NULL:HALT]`: invalid entry or `(domain, subcode)`
  *   collision detected by [`codes_self_audit`].
  */                                                                                                                  // | || [O.4] DOC_AL7   ||
-pub const ALL_RUNG7_LANG_DIAG_CODES: [OmniDiagCode; 88] = [                                                          // | || [O.4] AL7_00    ||
+pub const ALL_RUNG7_LANG_DIAG_CODES: [OmniDiagCode; 100] = [                                                         // | || [O.4] AL7_00    ||
     DIAG_LANG_C_HEADER_GUARD, DIAG_LANG_C_FORBIDDEN_CONSTRUCT, DIAG_LANG_C_DOCSTRING_DRIFT,                          // | || [O.4] AL7_01    ||
     DIAG_LANG_C_SELF_AUDIT_HALT, DIAG_LANG_RUST_UNSAFE_OR_DEP, DIAG_LANG_RUST_GEOMETRY_OR_LEAK,                      // | || [O.4] AL7_02    ||
     DIAG_LANG_RUST_DOCSTRING_WARN, DIAG_LANG_RUST_SELF_AUDIT_HALT, DIAG_LANG_GO_CGO_OR_EXT_DEP,                      // | || [O.4] AL7_03    ||
@@ -2361,6 +2433,12 @@ pub const ALL_RUNG7_LANG_DIAG_CODES: [OmniDiagCode; 88] = [                     
     DIAG_LANG_ASM_DIRECTIVE_OR_BITS, DIAG_LANG_ASM_WX_STACK_OR_ALLOC, DIAG_LANG_ASM_DOCBLOCK_WARN,                   // | || [O.4] AL7_17A   ||
     DIAG_LANG_ASM_SELF_AUDIT_HALT, DIAG_LANG_LD_ENTRY_OR_SECTIONS, DIAG_LANG_LD_WX_OR_OVERLAP,                       // | || [O.4] AL7_17B   ||
     DIAG_LANG_LD_ASSERT_OR_DOC_WARN, DIAG_LANG_LD_SELF_AUDIT_HALT,                                                   // | || [O.4] AL7_17C   ||
+    DIAG_LANG_SYSTEMD_UNIT_OR_SECTION, DIAG_LANG_SYSTEMD_INLINE_HASH_OR_SECRET,                                      // | || [O.4] AL7_17D   ||
+    DIAG_LANG_SYSTEMD_HARDENING_OR_DOC_WARN, DIAG_LANG_SYSTEMD_SELF_AUDIT_HALT,                                      // | || [O.4] AL7_17E   ||
+    DIAG_LANG_YAML_SYNTAX_OR_TAB, DIAG_LANG_YAML_BORDER_OR_WIDTH,                                                    // | || [O.4] AL7_17F   ||
+    DIAG_LANG_YAML_SECRET_OR_DOC_WARN, DIAG_LANG_YAML_SELF_AUDIT_HALT,                                               // | || [O.4] AL7_17G   ||
+    DIAG_LANG_MODELFILE_FROM_OR_SYNTAX, DIAG_LANG_MODELFILE_BORDER_OR_WIDTH,                                         // | || [O.4] AL7_17H   ||
+    DIAG_LANG_MODELFILE_CHASSIS_OR_DOC_WARN, DIAG_LANG_MODELFILE_SELF_AUDIT_HALT,                                    // | || [O.4] AL7_17I   ||
     DIAG_OMNI_ASM_TRANSITION_OR_LANE, DIAG_OMNI_ASM_MODAL_OR_CONTAINER, DIAG_OMNI_ASM_WX_OR_CLASS,                   // | || [O.4] AL7_18    ||
     DIAG_OMNI_ASM_SELF_AUDIT_HALT, DIAG_OMNI_TAPE_SPINE_ORDER, DIAG_OMNI_TAPE_CLAUSE_OR_LOWER,                       // | || [O.4] AL7_19    ||
     DIAG_OMNI_TAPE_WX_OR_CLASS, DIAG_OMNI_TAPE_SELF_AUDIT_HALT, DIAG_OMNI_BRIDGE_EXT_UNKNOWN,                        // | || [O.4] AL7_20    ||
@@ -3936,6 +4014,9 @@ pub fn codes_self_audit() -> Result<(), &'static str> {                         
         || DIAG_LANG_TRAD_HUB_HALT.format_tag() != "E-LANG-1201"                                                     // | || [A.2] SA_L2     ||
         || DIAG_LANG_ASM_DIRECTIVE_OR_BITS.format_tag() != "E-LANG-1301"                                             // | || [A.2] SA_L2A    ||
         || DIAG_LANG_LD_ENTRY_OR_SECTIONS.format_tag() != "E-LANG-1401"                                              // | || [A.2] SA_L2B    ||
+        || DIAG_LANG_SYSTEMD_UNIT_OR_SECTION.format_tag() != "E-LANG-1501"                                           // | || [A.2] SA_L2C    ||
+        || DIAG_LANG_YAML_SYNTAX_OR_TAB.format_tag() != "E-LANG-1601"                                                // | || [A.2] SA_L2D    ||
+        || DIAG_LANG_MODELFILE_FROM_OR_SYNTAX.format_tag() != "E-LANG-1701"                                          // | || [A.2] SA_L2E    ||
         || DIAG_OMNI_ASM_TRANSITION_OR_LANE.format_tag() != "E-OMNI-0101"                                            // | || [A.2] SA_L3     ||
         || DIAG_OMNI_LANGS_HUB_HALT.format_tag() != "E-OMNI-0801"                                                    // | || [A.2] SA_L4     ||
         || DIAG_TRCK_TYPES_POLICY_DRIFT.format_tag() != "E-TRCK-0101"                                                // | || [A.2] SA_T1     ||
@@ -4090,9 +4171,12 @@ mod tests {                                                                     
             assert!(!dom.prefix().is_empty());                                                                       // | || [A.4] T3_PFX    ||
         }                                                                                                            // | || [A.4] T3_LPE    ||
         assert_eq!(ALL_RUNG0_TO_6_DIAG_CODES.len(), 166);                                                            // | || [A.4] T3_ALL    ||
-        assert_eq!(ALL_RUNG7_LANG_DIAG_CODES.len(), 88);                                                             // | || [A.4] T3_AL7    ||
+        assert_eq!(ALL_RUNG7_LANG_DIAG_CODES.len(), 100);                                                            // | || [A.4] T3_AL7    ||
         assert_eq!(DIAG_LANG_ASM_DIRECTIVE_OR_BITS.format_tag(), "E-LANG-1301");                                     // | || [A.4] T3_ASM    ||
         assert_eq!(DIAG_LANG_LD_ENTRY_OR_SECTIONS.format_tag(), "E-LANG-1401");                                      // | || [A.4] T3_LD     ||
+        assert_eq!(DIAG_LANG_SYSTEMD_UNIT_OR_SECTION.format_tag(), "E-LANG-1501");                                   // | || [A.4] T3_SYSD   ||
+        assert_eq!(DIAG_LANG_YAML_SYNTAX_OR_TAB.format_tag(), "E-LANG-1601");                                        // | || [A.4] T3_YAML   ||
+        assert_eq!(DIAG_LANG_MODELFILE_FROM_OR_SYNTAX.format_tag(), "E-LANG-1701");                                  // | || [A.4] T3_MDLF   ||
         assert_eq!(ALL_RUNG8_TRACK_DIAG_CODES.len(), 28);                                                            // | || [A.4] T3_AL8    ||
         assert_eq!(ALL_RUNG7A_FMT_DIAG_CODES.len(), 28);                                                             // | || [A.4] T3_AL7A   ||
         assert_eq!(ALL_RUNG9_TO_11_CLI_DIAG_CODES.len(), 44);                                                        // | || [A.4] T3_AL9    ||

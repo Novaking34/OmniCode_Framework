@@ -222,11 +222,11 @@ pub const TOOLCHAIN_STAGES: [ToolchainStageSpec; CLI_CHAIN_STAGE_COUNT] = [     
     },                                                                                                               // | || [O.4] S3_E      ||
     ToolchainStageSpec {                                                                                             // | || [O.4] S4_0      ||
         id: "auditors", command: "auditors",                                                                         // | || [O.4] S4_1      ||
-        summary: "Inspect all 25 registered auditors and 27 Option A fmt profiles",                                  // | || [O.4] S4_2      ||
+        summary: "Inspect all 28 registered auditors and 28 Option A fmt profiles",                                  // | || [O.4] S4_2      ||
     },                                                                                                               // | || [O.4] S4_E      ||
     ToolchainStageSpec {                                                                                             // | || [O.4] S5_0      ||
         id: "fmt", command: "fmt",                                                                                   // | || [O.4] S5_1      ||
-        summary: "Format or verify 143-col Option A framing across 27 profiles",                                     // | || [O.4] S5_2      ||
+        summary: "Format or verify 143-col Option A framing across 28 profiles",                                     // | || [O.4] S5_2      ||
     },                                                                                                               // | || [O.4] S5_E      ||
     ToolchainStageSpec {                                                                                             // | || [O.4] S6_0      ||
         id: "seal", command: "seal",                                                                                 // | || [O.4] S6_1      ||

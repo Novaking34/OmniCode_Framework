@@ -384,10 +384,10 @@ pub const FOUNDATION_WATCH_PATHS: [&str; 16] = [                                
     "src/bin",                                                                                                       // | || [PIN] FWP_16    ||
 ];                                                                                                                   // | || [PIN] FWP_E     ||
 /**
- * One hundred fifty-six sealed public foundation files watched by [`probe_foundation_rungs`].
+ * One hundred sixty-eight sealed public foundation files watched by [`probe_foundation_rungs`].
  *
  * # Value & Invariants
- * - Exact `156` tracked crate-relative paths across `registry.toml`, Rungs `1..=8` (`141`),
+ * - Exact `168` tracked crate-relative paths across `registry.toml`, Rungs `1..=8` (`153`),
  *   Rung `9` `src/cli/` (`8`), Rung `10` `src/lib.rs` (`1`), and Rung `11` bins (`5`);
  *   deliberately excludes `.gitignore`d `src/scripture/cipher.rs` so Mode B stays green.
  *
@@ -395,7 +395,7 @@ pub const FOUNDATION_WATCH_PATHS: [&str; 16] = [                                
  * - `[E-SEAL-0004 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: any listed public file missing.
  * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: clean Mode B standby without `cipher.rs`.
  */                                                                                                                  // | || [O.3] DOC_SFF   ||
-pub const SEALED_FOUNDATION_FILES: [&str; 156] = [                                                                   // | || [PIN] SFF_0     ||
+pub const SEALED_FOUNDATION_FILES: [&str; 168] = [                                                                   // | || [PIN] SFF_0     ||
     "src/registry.toml",                                                                                             // | || [PIN] SFF_1     ||
     "src/error/codes.rs",                                                                                            // | || [PIN] SFF_2     ||
     "src/error/dar_ticket.rs",                                                                                       // | || [PIN] SFF_3     ||
@@ -485,6 +485,10 @@ pub const SEALED_FOUNDATION_FILES: [&str; 156] = [                              
     "src/auditors/languages/traditional/md/scan.rs",                                                                 // | || [PIN] SFF_79    ||
     "src/auditors/languages/traditional/md/verify.rs",                                                               // | || [PIN] SFF_80    ||
     "src/auditors/languages/traditional/md/mod.rs",                                                                  // | || [PIN] SFF_81    ||
+    "src/auditors/languages/traditional/modelfile/types.rs",                                                         // | || [PIN] SFF_81A   ||
+    "src/auditors/languages/traditional/modelfile/scan.rs",                                                          // | || [PIN] SFF_81B   ||
+    "src/auditors/languages/traditional/modelfile/verify.rs",                                                        // | || [PIN] SFF_81C   ||
+    "src/auditors/languages/traditional/modelfile/mod.rs",                                                           // | || [PIN] SFF_81D   ||
     "src/auditors/languages/traditional/rust/types.rs",                                                              // | || [PIN] SFF_82    ||
     "src/auditors/languages/traditional/rust/scan.rs",                                                               // | || [PIN] SFF_83    ||
     "src/auditors/languages/traditional/rust/verify.rs",                                                             // | || [PIN] SFF_84    ||
@@ -493,10 +497,18 @@ pub const SEALED_FOUNDATION_FILES: [&str; 156] = [                              
     "src/auditors/languages/traditional/shell/scan.rs",                                                              // | || [PIN] SFF_87    ||
     "src/auditors/languages/traditional/shell/verify.rs",                                                            // | || [PIN] SFF_88    ||
     "src/auditors/languages/traditional/shell/mod.rs",                                                               // | || [PIN] SFF_89    ||
+    "src/auditors/languages/traditional/systemd/types.rs",                                                           // | || [PIN] SFF_89A   ||
+    "src/auditors/languages/traditional/systemd/scan.rs",                                                            // | || [PIN] SFF_89B   ||
+    "src/auditors/languages/traditional/systemd/verify.rs",                                                          // | || [PIN] SFF_89C   ||
+    "src/auditors/languages/traditional/systemd/mod.rs",                                                             // | || [PIN] SFF_89D   ||
     "src/auditors/languages/traditional/toml/types.rs",                                                              // | || [PIN] SFF_90    ||
     "src/auditors/languages/traditional/toml/scan.rs",                                                               // | || [PIN] SFF_91    ||
     "src/auditors/languages/traditional/toml/verify.rs",                                                             // | || [PIN] SFF_92    ||
     "src/auditors/languages/traditional/toml/mod.rs",                                                                // | || [PIN] SFF_93    ||
+    "src/auditors/languages/traditional/yaml/types.rs",                                                              // | || [PIN] SFF_93A   ||
+    "src/auditors/languages/traditional/yaml/scan.rs",                                                               // | || [PIN] SFF_93B   ||
+    "src/auditors/languages/traditional/yaml/verify.rs",                                                             // | || [PIN] SFF_93C   ||
+    "src/auditors/languages/traditional/yaml/mod.rs",                                                                // | || [PIN] SFF_93D   ||
     "src/auditors/languages/traditional/mod.rs",                                                                     // | || [PIN] SFF_94    ||
     "src/auditors/languages/omnicode/omni/types.rs",                                                                 // | || [PIN] SFF_95    ||
     "src/auditors/languages/omnicode/omni/scan.rs",                                                                  // | || [PIN] SFF_96    ||
@@ -1170,7 +1182,7 @@ const _: () = assert!(                                                          
         && BUILD_BATON_RUNG0 == 0x0001                                                                               // | || [A.1] REV_R0    ||
         && SEALED_FOUNDATION_MASK == 0x3FFF                                                                          // | || [A.1] REV_FMK   ||
         && FOUNDATION_WATCH_PATHS.len() == 16                                                                        // | || [A.1] REV_FWP   ||
-        && SEALED_FOUNDATION_FILES.len() == 156                                                                      // | || [A.1] REV_SFF   ||
+        && SEALED_FOUNDATION_FILES.len() == 168                                                                      // | || [A.1] REV_SFF   ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(BUILD_EXIT_OK == 0 && BUILD_EXIT_ROLLBACK == 1 && BUILD_EXIT_HALT == 2);                     // ==| || [A.1] EXIT_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] T5_OPEN   ||
@@ -1186,7 +1198,7 @@ const _: () = assert!(core::mem::size_of::<BuildProofSheet>() == 16);           
  * # Value & Invariants
  * - Evaluates at compile time to `true` iff `BUILD_INTERFACE_REV == 5`, `BUILD_BATON_RUNG0 ==
  *   0x0001`, `SEALED_FOUNDATION_MASK == 0x3FFF`, `FOUNDATION_WATCH_PATHS.len() == 16`,
- *   `SEALED_FOUNDATION_FILES.len() == 156`, POSIX exits `0/1/2`, and 12B/16B POD sizes hold.
+ *   `SEALED_FOUNDATION_FILES.len() == 168`, POSIX exits `0/1/2`, and 12B/16B POD sizes hold.
  * - Consumed in `A.5` [`build_proof_sheet`] at zero runtime cost.
  *
  * # Diagnostic & DAR Codes
@@ -1196,7 +1208,7 @@ pub const BUILD_STATIC_PROOF_OK: bool = BUILD_INTERFACE_REV == 5                
     && BUILD_BATON_RUNG0 == 0x0001                                                                                   // | || [A.1] SPOK_2    ||
     && SEALED_FOUNDATION_MASK == 0x3FFF                                                                              // | || [A.1] SPOK_2B   ||
     && FOUNDATION_WATCH_PATHS.len() == 16                                                                            // | || [A.1] SPOK_2C   ||
-    && SEALED_FOUNDATION_FILES.len() == 156                                                                          // | || [A.1] SPOK_2D   ||
+    && SEALED_FOUNDATION_FILES.len() == 168                                                                          // | || [A.1] SPOK_2D   ||
     && BUILD_EXIT_OK == 0                                                                                            // | || [A.1] SPOK_3    ||
     && BUILD_EXIT_ROLLBACK == 1                                                                                      // | || [A.1] SPOK_4    ||
     && BUILD_EXIT_HALT == 2                                                                                          // | || [A.1] SPOK_5    ||

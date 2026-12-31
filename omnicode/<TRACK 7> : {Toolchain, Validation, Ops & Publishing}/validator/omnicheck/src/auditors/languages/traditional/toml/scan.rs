@@ -551,9 +551,11 @@ pub fn scan_toml_outcome(                                                       
         if let Some(rl) = rules {                                                                                    // | || [B.2] SC_FW0    ||
             let allow_root = declared_zero_deps_false && current_section == "dependencies"                           // | || [B.2] SC_FW1    ||
                 && path.is_none_or(|p| p.to_str().is_none_or(|s| !s.contains("<TRACK ")));                           // | || [B.2] SC_FW2    ||
+            let allow_internal = current_section == "dependencies"                                                   // | || [B.2] SC_FWI0   ||
+                && is_local_path_only_toml_dep(trimmed);                                                             // | || [B.2] SC_FWI1   ||
             let is_dep_sec = current_section == "dependencies"                                                       // | || [B.2] SC_FW3A   ||
                 || current_section == "dev-dependencies";                                                            // | || [B.2] SC_FW3B   ||
-            if rl.max_external_deps == 0 && !allow_root && is_dep_sec {                                              // | || [B.2] SC_FW4    ||
+            if rl.max_external_deps == 0 && !allow_root && !allow_internal && is_dep_sec {                           // | || [B.2] SC_FW4    ||
                 let msg = format!(                                                                                   // | || [B.2] SC_FW5A   ||
                     "Forbidden dependency entry inside [{current_section}]: {trimmed}",                              // | || [B.2] SC_FW5B   ||
                 );                                                                                                   // | || [B.2] SC_FW5    ||
@@ -574,6 +576,40 @@ pub fn scan_toml_outcome(                                                       
     }                                                                                                                // | || [B.2] SC_EFOR   ||
     TomlScanOutcome { flags, findings }                                                                            // ==| || [B.2] SC_RET    ||
 }                                                                                                                    // | || [B.2] FN_SCE    ||
+/**
+ * Checks whether a TOML `[dependencies]` entry binds strictly a relative local workspace crate
+ * (`name = { path = "../crate" }`) with zero third-party registry, SemVer, or git fields.
+ *
+ * # Arguments
+ * - `trimmed`: Comment-stripped trimmed TOML assignment line inside `[dependencies]`.
+ *
+ * # Returns
+ * `true` strictly for single-key `{ path = "../..." }` or `{ path = "./..." }` sibling crates.
+ *
+ * # Panics & Invariants
+ * Pure ASCII check; never panics; rejects SemVer, git, comma-separated, or absolute paths.
+ *
+ * # Diagnostic & DAR Codes
+ * Preserves `[E-LANG-0403 | Tryte5 243/0xF3 Halt]` for every external third-party dependency.
+ */                                                                                                                  // | || [B.2] DOC_LPD   ||
+fn is_local_path_only_toml_dep(trimmed: &str) -> bool {                                                              // | || [B.2] FN_LPD    ||
+    let Some((lhs, rhs)) = trimmed.split_once('=') else { return false; };                                           // | || [B.2] LPD_1     ||
+    let key = lhs.trim();                                                                                            // | || [B.2] LPD_2     ||
+    if key.is_empty() || !key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-') {                 // | || [B.2] LPD_3A    ||
+        return false;                                                                                                // | || [B.2] LPD_3B    ||
+    }                                                                                                                // | || [B.2] LPD_3E    ||
+    let Some(inner) = rhs.trim().strip_prefix('{').and_then(|s| s.strip_suffix('}')) else {                          // | || [B.2] LPD_4A    ||
+        return false;                                                                                                // | || [B.2] LPD_4B    ||
+    };                                                                                                               // | || [B.2] LPD_4E    ||
+    let inner = inner.trim();                                                                                        // | || [B.2] LPD_5     ||
+    if inner.contains(',') || inner.contains("://") { return false; }                                                // | || [B.2] LPD_6     ||
+    let Some((k, v)) = inner.split_once('=') else { return false; };                                                 // | || [B.2] LPD_7     ||
+    if k.trim() != "path" { return false; }                                                                          // | || [B.2] LPD_8     ||
+    let raw = v.trim();                                                                                              // | || [B.2] LPD_9     ||
+    let val = raw.strip_prefix('"').and_then(|s| s.strip_suffix('"'))                                                // | || [B.2] LPD_AA    ||
+        .or_else(|| raw.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')));                                      // | || [B.2] LPD_AB    ||
+    val.is_some_and(|p| (p.starts_with("../") || p.starts_with("./")) && p.len() > 3)                                // | || [B.2] LPD_AC    ||
+}                                                                                                                    // | || [B.2] FN_LPDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Cross-Pair Identity Extractor & Leaf Status Gate | Z=0 IDENTITY ]-----------------------------+ || [B.3] IDENTITY  ||
 // || | DOC: WHAT - Exposes `extract_toml_data_identity` and `eval_toml_scan_status`.                                   | || [B.3] DOC_WHAT  ||

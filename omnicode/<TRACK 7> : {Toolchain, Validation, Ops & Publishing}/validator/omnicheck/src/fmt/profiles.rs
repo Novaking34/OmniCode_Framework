@@ -114,8 +114,8 @@ pub use super::types::{                                                         
 };                                                                                                                   // | || [O.1] RE_TYE    ||
 use super::zones::{                                                                                                  // | || [O.1] USE_ZN0   ||
     extract_block1_at_tag_key, extract_chamber_markers, has_contract_marker_line,                                    // | || [O.1] USE_ZN1   ||
-    has_z_relief_line, is_bare_shebang_line, is_bedrock_chamber, is_hull_cap_candidate,                              // | || [O.1] USE_ZN2   ||
-    split_active_code_marker, split_comment_envelope,                                                                // | || [O.1] USE_ZN3   ||
+    has_z_relief_line, is_bare_shebang_line, is_bare_systemd_ini_line, is_bedrock_chamber,                           // | || [O.1] USE_ZN2   ||
+    is_hull_cap_candidate, split_active_code_marker, split_comment_envelope,                                         // | || [O.1] USE_ZN3   ||
 };                                                                                                                   // | || [O.1] USE_ZNE   ||
 use crate::common::lex::is_multiline_doc_window_open;                                                                // | || [O.1] USE_LEX   ||
 use crate::common::paths::{is_c_sub_orchestrator_path, is_makefile_forwarder_path};                                  // | || [O.1] USE_PTH   ||
@@ -349,6 +349,14 @@ pub(super) const EMBEDDED_LD_BLOCKS: [&str; 5] = [                              
     include_str!("../../../templates/ld/audit_block.ld"),                                                            // | || [O.2] E27_4     ||
     include_str!("../../../templates/ld/closing_block.ld"),                                                          // | || [O.2] E27_5     ||
 ];                                                                                                                   // | || [O.2] E27_E     ||
+/** Embedded compile-time Systemd `.service`/`.timer` 5-Block Option A templates. */                                 // | || [O.2] DOC_E28   ||
+pub(super) const EMBEDDED_SYSTEMD_BLOCKS: [&str; 5] = [                                                              // | || [O.2] E28_0     ||
+    include_str!("../../../templates/systemd/metadata_block.service"),                                               // | || [O.2] E28_1     ||
+    include_str!("../../../templates/systemd/opening_block.service"),                                                // | || [O.2] E28_2     ||
+    include_str!("../../../templates/systemd/body_block.service"),                                                   // | || [O.2] E28_3     ||
+    include_str!("../../../templates/systemd/audit_block.service"),                                                  // | || [O.2] E28_4     ||
+    include_str!("../../../templates/systemd/closing_block.service"),                                                // | || [O.2] E28_5     ||
+];                                                                                                                   // | || [O.2] E28_E     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Revision Pins & Relative Disk Template Path Tables (`24` Profiles) | Z=0 PATHS ]-----------------------+ || [O.3] PATHS     ||
 // || | DOC: WHAT - Pins `FMT_PROFILES_REV == 5`, `FMT_PROFILES_BIT == 0x0004` & all 24 disk path arrays.               | || [O.3] DOC_WHAT  ||
@@ -483,12 +491,17 @@ const LD_TPL: [&str; 5] = [                                                     
     "ld/metadata_block.ld", "ld/opening_block.ld", "ld/body_block.ld",                                               // | || [O.3] F27_1     ||
     "ld/audit_block.ld", "ld/closing_block.ld",                                                                      // | || [O.3] F27_2     ||
 ];                                                                                                                   // | || [O.3] F27_E     ||
+const SYSTEMD_TPL: [&str; 5] = [                                                                                     // | || [O.3] F28_0     ||
+    "systemd/metadata_block.service", "systemd/opening_block.service",                                               // | || [O.3] F28_1     ||
+    "systemd/body_block.service", "systemd/audit_block.service",                                                     // | || [O.3] F28_2     ||
+    "systemd/closing_block.service",                                                                                 // | || [O.3] F28_3     ||
+];                                                                                                                   // | || [O.3] F28_E     ||
 const ALL_DISK_TEMPLATE_GROUPS: [[&str; 5]; ACTIVE_FMT_PROFILE_COUNT] = [                                            // | || [O.3] ALL_0     ||
     RUST_TPL, RUST_MOD_HUB_TPL, RUST_TEST_TPL, RUST_BIN_TPL, C_TPL, C_SUB_ORCH_TPL,                                  // | || [O.3] ALL_1     ||
     TOML_TPL, TOML_CARGO_TPL, TOML_CARGO_CFG_TPL, CMAKE_TPL, CMAKE_MOD_TPL, GO_TPL,                                  // | || [O.3] ALL_2     ||
     GO_MOD_TPL, GO_CMD_TPL, FRAME_TPL, SLATE_TPL, SLATE_CMAKE_TPL, TABLET_TPL,                                       // | || [O.3] ALL_3     ||
     MAKEFILE_TPL, MAKEFILE_FWD_TPL, SHELL_TPL, SHELL_RUNNER_TPL, OMNI_TPL, TAPE_TPL,                                 // | || [O.3] ALL_4     ||
-    ASM_TPL, ASM_GAS_TPL, LD_TPL,                                                                                    // | || [O.3] ALL_5     ||
+    ASM_TPL, ASM_GAS_TPL, LD_TPL, SYSTEMD_TPL,                                                                       // | || [O.3] ALL_5     ||
 ];                                                                                                                   // | || [O.3] ALL_E     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: `FmtTemplateSet` (24 Profiles) & 12B/16B Leaf PODs | Z=0 TYPES ]---------------------------------------+ || [O.4] TYPES     ||
@@ -560,6 +573,8 @@ pub struct FmtTemplateSet {                                                     
     pub asm_gas: FmtTemplateProfile,                                                                                 // | || [O.4] S26V      ||
     /** Target profile derived from `templates/ld/{metadata..closing}_block.ld`. */                                  // | || [O.4] S27       ||
     pub ld: FmtTemplateProfile,                                                                                      // | || [O.4] S27V      ||
+    /** Target profile derived from `templates/systemd/{metadata..closing}_block.service`. */                        // | || [O.4] S28       ||
+    pub systemd: FmtTemplateProfile,                                                                                 // | || [O.4] S28V      ||
 }                                                                                                                  // ==| || [O.4] SET_END   ||
 // || | - - [ Group O.4.1.b: `FmtProfilesStatus`, 12B Card & 16B Proof Sheet ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.b   ||
 /**
@@ -838,6 +853,17 @@ impl FmtTemplateProfile {                                                       
                     }                                                                                                // | || [B.2] SHB_7     ||
                     continue;                                                                                        // | || [B.2] SHB_8     ||
                 }                                                                                                    // | || [B.2] SHB_E     ||
+                if is_bare_systemd_ini_line(family, line) {                                                          // | || [B.2] SDI_0     ||
+                    if !line.is_ascii() || line.len() > MAX_LINE_COLS                                                // | || [B.2] SDI_1     ||
+                        || line.len() != line.trim_end().len()                                                       // | || [B.2] SDI_2     ||
+                    {                                                                                                // | || [B.2] SDI_3     ||
+                        return Err(format!(                                                                          // | || [B.2] SDI_4     ||
+                            "template ({}) invalid bare systemd INI at {}:{}",                                       // | || [B.2] SDI_5     ||
+                            family.as_str(), idx + 1, lno + 1                                                        // | || [B.2] SDI_6     ||
+                        ));                                                                                          // | || [B.2] SDI_7     ||
+                    }                                                                                                // | || [B.2] SDI_8     ||
+                    continue;                                                                                        // | || [B.2] SDI_9     ||
+                }                                                                                                    // | || [B.2] SDI_E     ||
                 if allow_doc_win && !in_multiline_doc && is_multiline_doc_window_open(line) {                        // | || [B.2] MD_O0     ||
                     if !line.is_ascii() || line.len() > MAX_LINE_COLS                                                // | || [B.2] MD_O1     ||
                         || line.len() != line.trim_end().len()                                                       // | || [B.2] MD_O2     ||
@@ -1084,6 +1110,7 @@ impl FmtTemplateSet {                                                           
             asm: load(TemplateFamily::Asm, EMBEDDED_ASM_BLOCKS)?,                                                    // | || [B.3] EMB_25    ||
             asm_gas: load(TemplateFamily::AsmGas, EMBEDDED_ASM_GAS_BLOCKS)?,                                         // | || [B.3] EMB_26    ||
             ld: load(TemplateFamily::Ld, EMBEDDED_LD_BLOCKS)?,                                                       // | || [B.3] EMB_27    ||
+            systemd: load(TemplateFamily::Systemd, EMBEDDED_SYSTEMD_BLOCKS)?,                                        // | || [B.3] EMB_28    ||
         })                                                                                                         // ==| || [B.3] EMB_RET   ||
     }                                                                                                                // | || [B.3] FN_EMUE   ||
     /**
@@ -1168,6 +1195,7 @@ impl FmtTemplateSet {                                                           
             asm: load_disk_profile(dir, TemplateFamily::Asm, ASM_TPL)?,                                              // | || [B.3] DIR_25    ||
             asm_gas: load_disk_profile(dir, TemplateFamily::AsmGas, ASM_GAS_TPL)?,                                   // | || [B.3] DIR_26    ||
             ld: load_disk_profile(dir, TemplateFamily::Ld, LD_TPL)?,                                                 // | || [B.3] DIR_27    ||
+            systemd: load_disk_profile(dir, TemplateFamily::Systemd, SYSTEMD_TPL)?,                                  // | || [B.3] DIR_28    ||
         })                                                                                                         // ==| || [B.3] DIR_RET   ||
     }                                                                                                                // | || [B.3] FN_DIUE   ||
     /**
@@ -1226,6 +1254,7 @@ impl FmtTemplateSet {                                                           
             TemplateFamily::Asm => &self.asm,                                                                        // | || [B.3] PFP_25    ||
             TemplateFamily::AsmGas => &self.asm_gas,                                                                 // | || [B.3] PFP_26    ||
             TemplateFamily::Ld => &self.ld,                                                                          // | || [B.3] PFP_27    ||
+            TemplateFamily::Systemd => &self.systemd,                                                                // | || [B.3] PFP_28    ||
         }                                                                                                            // | || [B.3] PFP_ME    ||
     }                                                                                                                // | || [B.3] FN_PFPE   ||
     /**
@@ -1277,6 +1306,7 @@ impl FmtTemplateSet {                                                           
             (&self.shell, true), (&self.shell_runner, true),                                                         // | || [B.3] ALL_8     ||
             (&self.omni, false), (&self.tape, false),                                                                // | || [B.3] ALL_9     ||
             (&self.asm, true), (&self.asm_gas, true), (&self.ld, false),                                             // | || [B.3] ALL_A     ||
+            (&self.systemd, false),                                                                                  // | || [B.3] ALL_B     ||
         ]                                                                                                          // ==| || [B.3] ALL_RET   ||
     }                                                                                                                // | || [B.3] FN_ALLE   ||
 }                                                                                                                    // | || [B.3] IMPL_SETE ||
@@ -1343,7 +1373,7 @@ const _: () = assert!(core::mem::size_of::<FmtProfilesProofSheet>() == 16);     
 const _: () = assert!(core::mem::align_of::<FmtProfilesProofSheet>() == 4);                                          // | || [A.1] AL_PS     ||
 const _: () = assert!(FMT_PROFILES_REV == 5 && FMT_PROFILES_BIT == 0x0004);                                          // | || [A.1] PIN_REV   ||
 const _: () = assert!(ALL_DISK_TEMPLATE_GROUPS.len() == ACTIVE_FMT_PROFILE_COUNT);                                   // | || [A.1] PIN_GRP   ||
-const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123);                           // | || [A.1] PIN_CNT   ||
+const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 28 && ACTIVE_FMT_TEMPLATE_FILES == 128);                           // | || [A.1] PIN_CNT   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_D0    ||
     DIAG_FMT_PROF_MISSING_CAP_OR_BLK.subcode == 301                                                                  // | || [A.1] PIN_D1A   ||
         && DIAG_FMT_PROF_GEOM_OR_DOC_ERR.subcode == 302                                                              // | || [A.1] PIN_D1B   ||
@@ -1370,7 +1400,7 @@ pub const fn fmt_profiles_static_proof() -> bool {                              
     core::mem::size_of::<FmtProfilesFlightCard>() == 12                                                              // | || [A.1] SP_FC     ||
         && core::mem::size_of::<FmtProfilesProofSheet>() == 16                                                       // | || [A.1] SP_PS     ||
         && FMT_PROFILES_REV == 5 && FMT_PROFILES_BIT == 0x0004                                                       // | || [A.1] SP_REV    ||
-        && ALL_DISK_TEMPLATE_GROUPS.len() == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123                                // ==| || [A.1] SP_CNT    ||
+        && ALL_DISK_TEMPLATE_GROUPS.len() == 28 && ACTIVE_FMT_TEMPLATE_FILES == 128                                // ==| || [A.1] SP_CNT    ||
 }                                                                                                                    // | || [A.1] FN_SPE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] All-24 Embedded Catalog & Unique-File Self-Audit | Z=0 VALIDATE ]---------------------------+ || [A.2] VALIDATE  ||
@@ -1474,7 +1504,7 @@ mod tests {                                                                     
         assert!(emb.shell.expects_exec_port && emb.shell_runner.expects_exec_port);                                  // | || [A.4] T1_2      ||
         assert!(!emb.omni.expects_exec_port && !emb.tape.expects_exec_port);                                         // | || [A.4] T1_3      ||
         assert!(emb.asm.expects_exec_port && emb.asm_gas.expects_exec_port);                                         // | || [A.4] T1_3B     ||
-        assert!(!emb.ld.expects_exec_port);                                                                          // | || [A.4] T1_3C     ||
+        assert!(!emb.ld.expects_exec_port && !emb.systemd.expects_exec_port);                                        // | || [A.4] T1_3C     ||
         if let Some(dir) = discover_default_templates_dir() {                                                        // | || [A.4] T1_4      ||
             let dsk = FmtTemplateSet::load_from_dir(&dir).expect("disk");                                            // | || [A.4] T1_5      ||
             assert!(emb.shell.same_target_shape(&dsk.shell));                                                        // | || [A.4] T1_6      ||
@@ -1483,6 +1513,7 @@ mod tests {                                                                     
             assert!(emb.asm.same_target_shape(&dsk.asm));                                                            // | || [A.4] T1_8A     ||
             assert!(emb.asm_gas.same_target_shape(&dsk.asm_gas));                                                    // | || [A.4] T1_8B     ||
             assert!(emb.ld.same_target_shape(&dsk.ld));                                                              // | || [A.4] T1_8C     ||
+            assert!(emb.systemd.same_target_shape(&dsk.systemd));                                                    // | || [A.4] T1_8D     ||
         }                                                                                                            // | || [A.4] T1_9      ||
     }                                                                                                                // | || [A.4] FN_T1E    ||
     /**
@@ -1498,8 +1529,8 @@ mod tests {                                                                     
         );                                                                                                           // | || [A.4] T2_3      ||
         assert!(bad.is_err());                                                                                       // | || [A.4] T2_4      ||
         assert!(FmtTemplateSet::load_from_dir(Path::new("/nonexistent_omni_tpl_dir")).is_err());                     // | || [A.4] T2_5      ||
-        assert_eq!(fmt_profiles_eval_status(27, 0), FmtProfilesStatus::Halt);                                        // | || [A.4] T2_6      ||
-        assert_eq!(fmt_profiles_eval_status(0, 27), FmtProfilesStatus::Rollback);                                    // | || [A.4] T2_7      ||
+        assert_eq!(fmt_profiles_eval_status(28, 0), FmtProfilesStatus::Halt);                                        // | || [A.4] T2_6      ||
+        assert_eq!(fmt_profiles_eval_status(0, 28), FmtProfilesStatus::Rollback);                                    // | || [A.4] T2_7      ||
     }                                                                                                                // | || [A.4] FN_T2E    ||
     /**
      * Section 3 (Invariants): Verifies content-aware subclass promotion (`Shell -> ShellRunner`).
@@ -1517,6 +1548,7 @@ mod tests {                                                                     
         assert_eq!(set.profile_for_path(Path::new("boot.asm")).family, TemplateFamily::Asm);                         // | || [A.4] T3_6      ||
         assert_eq!(set.profile_for_path(Path::new("entry.S")).family, TemplateFamily::AsmGas);                       // | || [A.4] T3_7      ||
         assert_eq!(set.profile_for_path(Path::new("kernel.ld")).family, TemplateFamily::Ld);                         // | || [A.4] T3_8      ||
+        assert_eq!(set.profile_for_path(Path::new("a.service")).family, TemplateFamily::Systemd);                    // | || [A.4] T3_9      ||
     }                                                                                                                // | || [A.4] FN_T3E    ||
     /**
      * Section 4 (Emergence): Verifies 1x Proof Sheet, Flight Card, and `0x0004` baton commit.

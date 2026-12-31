@@ -408,6 +408,26 @@ pub fn is_bare_shebang_line(family: TemplateFamily, line: &str) -> bool {       
         && !line.contains("||")                                                                                    // ==| || [B.1] SHB_3     ||
 }                                                                                                                    // | || [B.1] FN_SHBE   ||
 /**
+ * Returns `true` when `line` is a bare column-1 systemd INI section or `Key=Value` directive.
+ *
+ * # Arguments
+ * - `family`: Active [`TemplateFamily`] for the evaluated buffer.
+ * - `line`: Trimmed-LF source line to inspect.
+ *
+ * # Returns
+ * `true` strictly for `TemplateFamily::Systemd` when `line` is non-empty, not a `#` comment,
+ * lacks right-rail walls, and represents `[Section]` or `Key=Value`.
+ */                                                                                                                  // | || [B.1] DOC_SDI   ||
+#[must_use]                                                                                                          // | || [B.1] MU_SDI    ||
+pub fn is_bare_systemd_ini_line(family: TemplateFamily, line: &str) -> bool {                                        // | || [B.1] FN_SDI    ||
+    if family != TemplateFamily::Systemd || line.contains("||") {                                                    // | || [B.1] SDI_0     ||
+        return false;                                                                                                // | || [B.1] SDI_1     ||
+    }                                                                                                                // | || [B.1] SDI_E0    ||
+    let t = line.trim();                                                                                             // | || [B.1] SDI_T     ||
+    !t.is_empty() && !t.starts_with('#')                                                                             // | || [B.1] SDI_2     ||
+        && ((t.starts_with('[') && t.ends_with(']')) || t.contains('='))                                           // ==| || [B.1] SDI_3     ||
+}                                                                                                                    // | || [B.1] FN_SDIE   ||
+/**
  * Returns `true` when `path` requires a `+` pillar junction on commented Option A hull caps.
  *
  * # Arguments
@@ -766,6 +786,9 @@ pub fn zones_self_audit() -> Result<(), &'static str> {                         
         || !is_bare_shebang_line(TemplateFamily::ShellRunner, "#!/usr/bin/env bash")                                 // | || [A.2] SA_S1     ||
         || is_bare_shebang_line(TemplateFamily::Rust, "#!/usr/bin/env bash")                                         // | || [A.2] SA_S2     ||
         || is_bare_shebang_line(TemplateFamily::Omni, "#!/usr/bin/env bash")                                         // | || [A.2] SA_S3     ||
+        || !is_bare_systemd_ini_line(TemplateFamily::Systemd, "[Unit]")                                              // | || [A.2] SA_S3A    ||
+        || !is_bare_systemd_ini_line(TemplateFamily::Systemd, "Type=simple")                                         // | || [A.2] SA_S3B    ||
+        || is_bare_systemd_ini_line(TemplateFamily::Rust, "[Unit]")                                                  // | || [A.2] SA_S3C    ||
         || should_enforce_cap_junction(Path::new("a.omni"))                                                          // | || [A.2] SA_S4     ||
         || should_enforce_cap_junction(Path::new("a.tape"))                                                          // | || [A.2] SA_S5     ||
         || !should_enforce_cap_junction(Path::new("a.sh"))                                                           // | || [A.2] SA_S6     ||

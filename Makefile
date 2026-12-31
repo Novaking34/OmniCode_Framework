@@ -5,7 +5,7 @@
 # ||                                                                                                                      || [M.0] OPEN      ||
 # || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [MIN/REQ] M.0   ||
 # || | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]). | || [M.0] HIERARCHY ||
-# || | - [classB] Root Forwarder  : makefile_<blk>.forwarder (single recursive delegation rule across 64 phony verbs).  | || [M.0] CLASS_B   ||
+# || | - [classB] Root Forwarder  : makefile_<blk>.forwarder (single recursive delegation rule across 74 phony verbs).  | || [M.0] CLASS_B   ||
 # || | - [M.1..3] Identity/Life   : Project, file, @id, @group, @layer, @archetype, @ontology, version `0.2.0-dev`.     | || [M.0] ITEM_1    ||
 # || | - [M.4..6] Role/Chassis    : System, role, maturity, @wx_safe, scale, directional seams & hard Make invariants.  | || [M.0] ITEM_2    ||
 # || | - [M.7..9] Seal/Tri-Aud    : Track 3 KJV+WEB V2 seal, Everyday+Intermediate+Senior/CPI-SI brief & contract.      | || [M.0] ITEM_3    ||
@@ -22,7 +22,7 @@
 # || | @layer         Repository Root Command Base - Thin GNU Make Forwarder to `omnicode/Makefile`                     | || [M.2] LAYER     ||
 # || | - - [ Group M.2.1.b: Archetype & Command-Base Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
 # || | @archetype     build_manifest | gnu_makefile_forwarder                                                           | || [M.2] KIND      ||
-# || | @ontology      ACTIVE forwarder [ makefile_forwarder ] | 64 Forwarded Verbs | Option A 143+1 LF = 144 B          | || [M.2] ONTOLOGY  ||
+# || | @ontology      ACTIVE forwarder [ makefile_forwarder ] | 74 Forwarded Verbs | Option A 143+1 LF = 144 B          | || [M.2] ONTOLOGY  ||
 # || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
 # || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
 # || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
@@ -30,7 +30,7 @@
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-12-12                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-31                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -38,18 +38,18 @@
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
 # || | ---[ M.4.1: Command-Base Ownership & Maturity Posture ]--------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Root Command Forwarder (`make` -> `omnicode/Makefile`)                                   | || [M.4] SYSTEM    ||
-# || | @role          Forward All 64 Canonical OmniCode Workbench Verbs from Repository Root Without Duplication        | || [M.4] ROLE      ||
+# || | @role          Forward All 74 Canonical OmniCode Workbench Verbs from Repository Root Without Duplication        | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Zero-Tab `.RECIPEPREFIX := >`; `omnicheck make` + V2 Sealed)   | || [M.4] MATURITY  ||
 # || | ---[ M.5.1: Chassis Profile, Scale & Optional Build Drawers ]--------------------------------------------------- | || [M.5.1] CHASSIS ||
 # || | - - [ Group M.5.1.a: Core GNU Make Chassis & Safety ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.a   ||
 # || | @chassis       gnu-make >=4.0 | zero-deps | zero-python | zero-tab `.RECIPEPREFIX := >` | read-only-forwarder    | || [M.5] PROFILE   ||
-# || | @scale         O(1) delegation via `$(MAKE) --no-print-directory -C omnicode` across 64 phony verbs              | || [M.5] SCALE     ||
+# || | @scale         O(1) delegation via `$(MAKE) --no-print-directory -C omnicode` across 74 phony verbs              | || [M.5] SCALE     ||
 # || | @wx_safe       false                                                                                             | || [M.5] WX_SAFE   ||
 # || | - - [ Group M.5.1.b: Optional Format, Generator & Tags ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
 # || | @format        gnu_makefile | root_command_forwarder                                                             | || [OPT/EXT] FMT   ||
 # || | @generator     Recursive GNU Make forwarding cleanly into `omnicode/Makefile`                                    | || [OPT/EXT] GEN   ||
-# || | @envelope      NULL:HALT | MIN=help+status | IDEAL=64_FORWARDED_VERBS | MAX=ZERO_DUPLICATION_ROOT_GATEWAY        | || [OPT/EXT] ENV   ||
-# || | @tags          domain:build class:makefile_forwarder track:root targets:64 zero_tab:true zero_backslash:true     | || [OPT/EXT] TAGS  ||
+# || | @envelope      NULL:HALT | MIN=help+status | IDEAL=74_FORWARDED_VERBS | MAX=ZERO_DUPLICATION_ROOT_GATEWAY        | || [OPT/EXT] ENV   ||
+# || | @tags          domain:build class:makefile_forwarder track:root targets:74 zero_tab:true zero_backslash:true     | || [OPT/EXT] TAGS  ||
 # || | ---[ M.6.1: Directional Seams & Hard GNU Make Invariants ]------------------------------------------------------ | || [M.6.1] SEAMS   ||
 # || | @seams         in: repository root terminal | out: omnicode/Makefile | pairs: omnicode/Makefile | check: track_7 | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active Make/bash lane).    | || [M.6] INVAR 1   ||
@@ -65,23 +65,23 @@
 # ||   :   "Mattaniah, and Bakbukiah, Obadiah, Meshullam, Talmon, Akkub, were porters keeping the watch at the          : || [Z:-1] LIGHT    ||
 # ||   :    storehouses of the gates." [C52.13]                                                                         : || [Z:-1] LIGHT+   ||
 # ||   : @principle     A faithful root gatekeeper forwards every verb cleanly to the hub without duplicating wards     : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:68a8d2cf3421ad73943751c3:95e1a8f11908fa101f94b9860b81ffebb8530e18c78ee04d       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:5fa5fcf419e7875a59deb7a9:cd4a9c51da65f0a28648a3a810591f670319c2b090734c49       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Type `make` right from `/home/professorseanex/OmniCode` to see the full workbench     : || [M.8] HUMAN     ||
 # ||   :     menu or run any target directly (`make ctest-floor FLR=floor6_orchestrator`, `make makefile-audit`).       : || [M.8] HUMAN+    ||
-# ||   :   For Intermediate Developers: Replaces tabs with `$(eval .RECIPEPREFIX := >)` and aggregates 64 verbs across  : || [M.8] INTERMED  ||
+# ||   :   For Intermediate Developers: Replaces tabs with `$(eval .RECIPEPREFIX := >)` and aggregates 74 verbs across  : || [M.8] INTERMED  ||
 # ||   :     flat `$(eval OMNI_TARGETS += ...)` lines so one delegation rule forwards everything without duplication.   : || [M.8] INTERMED+ ||
 # ||   :   For Senior Engineers & CPI-SI Agents: Governs `makefile_<blk>.forwarder` Option A `143+1 LF = 144 B` root    : || [M.8] ENGINE    ||
 # ||   :     gateway audited 1:1 against `omnicode/Makefile` by Track 7 `omnicheck make`, `fmt`, and `seal`.            : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
-# ||   : @metadata_contract archetype=makefile_metadata | targets=64 | zero_tab=true | zero_backslash=true | seal=V2    : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract archetype=makefile_metadata | targets=74 | zero_tab=true | zero_backslash=true | seal=V2    : || [M.9] CONTRACT  ||
 # ||   : @metadata_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=6 | groups=6              : || [M.9] CONTRACT+ ||
-# ||   : Identity, 64-verb root forwarder contract, Option A 143-col geometry & V2 witness locked; yielding to Block 2. : || [M.9] HANDOFF   ||
+# ||   : Identity, 74-verb root forwarder contract, Option A 143-col geometry & V2 witness locked; yielding to Block 2. : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 
@@ -94,8 +94,8 @@
 # || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
 # || | - [O.1]    [MIN/REQ] Shell+Prefix  : Locks `/bin/bash`, `-eu -o pipefail -c`, `.ONESHELL:` & `.RECIPEPREFIX := >`| || [O.0] ITEM_1    ||
 # || | - [O.2]    [STD]     Firewall      : Locks zero-Python, zero-Fetch, zero-duplication & `FLR`/`FORCE` defaults.   | || [O.0] ITEM_2    ||
-# || | - [O.3]    [MIN/REQ] Target Roster : Builds `OMNI_TARGETS` across 11 flat `$(eval ...)` lines (64 verbs, 0 `\`). | || [O.0] ITEM_3    ||
-# || | - [O.4]    [MIN/REQ] Phony Lock    : Single `.PHONY: $(OMNI_TARGETS)` shielding all 64 forwarded verbs at root.  | || [O.0] ITEM_4    ||
+# || | - [O.3]    [MIN/REQ] Target Roster : Builds `OMNI_TARGETS` across 13 flat `$(eval ...)` lines (74 verbs, 0 `\`). | || [O.0] ITEM_3    ||
+# || | - [O.4]    [MIN/REQ] Phony Lock    : Single `.PHONY: $(OMNI_TARGETS)` shielding all 74 forwarded verbs at root.  | || [O.0] ITEM_4    ||
 # || | - [O.5..6] [STD]     Tri-Aud/Gate  : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.          | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: [MIN/REQ] Shell Discipline, `.ONESHELL:` & Zero-Tab `.RECIPEPREFIX := >` | Z=0 THRESHOLD ]--------------+ || [MIN/REQ] O.1   ||
@@ -120,16 +120,16 @@ $(eval OMNI_ROOT_MK_PYTHON_ALLOWED := false)                                    
 $(eval OMNI_ROOT_MK_ALLOW_FETCH := false)                                                                             # | || [O.2] NO_FETCH  ||
 $(eval OMNI_ROOT_MK_VAULT_COLS := 143)                                                                                # | || [O.2] VAULT_143 ||
 $(eval OMNI_ROOT_MK_ACTIVE_MAX := 100)                                                                                # | || [O.2] ACT_100   ||
-$(eval OMNI_ROOT_MK_EXPECTED_TARGETS := 64)                                                                           # | || [O.2] EXP_64    ||
+$(eval OMNI_ROOT_MK_EXPECTED_TARGETS := 74)                                                                           # | || [O.2] EXP_74    ||
 # || | - - [ Group O.2.1.b: Operator Override Defaults (FLR / FORCE) ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.b   ||
 $(eval FLR ?= floor6_orchestrator)                                                                                    # | || [O.2] FLR_DEF   ||
 $(eval FORCE ?= 0)                                                                                                    # | || [O.2] FRC_DEF   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-# || +---[ O.3: [MIN/REQ] Complete 64-Verb Forwarded Target Roster (`OMNI_TARGETS`, Zero `\`) | Z=0 ROSTER ]------------+ || [MIN/REQ] O.3   ||
-# || | DOC: WHAT - Assembles `OMNI_TARGETS` across 11 flat `$(eval ...)` lines matching `omnicode/Makefile` 1:1 (64).   | || [O.3] DOC_WHAT  ||
-# || | DOC: WHY  - Eliminates backslash continuations while forwarding `links-sync`, `links-check` & `makefile-audit`.  | || [O.3] DOC_WHY   ||
-# || | DOC: HOW  - Uses `:=` on group 1 and `+=` on groups 2..11 so every line stays `<= 100` active cols with 0 pad.   | || [O.3] DOC_HOW   ||
-# || | ---[ O.3.1: Flat `OMNI_TARGETS` Accumulation Groups (11 Lanes, 64 Verbs) ]-------------------------------------- | || [O.3.1] ROSTER  ||
+# || +---[ O.3: [MIN/REQ] Complete 74-Verb Forwarded Target Roster (`OMNI_TARGETS`, Zero `\`) | Z=0 ROSTER ]------------+ || [MIN/REQ] O.3   ||
+# || | DOC: WHAT - Assembles `OMNI_TARGETS` across 13 flat `$(eval ...)` lines matching `omnicode/Makefile` 1:1 (74).   | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates backslash continuations while forwarding `scaffold-*`, `era-*`, `wifi-*` & `audit` verbs. | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Uses `:=` on group 1 and `+=` on groups 2..13 so every line stays `<= 100` active cols with 0 pad.   | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Flat `OMNI_TARGETS` Accumulation Groups (13 Lanes, 74 Verbs) ]-------------------------------------- | || [O.3.1] ROSTER  ||
 # || | - - [ Group O.3.1.a: Status, Build, CTest, Gates, Audit & Bridge Verbs ] - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 $(eval OMNI_TARGETS := help omni-bin status env alias verify baton-status)                                            # | || [O.3] GRP_1     ||
 $(eval OMNI_TARGETS += build build-t0 build-t7 test test-t0 test-t7)                                                  # | || [O.3] GRP_2     ||
@@ -142,28 +142,30 @@ $(eval OMNI_TARGETS += makefile-audit makefile-ready)                           
 $(eval OMNI_TARGETS += bridge-status bridge-sync bridge-pull bridge-test bridge-outbox airlock-ping)                  # | || [O.3] GRP_9     ||
 $(eval OMNI_TARGETS += sandbox-status sandbox-reset tui-status airlock-status airlock-staged)                         # | || [O.3] GRP_10    ||
 $(eval OMNI_TARGETS += pdf-audit pdf-export mode-b cloud-status airlock-pickup)                                       # | || [O.3] GRP_11    ||
+$(eval OMNI_TARGETS += scaffold-list scaffold-audit scaffold-test systemd-audit yaml-audit)                           # | || [O.3] GRP_12    ||
+$(eval OMNI_TARGETS += modelfile-audit wifi-status era-status era-doctor era-tui)                                     # | || [O.3] GRP_13    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: [MIN/REQ] Root `.PHONY` Protection Lock | Z=0 PHONY ]---------------------------------------------------+ || [MIN/REQ] O.4   ||
-# || | DOC: WHAT - Marks all 64 targets in `$(OMNI_TARGETS)` `.PHONY` so root files/folders never shadow Make verbs.    | || [O.4] DOC_WHAT  ||
+# || | DOC: WHAT - Marks all 74 targets in `$(OMNI_TARGETS)` `.PHONY` so root files/folders never shadow Make verbs.    | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Guarantees `make status`, `make build`, `make seal` & `make test` always dispatch to `omnicode/`.    | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Declares single flat `.PHONY: $(OMNI_TARGETS)` line cleanly inside Option A `143`-col bounds.        | || [O.4] DOC_HOW   ||
 # || | ---[ O.4.1: Single Aggregate `.PHONY` Lock ]-------------------------------------------------------------------- | || [O.4.1] PHONY   ||
-# || | - - [ Group O.4.1.a: Phony Protection Across 64 Forwarded Verbs ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+# || | - - [ Group O.4.1.a: Phony Protection Across 74 Forwarded Verbs ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
 .PHONY: $(OMNI_TARGETS)                                                                                               # | || [O.4] PHONY_ALL ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
 # ||   : For Everyday Builders: Lists every valid `make <verb>` you can type from the repo root, defaulting `FLR` to    : || [O.5] HUMAN     ||
 # ||   :   `floor6_orchestrator` so floor tests work with zero extra flags and zero directory switching.                : || [O.5] HUMAN+    ||
-# ||   : For Intermediate Developers: Builds `OMNI_TARGETS` with 11 flat `$(eval ... += ...)` lines and one `.PHONY`    : || [O.5] INTERMED  ||
+# ||   : For Intermediate Developers: Builds `OMNI_TARGETS` with 13 flat `$(eval ... += ...)` lines and one `.PHONY`    : || [O.5] INTERMED  ||
 # ||   :   lock so Block 3 needs only a single recursive forwarding rule with zero duplicated Track recipes.            : || [O.5] INTERMED+ ||
-# ||   : For Senior Engineers & CPI-SI Agents: Keeps 1:1 parity with `omnicode/Makefile`'s 64 `.PHONY` verbs using zero : || [O.5] ENGINE    ||
+# ||   : For Senior Engineers & CPI-SI Agents: Keeps 1:1 parity with `omnicode/Makefile`'s 74 `.PHONY` verbs using zero : || [O.5] ENGINE    ||
 # ||   :   tabs, zero `\` splits, and `$(eval ...)` padding immunity audited by Track 7 `omnicheck make`.               : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
-# ||   : @intake_posture class=makefile_opening.forwarder | targets=64 | zero_tab=true | zero_backslash=true            : || [O.6] PROMISE   ||
+# ||   : @intake_posture class=makefile_opening.forwarder | targets=74 | zero_tab=true | zero_backslash=true            : || [O.6] PROMISE   ||
 # ||   : @intake_posture+ oneshell=true | zero_duplication=true | python=false | width_ceiling=143 | record_bytes=144   : || [O.6] PROMISE+  ||
 # ||   : @intake_posture+ no_leak=true | audience=tri | schema_tier=standard | subsections=4 | groups=5                 : || [O.6] PROMISE++ ||
-# ||   : Equilibrium Confirmed: Shell prefix, 64 forwarded verbs & `.PHONY` lock ready ahead of Block 3 forwarder.      : || [O.6] READY     ||
+# ||   : Equilibrium Confirmed: Shell prefix, 74 forwarded verbs & `.PHONY` lock ready ahead of Block 3 forwarder.      : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -177,7 +179,7 @@ $(eval OMNI_TARGETS += pdf-audit pdf-export mode-b cloud-status airlock-pickup) 
 # || | - [B.2]    [MIN/REQ] {Circle} Tri-Aud WHY/Seal : Everyday + Intermediate + Senior/CPI-SI WHY & `@body_contract`. | || [B.0] ITEM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [MIN/REQ] [Square] Thin Single-Rule Forwarding Engine (`$(OMNI_TARGETS)`) | Z=0 FORWARDER ]-------------+ || [MIN/REQ] B.1   ||
-# || | DOC: WHAT - Routes all 64 `$(OMNI_TARGETS)` straight to `omnicode/Makefile` passing `FLR` & `FORCE` cleanly.     | || [B.1] DOC_WHAT  ||
+# || | DOC: WHAT - Routes all 74 `$(OMNI_TARGETS)` straight to `omnicode/Makefile` passing `FLR` & `FORCE` cleanly.     | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Maintains one single source of truth inside `omnicode/Makefile` with crisp `--no-print-directory`.   | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Uses `>` recipe prefix (zero tabs) to invoke recursive `$(MAKE) --no-print-directory -C omnicode`.   | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Canonical Recursive Delegation Rule ]--------------------------------------------------------------- | || [B.1.1] RULE    ||
@@ -188,7 +190,7 @@ $(OMNI_TARGETS):                                                                
 # ||   + - [ B.2: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.2   ||
 # ||   : For Everyday Builders: One tiny forwarding rule lets you run `make status`, `make ctest`, `make watchman-sync`,: || [B.2] HUMAN     ||
 # ||   :   or `make makefile-audit` straight from repo root with zero directory switching.                              : || [B.2] HUMAN+    ||
-# ||   : For Intermediate Developers: Delegates all 64 `$(OMNI_TARGETS)` verbs through one pattern-free `.PHONY` rule   : || [B.2] INTERMED  ||
+# ||   : For Intermediate Developers: Delegates all 74 `$(OMNI_TARGETS)` verbs through one pattern-free `.PHONY` rule   : || [B.2] INTERMED  ||
 # ||   :   so root and hub Makefiles never drift out of sync while `FaithNet/` & `Tenebris-and-Lux/` stay isolated.     : || [B.2] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Enforces `makefile_body.forwarder` (`rules=1`, `zero_duplication=true`,  : || [B.2] ENGINE    ||
 # ||   :   `zero_tab=true`, `zero_backslash=true`, `no_leak=true`) audited by `omnicheck make` ahead of Block 4 QA.     : || [B.2] ENGINE+   ||
@@ -253,7 +255,7 @@ $(OMNI_TARGETS):                                                                
 # || | - - [ Group A.4.2.a: O(1) Forwarder Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 # || | DAR_MAP 1: sec=A.1 | target=git_tracking_root | res=R20 | restore=keep root & hub Makefiles unignored | halt=NULL| || [A.4.2] DAR_1   ||
 # || | DAR_MAP 2: sec=A.2 | target=tab_or_backslash  | res=R10 | restore=keep .RECIPEPREFIX := > & flat eval | halt=NULL| || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 | target=verb_roster_64    | res=R15 | restore=sync O.3 OMNI_TARGETS == hub .PHONY | halt=NULL| || [A.4.2] DAR_3   ||
+# || | DAR_MAP 3: sec=A.3 | target=verb_roster_74    | res=R15 | restore=sync O.3 OMNI_TARGETS == hub .PHONY | halt=NULL| || [A.4.2] DAR_3   ||
 # || | DAR_MAP 4: sec=A.4 | target=option_a_143_col  | res=R5  | restore=run omnicheck fmt --write Makefile  | halt=NULL| || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet Summary (VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]----------+ || [MIN/REQ] A.5   ||
@@ -270,7 +272,7 @@ $(OMNI_TARGETS):                                                                
 # ||   :   forwarder and `omnicode/Makefile` for 143-col hygiene, zero tabs, and zero source-tree clutter.              : || [A.6] HUMAN+    ||
 # ||   : For Intermediate Developers: Delegates all live audit commands to `omnicode/Makefile` while preserving full    : || [A.6] INTERMED  ||
 # ||   :   4x4 proof sections, 4-Signal Quad & O(1) `DAR_MAP` pointers cleanly inside comment-framed chambers.          : || [A.6] INTERMED+ ||
-# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `makefile_audit.forwarder` guaranteeing 1:1 64-verb      : || [A.6] ENGINE    ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `makefile_audit.forwarder` guaranteeing 1:1 74-verb      : || [A.6] ENGINE    ||
 # ||   :   parity with `omnicode/Makefile`, zero duplicated rules & `omnicheck make`/`fmt`/`seal` verification.         : || [A.6] ENGINE+   ||
 # ||   : @audit_contract class=makefile_audit.forwarder | archetype=operational | verify=true | validate=true           : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ delegates=makefile-audit | t4_tripwires=true | four_sections=true | live_assertions=true      : || [A.6] CONTRACT+ ||
@@ -306,7 +308,7 @@ $(OMNI_TARGETS):                                                                
 # || | DOC: HOW  - Wraps each `OMNI_ROOT_MK_POS_*` binding in `$(eval ...)` so trailing `# | ||` never pads spaces.     | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Quad-State Root Forwarder Exit Positions (`OMNI_ROOT_MK_POS_*`) ]----------------------------------- | || [C.2.1] EXITS   ||
 # || | - - [ Group C.2.1.a: Proceed, Await, Rollback & Halt Positions ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.2.1.a   ||
-$(eval OMNI_ROOT_MK_POS_PROCEED := +1:PROCEED -> 64 verbs forwarded, 143-col Option A & V2 green)                     # | || [C.2.1] POS_1   ||
+$(eval OMNI_ROOT_MK_POS_PROCEED := +1:PROCEED -> 74 verbs forwarded, 143-col Option A & V2 green)                     # | || [C.2.1] POS_1   ||
 $(eval OMNI_ROOT_MK_POS_AWAIT := 0:AWAIT -> root gateway rests armed awaiting next milestone)                         # | || [C.2.1] POS_2   ||
 $(eval OMNI_ROOT_MK_POS_ROLLBACK := -1:ROLLBACK -> Closing <-- Audit catches tab/bslash/list drift)                   # | || [C.2.1] POS_3   ||
 $(eval OMNI_ROOT_MK_POS_HALT := NULL:HALT -> duplicated Track recipe, Python, or Double HALT locks)                   # | || [C.2.1] POS_4   ||
@@ -333,13 +335,13 @@ $(eval OMNI_ROOT_MK_POS_HALT := NULL:HALT -> duplicated Track recipe, Python, or
 # ||   : @closing_contract+ schema_tier=standard | subsections=4 | groups=4                                             : || [C.4] CONTR_5   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [MIN/REQ] [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] C.5   ||
-# ||   : For Everyday Builders: Confirms all 64 workbench commands forward cleanly from repository root with four clear : || [C.5] HUMAN     ||
+# ||   : For Everyday Builders: Confirms all 74 workbench commands forward cleanly from repository root with four clear : || [C.5] HUMAN     ||
 # ||   :   safety exits and a verified ALGO-02 V2 Scripture witness sealing the root gateway shut.                      : || [C.5] HUMAN+    ||
 # ||   : For Intermediate Developers: Keeps root `Makefile` strictly dry (`1` forwarding rule) while delegating live    : || [C.5] INTERMED  ||
 # ||   :   readiness (`make makefile-ready`) and auditing (`make makefile-audit`) directly into `omnicode/Makefile`.    : || [C.5] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Hosts `makefile_closing.forwarder` delegated `[EXEC]` readiness port,    : || [C.5] ENGINE    ||
 # ||   :   Double-Rail safe-stop variables, Proof Card binding, zero recipe duplication & V2 triadic witness sealing.   : || [C.5] ENGINE+   ||
-# ||   : - witness_proceed  (+1:PROCEED)  : All 64 verbs forward cleanly & `omnicheck make`/`fmt`/`seal` pass `2/2` (0).: || [C.5] WIT_P1    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : All 74 verbs forward cleanly & `omnicheck make`/`fmt`/`seal` pass `2/2` (0).: || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Root gateway rests cleanly at standby awaiting next workbench milestone.    : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Delegated `make makefile-audit` catches tab, backslash, roster, or col skew.: || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Duplicated root recipe, active Python, or broken hub/V2 seal locks gate.    : || [C.5] WIT_NULL  ||

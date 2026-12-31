@@ -84,16 +84,16 @@
 // +======================================================================================================================+===================+
 // || +---[ O.0: OPENING INDEX (class=rust_opening.mod_hub | O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------------+ || [REQ] O.0 INDEX ||
 // || | - [O.1] [MIN/REQ] Module Docstring : Closed `/*! ... */` crate header for `languages::traditional` (`0x0100`).  | || [O.0] ITEM_1    ||
-// || | - [O.2] [MIN/REQ] 13 Mounts & DAR  : All 13 capsules (`adoc..toml`) + `FRAMEWORK_SEALED` + `1201..1204`.        | || [O.0] ITEM_2    ||
-// || | - [O.3] [MIN/REQ] Static Pins      : Rev 5, `0x1FFF` full mask, Wing-7B baton `0x0100` & 13-capsule count.      | || [O.0] ITEM_3    ||
+// || | - [O.2] [MIN/REQ] 16 Mounts & DAR  : All 16 capsules (`adoc..yaml`) + `FRAMEWORK_SEALED` + `1201..1204`.        | || [O.0] ITEM_2    ||
+// || | - [O.3] [MIN/REQ] Static Pins      : Rev 5, `0xFFFF` full mask, Wing-7B baton `0x0100` & 16-capsule count.      | || [O.0] ITEM_3    ||
 // || | - [O.4] [STD]     Hub Ontology/POD : `TraditionalHubStatus`, 12B Flight Card & 16B Proof Sheet PODs.            | || [O.0] ITEM_4    ||
-// || | - [O.5] [STD]     Mental Model     : Tri-Audience summary explaining the 13-capsule Wing-7B Traditional Hub.    | || [O.0] ITEM_5    ||
+// || | - [O.5] [STD]     Mental Model     : Tri-Audience summary explaining the 16-capsule Wing-7B Traditional Hub.    | || [O.0] ITEM_5    ||
 // || | - [O.6] [STD]     Intake Posture   : `@intake_posture` gate locking Hemisphere X before Block 3 executes.       | || [O.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Module Documentation Standard | Z=0 DOCSTRING ]--------------------------------------------------------+ || [O.1] MOD_DOC   ||
 // || | DOC: WHAT - Publishes closed multi-line `/*! ... */` rustdoc for `auditors::languages::traditional`.            | || [O.1] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps crate-level rustdoc clean under `RUSTDOCFLAGS="-D warnings"` with zero right-rail bleed.      | || [O.1] DOC_WHY   ||
-// || | DOC: HOW  - Closed inner doc comment naming all 11 capsules (`0x07FF`), Wing Baton `0x0100` & DAR codes.        | || [O.1] DOC_HOW   ||
+// || | DOC: HOW  - Closed inner doc comment naming all 16 capsules (`0xFFFF`), Wing Baton `0x0100` & DAR codes.        | || [O.1] DOC_HOW   ||
 // || | ---[ O.1.1: Closed Multi-Line Module Documentation ([MIN/REQ]) ]----------------------------------------------- | || [O.1.1] DOC_STD ||
 // || | - - [ Group O.1.1.a: `languages::traditional` Wing-7B Hub Docstring ] - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
 /*!
@@ -101,23 +101,24 @@
  * Wing Baton `0x0100`).
  *
  * # Purpose
- * Orchestrates all 13 modular traditional language capsules (`c`, `rust`, `go`, `toml`, `cmake`,
- * `makefile`, `adoc`, `md`, `shell`, `json`, `jsonc`, `asm`, `ld`), preserves legacy compatibility
- * re-exports, and rolls all 13 capsule Proof Sheets (`0x1FFF`) into Wing-7B Baton `0x0100`.
+ * Orchestrates all 16 modular traditional language capsules (`c`, `rust`, `go`, `toml`, `cmake`,
+ * `makefile`, `adoc`, `md`, `shell`, `json`, `jsonc`, `asm`, `ld`, `systemd`, `yaml`,
+ * `modelfile`), preserves legacy compatibility re-exports, and rolls all 16 capsule Proof Sheets
+ * (`0xFFFF`) into Wing-7B Baton `0x0100`.
  *
  * # Diagnostic & DAR Codes
  * - `[E-LANG-1201 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Hub self-audit or commit halt.
  * - `[E-LANG-1202 | Tryte5 244/0xF4 Rollback]`: Zero active traditional capsules (`0x0000`).
- * - `[W-LANG-1203 | Tryte5 245/0xF5 Await]`: Partial traditional capsule mask (`0 < m < 0x07FF`).
+ * - `[W-LANG-1203 | Tryte5 245/0xF5 Await]`: Partial traditional capsule mask (`0 < m < 0xFFFF`).
  * - `[E-LANG-1204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Registry roster duplicate or drift.
  */                                                                                                                  // | || [O.1] MOD_DOCE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
-// || +---[ O.2: Eleven Traditional Capsule Mounts & Downward Interlock | Z=0 MOUNTS ]----------------------------------+ || [O.2] MOUNTS    ||
-// || | DOC: WHAT - Mounts all 11 capsules (`adoc..toml`) plus `FRAMEWORK_SEALED` and `DIAG_LANG_TRAD_HUB_*`.           | || [O.2] DOC_WHAT  ||
+// || +---[ O.2: Sixteen Traditional Capsule Mounts & Downward Interlock | Z=0 MOUNTS ]---------------------------------+ || [O.2] MOUNTS    ||
+// || | DOC: WHAT - Mounts all 16 capsules (`adoc..yaml`) plus `FRAMEWORK_SEALED` and `DIAG_LANG_TRAD_HUB_*`.           | || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Establishes strict downward Wing-7B DAG with zero imports from `omnicode/` or `track/`.             | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Documented `pub mod` declarations for all 11 folders plus named downward DAR re-exports.            | || [O.2] DOC_HOW   ||
-// || | ---[ O.2.1: Eleven Traditional Capsule Mounts & Downward Interlock ([MIN/REQ]) ]------------------------------- | || [O.2.1] MOUNTS  ||
-// || | - - [ Group O.2.1.a: `adoc`, `c`, `cmake`, `go`, `json`, `jsonc`, `makefile`, `md`, `rust`, `shell`, `toml` ] - | || [GRP] O.2.1.a   ||
+// || | DOC: HOW  - Documented `pub mod` declarations for all 16 folders plus named downward DAR re-exports.            | || [O.2] DOC_HOW   ||
+// || | ---[ O.2.1: Sixteen Traditional Capsule Mounts & Downward Interlock ([MIN/REQ]) ]------------------------------ | || [O.2.1] MOUNTS  ||
+// || | - - [ Group O.2.1.a: `adoc..yaml` (16 Capsules) & Downward DAR Bindings ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 /**
  * Wing-7B Bit `0x0040`: AsciiDoc (`100`-col tagged open-border `.adoc`) auditor capsule.
  */                                                                                                                  // | || [O.2] DOC_ADOC  ||
@@ -159,6 +160,10 @@ pub mod makefile;                                                               
  */                                                                                                                  // | || [O.2] DOC_MD    ||
 pub mod md;                                                                                                          // | || [O.2] MOD_MD    ||
 /**
+ * Wing-7B Bit `0x8000`: Ollama 5-Block `Modelfile*` / `.modelfile` auditor capsule.
+ */                                                                                                                  // | || [O.2] DOC_MF    ||
+pub mod modelfile;                                                                                                   // | || [O.2] MOD_MF    ||
+/**
  * Wing-7B Bit `0x0002`: Rust 2024 clean-room zero-dep/`no_std` source auditor capsule.
  */                                                                                                                  // | || [O.2] DOC_RS    ||
 pub mod rust;                                                                                                        // | || [O.2] MOD_RS    ||
@@ -167,21 +172,29 @@ pub mod rust;                                                                   
  */                                                                                                                  // | || [O.2] DOC_SH    ||
 pub mod shell;                                                                                                       // | || [O.2] MOD_SH    ||
 /**
+ * Wing-7B Bit `0x2000`: systemd unit (`.service`/`.timer`/`.socket`/`.target`/`.path`/`.mount`).
+ */                                                                                                                  // | || [O.2] DOC_SD    ||
+pub mod systemd;                                                                                                     // | || [O.2] MOD_SD    ||
+/**
  * Wing-7B Bit `0x0008`: TOML manifest, `Cargo.toml` & Track rule schema auditor capsule.
  */                                                                                                                  // | || [O.2] DOC_TM    ||
 pub mod toml;                                                                                                        // | || [O.2] MOD_TM    ||
+/**
+ * Wing-7B Bit `0x4000`: YAML 1.2 (`100`-col open-border `.yaml`/`.yml`) auditor capsule.
+ */                                                                                                                  // | || [O.2] DOC_YM    ||
+pub mod yaml;                                                                                                        // | || [O.2] MOD_YM    ||
 use crate::auditors::framework::FRAMEWORK_SEALED;                                                                    // | || [O.2] USE_FW    ||
 pub use crate::error::{                                                                                              // | || [O.2] USE_ER0   ||
     DIAG_LANG_TRAD_HUB_EMPTY, DIAG_LANG_TRAD_HUB_HALT, DIAG_LANG_TRAD_HUB_PARTIAL,                                   // | || [O.2] USE_ER1   ||
     DIAG_LANG_TRAD_HUB_REGISTRY,                                                                                     // | || [O.2] USE_ER2   ||
 };                                                                                                                   // | || [O.2] USE_ERE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-// || +---[ O.3: Wing-7B Revision, Full 11-Bit Mask & Baton Pins | Z=0 CONSTANTS ]--------------------------------------+ || [O.3] PINS      ||
-// || | DOC: WHAT - Locks Rev 5, 11-capsule mask `0x07FF`, Wing-7B Baton `0x0100` & `TRADITIONAL_CAPSULE_COUNT = 11`.   | || [O.3] DOC_WHAT  ||
+// || +---[ O.3: Wing-7B Revision, Full 16-Bit Mask & Baton Pins | Z=0 CONSTANTS ]--------------------------------------+ || [O.3] PINS      ||
+// || | DOC: WHAT - Locks Rev 5, 16-capsule mask `0xFFFF`, Wing-7B Baton `0x0100` & `TRADITIONAL_CAPSULE_COUNT = 16`.   | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Lets `languages/mod.rs` verify Wing-7B closure in O(1) via earned bitmasks (`0x0100`).              | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Compile-time `pub const` pins verified statically in Block 4 `A.1`.                                 | || [O.3] DOC_HOW   ||
-// || | ---[ O.3.1: Wing-7B Revision, 11-Bit Mask, Wing Baton & Count Constants ([MIN/REQ]) ]-------------------------- | || [O.3.1] PINS    ||
-// || | - - [ Group O.3.1.a: Rev 5, `0x07FF -> 0x0100` Baton Pins & Capsule Count ] - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+// || | ---[ O.3.1: Wing-7B Revision, 16-Bit Mask, Wing Baton & Count Constants ([MIN/REQ]) ]-------------------------- | || [O.3.1] PINS    ||
+// || | - - [ Group O.3.1.a: Rev 5, `0xFFFF -> 0x0100` Baton Pins & Capsule Count ] - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Immutable interface revision pin for the Wing-7B Traditional Hub (`Rev 5`).
  *
@@ -193,20 +206,20 @@ pub use crate::error::{                                                         
  */                                                                                                                  // | || [O.3] DOC_REV   ||
 pub const TRADITIONAL_HUB_INTERFACE_REV: u32 = 5;                                                                  // ==| || [PIN] REV=5     ||
 /**
- * Total count of traditional host-language capsules mounted under Wing 7B (`13`).
+ * Total count of traditional host-language capsules mounted under Wing 7B (`16`).
  *
  * # Value & Invariants
- * Matches `TRADITIONAL_AUDITORS.len()` (`c..ld`) and 13-bit mask `0x1FFF`.
+ * Matches `TRADITIONAL_AUDITORS.len()` (`c..modelfile`) and full 16-bit mask `0xFFFF`.
  *
  * # Diagnostic & DAR Codes
  * - `[E-LANG-1204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Count skew fails Block 4 calipers.
  */                                                                                                                  // | || [O.3] DOC_CNT   ||
-pub const TRADITIONAL_CAPSULE_COUNT: usize = 13;                                                                   // ==| || [PIN] CNT=13    ||
+pub const TRADITIONAL_CAPSULE_COUNT: usize = 16;                                                                   // ==| || [PIN] CNT=16    ||
 /**
- * Full 13-capsule bitwise OR mask across Wing 7B (`0x0001..=0x1000 == 0x1FFF`).
+ * Full 16-capsule bitwise OR mask across Wing 7B (`0x0001..=0x8000 == 0xFFFF`).
  *
  * # Value & Invariants
- * Computed directly from all 13 disjoint child capsule baton bits (`0x1FFF`).
+ * Computed directly from all 16 disjoint child capsule baton bits (`0xFFFF`).
  *
  * # Diagnostic & DAR Codes
  * - `[E-LANG-1202]` / `[W-LANG-1203]`: Zero or partial mask withholds Wing-7B Baton `0x0100`.
@@ -217,7 +230,8 @@ pub const TRADITIONAL_FULL_CHILD_MASK: u32 = c::C_WING_BIT                      
     | adoc::ADOC_CAPSULE_BATON_BIT | md::MD_CAPSULE_BATON_BIT                                                        // | || [O.3] FMK_4     ||
     | shell::SHELL_CAPSULE_BATON_BIT | json::JSON_CAPSULE_BATON_BIT                                                  // | || [O.3] FMK_5     ||
     | jsonc::JSONC_CAPSULE_BATON_BIT | asm::ASM_CAPSULE_BATON_BIT                                                    // | || [O.3] FMK_6     ||
-    | ld::LD_CAPSULE_BATON_BIT;                                                                                    // ==| || [PIN] MASK=1FFF ||
+    | ld::LD_CAPSULE_BATON_BIT | systemd::SYSTEMD_CAPSULE_BATON_BIT                                                  // | || [O.3] FMK_7     ||
+    | yaml::YAML_CAPSULE_BATON_BIT | modelfile::MODELFILE_CAPSULE_BATON_BIT;                                       // ==| || [PIN] MASK=FFFF ||
 /**
  * Earned Wing-7B Traditional Languages baton bit rolled upward to `languages/mod.rs` (`0x0100`).
  *
@@ -411,12 +425,12 @@ pub use c as c_src;                                                             
 pub use go as go_src;                                                                                                // | || [B.1] ALIAS_GO  ||
 pub use rust as rust_src;                                                                                            // | || [B.1] ALIAS_RS  ||
 /**
- * Ordered canonical registry of all 13 Wing-7B traditional host-language auditor identifiers.
+ * Ordered canonical registry of all 16 Wing-7B traditional host-language auditor identifiers.
  *
  * # Value & Invariants
- * Exactly 13 pairwise-distinct non-empty IDs ordered by Wing-7B baton bit (`0x0001..=0x1000`):
+ * Exactly 16 pairwise-distinct non-empty IDs ordered by Wing-7B baton bit (`0x0001..=0x8000`):
  * `c`, `rust`, `go`, `toml`, `cmake`, `makefile`, `adoc`, `md`, `shell`, `json`, `jsonc`,
- * `asm`, `ld`.
+ * `asm`, `ld`, `systemd`, `yaml`, `modelfile`.
  *
  * # Diagnostic & DAR Codes
  * - `[E-LANG-1204 | Tryte5 243/0xF3 Halt]`: Verified unique and non-empty in Block 4 `A.2`.
@@ -435,29 +449,32 @@ pub const TRADITIONAL_AUDITORS: [&str; TRADITIONAL_CAPSULE_COUNT] = [           
     jsonc::JSONC_AUDITOR_ID,                                                                                         // | || [B.1] RST_11    ||
     asm::ASM_AUDITOR_ID,                                                                                             // | || [B.1] RST_12    ||
     ld::LD_AUDITOR_ID,                                                                                               // | || [B.1] RST_13    ||
+    systemd::SYSTEMD_AUDITOR_ID,                                                                                     // | || [B.1] RST_14    ||
+    yaml::YAML_AUDITOR_ID,                                                                                           // | || [B.1] RST_15    ||
+    modelfile::MODELFILE_AUDITOR_ID,                                                                                 // | || [B.1] RST_16    ||
 ];                                                                                                                 // ==| || [B.1] RST_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Eleven-Capsule Active Baton Rollup & Quad-State Gate | Z=0 ROLLUP ]-------------------------+ || [B.2] ROLLUP    ||
-// || | DOC: WHAT - Queries all 11 capsule readiness gates into `0x07FF` and maps masks onto `TraditionalHubStatus`.    | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Releases Wing-7B Baton `0x0100` strictly when all 11 traditional capsules pass cleanly.             | || [B.2] DOC_WHY   ||
-// || | DOC: HOW  - `traditional_active_mask` ORs bits `0x0001..=0x0400` and feeds `eval_traditional_hub_status`.       | || [B.2] DOC_HOW   ||
+// || +---[ B.2: <Triangle> Sixteen-Capsule Active Baton Rollup & Quad-State Gate | Z=0 ROLLUP ]------------------------+ || [B.2] ROLLUP    ||
+// || | DOC: WHAT - Queries all 16 capsule readiness gates into `0xFFFF` and maps masks onto `TraditionalHubStatus`.    | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Releases Wing-7B Baton `0x0100` strictly when all 16 traditional capsules pass cleanly.             | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - `traditional_active_mask` ORs bits `0x0001..=0x8000` and feeds `eval_traditional_hub_status`.       | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: `traditional_active_mask` & `eval_traditional_hub_status` ([MIN/REQ]) ]---------------------------- | || [B.2.1] ROLLUP  ||
-// || | - - [ Group B.2.1.a: 11-Bit Wing Rollup & Quad-State Hub Gate ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
+// || | - - [ Group B.2.1.a: 16-Bit Wing Rollup & Quad-State Hub Gate ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
- * Computes the live 11-capsule readiness bitmask across all Wing-7B traditional auditors.
+ * Computes the live 16-capsule readiness bitmask across all Wing-7B traditional auditors.
  *
  * # Arguments
- * None (queries each of the 11 capsule hub readiness probes once).
+ * None (queries each of the 16 capsule hub readiness probes once).
  *
  * # Returns
- * Bitwise OR of ready capsule bits (`TRADITIONAL_FULL_CHILD_MASK == 0x07FF` when all 11 pass).
+ * Bitwise OR of ready capsule bits (`TRADITIONAL_FULL_CHILD_MASK == 0xFFFF` when all 16 pass).
  *
  * # Panics & Invariants
  * Pure read-only capsule rollup with zero filesystem writes; never panics.
  *
  * # Diagnostic & DAR Codes
  * - `0x0000` -> `[E-LANG-1202 | Tryte5 244/0xF4 Rollback]`.
- * - `0 < mask < 0x07FF` -> `[W-LANG-1203 | Tryte5 245/0xF5 Await]`.
+ * - `0 < mask < 0xFFFF` -> `[W-LANG-1203 | Tryte5 245/0xF5 Await]`.
  */                                                                                                                  // | || [B.2] DOC_MSK   ||
 #[must_use]                                                                                                          // | || [B.2] MU_MSK    ||
 pub fn traditional_active_mask() -> u32 {                                                                            // | || [B.2] FN_MSK    ||
@@ -475,6 +492,9 @@ pub fn traditional_active_mask() -> u32 {                                       
     if jsonc::is_jsonc_auditor_ready() { mask |= jsonc::JSONC_CAPSULE_BATON_BIT; }                                   // | || [B.2] MSK_11    ||
     if asm::is_asm_auditor_ready() { mask |= asm::ASM_CAPSULE_BATON_BIT; }                                           // | || [B.2] MSK_12    ||
     if ld::is_ld_auditor_ready() { mask |= ld::LD_CAPSULE_BATON_BIT; }                                               // | || [B.2] MSK_13    ||
+    if systemd::is_systemd_auditor_ready() { mask |= systemd::SYSTEMD_CAPSULE_BATON_BIT; }                           // | || [B.2] MSK_14    ||
+    if yaml::is_yaml_auditor_ready() { mask |= yaml::YAML_CAPSULE_BATON_BIT; }                                       // | || [B.2] MSK_15    ||
+    if modelfile::is_modelfile_auditor_ready() { mask |= modelfile::MODELFILE_CAPSULE_BATON_BIT; }                   // | || [B.2] MSK_16    ||
     mask                                                                                                           // ==| || [B.2] MSK_RET   ||
 }                                                                                                                    // | || [B.2] FN_MSKE   ||
 /**
@@ -548,10 +568,12 @@ const _: () = assert!(                                                          
         && cmake::CMAKE_SEALED == 1 && makefile::MAKEFILE_SEALED == 1                                                // | || [A.1] CH_PIN2   ||
         && adoc::ADOC_HUB_SEALED == 1 && md::MD_HUB_SEALED == 1 && shell::SHELL_HUB_SEALED == 1                      // | || [A.1] CH_PIN3   ||
         && json::JSON_HUB_SEALED == 1 && jsonc::JSONC_HUB_SEALED == 1                                                // | || [A.1] CH_PIN4   ||
-        && asm::ASM_HUB_SEALED == 1 && ld::LD_HUB_SEALED == 1,                                                       // | || [A.1] CH_PIN5   ||
+        && asm::ASM_HUB_SEALED == 1 && ld::LD_HUB_SEALED == 1                                                        // | || [A.1] CH_PIN5   ||
+        && systemd::SYSTEMD_HUB_SEALED == 1 && yaml::YAML_HUB_SEALED == 1                                            // | || [A.1] CH_PIN6   ||
+        && modelfile::MODELFILE_HUB_SEALED == 1,                                                                     // | || [A.1] CH_PIN7   ||
 );                                                                                                                 // ==| || [A.1] CH_PIN    ||
-const _: () = assert!(TRADITIONAL_HUB_INTERFACE_REV == 5 && TRADITIONAL_FULL_CHILD_MASK == 0x1FFF);                // ==| || [A.1] MSK_PIN   ||
-const _: () = assert!(TRADITIONAL_WING_BATON_BIT == 0x0100 && TRADITIONAL_AUDITORS.len() == 13);                   // ==| || [A.1] BIT_PIN   ||
+const _: () = assert!(TRADITIONAL_HUB_INTERFACE_REV == 5 && TRADITIONAL_FULL_CHILD_MASK == 0xFFFF);                // ==| || [A.1] MSK_PIN   ||
+const _: () = assert!(TRADITIONAL_WING_BATON_BIT == 0x0100 && TRADITIONAL_AUDITORS.len() == 16);                   // ==| || [A.1] BIT_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] D1201_0   ||
     DIAG_LANG_TRAD_HUB_HALT.subcode == 1201 && DIAG_LANG_TRAD_HUB_EMPTY.subcode == 1202                              // | || [A.1] D1201_1   ||
         && DIAG_LANG_TRAD_HUB_PARTIAL.subcode == 1203                                                                // | || [A.1] D1201_2   ||
@@ -610,7 +632,10 @@ pub fn traditional_self_audit() -> Result<(), &'static str> {                   
     json::json_hub_self_audit()?;                                                                                    // | || [A.2] SA_10     ||
     jsonc::jsonc_hub_self_audit()?;                                                                                  // | || [A.2] SA_11     ||
     asm::asm_hub_self_audit()?;                                                                                      // | || [A.2] SA_12     ||
-    ld::ld_hub_self_audit()                                                                                        // ==| || [A.2] SA_13     ||
+    ld::ld_hub_self_audit()?;                                                                                        // | || [A.2] SA_13     ||
+    systemd::systemd_hub_self_audit()?;                                                                              // | || [A.2] SA_14     ||
+    yaml::yaml_hub_self_audit()?;                                                                                    // | || [A.2] SA_15     ||
+    modelfile::modelfile_hub_self_audit()                                                                          // ==| || [A.2] SA_16     ||
 }                                                                                                                    // | || [A.2] FN_SAE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Hub Triad Gate & Tryte5 DAR Ledger | Z=0 TRIAD ]------------------------------+ || [A.3] TRIAD     ||
@@ -673,7 +698,7 @@ mod tests {                                                                     
      */                                                                                                              // | || [A.4] DOC_T1    ||
     #[test]                                                                                                          // | || [A.4] T1_AT     ||
     fn test_traditional_hub_sec1_always_pass_11_capsules_and_baton() {                                               // | || [A.4] T1_FN     ||
-        assert_eq!(TRADITIONAL_AUDITORS.len(), 13);                                                                  // | || [A.4] T1_A1     ||
+        assert_eq!(TRADITIONAL_AUDITORS.len(), 16);                                                                  // | || [A.4] T1_A1     ||
         assert_eq!(traditional_active_mask(), TRADITIONAL_FULL_CHILD_MASK);                                          // | || [A.4] T1_A2     ||
         let card = traditional_hub_flight_card();                                                                    // | || [A.4] T1_FC     ||
         assert_eq!(project_traditional_rail(&card), "CLEAR:PROCEED");                                                // | || [A.4] T1_A3     ||
@@ -704,9 +729,9 @@ mod tests {                                                                     
         assert_eq!(eval_traditional_hub_status(5, 0x00FF, full), TraditionalHubStatus::Await);                       // | || [A.4] T2_A4     ||
         let partial = TraditionalHubFlightCard {                                                                     // | || [A.4] T2_PT0    ||
             active_mask: 0x00FF, expected_mask: full, macro_cpi: 1,                                                  // | || [A.4] T2_PT1    ||
-            micro_si: TraditionalHubStatus::Await as i8, capsule_count: 13, reserved: 0,                             // | || [A.4] T2_PT2    ||
+            micro_si: TraditionalHubStatus::Await as i8, capsule_count: 16, reserved: 0,                             // | || [A.4] T2_PT2    ||
         };                                                                                                           // | || [A.4] T2_PTE    ||
-        assert_eq!(project_traditional_missing_mask(&partial), 0x1F00);                                              // | || [A.4] T2_A5     ||
+        assert_eq!(project_traditional_missing_mask(&partial), 0xFF00);                                              // | || [A.4] T2_A5     ||
         assert_eq!(commit_traditional_wing_baton(&partial), Err("W-LANG-1203"));                                     // | || [A.4] T2_A6     ||
     }                                                                                                                // | || [A.4] T2_END    ||
     /**
@@ -797,6 +822,8 @@ pub fn traditional_hub_proof_sheet(expected_mask: u32) -> TraditionalHubProofShe
         && adoc::ADOC_HUB_SEALED == 1 && md::MD_HUB_SEALED == 1 && shell::SHELL_HUB_SEALED == 1                      // | || [A.5] PS_S1D    ||
         && json::JSON_HUB_SEALED == 1 && jsonc::JSONC_HUB_SEALED == 1                                                // | || [A.5] PS_S1E    ||
         && asm::ASM_HUB_SEALED == 1 && ld::LD_HUB_SEALED == 1                                                        // | || [A.5] PS_S1E2   ||
+        && systemd::SYSTEMD_HUB_SEALED == 1 && yaml::YAML_HUB_SEALED == 1                                            // | || [A.5] PS_S1E3   ||
+        && modelfile::MODELFILE_HUB_SEALED == 1                                                                      // | || [A.5] PS_S1E4   ||
     { 1 } else { -2 };                                                                                               // | || [A.5] PS_S1F    ||
     let mut active: u32 = 0;                                                                                         // | || [A.5] PS_A0     ||
     if c::c_hub_proof_sheet(c::C_FULL_MASK).earned_baton != 0 { active |= c::C_WING_BIT; }                           // | || [A.5] PS_A1     ||
@@ -824,6 +851,13 @@ pub fn traditional_hub_proof_sheet(expected_mask: u32) -> TraditionalHubProofShe
     }                                                                                                                // | || [A.5] PS_A11E   ||
     if asm::asm_hub_proof_sheet().earned_baton != 0 { active |= asm::ASM_CAPSULE_BATON_BIT; }                        // | || [A.5] PS_A12    ||
     if ld::ld_hub_proof_sheet().earned_baton != 0 { active |= ld::LD_CAPSULE_BATON_BIT; }                            // | || [A.5] PS_A13    ||
+    if systemd::systemd_hub_proof_sheet().earned_baton != 0 {                                                        // | || [A.5] PS_A14A   ||
+        active |= systemd::SYSTEMD_CAPSULE_BATON_BIT;                                                                // | || [A.5] PS_A14B   ||
+    }                                                                                                                // | || [A.5] PS_A14E   ||
+    if yaml::yaml_hub_proof_sheet().earned_baton != 0 { active |= yaml::YAML_CAPSULE_BATON_BIT; }                    // | || [A.5] PS_A15    ||
+    if modelfile::modelfile_hub_proof_sheet().earned_baton != 0 {                                                    // | || [A.5] PS_A16A   ||
+        active |= modelfile::MODELFILE_CAPSULE_BATON_BIT;                                                            // | || [A.5] PS_A16B   ||
+    }                                                                                                                // | || [A.5] PS_A16E   ||
     let s2: i8 = if active == TRADITIONAL_FULL_CHILD_MASK {                                                          // | || [A.5] PS_S2A    ||
         1                                                                                                            // | || [A.5] PS_S2B    ||
     } else if active == 0 {                                                                                          // | || [A.5] PS_S2C    ||

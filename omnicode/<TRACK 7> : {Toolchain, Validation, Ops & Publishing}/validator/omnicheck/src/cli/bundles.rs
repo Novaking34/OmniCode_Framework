@@ -162,7 +162,7 @@ pub const CLI_BUNDLES_BATON_BIT: u32 = 0x04;                                    
  * # Diagnostic & DAR Codes
  * Drift trips `[E-CLI-0204 | Tryte5 243/0xF3 Halt]`.
  */                                                                                                                  // | || [O.3] DOC_KND   ||
-pub const CLI_BUNDLE_KIND_COUNT: usize = 23;                                                                       // ==| || [PIN] KINDS=23  ||
+pub const CLI_BUNDLE_KIND_COUNT: usize = 26;                                                                       // ==| || [PIN] KINDS=26  ||
 /**
  * Directory basenames always excluded from recursive directory bundle walks (`4` entries).
  *
@@ -225,6 +225,12 @@ pub(crate) enum BundleKind {                                                    
     Asm,                                                                                                             // | || [O.4] BK_V14B   ||
     /** GNU `ld` and LLVM `lld` linker scripts (`*.ld`, `*.lds`). */                                                 // | || [O.4] BK_D14C   ||
     Ld,                                                                                                              // | || [O.4] BK_V14C   ||
+    /** systemd unit files (`*.service`, `*.timer`, `*.socket`, `*.target`, `*.path`, `*.mount`). */                 // | || [O.4] BK_D14D   ||
+    Systemd,                                                                                                         // | || [O.4] BK_V14D   ||
+    /** YAML 1.2 configuration and workflow files (`*.yaml`, `*.yml`). */                                            // | || [O.4] BK_D14E   ||
+    Yaml,                                                                                                            // | || [O.4] BK_V14E   ||
+    /** Ollama Modelfile definitions (`Modelfile`, `Modelfile.*`, `*.modelfile`). */                                 // | || [O.4] BK_D14F   ||
+    Modelfile,                                                                                                       // | || [O.4] BK_V14F   ||
     /** OmniCode native `.omni` and paired `.tape` files (`*.omni`, `*.tape`). */                                    // | || [O.4] BK_D15    ||
     Omni,                                                                                                            // | || [O.4] BK_V15    ||
     /** Dedicated passive `.tape` stream files (`*.tape`). */                                                        // | || [O.4] BK_D16    ||
@@ -407,6 +413,9 @@ impl BundleKind {                                                               
             Self::Go => "go",                                                                                        // | || [B.1] LBL_14    ||
             Self::Asm => "asm",                                                                                      // | || [B.1] LBL_14B   ||
             Self::Ld => "ld",                                                                                        // | || [B.1] LBL_14C   ||
+            Self::Systemd => "systemd",                                                                              // | || [B.1] LBL_14D   ||
+            Self::Yaml => "yaml",                                                                                    // | || [B.1] LBL_14E   ||
+            Self::Modelfile => "modelfile",                                                                          // | || [B.1] LBL_14F   ||
             Self::Omni => "omni",                                                                                    // | || [B.1] LBL_15    ||
             Self::Tape => "tape",                                                                                    // | || [B.1] LBL_16    ||
             Self::Framework => "framework",                                                                          // | || [B.1] LBL_17    ||
@@ -454,6 +463,9 @@ impl BundleKind {                                                               
             Self::Go => ext.eq_ignore_ascii_case("go") || name.eq_ignore_ascii_case("go.mod"),                       // | || [B.1] MTC_14    ||
             Self::Asm => is_asm_bundle_ext(ext),                                                                     // | || [B.1] MTC_14B   ||
             Self::Ld => is_ld_bundle_ext(ext),                                                                       // | || [B.1] MTC_14C   ||
+            Self::Systemd => is_systemd_bundle_ext(ext),                                                             // | || [B.1] MTC_14D   ||
+            Self::Yaml => is_yaml_bundle_ext(ext),                                                                   // | || [B.1] MTC_14E   ||
+            Self::Modelfile => is_modelfile_bundle_path(name, ext),                                                  // | || [B.1] MTC_14F   ||
             Self::Omni => ext.eq_ignore_ascii_case("omni") || ext.eq_ignore_ascii_case("tape"),                      // | || [B.1] MTC_15    ||
             Self::Tape => ext.eq_ignore_ascii_case("tape"),                                                          // | || [B.1] MTC_16    ||
             Self::Framework | Self::Block => {                                                                       // | || [B.1] MTC_17A   ||
@@ -466,6 +478,8 @@ impl BundleKind {                                                               
                     || ext.eq_ignore_ascii_case("md")                                                                // | || [B.1] MTC_20D   ||
                     || ext.eq_ignore_ascii_case("json")                                                              // | || [B.1] MTC_20E   ||
                     || ext.eq_ignore_ascii_case("jsonc")                                                             // | || [B.1] MTC_20F   ||
+                    || is_yaml_bundle_ext(ext)                                                                       // | || [B.1] MTC_20H   ||
+                    || is_modelfile_bundle_path(name, ext)                                                           // | || [B.1] MTC_20I   ||
             }                                                                                                        // | || [B.1] MTC_20G   ||
             Self::SealRemint => {                                                                                    // | || [B.1] MTC_21A   ||
                 if !Self::SealVerify.matches_path(path) { return false; }                                            // | || [B.1] MTC_21B   ||
@@ -515,6 +529,22 @@ fn is_asm_bundle_ext(ext: &str) -> bool {                                       
 fn is_ld_bundle_ext(ext: &str) -> bool {                                                                             // | || [B.1] FN_LDEX   ||
     ext.eq_ignore_ascii_case("ld") || ext.eq_ignore_ascii_case("lds")                                                // | || [B.1] LD_01     ||
 }                                                                                                                    // | || [B.1] FN_LDEE   ||
+fn is_systemd_bundle_ext(ext: &str) -> bool {                                                                        // | || [B.1] FN_SDEX   ||
+    ext.eq_ignore_ascii_case("service")                                                                              // | || [B.1] SD_01     ||
+        || ext.eq_ignore_ascii_case("timer")                                                                         // | || [B.1] SD_02     ||
+        || ext.eq_ignore_ascii_case("socket")                                                                        // | || [B.1] SD_03     ||
+        || ext.eq_ignore_ascii_case("target")                                                                        // | || [B.1] SD_04     ||
+        || ext.eq_ignore_ascii_case("path")                                                                          // | || [B.1] SD_05     ||
+        || ext.eq_ignore_ascii_case("mount")                                                                         // | || [B.1] SD_06     ||
+}                                                                                                                    // | || [B.1] FN_SDEE   ||
+fn is_yaml_bundle_ext(ext: &str) -> bool {                                                                           // | || [B.1] FN_YMEX   ||
+    ext.eq_ignore_ascii_case("yaml") || ext.eq_ignore_ascii_case("yml")                                              // | || [B.1] YM_01     ||
+}                                                                                                                    // | || [B.1] FN_YMEE   ||
+fn is_modelfile_bundle_path(name: &str, ext: &str) -> bool {                                                         // | || [B.1] FN_MFEX   ||
+    name == "Modelfile"                                                                                              // | || [B.1] MF_01     ||
+        || name.starts_with("Modelfile.")                                                                            // | || [B.1] MF_02     ||
+        || ext.eq_ignore_ascii_case("modelfile")                                                                     // | || [B.1] MF_03     ||
+}                                                                                                                    // | || [B.1] FN_MFEE   ||
 fn is_shell_bundle_ext(ext: &str) -> bool {                                                                          // | || [B.1] FN_SHEXT  ||
     ext.eq_ignore_ascii_case("sh") || ext.eq_ignore_ascii_case("bash")                                               // | || [B.1] SH_01     ||
 }                                                                                                                    // | || [B.1] FN_SHEND  ||
@@ -534,6 +564,7 @@ fn is_option_a_fmt_path(name: &str, ext: &str) -> bool {                        
         || is_c_bundle_ext(ext)                                                                                      // | || [B.1] OA_07     ||
         || is_asm_bundle_ext(ext)                                                                                    // | || [B.1] OA_07B    ||
         || is_ld_bundle_ext(ext)                                                                                     // | || [B.1] OA_07C    ||
+        || is_systemd_bundle_ext(ext)                                                                                // | || [B.1] OA_07D    ||
         || ext.eq_ignore_ascii_case("cmake")                                                                         // | || [B.1] OA_08     ||
         || ext.eq_ignore_ascii_case("toml")                                                                          // | || [B.1] OA_09     ||
         || ext.eq_ignore_ascii_case("slate")                                                                         // | || [B.1] OA_10     ||
@@ -739,7 +770,7 @@ pub const fn eval_bundles_status(                                               
 // || | ---[ A.1.1: Static Skip-Dir, Bundle-Count & POD Layout Calipers ([MIN/REQ]) ]---------------------------------  | || [A.1.1] ASSERTS ||
 // || | - - [ Group A.1.1.a: Six Zero-Cost Compile-Time Calipers ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(CLI_BUNDLES_INTERFACE_REV == 5 && CLI_BUNDLES_BATON_BIT == 0x04);                            // ==| || [A.1] REV_PIN   ||
-const _: () = assert!(CLI_BUNDLE_KIND_COUNT == 23);                                                                // ==| || [A.1] KND_PIN   ||
+const _: () = assert!(CLI_BUNDLE_KIND_COUNT == 26);                                                                // ==| || [A.1] KND_PIN   ||
 const _: () = assert!(SKIPPED_BUNDLE_DIRS.len() == 4);                                                             // ==| || [A.1] SKP_PIN   ||
 const _: () = assert!(core::mem::size_of::<CliBundlesFlightCard>() == 12);                                         // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(core::mem::size_of::<CliBundlesProofSheet>() == 16);                                         // ==| || [A.1] PS_SIZE   ||
@@ -791,6 +822,10 @@ pub fn bundles_self_audit() -> Result<(), &'static str> {                       
         || !BundleKind::Ld.matches_path(Path::new("kernel.ld"))                                                      // | || [A.2] SA_15     ||
         || !BundleKind::Fmt.matches_path(Path::new("boot.asm"))                                                      // | || [A.2] SA_16     ||
         || !BundleKind::Fmt.matches_path(Path::new("kernel.ld"))                                                     // | || [A.2] SA_17     ||
+        || !BundleKind::Systemd.matches_path(Path::new("cpisi.service"))                                             // | || [A.2] SA_17B    ||
+        || !BundleKind::Yaml.matches_path(Path::new("ci.yaml"))                                                      // | || [A.2] SA_17C    ||
+        || !BundleKind::Modelfile.matches_path(Path::new("Modelfile.silas-gemma4"))                                  // | || [A.2] SA_17D    ||
+        || !BundleKind::Fmt.matches_path(Path::new("cpisi.service"))                                                 // | || [A.2] SA_17E    ||
         || BundleKind::C.matches_path(Path::new("boot.asm"))                                                         // | || [A.2] SA_18     ||
         || BundleKind::C.matches_path(Path::new("start.s"))                                                          // | || [A.2] SA_19     ||
     {                                                                                                                // | || [A.2] SA_CB     ||
@@ -853,6 +888,10 @@ mod tests {                                                                     
         assert!(BundleKind::Ld.matches_path(Path::new("kernel.ld")));                                                // | || [A.4] T1_9      ||
         assert!(BundleKind::Fmt.matches_path(Path::new("boot.asm")));                                                // | || [A.4] T1_10     ||
         assert!(BundleKind::Fmt.matches_path(Path::new("kernel.ld")));                                               // | || [A.4] T1_11     ||
+        assert!(BundleKind::Systemd.matches_path(Path::new("guard.timer")));                                         // | || [A.4] T1_12     ||
+        assert!(BundleKind::Yaml.matches_path(Path::new("wf.yml")));                                                 // | || [A.4] T1_13     ||
+        assert!(BundleKind::Modelfile.matches_path(Path::new("Modelfile")));                                         // | || [A.4] T1_14     ||
+        assert!(BundleKind::Fmt.matches_path(Path::new("guard.service")));                                           // | || [A.4] T1_15     ||
     }                                                                                                                // | || [A.4] T1_END    ||
     #[test]                                                                                                          // | || [A.4] T2_ATTR   ||
     fn test_bundles_sec2_never_fail_rejects_mismatched_and_empty() {                                                 // | || [A.4] SEC2_FAIL ||
@@ -915,7 +954,7 @@ mod tests {                                                                     
 pub const fn bundles_static_proof() -> bool {                                                                        // | || [A.5] FN_SP     ||
     CLI_BUNDLES_INTERFACE_REV == 5                                                                                   // | || [A.5] SP_1      ||
         && CLI_BUNDLES_BATON_BIT == 0x04                                                                             // | || [A.5] SP_2      ||
-        && CLI_BUNDLE_KIND_COUNT == 23                                                                               // | || [A.5] SP_3      ||
+        && CLI_BUNDLE_KIND_COUNT == 26                                                                               // | || [A.5] SP_3      ||
         && SKIPPED_BUNDLE_DIRS.len() == 4                                                                            // | || [A.5] SP_4      ||
         && core::mem::size_of::<CliBundlesFlightCard>() == 12                                                        // | || [A.5] SP_5      ||
         && core::mem::size_of::<CliBundlesProofSheet>() == 16                                                      // ==| || [A.5] SP_6      ||

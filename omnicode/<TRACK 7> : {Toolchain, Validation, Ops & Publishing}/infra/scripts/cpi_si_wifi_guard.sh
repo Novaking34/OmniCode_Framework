@@ -331,6 +331,7 @@ wg_do_status() {                                                                
 wg_nm_up() {                                                                                                          # | || [B.2] FN_UP     ||
     nmcli connection up "$1" ifname "$WIFI_IFACE" >/dev/null 2>&1                                                     # | || [B.2] UP_RUN    ||
 }                                                                                                                     # | || [B.2] FN_UPE    ||
+# DOC: wg_do_check_inner runs unlocked hysteresis state machine for rise-up & L3 fall-down.                           # | || [B.2] DOC_CKI   ||
 wg_do_check_inner() {                                                                                                 # | || [B.2] FN_CKI    ||
     wg_read_state                                                                                                     # | || [B.2] CKI_RD    ||
     local conn sig fb_sig next_rise next_l3 fmt                                                                       # | || [B.2] CKI_LOC   ||
@@ -384,6 +385,7 @@ wg_do_check_inner() {                                                           
     printf "$fmt" "${conn:-none}" "${sig:-0}" "$RISE_MIN_SIGNAL"                                                      # | || [B.2] CKI_PA2   ||
     return "$EXIT_AWAIT"                                                                                              # | || [B.2] CKI_RA0   ||
 }                                                                                                                     # | || [B.2] FN_CKIE   ||
+# DOC: wg_do_check acquires non-blocking flock around wg_do_check_inner to prevent overlaps.                          # | || [B.2] DOC_CKW   ||
 wg_do_check() {                                                                                                       # | || [B.2] FN_CK     ||
     if shell_has_cmd flock; then                                                                                      # | || [B.2] CK_FLK    ||
         (                                                                                                             # | || [B.2] CK_SUB1   ||
@@ -410,6 +412,7 @@ wg_install_dispatcher() {                                                       
     sudo -n chmod 0755 "$h"                                                                                           # | || [B.2] ID_CHM    ||
     printf '[SYSTEMD] Installed global NM dispatcher hook: %s\n' "$h"                                                 # | || [B.2] ID_GLB    ||
 }                                                                                                                     # | || [B.2] FN_IDE    ||
+# DOC: wg_do_install_systemd deploys 5-Block service/timer units & optional NM dispatcher hook.                       # | || [B.2] DOC_ISW   ||
 wg_do_install_systemd() {                                                                                             # | || [B.2] FN_IS     ||
     local src_svc="$T7_DIR/infra/systemd/$SERVICE_NAME"                                                               # | || [B.2] IS_SRC1   ||
     local src_tmr="$T7_DIR/infra/systemd/$TIMER_NAME"                                                                 # | || [B.2] IS_SRC2   ||

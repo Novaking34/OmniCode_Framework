@@ -495,6 +495,15 @@ impl RuleSet {                                                                  
             ld_require_entry: true,                                                                                  // | || [B.2] F_061D    ||
             ld_forbid_rwx_phdr: true,                                                                                // | || [B.2] F_061E    ||
             ld_require_sections: true,                                                                               // | || [B.2] F_061F    ||
+            systemd_forbid_inline_hash: true,                                                                        // | || [B.2] F_061G    ||
+            systemd_require_unit_section: true,                                                                      // | || [B.2] F_061H    ||
+            systemd_require_install_section: true,                                                                   // | || [B.2] F_061I    ||
+            yaml_forbid_tabs: true,                                                                                  // | || [B.2] F_061J    ||
+            yaml_max_line_cols: 100,                                                                                 // | || [B.2] F_061K    ||
+            yaml_border_style: "hash_open".to_string(),                                                              // | || [B.2] F_061L    ||
+            modelfile_require_from: true,                                                                            // | || [B.2] F_061M    ||
+            modelfile_max_line_cols: 100,                                                                            // | || [B.2] F_061N    ||
+            modelfile_border_style: "hash_open".to_string(),                                                         // | || [B.2] F_061O    ||
             adoc_max_line_cols: 100,                                                                                 // | || [B.2] F_062     ||
             adoc_border_style: "open".to_string(),                                                                   // | || [B.2] F_063     ||
             adoc_ceiling_cols: 100,                                                                                  // | || [B.2] F_064     ||
