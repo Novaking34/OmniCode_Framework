@@ -23,8 +23,12 @@ jobs:
           go-version: '1.26'
           cache: false
 
-      - name: Verify .links/ static GitHub atlas parity (drift=0)
-        run: go run scripts/sync_links.go --check
+      - name: Verify .links/ static GitHub atlas parity (drift=0) & Track 7 Go suites
+        run: |
+          make links-check
+          make links-test
+          make bridge-test
+          make pdf-audit
 
       - name: Verify 0-dep Go cpi-si substrate tests
         run: |
@@ -61,8 +65,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends build-essential clang cmake ninja-build jq ripgrep shellcheck sqlite3 libsqlite3-dev ruby-full asciidoctor
 
-      - name: Bootstrap sandbox environment (scripts/agy_cloud_setup.sh --calibrate)
-        run: bash scripts/agy_cloud_setup.sh --calibrate
+      - name: Bootstrap sandbox environment (Track 7 agy_cloud_setup.sh --calibrate)
+        run: bash "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh" --calibrate
 
       - name: Verify submodules, Asciidoctor >= 2.0.26, SQLite3 FTS5 & Mode-B omnicheck
         run: |
@@ -80,8 +84,10 @@ jobs:
           omnicode/target/release/omnicheck seal --study "Proverbs 27:17" --limit 1
           bash omnicode/.agents/tools/cpi-si/runners/run.sh counsel --topic "wisdom"
 
-      - name: Run Track 0 GCC CTest matrix (C99..C++23)
-        run: make -C omnicode ctest
+      - name: Run Track 0 & Track 7 GCC CTest matrices (117 + 10 probes)
+        run: |
+          make -C omnicode ctest
+          make -C omnicode ctest-t7
 
       - name: Run Track 0 Clang verification matrix
         run: make -C omnicode cmake-clang

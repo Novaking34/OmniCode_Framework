@@ -123,9 +123,10 @@ use crate::common::{                                                            
 };                                                                                                                   // | || [O.2] USE_WE    ||
 use omnicheck::auditors::languages::traditional::{                                                                   // | || [O.2] USE_T0    ||
     TRADITIONAL_FULL_CHILD_MASK, TRADITIONAL_SEALED, TRADITIONAL_WING_BATON_BIT,                                     // | || [O.2] USE_T1    ||
-    adoc::audit_adoc_content_with_rules, c::audit_c_content_with_rules,                                              // | || [O.2] USE_T2    ||
-    cmake::audit_cmake_content_with_rules, go::audit_go_content_with_rules, is_traditional_ready,                    // | || [O.2] USE_T3    ||
-    json::audit_json_content_with_rules, jsonc::audit_jsonc_content_with_rules,                                      // | || [O.2] USE_T4    ||
+    adoc::audit_adoc_content_with_rules, asm::audit_asm_content_with_rules,                                          // | || [O.2] USE_T2    ||
+    c::audit_c_content_with_rules, cmake::audit_cmake_content_with_rules,                                            // | || [O.2] USE_T2B   ||
+    go::audit_go_content_with_rules, is_traditional_ready, json::audit_json_content_with_rules,                      // | || [O.2] USE_T3    ||
+    jsonc::audit_jsonc_content_with_rules, ld::audit_ld_content_with_rules,                                          // | || [O.2] USE_T4    ||
     makefile::audit_makefile_content_with_rules, md::audit_md_content_with_rules,                                    // | || [O.2] USE_T5    ||
     rust::audit_rust_content_with_rules, shell::audit_shell_content_with_rules,                                      // | || [O.2] USE_T6    ||
     toml::audit_toml_content_with_rules, traditional_hub_proof_sheet, traditional_self_audit,                        // | || [O.2] USE_T7    ||
@@ -440,6 +441,28 @@ pub fn run_eleven_traditional_scratch_pipelines(g: &TempDirGuard) -> usize {    
         audit_jsonc_content_with_rules(&jc_p, &raw, &rules, &mut r);                                                 // | || [B.1] P11_JCA   ||
         if r.verdict() == T4Verdict::Proceed && r.error_count() == 0 { passed += 1; }                                // | || [B.1] P11_JCK   ||
     }                                                                                                                // | || [B.1] P11_JCRE  ||
+    let asm_txt = concat!(                                                                                           // | || [B.1] P11_AS0   ||
+        "; BLOCK 1:\n; BLOCK 2:\nbits 64\n; BLOCK 3:\nsection .text\nglobal ok\nok:\n ret\n",                        // | || [B.1] P11_AS1   ||
+        "; BLOCK 4:\n; BLOCK 5:\nsection .note.GNU-stack noalloc noexec nowrite progbits\n",                         // | || [B.1] P11_AS2   ||
+    );                                                                                                               // | || [B.1] P11_ASE   ||
+    let asm_p = g.write("demo.asm", asm_txt.as_bytes());                                                             // | || [B.1] P11_ASP   ||
+    if let Ok(raw) = fs::read(&asm_p) {                                                                              // | || [B.1] P11_ASR   ||
+        let mut r = CheckReport::default();                                                                          // | || [B.1] P11_ASRP  ||
+        audit_asm_content_with_rules(&asm_p, &raw, &rules, &mut r);                                                  // | || [B.1] P11_ASA   ||
+        if r.verdict() == T4Verdict::Proceed && r.error_count() == 0 { passed += 1; }                                // | || [B.1] P11_ASK   ||
+    }                                                                                                                // | || [B.1] P11_ASRE  ||
+    let ld_txt = concat!(                                                                                            // | || [B.1] P11_LD0   ||
+        "/* BLOCK 1: */\n/* BLOCK 2: */\nENTRY(_start)\nPHDRS {\n  text PT_LOAD FLAGS(5);\n",                        // | || [B.1] P11_LD1   ||
+        "  rodata PT_LOAD FLAGS(4);\n  data PT_LOAD FLAGS(6);\n}\n/* BLOCK 3: */\n",                                 // | || [B.1] P11_LD2   ||
+        "SECTIONS { .text : { *(.text) } :text }\n/* BLOCK 4: */\n",                                                 // | || [B.1] P11_LD3   ||
+        "ASSERT(1 == 1, \"ok\")\n/* BLOCK 5: */\n",                                                                  // | || [B.1] P11_LD4   ||
+    );                                                                                                               // | || [B.1] P11_LDE   ||
+    let ld_p = g.write("kernel.ld", ld_txt.as_bytes());                                                              // | || [B.1] P11_LDP   ||
+    if let Ok(raw) = fs::read(&ld_p) {                                                                               // | || [B.1] P11_LDR   ||
+        let mut r = CheckReport::default();                                                                          // | || [B.1] P11_LDRP  ||
+        audit_ld_content_with_rules(&ld_p, &raw, &rules, &mut r);                                                    // | || [B.1] P11_LDA   ||
+        if r.verdict() == T4Verdict::Proceed && r.error_count() == 0 { passed += 1; }                                // | || [B.1] P11_LDK   ||
+    }                                                                                                                // | || [B.1] P11_LDRE  ||
     passed                                                                                                         // ==| || [B.1] P11_RET   ||
 }                                                                                                                    // | || [B.1] FN_P11E   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -528,7 +551,7 @@ pub fn int_traditional_filter_receipt() -> CleanWaterFilterReceipt {            
     let pass11 = run_eleven_traditional_scratch_pipelines(&g);                                                       // | || [B.3] FR_P11    ||
     let (faults, dar_ok) = run_traditional_dar_log_chain(&g);                                                        // | || [B.3] FR_DAR    ||
     let ps = traditional_hub_proof_sheet(TRADITIONAL_FULL_CHILD_MASK);                                               // | || [B.3] FR_PS     ||
-    let s1 = if pass11 == 11 { 1 } else { -1 };                                                                      // | || [B.3] FR_S1     ||
+    let s1 = if pass11 == 13 { 1 } else { -1 };                                                                      // | || [B.3] FR_S1     ||
     let s2 = if faults == 7 && dar_ok { 1 } else { -1 };                                                             // | || [B.3] FR_S2     ||
     let s3 = if ps.validity == 1 && ps.criteria_mask == 0x000F { 1 } else { -1 };                                    // | || [B.3] FR_S3     ||
     let s4 = if TRADITIONAL_SEALED == 1 && ps.earned_baton != 0 && is_traditional_ready() {                          // | || [B.3] FR_S4     ||
@@ -606,7 +629,7 @@ const _: () = assert!(                                                          
     INT_TRADITIONAL_REV == 5 && INT_TRADITIONAL_BATON_BIT == 0x0100                                                  // | || [A.1] REV_1     ||
         && INT_TRADITIONAL_DIAG_LINKS == 8                                                                           // | || [A.1] REV_1B    ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
-const _: () = assert!(TRADITIONAL_SEALED == 1 && TRADITIONAL_FULL_CHILD_MASK == 0x07FF);                           // ==| || [A.1] SEAL_PIN  ||
+const _: () = assert!(TRADITIONAL_SEALED == 1 && TRADITIONAL_FULL_CHILD_MASK == 0x1FFF);                           // ==| || [A.1] SEAL_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] QTA_0     ||
     INT_TRADITIONAL_SECTIONS == 4 && INT_TRADITIONAL_TEST_COUNT == 4                                                 // | || [A.1] QTA_1     ||
         && INT_TRADITIONAL_STATIC_ASSERTS == 6                                                                       // | || [A.1] QTA_1B    ||
@@ -673,7 +696,7 @@ pub fn int_traditional_triad_gate() -> IntTraditionalStatus {                   
 #[test]                                                                                                              // | || [A.4] T1_ATTR   ||
 fn test_int_traditional_sec1_always_pass_eleven_scratch_pipelines() {                                                // | || [A.4] SEC1_PASS ||
     let g = TempDirGuard::new("int_trad_sec1");                                                                      // | || [A.4] T1_G      ||
-    assert_eq!(run_eleven_traditional_scratch_pipelines(&g), 11);                                                    // | || [A.4] T1_P11    ||
+    assert_eq!(run_eleven_traditional_scratch_pipelines(&g), 13);                                                    // | || [A.4] T1_P11    ||
 }                                                                                                                    // | || [A.4] T1_END    ||
 #[test]                                                                                                              // | || [A.4] T2_ATTR   ||
 fn test_int_traditional_sec2_never_fail_seven_faults_and_dar_log() {                                                 // | || [A.4] SEC2_FAIL ||

@@ -1028,6 +1028,24 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
             ("makefile_policy", "makefile_require_oneshell") => {                                                    // | || [B.2] LP_44A    ||
                 out.makefile_require_oneshell = parse_bool_field(expect_scalar(v, k)?, k)?;                          // | || [B.2] LP_44B    ||
             }                                                                                                        // | || [B.2] LP_44E    ||
+            ("asm_policy", "asm_dialects") => {                                                                      // | || [B.2] LP_45A    ||
+                out.asm_dialects = expect_list(v, k)?;                                                               // | || [B.2] LP_45B    ||
+            }                                                                                                        // | || [B.2] LP_45E    ||
+            ("asm_policy", "asm_require_wx_stack") => {                                                              // | || [B.2] LP_46A    ||
+                out.asm_require_wx_stack = parse_bool_field(expect_scalar(v, k)?, k)?;                               // | || [B.2] LP_46B    ||
+            }                                                                                                        // | || [B.2] LP_46E    ||
+            ("asm_policy", "asm_zero_heap") => {                                                                     // | || [B.2] LP_47A    ||
+                out.asm_zero_heap = parse_bool_field(expect_scalar(v, k)?, k)?;                                      // | || [B.2] LP_47B    ||
+            }                                                                                                        // | || [B.2] LP_47E    ||
+            ("ld_policy", "ld_require_entry") => {                                                                   // | || [B.2] LP_48A    ||
+                out.ld_require_entry = parse_bool_field(expect_scalar(v, k)?, k)?;                                   // | || [B.2] LP_48B    ||
+            }                                                                                                        // | || [B.2] LP_48E    ||
+            ("ld_policy", "ld_forbid_rwx_phdr") => {                                                                 // | || [B.2] LP_49A    ||
+                out.ld_forbid_rwx_phdr = parse_bool_field(expect_scalar(v, k)?, k)?;                                 // | || [B.2] LP_49B    ||
+            }                                                                                                        // | || [B.2] LP_49E    ||
+            ("ld_policy", "ld_require_sections") => {                                                                // | || [B.2] LP_50A    ||
+                out.ld_require_sections = parse_bool_field(expect_scalar(v, k)?, k)?;                                // | || [B.2] LP_50B    ||
+            }                                                                                                        // | || [B.2] LP_50E    ||
             _ => {}                                                                                                  // | || [B.2] LP_OT     ||
         }                                                                                                            // | || [B.2] LP_ME     ||
     }                                                                                                                // | || [B.2] LP_LE     ||

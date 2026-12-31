@@ -447,8 +447,7 @@ pub const fn sys_auditors_triad_gate(st: SysAuditorsStatus) -> (i8, u8, u16) {  
 // || | - - [ Group A.4.1.a: Live Workspace Track 0 / Track 7 / `.cargo` & 3-Wing Tests ] - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 #[test]                                                                                                              // | || [A.4] T1_ATTR   ||
 fn test_sys_auditors_sec1_always_pass_live_track0_no_tools_and_readme_doc() {                                        // | || [A.4] T1_FN     ||
-    let t0 = common::track0_dir().display().to_string();                                                             // | || [A.4] T1_T0     ||
-    let (c0, o0, _) = common::run_bin("omnicheck", &["--no-tools", "track", "-v", &t0]);                             // | || [A.4] T1_R0     ||
+    let (c0, ref o0) = *track::live_track0_no_tools_sweep();                                                         // | || [A.4] T1_R0     ||
     assert_eq!(c0, 0, "Track 0 no-tools sweep failed:\n{o0}");                                                       // | || [A.4] T1_A1     ||
     assert!(o0.contains("VERDICT: +1:PROCEED"));                                                                     // | || [A.4] T1_A2     ||
     assert!(o0.contains("[policy-pair]"));                                                                           // | || [A.4] T1_A3     ||
@@ -474,8 +473,7 @@ fn test_sys_auditors_sec2_never_fail_missing_track_fails_gracefully() {         
 }                                                                                                                    // | || [A.4] T2_END    ||
 #[test]                                                                                                              // | || [A.4] T3_ATTR   ||
 fn test_sys_auditors_sec3_invariants_self_track_passes_fast() {                                                      // | || [A.4] T3_FN     ||
-    let t7 = common::track7_dir().display().to_string();                                                             // | || [A.4] T3_T7     ||
-    let (c7, o7, _) = common::run_bin("omnicheck", &["--no-tools", "track", "-v", &t7]);                             // | || [A.4] T3_R7     ||
+    let (c7, ref o7) = *track::live_track7_no_tools_sweep();                                                         // | || [A.4] T3_R7     ||
     assert_eq!(c7, 0, "Track 7 self-sweep failed:\n{o7}");                                                           // | || [A.4] T3_A1     ||
     assert!(o7.contains("VERDICT: +1:PROCEED"));                                                                     // | || [A.4] T3_A2     ||
     assert!(o7.contains("[audit-summary]") && o7.contains("[closing-summary]"));                                     // | || [A.4] T3_A3     ||

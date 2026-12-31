@@ -811,6 +811,84 @@ pub fn is_jsonc_path(path: &Path) -> bool {                                     
 pub fn is_json_path(path: &Path) -> bool {                                                                           // | || [B.2] FN_JS     ||
     lower_extension(path) == "json" && !is_jsonc_path(path)                                                        // ==| || [B.2] JS_RET    ||
 }                                                                                                                    // | || [B.2] FN_JSE    ||
+/**
+ * Returns `true` when `path` targets a NASM/Intel assembly source or include (`.asm`, `.nasm`,
+ * `.inc`).
+ *
+ * # Arguments
+ * - `path`: Target path whose lowercase extension is tested.
+ *
+ * # Returns
+ * - `true` iff `lower_extension(path)` is `"asm"`, `"nasm"`, or `"inc"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O; disjoint from [`is_gas_asm_path`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-1301 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: NASM assembly routing.
+ */                                                                                                                  // | || [B.2] DOC_NASM  ||
+#[must_use]                                                                                                          // | || [B.2] MU_NASM   ||
+pub fn is_nasm_asm_path(path: &Path) -> bool {                                                                       // | || [B.2] FN_NASM   ||
+    matches!(lower_extension(path).as_str(), "asm" | "nasm" | "inc")                                               // ==| || [B.2] NASM_RET  ||
+}                                                                                                                    // | || [B.2] FN_NASME  ||
+/**
+ * Returns `true` when `path` targets a GNU Assembler source (`.s` or `.S`).
+ *
+ * # Arguments
+ * - `path`: Target path whose lowercase extension is tested.
+ *
+ * # Returns
+ * - `true` iff `lower_extension(path)` equals `"s"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O; disjoint from [`is_nasm_asm_path`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-1301 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: GNU GAS assembly routing.
+ */                                                                                                                  // | || [B.2] DOC_GAS   ||
+#[must_use]                                                                                                          // | || [B.2] MU_GAS    ||
+pub fn is_gas_asm_path(path: &Path) -> bool {                                                                        // | || [B.2] FN_GAS    ||
+    lower_extension(path) == "s"                                                                                   // ==| || [B.2] GAS_RET   ||
+}                                                                                                                    // | || [B.2] FN_GASE   ||
+/**
+ * Returns `true` when `path` targets any supported assembly source (`.asm`, `.nasm`, `.inc`,
+ * `.s`, or `.S`).
+ *
+ * # Arguments
+ * - `path`: Target path classified via [`is_nasm_asm_path`] or [`is_gas_asm_path`].
+ *
+ * # Returns
+ * - `true` iff `path` is a NASM or GNU GAS assembly file.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-1301 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: unified assembly routing.
+ */                                                                                                                  // | || [B.2] DOC_ASM   ||
+#[must_use]                                                                                                          // | || [B.2] MU_ASM    ||
+pub fn is_asm_path(path: &Path) -> bool {                                                                            // | || [B.2] FN_ASM    ||
+    is_nasm_asm_path(path) || is_gas_asm_path(path)                                                                // ==| || [B.2] ASM_RET   ||
+}                                                                                                                    // | || [B.2] FN_ASME   ||
+/**
+ * Returns `true` when `path` targets a GNU `ld` / LLVM `lld` linker script (`.ld` or `.lds`).
+ *
+ * # Arguments
+ * - `path`: Target path whose lowercase extension is tested.
+ *
+ * # Returns
+ * - `true` iff `lower_extension(path)` is `"ld"` or `"lds"`.
+ *
+ * # Panics & Invariants
+ * - Never panics; zero disk I/O.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-LANG-1401 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: linker script routing.
+ */                                                                                                                  // | || [B.2] DOC_LD    ||
+#[must_use]                                                                                                          // | || [B.2] MU_LD     ||
+pub fn is_linker_script_path(path: &Path) -> bool {                                                                  // | || [B.2] FN_LD     ||
+    matches!(lower_extension(path).as_str(), "ld" | "lds")                                                         // ==| || [B.2] LD_RET    ||
+}                                                                                                                    // | || [B.2] FN_LDE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Pure Quad-State Path Target Evaluator | Z=0 PROTOCOL SURFACE ]--------------------------------+ || [B.3] DISPATCH  ||
 // || | DOC: WHAT - Classifies `Option<&Path>` into `(PathsStatus, comp_count, kind_flags, dar_code)` without disk I/O. | || [B.3] DOC_WHAT  ||

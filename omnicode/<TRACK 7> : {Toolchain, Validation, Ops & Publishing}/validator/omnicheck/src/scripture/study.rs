@@ -126,6 +126,8 @@
 use std::collections::{BTreeMap, BTreeSet};                                                                          // | || [O.2] USE_COL   ||
 use std::fs;                                                                                                         // | || [O.2] USE_FS    ||
 use std::path::{Path, PathBuf};                                                                                      // | || [O.2] USE_PATH  ||
+use std::sync::{Arc, Mutex, OnceLock};                                                                               // | || [O.2] USE_SYNC  ||
+use std::time::UNIX_EPOCH;                                                                                           // | || [O.2] USE_TIME  ||
 use super::canon::{CANON_SEALED, CanonDivision, Testament, validate_canonical_citation};                             // | || [O.2] USE_CAN   ||
 use super::crypto::{CRYPTO_SEALED, sha256_bytes};                                                                    // | || [O.2] USE_CRY   ||
 use super::cube::{CUBE_SEALED, content_to_cube_cell, coord_from_ordinal, load_ascii_cube_key};                       // | || [O.2] USE_CUB   ||
@@ -1394,28 +1396,58 @@ fn compute_cube_resonance(anchor: usize, cube_pos: usize, target: Option<(usize,
 // || | ---[ B.2.1: Corpus Alignment, PMI, `study_scripture*` & `ground_concept_in_scripture` ([MIN/REQ]) ]-----------  | || [B.2.1] SEARCH  ||
 // || | - - [ Group B.2.1.a: Parallel Corpus, PMI, Combinator Filters & Grounding Counsel ] - - - - - - - - - - - - -   | || [GRP] B.2.1.a   ||
 /**
- * Loads the aligned KJV + WEB parallel corpus from Track 3 CSV indexes and native WEB alignments.
+ * Pre-lowercased aligned KJV/WEB verse row cached in-process to avoid per-query allocations.
+ */                                                                                                                  // | || [B.2] DOC_PPR   ||
+struct PreparedParallelRow {                                                                                         // | || [B.2] PPR_DEF   ||
+    row: AlignedParallelRow,                                                                                         // | || [B.2] PPR_ROW   ||
+    book_low: String,                                                                                                // | || [B.2] PPR_BKL   ||
+    ref_low: String,                                                                                                 // | || [B.2] PPR_RFL   ||
+    kjv_low: String,                                                                                                 // | || [B.2] PPR_KJL   ||
+    web_low: String,                                                                                                 // | || [B.2] PPR_WBL   ||
+    doc_len: u32,                                                                                                    // | || [B.2] PPR_DL    ||
+    coord_label: String,                                                                                             // | || [B.2] PPR_CL    ||
+    anchor: usize,                                                                                                   // | || [B.2] PPR_AN    ||
+    cube_pos: usize,                                                                                                 // | || [B.2] PPR_CP    ||
+}                                                                                                                    // | || [B.2] PPR_END   ||
+/**
+ * Loads and caches the pre-lowercased KJV + WEB parallel corpus keyed by CSV `(len, mtime_nanos)`.
  *
  * # Arguments
  * - `scripture_root`: Root directory of offline Track 3 Scripture on disk.
  *
  * # Returns
- * - `Ok(Vec<AlignedParallelRow>)` containing all aligned KJV/WEB verse pairs, or `Err(String)`.
+ * - `Ok(Arc<Vec<PreparedParallelRow>>)` shared across queries in O(1), or `Err(String)`.
  *
  * # Errors
  * - Missing or unreadable `parallel-ordinal-index.csv` (`[W-SEAL-0603 | Tryte5 245/0xF5 Await]`).
  *
  * # Panics & Invariants
- * - Never panics; realigns WEB text by canonical `(book, chapter, verse)` against native WEB index.
+ * - Never panics; reloads automatically if `parallel-ordinal-index.csv` length or mtime changes.
  *
  * # Diagnostic & DAR Codes
  * - `[W-SEAL-0603 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Unreadable Track 3 CSV index.
  */                                                                                                                  // | || [B.2] DOC_CRP   ||
 fn load_true_aligned_parallel_corpus(                                                                                // | || [B.2] FN_CRP    ||
     scripture_root: &Path,                                                                                           // | || [B.2] FN_CRPA   ||
-) -> Result<Vec<AlignedParallelRow>, String> {                                                                       // | || [B.2] FN_CRPR   ||
+) -> Result<Arc<Vec<PreparedParallelRow>>, String> {                                                                 // | || [B.2] FN_CRPR   ||
+    type CorpusCacheVal = ((u64, u128), Arc<Vec<PreparedParallelRow>>);                                              // | || [B.2] CRP_CVT   ||
+    static CORPUS_CACHE: OnceLock<Mutex<BTreeMap<PathBuf, CorpusCacheVal>>> = OnceLock::new();                       // | || [B.2] CRP_CS    ||
     let csv_path = scripture_root                                                                                    // | || [B.2] CRP_P0    ||
         .join("indexes").join("parallel").join("ordinal").join("parallel-ordinal-index.csv");                        // | || [B.2] CRP_P1    ||
+    let stamp = fs::metadata(&csv_path).ok().and_then(|m| {                                                          // | || [B.2] CRP_ST0   ||
+        let ns = m.modified().ok()?.duration_since(UNIX_EPOCH).ok()?.as_nanos();                                     // | || [B.2] CRP_ST1   ||
+        Some((m.len(), ns))                                                                                          // | || [B.2] CRP_ST2   ||
+    });                                                                                                              // | || [B.2] CRP_STE   ||
+    let canon = fs::canonicalize(&csv_path).unwrap_or_else(|_| csv_path.clone());                                    // | || [B.2] CRP_CN    ||
+    if let Some(st) = stamp {                                                                                        // | || [B.2] CRP_CH0   ||
+        let lock = CORPUS_CACHE.get_or_init(|| Mutex::new(BTreeMap::new()));                                         // | || [B.2] CRP_CH1   ||
+        if let Ok(guard) = lock.lock()                                                                               // | || [B.2] CRP_CH2   ||
+            && let Some((old_st, cached)) = guard.get(&canon)                                                        // | || [B.2] CRP_CH3   ||
+            && *old_st == st                                                                                         // | || [B.2] CRP_CH4   ||
+        {                                                                                                            // | || [B.2] CRP_CH5   ||
+            return Ok(Arc::clone(cached));                                                                           // | || [B.2] CRP_CH6   ||
+        }                                                                                                            // | || [B.2] CRP_CH7   ||
+    }                                                                                                                // | || [B.2] CRP_CHE   ||
     let raw = fs::read_to_string(&csv_path)                                                                          // | || [B.2] CRP_RD0   ||
         .map_err(|e| format!("Failed to read CSV index {}: {e}", csv_path.display()))?;                              // | || [B.2] CRP_RD1   ||
     let mut kjv_rows: Vec<(usize, String, usize, usize, String, String)> =                                           // | || [B.2] CRP_K0    ||
@@ -1453,17 +1485,39 @@ fn load_true_aligned_parallel_corpus(                                           
             if ord > 0 && ord < web_by_ord.len() { web_by_ord[ord].clone() } else { String::new() }                  // | || [B.2] CRP_AW1   ||
         });                                                                                                          // | || [B.2] CRP_AWE   ||
         let reference = format!("{book} {chap}:{verse}");                                                            // | || [B.2] CRP_RF    ||
-        aligned.push(AlignedParallelRow {                                                                            // | || [B.2] CRP_AP0   ||
-            ordinal: ord, book, chapter: chap, verse, testament, reference, kjv_text, web_text,                      // | || [B.2] CRP_AP1   ||
+        let book_low = book.to_ascii_lowercase();                                                                    // | || [B.2] CRP_BKL   ||
+        let ref_low = reference.to_ascii_lowercase();                                                                // | || [B.2] CRP_RFL   ||
+        let kjv_low = kjv_text.to_ascii_lowercase();                                                                 // | || [B.2] CRP_KJL   ||
+        let web_low = web_text.to_ascii_lowercase();                                                                 // | || [B.2] CRP_WBL   ||
+        let kw = kjv_text.split_whitespace().count() as u64;                                                         // | || [B.2] CRP_KW    ||
+        let ww = web_text.split_whitespace().count() as u64;                                                         // | || [B.2] CRP_WW    ||
+        let doc_len = (kw + ww).max(2) as u32;                                                                       // | || [B.2] CRP_DL    ||
+        let coord_obj = coord_from_ordinal(ord);                                                                     // | || [B.2] CRP_CO    ||
+        let anchor = coord_obj.anchor();                                                                             // | || [B.2] CRP_AN    ||
+        let cube_pos = coord_obj.cube_pos();                                                                         // | || [B.2] CRP_CP    ||
+        aligned.push(PreparedParallelRow {                                                                           // | || [B.2] CRP_AP0   ||
+            row: AlignedParallelRow {                                                                                // | || [B.2] CRP_AP1   ||
+                ordinal: ord, book, chapter: chap, verse, testament, reference, kjv_text, web_text,                  // | || [B.2] CRP_AP2   ||
+            },                                                                                                       // | || [B.2] CRP_AP3   ||
+            book_low, ref_low, kjv_low, web_low, doc_len,                                                            // | || [B.2] CRP_AP4   ||
+            coord_label: coord_obj.label, anchor, cube_pos,                                                          // | || [B.2] CRP_AP5   ||
         });                                                                                                          // | || [B.2] CRP_APE   ||
     }                                                                                                                // | || [B.2] CRP_ALPE  ||
-    Ok(aligned)                                                                                                      // | || [B.2] CRP_OK    ||
+    let arc = Arc::new(aligned);                                                                                     // | || [B.2] CRP_ARC   ||
+    if let Some(st) = stamp {                                                                                        // | || [B.2] CRP_SV0   ||
+        let lock = CORPUS_CACHE.get_or_init(|| Mutex::new(BTreeMap::new()));                                         // | || [B.2] CRP_SV1   ||
+        if let Ok(mut guard) = lock.lock() {                                                                         // | || [B.2] CRP_SV2   ||
+            if guard.len() >= 8 { guard.clear(); }                                                                   // | || [B.2] CRP_SV3   ||
+            guard.insert(canon, (st, Arc::clone(&arc)));                                                             // | || [B.2] CRP_SV4   ||
+        }                                                                                                            // | || [B.2] CRP_SV5   ||
+    }                                                                                                                // | || [B.2] CRP_SVE   ||
+    Ok(arc)                                                                                                          // | || [B.2] CRP_OK    ||
 }                                                                                                                    // | || [B.2] FN_CRPE   ||
 /**
  * Computes biregister `KJV <-> WEB` integer Pointwise Mutual Information (`PMI`) expansion terms.
  *
  * # Arguments
- * - `corpus`: Loaded aligned KJV/WEB parallel corpus slice.
+ * - `corpus`: Pre-lowercased aligned KJV/WEB parallel corpus slice.
  * - `direct`: Tokenized direct query terms driving cross-translation co-occurrence counts.
  *
  * # Returns
@@ -1476,7 +1530,7 @@ fn load_true_aligned_parallel_corpus(                                           
  * - `[I-SEAL-0606 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: Bridges KJV and WEB lexicons.
  */                                                                                                                  // | || [B.2] DOC_PMI   ||
 fn compute_parallel_pmi_expansions(                                                                                  // | || [B.2] FN_PMI    ||
-    corpus: &[AlignedParallelRow],                                                                                   // | || [B.2] FN_PMIA   ||
+    corpus: &[PreparedParallelRow],                                                                                  // | || [B.2] FN_PMIA   ||
     direct: &[StudyTerm],                                                                                            // | || [B.2] FN_PMIB   ||
 ) -> Vec<String> {                                                                                                   // | || [B.2] FN_PMIR   ||
     if direct.is_empty() || corpus.is_empty() { return Vec::new(); }                                                 // | || [B.2] PMI_0     ||
@@ -1485,21 +1539,21 @@ fn compute_parallel_pmi_expansions(                                             
     let total_docs = corpus.len() as u64;                                                                            // | || [B.2] PMI_TD    ||
     let mut q_docs = 0u64;                                                                                           // | || [B.2] PMI_QD    ||
     let mut co_counts: BTreeMap<String, u64> = BTreeMap::new();                                                      // | || [B.2] PMI_CO    ||
-    for row in corpus {                                                                                              // | || [B.2] PMI_LP1   ||
-        let kjv_low = row.kjv_text.to_ascii_lowercase();                                                             // | || [B.2] PMI_KL    ||
-        let web_low = row.web_text.to_ascii_lowercase();                                                             // | || [B.2] PMI_WL    ||
+    for item in corpus {                                                                                             // | || [B.2] PMI_LP1   ||
+        let kjv_low = item.kjv_low.as_str();                                                                         // | || [B.2] PMI_KL    ||
+        let web_low = item.web_low.as_str();                                                                         // | || [B.2] PMI_WL    ||
         let in_kjv = direct.iter().any(|t| {                                                                         // | || [B.2] PMI_IK0   ||
-            match_term_tier(&kjv_low, &t.raw) > 0 || match_term_tier(&kjv_low, &t.stem) > 0                          // | || [B.2] PMI_IK1   ||
+            match_term_tier(kjv_low, &t.raw) > 0 || match_term_tier(kjv_low, &t.stem) > 0                            // | || [B.2] PMI_IK1   ||
         });                                                                                                          // | || [B.2] PMI_IKE   ||
         let in_web = direct.iter().any(|t| {                                                                         // | || [B.2] PMI_IW0   ||
-            match_term_tier(&web_low, &t.raw) > 0 || match_term_tier(&web_low, &t.stem) > 0                          // | || [B.2] PMI_IW1   ||
+            match_term_tier(web_low, &t.raw) > 0 || match_term_tier(web_low, &t.stem) > 0                            // | || [B.2] PMI_IW1   ||
         });                                                                                                          // | || [B.2] PMI_IWE   ||
         if !in_kjv && !in_web { continue; }                                                                          // | || [B.2] PMI_SKP   ||
         q_docs += 1;                                                                                                 // | || [B.2] PMI_QI    ||
         let mut verse_tokens = BTreeSet::new();                                                                      // | || [B.2] PMI_VT    ||
         let opp_slices: [&str; 2] = [                                                                                // | || [B.2] PMI_OP0   ||
-            if in_web { kjv_low.as_str() } else { "" },                                                              // | || [B.2] PMI_OP1   ||
-            if in_kjv { web_low.as_str() } else { "" },                                                              // | || [B.2] PMI_OP2   ||
+            if in_web { kjv_low } else { "" },                                                                       // | || [B.2] PMI_OP1   ||
+            if in_kjv { web_low } else { "" },                                                                       // | || [B.2] PMI_OP2   ||
         ];                                                                                                           // | || [B.2] PMI_OPE   ||
         for src in opp_slices {                                                                                      // | || [B.2] PMI_SL    ||
             for tok in src.split(|c: char| !c.is_ascii_alphanumeric()) {                                             // | || [B.2] PMI_TL    ||
@@ -1520,14 +1574,13 @@ fn compute_parallel_pmi_expansions(                                             
         co_counts.into_iter().filter(|(_, c)| *c >= min_co).collect();                                               // | || [B.2] PMI_CN1   ||
     if candidates.is_empty() { return Vec::new(); }                                                                  // | || [B.2] PMI_CNE   ||
     let mut bg_counts: BTreeMap<String, u64> = BTreeMap::new();                                                      // | || [B.2] PMI_BG    ||
-    for row in corpus {                                                                                              // | || [B.2] PMI_LP2   ||
+    for item in corpus {                                                                                             // | || [B.2] PMI_LP2   ||
         let mut seen_in_row = BTreeSet::new();                                                                       // | || [B.2] PMI_SR    ||
-        for src in [&row.kjv_text, &row.web_text] {                                                                  // | || [B.2] PMI_S2    ||
-            for tok_raw in src.split(|c: char| !c.is_ascii_alphanumeric()) {                                         // | || [B.2] PMI_T2L   ||
-                if tok_raw.len() < 4 { continue; }                                                                   // | || [B.2] PMI_T2S   ||
-                let tok = tok_raw.to_ascii_lowercase();                                                              // | || [B.2] PMI_T2W   ||
-                if candidates.contains_key(&tok) && seen_in_row.insert(tok.clone()) {                                // | || [B.2] PMI_BGI0  ||
-                    *bg_counts.entry(tok).or_insert(0) += 1;                                                         // | || [B.2] PMI_BGI1  ||
+        for src in [&item.kjv_low, &item.web_low] {                                                                  // | || [B.2] PMI_S2    ||
+            for tok in src.split(|c: char| !c.is_ascii_alphanumeric()) {                                             // | || [B.2] PMI_T2L   ||
+                if tok.len() < 4 { continue; }                                                                       // | || [B.2] PMI_T2S   ||
+                if candidates.contains_key(tok) && seen_in_row.insert(tok) {                                         // | || [B.2] PMI_BGI0  ||
+                    *bg_counts.entry(tok.to_string()).or_insert(0) += 1;                                             // | || [B.2] PMI_BGI1  ||
                 }                                                                                                    // | || [B.2] PMI_BGIE  ||
             }                                                                                                        // | || [B.2] PMI_T2LE  ||
         }                                                                                                            // | || [B.2] PMI_S2E   ||
@@ -1766,7 +1819,7 @@ pub fn study_scripture(                                                         
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.2] CORE_ALW  ||
 fn run_bm25_study_core(                                                                                              // | || [B.2] FN_CORE   ||
     scripture_root: &Path,                                                                                           // | || [B.2] CR_A1     ||
-    corpus: &[AlignedParallelRow],                                                                                   // | || [B.2] CR_A2     ||
+    corpus: &[PreparedParallelRow],                                                                                  // | || [B.2] CR_A2     ||
     query: &str,                                                                                                     // | || [B.2] CR_A3     ||
     opts: &StudyOptions,                                                                                             // | || [B.2] CR_A4     ||
     ledger: Option<&ScriptureLedger>,                                                                                // | || [B.2] CR_A5     ||
@@ -1809,20 +1862,18 @@ fn run_bm25_study_core(                                                         
     let mut df = [0u32; 32];                                                                                         // | || [B.2] CR_DF     ||
     let total_docs = corpus.len() as u64;                                                                            // | || [B.2] CR_TD     ||
     let mut total_words = 0u64;                                                                                      // | || [B.2] CR_TWR    ||
-    for row in corpus {                                                                                              // | || [B.2] CR_LP     ||
-        let kjv_words = row.kjv_text.split_whitespace().count() as u64;                                              // | || [B.2] CR_KW     ||
-        let web_words = row.web_text.split_whitespace().count() as u64;                                              // | || [B.2] CR_WW     ||
-        let doc_len = (kjv_words + web_words).max(2) as u32;                                                         // | || [B.2] CR_DL     ||
+    for item in corpus {                                                                                             // | || [B.2] CR_LP     ||
+        let row = &item.row;                                                                                         // | || [B.2] CR_ROW    ||
+        let doc_len = item.doc_len;                                                                                  // | || [B.2] CR_DL     ||
         total_words += u64::from(doc_len);                                                                           // | || [B.2] CR_TWA    ||
-        if let Some(ref bw) = book_want && row.book.to_ascii_lowercase() != *bw { continue; }                        // | || [B.2] CR_BF     ||
+        if let Some(ref bw) = book_want && item.book_low != *bw { continue; }                                        // | || [B.2] CR_BF     ||
         if let Some(ref tw) = test_want && row.testament != *tw { continue; }                                        // | || [B.2] CR_TF     ||
-        let coord_obj = coord_from_ordinal(row.ordinal);                                                             // | || [B.2] CR_COBJ   ||
-        let anchor = coord_obj.anchor();                                                                             // | || [B.2] CR_ANC    ||
-        let cube_pos = coord_obj.cube_pos();                                                                         // | || [B.2] CR_CPOS   ||
+        let anchor = item.anchor;                                                                                    // | || [B.2] CR_ANC    ||
+        let cube_pos = item.cube_pos;                                                                                // | || [B.2] CR_CPOS   ||
         if let Some((fa, fp)) = opts.cube_filter && (anchor != fa || cube_pos != fp) { continue; }                   // | || [B.2] CR_CF     ||
-        let ref_low = row.reference.to_ascii_lowercase();                                                            // | || [B.2] CR_RL     ||
-        let kjv_low = row.kjv_text.to_ascii_lowercase();                                                             // | || [B.2] CR_KL     ||
-        let web_low = row.web_text.to_ascii_lowercase();                                                             // | || [B.2] CR_WL     ||
+        let ref_low = item.ref_low.as_str();                                                                         // | || [B.2] CR_RL     ||
+        let kjv_low = item.kjv_low.as_str();                                                                         // | || [B.2] CR_KL     ||
+        let web_low = item.web_low.as_str();                                                                         // | || [B.2] CR_WL     ||
         if !terms.is_empty() || !phrase.is_empty() {                                                                 // | || [B.2] CR_PRE    ||
             let any_hit = if !terms.is_empty() {                                                                     // | || [B.2] CR_AH0    ||
                 terms.iter().any(|t| {                                                                               // | || [B.2] CR_AH1    ||
@@ -1851,11 +1902,11 @@ fn run_bm25_study_core(                                                         
         let mut boundary_mask = 0u32;                                                                                // | || [B.2] CR_BM     ||
         let mut term_tf = [0u8; 32];                                                                                 // | || [B.2] CR_TTF    ||
         for (ti, term) in terms.iter().enumerate() {                                                                 // | || [B.2] CR_TLP    ||
-            let (t_ref, c_ref) = count_term_occurrences(&ref_low, &term.raw);                                        // | || [B.2] CR_T1     ||
-            let (t_kr, c_kr) = count_term_occurrences(&kjv_low, &term.raw);                                          // | || [B.2] CR_T2     ||
-            let (t_ks, c_ks) = count_term_occurrences(&kjv_low, &term.stem);                                         // | || [B.2] CR_T3     ||
-            let (t_wr, c_wr) = count_term_occurrences(&web_low, &term.raw);                                          // | || [B.2] CR_T4     ||
-            let (t_ws, c_ws) = count_term_occurrences(&web_low, &term.stem);                                         // | || [B.2] CR_T5     ||
+            let (t_ref, c_ref) = count_term_occurrences(ref_low, &term.raw);                                         // | || [B.2] CR_T1     ||
+            let (t_kr, c_kr) = count_term_occurrences(kjv_low, &term.raw);                                           // | || [B.2] CR_T2     ||
+            let (t_ks, c_ks) = count_term_occurrences(kjv_low, &term.stem);                                          // | || [B.2] CR_T3     ||
+            let (t_wr, c_wr) = count_term_occurrences(web_low, &term.raw);                                           // | || [B.2] CR_T4     ||
+            let (t_ws, c_ws) = count_term_occurrences(web_low, &term.stem);                                          // | || [B.2] CR_T5     ||
             let best = t_ref.max(t_kr).max(t_ks).max(t_wr).max(t_ws);                                                // | || [B.2] CR_BST    ||
             let min_tier = if term.is_bridge { 2 } else { 1 };                                                       // | || [B.2] CR_MTR    ||
             if best >= min_tier {                                                                                    // | || [B.2] CR_BOK    ||
@@ -1869,14 +1920,14 @@ fn run_bm25_study_core(                                                         
         if !terms.is_empty() && matched_mask == 0 && !exact_phrase { continue; }                                     // | || [B.2] CR_SK1    ||
         if terms.is_empty() && !phrase.is_empty() && !exact_phrase { continue; }                                     // | || [B.2] CR_SK2    ||
         let cube_pts = compute_cube_resonance(anchor, cube_pos, active_target_cube);                                 // | || [B.2] CR_CPT    ||
-        let group_pts = if view.group_books.contains(&row.book.to_ascii_lowercase()) {                               // | || [B.2] CR_GPT    ||
+        let group_pts = if view.group_books.contains(&item.book_low) {                                               // | || [B.2] CR_GPT    ||
             8                                                                                                        // | || [B.2] CR_GPT1   ||
         } else {                                                                                                     // | || [B.2] CR_GPT2   ||
             0                                                                                                        // | || [B.2] CR_GPT3   ||
         };                                                                                                           // | || [B.2] CR_GPTE   ||
-        let learned_pts = if learned_refs.contains(&ref_low) {                                                       // | || [B.2] CR_LP0    ||
+        let learned_pts = if learned_refs.contains(ref_low) {                                                        // | || [B.2] CR_LP0    ||
             28                                                                                                       // | || [B.2] CR_LP1    ||
-        } else if learned_books.contains(&row.book.to_ascii_lowercase()) {                                           // | || [B.2] CR_LP2    ||
+        } else if learned_books.contains(&item.book_low) {                                                           // | || [B.2] CR_LP2    ||
             6                                                                                                        // | || [B.2] CR_LP3    ||
         } else {                                                                                                     // | || [B.2] CR_LP4    ||
             0                                                                                                        // | || [B.2] CR_LP5    ||
@@ -1884,7 +1935,7 @@ fn run_bm25_study_core(                                                         
         cands.push(RawCandidate {                                                                                    // | || [B.2] CR_PS0    ||
             ordinal: row.ordinal, book: row.book.clone(), chapter: row.chapter, verse: row.verse,                    // | || [B.2] CR_PS1    ||
             reference: row.reference.clone(), kjv_text: row.kjv_text.clone(),                                        // | || [B.2] CR_PS2    ||
-            web_text: row.web_text.clone(), coord: coord_obj.label, anchor, cube_pos,                                // | || [B.2] CR_PS3    ||
+            web_text: row.web_text.clone(), coord: item.coord_label.clone(), anchor, cube_pos,                       // | || [B.2] CR_PS3    ||
             testament: row.testament.clone(), already_claimed, role, exact_phrase, matched_mask,                     // | || [B.2] CR_PS4    ||
             boundary_mask, term_tf, doc_len, cube_pts, group_pts, learned_pts,                                       // | || [B.2] CR_PS5    ||
         });                                                                                                          // | || [B.2] CR_PSE    ||

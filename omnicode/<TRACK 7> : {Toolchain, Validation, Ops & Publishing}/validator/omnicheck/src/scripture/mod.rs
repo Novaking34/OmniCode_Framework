@@ -595,8 +595,8 @@ pub use self::ledger::{                                                         
     canonical_domain_rank_and_label, canonical_hard_file_sort_key, commit_ledger_baton,                              // | || [B.1] EXP_L6    ||
     eval_ledger_integrity_status, group_for_file_id_from_default_ledger, is_ledger_ready,                            // | || [B.1] EXP_L7    ||
     ledger_flight_card, ledger_proof_sheet, ledger_self_audit, ledger_static_proof, ledger_status,                   // | || [B.1] EXP_L8    ||
-    ledger_triad_gate, legacy_combinator_gaps_from_default_ledger, project_ledger_rail_label,                        // | || [B.1] EXP_L9    ||
-    project_ledger_tryte5,                                                                                           // | || [B.1] EXP_L10   ||
+    ledger_triad_gate, legacy_combinator_gaps_from_default_ledger, load_ledger_cached,                               // | || [B.1] EXP_L9    ||
+    project_ledger_rail_label, project_ledger_tryte5,                                                                // | || [B.1] EXP_L10   ||
 };                                                                                                                   // | || [B.1] EXP_LE    ||
 pub use self::study::{                                                                                               // | || [B.1] EXP_Y0    ||
     DEFAULT_STUDY_LIMIT, DIAG_SEAL_STUDY_BAD_FILTER, DIAG_SEAL_STUDY_EMPTY_QUERY,                                    // | || [B.1] EXP_Y1    ||

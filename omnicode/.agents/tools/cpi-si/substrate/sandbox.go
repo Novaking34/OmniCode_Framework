@@ -689,7 +689,7 @@ func EvaluateToolVsShellWisdom(cmdArgs []string, maintConfirmed bool) SandboxWis
     if base == "python" || base == "python3" {                                                                       // | || [B.1] ETW_PY    ||
         return SandboxWisdomAdvice{                                                                                  // | || [B.1] ETW_PY1   ||
             Verdict: VerdictToolPreferred, T4State: "0:AWAIT", IsReadOnlyDiag: readDiag,                             // | || [B.1] ETW_PY2   ||
-            PreferredTool: "0-dep Go (cpi-si, omni, scripts/*.go) or Rust (omnicheck)",                              // | || [B.1] ETW_PY3   ||
+            PreferredTool: "0-dep Go (cpi-si, omni, Track 7 infra/publishing) or Rust (omnicheck)",                  // | || [B.1] ETW_PY3   ||
             Rationale: "Four-Language Line: keep Python for disposable scratch; prefer Go/Rust.",                    // | || [B.1] ETW_PY4   ||
         }                                                                                                            // | || [B.1] ETW_PY5   ||
     }                                                                                                                // | || [B.1] ETW_PYE   ||
@@ -713,7 +713,7 @@ func EvaluateToolVsShellWisdom(cmdArgs []string, maintConfirmed bool) SandboxWis
     if (base == "gdrive" || base == "gdocs") && strings.Contains(joined, "mutate") {                                 // | || [B.1] ETW_GD    ||
         return SandboxWisdomAdvice{                                                                                  // | || [B.1] ETW_GD1   ||
             Verdict: VerdictToolPreferred, T4State: "0:AWAIT",                                                       // | || [B.1] ETW_GD2   ||
-            PreferredTool: "make bridge-sync (scripts/sync_drive_bridge.go)",                                        // | || [B.1] ETW_GD3   ||
+            PreferredTool: "make bridge-sync (Track 7 infra/bridge)",                                                // | || [B.1] ETW_GD3   ||
             Rationale: "Direct Drive mutations bypass SHA-256 WAL tracking; prefer bridge-sync.",                    // | || [B.1] ETW_GD4   ||
         }                                                                                                            // | || [B.1] ETW_GD5   ||
     }                                                                                                                // | || [B.1] ETW_GDE   ||

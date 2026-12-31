@@ -28,19 +28,19 @@
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Shared CMake House (Floor 1 Track-Agnostic Probe Factory)                                | || [M.4] SYSTEM    ||
-# || | @role          Stage C/CXX/.S Probes & Register Freestanding Multi-Track CTest Executables Over `link_lib`       | || [M.4] ROLE      ||
+# || | @role          Stage C/CXX/ASM/NASM/LD Probes & Register Multi-Track CTest Executables Over `link_lib`           | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Floor 1 Shared Module Sealed)                                  | || [M.4] MATURITY  ||
 # || | ---[ M.5.1: Chassis Profile, Scale & Optional Build Drawers ]--------------------------------------------------- | || [M.5.1] CHASSIS ||
 # || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
 # || | @chassis       zero-deps | Floor 0 toolchain | out-of-source generated_probes | Triple-Rail T4 | wx_safe         | || [M.5] PROFILE   ||
-# || | @scale         O(P) parameterized freestanding probes + 4 exported Floor 1 factory cogs across Track 0..7        | || [M.5] SCALE     ||
+# || | @scale         O(P) parameterized freestanding probes + 5 exported Floor 1 factory cogs across Track 0..7        | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - [ Group M.5.1.b: Optional Format, Generator & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.5.1.b   ||
 # || | @format        cmake_module | floor1_shared_probe_factory                                                        | || [EXT] FORMAT    ||
@@ -61,14 +61,14 @@
 # ||   :   "You shall make a veil of blue, and purple, and scarlet, and fine twined linen, with cherubim. The work of   : || [Z:-1] LIGHT    ||
 # ||   :    the skillful workman shall it be made." [C9.79]                                                             : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Single-cog C, CXX, and ASM probe staging shapes heterogeneous standards with skillful precision : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:8ee3a5332136fb72d6fc1c7e:a5cff8bb47b11628a48c09a20b8d819c05c1fdb92cbf0393       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:73c35c4331e608e467248935:f2006bb320c7f2d4718a4b701a3049f44dfa9679a74ce8bb       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -  + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Prepares C, C++, or pre-staged assembly test files out-of-source and wires each test  : || [M.8] HUMAN     ||
 # ||   :     target to the chosen Track library and compiler safety rules through clean helper calls.                   : || [M.8] HUMAN+    ||
 # ||   :   For Intermediate Developers: Exports `omnicode_write_if_changed`, `omnicode_prepare_probe_source`,           : || [M.8] INTERMED  ||
-# ||   :     `omnicode_add_probe` & `omnicode_add_asm_probe` at Floor 1 (`rank=1`) so Ninja reconfigs stay no-op clean. : || [M.8] INTERMED+ ||
+# ||   :     `omnicode_add_probe`, `add_asm_probe` & `add_ld_probe` at Floor 1 (`rank=1`) cleanly out-of-source.        : || [M.8] INTERMED+ ||
 # ||   :   For Senior Engineers & CPI-SI Agents: Enforces `CMAKE_BINARY_DIR` containment, `OMNI_PROBE_TIMEOUT_SEC`      : || [M.8] ENGINE    ||
 # ||   :     clamps (`[5, 300]`), and zero Track-private leakage (`deps=[Floor 0]`) across all Track 0..7 CTest suites. : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
@@ -152,10 +152,10 @@ set(_pf_flr0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                     
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Order & Floor 1 Factory Cog Map (class=cmake_body.module | B.1..B.2 -> B.3) | Z=0 MAP ]--------+ || [B.0] ORG CHART ||
 # || | B.0 Internal Flow (Y-Space):                                                                                     | || [B.0] FLOW      ||
-# || |   [O.6] -> [B.1] write_if_changed() + prepare_probe_source() -> [B.2] add_probe() + add_asm_probe() -> [B.3]     | || [B.0] PIPELINE  ||
+# || |   [O.6] -> [B.1] write_if_changed + prepare_probe_source -> [B.2] add_probe + add_asm + add_ld -> [B.3]          | || [B.0] PIPELINE  ||
 # || | - [B.1] [Square] Safe Stage         : `omnicode_write_if_changed` (`B.1.1`) & `prepare_probe_source` (`B.1.2`).  | || [B.0] ITEM_1    ||
-# || | - [B.2] <Triangle> Builders         : Generic `omnicode_add_probe` (`B.2.1`) & `omnicode_add_asm_probe` (B.2.2). | || [B.0] ITEM_2    ||
-# || | - [B.3] {Circle} Dual WHY           : Locks 4 track-agnostic cogs and T4 return states ahead of Block 4 Airlock. | || [B.0] ITEM_3    ||
+# || | - [B.2] <Triangle> Builders         : `add_probe` (`B.2.1`), `add_asm_probe` (`B.2.2`) & `add_ld_probe` (B.2.3). | || [B.0] ITEM_2    ||
+# || | - [B.3] {Circle} Dual WHY           : Locks 5 track-agnostic cogs and T4 return states ahead of Block 4 Airlock. | || [B.0] ITEM_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Guarded Out-of-Source Writer & Probe Source Resolver (4-State) | Z=0 PREP_COG ]----------------+ || [B.1] PREP_COG  ||
 # || | DOC: WHAT - Enforces `CMAKE_BINARY_DIR` containment on writes and resolves C, `.cpp`, or `.S` probe sources.     | || [B.1] DOC_WHAT  ||
@@ -197,7 +197,7 @@ endfunction()                                                                   
 # || | ---[ B.1.2: Domain-Guarded `omnicode_prepare_probe_source` ]---------------------------------------------------- | || [B.1.2] FN_PREP ||
 # || | - - [ Group B.1.2.a: Polyglot C/CXX/ASM Source Staging ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
 function(omnicode_prepare_probe_source target_name source_rel lang_kind out_src_var)                                  # | || [B.1.2] SIG     ||
-    if(NOT target_name OR NOT lang_kind MATCHES "^(C|CXX|ASM)$")                                                      # | || [B.1.2] CHK_DOM ||
+    if(NOT target_name OR NOT lang_kind MATCHES "^(C|CXX|ASM|ASM_NASM)$")                                             # | || [B.1.2] CHK_DOM ||
         set(OMNI_FACTORY_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                        # | || [B.1.2] TRP_DOM ||
         set(OMNI_FACTORY_LAST_DAR "B.1.2:invalid_lang:${lang_kind}" PARENT_SCOPE)                                     # | || [B.1.2] DAR_DOM ||
         return()                                                                                                      # | || [B.1.2] RET_DOM ||
@@ -221,8 +221,12 @@ function(omnicode_prepare_probe_source target_name source_rel lang_kind out_src_
             return()                                                                                                  # | || [B.1.2] RET_WIC ||
         endif()                                                                                                       # | || [B.1.2] END_WCK ||
         set("${out_src_var}" "${_pf_gen}" PARENT_SCOPE)                                                               # | || [B.1.2] STG_OUT ||
-    elseif(lang_kind STREQUAL "ASM")                                                                                  # | || [B.1.2] IF_ASM  ||
-        set(_pf_gen "${OMNI_FACTORY_BINARY_STAGE}/${target_name}.S")                                                  # | || [B.1.2] STG_ASM ||
+    elseif(lang_kind STREQUAL "ASM" OR lang_kind STREQUAL "ASM_NASM")                                                 # | || [B.1.2] IF_ASM  ||
+        set(_pf_ext ".S")                                                                                             # | || [B.1.2] EXT_S   ||
+        if(lang_kind STREQUAL "ASM_NASM")                                                                             # | || [B.1.2] IF_NASM ||
+            set(_pf_ext ".asm")                                                                                       # | || [B.1.2] EXT_NSM ||
+        endif()                                                                                                       # | || [B.1.2] END_NSM ||
+        set(_pf_gen "${OMNI_FACTORY_BINARY_STAGE}/${target_name}${_pf_ext}")                                          # | || [B.1.2] STG_ASM ||
         set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_pf_src_abs}")                              # | || [B.1.2] CFG_DEP ||
         file(READ "${_pf_src_abs}" _pf_src_txt)                                                                       # | || [B.1.2] RD_SRC  ||
         omnicode_write_if_changed("${_pf_gen}" "${_pf_src_txt}" _pf_did_write)                                        # | || [B.1.2] WIC_CPY ||
@@ -288,7 +292,11 @@ function(omnicode_add_asm_probe target_name asm_abs drv_abs std_ver link_lib)   
     endif()                                                                                                           # | || [B.2.2] END_IFD ||
     add_executable("${target_name}" ${_pf_asm_srcs})                                                                  # | || [B.2.2] ADD_EXA ||
     target_link_libraries("${target_name}" PRIVATE "${link_lib}")                                                     # | || [B.2.2] LNK_ASM ||
-    omnicode_bind_polyglot_std("${target_name}" "ASM" "${std_ver}")                                                   # | || [B.2.2] BND_ASM ||
+    set(_pf_asm_lang "ASM")                                                                                           # | || [B.2.2] LNG_DEF ||
+    if(asm_abs MATCHES "\\.asm$")                                                                                     # | || [B.2.2] IF_NSM  ||
+        set(_pf_asm_lang "ASM_NASM")                                                                                  # | || [B.2.2] LNG_NSM ||
+    endif()                                                                                                           # | || [B.2.2] END_NSM ||
+    omnicode_bind_polyglot_std("${target_name}" "${_pf_asm_lang}" "${std_ver}")                                       # | || [B.2.2] BND_ASM ||
     if(NOT OMNI_TOOLCHAIN_LAST_T4 STREQUAL "+1:CLEAR")                                                                # | || [B.2.2] CHK_BND ||
         set(OMNI_FACTORY_LAST_T4 "${OMNI_TOOLCHAIN_LAST_T4}" PARENT_SCOPE)                                            # | || [B.2.2] BND_T4  ||
         set(OMNI_FACTORY_LAST_DAR "${OMNI_TOOLCHAIN_LAST_DAR}" PARENT_SCOPE)                                          # | || [B.2.2] BND_DAR ||
@@ -298,19 +306,58 @@ function(omnicode_add_asm_probe target_name asm_abs drv_abs std_ver link_lib)   
     set_tests_properties("${target_name}" PROPERTIES TIMEOUT "${OMNI_PROBE_TIMEOUT_SEC}")                             # | || [B.2.2] ASM_TMO ||
     set(OMNI_FACTORY_LAST_T4 "+1:CLEAR" PARENT_SCOPE)                                                                 # | || [B.2.2] CLR_ASM ||
 endfunction()                                                                                                         # | || [B.2.2] END_ASM ||
-set(OMNI_FACTORY_BODY_T4 "+1:CLEAR")                                                                                  # | || [B.2.2] BDY_ST  ||
+# || | ---[ B.2.3: Generic Linker-Script Probe Builder (`omnicode_add_ld_probe`) ]------------------------------------- | || [B.2.3] LD_ADD  ||
+# || | - - [ Group B.2.3.a: C/CXX + GNU ld.bfd Linker-Script CTest Registration ] - - - - - - - - - - - - - - - - - -   | || [GRP] B.2.3.a   ||
+function(omnicode_add_ld_probe target_name source_rel ld_script_abs lang_kind std_ver link_lib)                       # | || [B.2.3] FN_LD   ||
+    if(NOT TARGET "${link_lib}")                                                                                      # | || [B.2.3] CHK_LIB ||
+        set(OMNI_FACTORY_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                        # | || [B.2.3] TRP_LIB ||
+        set(OMNI_FACTORY_LAST_DAR "B.2.3:missing_link_lib:${link_lib}" PARENT_SCOPE)                                  # | || [B.2.3] DAR_LIB ||
+        return()                                                                                                      # | || [B.2.3] RET_LIB ||
+    endif()                                                                                                           # | || [B.2.3] END_LIB ||
+    if(NOT ld_script_abs OR NOT EXISTS "${ld_script_abs}")                                                            # | || [B.2.3] CHK_SCR ||
+        set(OMNI_FACTORY_LAST_T4 "-1:THROW" PARENT_SCOPE)                                                             # | || [B.2.3] THW_SCR ||
+        set(OMNI_FACTORY_LAST_DAR "B.2.3:missing_ld_script:${ld_script_abs}" PARENT_SCOPE)                            # | || [B.2.3] DAR_SCR ||
+        return()                                                                                                      # | || [B.2.3] RET_SCR ||
+    endif()                                                                                                           # | || [B.2.3] END_SCR ||
+    omnicode_prepare_probe_source("${target_name}" "${source_rel}" "${lang_kind}" _pf_ld_src)                         # | || [B.2.3] PREP_LD ||
+    if(NOT OMNI_FACTORY_LAST_T4 STREQUAL "+1:CLEAR")                                                                  # | || [B.2.3] CHK_PRP ||
+        set(OMNI_FACTORY_LAST_T4 "${OMNI_FACTORY_LAST_T4}" PARENT_SCOPE)                                              # | || [B.2.3] PRG_T4  ||
+        set(OMNI_FACTORY_LAST_DAR "${OMNI_FACTORY_LAST_DAR}" PARENT_SCOPE)                                            # | || [B.2.3] PRG_DAR ||
+        return()                                                                                                      # | || [B.2.3] RET_PRP ||
+    endif()                                                                                                           # | || [B.2.3] END_PRP ||
+    add_executable("${target_name}" ${_pf_ld_src})                                                                    # | || [B.2.3] ADD_EXL ||
+    target_link_libraries("${target_name}" PRIVATE "${link_lib}")                                                     # | || [B.2.3] LNK_LD  ||
+    set_target_properties("${target_name}" PROPERTIES OMNI_CUSTOM_LINKER_SCRIPT TRUE)                                 # | || [B.2.3] PROP_LD ||
+    omnicode_bind_polyglot_std("${target_name}" "${lang_kind}" "${std_ver}")                                          # | || [B.2.3] BND_STD ||
+    if(NOT OMNI_TOOLCHAIN_LAST_T4 STREQUAL "+1:CLEAR")                                                                # | || [B.2.3] CHK_STD ||
+        set(OMNI_FACTORY_LAST_T4 "${OMNI_TOOLCHAIN_LAST_T4}" PARENT_SCOPE)                                            # | || [B.2.3] STD_T4  ||
+        set(OMNI_FACTORY_LAST_DAR "${OMNI_TOOLCHAIN_LAST_DAR}" PARENT_SCOPE)                                          # | || [B.2.3] STD_DAR ||
+        return()                                                                                                      # | || [B.2.3] RET_STD ||
+    endif()                                                                                                           # | || [B.2.3] END_STD ||
+    omnicode_bind_linker_script("${target_name}" "${ld_script_abs}")                                                  # | || [B.2.3] BND_LD  ||
+    if(NOT OMNI_TOOLCHAIN_LAST_T4 STREQUAL "+1:CLEAR")                                                                # | || [B.2.3] CHK_BLD ||
+        set(OMNI_FACTORY_LAST_T4 "${OMNI_TOOLCHAIN_LAST_T4}" PARENT_SCOPE)                                            # | || [B.2.3] BLD_T4  ||
+        set(OMNI_FACTORY_LAST_DAR "${OMNI_TOOLCHAIN_LAST_DAR}" PARENT_SCOPE)                                          # | || [B.2.3] BLD_DAR ||
+        return()                                                                                                      # | || [B.2.3] RET_BLD ||
+    endif()                                                                                                           # | || [B.2.3] END_BLD ||
+    add_test(NAME "${target_name}" COMMAND "${target_name}" ${ARGN})                                                  # | || [B.2.3] TST_LD  ||
+    set_tests_properties("${target_name}" PROPERTIES TIMEOUT "${OMNI_PROBE_TIMEOUT_SEC}")                             # | || [B.2.3] LD_TMO  ||
+    set(OMNI_FACTORY_LAST_T4 "+1:CLEAR" PARENT_SCOPE)                                                                 # | || [B.2.3] CLR_LD  ||
+    set(OMNI_FACTORY_LAST_DAR "" PARENT_SCOPE)                                                                        # | || [B.2.3] DAR_CLR ||
+endfunction()                                                                                                         # | || [B.2.3] END_LD  ||
+set(OMNI_FACTORY_BODY_T4 "+1:CLEAR")                                                                                  # | || [B.2.3] BDY_ST  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.3] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Prepares C, C++ or `.S` tests cleanly out-of-source and wires them to any library you   : || [B.3] HUMAN     ||
-# ||   :   pass in without hardcoding Track 0 details inside shared Floor 1.                                            : || [B.3] HUMAN+    ||
-# ||   : For Intermediate Developers: Keeps `omnicode_write_if_changed`, `prepare_probe_source`, `add_probe` &          : || [B.3] INTERMED  ||
-# ||   :   `add_asm_probe` parameterized over `link_lib` so Tracks 0..7 share one idempotent probe factory.             : || [B.3] INTERMED+ ||
+# ||   : For Everyday Builders: Prepares C, C++, `.S`/`.asm`, or linker-script tests out-of-source and wires them to    : || [B.3] HUMAN     ||
+# ||   :   any Track library cleanly without hardcoding Track 0 details inside shared Floor 1.                          : || [B.3] HUMAN+    ||
+# ||   : For Intermediate Developers: Keeps `omnicode_write_if_changed`, `prepare_probe_source`, `add_probe`,           : || [B.3] INTERMED  ||
+# ||   :   `add_asm_probe` & `add_ld_probe` parameterized over `link_lib` so Tracks 0..7 share one idempotent factory.  : || [B.3] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Enforces `CMAKE_BINARY_DIR` containment and explicit T4 guards           : || [B.3] ENGINE    ||
-# ||   :   (`NULL:TRIPWIRE` / `-1:THROW`) with Floor 0 delegation cleanly separated under `cmake_body.module`.          : || [B.3] ENGINE+   ||
-# ||   : @body_contract class=cmake_body.module | archetype=operational | exported_cogs=4 | track_agnostic=true         : || [B.3] CONTRACT  ||
+# ||   :   (`NULL:TRIPWIRE` / `-1:THROW`) with Floor 0 std+ld delegation cleanly separated under `cmake_body.module`.   : || [B.3] ENGINE+   ||
+# ||   : @body_contract class=cmake_body.module | archetype=operational | exported_cogs=5 | track_agnostic=true         : || [B.3] CONTRACT  ||
 # ||   : @body_contract+ t4_rails=3 | delegates_floor0_bind=true | no_track0_leak=true | no_leak=true                   : || [B.3] CONTRACT+ ||
-# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=4 | groups=4                                 : || [B.3] CONTR_2   ||
-# ||   : Floor 1 Track-agnostic factory cogs sealed inside 143+1 cols; yielding baton to Block 4 Audit Airlock.         : || [B.3] HANDOFF   ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=5 | groups=5                                 : || [B.3] CONTR_2   ||
+# ||   : Floor 1 Track-agnostic factory cogs (5/5) sealed inside 143+1 cols; yielding baton to Block 4 Audit Airlock.   : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
@@ -320,7 +367,7 @@ set(OMNI_FACTORY_BODY_T4 "+1:CLEAR")                                            
 # || +---[ A.0: QA INDEX & Floor 1 Factory Proof Bench (class=cmake_audit.module | A.0 -> A.1..A.6 | AUDIT->CLOSE) ]----+ || [A.0] QA_INDEX  ||
 # || | - [A.1] [VERIFY]     : Verifies Floor 0 baton (`OMNI_CMAKE_TOOLCHAIN_READY`), staging path & strict flags.       | || [A.0] ITEM_1    ||
 # || | - [A.2] [VALIDATE]   : Adversarial probes on `write_if_changed` (source block) & `prepare_probe_source` domain.  | || [A.0] ITEM_2    ||
-# || | - [A.3] [ASSERT]     : Counts live Floor 1 cogs (`4/4`) & verifies zero Track 0 leakage in Floor 1 scope.        | || [A.0] ITEM_3    ||
+# || | - [A.3] [ASSERT]     : Counts live Floor 1 cogs (`5/5`) & verifies zero Track 0 leakage in Floor 1 scope.        | || [A.0] ITEM_3    ||
 # || | - [A.4] [EMERGE]     : Verifies compiler active & catches `BUILD_TESTING=OFF` calmly as `0:CATCH -> 0:AWAIT`.    | || [A.0] ITEM_4    ||
 # || | - [A.5] [PROOF]      : Synthesizes `SEC1..SEC4` via Floor 0 `omnicode_t4_reduce` -> `OMNI_CMAKE_FACTORY_*`.      | || [A.0] ITEM_5    ||
 # || | - [A.6] [WHY]        : Everyday + Verifier contract locking zero-Track0-leak & Airlock proof into Block 5.       | || [A.0] ITEM_6    ||
@@ -410,21 +457,29 @@ if(_pf_sec1 STREQUAL "+1:CLEAR" OR _pf_sec1 STREQUAL "0:CATCH")                 
             set(_pf_dar_restore "restore B.1.1 CMAKE_BINARY_DIR containment guard")                                   # | || [A.2.1] DR_A3   ||
             set(_pf_fault_msg "Adversarial source-tree write probe did not return NULL:TRIPWIRE")                     # | || [A.2.1] MSG_A3  ||
         endif()                                                                                                       # | || [A.2.1] END_A3  ||
+        omnicode_add_ld_probe("_omni_pf_ld" "no.c" "__miss__.ld" "C" "11" "_omni_pf_absent_lib")                      # | || [A.2.1] ADV_4   ||
+        if(_pf_sec2 STREQUAL "+1:CLEAR" AND NOT OMNI_FACTORY_LAST_T4 STREQUAL "NULL:TRIPWIRE")                        # | || [A.2.1] ADV_4C  ||
+            set(_pf_sec2 "-1:THROW")                                                                                  # | || [A.2.1] ADV_4F  ||
+            set(_pf_dar_sec "A.2")                                                                                    # | || [A.2.1] DS_A4   ||
+            set(_pf_dar_target "ld_probe_guard")                                                                      # | || [A.2.1] DT_A4   ||
+            set(_pf_dar_restore "restore B.2.3 omnicode_add_ld_probe link_lib tripwire")                              # | || [A.2.1] DR_A4   ||
+            set(_pf_fault_msg "Adversarial add_ld_probe absent-lib did not return NULL:TRIPWIRE")                     # | || [A.2.1] MSG_A4  ||
+        endif()                                                                                                       # | || [A.2.1] END_A4  ||
         set(OMNI_FACTORY_LAST_T4 "+1:CLEAR")                                                                          # | || [A.2] CLR_PRB   ||
         set(OMNI_FACTORY_LAST_DAR "")                                                                                 # | || [A.2] CLR_DAR   ||
     endif()                                                                                                           # | || [A.2] END_ADV   ||
 endif()                                                                                                               # | || [A.2] END_S2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
-# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (4/4 Track-Agnostic Cogs & Zero Track 0 Leak) | Z=0 ASSERTIONS ]---+ || [A.3] ASSERT    ||
-# || | DOC: WHAT - Verifies 4 generic cogs exist (`write_if_changed`, `prepare`, `add_probe`, `add_asm`) & zero leak.   | || [A.3] DOC_WHAT  ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (5/5 Track-Agnostic Cogs & Zero Track 0 Leak) | Z=0 ASSERTIONS ]---+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Verifies 5 generic cogs exist (`write_if_changed`, `prepare`, `add_probe`, `add_asm`, `add_ld`).     | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Replaces the old tautological count check with real `COMMAND` counting across B.1..B.2 symbols.      | || [A.3] DOC_WHY   ||
-# || | DOC: HOW  - Increments `_pf_observed_cogs` in a real loop and trips `-1:THROW` if count != 4 or T0 wrapper leaks.| || [A.3] DOC_HOW   ||
-# || | ---[ A.3.1: Live Command Definition & Zero-Leakage Count Loop (EQUAL 4 Cogs) ]---------------------------------- | || [A.3.1] LIVE_R  ||
+# || | DOC: HOW  - Increments `_pf_observed_cogs` in a real loop and trips `-1:THROW` if count != 5 or T0 wrapper leaks.| || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Command Definition & Zero-Leakage Count Loop (EQUAL 5 Cogs) ]---------------------------------- | || [A.3.1] LIVE_R  ||
 # || | - - [ Group A.3.1.a: Dynamic Exported-Cog & Zero-Leakage Loop ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
-set(OMNI_FACTORY_EXPECTED_COGS 4)                                                                                     # | || [A.3.1] EXP_N   ||
+set(OMNI_FACTORY_EXPECTED_COGS 5)                                                                                     # | || [A.3.1] EXP_N   ||
 set(_pf_observed_cogs 0)                                                                                              # | || [A.3.1] OBS_0   ||
 foreach(_pf_fn IN ITEMS omnicode_write_if_changed omnicode_prepare_probe_source                                       # | || [A.3.1] LP_FNA  ||
-    omnicode_add_probe omnicode_add_asm_probe)                                                                        # | || [A.3.1] LP_FNB  ||
+    omnicode_add_probe omnicode_add_asm_probe omnicode_add_ld_probe)                                                  # | || [A.3.1] LP_FNB  ||
     if(COMMAND "${_pf_fn}")                                                                                           # | || [A.3.1] IF_FN   ||
         math(EXPR _pf_observed_cogs "${_pf_observed_cogs} + 1")                                                       # | || [A.3.1] INC_FN  ||
     endif()                                                                                                           # | || [A.3.1] END_IF  ||
@@ -434,8 +489,8 @@ if(NOT _pf_observed_cogs EQUAL OMNI_FACTORY_EXPECTED_COGS)                      
     if(NOT _pf_dar_sec)                                                                                               # | || [A.3.1] DAR_G3  ||
         set(_pf_dar_sec "A.3")                                                                                        # | || [A.3.1] DS_N    ||
         set(_pf_dar_target "exported_cogs")                                                                           # | || [A.3.1] DT_N    ||
-        set(_pf_dar_restore "restore B.1.1..B.1.2 and B.2.1..B.2.2 factory functions")                                # | || [A.3.1] DR_N    ||
-        set(_pf_fault_msg "Probe Factory expected 4 cogs, observed ${_pf_observed_cogs}")                             # | || [A.3.1] MSG_N   ||
+        set(_pf_dar_restore "restore B.1.1..B.1.2 and B.2.1..B.2.3 factory functions")                                # | || [A.3.1] DR_N    ||
+        set(_pf_fault_msg "Probe Factory expected 5 cogs, observed ${_pf_observed_cogs}")                             # | || [A.3.1] MSG_N   ||
     endif()                                                                                                           # | || [A.3.1] END_D3  ||
 elseif(COMMAND omnicode_add_track0_probe)                                                                             # | || [A.3] CHK_T0L   ||
     set(_pf_sec3 "-1:THROW")                                                                                          # | || [A.3] S3_T0L    ||
@@ -460,7 +515,7 @@ endif()                                                                         
 # || | - - [ Group A.4.2.a: O(1) Floor 1 Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 # || | DAR_MAP 1: sec=A.1 -> target=floor0_baton+stage | fix=repair Floor 0 baton, O.3 stage path or timeout clamp      | || [A.4.2] DAR_1   ||
 # || | DAR_MAP 2: sec=A.2 -> target=prep_write_guards | fix=restore B.1.1..B.1.2 NULL:TRIPWIRE / -1:THROW guards        | || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.1..B.1.2 + B.2.1..B.2.2 functions (`4/4`)              | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.1..B.1.2 + B.2.1..B.2.3 functions (`5/5`)              | || [A.4.2] DAR_3   ||
 # || | DAR_MAP 4: sec=A.4 -> target=testing_posture | fix=enable -DBUILD_TESTING=ON when probes should run              | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
@@ -488,10 +543,10 @@ set(OMNI_CMAKE_PROBE_FACTORY_FAULT_MSG "${_pf_fault_msg}")                      
 # || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                         | || [A.5] PS_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms staging paths, Floor 0 toolchain baton, and all 4 generic factory helpers are  : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms staging paths, Floor 0 toolchain baton, and all 5 generic factory helpers are  : || [A.6] HUMAN     ||
 # ||   :   ready -- and sits calmly idle without failing when tests are switched off.                                   : || [A.6] HUMAN+    ||
-# ||   : For Intermediate Developers: Exercises live negative probes against `prepare_probe_source` & `write_if_changed`: || [A.6] INTERMED  ||
-# ||   :   (blocking source-tree writes), verifies `4/4` cogs & catches `BUILD_TESTING=OFF` as calm `0:CATCH`.          : || [A.6] INTERMED+ ||
+# ||   : For Intermediate Developers: Exercises live negative probes against `prepare_probe_source`, `write_if_changed` : || [A.6] INTERMED  ||
+# ||   :   & `add_ld_probe` (blocking source-tree writes), verifies `5/5` cogs & catches `BUILD_TESTING=OFF` calmly.    : || [A.6] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Non-aborting Floor 1 `cmake_audit.module` proving Floor 0 baton parity,  : || [A.6] ENGINE    ||
 # ||   :   zero tautological counts, zero Track 0 symbol leaks & live `0:AWAIT` synthesis ahead of Block 5 Closing.     : || [A.6] ENGINE+   ||
 # ||   : @audit_contract class=cmake_audit.module | floor=1 | rank=1 | verify=true | validate=true | t4_tripwires=true  : || [A.6] CONTRACT  ||
@@ -523,7 +578,7 @@ if(OMNI_CMAKE_PROBE_FACTORY_T4_VERDICT STREQUAL "+1:PROCEED")                   
     set(OMNI_CMAKE_PROBE_FACTORY_READY TRUE)                                                                          # | || [C.1.1] RDY_P1  ||
     set(OMNI_CMAKE_PROBE_FACTORY_STATUS "FLOOR1_PROBE_FACTORY_SEALED")                                                # | || [C.1.1] STAT_P1 ||
     message(STATUS                                                                                                    # | || [C.1.1] LOG_P1A ||
-        "[omni-cmake:factory] +1:PROCEED cogs=${_pf_observed_cogs}/4 "                                                # | || [C.1.1] LOG_P1B ||
+        "[omni-cmake:factory] +1:PROCEED cogs=${_pf_observed_cogs}/5 "                                                # | || [C.1.1] LOG_P1B ||
         "tmo=${OMNI_PROBE_TIMEOUT_SEC}s")                                                                             # | || [C.1.1] LOG_P1C ||
 elseif(OMNI_CMAKE_PROBE_FACTORY_T4_VERDICT STREQUAL "0:AWAIT")                                                        # | || [C.1.1] SW_0    ||
     set(OMNI_CMAKE_PROBE_FACTORY_COMMIT_MODE "rest")                                                                  # | || [C.1.1] CMT_0   ||
@@ -555,7 +610,7 @@ endif()                                                                         
 # || | DOC: HOW  - Publishes `OMNI_FACTORY_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body` reverse walk.      | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Factory Exit Positions (OMNI_FACTORY_T4_*) ]-------------------------------------- | || [C.2.1] EXITS   ||
 # || | - - [ Group C.2.1.a: Quad-State Factory Exit Labels ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-set(OMNI_FACTORY_T4_PROCEED "+1:PROCEED -> staging, prepare, add_probe/asm & Rails clear")                            # | || [C.2.1] POS_1   ||
+set(OMNI_FACTORY_T4_PROCEED "+1:PROCEED -> staging, prepare, add_probe/asm/ld & Rails clear")                         # | || [C.2.1] POS_1   ||
 set(OMNI_FACTORY_T4_AWAIT "0:AWAIT -> generated_probes idle while BUILD_TESTING=OFF")                                 # | || [C.2.1] POS_2   ||
 set(OMNI_FACTORY_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches baton or cog fault")                      # | || [C.2.1] POS_3   ||
 set(OMNI_FACTORY_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks parent build")                       # | || [C.2.1] POS_4   ||

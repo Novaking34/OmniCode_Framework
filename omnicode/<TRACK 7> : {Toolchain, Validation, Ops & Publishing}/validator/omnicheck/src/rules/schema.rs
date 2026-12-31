@@ -649,6 +649,30 @@ pub struct RuleSet {                                                            
      */                                                                                                              // | || [O.4] F_061     ||
     pub makefile_subclasses: Vec<String>,                                                                            // | || [O.4] V_061     ||
     /**
+     * Canonical assembly dialects supported by `omnicheck asm` (`nasm`, `gas`).
+     */                                                                                                              // | || [O.4] F_061A    ||
+    pub asm_dialects: Vec<String>,                                                                                   // | || [O.4] V_061A    ||
+    /**
+     * When `true`, ELF assembly units must declare non-executable `.note.GNU-stack`.
+     */                                                                                                              // | || [O.4] F_061B    ||
+    pub asm_require_wx_stack: bool,                                                                                  // | || [O.4] V_061B    ||
+    /**
+     * When `true`, freestanding assembly units forbid hosted heap allocator symbols.
+     */                                                                                                              // | || [O.4] F_061C    ||
+    pub asm_zero_heap: bool,                                                                                         // | || [O.4] V_061C    ||
+    /**
+     * When `true`, linker scripts must declare an explicit `ENTRY(...)` symbol.
+     */                                                                                                              // | || [O.4] F_061D    ||
+    pub ld_require_entry: bool,                                                                                      // | || [O.4] V_061D    ||
+    /**
+     * When `true`, linker scripts forbid `RWX` (`FLAGS(7)`) program header segments.
+     */                                                                                                              // | || [O.4] F_061E    ||
+    pub ld_forbid_rwx_phdr: bool,                                                                                    // | || [O.4] V_061E    ||
+    /**
+     * When `true`, linker scripts must declare a `SECTIONS { ... }` memory map.
+     */                                                                                                              // | || [O.4] F_061F    ||
+    pub ld_require_sections: bool,                                                                                   // | || [O.4] V_061F    ||
+    /**
      * Maximum line width permitted inside modern `.adoc` documents (`100`).
      */                                                                                                              // | || [O.4] F_062     ||
     pub adoc_max_line_cols: usize,                                                                                   // | || [O.4] V_062     ||

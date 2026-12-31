@@ -325,6 +325,7 @@ pub fn format_option_a_content_with_options(                                    
         TemplateFamily::C | TemplateFamily::CSubOrchestrator | TemplateFamily::Rust                                  // | || [B.1] FOO_DW2   ||
             | TemplateFamily::RustModHub | TemplateFamily::RustTest | TemplateFamily::RustBin                        // | || [B.1] FOO_DW3   ||
             | TemplateFamily::Go | TemplateFamily::GoMod | TemplateFamily::GoCmd                                     // | || [B.1] FOO_DW4   ||
+            | TemplateFamily::AsmGas | TemplateFamily::Ld                                                            // | || [B.1] FOO_DW5   ||
     );                                                                                                               // | || [B.1] FOO_DWE   ||
     let mut in_multiline_doc = false;                                                                                // | || [B.1] FOO_MD    ||
     for (idx, &raw_line) in raw_lines.iter().enumerate() {                                                           // | || [B.1] LP_0      ||

@@ -49,7 +49,7 @@
 // ||   :   life handed down from your fathers," [C125.17[--0++]]                                                       : ||                 ||
 // ||   :   Coordinates: [C19.70[-+0+0]] (Numbers 31:23) | [C125.17[--0++]] (1 Peter 1:18) dual-witness anchor          : ||                 ||
 // ||   : @principle     Every build command must pass fire-and-water unit scrutiny before touching workspace files.    : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:56b2ac48029515d9bdf02f24:afd102a4df8004450b089a0cc393a4a1cff3f004f8c53204      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:bffe37cfb3863747041fe66e:b1c99bc7e17d978b93a89901fc4e0334f3955972fd98bcc7      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
@@ -264,6 +264,10 @@ func TestSec1AlwaysPassRootAndPresets(t *testing.T) {                           
     if !rok || !rp.UseAlias || rp.BuildType != "Release" {                                                           // | || [A.4] S1_RPC    ||
         t.Fatal("missing colon-free Release preset track0-gcc-ninja-release")                                        // | || [A.4] S1_RPF    ||
     }                                                                                                                // | || [A.4] S1_RPE    ||
+    t7p, t7ok := presets.ResolveCMakePreset(mf, "track7-gcc-ninja")                                                  // | || [A.4] S1_T7P    ||
+    if !t7ok || !t7p.UseAlias || t7p.Track != "t7" {                                                                 // | || [A.4] S1_T7PC   ||
+        t.Fatal("missing colon-free Track 7 preset track7-gcc-ninja")                                                // | || [A.4] S1_T7PF   ||
+    }                                                                                                                // | || [A.4] S1_T7PE   ||
 }                                                                                                                    // | || [A.4] S1_END    ||
                                                                                                                      // | || [A.4] SP_S12    ||
 // TestSec2NeverFailGuardsAndZeroDeps checks alias guards, flag errors & 0-dep go.mod.                               // | || [A.4] DOC_S2    ||
@@ -408,6 +412,19 @@ func TestSec3InvariantsAliasCacheAndDryRun(t *testing.T) {                      
     if nt.Code != runner.ExitProceed || !strings.Contains(nt.Stdout, "track --no-tools") {                           // | || [A.4] S3_NTC    ||
         t.Fatalf("dry-run --no-tools track t0 bad: %s %s", nt.Stdout, nt.Stderr)                                     // | || [A.4] S3_NTF    ||
     }                                                                                                                // | || [A.4] S3_NTE    ||
+    opsCases := [][]string{                                                                                          // | || [A.4] S3_OPS    ||
+        {"--dry-run", "ctest-t7"}, {"--dry-run", "links", "check"},                                                  // | || [A.4] S3_OP1    ||
+        {"--dry-run", "bridge", "status"}, {"--dry-run", "pdf", "audit"},                                            // | || [A.4] S3_OP2    ||
+        {"--dry-run", "mode-b"}, {"--dry-run", "cloud", "status"},                                                   // | || [A.4] S3_OP3    ||
+        {"--dry-run", "airlock-pickup", "status"}, {"--dry-run", "tui", "status"},                                   // | || [A.4] S3_OP4    ||
+    }                                                                                                                // | || [A.4] S3_OPE    ||
+    for _, args := range opsCases {                                                                                  // | || [A.4] S3_OPL    ||
+        res := captureExecute(args...)                                                                               // | || [A.4] S3_OPR    ||
+        if res.Code != runner.ExitProceed || !strings.Contains(res.Stdout, "[DRY-RUN]") {                            // | || [A.4] S3_OPC    ||
+            t.Fatalf("dry-run %v bad: code=%d out=%s err=%s",                                                        // | || [A.4] S3_OPF1   ||
+                args, res.Code, res.Stdout, res.Stderr)                                                              // | || [A.4] S3_OPF2   ||
+        }                                                                                                            // | || [A.4] S3_OPX    ||
+    }                                                                                                                // | || [A.4] S3_OPZ    ||
 }                                                                                                                    // | || [A.4] S3_END    ||
                                                                                                                      // | || [A.4] SP_S34    ||
 // TestSec4EmergenceReadinessAndGatePlans checks package readiness and gate plans.                                   // | || [A.4] DOC_S4    ||
@@ -424,6 +441,9 @@ func TestSec4EmergenceReadinessAndGatePlans(t *testing.T) {                     
     if !runner.IsCommandsExtReady() || runner.CommandsExtStatus() != "READY" {                                       // | || [A.4] S4_EXT    ||
         t.Fatal("commands_ext not READY")                                                                            // | || [A.4] S4_EXTF   ||
     }                                                                                                                // | || [A.4] S4_EXTE   ||
+    if !runner.IsCommandsOpsReady() || runner.CommandsOpsStatus() != "READY" {                                       // | || [A.4] S4_OPS    ||
+        t.Fatal("commands_ops not READY")                                                                            // | || [A.4] S4_OPSF   ||
+    }                                                                                                                // | || [A.4] S4_OPSE   ||
     if !IsBenchReady() || BenchStatusLabel() != "READY" {                                                            // | || [A.4] S4_TB     ||
         t.Fatal("test bench not READY")                                                                              // | || [A.4] S4_TBF    ||
     }                                                                                                                // | || [A.4] S4_TBE    ||

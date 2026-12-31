@@ -1,0 +1,658 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Open-Source-Era Orchestrator Registry   | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & SUBCLASS MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional ladder drawer.               | || [M.0] TIER_KEY  ||
+# || | - [ladder] 4-Level Schema: Block (Z=+1) -> Section (M.x) -> Subsection (M.x.y) -> Group (- - [ Group M.x.y.a ]). | || [M.0] HIERARCHY ||
+# || | - [class]  toml_<blk>.registry : Open-Source-Era 12-Rung Downward-DAG Orchestrator & 3-Server MCP Blueprint.     | || [M.0] CLASS     ||
+# || | - [M.1..3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+# || | - [M.4..6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+# || | - [M.7]    Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+# || | - [M.8]    Tri-Audience Purpose  : Everyday Builder + Intermediate Dev + Senior/CPI-SI Railway Interlocking map. | || [M.0] ITEM_4    ||
+# || | - [M.9]    @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).        | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & Era Registry File Lineage ]--------------------------------------------------------------- | || [M.1.1] LINEAGE ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          omnicode/.[open-source-era]/era/registry.toml                                                     | || [M.1] FILE      ||
+# || | ---[ M.2.1: Identity, Strata & Orchestrator Ladder DAG Ontology ]----------------------------------------------- | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+# || | @id            omnicode.open_source_era.era.registry                                                             | || [M.2] ID        ||
+# || | @group         omnicode.open_source_era                                                                          | || [M.2] GROUP     ||
+# || | @layer         Workspace Bridge Layer 0 - Open-Source-Era 12-Rung Orchestrator & Baton Registry                  | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Structural Ontology ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+# || | @archetype     data_contract | module_ladder_registry | wx_safe                                                  | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_registry ] | Option A 143+1 LF = 144 B | Acyclic Rung 1..12 DAG          | || [M.2] ONTOLOGY  ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ]-------------------------------------------------------- | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+# || | @created       2026-12-29                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
+# || | @system        OmniCode Open-Source-Era Continuity Router, BIOS Bridge & OmniCode MCP (`omni-era`)               | || [M.4] SYSTEM    ||
+# || | @role          Pin 12-Rung Downward-DAG Go Packages, 3-Server MCP Roster & 4-Stage Clean Water Filter            | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF; Rungs 1..12 0x0FFF Full Module +1:STANDARD Sealed)                     | || [M.4] MATURITY  ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Schema Drawers ]-------------------------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero-deps | zero_shebang                           | || [M.5] PROFILE   ||
+# || | @scale         O(R+M) 12 rungs (1..12) -> 12 baton bits (0x0001..0x0FFF) across 10 subpkgs, hub, cmd & 4 tests   | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        toml_registry                                                                                     | || [OPT/EXT] FMT   ||
+# || | @schema_kind   registry                                                                                          | || [OPT/EXT] KIND  ||
+# || | @envelope      NULL:HALT | MIN=Rung 1 (0x0001) | IDEAL=Rung 1..11 Hub (0x07FF) | MAX=Rung 1..12 Full (0x0FFF)    | || [OPT/EXT] ENV   ||
+# || | @tags          domain:bridge class:toml_metadata.registry rungs:12 subpkgs:10 mcp_servers:3 wx_safe:true         | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
+# || | @seams         root: go.mod, era/era.go, cmd/omni-era/main.go | tests: tests/{common,functional,unit,int,sys}/   | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; L(10)=121; <=100-col TOML code).   | || [M.6] INVAR 1   ||
+# || |                2. Compiler-enforced downward Go package DAG (Rung 1 -> Rung 12); zero circular package imports.  | || [M.6] INVAR 2   ||
+# || |                3. Three orthogonal MCP servers (`omnicode-mcp` 10, `omni-memory` 11, `cpisi-airlock` 12).        | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||
+# ||   : @scripture_kjv 1 Chronicles 27:2                                                                               : || [Z:-1] KJV (0)  ||
+# ||   :   "Over the first course for the first month was Jashobeam the son of Zabdiel: and in his course were twenty   : || [Z:-1] ANCHOR   ||
+# ||   :    and four thousand." [C45.176[+-00+]]                                                                        : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web 1 Chronicles 27:15                                                                              : || [Z:-1] WEB (+1) ||
+# ||   :   "The twelfth [captain] for the twelfth month was Heldai the Netophathite, of Othniel: and in his division    : || [Z:-1] LIGHT    ||
+# ||   :    were twenty-four thousand." [C45.191[+0--+]]                                                                : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Ordered divisions from first rung to twelfth hold the continuity ladder without cyclic drift.   : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:2c009e3c8323a89cba2fffa8:6106de7dffcce720dc3a688149a6c934aabd51fe864ce179       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Draws the bottom-up floor plan of the Open-Source-Era offline continuity engine so    : || [M.8] HUMAN     ||
+# ||   :     every package, MCP tool server, and test stage fits together cleanly with zero circular tangles.           : || [M.8] HUMAN+    ||
+# ||   :   For Intermediate Developers: Maps minimal root `era/era.go`, 10 acyclic Go subpackages (`errcode..cli`),     : || [M.8] INTERMED  ||
+# ||   :     `omnicode-mcp` (10) + `omni-memory` (11), and the 4-stage Clean Water Filter into `0x0001..0x0FFF`.        : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: Pins Railway Interlocking `(Ladder, Rung)` partial order across pure   : || [M.8] ENGINE    ||
+# ||   :     Go 1.26 (`GOPROXY=off CGO_ENABLED=0`), O(1) Proof Sheet rollup batons, and `[E-ERA-0001..0999]` DAR codes. : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+# ||   : @metadata_contract archetype=toml_registry | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Era 12-Rung Orchestrator Axioms  | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Pins | O.4 Envelope | O.5 Tri-Aud | O.6 Gate         || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Era Registry Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [MIN/REQ] O.0   ||
+# || | - [class]  toml_opening.registry : Open-Source-Era 12-rung orchestrator SSOT (`[schema]`, `[opening.*]`).        | || [O.0] HOST_CLS  ||
+# || | - [ladder] 4-Level Schema: Block -> Section (O.x) -> Subsection (O.x.y) -> Group (- - [ Group O.x.y.a ]).        | || [O.0] HIERARCHY ||
+# || | - [O.1]    [MIN/REQ] Schema Identity   : Passive `[schema]` table pinning `open_source_era_registry` at Rank 0.  | || [O.0] ITEM_1    ||
+# || | - [O.2]    [STD]     Passivity Firewall: `[opening.policy]` W^X, zero-dep Go, zero Python & read-only booleans.  | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] Ladder & Mask Pins: `[opening.pins]` Option A rulers, 12 rungs, 0x0FFF full baton mask.     | || [O.0] ITEM_3    ||
+# || | - [O.4]    [OPT/EXT] Scale Envelope    : `[opening.envelope]` MIN/IDEAL/MAX package growth bounds.               | || [O.0] ITEM_4    ||
+# || | - [O.5..6] [STD]     Tri-Aud & Gate    : Everyday + Intermediate + Senior/CPI-SI model + `@intake_posture`.      | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: [MIN/REQ] Schema Identity & Passive Declaration | Z=0 THRESHOLD ]---------------------------------------+ || [MIN/REQ] O.1   ||
+# || | DOC: WHAT - Names this passive module ladder blueprint (`open_source_era_registry`) at Workspace Bridge Layer 0. | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on inside `O.1` before any rung runs.     | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against Block 1 `@tags` (X-Hemisphere Parity) and self-contained without a .tablet twin. | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Schema Table & Module Blueprint Identity ([schema]) ]----------------------------------------------- | || [O.1.1] SCHEMA  ||
+# || | - - [ Group O.1.1.a: Canonical Schema Identity ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = 'omnicode.open_source_era.era.registry'                                                                          # | || [O.1] ID        ||
+name = "open_source_era_registry"                                                                                     # | || [O.1] NAME      ||
+layer = "open_source_era"                                                                                             # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+# || | - - [ Group O.1.1.b: Lifecycle, Passivity & Blueprint Binding ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.1.1.b   ||
+version = "0.2.0-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "20% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "rungs_1_to_12_orchestrator_sealed"                                                                          # | || [O.1] STATUS    ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] WX_SAFE   ||
+tablet_pair = "none_module_ladder_blueprint"                                                                          # | || [O.1] PAIR      ||
+schema_tier = "standard"                                                                                              # | || [OPT/EXT] TIER  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: [STD] W^X Passivity, Zero-Dep & Offline Firewall | Z=0 FIREWALL ]---------------------------------------+ || [STD] O.2 WALL  ||
+# || | DOC: WHAT - Enforces passive data, zero external Go modules, zero CGO, zero Python & loopback-safe defaults.     | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Offline continuity invariants must fail closed at intake t = 0 rather than hiding deep in Block 3.   | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Explicit booleans cross-checked against `@intake_posture` (`wx_safe=true | zero_deps=true`).         | || [O.2] DOC_HOW   ||
+# || | ---[ O.2.1: Passive W^X & Zero-Dep Firewall ([opening.policy]) ]------------------------------------------------ | || [O.2.1] WALL    ||
+# || | - - [ Group O.2.1.a: Passivity, Zero-Dep & Offline Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+wx_safe = true                                                                                                        # | || [O.2] WX_SAFE   ||
+zero_deps = true                                                                                                      # | || [O.2] ZERO_DEPS ||
+python_allowed = false                                                                                                # | || [O.2] NO_PYTHON ||
+allow_global_egress_default = false                                                                                   # | || [O.2] NO_EGRESS ||
+zero_brick_read_only_probes = true                                                                                    # | || [O.2] READ_ONLY ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: [MIN/REQ] Immutable Option A Geometry & Module Baton Pins | Z=0 PINS ]----------------------------------+ || [MIN/REQ] O.3   ||
+# || | DOC: WHAT - Locks Option A rulers, 12-rung topology, 0x0FFF baton mask, 3 MCP servers & 4 Clean Water stages.    | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic rung counts or baton masks reach Block 3: every topology limit is declared upfront here.  | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.pins]` scalars govern Block 3 `[[rungs]]`, `[relay.scales]` & `[[surfaces]]` records.      | || [O.3] DOC_HOW   ||
+# || | ---[ O.3.1: Geometry Rulers & Module Baton Ceilings ([opening.pins]) ]------------------------------------------ | || [O.3.1] PINS    ||
+# || | - - [ Group O.3.1.a: Core Option A Column Rulers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+[opening.pins]                                                                                                        # | || [O.3] PINS      ||
+vault_cols = 143                                                                                                      # | || [O.3] VAULT=143 ||
+vault_record_bytes = 144                                                                                              # | || [O.3] REC=144   ||
+content_cols = 121                                                                                                    # | || [O.3] LUCAS=121 ||
+max_active_cols = 100                                                                                                 # | || [O.3] CODE=100  ||
+# || | - - [ Group O.3.1.b: Rung Counts, Baton Masks, MCP Counts & Test Stages ] - - - - - - - - - - - - - - - - - - -  | || [GRP] O.3.1.b   ||
+active_baton_mask = 0x0FFF                                                                                            # | || [OPT/EXT] ACTV  ||
+full_module_mask = 0x0FFF                                                                                             # | || [OPT/EXT] FULL  ||
+full_module_bits = 0b0000_1111_1111_1111                                                                              # | || [OPT/EXT] BITS  ||
+rung_count = 12                                                                                                       # | || [O.3] RUNGS=12  ||
+subpackage_count = 10                                                                                                 # | || [O.3] PKGS=10   ||
+mcp_server_count = 4                                                                                                  # | || [O.3] MCPS=4    ||
+mmu_mcp_tools = 4                                                                                                     # | || [O.3] MMU_T=4   ||
+omnicode_mcp_tools = 12                                                                                               # | || [O.3] OMNI_T=12 ||
+memory_mcp_tools = 11                                                                                                 # | || [O.3] MEM_T=11  ||
+airlock_mcp_tools = 12                                                                                                # | || [O.3] AIR_T=12  ||
+clean_water_stages = 4                                                                                                # | || [O.3] STAGES=4  ||
+frame = { cols = 143, bytes = 144, active_max = 100 }                                                                 # | || [OPT/EXT] INLN  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: [OPT/EXT] Module File Growth Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]------------------------------+ || [OPT/EXT] O.4   ||
+# || | DOC: WHAT - Declares minimal rung floor (12), Pass-2 sealed file baseline (28) & growth ceiling (48).            | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: scale subpackage leaves cleanly while keeping the 12-rung DAG acyclic.  | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Governs subpackage expansion across `[[tiers]]` & `[[rungs]]` without bloating `era/` root.          | || [O.4] DOC_HOW   ||
+# || | ---[ O.4.1: Module Decomposition Envelope ([opening.envelope]) ]------------------------------------------------ | || [O.4.1] ENVEL   ||
+# || | - - [ Group O.4.1.a: MIN / IDEAL / MAX File Capacity Bounds ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.a   ||
+[opening.envelope]                                                                                                    # | || [O.4] ENVELOPE  ||
+min_cap = 12                                                                                                          # | || [O.4] MIN=12    ||
+ideal_cap = 28                                                                                                        # | || [O.4] IDEAL=28  ||
+max_cap = 48                                                                                                          # | || [O.4] MAX=48    ||
+caps = { min = 12, ideal = 28, max = 48 }                                                                             # | || [OPT/EXT] CAPS  ||
+fallback_tier = "min"                                                                                                 # | || [O.4] FALLBACK  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
+# ||   : For Everyday Builders: Locks the exact counts of packages, MCP servers, and tests before any code compiles.    : || [O.5] HUMAN     ||
+# ||   : For Intermediate Developers: Pins `active_baton_mask = 0x0FFF`, 10 downward subpackages, 3 orthogonal MCP      : || [O.5] INTERMED  ||
+# ||   :   servers (`10 + 11 + 12 = 33` tools), and 4 Clean Water Filter test tiers (`functional..system`).             : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Confines `[schema]`, W^X walls, 12-bit baton bounds & growth envelope    : || [O.5] ENGINE    ||
+# ||   :   inside Static Hemisphere X (`O.0..O.4`) with `toml_opening.registry` exact semantics before Block 3 DAG.     : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=toml_opening.registry | wx_safe=true | zero_deps=true | python=false | egress=false      : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true                          : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=4 | groups=6                                : || [O.6] PROMISE++ ||
+# ||   : Equilibrium Confirmed: O.0..O.6 schema keys, W^X walls & 0x0001..0x0FFF baton bounds locked for Block 3 entry. : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Era 12-Rung Orchestrator & MCP DAG        | [Z:+1] BODY     || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Yard Map | [B.1] Tiers+Relay | [B.2] Rungs 1..12 | [B.3] Seams | [B.4] Ports | [B.5] WHY/Seal    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: VISUAL RAILWAY INTERLOCKING YARD & ORG MAP (class=toml_body.registry | B.1..B.4 -> B.5) | Z=0 DIAGRAM ]-+ || [MIN/REQ] B.0   ||
+# || |  +---------------------------------------------------------------------------------------------------+           | || [B.0] ROOF      ||
+# || |  | RUNG 12 (0x0800) CMD     : cmd/omni-era/main.go (thin binary shell)          [+1:STANDARD SEALED] |           | || [B.0] R12       ||
+# || |  | RUNG 11 (0x0400) HUB     : era/era.go + era/registry.toml (minimal root)     [+1:STANDARD SEALED] |           | || [B.0] R11       ||
+# || |  | RUNG 10 (0x0200) CLI     : era/cli/cli.go (mcp-mmu, mmu, omnicode, doctor)   [+1:STANDARD SEALED] |           | || [B.0] R10       ||
+# || |  | RUNG  9 (0x0100) PROXY   : era/proxy/{adapt,server}.go (:11435 + /v1/mmu/*)  [+1:STANDARD SEALED] |           | || [B.0] R09       ||
+# || |  | RUNG  8 (0x0080) MCP     : era/mcp/{wire,omnicode,memory,mmu}_mcp.go (25t)   [+1:STANDARD SEALED] |           | || [B.0] R08       ||
+# || |  | RUNG  7 (0x0040) BIOS    : era/bios/bios_bridge.go (omni-mmu + airlock)      [+1:STANDARD SEALED] |           | || [B.0] R07       ||
+# || |  | RUNG  6 (0x0020) COGNIT  : era/cognition/{cognition,meta_turn}.go (T4 gov)   [+1:STANDARD SEALED] |           | || [B.0] R06       ||
+# || |  | RUNG  5 (0x0010) TOOLBLT : era/toolbelt/{track7,track0_bios,agents_pager}.go [+1:STANDARD SEALED] |           | || [B.0] R05       ||
+# || |  | RUNG  4 (0x0008) MEMORY  : era/memory/{store,context_sync,transcript,block_index}.go [SEALED]     |           | || [B.0] R04       ||
+# || |  | RUNG  3 (0x0004) GUARD   : era/guard/guard.go (RAM/VRAM/PCI/toolchain)       [+1:STANDARD SEALED] |           | || [B.0] R03       ||
+# || |  | RUNG  2 (0x0002) COMMON  : era/common/{types,helpers}.go (PODs + MMU types)  [+1:STANDARD SEALED] |           | || [B.0] R02       ||
+# || |  | RUNG  1 (0x0001) ERRCODE : era/errcode/errcode.go (46 DAR codes 0001..0902)  [+1:STANDARD SEALED] |           | || [B.0] R01       ||
+# || |  +---------------------------------------------------------------------------------------------------+           | || [B.0] BASE      ||
+# || | - [B.1] [MIN/REQ] [Square]   [[tiers]] + [relay.scales] : MIN/IDEAL/MAX bounds & 3 anti-avalanche relay scales.  | || [B.0] ITEM_1    ||
+# || | - [B.2] [MIN/REQ] <Triangle> [[rungs]] (Rung 1..12)     : 12 interlocked rungs (`0x0001..0x0FFF`, 10 subpkgs).   | || [B.0] ITEM_2    ||
+# || | - [B.3] [STD]     <Triangle> [[surfaces]] (3 seams)     : Modular split, OmniCode MCP & Clean Water 4-tier tests.| || [B.0] ITEM_3    ||
+# || | - [B.4] [OPT/EXT] {Circle}   [seams]                    : Outward OpenCode, Track 7 & .agents/ consumer ports.   | || [B.0] ITEM_4    ||
+# || | - [B.5] [MIN/REQ] {Circle}   Tri-Aud WHY & Contract     : Everyday + Intermediate + Senior WHY & @body_contract. | || [B.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [MIN/REQ] [Square] Elasticity Tiers & Three Relay Scales ([[tiers]], [relay.scales]) | Z=0 RELAY ]------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Declares `min`/`ideal`/`max` module growth tiers and the 3 Railway Interlocking baton relay scales.  | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Separating 1x leaf checks, 1x subpackage proofs & O(1) cross-package seals stops 2^k re-climbs.      | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Sorted `[[tiers]]` in `B.1.1..B.1.2` paired directly with `[relay.scales]` rules for Go authors.     | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Minimal Foundation & Pass-2 Sealed Baseline Tiers (min, ideal) ]------------------------------------ | || [B.1.1] FLOOR   ||
+# || | - - [ Group B.1.1.a: Rank 0 Minimal Rung Skeleton (min) ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
+[[tiers]]                                                                                                             # | || [B.1.1] TIER_0  ||
+name = "min"                                                                                                          # | || [B.1.1] T0_NAME ||
+rank = 0                                                                                                              # | || [B.1.1] T0_RANK ||
+floor_cap = 12                                                                                                        # | || [B.1.1] T0_CAP  ||
+budget = { rungs = 12, subpkgs = 10, baton_bits = 12 }                                                                # | || [OPT/EXT] T0_BG ||
+# || | - - [ Group B.1.1.b: Rank 1 Pass-2 Modular Baseline (ideal) ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.b   ||
+[[tiers]]                                                                                                             # | || [B.1.1] TIER_1  ||
+name = "ideal"                                                                                                        # | || [B.1.1] T1_NAME ||
+rank = 1                                                                                                              # | || [B.1.1] T1_RANK ||
+floor_cap = 28                                                                                                        # | || [B.1.1] T1_CAP  ||
+budget = { sealed_files = 28, mcp_tools = 39, test_stages = 4 }                                                       # | || [OPT/EXT] T1_BG ||
+# || | ---[ B.1.2: Module Expansion Ceiling & Relay Scales (max, relay.scales) ]--------------------------------------- | || [B.1.2] MAX_CAP ||
+# || | - - [ Group B.1.2.a: Rank 2 Full Growth Envelope Ceiling (max) ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.2.a   ||
+[[tiers]]                                                                                                             # | || [B.1.2] TIER_2  ||
+name = "max"                                                                                                          # | || [B.1.2] T2_NAME ||
+rank = 2                                                                                                              # | || [B.1.2] T2_RANK ||
+floor_cap = 48                                                                                                        # | || [B.1.2] T2_CAP  ||
+budget = { omnicode_tools = 12, memory_tools = 11, mask = 0x0FFF }                                                    # | || [OPT/EXT] T2_BG ||
+# || | - - [ Group B.1.2.b: Three Anti-Avalanche Baton Relay Scales ([relay.scales]) ] - - - - - - - - - - - - - - - -  | || [GRP] B.1.2.b   ||
+[relay.scales]                                                                                                        # | || [B.1.2] RLY_TBL ||
+local_runner_check = "1x Preflight* + Verify*Calipers per Go package file"                                            # | || [B.1.2] RLY_S1  ||
+intra_package_frontier = "1x 16B *ProofSheet earned baton bitmask with zero sibling re-climbs"                        # | || [B.1.2] RLY_S2  ||
+cross_package_joint_supply = "O(1) *Sealed compile-time baton; flat O(R) era.RollupBatonMask"                         # | || [B.1.2] RLY_S3  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [MIN/REQ] <Triangle> Twelve Interlocked Go Module Rungs ([[rungs]], Rung 1..12) | Z=0 LADDER ]----------+ || [MIN/REQ] B.2   ||
+# || | DOC: WHAT - Orders all 12 `open_source_era` rungs (`0x0001..0x0FFF`) enforcing a strict downward Go import DAG.  | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Go forbids package cycles; ordering Rungs 1..12 makes circular architecture uncompilable by design.  | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Grouped across Base (`1..3`), Storage/Tools (`4..6`), Bridges/MCP (`7..9`) & Caps (`10..12`).        | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Rungs 1..3 Base Foundation (`errcode/`, `common/`, `guard/`) ]-------------------------------------- | || [B.2.1] R1_3    ||
+# || | - - [ Group B.2.1.a: DAR Error Catalog, Shared PODs/Helpers & Host Hardware Guard ] - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
+[[rungs]]                                                                                                             # | || [B.2.1] R1_TBL  ||
+rung = 1                                                                                                              # | || [B.2.1] R1_NUM  ||
+id = "errcode_catalog"                                                                                                # | || [B.2.1] R1_ID   ||
+baton_bit = "0x0001"                                                                                                  # | || [B.2.1] R1_BIT  ||
+cumulative_mask = "0x0001"                                                                                            # | || [B.2.1] R1_MASK ||
+lane = "base_floor"                                                                                                   # | || [B.2.1] R1_LANE ||
+path = "era/errcode/"                                                                                                 # | || [B.2.1] R1_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.1] R1_STAT ||
+depends_on_rungs = []                                                                                                 # | || [B.2.1] R1_DEPS ||
+parallel_with = []                                                                                                    # | || [B.2.1] R1_PAR  ||
+targets = ["era/errcode/errcode.go"]                                                                                  # | || [B.2.1] R1_TGT  ||
+role = "46 structured [E/W/I-ERA-0001..0902] DAR codes, Tryte5 octets & JSON log records"                             # | || [B.2.1] R1_ROLE ||
+[[rungs]]                                                                                                             # | || [B.2.1] R2_TBL  ||
+rung = 2                                                                                                              # | || [B.2.1] R2_NUM  ||
+id = "common_primitives"                                                                                              # | || [B.2.1] R2_ID   ||
+baton_bit = "0x0002"                                                                                                  # | || [B.2.1] R2_BIT  ||
+cumulative_mask = "0x0003"                                                                                            # | || [B.2.1] R2_MASK ||
+lane = "base_floor"                                                                                                   # | || [B.2.1] R2_LANE ||
+path = "era/common/"                                                                                                  # | || [B.2.1] R2_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.1] R2_STAT ||
+depends_on_rungs = [1]                                                                                                # | || [B.2.1] R2_DEPS ||
+parallel_with = []                                                                                                    # | || [B.2.1] R2_PAR  ||
+targets = ["era/common/types.go", "era/common/helpers.go"]                                                            # | || [B.2.1] R2_TGT  ||
+role = "T4 ontology, ladder validation, atomic writes, path firewall & secret redaction"                              # | || [B.2.1] R2_ROLE ||
+[[rungs]]                                                                                                             # | || [B.2.1] R3_TBL  ||
+rung = 3                                                                                                              # | || [B.2.1] R3_NUM  ||
+id = "host_guard"                                                                                                     # | || [B.2.1] R3_ID   ||
+baton_bit = "0x0004"                                                                                                  # | || [B.2.1] R3_BIT  ||
+cumulative_mask = "0x0007"                                                                                            # | || [B.2.1] R3_MASK ||
+lane = "base_floor"                                                                                                   # | || [B.2.1] R3_LANE ||
+path = "era/guard/"                                                                                                   # | || [B.2.1] R3_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.1] R3_STAT ||
+depends_on_rungs = [1, 2]                                                                                             # | || [B.2.1] R3_DEPS ||
+parallel_with = []                                                                                                    # | || [B.2.1] R3_PAR  ||
+targets = ["era/guard/guard.go"]                                                                                      # | || [B.2.1] R3_TGT  ||
+role = "Workspace discovery, RAM/VRAM/RTD3 guards, .env classifier & toolchain probes"                                # | || [B.2.1] R3_ROLE ||
+# || | ---[ B.2.2: Rungs 4..6 Storage, Workspace Toolbelt & Cognition (`memory/`, `toolbelt/`, `cognition/`) ]--------- | || [B.2.2] R4_6    ||
+# || | - - [ Group B.2.2.a: SQLite WAL Memory, Track 0/7/BIOS Toolbelt & Scene-Reel Cognition ] - - - - - - - - - - -   | || [GRP] B.2.2.a   ||
+[[rungs]]                                                                                                             # | || [B.2.2] R4_TBL  ||
+rung = 4                                                                                                              # | || [B.2.2] R4_NUM  ||
+id = "memory_substrate"                                                                                               # | || [B.2.2] R4_ID   ||
+baton_bit = "0x0008"                                                                                                  # | || [B.2.2] R4_BIT  ||
+cumulative_mask = "0x000F"                                                                                            # | || [B.2.2] R4_MASK ||
+lane = "wing_memory"                                                                                                  # | || [B.2.2] R4_LANE ||
+path = "era/memory/"                                                                                                  # | || [B.2.2] R4_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.2] R4_STAT ||
+depends_on_rungs = [1, 2, 3]                                                                                          # | || [B.2.2] R4_DEPS ||
+parallel_with = []                                                                                                    # | || [B.2.2] R4_PAR  ||
+targets = [                                                                                                           # | || [B.2.2] R4_TGT  ||
+  "era/memory/store.go",                                                                                              # | || [B.2.2] R4_T1   ||
+  "era/memory/context_sync.go",                                                                                       # | || [B.2.2] R4_T2   ||
+  "era/memory/transcript.go",                                                                                         # | || [B.2.2] R4_T3   ||
+  "era/memory/block_index.go",                                                                                        # | || [B.2.2] R4_T4   ||
+]                                                                                                                     # | || [B.2.2] R4_TGTE ||
+role = "SQLite3 FTS5+WAL memory, block_index pager, ACTIVE_CONTEXT_SYNC & transcripts"                                # | || [B.2.2] R4_ROLE ||
+[[rungs]]                                                                                                             # | || [B.2.2] R5_TBL  ||
+rung = 5                                                                                                              # | || [B.2.2] R5_NUM  ||
+id = "workspace_toolbelt"                                                                                             # | || [B.2.2] R5_ID   ||
+baton_bit = "0x0010"                                                                                                  # | || [B.2.2] R5_BIT  ||
+cumulative_mask = "0x001F"                                                                                            # | || [B.2.2] R5_MASK ||
+lane = "wing_toolbelt"                                                                                                # | || [B.2.2] R5_LANE ||
+path = "era/toolbelt/"                                                                                                # | || [B.2.2] R5_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.2] R5_STAT ||
+depends_on_rungs = [1, 2, 3, 4]                                                                                       # | || [B.2.2] R5_DEPS ||
+parallel_with = []                                                                                                    # | || [B.2.2] R5_PAR  ||
+targets = [                                                                                                           # | || [B.2.2] R5_TGT  ||
+  "era/toolbelt/track7.go",                                                                                           # | || [B.2.2] R5_T1   ||
+  "era/toolbelt/track0_bios.go",                                                                                      # | || [B.2.2] R5_T2   ||
+  "era/toolbelt/agents_pager.go",                                                                                     # | || [B.2.2] R5_T3   ||
+]                                                                                                                     # | || [B.2.2] R5_TGTE ||
+role = "Pass-2 omnicheck 16 families, Track 0/BIOS, 10-domain pager & atomic act pipe"                                # | || [B.2.2] R5_ROLE ||
+[[rungs]]                                                                                                             # | || [B.2.2] R6_TBL  ||
+rung = 6                                                                                                              # | || [B.2.2] R6_NUM  ||
+id = "cognition_interlock"                                                                                            # | || [B.2.2] R6_ID   ||
+baton_bit = "0x0020"                                                                                                  # | || [B.2.2] R6_BIT  ||
+cumulative_mask = "0x003F"                                                                                            # | || [B.2.2] R6_MASK ||
+lane = "cognition_spine"                                                                                              # | || [B.2.2] R6_LANE ||
+path = "era/cognition/"                                                                                               # | || [B.2.2] R6_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.2] R6_STAT ||
+depends_on_rungs = [1, 2, 3, 4, 5]                                                                                    # | || [B.2.2] R6_DEPS ||
+parallel_with = [7]                                                                                                   # | || [B.2.2] R6_PAR  ||
+targets = ["era/cognition/cognition.go", "era/cognition/meta_turn.go"]                                                # | || [B.2.2] R6_TGT  ||
+role = "Scene-Reel, baton interlock, exoskeleton & Meta-5-Block T4 flush governor"                                    # | || [B.2.2] R6_ROLE ||
+# || | ---[ B.2.3: Rungs 7..9 BIOS Bridge, Active-Memory MMU & Proxy (`bios/`, `mcp/`, `proxy/`) ]--------------------- | || [B.2.3] R7_9    ||
+# || | - - [ Group B.2.3.a: BIOS/OpenCode Sync, 4-Tool MMU+Legacy MCP & Continuity Proxy ] - - - - - - - - - - - - - -  | || [GRP] B.2.3.a   ||
+[[rungs]]                                                                                                             # | || [B.2.3] R7_TBL  ||
+rung = 7                                                                                                              # | || [B.2.3] R7_NUM  ||
+id = "bios_bridge"                                                                                                    # | || [B.2.3] R7_ID   ||
+baton_bit = "0x0040"                                                                                                  # | || [B.2.3] R7_BIT  ||
+cumulative_mask = "0x007F"                                                                                            # | || [B.2.3] R7_MASK ||
+lane = "bios_bridge"                                                                                                  # | || [B.2.3] R7_LANE ||
+path = "era/bios/"                                                                                                    # | || [B.2.3] R7_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.3] R7_STAT ||
+depends_on_rungs = [1, 2, 3, 4]                                                                                       # | || [B.2.3] R7_DEPS ||
+parallel_with = [6]                                                                                                   # | || [B.2.3] R7_PAR  ||
+targets = ["era/bios/bios_bridge.go"]                                                                                 # | || [B.2.3] R7_TGT  ||
+role = "Silas BIOS projection, 10-domain corpus indexing & omni-mmu opencode.json"                                    # | || [B.2.3] R7_ROLE ||
+[[rungs]]                                                                                                             # | || [B.2.3] R8_TBL  ||
+rung = 8                                                                                                              # | || [B.2.3] R8_NUM  ||
+id = "mcp_servers"                                                                                                    # | || [B.2.3] R8_ID   ||
+baton_bit = "0x0080"                                                                                                  # | || [B.2.3] R8_BIT  ||
+cumulative_mask = "0x00FF"                                                                                            # | || [B.2.3] R8_MASK ||
+lane = "mcp_spine"                                                                                                    # | || [B.2.3] R8_LANE ||
+path = "era/mcp/"                                                                                                     # | || [B.2.3] R8_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.3] R8_STAT ||
+depends_on_rungs = [1, 2, 3, 4, 5, 6, 7]                                                                              # | || [B.2.3] R8_DEPS ||
+parallel_with = []                                                                                                    # | || [B.2.3] R8_PAR  ||
+targets = [                                                                                                           # | || [B.2.3] R8_TGT  ||
+  "era/mcp/wire.go",                                                                                                  # | || [B.2.3] R8_T1   ||
+  "era/mcp/omnicode_mcp.go",                                                                                          # | || [B.2.3] R8_T2   ||
+  "era/mcp/memory_mcp.go",                                                                                            # | || [B.2.3] R8_T3   ||
+  "era/mcp/mmu_mcp.go",                                                                                               # | || [B.2.3] R8_T4   ||
+]                                                                                                                     # | || [B.2.3] R8_TGTE ||
+role = "Stdio wire + omni-mmu (4 tools <4KB) + omnicode-mcp (10) + omni-memory (11)"                                  # | || [B.2.3] R8_ROLE ||
+[[rungs]]                                                                                                             # | || [B.2.3] R9_TBL  ||
+rung = 9                                                                                                              # | || [B.2.3] R9_NUM  ||
+id = "continuity_proxy"                                                                                               # | || [B.2.3] R9_ID   ||
+baton_bit = "0x0100"                                                                                                  # | || [B.2.3] R9_BIT  ||
+cumulative_mask = "0x01FF"                                                                                            # | || [B.2.3] R9_MASK ||
+lane = "proxy_router"                                                                                                 # | || [B.2.3] R9_LANE ||
+path = "era/proxy/"                                                                                                   # | || [B.2.3] R9_PATH ||
+status = "active_standard"                                                                                            # | || [B.2.3] R9_STAT ||
+depends_on_rungs = [1, 2, 3, 4, 6, 8]                                                                                 # | || [B.2.3] R9_DEPS ||
+parallel_with = []                                                                                                    # | || [B.2.3] R9_PAR  ||
+targets = ["era/proxy/adapt.go", "era/proxy/server.go"]                                                               # | || [B.2.3] R9_TGT  ||
+role = "TaskGear adapter, [META_TAPE] anchor, :11435 router, seat lease & /v1/mmu/*"                                  # | || [B.2.3] R9_ROLE ||
+# || | ---[ B.2.4: Rungs 10..12 CLI, Minimal-Root Orchestrator Hub & Thin Binary (`cli/`, `era.go`, `cmd/`) ]---------- | || [B.2.4] R10_12  ||
+# || | - - [ Group B.2.4.a: CLI Subcommands (Rung 10), Minimal Hub (Rung 11) & Binary Entry (Rung 12) ] - - - - - - -   | || [GRP] B.2.4.a   ||
+[[rungs]]                                                                                                             # | || [B.2.4] R10_TBL ||
+rung = 10                                                                                                             # | || [B.2.4] R10_NUM ||
+id = "cli_dispatcher"                                                                                                 # | || [B.2.4] R10_ID  ||
+baton_bit = "0x0200"                                                                                                  # | || [B.2.4] R10_BIT ||
+cumulative_mask = "0x03FF"                                                                                            # | || [B.2.4] R10_MSK ||
+lane = "cli_shell"                                                                                                    # | || [B.2.4] R10_LN  ||
+path = "era/cli/"                                                                                                     # | || [B.2.4] R10_PTH ||
+status = "active_standard"                                                                                            # | || [B.2.4] R10_ST  ||
+depends_on_rungs = [1, 2, 3, 4, 5, 6, 7, 8, 9]                                                                        # | || [B.2.4] R10_DEP ||
+parallel_with = []                                                                                                    # | || [B.2.4] R10_PAR ||
+targets = ["era/cli/cli.go"]                                                                                          # | || [B.2.4] R10_TGT ||
+role = "CLI verbs (mcp-mmu, mmu, mcp-omnicode, mcp-memory, doctor, serve, 21-step pf)"                                # | || [B.2.4] R10_RL  ||
+[[rungs]]                                                                                                             # | || [B.2.4] R11_TBL ||
+rung = 11                                                                                                             # | || [B.2.4] R11_NUM ||
+id = "era_orchestrator_hub"                                                                                           # | || [B.2.4] R11_ID  ||
+baton_bit = "0x0400"                                                                                                  # | || [B.2.4] R11_BIT ||
+cumulative_mask = "0x07FF"                                                                                            # | || [B.2.4] R11_MSK ||
+lane = "root_hub"                                                                                                     # | || [B.2.4] R11_LN  ||
+path = "era/era.go"                                                                                                   # | || [B.2.4] R11_PTH ||
+status = "active_standard"                                                                                            # | || [B.2.4] R11_ST  ||
+depends_on_rungs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]                                                                    # | || [B.2.4] R11_DEP ||
+parallel_with = []                                                                                                    # | || [B.2.4] R11_PAR ||
+targets = ["era/era.go", "era/registry.toml"]                                                                         # | || [B.2.4] R11_TGT ||
+role = "Minimal-root package era orchestrator hub rolling up Rungs 1..11 (0x07FF)"                                    # | || [B.2.4] R11_RL  ||
+[[rungs]]                                                                                                             # | || [B.2.4] R12_TBL ||
+rung = 12                                                                                                             # | || [B.2.4] R12_NUM ||
+id = "omni_era_binary"                                                                                                # | || [B.2.4] R12_ID  ||
+baton_bit = "0x0800"                                                                                                  # | || [B.2.4] R12_BIT ||
+cumulative_mask = "0x0FFF"                                                                                            # | || [B.2.4] R12_MSK ||
+lane = "cmd_binary"                                                                                                   # | || [B.2.4] R12_LN  ||
+path = "cmd/omni-era/main.go"                                                                                         # | || [B.2.4] R12_PTH ||
+status = "active_standard"                                                                                            # | || [B.2.4] R12_ST  ||
+depends_on_rungs = [11]                                                                                               # | || [B.2.4] R12_DEP ||
+parallel_with = []                                                                                                    # | || [B.2.4] R12_PAR ||
+targets = ["cmd/omni-era/main.go"]                                                                                    # | || [B.2.4] R12_TGT ||
+role = "Thin package main CLI entrypoint importing era hub (full 0x0FFF baton mask)"                                  # | || [B.2.4] R12_RL  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [STD] <Triangle> Pass-2 Modularization & Offline-Season Surfaces ([[surfaces]]) | Z=0 SURFACES ]--------+ || [STD] B.3 SURF  ||
+# || | DOC: WHAT - Pins the 3 structural upgrades: flat-package split, OmniCode MCP separation & 4-tier test pyramid.   | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Separating engineering tools (`omnicode-mcp`) from stateful memory keeps offline local models crisp. | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Pure TOML `[[surfaces]]` records bound to exact target rungs with dotted `remediation.*` contracts.  | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Flat Package Decomposition & OmniCode MCP Separation (Rungs 1..8) ]--------------------------------- | || [B.3.1] SPLIT   ||
+# || | - - [ Group B.3.1.a: Flat era/*.go -> 10 Acyclic Subpackages + Minimal Hub ] - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
+[[surfaces]]                                                                                                          # | || [B.3.1] SURF_0  ||
+name = 'modular_package_decomposition'                                                                                # | || [B.3.1] S0_NAME ||
+fallback_tier = "min"                                                                                                 # | || [B.3.1] S0_FALL ||
+remediation.target_rung = 11                                                                                          # | || [OPT/EXT] S0_RG ||
+remediation.action = 'RESOLVED Rungs 1..11: 12 flat era/*.go split into 10 subpkgs + era.go'                          # | || [OPT/EXT] S0_AC ||
+# || | - - [ Group B.3.1.b: Dedicated OmniCode MCP (10) & Slimmed Memory MCP (11) ] - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.b   ||
+[[surfaces]]                                                                                                          # | || [B.3.1] SURF_1  ||
+name = 'omnicode_mcp_separation'                                                                                      # | || [B.3.1] S1_NAME ||
+fallback_tier = "min"                                                                                                 # | || [B.3.1] S1_FALL ||
+remediation.target_rung = 8                                                                                           # | || [OPT/EXT] S1_RG ||
+remediation.action = 'RESOLVED Rung 8: omnicode-mcp (10) + omni-memory (11) + airlock (12)'                           # | || [OPT/EXT] S1_AC ||
+# || | ---[ B.3.2: Four-Stage Clean Water Filter Offline-Season Test Pyramid ]----------------------------------------- | || [B.3.2] TESTS   ||
+# || | - - [ Group B.3.2.a: Functional -> Unit -> Integrated -> System Race Suite ] - - - - - - - - - - - - - - - - -   | || [GRP] B.3.2.a   ||
+[[surfaces]]                                                                                                          # | || [B.3.2] SURF_2  ||
+name = 'four_stage_clean_water_filter'                                                                                # | || [B.3.2] S2_NAME ||
+fallback_tier = "min"                                                                                                 # | || [B.3.2] S2_FALL ||
+remediation.target_rung = 12                                                                                          # | || [OPT/EXT] S2_RG ||
+remediation.action = 'RESOLVED tests/{common,functional,unit,integrated,system}/ under -race'                         # | || [OPT/EXT] S2_AC ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: [OPT/EXT] {Circle} Outward Downstream Consumer Seams ([seams]) | Z=0 PORT TABLE ]-----------------------+ || [OPT/EXT] B.4   ||
+# || | DOC: WHAT - Declares read-only outward consumers wired to this Open-Source-Era orchestrator ladder registry.     | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps OpenCode CLI, Ollama models, Track 7 `omnicheck`, and `.agents/` synced on one 3-MCP roster.   | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Static `[seams]` table + inline `routing` metadata audited by Block 4 before baton handoff.          | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Outward Read-Only Continuity & MCP Consumers ([seams]) ]-------------------------------------------- | || [B.4.1] PORT    ||
+# || | - - [ Group B.4.1.a: Consumer Roster & Acyclic Bottom-Up Routing ] - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.4.1.a   ||
+[seams]                                                                                                               # | || [B.4.1] SEAMS_T ||
+consumers = [                                                                                                         # | || [B.4.1] CONS    ||
+  "open_source_era:opencode.json",                                                                                    # | || [B.4.1] C_OC    ||
+  "open_source_era:cmd/omni-era",                                                                                     # | || [B.4.1] C_CMD   ||
+  "track_7:validator/omnicheck",                                                                                      # | || [B.4.1] C_CHK   ||
+  "agents:tools/cpi-si",                                                                                              # | || [B.4.1] C_BIOS  ||
+]                                                                                                                     # | || [B.4.1] CONS_E  ||
+read_only = true                                                                                                      # | || [B.4.1] RO_FLAG ||
+routing = { direction = "bottom_up_rungs_1_to_12", acyclic_dag = true }                                               # | || [OPT/EXT] ROUTE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.5   ||
+# ||   : For Everyday Builders: Organizes the offline AI bridge into clean rooms from error codes up to the CLI so      : || [B.5] HUMAN     ||
+# ||   :   local models get fast, reliable OmniCode validation tools even with zero internet connection.                : || [B.5] HUMAN+    ||
+# ||   : For Intermediate Developers: Maps 12 rungs (`0x0001..0x0FFF`), 3 anti-avalanche relay scales, 10 downward Go   : || [B.5] INTERMED  ||
+# ||   :   subpackages, `omnicode-mcp` (10) + `omni-memory` (11), and the 4-stage Clean Water Filter test pyramid.      : || [B.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Formalizes Class A `toml_body.registry` `[PROTO] SYNTYNE` `(Ladder,Rung)`: || [B.5] ENGINE    ||
+# ||   :   partial order across `era/era.go`, 10 subpackages & `cmd/omni-era` (`tiers=3`, `surfaces=3`, `no_leak=true`).: || [B.5] ENGINE+   ||
+# ||   : @body_contract class=toml_body.registry | archetype=data_contract | tiers=3 | surfaces=3 | no_leak=true        : || [B.5] CONTRACT  ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=9 | groups=12                                : || [B.5] CONTRACT+ ||
+# ||   : Body ladder tables & modularization surfaces sealed inside 143+1 cols; yielding baton to Block 4 QA bench.     : || [B.5] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Era 12-Rung Ladder QA/DAR  | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Era Ladder Audit Bench (class=toml_audit.registry | A.0->A.1..A.6 | AUDIT --> CLOSING) ]-----+ || [MIN/REQ] A.0   ||
+# || | - [class]   toml_audit.registry : Open-Source-Era 12-rung `[audit.*]` 4x4 proofs, DAR map & Proof Sheet.         | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass   : `[audit.invariants]` Option A rulers, 12 rungs & 0x0FFF bounds. | || [A.0] STEP_1    ||
+# || | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail    : `[audit.never_fail]` cycle-lock, secret-scrub & Mode B traps.   | || [A.0] STEP_2    ||
+# || | - [A.3]     [STD]     [ASSERT]   Live Relations: `[audit.assertions]` live omnicheck/go-test/preflight gates.    | || [A.0] STEP_3    ||
+# || | - [A.4]     [STD]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` Quad & `[audit.dar]`.    | || [A.0] STEP_4    ||
+# || | - [A.5]     [MIN/REQ] [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary gating Block 5.       | || [A.0] STEP_5    ||
+# || | - [A.6]     [MIN/REQ] [WHY]      Tri-Aud/Seal  : Everyday + Intermediate + Senior/CPI-SI WHY + `@audit_contract`.| || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (Standalone Viability) | Z=0 ALWAYS_PASS ]-------------------+ || [MIN/REQ] A.1   ||
+# || | DOC: WHAT - Locks Option A `143+1` bounds, 12-rung count, 12-bit baton mask & pure ASCII W^X viability limits.   | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately before misaligned rungs propagate upward.     | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` binds passive scalar bounds + `[OPT/EXT]` inline `rulers` summary read-only.    | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Standalone Structural & Ladder Bounds ([audit.invariants]) ]---------------------------------------- | || [A.1.1] BOUNDS  ||
+# || | - - [ Group A.1.1.a: Column, Rung, Baton & Passivity Rulers ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] INV_TB  ||
+max_line_cols = 100                                                                                                   # | || [A.1.1] MAX_COL ||
+structural_banner_cols = 80                                                                                           # | || [A.1.1] BNR_COL ||
+require_5block = true                                                                                                 # | || [A.1.1] REQ_5BK ||
+ascii_only = true                                                                                                     # | || [A.1.1] ASCII   ||
+python_allowed = false                                                                                                # | || [A.1.1] NO_PY   ||
+expected_rungs = 12                                                                                                   # | || [A.1.1] RNG_CNT ||
+expected_full_mask = 0x0FFF                                                                                           # | || [A.1.1] MSK_CAP ||
+rulers = { vault_cols = 143, active_max = 100, banner = 80 }                                                          # | || [OPT/EXT] RULRS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [MIN/REQ] [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]------------+ || [MIN/REQ] A.2   ||
+# || | DOC: WHAT - Forces fail-closed `ROLLBACK (-1)` / `HALT (NULL)` triggers on rung inversion or cipher.rs leak.     | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees neither circular Go imports nor sovereign cipher.rs ledger pollution can silently occur.  | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without mutating module files on disk.         | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Module-Ladder Fault Matrix ([audit.never_fail]) ]--------------------------------------- | || [A.2.1] FAULTS  ||
+# || | - - [ Group A.2.1.a: Fail-Closed Cycle, Quarantine & Zero-Dep Rules ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_upward_rung_cycle = "returns -1:ROLLBACK if any subpackage imports an equal or higher rung"                    # | || [A.2.1] CYCLE   ||
+reject_external_go_dep = "triggers -1:ROLLBACK on any dotted external import or CGO_ENABLED=1"                        # | || [A.2.1] EXTDEP  ||
+reject_cipher_or_seal_break = "triggers NULL:HALT on cipher.rs seal [E-ERA-0306] or bad V2 seal"                      # | || [A.2.1] WX_HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [STD] [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------+ || [STD] A.3 LIVE  ||
+# || | DOC: WHAT - Asserts live harmony among `era/registry.toml`, `era/era.go`, 4-stage `-race` tests & preflight.     | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Hardcoded checklists rot; any live catch below `+1:CLEAR` surfaces topology or MCP drift instantly.  | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Runs `omnicheck toml/go`, `seal --verify`, `go test -race` & `omni-era preflight` non-destructively. | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+# || | - - [ Group A.3.1.a: Live Commands & Module-Parity Invariant ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+verify_cmd = 'omnicheck toml -v omnicode/.[open-source-era]/era/registry.toml'                                        # | || [A.3.1] TOMLCMD ||
+fmt_check_cmd = 'omnicheck fmt --check omnicode/.[open-source-era]/era/registry.toml'                                 # | || [A.3.1] FMT_CMD ||
+seal_cmd = 'omnicheck seal --verify omnicode/.[open-source-era]/era/registry.toml'                                    # | || [A.3.1] SEALCMD ||
+gate_cmd = 'GOPROXY=off CGO_ENABLED=0 go test -count=1 -race ./tests/...'                                             # | || [A.3.1] GATECMD ||
+relational_invariant = "Rung 1..12 registry == 10 subpkgs + era.go + cmd/omni-era + 3 MCPs"                           # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [STD] [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------+ || [STD] A.4 EMRG  ||
+# || | DOC: WHAT - Places this registry on the Open-Source-Era ladder, binds 4-Signal Quad & maps O(1) DAR coordinates. | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Forward-only DAG direction + Halting Gate keep offline MCP & proxy upgrades clean and non-circular.  | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every fault without downward climbs. | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+# || | - - [ Group A.4.1.a: Ladder Rung & Halting Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "era/registry.toml -> era/era.go hub, cmd/omni-era, OpenCode 3-MCP & offline tests"                      # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE on Go import cycle, cipher.rs leak, or W^X boundary breach"                             # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+# || | - - [ Group A.4.2.a: Four-Pole Quad Outcomes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all 12 rung records, 0x0FFF baton mask & 33 MCP tools pass cleanly"                         # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> 0x0FFF active (Rungs 1..12 sealed across full Go continuity module)"                            # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> upward Go import, missing baton bit, or geometry drift via [audit.dar]"                     # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> corrupted seal, cipher.rs leak, or circular edge -> Operator"                       # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+# || | - - [ Group A.4.3.a: O(1) Repair Coordinate Rows ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.3.a   ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync rung/mask counts"                        # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=[[rungs]] | res=R10 | restore=prune upward import edge"                            # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=era/+tests/ | res=R15 | restore=run go test -race"                               # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=registry.toml | res=R5 | restore=rebalance mcp | halt=NULL"                       # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [MIN/REQ] [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]------------------------------+ || [MIN/REQ] A.5   ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Confirms structural validity AND runtime soundness across all 12 rungs before Block 5 commits.       | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` locks final readiness before Block 5 executes.                | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Summary ([audit.proof_sheet]) ]------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Section Verdicts & Final T4 Gate ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [MIN/REQ] [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - -+ || [MIN/REQ] A.6   ||
+# ||   : For Everyday Builders: Confirms every Go subpackage rests strictly on lower rungs before binaries run offline. : || [A.6] HUMAN     ||
+# ||   : For Intermediate Developers: Pairs 12-rung & 0x0FFF bounds with live `omnicheck`, `-race` & DAR repair rows.   : || [A.6] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `toml_audit.registry` gating 4x4 proofs & Proof Sheet.   : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit.registry | archetype=data_contract | verify=true | validate=true              : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing.registry | role=module_ladder_registry | AUDIT --> CLOSING) | Z=0 ]---+ || [MIN/REQ] C.0   ||
+# || | - [class]   toml_closing.registry : Open-Source-Era 12-rung closing port (`PLAY->PROJECT->RECORD->COMMIT->WIT`). | || [C.0] CLASS     ||
+# || | - [C.1]     [MIN/REQ] [PLAY]    : `[closing.handoff]` 4 downstream consumers & `stateless_exempt` delegation.    | || [C.0] ITEM_1    ||
+# || | - [C.2]     [STD]     [PROJECT] : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.  | || [C.0] ITEM_2    ||
+# || | - [C.3]     [MIN/REQ] [RECORD]  : `[closing.seal]` Proof Card binding `B.1..B.4` + `A.5` Proof Sheet.            | || [C.0] ITEM_3    ||
+# || | - [C.4]     [MIN/REQ] [COMMIT]  : Commit Law gate (`pass_on` | `rest` only) & verified `@closing_contract`.      | || [C.0] ITEM_4    ||
+# || | - [C.5]     [MIN/REQ] [WITNESS] : Tri-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.       | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [MIN/REQ] [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]---------------+ || [MIN/REQ] C.1   ||
+# || | DOC: WHAT - Declares `module_ladder_registry` role, `stateless_exempt` lifecycle & 4 continuity baton consumers. | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden runtime init: pure TOML blueprints delegate execution cleanly to `era` & OpenCode.       | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers verify Block 4 `A.5` Proof Sheet before climbing `Rung 1..12` from `[closing.handoff]`.    | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Consumer Routing & Lifecycle Delegation ([closing.handoff]) ]--------------------------------------- | || [C.1.1] HANDOFF ||
+# || | - - [ Group C.1.1.a: Orchestrator & Four Downstream Continuity Batons ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "module_ladder_registry"                                                                                       # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "open_source_era:era/era.go"                                                                           # | || [C.1.1] ORCHEST ||
+baton_consumers = [                                                                                                   # | || [C.1.1] BATONS  ||
+  "open_source_era:opencode.json",                                                                                    # | || [C.1.1] B_OC    ||
+  "open_source_era:cmd/omni-era",                                                                                     # | || [C.1.1] B_CMD   ||
+  "track_7:validator/omnicheck",                                                                                      # | || [C.1.1] B_CHK   ||
+  "agents:tools/cpi-si",                                                                                              # | || [C.1.1] B_BIOS  ||
+]                                                                                                                     # | || [C.1.1] BATON_E ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [STD] [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 ]----+ || [STD] C.2 PROJ  ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+# || | - - [ Group C.2.1.a: Quad-State Safe-Stop Exits ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 5/5 +1:STANDARD + 0x0FFF sealed (Rungs 1..12); 3-MCP live"                              # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Rungs 1..12 sealed (0x0FFF); offline season standby armed cleanly"                              # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes rung cycle or drift"                         # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks ladder"                          # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+# || | - - [ Group C.2.2.a: Double-Rail Reverse Walk & Halt Lock ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.2.a   ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 module ladder proof bench)"                           # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates rung skew; stays awake & shifts to 0:AWAIT cleanly"                      # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator ladder lock"                       # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [MIN/REQ] [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]----------------+ || [MIN/REQ] C.3   ||
+# || | DOC: WHAT - Formalizes Body + Audit Proof Sheet into one authoritative Proof Card (`[closing.seal]`).            | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates duplicated status fields & forbids promotion over non-PROCEED Proofs.   | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+# || | - - [ Group C.3.1.a: Proof Binding & Authoritative Seal ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.3.1.a   ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.4 (Rungs 1..12 | 0x0FFF active / 0x0FFF full | 3 MCP servers)"                             # | || [C.3.1] BODY    ||
+coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "OPEN_SOURCE_ERA_ORCHESTRATOR_RUNGS_1_TO_12_SEALED"                                                          # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [MIN/REQ] [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [MIN/REQ] C.4   ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing.registry | archetype=data_contract | role=module_ladder_registry          : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=4 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                 : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4      : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ third_key=true | no_leak=true | audience=tri | schema_tier=standard | subsections=4         : || [C.4] CONTR_3   ||
+# ||   : @closing_contract+ groups=4                                                                                    : || [C.4] CONTR_4   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [MIN/REQ] [WITNESS] Tri-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] C.5   ||
+# ||   : For Everyday Builders: Confirms who reads this module blueprint, four safety exits, commit state & V2 seal.    : || [C.5] HUMAN     ||
+# ||   : For Intermediate Developers: Links 4 continuity consumers & Double-Rail recovery directly to Block 4 A.5.      : || [C.5] INTERMED  ||
+# ||   : For Senior Engineers & CPI-SI Agents: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.  : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Rung 1..12 Go orchestrator forward.    : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : 0x0FFF sealed (Rungs 1..12); offline-season continuity standing ready.      : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints upward Go import, mask skew, or geometry fault.      : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, cipher.rs leak, or Double HALT locks module climb.     : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Nehemiah 10:3 (open:WEB) [C51.161[0++++]]                                                 : || [C.5] 3RD_KEY   ||
+# ||   :   "Pashhur, Amariah, Malchijah,"                                                                               : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

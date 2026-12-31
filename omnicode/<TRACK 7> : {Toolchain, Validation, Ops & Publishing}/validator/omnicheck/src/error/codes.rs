@@ -26,7 +26,7 @@
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-24                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-29                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -38,7 +38,7 @@
 // || | @role          Define Track-0 Aligned Tryte5 Trunks (`243..=255`), Domains & Hierarchical `OmniDiagCode`        | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Rung-1A Diagnostic Leaf)                          | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only | zero_unsafe | repr_c                                            | || [M.5] PROFILE   ||
-// || | @scale         O(1) stack POD code representation & deterministic ASCII/stack-buffer formatting                 | || [M.5] SCALE     ||
+// || | @scale         O(1) stack POD code representation & deterministic ASCII/stack-buffer formatting (346 presets)   | || [M.5] SCALE     ||
 // || | @format        rust_vault_module                                                                                | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-bit <=> Option A 143+1 LF = 144 B                                  | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=243 (0xF3) | IDEAL=13 Trunks | MAX=255 (0xFF)                               | || [EXT] ENVELOPE  ||
@@ -58,7 +58,7 @@
 // ||   :   know the spirit of truth, and the spirit of error."                                                         : || [Z:-1] WEB_TXT2 ||
 // ||   :   Coordinates: [C63.31[-0-00]] (Psalms 89:14) | [C126.3[---0-]] (1 John 4:6) dual-witness coordinates         : || [Z:-1] ANCHOR   ||
 // ||   : @principle     True diagnostic codes separate truth from error on one just scale without masking faults       : || [M.7] BRIDGE    ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:841a6444a4528ef27f378aec:2f6317a1771e80f6912ae9650bb3358923c4d55df649d48a      : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:5babc09291a674c7508695c9:dd2cc2b267861753dedb557e7ee58c76bedb5d567a4d7666      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.8] OPEN      ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -2084,6 +2084,54 @@ pub const DIAG_LANG_TRAD_HUB_PARTIAL: OmniDiagCode = OmniDiagCode::with_trunk(  
 pub const DIAG_LANG_TRAD_HUB_REGISTRY: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] L1204_1   ||
     DiagLevel::Error, DiagDomain::TraditionalLang, 1204, Tryte5Trunk::TrapParityCrc,                                 // | || [O.4] L1204_2   ||
 );                                                                                                                   // | || [O.4] L1204_E   ||
+/**
+ * `[E-LANG-1301 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: ASM missing mode/section/directive.
+ */                                                                                                                  // | || [O.4] DOC_L1301 ||
+pub const DIAG_LANG_ASM_DIRECTIVE_OR_BITS: OmniDiagCode = OmniDiagCode::with_trunk(                                  // | || [O.4] L1301_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1301, Tryte5Trunk::Rollback,                                      // | || [O.4] L1301_2   ||
+);                                                                                                                   // | || [O.4] L1301_E   ||
+/**
+ * `[E-LANG-1302 | Tryte5 247/0xF7 EscapeDomain | -1:ROLLBACK]`: ASM W^X stack or heap call.
+ */                                                                                                                  // | || [O.4] DOC_L1302 ||
+pub const DIAG_LANG_ASM_WX_STACK_OR_ALLOC: OmniDiagCode = OmniDiagCode::with_trunk(                                  // | || [O.4] L1302_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1302, Tryte5Trunk::EscapeDomain,                                  // | || [O.4] L1302_2   ||
+);                                                                                                                   // | || [O.4] L1302_E   ||
+/**
+ * `[W-LANG-1303 | Tryte5 245/0xF5 Await | 0:AWAIT]`: ASM subroutine missing docblock header.
+ */                                                                                                                  // | || [O.4] DOC_L1303 ||
+pub const DIAG_LANG_ASM_DOCBLOCK_WARN: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] L1303_1   ||
+    DiagLevel::Warn, DiagDomain::TraditionalLang, 1303, Tryte5Trunk::Await,                                          // | || [O.4] L1303_2   ||
+);                                                                                                                   // | || [O.4] L1303_E   ||
+/**
+ * `[E-LANG-1304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `traditional::asm` self-audit halt.
+ */                                                                                                                  // | || [O.4] DOC_L1304 ||
+pub const DIAG_LANG_ASM_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                    // | || [O.4] L1304_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1304, Tryte5Trunk::Halt,                                          // | || [O.4] L1304_2   ||
+);                                                                                                                   // | || [O.4] L1304_E   ||
+/**
+ * `[E-LANG-1401 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: LD missing ENTRY/SECTIONS or `//`.
+ */                                                                                                                  // | || [O.4] DOC_L1401 ||
+pub const DIAG_LANG_LD_ENTRY_OR_SECTIONS: OmniDiagCode = OmniDiagCode::with_trunk(                                   // | || [O.4] L1401_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1401, Tryte5Trunk::Rollback,                                      // | || [O.4] L1401_2   ||
+);                                                                                                                   // | || [O.4] L1401_E   ||
+/**
+ * `[E-LANG-1402 | Tryte5 247/0xF7 EscapeDomain | -1:ROLLBACK]`: LD RWE PHDR or overlap fault.
+ */                                                                                                                  // | || [O.4] DOC_L1402 ||
+pub const DIAG_LANG_LD_WX_OR_OVERLAP: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] L1402_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1402, Tryte5Trunk::EscapeDomain,                                  // | || [O.4] L1402_2   ||
+);                                                                                                                   // | || [O.4] L1402_E   ||
+/**
+ * `[W-LANG-1403 | Tryte5 245/0xF5 Await | 0:AWAIT]`: LD missing link-time ASSERT or docblock.
+ */                                                                                                                  // | || [O.4] DOC_L1403 ||
+pub const DIAG_LANG_LD_ASSERT_OR_DOC_WARN: OmniDiagCode = OmniDiagCode::with_trunk(                                  // | || [O.4] L1403_1   ||
+    DiagLevel::Warn, DiagDomain::TraditionalLang, 1403, Tryte5Trunk::Await,                                          // | || [O.4] L1403_2   ||
+);                                                                                                                   // | || [O.4] L1403_E   ||
+/**
+ * `[E-LANG-1404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `traditional::ld` self-audit halt.
+ */                                                                                                                  // | || [O.4] DOC_L1404 ||
+pub const DIAG_LANG_LD_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] L1404_1   ||
+    DiagLevel::Error, DiagDomain::TraditionalLang, 1404, Tryte5Trunk::Halt,                                          // | || [O.4] L1404_2   ||
+);                                                                                                                   // | || [O.4] L1404_E   ||
 // || | - - [ Group O.4.2.i: Wing-7C OmniCode Native Language Presets (`E/W-OMNI-0101..0804`) ] - - - - - - - - - - -   | || [GRP] O.4.2.i   ||
 /**
  * `[E-OMNI-0101 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `.omni` transition or lane syntax.
@@ -2277,22 +2325,22 @@ pub const DIAG_OMNI_LANGS_HUB_PARTIAL: OmniDiagCode = OmniDiagCode::with_trunk( 
 pub const DIAG_OMNI_LANGS_HUB_REGISTRY: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] N0804_1   ||
     DiagLevel::Error, DiagDomain::OmniCodeLang, 804, Tryte5Trunk::TrapParityCrc,                                     // | || [O.4] N0804_2   ||
 );                                                                                                                   // | || [O.4] N0804_E   ||
-// || | - - [ Group O.4.2.j: Authoritative 80-Entry Rung-7 Language Wings Distinct Registry ] - - - - - - - - - - - -   | || [GRP] O.4.2.j   ||
+// || | - - [ Group O.4.2.j: Authoritative 88-Entry Rung-7 Language Wings Distinct Registry ] - - - - - - - - - - - -   | || [GRP] O.4.2.j   ||
 /**
- * Authoritative table of all `80` distinct `(DiagDomain, subcode)` presets across Wings `7B`/`7C`.
+ * Authoritative table of all `88` distinct `(DiagDomain, subcode)` presets across Wings `7B`/`7C`.
  *
- * Covers all `11` traditional capsules + `traditional/mod.rs` (`48` `LANG` codes) and all `6`
+ * Covers all `13` traditional capsules + `traditional/mod.rs` (`56` `LANG` codes) and all `6`
  * OmniCode capsules + `omnicode/mod.rs` + `languages/mod.rs` (`32` `OMNI` codes).
  *
  * # Value & Invariants
- * - Exact length `80` (`[OmniDiagCode; 80]`); verified valid, non-`TrapReserved` (`!= 254`), and
+ * - Exact length `88` (`[OmniDiagCode; 88]`); verified valid, non-`TrapReserved` (`!= 254`), and
  *   pairwise disjoint both internally and against [`ALL_RUNG0_TO_6_DIAG_CODES`] in Block 4.
  *
  * # Diagnostic & DAR Codes
  * - `[E-CORE-0103 | Tryte5 243/0xF3 Halt | NULL:HALT]`: invalid entry or `(domain, subcode)`
  *   collision detected by [`codes_self_audit`].
  */                                                                                                                  // | || [O.4] DOC_AL7   ||
-pub const ALL_RUNG7_LANG_DIAG_CODES: [OmniDiagCode; 80] = [                                                          // | || [O.4] AL7_00    ||
+pub const ALL_RUNG7_LANG_DIAG_CODES: [OmniDiagCode; 88] = [                                                          // | || [O.4] AL7_00    ||
     DIAG_LANG_C_HEADER_GUARD, DIAG_LANG_C_FORBIDDEN_CONSTRUCT, DIAG_LANG_C_DOCSTRING_DRIFT,                          // | || [O.4] AL7_01    ||
     DIAG_LANG_C_SELF_AUDIT_HALT, DIAG_LANG_RUST_UNSAFE_OR_DEP, DIAG_LANG_RUST_GEOMETRY_OR_LEAK,                      // | || [O.4] AL7_02    ||
     DIAG_LANG_RUST_DOCSTRING_WARN, DIAG_LANG_RUST_SELF_AUDIT_HALT, DIAG_LANG_GO_CGO_OR_EXT_DEP,                      // | || [O.4] AL7_03    ||
@@ -2310,6 +2358,9 @@ pub const ALL_RUNG7_LANG_DIAG_CODES: [OmniDiagCode; 80] = [                     
     DIAG_LANG_JSONC_ROOT_OR_BLOCK_CMT, DIAG_LANG_JSONC_STRIPPED_SYNTAX,                                              // | || [O.4] AL7_15    ||
     DIAG_LANG_JSONC_WALL_OR_KEY_LEAK, DIAG_LANG_JSONC_SELF_AUDIT_HALT, DIAG_LANG_TRAD_HUB_HALT,                      // | || [O.4] AL7_16    ||
     DIAG_LANG_TRAD_HUB_EMPTY, DIAG_LANG_TRAD_HUB_PARTIAL, DIAG_LANG_TRAD_HUB_REGISTRY,                               // | || [O.4] AL7_17    ||
+    DIAG_LANG_ASM_DIRECTIVE_OR_BITS, DIAG_LANG_ASM_WX_STACK_OR_ALLOC, DIAG_LANG_ASM_DOCBLOCK_WARN,                   // | || [O.4] AL7_17A   ||
+    DIAG_LANG_ASM_SELF_AUDIT_HALT, DIAG_LANG_LD_ENTRY_OR_SECTIONS, DIAG_LANG_LD_WX_OR_OVERLAP,                       // | || [O.4] AL7_17B   ||
+    DIAG_LANG_LD_ASSERT_OR_DOC_WARN, DIAG_LANG_LD_SELF_AUDIT_HALT,                                                   // | || [O.4] AL7_17C   ||
     DIAG_OMNI_ASM_TRANSITION_OR_LANE, DIAG_OMNI_ASM_MODAL_OR_CONTAINER, DIAG_OMNI_ASM_WX_OR_CLASS,                   // | || [O.4] AL7_18    ||
     DIAG_OMNI_ASM_SELF_AUDIT_HALT, DIAG_OMNI_TAPE_SPINE_ORDER, DIAG_OMNI_TAPE_CLAUSE_OR_LOWER,                       // | || [O.4] AL7_19    ||
     DIAG_OMNI_TAPE_WX_OR_CLASS, DIAG_OMNI_TAPE_SELF_AUDIT_HALT, DIAG_OMNI_BRIDGE_EXT_UNKNOWN,                        // | || [O.4] AL7_20    ||
@@ -2711,17 +2762,223 @@ pub const ALL_RUNG7A_FMT_DIAG_CODES: [OmniDiagCode; 28] = [                     
     DIAG_FMT_ENGINE_IO_READ_WRITE, DIAG_FMT_ENGINE_SELF_AUDIT_HALT, DIAG_FMT_HUB_HALT,                               // | || [O.4] AL7A_10   ||
     DIAG_FMT_HUB_EMPTY, DIAG_FMT_HUB_PARTIAL, DIAG_FMT_HUB_REGISTRY,                                                 // | || [O.4] AL7A_11   ||
 ];                                                                                                                 // ==| || [O.4] AL7A_END  ||
+// || | - - [ Group O.4.2.m: Rungs 9..11 CLI, Lib & Bin Presets (`E/W/I/T-CLI-0101..1104`) ] - - - - - - - - - - - - -  | || [GRP] O.4.2.m   ||
+/** `[E-CLI-0101 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Unknown CLI option or bad cluster. */                    // | || [O.4] DOC_C0101 ||
+pub const DIAG_CLI_ARGS_UNKNOWN_FLAG: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] C0101_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 101, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0101_2   ||
+);                                                                                                                   // | || [O.4] C0101_E   ||
+/** `[E-CLI-0102 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Missing/excess CLI operands. */                       // | || [O.4] DOC_C0102 ||
+pub const DIAG_CLI_ARGS_BAD_ARITY: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] C0102_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 102, Tryte5Trunk::TrapBounds,                                                 // | || [O.4] C0102_2   ||
+);                                                                                                                   // | || [O.4] C0102_E   ||
+/** `[E-CLI-0103 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid flag value or clash. */                         // | || [O.4] DOC_C0103 ||
+pub const DIAG_CLI_ARGS_BAD_VALUE: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] C0103_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 103, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0103_2   ||
+);                                                                                                                   // | || [O.4] C0103_E   ||
+/** `[E-CLI-0104 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `cli::args` self-audit tripwire. */                           // | || [O.4] DOC_C0104 ||
+pub const DIAG_CLI_ARGS_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                    // | || [O.4] C0104_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 104, Tryte5Trunk::Halt,                                                       // | || [O.4] C0104_2   ||
+);                                                                                                                   // | || [O.4] C0104_E   ||
+/** `[E-CLI-0201 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Directory bundle read failure. */                        // | || [O.4] DOC_C0201 ||
+pub const DIAG_CLI_BUNDLE_READ_FAIL: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] C0201_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 201, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0201_2   ||
+);                                                                                                                   // | || [O.4] C0201_E   ||
+/** `[E-CLI-0202 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Directory bundle has 0 matches. */                    // | || [O.4] DOC_C0202 ||
+pub const DIAG_CLI_BUNDLE_EMPTY_DIR: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] C0202_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 202, Tryte5Trunk::TrapBounds,                                                 // | || [O.4] C0202_2   ||
+);                                                                                                                   // | || [O.4] C0202_E   ||
+/** `[I-CLI-0203 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Non-matching bundle entries skipped. */                        // | || [O.4] DOC_C0203 ||
+pub const DIAG_CLI_BUNDLE_SKIP_NOTICE: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] C0203_1   ||
+    DiagLevel::Info, DiagDomain::Cli, 203, Tryte5Trunk::Await,                                                       // | || [O.4] C0203_2   ||
+);                                                                                                                   // | || [O.4] C0203_E   ||
+/** `[E-CLI-0204 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `cli::bundles` self-audit tripwire. */                        // | || [O.4] DOC_C0204 ||
+pub const DIAG_CLI_BUNDLE_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                  // | || [O.4] C0204_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 204, Tryte5Trunk::Halt,                                                       // | || [O.4] C0204_2   ||
+);                                                                                                                   // | || [O.4] C0204_E   ||
+/** `[E-CLI-0301 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `--strict` promoted warnings. */                        // | || [O.4] DOC_C0301 ||
+pub const DIAG_CLI_RENDER_STRICT_PROMOTE: OmniDiagCode = OmniDiagCode::with_trunk(                                   // | || [O.4] C0301_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 301, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0301_2   ||
+);                                                                                                                   // | || [O.4] C0301_E   ||
+/** `[E-CLI-0302 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: CLI output sink write error. */                          // | || [O.4] DOC_C0302 ||
+pub const DIAG_CLI_RENDER_WRITE_FAIL: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] C0302_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 302, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0302_2   ||
+);                                                                                                                   // | || [O.4] C0302_E   ||
+/** `[I-CLI-0303 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Help or version topic rendered cleanly. */                     // | || [O.4] DOC_C0303 ||
+pub const DIAG_CLI_RENDER_HELP_AWAIT: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] C0303_1   ||
+    DiagLevel::Info, DiagDomain::Cli, 303, Tryte5Trunk::Await,                                                       // | || [O.4] C0303_2   ||
+);                                                                                                                   // | || [O.4] C0303_E   ||
+/** `[E-CLI-0304 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `cli::render` self-audit tripwire. */                         // | || [O.4] DOC_C0304 ||
+pub const DIAG_CLI_RENDER_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                  // | || [O.4] C0304_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 304, Tryte5Trunk::Halt,                                                       // | || [O.4] C0304_2   ||
+);                                                                                                                   // | || [O.4] C0304_E   ||
+/** `[E-CLI-0401 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Track 3 store or file absent. */                         // | || [O.4] DOC_C0401 ||
+pub const DIAG_CLI_SEAL_MISSING_STORE: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] C0401_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 401, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0401_2   ||
+);                                                                                                                   // | || [O.4] C0401_E   ||
+/** `[E-CLI-0402 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Pre-mint Rev 5 gate rejected. */                        // | || [O.4] DOC_C0402 ||
+pub const DIAG_CLI_SEAL_PREMINT_REJECT: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] C0402_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 402, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0402_2   ||
+);                                                                                                                   // | || [O.4] C0402_E   ||
+/** `[E-CLI-0403 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Ledger or seal token fault. */                     // | || [O.4] DOC_C0403 ||
+pub const DIAG_CLI_SEAL_LEDGER_OR_TOKEN: OmniDiagCode = OmniDiagCode::with_trunk(                                    // | || [O.4] C0403_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 403, Tryte5Trunk::TrapParityCrc,                                              // | || [O.4] C0403_2   ||
+);                                                                                                                   // | || [O.4] C0403_E   ||
+/** `[E-CLI-0404 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `cli::seal_cmd` Mode A/B audit halt. */                       // | || [O.4] DOC_C0404 ||
+pub const DIAG_CLI_SEAL_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                    // | || [O.4] C0404_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 404, Tryte5Trunk::Halt,                                                       // | || [O.4] C0404_2   ||
+);                                                                                                                   // | || [O.4] C0404_E   ||
+/** `[E-CLI-0501 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Unrecognized CLI command verb. */                        // | || [O.4] DOC_C0501 ||
+pub const DIAG_CLI_CATALOG_UNKNOWN_CMD: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] C0501_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 501, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0501_2   ||
+);                                                                                                                   // | || [O.4] C0501_E   ||
+/** `[E-CLI-0502 | Tryte5 249/0xF9 TrapBounds | -1:ROLLBACK]`: Subcommand arity mismatch. */                         // | || [O.4] DOC_C0502 ||
+pub const DIAG_CLI_CATALOG_ARITY_MISMATCH: OmniDiagCode = OmniDiagCode::with_trunk(                                  // | || [O.4] C0502_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 502, Tryte5Trunk::TrapBounds,                                                 // | || [O.4] C0502_2   ||
+);                                                                                                                   // | || [O.4] C0502_E   ||
+/** `[I-CLI-0503 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Catalog topic help or list resolved. */                        // | || [O.4] DOC_C0503 ||
+pub const DIAG_CLI_CATALOG_HELP_TOPIC: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] C0503_1   ||
+    DiagLevel::Info, DiagDomain::Cli, 503, Tryte5Trunk::Await,                                                       // | || [O.4] C0503_2   ||
+);                                                                                                                   // | || [O.4] C0503_E   ||
+/** `[E-CLI-0504 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `cli::catalog` 23-auditor audit halt. */                      // | || [O.4] DOC_C0504 ||
+pub const DIAG_CLI_CATALOG_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                 // | || [O.4] C0504_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 504, Tryte5Trunk::Halt,                                                       // | || [O.4] C0504_2   ||
+);                                                                                                                   // | || [O.4] C0504_E   ||
+/** `[E-CLI-0601 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Target file read fail in dispatch. */                    // | || [O.4] DOC_C0601 ||
+pub const DIAG_CLI_DISPATCH_FILE_READ: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] C0601_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 601, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0601_2   ||
+);                                                                                                                   // | || [O.4] C0601_E   ||
+/** `[E-CLI-0602 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Fmt template dir load error. */                         // | || [O.4] DOC_C0602 ||
+pub const DIAG_CLI_DISPATCH_TEMPLATE_ERR: OmniDiagCode = OmniDiagCode::with_trunk(                                   // | || [O.4] C0602_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 602, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0602_2   ||
+);                                                                                                                   // | || [O.4] C0602_E   ||
+/** `[E-CLI-0603 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Dispatched check failed. */                             // | || [O.4] DOC_C0603 ||
+pub const DIAG_CLI_DISPATCH_VERDICT_FAIL: OmniDiagCode = OmniDiagCode::with_trunk(                                   // | || [O.4] C0603_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 603, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0603_2   ||
+);                                                                                                                   // | || [O.4] C0603_E   ||
+/** `[E-CLI-0604 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `cli::dispatch` self-audit tripwire. */                       // | || [O.4] DOC_C0604 ||
+pub const DIAG_CLI_DISPATCH_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                // | || [O.4] C0604_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 604, Tryte5Trunk::Halt,                                                       // | || [O.4] C0604_2   ||
+);                                                                                                                   // | || [O.4] C0604_E   ||
+/** `[E-CLI-0701 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Unknown `omnitool` stage token. */                       // | || [O.4] DOC_C0701 ||
+pub const DIAG_CLI_CHAIN_UNKNOWN_STAGE: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] C0701_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 701, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0701_2   ||
+);                                                                                                                   // | || [O.4] C0701_E   ||
+/** `[E-CLI-0702 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `omnitool` chain stage failed. */                       // | || [O.4] DOC_C0702 ||
+pub const DIAG_CLI_CHAIN_STAGE_ROLLBACK: OmniDiagCode = OmniDiagCode::with_trunk(                                    // | || [O.4] C0702_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 702, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0702_2   ||
+);                                                                                                                   // | || [O.4] C0702_E   ||
+/** `[I-CLI-0703 | Tryte5 245/0xF5 Await | 0:AWAIT]`: `omnitool` stages/help inquiry clean. */                       // | || [O.4] DOC_C0703 ||
+pub const DIAG_CLI_CHAIN_LIST_AWAIT: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] C0703_1   ||
+    DiagLevel::Info, DiagDomain::Cli, 703, Tryte5Trunk::Await,                                                       // | || [O.4] C0703_2   ||
+);                                                                                                                   // | || [O.4] C0703_E   ||
+/** `[E-CLI-0704 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `cli::toolchain` self-audit halt. */                          // | || [O.4] DOC_C0704 ||
+pub const DIAG_CLI_CHAIN_SELF_AUDIT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                   // | || [O.4] C0704_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 704, Tryte5Trunk::Halt,                                                       // | || [O.4] C0704_2   ||
+);                                                                                                                   // | || [O.4] C0704_E   ||
+/** `[E-CLI-0801 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Rung-9 `cli/` hub self-audit halt. */                         // | || [O.4] DOC_C0801 ||
+pub const DIAG_CLI_HUB_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                                // | || [O.4] C0801_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 801, Tryte5Trunk::Halt,                                                       // | || [O.4] C0801_2   ||
+);                                                                                                                   // | || [O.4] C0801_E   ||
+/** `[E-CLI-0802 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Zero ready Rung-9 CLI leaves. */                        // | || [O.4] DOC_C0802 ||
+pub const DIAG_CLI_HUB_EMPTY: OmniDiagCode = OmniDiagCode::with_trunk(                                               // | || [O.4] C0802_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 802, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0802_2   ||
+);                                                                                                                   // | || [O.4] C0802_E   ||
+/** `[W-CLI-0803 | Tryte5 245/0xF5 Await | 0:AWAIT]`: Partial Rung-9 CLI leaf mask (`<0x7F`). */                     // | || [O.4] DOC_C0803 ||
+pub const DIAG_CLI_HUB_PARTIAL: OmniDiagCode = OmniDiagCode::with_trunk(                                             // | || [O.4] C0803_1   ||
+    DiagLevel::Warn, DiagDomain::Cli, 803, Tryte5Trunk::Await,                                                       // | || [O.4] C0803_2   ||
+);                                                                                                                   // | || [O.4] C0803_E   ||
+/** `[E-CLI-0804 | Tryte5 251/0xFB TrapParityCrc | NULL:HALT]`: `CLI_SUBMODULES` drift. */                           // | || [O.4] DOC_C0804 ||
+pub const DIAG_CLI_HUB_REGISTRY: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] C0804_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 804, Tryte5Trunk::TrapParityCrc,                                              // | || [O.4] C0804_2   ||
+);                                                                                                                   // | || [O.4] C0804_E   ||
+/** `[E-CLI-0901 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: Crate self-read failed in `lib`. */                      // | || [O.4] DOC_C0901 ||
+pub const DIAG_LIB_SELF_READ_FAIL: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] C0901_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 901, Tryte5Trunk::TrapBus,                                                    // | || [O.4] C0901_2   ||
+);                                                                                                                   // | || [O.4] C0901_E   ||
+/** `[E-CLI-0902 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: Disk rules != builtin. */                          // | || [O.4] DOC_C0902 ||
+pub const DIAG_LIB_RULE_PARITY_DRIFT: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] C0902_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 902, Tryte5Trunk::TrapParityCrc,                                              // | || [O.4] C0902_2   ||
+);                                                                                                                   // | || [O.4] C0902_E   ||
+/** `[E-CLI-0903 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Crate preflight section failed. */                      // | || [O.4] DOC_C0903 ||
+pub const DIAG_LIB_PREFLIGHT_ROLLBACK: OmniDiagCode = OmniDiagCode::with_trunk(                                      // | || [O.4] C0903_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 903, Tryte5Trunk::Rollback,                                                   // | || [O.4] C0903_2   ||
+);                                                                                                                   // | || [O.4] C0903_E   ||
+/** `[E-CLI-0904 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `lib::audit_library_invariants` halt. */                      // | || [O.4] DOC_C0904 ||
+pub const DIAG_LIB_INVARIANTS_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                         // | || [O.4] C0904_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 904, Tryte5Trunk::Halt,                                                       // | || [O.4] C0904_2   ||
+);                                                                                                                   // | || [O.4] C0904_E   ||
+/** `[T-CLI-1001 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `omnicheck` bin exited clean (`0`). */                    // | || [O.4] DOC_C1001 ||
+pub const DIAG_MAIN_BIN_PROCEED: OmniDiagCode = OmniDiagCode::with_trunk(                                            // | || [O.4] C1001_1   ||
+    DiagLevel::Trace, DiagDomain::Cli, 1001, Tryte5Trunk::Proceed,                                                   // | || [O.4] C1001_2   ||
+);                                                                                                                   // | || [O.4] C1001_E   ||
+/** `[E-CLI-1002 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `omnicheck` CLI usage (`exit 2`). */                     // | || [O.4] DOC_C1002 ||
+pub const DIAG_MAIN_BIN_USAGE: OmniDiagCode = OmniDiagCode::with_trunk(                                              // | || [O.4] C1002_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 1002, Tryte5Trunk::TrapBus,                                                   // | || [O.4] C1002_2   ||
+);                                                                                                                   // | || [O.4] C1002_E   ||
+/** `[E-CLI-1003 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `omnicheck` check fault (`1`). */                       // | || [O.4] DOC_C1003 ||
+pub const DIAG_MAIN_BIN_ROLLBACK: OmniDiagCode = OmniDiagCode::with_trunk(                                           // | || [O.4] C1003_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 1003, Tryte5Trunk::Rollback,                                                  // | || [O.4] C1003_2   ||
+);                                                                                                                   // | || [O.4] C1003_E   ||
+/** `[E-CLI-1004 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `omnicheck` bin preflight lockout. */                         // | || [O.4] DOC_C1004 ||
+pub const DIAG_MAIN_BIN_PREFLIGHT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                     // | || [O.4] C1004_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 1004, Tryte5Trunk::Halt,                                                      // | || [O.4] C1004_2   ||
+);                                                                                                                   // | || [O.4] C1004_E   ||
+/** `[T-CLI-1101 | Tryte5 246/0xF6 Proceed | +1:PROCEED]`: `omnitool` bin exited clean (`0`). */                     // | || [O.4] DOC_C1101 ||
+pub const DIAG_OMNITOOL_BIN_PROCEED: OmniDiagCode = OmniDiagCode::with_trunk(                                        // | || [O.4] C1101_1   ||
+    DiagLevel::Trace, DiagDomain::Cli, 1101, Tryte5Trunk::Proceed,                                                   // | || [O.4] C1101_2   ||
+);                                                                                                                   // | || [O.4] C1101_E   ||
+/** `[E-CLI-1102 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: `omnitool` CLI usage (`exit 2`). */                      // | || [O.4] DOC_C1102 ||
+pub const DIAG_OMNITOOL_BIN_USAGE: OmniDiagCode = OmniDiagCode::with_trunk(                                          // | || [O.4] C1102_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 1102, Tryte5Trunk::TrapBus,                                                   // | || [O.4] C1102_2   ||
+);                                                                                                                   // | || [O.4] C1102_E   ||
+/** `[E-CLI-1103 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: `omnitool` chain fault (`1`). */                        // | || [O.4] DOC_C1103 ||
+pub const DIAG_OMNITOOL_BIN_ROLLBACK: OmniDiagCode = OmniDiagCode::with_trunk(                                       // | || [O.4] C1103_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 1103, Tryte5Trunk::Rollback,                                                  // | || [O.4] C1103_2   ||
+);                                                                                                                   // | || [O.4] C1103_E   ||
+/** `[E-CLI-1104 | Tryte5 243/0xF3 Halt | NULL:HALT]`: `omnitool` bin preflight lockout. */                          // | || [O.4] DOC_C1104 ||
+pub const DIAG_OMNITOOL_BIN_PREFLIGHT_HALT: OmniDiagCode = OmniDiagCode::with_trunk(                                 // | || [O.4] C1104_1   ||
+    DiagLevel::Error, DiagDomain::Cli, 1104, Tryte5Trunk::Halt,                                                      // | || [O.4] C1104_2   ||
+);                                                                                                                   // | || [O.4] C1104_E   ||
+/**
+ * Authoritative table of all `44` Rung `9..11` CLI, library, and binary diagnostic presets.
+ *
+ * Covers `cli/` (`0101..0804`), `lib.rs` (`0901..0904`), `main.rs` (`1001..1004`), and
+ * `bin/omnitool/` (`1101..1104`), verified valid, non-`TrapReserved`, and pairwise disjoint
+ * internally and against all sibling tables (`346` total presets) inside [`codes_self_audit`].
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-CORE-0103 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Invalid entry or `(domain, subcode)`
+ *   collision detected by [`codes_self_audit`].
+ */                                                                                                                  // | || [O.4] DOC_AL9   ||
+pub const ALL_RUNG9_TO_11_CLI_DIAG_CODES: [OmniDiagCode; 44] = [                                                     // | || [O.4] AL9_00    ||
+    DIAG_CLI_ARGS_UNKNOWN_FLAG, DIAG_CLI_ARGS_BAD_ARITY, DIAG_CLI_ARGS_BAD_VALUE,                                    // | || [O.4] AL9_01    ||
+    DIAG_CLI_ARGS_SELF_AUDIT_HALT, DIAG_CLI_BUNDLE_READ_FAIL, DIAG_CLI_BUNDLE_EMPTY_DIR,                             // | || [O.4] AL9_02    ||
+    DIAG_CLI_BUNDLE_SKIP_NOTICE, DIAG_CLI_BUNDLE_SELF_AUDIT_HALT, DIAG_CLI_RENDER_STRICT_PROMOTE,                    // | || [O.4] AL9_03    ||
+    DIAG_CLI_RENDER_WRITE_FAIL, DIAG_CLI_RENDER_HELP_AWAIT, DIAG_CLI_RENDER_SELF_AUDIT_HALT,                         // | || [O.4] AL9_04    ||
+    DIAG_CLI_SEAL_MISSING_STORE, DIAG_CLI_SEAL_PREMINT_REJECT, DIAG_CLI_SEAL_LEDGER_OR_TOKEN,                        // | || [O.4] AL9_05    ||
+    DIAG_CLI_SEAL_SELF_AUDIT_HALT, DIAG_CLI_CATALOG_UNKNOWN_CMD, DIAG_CLI_CATALOG_ARITY_MISMATCH,                    // | || [O.4] AL9_06    ||
+    DIAG_CLI_CATALOG_HELP_TOPIC, DIAG_CLI_CATALOG_SELF_AUDIT_HALT, DIAG_CLI_DISPATCH_FILE_READ,                      // | || [O.4] AL9_07    ||
+    DIAG_CLI_DISPATCH_TEMPLATE_ERR, DIAG_CLI_DISPATCH_VERDICT_FAIL,                                                  // | || [O.4] AL9_08A   ||
+    DIAG_CLI_DISPATCH_SELF_AUDIT_HALT, DIAG_CLI_CHAIN_UNKNOWN_STAGE, DIAG_CLI_CHAIN_STAGE_ROLLBACK,                  // | || [O.4] AL9_08B   ||
+    DIAG_CLI_CHAIN_LIST_AWAIT, DIAG_CLI_CHAIN_SELF_AUDIT_HALT, DIAG_CLI_HUB_HALT,                                    // | || [O.4] AL9_09    ||
+    DIAG_CLI_HUB_EMPTY, DIAG_CLI_HUB_PARTIAL,                                                                        // | || [O.4] AL9_10    ||
+    DIAG_CLI_HUB_REGISTRY, DIAG_LIB_SELF_READ_FAIL, DIAG_LIB_RULE_PARITY_DRIFT,                                      // | || [O.4] AL9_11    ||
+    DIAG_LIB_PREFLIGHT_ROLLBACK, DIAG_LIB_INVARIANTS_HALT, DIAG_MAIN_BIN_PROCEED,                                    // | || [O.4] AL9_12    ||
+    DIAG_MAIN_BIN_USAGE, DIAG_MAIN_BIN_ROLLBACK, DIAG_MAIN_BIN_PREFLIGHT_HALT,                                       // | || [O.4] AL9_13    ||
+    DIAG_OMNITOOL_BIN_PROCEED, DIAG_OMNITOOL_BIN_USAGE, DIAG_OMNITOOL_BIN_ROLLBACK,                                  // | || [O.4] AL9_14    ||
+    DIAG_OMNITOOL_BIN_PREFLIGHT_HALT,                                                                                // | || [O.4] AL9_15    ||
+];                                                                                                                 // ==| || [O.4] AL9_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Tri-Audience Mental Model & Projection | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - + || [O.5] MODEL     ||
 // ||   : For Everyday Builders: Defines clear error tags (`E-META-0101`) and whether each issue is recoverable.        : || [O.5] HUMAN     ||
 // ||   : For Intermediate Developers: Aligns `Tryte5Trunk` (`243..=255`) 1:1 with Track 0 `sentinels.toml`, separating : || [O.5] INTERMED  ||
 // ||   :   orthogonal subsystem `DiagDomain` prefixes from hardware/DAR syndrome octets cleanly before Block 3 logic.  : || [O.5] INTERMED+ ||
 // ||   : For Senior Engineers & CPI-SI Agents: Pure `#[repr(C)]` Rung-1A types (`OmniDiagCode` 6B, FlightCard 20B),    : || [O.5] ENGINE    ||
-// ||   :   zero upward deps, zero unsafe, and canonical Rung-0..8 `DIAG_*` presets anchored in Static Hemisphere X.    : || [O.5] ENGINE+   ||
+// ||   :   zero upward deps, zero unsafe, and canonical Rung-0..11 `DIAG_*` presets anchored in Static Hemisphere X.   : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
 // ||   : @intake_posture class=rust_opening.lib | zero_deps=true | repr_c=true | zero_unsafe=true | no_leak=true       : || [O.6] POSTURE   ||
-// ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=5 | groups=17                              : || [O.6] POSTURE+  ||
+// ||   : @intake_posture+ audience=tri | schema_tier=standard | subsections=5 | groups=18                              : || [O.6] POSTURE+  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -3519,13 +3776,14 @@ pub const fn codes_bounds_probe(trunk: u8, subcode: u16) -> CodesStatus {       
 }                                                                                                                    // | || [A.2] FN_BPE    ||
 /**
  * Executes non-destructive Rung-1A self-audit across all 13 Track 0 Tryte5 trunks, formatters,
- * the 166-entry Rung `0..6` registry, and the 80-entry Wing `7B`/`7C` language registry.
+ * the 166-entry Rung `0..6` registry, the 80-entry Wing `7B`/`7C` language registry, the 28-entry
+ * Rung `8` track registry, the 28-entry Wing `7A` fmt registry, and the 44-entry Rung `9..11` CLI
+ * registry (`346` total presets).
  *
  * Proves all `13` sentinel slots (`243..=255`) decode cleanly (`10` recoverable + `3` fatal),
  * stack `write_tag_buf` matches heap `format_tag`, hostile bounds (`242`, `0`, `10000`) invert,
- * and every preset across [`ALL_RUNG0_TO_6_DIAG_CODES`] (`166`) and
- * [`ALL_RUNG7_LANG_DIAG_CODES`] (`80`) is valid, non-`TrapReserved` (`!= 254`), and pairwise
- * unique on `(domain, subcode)` across all `246` entries.
+ * and every preset across all five registries is valid, non-`TrapReserved` (`!= 254`), and
+ * pairwise unique on `(domain, subcode)` across all `346` entries.
  *
  * # Arguments
  * - *None* (zero-argument pure Rung-1A self-audit).
@@ -3539,7 +3797,7 @@ pub const fn codes_bounds_probe(trunk: u8, subcode: u16) -> CodesStatus {       
  *   drifts.
  *
  * # Panics & Invariants
- * - Never panics; non-destructive; checks all `302` presets (`~45k` register comparisons).
+ * - Never panics; non-destructive; checks all `346` presets (`~60k` register comparisons).
  *
  * # Diagnostic & DAR Codes
  * - `[E-CORE-0103 | Tryte5 243/0xF3 Halt | NULL:HALT]`: self-audit parity or collision tripwire.
@@ -3604,9 +3862,10 @@ pub fn codes_self_audit() -> Result<(), &'static str> {                         
         }                                                                                                            // | || [A.2] SA_LL3E   ||
         k += 1;                                                                                                      // | || [A.2] SA_LK1    ||
     }                                                                                                                // | || [A.2] SA_LL1E   ||
-    let extra_tables: [&[OmniDiagCode]; 2] = [                                                                       // | || [A.2] SA_ET0    ||
+    let extra_tables: [&[OmniDiagCode]; 3] = [                                                                       // | || [A.2] SA_ET0    ||
         &ALL_RUNG8_TRACK_DIAG_CODES,                                                                                 // | || [A.2] SA_ET1    ||
         &ALL_RUNG7A_FMT_DIAG_CODES,                                                                                  // | || [A.2] SA_ET2    ||
+        &ALL_RUNG9_TO_11_CLI_DIAG_CODES,                                                                             // | || [A.2] SA_ET3    ||
     ];                                                                                                               // | || [A.2] SA_ETE    ||
     let mut t_idx = 0usize;                                                                                          // | || [A.2] SA_TI0    ||
     while t_idx < extra_tables.len() {                                                                               // | || [A.2] SA_TLP    ||
@@ -3615,13 +3874,13 @@ pub fn codes_self_audit() -> Result<(), &'static str> {                         
         while a < tbl.len() {                                                                                        // | || [A.2] SA_ELP1   ||
             let ca = tbl[a];                                                                                         // | || [A.2] SA_ECA    ||
             if !ca.is_valid() || ca.tryte5_trunk == Tryte5Trunk::TrapReserved.as_u8() {                              // | || [A.2] SA_EVLD   ||
-                return Err("[E-CORE-0103] error::codes self-audit failed: invalid R7A/R8 code");                     // | || [A.2] SA_EVERR  ||
+                return Err("[E-CORE-0103] error::codes self-audit failed: invalid R7A..11 code");                    // | || [A.2] SA_EVERR  ||
             }                                                                                                        // | || [A.2] SA_EVE    ||
             let mut b2 = a + 1;                                                                                      // | || [A.2] SA_EB0    ||
             while b2 < tbl.len() {                                                                                   // | || [A.2] SA_ELP2   ||
                 let cb = tbl[b2];                                                                                    // | || [A.2] SA_ECB    ||
                 if (ca.domain as u8) == (cb.domain as u8) && ca.subcode == cb.subcode {                              // | || [A.2] SA_ECOL   ||
-                    return Err("[E-CORE-0103] error::codes self-audit failed: R7A/R8 clash");                        // | || [A.2] SA_ECERR  ||
+                    return Err("[E-CORE-0103] error::codes self-audit failed: R7A..11 clash");                       // | || [A.2] SA_ECERR  ||
                 }                                                                                                    // | || [A.2] SA_ECE    ||
                 b2 += 1;                                                                                             // | || [A.2] SA_EB1    ||
             }                                                                                                        // | || [A.2] SA_EL2E   ||
@@ -3641,6 +3900,19 @@ pub fn codes_self_audit() -> Result<(), &'static str> {                         
                 }                                                                                                    // | || [A.2] SA_EXL2   ||
                 l += 1;                                                                                              // | || [A.2] SA_EL1    ||
             }                                                                                                        // | || [A.2] SA_EL4E   ||
+            let mut p_idx = 0usize;                                                                                  // | || [A.2] SA_EP0    ||
+            while p_idx < t_idx {                                                                                    // | || [A.2] SA_ELP5   ||
+                let prev = extra_tables[p_idx];                                                                      // | || [A.2] SA_EPV    ||
+                let mut q = 0usize;                                                                                  // | || [A.2] SA_EQ0    ||
+                while q < prev.len() {                                                                               // | || [A.2] SA_ELP6   ||
+                    let cp = prev[q];                                                                                // | || [A.2] SA_ECP    ||
+                    if (ca.domain as u8) == (cp.domain as u8) && ca.subcode == cp.subcode {                          // | || [A.2] SA_EXP    ||
+                        return Err("[E-CORE-0103] error::codes self-audit: cross-tbl clash");                        // | || [A.2] SA_EXPE   ||
+                    }                                                                                                // | || [A.2] SA_EXP2   ||
+                    q += 1;                                                                                          // | || [A.2] SA_EQ1    ||
+                }                                                                                                    // | || [A.2] SA_EL6E   ||
+                p_idx += 1;                                                                                          // | || [A.2] SA_EP1    ||
+            }                                                                                                        // | || [A.2] SA_EL5E   ||
             a += 1;                                                                                                  // | || [A.2] SA_EA1    ||
         }                                                                                                            // | || [A.2] SA_EL1E   ||
         t_idx += 1;                                                                                                  // | || [A.2] SA_TI1    ||
@@ -3662,12 +3934,16 @@ pub fn codes_self_audit() -> Result<(), &'static str> {                         
         || DIAG_CORE_BAD_SCOPE.format_tag() != "E-CORE-1010"                                                         // | || [A.2] SA_F4     ||
         || DIAG_LANG_C_HEADER_GUARD.format_tag() != "E-LANG-0101"                                                    // | || [A.2] SA_L1     ||
         || DIAG_LANG_TRAD_HUB_HALT.format_tag() != "E-LANG-1201"                                                     // | || [A.2] SA_L2     ||
+        || DIAG_LANG_ASM_DIRECTIVE_OR_BITS.format_tag() != "E-LANG-1301"                                             // | || [A.2] SA_L2A    ||
+        || DIAG_LANG_LD_ENTRY_OR_SECTIONS.format_tag() != "E-LANG-1401"                                              // | || [A.2] SA_L2B    ||
         || DIAG_OMNI_ASM_TRANSITION_OR_LANE.format_tag() != "E-OMNI-0101"                                            // | || [A.2] SA_L3     ||
         || DIAG_OMNI_LANGS_HUB_HALT.format_tag() != "E-OMNI-0801"                                                    // | || [A.2] SA_L4     ||
         || DIAG_TRCK_TYPES_POLICY_DRIFT.format_tag() != "E-TRCK-0101"                                                // | || [A.2] SA_T1     ||
         || DIAG_TRCK_SUITE_HALT.format_tag() != "E-TRCK-0701"                                                        // | || [A.2] SA_T2     ||
         || DIAG_FMT_TYPES_COUNT_DRIFT.format_tag() != "E-FMT-0101"                                                   // | || [A.2] SA_M1     ||
         || DIAG_FMT_ENGINE_TIER3_LOCKED.format_tag() != "E-FMT-0601"                                                 // | || [A.2] SA_M2     ||
+        || DIAG_CLI_ARGS_UNKNOWN_FLAG.format_tag() != "E-CLI-0101"                                                   // | || [A.2] SA_K1     ||
+        || DIAG_OMNITOOL_BIN_PREFLIGHT_HALT.format_tag() != "E-CLI-1104"                                             // | || [A.2] SA_K2     ||
     {                                                                                                                // | || [A.2] SA_CB     ||
         return Err("[E-CORE-0103] error::codes self-audit failed: parity or format drifted");                        // | || [A.2] SA_ERR    ||
     }                                                                                                                // | || [A.2] SA_CE     ||
@@ -3814,11 +4090,16 @@ mod tests {                                                                     
             assert!(!dom.prefix().is_empty());                                                                       // | || [A.4] T3_PFX    ||
         }                                                                                                            // | || [A.4] T3_LPE    ||
         assert_eq!(ALL_RUNG0_TO_6_DIAG_CODES.len(), 166);                                                            // | || [A.4] T3_ALL    ||
-        assert_eq!(ALL_RUNG7_LANG_DIAG_CODES.len(), 80);                                                             // | || [A.4] T3_AL7    ||
+        assert_eq!(ALL_RUNG7_LANG_DIAG_CODES.len(), 88);                                                             // | || [A.4] T3_AL7    ||
+        assert_eq!(DIAG_LANG_ASM_DIRECTIVE_OR_BITS.format_tag(), "E-LANG-1301");                                     // | || [A.4] T3_ASM    ||
+        assert_eq!(DIAG_LANG_LD_ENTRY_OR_SECTIONS.format_tag(), "E-LANG-1401");                                      // | || [A.4] T3_LD     ||
         assert_eq!(ALL_RUNG8_TRACK_DIAG_CODES.len(), 28);                                                            // | || [A.4] T3_AL8    ||
         assert_eq!(ALL_RUNG7A_FMT_DIAG_CODES.len(), 28);                                                             // | || [A.4] T3_AL7A   ||
+        assert_eq!(ALL_RUNG9_TO_11_CLI_DIAG_CODES.len(), 44);                                                        // | || [A.4] T3_AL9    ||
         assert_eq!(DIAG_TRCK_TYPES_POLICY_DRIFT.format_tag(), "E-TRCK-0101");                                        // | || [A.4] T3_TR1    ||
         assert_eq!(DIAG_FMT_ENGINE_TIER3_LOCKED.format_tag(), "E-FMT-0601");                                         // | || [A.4] T3_FM6    ||
+        assert_eq!(DIAG_CLI_ARGS_UNKNOWN_FLAG.format_tag(), "E-CLI-0101");                                           // | || [A.4] T3_CL1    ||
+        assert_eq!(DIAG_OMNITOOL_BIN_PREFLIGHT_HALT.format_tag(), "E-CLI-1104");                                     // | || [A.4] T3_CL2    ||
         assert_eq!(DIAG_FRWK_HUB_PARTIAL.format_tag(), "E-FRWK-0703");                                               // | || [A.4] T3_FW     ||
         assert_eq!(DIAG_BUILD_MODA_PROCEED.format_tag(), "I-SEAL-0001");                                             // | || [A.4] T3_B1     ||
         assert_eq!(DIAG_BUILD_PATH_TRAVERSAL.format_tag(), "E-CLI-0005");                                            // | || [A.4] T3_B5     ||

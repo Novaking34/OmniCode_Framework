@@ -123,10 +123,10 @@
 // || | DOC: HOW  - Explicit named `use` + `pub use super::crypto::{...}` with zero glob imports or private constants.  | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Standard-Library, Downward Seams & Crypto Re-Exports ([MIN/REQ]) ]--------------------------------- | || [O.2.1] IMPORTS ||
 // || | - - [ Group O.2.1.a: Downward Imports & Full `scripture::crypto` Compatibility Re-Exports ] - - - - - - - - -   | || [GRP] O.2.1.a   ||
-use std::collections::BTreeSet;                                                                                      // | || [O.2] USE_COL   ||
+use std::collections::{BTreeMap, BTreeSet};                                                                          // | || [O.2] USE_COL   ||
 use std::fs;                                                                                                         // | || [O.2] USE_FS    ||
-use std::path::PathBuf;                                                                                              // | || [O.2] USE_PATH  ||
-use std::sync::{Mutex, OnceLock};                                                                                    // | || [O.2] USE_SYNC  ||
+use std::path::{Path, PathBuf};                                                                                      // | || [O.2] USE_PATH  ||
+use std::sync::{Arc, Mutex, OnceLock};                                                                               // | || [O.2] USE_SYNC  ||
 use std::time::SystemTime;                                                                                           // | || [O.2] USE_TIME  ||
 use super::canon::CANON_SEALED;                                                                                      // | || [O.2] USE_CAN   ||
 use super::cipher_seam::{                                                                                            // | || [O.2] USE_CSM0  ||
@@ -447,8 +447,6 @@ pub enum VerseCombinatorRole {                                                  
         t4_state: &'static str,                                                                                      // | || [O.4] VR_V5F    ||
     },                                                                                                               // | || [O.4] VR_V5G    ||
 }                                                                                                                    // | || [O.4] VR_END    ||
-type CachedLedgerSlot = Option<(PathBuf, u64, Option<SystemTime>, ScriptureLedger)>;                                 // | || [O.4] CACHE_T   ||
-static DEFAULT_LEDGER_CACHE: OnceLock<Mutex<CachedLedgerSlot>> = OnceLock::new();                                    // | || [O.4] CACHE_S   ||
 /**
  * Quad-state T4 outcome for `scripture::ledger` chain and state verification (`+1/0/-1/-2`).
  *
@@ -1445,13 +1443,96 @@ impl ScriptureLedger {                                                          
 // || | ---[ B.3.1: Default Ledger Cache Helpers & Status Classifier ([STD]) ]----------------------------------------  | || [B.3.1] CACHE_S ||
 // || | - - [ Group B.3.1.a: Mtime Cache Queries & `eval_ledger_integrity_status` ] - - - - - - - - - - - - - - - - -   | || [GRP] B.3.1.a   ||
 /**
+ * Indexed read-only ledger cache record enabling `O(log N)` file-ID and combinator lookups.
+ */                                                                                                                  // | || [B.3] DOC_CLI   ||
+struct CachedLedgerIndex {                                                                                           // | || [B.3] CLI_DEF   ||
+    len: u64,                                                                                                        // | || [B.3] CLI_LN    ||
+    mtime: Option<SystemTime>,                                                                                       // | || [B.3] CLI_MT    ||
+    ledger: Arc<ScriptureLedger>,                                                                                    // | || [B.3] CLI_LD    ||
+    by_file_id: BTreeMap<String, usize>,                                                                             // | || [B.3] CLI_FID   ||
+    kjv_owners: BTreeMap<String, Vec<usize>>,                                                                        // | || [B.3] CLI_KO    ||
+    web_owners: BTreeMap<String, Vec<usize>>,                                                                        // | || [B.3] CLI_WO    ||
+}                                                                                                                    // | || [B.3] CLI_END   ||
+/**
+ * Builds an indexed [`CachedLedgerIndex`] once per ledger load for `O(log N)` queries.
+ */                                                                                                                  // | || [B.3] DOC_BLI   ||
+fn build_cached_ledger_index(                                                                                        // | || [B.3] FN_BLI    ||
+    len: u64,                                                                                                        // | || [B.3] BLI_A1    ||
+    mtime: Option<SystemTime>,                                                                                       // | || [B.3] BLI_A2    ||
+    parsed: ScriptureLedger,                                                                                         // | || [B.3] BLI_A3    ||
+) -> CachedLedgerIndex {                                                                                             // | || [B.3] BLI_SIG   ||
+    let mut by_file_id: BTreeMap<String, usize> = BTreeMap::new();                                                   // | || [B.3] BLI_FID   ||
+    let mut kjv_owners: BTreeMap<String, Vec<usize>> = BTreeMap::new();                                              // | || [B.3] BLI_KO    ||
+    let mut web_owners: BTreeMap<String, Vec<usize>> = BTreeMap::new();                                              // | || [B.3] BLI_WO    ||
+    for (idx, e) in parsed.entries.iter().enumerate() {                                                              // | || [B.3] BLI_LP    ||
+        by_file_id.insert(e.file_id.clone(), idx);                                                                   // | || [B.3] BLI_IF    ||
+        for k in normalize_citation_set(&e.kjv_ref) {                                                                // | || [B.3] BLI_KL    ||
+            kjv_owners.entry(k).or_default().push(idx);                                                              // | || [B.3] BLI_KI    ||
+        }                                                                                                            // | || [B.3] BLI_KLE   ||
+        for w in normalize_citation_set(&e.web_ref) {                                                                // | || [B.3] BLI_WL    ||
+            web_owners.entry(w).or_default().push(idx);                                                              // | || [B.3] BLI_WI    ||
+        }                                                                                                            // | || [B.3] BLI_WLE   ||
+    }                                                                                                                // | || [B.3] BLI_LPE   ||
+    CachedLedgerIndex {                                                                                              // | || [B.3] BLI_RET0  ||
+        len, mtime, ledger: Arc::new(parsed), by_file_id, kjv_owners, web_owners,                                    // | || [B.3] BLI_RET1  ||
+    }                                                                                                                // | || [B.3] BLI_RETE  ||
+}                                                                                                                    // | || [B.3] FN_BLIE   ||
+/**
+ * Executes closure `f` against the `(path, len, mtime)`-cached indexed ledger for `path`.
+ */                                                                                                                  // | || [B.3] DOC_WCI   ||
+fn with_cached_indexed_ledger<R>(                                                                                    // | || [B.3] FN_WCI    ||
+    path: &Path,                                                                                                     // | || [B.3] WCI_P     ||
+    f: impl FnOnce(&CachedLedgerIndex) -> R,                                                                         // | || [B.3] WCI_F     ||
+) -> Result<R, String> {                                                                                             // | || [B.3] WCI_SIG   ||
+    static LEDGER_INDEX_CACHE: OnceLock<Mutex<BTreeMap<PathBuf, CachedLedgerIndex>>> =                               // | || [B.3] WCI_CS0   ||
+        OnceLock::new();                                                                                             // | || [B.3] WCI_CS1   ||
+    let meta = fs::metadata(path).map_err(|e| format!("Failed to stat ledger: {e}"))?;                               // | || [B.3] WCI_MT    ||
+    let len = meta.len();                                                                                            // | || [B.3] WCI_LN    ||
+    let mtime = meta.modified().ok();                                                                                // | || [B.3] WCI_TM    ||
+    let key = fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());                                         // | || [B.3] WCI_KY    ||
+    let lock = LEDGER_INDEX_CACHE.get_or_init(|| Mutex::new(BTreeMap::new()));                                       // | || [B.3] WCI_LK    ||
+    let mut guard = lock.lock().map_err(|_| "Ledger cache mutex poisoned".to_string())?;                             // | || [B.3] WCI_GD    ||
+    let needs_reload = match guard.get(&key) {                                                                       // | || [B.3] WCI_NR0   ||
+        Some(slot) => slot.len != len || slot.mtime != mtime,                                                        // | || [B.3] WCI_NR1   ||
+        None => true,                                                                                                // | || [B.3] WCI_NR2   ||
+    };                                                                                                               // | || [B.3] WCI_NRE   ||
+    if needs_reload {                                                                                                // | || [B.3] WCI_RL    ||
+        let bytes = fs::read(path).map_err(|e| format!("Failed to read ledger: {e}"))?;                              // | || [B.3] WCI_RD    ||
+        let parsed = ScriptureLedger::from_toml_bytes(&bytes)?;                                                      // | || [B.3] WCI_PR    ||
+        if guard.len() >= 8 { guard.clear(); }                                                                       // | || [B.3] WCI_CLR   ||
+        guard.insert(key.clone(), build_cached_ledger_index(len, mtime, parsed));                                    // | || [B.3] WCI_ST    ||
+    }                                                                                                                // | || [B.3] WCI_RLE   ||
+    guard.get(&key).map(f).ok_or_else(|| "Cached ledger slot missing".to_string())                                   // | || [B.3] WCI_RET   ||
+}                                                                                                                    // | || [B.3] FN_WCIE   ||
+/**
+ * Loads a read-only `Arc<ScriptureLedger>` through the `(path, len, mtime)` in-process cache.
+ *
+ * # Arguments
+ * - `path`: Path to the `scripture_hash_ledger.toml` file on disk.
+ *
+ * # Returns
+ * - `Ok(Arc<ScriptureLedger>)` reloaded automatically whenever file length or mtime changes.
+ *
+ * # Errors
+ * - I/O or TOML parse failure (`[E-SEAL-0515 | Tryte5 244/0xF4 Rollback]`).
+ *
+ * # Panics & Invariants
+ * - Never panics; strictly read-only shared `Arc` suitable for `--study` and `--verify`.
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Returned on invalid ledger TOML.
+ */                                                                                                                  // | || [B.3] DOC_LLC   ||
+pub fn load_ledger_cached(path: &Path) -> Result<Arc<ScriptureLedger>, String> {                                     // | || [B.3] FN_LLC    ||
+    with_cached_indexed_ledger(path, |slot| Arc::clone(&slot.ledger))                                                // | || [B.3] LLC_RET   ||
+}                                                                                                                    // | || [B.3] FN_LLCE   ||
+/**
  * Executes read-only closure `f` against the `(path, len, mtime)`-cached default ledger.
  *
  * # Type Parameters
  * - `R`: Return type produced by closure `f`.
  *
  * # Arguments
- * - `f`: Closure borrowing the cached `ScriptureLedger` reference.
+ * - `f`: Closure borrowing the cached `CachedLedgerIndex` reference.
  *
  * # Returns
  * - `Some(R)` when the default ledger is found, valid, and lockable, else `None`.
@@ -1462,26 +1543,12 @@ impl ScriptureLedger {                                                          
  * # Diagnostic & DAR Codes
  * - `[E-SEAL-0515 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Invalid TOML returns `None`.
  */                                                                                                                  // | || [B.3] DOC_WCD   ||
-fn with_cached_default_ledger<R>(f: impl FnOnce(&ScriptureLedger) -> R) -> Option<R> {                               // | || [B.3] FN_WCD    ||
+fn with_cached_default_ledger<R>(f: impl FnOnce(&CachedLedgerIndex) -> R) -> Option<R> {                             // | || [B.3] FN_WCD    ||
     let lp = discover_default_ledger_path()?;                                                                        // | || [B.3] WCD_LP    ||
-    let meta = fs::metadata(&lp).ok()?;                                                                              // | || [B.3] WCD_MT    ||
-    let len = meta.len();                                                                                            // | || [B.3] WCD_LN    ||
-    let mtime = meta.modified().ok();                                                                                // | || [B.3] WCD_TM    ||
-    let lock = DEFAULT_LEDGER_CACHE.get_or_init(|| Mutex::new(None));                                                // | || [B.3] WCD_LK    ||
-    let mut guard = lock.lock().ok()?;                                                                               // | || [B.3] WCD_GD    ||
-    let needs_reload = match guard.as_ref() {                                                                        // | || [B.3] WCD_NR0   ||
-        Some((p, old_len, old_mt, _)) => *p != lp || *old_len != len || *old_mt != mtime,                            // | || [B.3] WCD_NR1   ||
-        None => true,                                                                                                // | || [B.3] WCD_NR2   ||
-    };                                                                                                               // | || [B.3] WCD_NRE   ||
-    if needs_reload {                                                                                                // | || [B.3] WCD_RL    ||
-        let bytes = fs::read(&lp).ok()?;                                                                             // | || [B.3] WCD_RD    ||
-        let parsed = ScriptureLedger::from_toml_bytes(&bytes).ok()?;                                                 // | || [B.3] WCD_PR    ||
-        *guard = Some((lp, len, mtime, parsed));                                                                     // | || [B.3] WCD_ST    ||
-    }                                                                                                                // | || [B.3] WCD_RLE   ||
-    guard.as_ref().map(|(_, _, _, ledger)| f(ledger))                                                                // | || [B.3] WCD_RET   ||
+    with_cached_indexed_ledger(&lp, f).ok()                                                                          // | || [B.3] WCD_RET   ||
 }                                                                                                                    // | || [B.3] FN_WCDE   ||
 /**
- * Resolves known `group_tag` for `file_id` from the mtime/size-cached default ledger.
+ * Resolves known `group_tag` for `file_id` from the mtime/size-cached default ledger in O(log N).
  *
  * # Arguments
  * - `file_id`: Target artifact `@doc-id` / `@file-id` string.
@@ -1497,8 +1564,10 @@ fn with_cached_default_ledger<R>(f: impl FnOnce(&ScriptureLedger) -> R) -> Optio
  */                                                                                                                  // | || [B.3] DOC_GFD   ||
 #[must_use]                                                                                                          // | || [B.3] MU_GFD    ||
 pub fn group_for_file_id_from_default_ledger(file_id: &str) -> Option<String> {                                      // | || [B.3] FN_GFD    ||
-    with_cached_default_ledger(|ledger| ledger.group_for_file_id(file_id).map(ToString::to_string))                  // | || [B.3] GFD_C1    ||
-        .flatten()                                                                                                   // | || [B.3] GFD_C2    ||
+    with_cached_default_ledger(|slot| {                                                                              // | || [B.3] GFD_C0    ||
+        slot.by_file_id.get(file_id).map(|&i| slot.ledger.entries[i].group_tag.clone())                              // | || [B.3] GFD_C1    ||
+    })                                                                                                               // | || [B.3] GFD_C2    ||
+    .flatten()                                                                                                       // | || [B.3] GFD_C3    ||
 }                                                                                                                    // | || [B.3] FN_GFDE   ||
 /**
  * Queries the cached default ledger for honest `-1:OUTDATED` pre-`v0.2.0` combinator gaps.
@@ -1511,7 +1580,7 @@ pub fn group_for_file_id_from_default_ledger(file_id: &str) -> Option<String> { 
  * - `Vec<String>` of legacy advisory findings (falls back to local barred check if ledger absent).
  *
  * # Panics & Invariants
- * - Never panics; only runs full cross-entry check when cached entry matches `(kjv_ref, web_ref)`.
+ * - Never panics; runs in O(log N) via pre-indexed citation maps matching legacy checks.
  *
  * # Diagnostic & DAR Codes
  * - `[E-SEAL-0512 | Tryte5 244/0xF4 Rollback | -1:ROLLBACK]`: Reports barred open-seal gap.
@@ -1538,15 +1607,47 @@ pub fn legacy_combinator_gaps_from_default_ledger(                              
             sig.trite, sig.symbol, sig.reference,                                                                    // | || [B.3] LGD_P5    ||
         ));                                                                                                          // | || [B.3] LGD_P6    ||
     }                                                                                                                // | || [B.3] LGD_OPE   ||
-    with_cached_default_ledger(|ledger| {                                                                            // | || [B.3] LGD_C0    ||
-        if let Some(entry) = ledger.entries.iter().find(|e| e.file_id == file_id)                                    // | || [B.3] LGD_C1    ||
-            && normalize_citation_set(&entry.kjv_ref) == normalize_citation_set(kjv_ref)                             // | || [B.3] LGD_C2    ||
-            && normalize_citation_set(&entry.web_ref) == normalize_citation_set(web_ref)                             // | || [B.3] LGD_C3    ||
-        {                                                                                                            // | || [B.3] LGD_C4    ||
-            Some(ledger.legacy_combinator_gaps_for(file_id, kjv_ref, web_ref, mode, third_ref))                      // | || [B.3] LGD_C5    ||
-        } else {                                                                                                     // | || [B.3] LGD_C6    ||
-            None                                                                                                     // | || [B.3] LGD_C7    ||
-        }                                                                                                            // | || [B.3] LGD_C8    ||
+    with_cached_default_ledger(|slot| {                                                                              // | || [B.3] LGD_C0    ||
+        let &self_idx = slot.by_file_id.get(file_id)?;                                                               // | || [B.3] LGD_C1    ||
+        let entry = &slot.ledger.entries[self_idx];                                                                  // | || [B.3] LGD_C1B   ||
+        let kjv_set = normalize_citation_set(kjv_ref);                                                               // | || [B.3] LGD_C2A   ||
+        let web_set = normalize_citation_set(web_ref);                                                               // | || [B.3] LGD_C2B   ||
+        if normalize_citation_set(&entry.kjv_ref) != kjv_set                                                         // | || [B.3] LGD_C2    ||
+            || normalize_citation_set(&entry.web_ref) != web_set                                                     // | || [B.3] LGD_C3    ||
+        {                                                                                                            // | || [B.3] LGD_C3B   ||
+            return None;                                                                                             // | || [B.3] LGD_C3C   ||
+        }                                                                                                            // | || [B.3] LGD_C4    ||
+        let mut out = local_only.clone();                                                                            // | || [B.3] LGD_O0    ||
+        let mut best: Option<(usize, &'static str)> = None;                                                          // | || [B.3] LGD_BST   ||
+        for w in &web_set {                                                                                          // | || [B.3] LGD_WL    ||
+            if let Some(owners) = slot.kjv_owners.get(w) {                                                           // | || [B.3] LGD_WG    ||
+                for &idx in owners {                                                                                 // | || [B.3] LGD_WI    ||
+                    if idx != self_idx && best.is_none_or(|(b, _)| idx < b) {                                        // | || [B.3] LGD_WC    ||
+                        best = Some((idx, "WEB link overlaps KJV mint"));                                            // | || [B.3] LGD_WS    ||
+                    }                                                                                                // | || [B.3] LGD_WCE   ||
+                }                                                                                                    // | || [B.3] LGD_WIE   ||
+            }                                                                                                        // | || [B.3] LGD_WGE   ||
+        }                                                                                                            // | || [B.3] LGD_WLE   ||
+        for k in &kjv_set {                                                                                          // | || [B.3] LGD_KL    ||
+            if let Some(owners) = slot.web_owners.get(k) {                                                           // | || [B.3] LGD_KG    ||
+                for &idx in owners {                                                                                 // | || [B.3] LGD_KI    ||
+                    if idx != self_idx && best.is_none_or(|(b, _)| idx < b) {                                        // | || [B.3] LGD_KC    ||
+                        best = Some((idx, "KJV anchor overlaps WEB link"));                                          // | || [B.3] LGD_KS    ||
+                    }                                                                                                // | || [B.3] LGD_KCE   ||
+                }                                                                                                    // | || [B.3] LGD_KIE   ||
+            }                                                                                                        // | || [B.3] LGD_KGE   ||
+        }                                                                                                            // | || [B.3] LGD_KLE   ||
+        if let Some((other_idx, desc)) = best {                                                                      // | || [B.3] LGD_OV    ||
+            let other_id = &slot.ledger.entries[other_idx].file_id;                                                  // | || [B.3] LGD_OID   ||
+            out.push(format!(                                                                                        // | || [B.3] LGD_OV0   ||
+                concat!(                                                                                             // | || [B.3] LGD_OV1   ||
+                    "legacy:algo02-role-overlap ({} with '{}' in v0.1.3 ledger; ",                                   // | || [B.3] LGD_OV2   ||
+                    "re-pair on v0.2.0 pass)",                                                                       // | || [B.3] LGD_OV3   ||
+                ),                                                                                                   // | || [B.3] LGD_OV4   ||
+                desc, other_id,                                                                                      // | || [B.3] LGD_OV5   ||
+            ));                                                                                                      // | || [B.3] LGD_OV6   ||
+        }                                                                                                            // | || [B.3] LGD_OVE   ||
+        Some(out)                                                                                                    // | || [B.3] LGD_C5    ||
     })                                                                                                               // | || [B.3] LGD_C9    ||
     .flatten()                                                                                                       // | || [B.3] LGD_C10   ||
     .unwrap_or(local_only)                                                                                         // ==| || [B.3] LGD_RET   ||

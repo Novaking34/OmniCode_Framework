@@ -362,11 +362,11 @@ pub(crate) fn audit_omni_inner(                                                 
         );                                                                                                           // | || [B.1] AIN_FL4   ||
     }                                                                                                                // | || [B.1] AIN_BRE   ||
     let kind = MetadataFileKind::OmniTape;                                                                           // | || [B.1] AIN_KND   ||
-    audit_metadata_scoped(path, &text, kind, rules, scope, report);                                                  // | || [B.1] AIN_FW1   ||
-    audit_opening_scoped(path, &text, kind, rules, scope, report);                                                   // | || [B.1] AIN_FW2   ||
-    audit_body_scoped(path, &text, kind, rules, scope, report);                                                      // | || [B.1] AIN_FW3   ||
-    audit_audit_scoped(path, &text, kind, rules, scope, report);                                                     // | || [B.1] AIN_FW4   ||
-    audit_closing_scoped(path, &text, kind, rules, scope, report);                                                   // | || [B.1] AIN_FW5   ||
+    if scope.has_block(1) { audit_metadata_scoped(path, &text, kind, rules, scope, report); }                        // | || [B.1] AIN_FW1   ||
+    if scope.has_block(2) { audit_opening_scoped(path, &text, kind, rules, scope, report); }                         // | || [B.1] AIN_FW2   ||
+    if scope.has_block(3) { audit_body_scoped(path, &text, kind, rules, scope, report); }                            // | || [B.1] AIN_FW3   ||
+    if scope.has_block(4) { audit_audit_scoped(path, &text, kind, rules, scope, report); }                           // | || [B.1] AIN_FW4   ||
+    if scope.has_block(5) { audit_closing_scoped(path, &text, kind, rules, scope, report); }                         // | || [B.1] AIN_FW5   ||
     let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("omni");                                           // | || [B.1] AIN_EXT   ||
     report.push_trace(                                                                                               // | || [B.1] AIN_TR0   ||
         trace_tag, path,                                                                                             // | || [B.1] AIN_TR1   ||

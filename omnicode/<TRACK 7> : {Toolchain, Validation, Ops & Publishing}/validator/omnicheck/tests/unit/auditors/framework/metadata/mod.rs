@@ -351,7 +351,7 @@ pub fn eval_unit_fwk_meta_oracle() -> UnitFwkMetaStatus {                       
 // || | - - [ Group A.1.1.a: Five Compile-Time Tier-2 Unit Metadata Invariants ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(UNIT_FWK_META_REV == 5 && UNIT_FWK_META_BIT == 0x0001);                                      // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
-    METADATA_SEALED == 1 && METADATA_FILE_KIND_COUNT == 16 && FRAMEWORK_GRAIN_COUNT == 4                             // | || [A.1] SLD_1     ||
+    METADATA_SEALED == 1 && METADATA_FILE_KIND_COUNT == 18 && FRAMEWORK_GRAIN_COUNT == 4                             // | || [A.1] SLD_1     ||
 );                                                                                                                 // ==| || [A.1] SEAL_PIN  ||
 const _: () = assert!(std::mem::size_of::<UnitFwkMetaFlightCard>() == 12);                                         // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(std::mem::size_of::<UnitFwkMetaProofSheet>() == 16);                                         // ==| || [A.1] PS_SIZE   ||

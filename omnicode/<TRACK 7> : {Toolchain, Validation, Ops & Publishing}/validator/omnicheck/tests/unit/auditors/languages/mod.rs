@@ -398,7 +398,7 @@ const _: () = assert!(                                                          
         && UNIT_LANGUAGES_FULL_MASK.count_ones() == 2                                                                // | || [A.1] DISJ_3    ||
 );                                                                                                                 // ==| || [A.1] DISJ_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] SLD_0     ||
-    LANGUAGE_AUDITOR_COUNT == 17 && unit_languages_total_dir_count() == 17                                           // | || [A.1] SLD_1     ||
+    LANGUAGE_AUDITOR_COUNT == 19 && unit_languages_total_dir_count() == 19                                           // | || [A.1] SLD_1     ||
         && traditional::UNIT_TRADITIONAL_SEALED == 1 && omnicode::UNIT_OMNICODE_SEALED == 1                          // | || [A.1] SLD_2     ||
 );                                                                                                                 // ==| || [A.1] SLD_PIN   ||
 const _: () = assert!(std::mem::size_of::<UnitLanguagesFlightCard>() == 12);                                       // ==| || [A.1] FC_SIZE   ||
@@ -477,8 +477,8 @@ pub fn unit_languages_triad_gate(expected_mask: u32) -> UnitLanguagesStatus {   
 #[test]                                                                                                              // | || [A.4] T1_ATTR   ||
 fn test_unit_languages_hub_sec1_always_pass_two_family_mask_and_counts() {                                           // | || [A.4] SEC1_PASS ||
     assert_eq!(unit_languages_active_mask(), UNIT_LANGUAGES_FULL_MASK);                                              // | || [A.4] T1_MSK    ||
-    assert_eq!(LANGUAGE_AUDITOR_COUNT, 17);                                                                          // | || [A.4] T1_ACT    ||
-    assert_eq!(unit_languages_total_dir_count(), 17);                                                                // | || [A.4] T1_TOT    ||
+    assert_eq!(LANGUAGE_AUDITOR_COUNT, 19);                                                                          // | || [A.4] T1_ACT    ||
+    assert_eq!(unit_languages_total_dir_count(), 19);                                                                // | || [A.4] T1_TOT    ||
 }                                                                                                                    // | || [A.4] T1_END    ||
 #[test]                                                                                                              // | || [A.4] T2_ATTR   ||
 fn test_unit_languages_hub_sec2_never_fail_withholds_on_zero_or_partial() {                                          // | || [A.4] SEC2_FAIL ||
@@ -535,7 +535,7 @@ fn test_unit_languages_hub_sec4_emergence_proof_and_commit() {                  
  */                                                                                                                  // | || [A.5] DOC_PSF   ||
 #[must_use]                                                                                                          // | || [A.5] MU_PSF    ||
 pub fn unit_languages_proof_sheet_for(expected_mask: u32) -> UnitLanguagesProofSheet {                               // | || [A.5] FN_PSF    ||
-    let sec1: i8 = if UNIT_LANGUAGES_REV == 5 && LANGUAGE_AUDITOR_COUNT == 17                                        // | || [A.5] PS_S1A    ||
+    let sec1: i8 = if UNIT_LANGUAGES_REV == 5 && LANGUAGE_AUDITOR_COUNT == 19                                        // | || [A.5] PS_S1A    ||
         && traditional::UNIT_TRADITIONAL_SEALED == 1 && omnicode::UNIT_OMNICODE_SEALED == 1                          // | || [A.5] PS_S1B    ||
     { 1 } else { -2 };                                                                                               // | || [A.5] PS_S1     ||
     let active = unit_languages_active_mask();                                                                       // | || [A.5] PS_ACT    ||

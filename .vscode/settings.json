@@ -8,11 +8,11 @@
     // @id            root.ide.vscode_settings
     // @layer         Root Developer Workstation Configuration (Track 3 / 5 / 7)
     // @archetype     ide_config | operational
-    // @version       0.1.3-dev
-    // @coordinate    13% of Cycle 0 toward 1.0.0
+    // @version       0.2.0-dev
+    // @coordinate    20% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
     // @created       2026-10-07
-    // @updated       2026-12-16
+    // @updated       2026-12-29
     // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
@@ -21,14 +21,14 @@
     //                2. Option A Geometry (143 visible + 1 Unix LF = 144 B = 2^4 * 3^2):
     //                   72 = exact center (144/2, midpoint of 1..143);
     //                   80 = legacy banner/beam reference; 100 = active code ceiling;
-    //                   121 = Lucas L(10)=11^2 Inner Room wall; 124 = `||` pillar edge;
+    //                   121 = Lucas L(10)=11^2 Inner Room wall; 124 = double-pipe pillar;
     //                   140 = transitional legacy hull; 143 = Option A Sovereign wall.
     //                3. Host PC Display Calibration (Dell Inspiron 16 5640 `eDP-1`):
-    //                   Physical 2560x1600 @ 120.002 Hz (340x220mm), GNOME scale 4/3 (133.33%)
-    //                   -> 1920x1200 logical CSS px. `Ubuntu Sans Mono 13px` = 7.2812 px/char:
+    //                   Physical 2560x1600 @ 120.002 Hz (340x220mm), GNOME scale 4/3
+    //                   -> 1920x1200 logical CSS px. `Ubuntu Sans Mono 13px` (7.28px/ch):
     //                   143 cols = 1041.22 px + ~78 px gutter = 1119.2 px.
-    //                   Horizontal snap: 48 Activity + 256 Explorer + 1184 Editor + 432 Chat = 1920.
-    //                   Vertical snap: ~120 Chrome + 240 Bottom Terminal (12px) + ~840 Editor (42 lines).
+    //                   Snap: 48 Activity + 256 Explorer + 1184 Editor + 432 Chat = 1920.
+    //                   Vert: ~120 Chrome + 240 Bottom Terminal (12px) + ~840 Editor.
     //                4. Zero hardcoded user-home paths (${workspaceFolder}); strict LF (\n).
     // =========================================================================
 
@@ -72,7 +72,7 @@
     //   80  -> Legacy 5-Block divider / beam reference
     //   100 -> Active code lane ceiling inside framed cards
     //   121 -> Lucas L(10) = 11^2 = 121 Inner Room right wall
-    //   124 -> Sovereign Pillar `||` right edge (cols 123..124)
+    //   124 -> Sovereign Pillar double-pipe right edge (cols 123..124)
     //   140 -> Transitional legacy Vault hull reference
     //   143 -> Option A Sovereign Outer Hull (+ 1 B LF = 144 B hard ceiling)
     "editor.rulers": [
@@ -90,7 +90,7 @@
     "editor.insertSpaces": true,
     "editor.lineNumbers": "on",
     "editor.folding": true,
-    "terminal.integrated.fontFamily": "'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace",
+    "terminal.integrated.fontFamily": "'Ubuntu Sans Mono', 'Liberation Mono', monospace",
     "terminal.integrated.fontSize": 12,
     "terminal.integrated.profiles.linux": {
         "CPI-SI Level 2 Sandbox": {
@@ -99,18 +99,23 @@
             "icon": "shield"
         },
         "CPI-SI Zellij Agent Workbench": {
-            "path": "${workspaceFolder}/scripts/cpi_si_tui.sh",
+            "path": "${workspaceFolder}/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/cpi_si_tui.sh",
             "args": ["--launch"],
             "icon": "layout"
         },
-        "CPI-SI Open-Era (Gemma 4 Primary)": {
-            "path": "${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh",
-            "args": ["cli", "--family", "gemma"],
+        "CPI-SI Open-Era Workbench (Zellij + OpenCode)": {
+            "path": "${workspaceFolder}/omnicode/.[open-source-era]/runners/tui.sh",
+            "args": ["--launch"],
             "icon": "sparkle"
         },
-        "CPI-SI Open-Era (Qwen 3.5 Test Bench)": {
+        "CPI-SI Open-Era (OpenCode Direct TUI)": {
+            "path": "${workspaceFolder}/omnicode/.[open-source-era]/runners/tui.sh",
+            "args": ["--opencode"],
+            "icon": "terminal"
+        },
+        "CPI-SI Open-Era (Continuity Doctor)": {
             "path": "${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh",
-            "args": ["cli", "--family", "qwen"],
+            "args": ["doctor"],
             "icon": "beaker"
         }
     },
@@ -389,7 +394,7 @@
     "rust-analyzer.linkedProjects": [
         "Cargo.toml",
         "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml",
-        "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml",
+  "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml",
         "Tenebris-and-Lux/tools/Cargo.toml"
     ],
 
@@ -401,7 +406,7 @@
     // ( Workspace Watcher Isolation, Search Hygiene & Trailing Whitespace )
     // =========================================================================
     // Verify valid JSONC & zero hardcoded user paths in active settings:
-    //   grep -v '//' .vscode/settings.json | grep -n '/home/' || echo "PASS"
+    //   grep -v '//' .vscode/settings.json | grep -n '/home/' ; echo "CHECK_DONE"
     "files.trimTrailingWhitespace": true,
     "files.insertFinalNewline": true,
     "files.watcherExclude": {

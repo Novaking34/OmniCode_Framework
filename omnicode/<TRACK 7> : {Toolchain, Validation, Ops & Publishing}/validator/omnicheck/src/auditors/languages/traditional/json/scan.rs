@@ -765,8 +765,10 @@ pub fn scan_json_source(src: &str, max_cols: usize) -> JsonScanOutcome {        
     for (idx, line) in src.lines().enumerate() {                                                                     // | || [B.2] SCN_LP    ||
         let ln = idx + 1;                                                                                            // | || [B.2] SCN_LN    ||
         let len = line.chars().count();                                                                              // | || [B.2] SCN_LEN   ||
-        if len > max_cols { out.width_over_lines.push((ln, len)); }                                                  // | || [B.2] SCN_WD    ||
         let t = line.trim_start();                                                                                   // | || [B.2] SCN_TR    ||
+        let is_v2_seal = t.starts_with("\"scripture_seal\":")                                                        // | || [B.2] SCN_V2A   ||
+            && t.contains("OMNI-SEAL-V2:") && len <= 120;                                                            // | || [B.2] SCN_V2B   ||
+        if len > max_cols && !is_v2_seal { out.width_over_lines.push((ln, len)); }                                   // | || [B.2] SCN_WD    ||
         if t.starts_with("//") || t.starts_with("/*") || t.starts_with('#') {                                        // | || [B.2] SCN_CM0   ||
             out.comment_lines.push(ln);                                                                              // | || [B.2] SCN_CM1   ||
         }                                                                                                            // | || [B.2] SCN_CME   ||

@@ -242,14 +242,14 @@ in C/Rust code (`macro_cpi` + `micro_si`, passing batons strictly when `final_t4
    (6-Question Gate + 3-Mod Period of Grace) on any red test.
 3. **Recover (`Restorer`):** Move forward in time (`t -> t + 1`) and verify strictly the bound
    `micro`/`minor` pack plus its 1-layer-up `A.4` seam.
-4. **Track 7 `omnicheck` DAR Agent (`Rungs 0..8 + Wings 7A..7C` `0x07FF`):** Seals `build.rs`
-   (`0x0001`), `error/` (`0x0002`, `302` presets, `Tryte5Trunk`, `6B` `OmniDiagCode`,
-   `DarRepairTicket`, `StructuredLogRecord`), `common/` (`0x0004`), `core.rs` (`0x0008`), `rules/`
-   (`0x0010`), `scripture/` (`0x0020` incl. local `--close` V2-sealed `cipher.rs`), `framework/`
-   (`0x0040`), `fmt/` (`0x0080`, `24` profiles / `108` embedded + in-process `OnceLock`/mtime
-   cache), `languages/{traditional,omnicode}` (`0x0100`/`0x0200`), and `track/` + `auditors/mod.rs`
-   (`0x0400`, `23` capsules) across `1,113` Mode A / `1,107` Mode B Rust tests
-   ([journals/][silas-journals] `journal_039..041`).
+4. **Track 7 `omnicheck` DAR Agent (`Rungs 0..12 + Wings 7A..7C` `0x7FFF`):** Seals `build.rs`
+   (`0x3FFF` compile-time Proof Sheet), `error/` (`346` presets, `Tryte5Trunk`, `6B`
+   `OmniDiagCode`, `DarRepairTicket`, `StructuredLogRecord`), `common/`, `core.rs`, `rules/`
+   (disk parity cache), `scripture/` (corpus/ledger/V2 unseal caches + local `--close` V2-sealed
+   `cipher.rs`), `framework/`, `fmt/` (`24` profiles / `108` embedded + profile cache),
+   `languages/{traditional,omnicode}`, `track/` + `auditors/mod.rs` (`23` capsules), `cli/` (`32`
+   verbs), and `bin/omnitool/` (`7` stages) across `[profile.dev] opt-level = 1` and `1,173` Mode
+   A / `1,167` Mode B Rust tests ([journals/][silas-journals] `journal_039..041`).
 
 ### 5.1 Executable `16B` `A.5` Proof Sheets & 5.2 Clean Water Filter
 
@@ -258,10 +258,10 @@ fail-fast baton short-circuiting (`earned_baton != 0`), **(3)** `O(1)` DAR fault
 `criteria_mask`, **(4)** compile-time shift-left (`const`/`constexpr`), and **(5)** typed POD
 assertions with lockstep `1:1` unit-test URUO.
 
-The **Clean Water Filter** (`functional -> unit -> integrated -> system`, `0x07FE`) parrots `src/`
-at four distinct altitudes: `functional/` `1:1` to each source file (`276` diag links), `unit/`
-folder meshes (`60` links), `integrated/` cross-rung ladders (`76` links), and `system/` subsystem
-benches (`74` links), anchored on `tests/common/` (`E-AUDT-0011..0033`) and staged by
+The **Clean Water Filter** (`functional -> unit -> integrated -> system`, `0x0FFE`) parrots `src/`
+at four distinct altitudes: `functional/` `1:1` to each source file (`308` diag links), `unit/`
+folder meshes (`76` links), `integrated/` cross-rung ladders (`88` links), and `system/` subsystem
+benches (`86` links), anchored on `tests/common/` (`E-AUDT-0011..0033`) and staged by
 `can_advance_filter_stage`.
 <!-- ------------------------------------------------------------------ end::theorem-mechanics[] -->
 <!-- ---[ T.3: FIELD LAWS & SEAMS ]---------------------------------------- tag::theorem-seams[] -->
@@ -357,7 +357,7 @@ omnicode/target/release/omnicheck md -v .agents/skills/cpi-si-testing-and-dar/SK
 ### 8.3 Falsification Criteria
 
 * [x] `cpi-si skills`, `boot`, `audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
-* [x] Every test tier maps cleanly onto the 4-stage Clean Water Filter (`0x07FE` across `4` tiers).
+* [x] Every test tier maps cleanly onto the 4-stage Clean Water Filter (`0x0FFE` across `4` tiers).
 * [x] Two-Rail digests (`RawBytes` vs `SemanticCode`) keep metadata edits from invalidating code.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->

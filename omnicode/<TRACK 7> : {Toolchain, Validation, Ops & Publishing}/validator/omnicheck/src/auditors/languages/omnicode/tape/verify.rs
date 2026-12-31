@@ -359,6 +359,11 @@ pub(crate) fn audit_tape_inner(                                                 
         );                                                                                                           // | || [B.1] AIN_OO4   ||
     }                                                                                                                // | || [B.1] AIN_OOE   ||
     for kw in &scan.missing_spine {                                                                                  // | || [B.1] AIN_MS0   ||
+        let req = rules.tape_spine.iter().position(|s| s == kw)                                                      // | || [B.1] AIN_MR0   ||
+            .is_none_or(|i| i >= 5 || scope.has_block(i + 1));                                                       // | || [B.1] AIN_MR1   ||
+        if !req {                                                                                                    // | || [B.1] AIN_MR2   ||
+            continue;                                                                                                // | || [B.1] AIN_MR3   ||
+        }                                                                                                            // | || [B.1] AIN_MR4   ||
         report.push_coded_error(                                                                                     // | || [B.1] AIN_MS1   ||
             path, None, DIAG_OMNI_TAPE_SPINE_ORDER,                                                                  // | || [B.1] AIN_MS2   ||
             format!("Tape missing mandatory top-level '{kw}' envelope section"),                                     // | || [B.1] AIN_MS3   ||
@@ -376,11 +381,11 @@ pub(crate) fn audit_tape_inner(                                                 
         );                                                                                                           // | || [B.1] AIN_FL4   ||
     }                                                                                                                // | || [B.1] AIN_BRE   ||
     let kind = MetadataFileKind::OmniTape;                                                                           // | || [B.1] AIN_KND   ||
-    audit_metadata_scoped(path, &text, kind, rules, scope, report);                                                  // | || [B.1] AIN_FW1   ||
-    audit_opening_scoped(path, &text, kind, rules, scope, report);                                                   // | || [B.1] AIN_FW2   ||
-    audit_body_scoped(path, &text, kind, rules, scope, report);                                                      // | || [B.1] AIN_FW3   ||
-    audit_audit_scoped(path, &text, kind, rules, scope, report);                                                     // | || [B.1] AIN_FW4   ||
-    audit_closing_scoped(path, &text, kind, rules, scope, report);                                                   // | || [B.1] AIN_FW5   ||
+    if scope.has_block(1) { audit_metadata_scoped(path, &text, kind, rules, scope, report); }                        // | || [B.1] AIN_FW1   ||
+    if scope.has_block(2) { audit_opening_scoped(path, &text, kind, rules, scope, report); }                         // | || [B.1] AIN_FW2   ||
+    if scope.has_block(3) { audit_body_scoped(path, &text, kind, rules, scope, report); }                            // | || [B.1] AIN_FW3   ||
+    if scope.has_block(4) { audit_audit_scoped(path, &text, kind, rules, scope, report); }                           // | || [B.1] AIN_FW4   ||
+    if scope.has_block(5) { audit_closing_scoped(path, &text, kind, rules, scope, report); }                         // | || [B.1] AIN_FW5   ||
     let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("tape");                                           // | || [B.1] AIN_EXT   ||
     report.push_trace(                                                                                               // | || [B.1] AIN_TR0   ||
         trace_tag, path,                                                                                             // | || [B.1] AIN_TR1   ||

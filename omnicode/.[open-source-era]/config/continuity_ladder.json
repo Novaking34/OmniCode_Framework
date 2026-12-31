@@ -1,22 +1,135 @@
 {
   "block_1_metadata": {
-    "project": "OmniCode Framework / Big House Ecosystem",
+    "_doc": {
+      "room": "BLOCK 1: METADATA VAULT (M.0..M.9 | Pure RFC-8259 Continuity Ladder Contract)",
+      "what": "Anchors identity, chassis floors, seams, and ALGO-02 V2 witness in pure JSON.",
+      "why": "Pure RFC-8259 JSON forbids comments, so co-located _doc keys carry contract law.",
+      "how": "Keep block_1_metadata..block_5_closing ordered; audit via omnicheck json -v."
+    },
+    "_tiers": {
+      "min_req": [
+        "project", "file", "id", "version", "role", "wx_safe", "invariants", "grounding"
+      ],
+      "standard": [
+        "m0_index", "group", "layer", "archetype", "coordinate", "interface_rev", "created",
+        "updated", "author", "repository", "system", "maturity", "chassis", "scale", "seams",
+        "tri_audience", "metadata_contract"
+      ],
+      "optional": ["envelope", "tags"]
+    },
+    "m0_index": {
+      "grain": "STRUCTURED_JSON_OBJECT",
+      "rfc_standard": "RFC_8259_COMMENTLESS",
+      "blocks": [
+        "block_1_metadata",
+        "block_2_opening",
+        "block_3_body",
+        "block_4_audit",
+        "block_5_closing"
+      ]
+    },
+    "project": "OmniCode Framework / MillenniumOS (Big House Ecosystem)",
     "file": "omnicode/.[open-source-era]/config/continuity_ladder.json",
     "id": "omnicode.open_source_era.config.continuity_ladder",
-    "layer": "Layer 0: Open-Source-Era Continuity Data Contract",
+    "group": "omnicode.open_source_era",
+    "layer": "Layer 0: Open-Source-Era Hybrid Online-to-Offline Continuity Ladder Contract",
+    "archetype": "json_contract | wx_safe | commentless_rfc8259 | continuity_ladder",
     "version": "0.2.0-dev",
+    "coordinate": "20% of Cycle 0 toward 1.0.0",
     "interface_rev": "Rev 5",
-    "date": "2026-12-25",
+    "created": "2026-12-19",
+    "updated": "2026-12-29",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
-    "role": "Hybrid Online/Offline Multimodal Continuity Ladder (Gemma 4 Primary + Qwen 3.5 Fallback)",
+    "repository": "https://github.com/Novaking34/OmniCode_Framework",
+    "system": "OmniCode Open-Source-Era Continuity Router & 3-MCP Constellation (omni-era)",
+    "role": "Hybrid Online/Offline Ladder (Gemma 4 + Qwen 3.5 + DeepSeek-R1 4-Seat Local)",
+    "maturity": "RFC-8259 5-Block Active (<=100 cols; zero comments; +1:STANDARD)",
+    "chassis": "pure-json | RFC-8259 | 7-bit-ASCII | LF | wx_safe=true | zero-secrets",
+    "scale": "O(R) bounded rung walk over 3 tracks (gemma, qwen, reasoning) into local Ollama",
+    "wx_safe": true,
+    "envelope": {
+      "halt": -2,
+      "min": "4K local ctx / >=3072 MiB RAM reserve",
+      "ideal": "16K local ctx / 192K cloud ctx",
+      "max": "32K local ctx / 256K cloud ctx"
+    },
+    "tags": [
+      "domain:json",
+      "class:json_contract",
+      "rfc8259:true",
+      "wx_safe:true",
+      "offline_season:ready"
+    ],
+    "seams": {
+      "loader": "omnicode/.[open-source-era]/era/common/types.go",
+      "router": "omnicode/.[open-source-era]/era/proxy/server.go",
+      "bios_bridge": "omnicode/.[open-source-era]/era/bios/bios_bridge.go"
+    },
     "invariants": [
-      "1. Universal 5-Block JSON lifecycle protocol enforced.",
-      "2. Zero API keys stored here; credentials resolve strictly by env var name.",
+      "1. Strictly valid RFC-8259 JSON (<= 100 cols; zero comments; ordered blocks 1..5).",
+      "2. Zero API keys stored here; credentials resolve strictly by env_var name.",
       "3. Hardware safety floor: >=3072 MiB system RAM and >=350 MiB display VRAM.",
-      "4. Automatic fall-down from online endpoints to local Ollama on any fault."
-    ]
+      "4. Every track terminates in local Ollama rungs with automatic fault fall-down."
+    ],
+    "grounding": {
+      "kjv": "Psalms 62:7",
+      "web": "Psalms 94:22",
+      "principle": "Ordered online-to-local rungs hold steady across cloud outages safely."
+    },
+    "tri_audience": {
+      "everyday_builders": "Maps online AI down to offline local models automatically on outage.",
+      "intermediate_developers": "Declares 3 tracks, MIN/IDEAL/MAX corridors & env_var bindings.",
+      "senior_engineers_and_agents": "Governs StructuredJsonObject 5-Block +1:STANDARD contract."
+    },
+    "metadata_contract": {
+      "archetype": "json_metadata.contract",
+      "grain": "structured_json_object",
+      "rfc8259": true,
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    }
   },
   "block_2_opening": {
+    "_doc": {
+      "room": "BLOCK 2: OPENING BLOCK (O.0..O.6 | Router Bounds, Hardware Guards & Corridors)",
+      "what": "Pins loopback router defaults, Inspiron 16 5640 RAM/VRAM floors & context bands.",
+      "why": "Keeps non-headless Wayland desktop and MX570 A safe before any rung executes.",
+      "how": "Loaded & validated by era/common/types.go (ValidateLadderDoc & NormalizeLadderDoc)."
+    },
+    "_tiers": {
+      "min_req": ["o0_index", "scope", "pins", "intake_posture"],
+      "standard": ["_doc", "airlock", "tiers", "tri_audience_model"],
+      "optional": ["router_defaults", "hardware_guards", "envelope_policy"]
+    },
+    "o0_index": {
+      "class": "json_opening.contract",
+      "chambers": ["scope", "airlock", "pins", "tiers", "tri_audience_model", "intake_posture"]
+    },
+    "scope": {
+      "surfaces": ["local_workstation", "opencode_tui", "zed_acp", "antigravity_ide"],
+      "read_only_data": true,
+      "secrets_permitted": false
+    },
+    "airlock": {
+      "wx_safe": true,
+      "python_allowed": false,
+      "zero_deps": true,
+      "rfc8259_strict": true
+    },
+    "pins": {
+      "interface_rev": 5,
+      "max_line_cols": 100,
+      "min_tier_id": 0,
+      "ideal_tier_id": 1,
+      "max_tier_id": 2
+    },
+    "tiers": {
+      "min": { "id": 0, "label": "MIN", "local_ctx": 4096, "reserve_mib": 3072 },
+      "ideal": { "id": 1, "label": "IDEAL", "local_ctx": 16384, "reserve_mib": 3072 },
+      "max": { "id": 2, "label": "MAX", "local_ctx": 32768, "reserve_mib": 3072 }
+    },
     "schema_id": "omnicode.open_source_era.continuity_ladder.v1",
     "router_defaults": {
       "host": "127.0.0.1",
@@ -25,7 +138,7 @@
       "primary_family": "gemma",
       "online_connect_timeout_sec": 10,
       "online_header_timeout_sec": 35,
-      "local_header_timeout_sec": 180
+      "local_header_timeout_sec": 300
     },
     "hardware_guards": {
       "desktop_ram_reserve_mb": 3072,
@@ -49,14 +162,71 @@
         "buffer_tokens": 65536,
         "preserve_recent_msgs": 8
       }
+    },
+    "tri_audience_model": {
+      "everyday_builders": "Locks 3 GiB desktop RAM and 350 MiB VRAM safety cushions first.",
+      "intermediate_developers": "Defines :11435 defaults, timeouts & MIN/IDEAL/MAX corridors.",
+      "senior_engineers_and_agents": "Anchors Static X bounds for ValidateLadderDoc & TagCache."
+    },
+    "intake_posture": {
+      "class": "json_opening.contract",
+      "wx_safe": true,
+      "python_allowed": false,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
     }
   },
   "block_3_body": {
+    "_doc": {
+      "room": "BLOCK 3: BODY BLOCK (B.0..B.3 | 3-Track Online-to-4-Seat Local Continuity Ladder)",
+      "what": "Declares gemma, qwen, and reasoning tracks terminating in 4 local Ollama seats.",
+      "why": "Every online outage drops seamlessly into calibrated 16 GiB local models on :11434.",
+      "how": "Uses env_var names only; :11435 TagCache skips unpulled local seats automatically."
+    },
+    "_tiers": {
+      "min_req": ["b0_order_map", "primary_spec", "tracks", "body_contract"],
+      "standard": ["_doc", "operational_rules", "tri_audience_why"],
+      "optional": ["surface_mappings"]
+    },
+    "b0_order_map": {
+      "class": "json_body.contract",
+      "sections": ["primary_spec", "operational_rules", "tracks", "tri_audience_why"]
+    },
+    "primary_spec": {
+      "primary_track": "gemma",
+      "local_seats": [
+        "silas-gemma4-e4b",
+        "silas-qwen35-9b",
+        "silas-gemma4-12b",
+        "silas-deepseek-r1-8b"
+      ],
+      "required_languages": ["c", "rust", "go", "bash"],
+      "forbidden_durable_languages": ["python"]
+    },
+    "operational_rules": {
+      "online_requires_https": true,
+      "credentials_via_env_var_only": true,
+      "zero_hardcoded_secrets": true,
+      "auto_skip_unpulled_local_tags": true
+    },
     "tracks": {
       "gemma": {
         "alias": "silas-gemma",
-        "description": "Gemma 4 Primary Track: Online AI Studio Gemma 4 -> Optional Cloud -> Local Gemma 4 E4B -> Local Qwen 3.5 9B",
+        "description": "Gemma/Gemini Primary: AI Studio -> Groq -> GitHub -> OR:free -> Local",
         "rungs": [
+          {
+            "id": "online_aistudio_gemini_flash",
+            "location": "online",
+            "provider": "google_ai_studio",
+            "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "model": "gemini-2.5-flash",
+            "fallback_model": "gemma-4-31b-it",
+            "env_var": "GEMINI_API_KEY",
+            "auth_scheme": "dual_x_goog_and_bearer",
+            "modalities": ["text", "vision"],
+            "supports_tools": true
+          },
           {
             "id": "online_aistudio_gemma4",
             "location": "online",
@@ -64,19 +234,43 @@
             "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
             "model": "gemma-4-31b-it",
             "fallback_model": "gemma-4-26b-a4b-it",
-            "api_key_env": "GEMINI_API_KEY",
+            "env_var": "GEMINI_API_KEY",
             "auth_scheme": "dual_x_goog_and_bearer",
             "modalities": ["text", "vision"],
             "supports_tools": true
           },
           {
-            "id": "online_vertex_express_gemma4",
+            "id": "online_groq_free_lpu",
             "location": "online",
-            "provider": "vertex_express",
-            "base_url": "https://aiplatform.googleapis.com/v1/projects/{GOOGLE_CLOUD_PROJECT}/locations/global/endpoints/openapi",
-            "model": "google/gemma-4-31b-it",
-            "fallback_model": "google/gemma-4-26b-a4b-it",
-            "api_key_env": "VERTEX_API_KEY",
+            "provider": "groq",
+            "base_url": "https://api.groq.com/openai/v1",
+            "model": "llama-3.3-70b-versatile",
+            "fallback_model": "qwen/qwen3-32b",
+            "env_var": "GROQ_API_KEY",
+            "auth_scheme": "bearer",
+            "modalities": ["text"],
+            "supports_tools": true
+          },
+          {
+            "id": "online_github_models",
+            "location": "online",
+            "provider": "github_models",
+            "base_url": "https://models.github.ai/inference",
+            "model": "openai/gpt-4.1-mini",
+            "fallback_model": "meta/Llama-4-Scout-17B-16E-Instruct",
+            "env_var": "GITHUB_TOKEN",
+            "auth_scheme": "bearer",
+            "modalities": ["text", "vision"],
+            "supports_tools": true
+          },
+          {
+            "id": "online_openrouter_free_gemma4",
+            "location": "online",
+            "provider": "openrouter",
+            "base_url": "https://openrouter.ai/api/v1",
+            "model": "google/gemma-4-31b-it:free",
+            "fallback_model": "google/gemma-4-26b-a4b-it:free",
+            "env_var": "OPENROUTER_API_KEY",
             "auth_scheme": "bearer",
             "modalities": ["text", "vision"],
             "supports_tools": true
@@ -88,19 +282,7 @@
             "base_url": "https://ollama.com/v1",
             "model": "gemma4:31b",
             "fallback_model": "gemma4:cloud",
-            "api_key_env": "OLLAMA_API_KEY",
-            "auth_scheme": "bearer",
-            "modalities": ["text", "vision"],
-            "supports_tools": true
-          },
-          {
-            "id": "online_openrouter_gemma4",
-            "location": "online",
-            "provider": "openrouter",
-            "base_url": "https://openrouter.ai/api/v1",
-            "model": "google/gemma-4-31b-it",
-            "fallback_model": "google/gemma-4-26b-a4b-it",
-            "api_key_env": "OPENROUTER_API_KEY",
+            "env_var": "OLLAMA_API_KEY",
             "auth_scheme": "bearer",
             "modalities": ["text", "vision"],
             "supports_tools": true
@@ -111,8 +293,18 @@
             "provider": "opencode_go",
             "base_url": "https://opencode.ai/zen/v1",
             "model": "gemma-4-31b-it",
-            "api_key_env": "OPENCODE_API_KEY",
+            "env_var": "OPENCODE_API_KEY",
             "auth_scheme": "bearer",
+            "modalities": ["text", "vision"],
+            "supports_tools": true
+          },
+          {
+            "id": "local_gemma4_12b",
+            "location": "local",
+            "provider": "ollama_local",
+            "base_url": "http://127.0.0.1:11434/v1",
+            "model": "silas-gemma4-12b",
+            "fallback_model": "gemma4:12b",
             "modalities": ["text", "vision"],
             "supports_tools": true
           },
@@ -150,7 +342,7 @@
       },
       "qwen": {
         "alias": "silas-qwen",
-        "description": "Qwen 3.5 CPI-SI Evaluation Track: Optional Online Qwen -> Local Qwen 3.5 9B -> Legacy Floor",
+        "description": "Qwen 3.5 -SI Bench: Online Qwen -> Local Qwen 3.5 9B -> DeepSeek-R1 8B",
         "rungs": [
           {
             "id": "online_openrouter_qwen",
@@ -159,7 +351,7 @@
             "base_url": "https://openrouter.ai/api/v1",
             "model": "qwen/qwen3.5-122b-a10b",
             "fallback_model": "qwen/qwen3-coder",
-            "api_key_env": "OPENROUTER_API_KEY",
+            "env_var": "OPENROUTER_API_KEY",
             "auth_scheme": "bearer",
             "modalities": ["text", "vision"],
             "supports_tools": true
@@ -171,7 +363,7 @@
             "base_url": "https://ollama.com/v1",
             "model": "qwen3-coder:480b-cloud",
             "fallback_model": "qwen3.5:35b",
-            "api_key_env": "OLLAMA_API_KEY",
+            "env_var": "OLLAMA_API_KEY",
             "auth_scheme": "bearer",
             "modalities": ["text", "vision"],
             "supports_tools": true
@@ -184,6 +376,16 @@
             "model": "silas-qwen35-9b",
             "fallback_model": "qwen3.5:9b",
             "modalities": ["text", "vision"],
+            "supports_tools": true
+          },
+          {
+            "id": "local_deepseek_r1_8b",
+            "location": "local",
+            "provider": "ollama_local",
+            "base_url": "http://127.0.0.1:11434/v1",
+            "model": "silas-deepseek-r1-8b",
+            "fallback_model": "deepseek-r1:8b",
+            "modalities": ["text"],
             "supports_tools": true
           },
           {
@@ -207,18 +409,198 @@
             "supports_tools": false
           }
         ]
+      },
+      "reasoning": {
+        "alias": "silas-local-deepseek",
+        "description": "Offline Deductive -SI DAR Track: DeepSeek-R1 8B -> Gemma 4 12B -> Qwen 9B",
+        "rungs": [
+          {
+            "id": "local_deepseek_r1_8b",
+            "location": "local",
+            "provider": "ollama_local",
+            "base_url": "http://127.0.0.1:11434/v1",
+            "model": "silas-deepseek-r1-8b",
+            "fallback_model": "deepseek-r1:8b",
+            "modalities": ["text"],
+            "supports_tools": true
+          },
+          {
+            "id": "local_gemma4_12b",
+            "location": "local",
+            "provider": "ollama_local",
+            "base_url": "http://127.0.0.1:11434/v1",
+            "model": "silas-gemma4-12b",
+            "fallback_model": "gemma4:12b",
+            "modalities": ["text", "vision"],
+            "supports_tools": true
+          },
+          {
+            "id": "local_qwen35_9b",
+            "location": "local",
+            "provider": "ollama_local",
+            "base_url": "http://127.0.0.1:11434/v1",
+            "model": "silas-qwen35-9b",
+            "fallback_model": "qwen3.5:9b",
+            "modalities": ["text", "vision"],
+            "supports_tools": true
+          },
+          {
+            "id": "local_gemma4_e4b",
+            "location": "local",
+            "provider": "ollama_local",
+            "base_url": "http://127.0.0.1:11434/v1",
+            "model": "silas-gemma4-e4b",
+            "fallback_model": "gemma4:e4b",
+            "modalities": ["text", "vision", "audio"],
+            "supports_tools": true
+          }
+        ]
       }
+    },
+    "tri_audience_why": {
+      "everyday_builders": "Keeps online and offline AI tracks organized in one safe ladder.",
+      "intermediate_developers": "Adds 12B architect and R1 8B DAR seats with automatic fallback.",
+      "senior_engineers_and_agents": "Binds 3-track rung topology to json_body.contract cleanly."
+    },
+    "body_contract": {
+      "class": "json_body.contract",
+      "archetype": "data_contract",
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
     }
   },
   "block_4_audit": {
+    "_doc": {
+      "room": "BLOCK 4: AUDIT PROCEDURES BLOCK (A.0..A.6 | 4-Section Ladder Verification)",
+      "what": "Declares 4-section verification checks, DAR links, and Proof Sheet posture.",
+      "why": "Pure JSON cannot execute code, so Block 4 pins exact contracts verified by Go/Rust.",
+      "how": "Verified via omnicheck json -v, ValidateLadderDoc(), and go test -race ./tests/..."
+    },
+    "_tiers": {
+      "min_req": [
+        "a0_qa_index", "a1_always_pass", "a2_never_fail", "a5_proof_sheet", "audit_contract"
+      ],
+      "standard": ["_doc", "a3_live_invariants", "a4_emergence_probes", "verification_rules"],
+      "optional": ["dar_map"]
+    },
+    "a0_qa_index": {
+      "class": "json_audit.contract",
+      "sections": [
+        "a1_always_pass", "a2_never_fail", "a3_live_invariants", "a4_emergence_probes"
+      ]
+    },
+    "a1_always_pass": [
+      "jq empty and omnicheck json -v exit 0 with zero parse errors or trailing commas.",
+      "All five ordered root keys block_1_metadata..block_5_closing exist cleanly.",
+      "Every line is <= 100 columns, 7-bit ASCII, Unix LF, and wx_safe=true."
+    ],
+    "a2_never_fail": [
+      "Rejects //, /* */, or # comments inside pure RFC-8259 JSON.",
+      "Rejects hardcoded credentials; every online rung binds an env_var name only.",
+      "Rejects tracks lacking local Ollama fallback or violating RAM/VRAM floors."
+    ],
+    "a3_live_invariants": {
+      "rfc8259_valid": true,
+      "zero_comments": true,
+      "max_line_cols": 100,
+      "zero_secrets": true,
+      "desktop_ram_reserve_mb_min": 3072,
+      "vram_display_floor_mb_min": 350,
+      "python_allowed": false
+    },
+    "a4_emergence_probes": [
+      "era/common.LoadLadderDoc normalizes env_var <-> api_key_env and passes ValidateLadderDoc.",
+      "era/proxy.ContinuityProxy skips unpulled local tags and falls down smoothly on HTTP 503."
+    ],
     "verification_rules": [
-      "Every online rung specifies a non-empty api_key_env and https:// base_url.",
+      "Every online rung specifies a non-empty env_var name and https:// base_url.",
       "Every track terminates in local Ollama rungs with zero network dependency.",
       "hardware_guards.desktop_ram_reserve_mb >= 3072 and vram_display_floor_mb >= 350."
-    ]
+    ],
+    "dar_map": [
+      { "sec": "A.1", "diag": "E-LANG-1001", "target": "rfc8259", "restore": "jq empty" },
+      { "sec": "A.2", "diag": "E-LANG-1002", "target": "5block", "restore": "order B1..B5" },
+      { "sec": "A.3", "diag": "E-ERA-0105", "target": "ram_vram", "restore": ">=3072/350" },
+      { "sec": "A.4", "diag": "E-ERA-0101", "target": "ladder", "restore": "local fallback" }
+    ],
+    "a5_proof_sheet": {
+      "sec1_always_pass": "+1:CLEAR",
+      "sec2_never_fail": "+1:CLEAR",
+      "sec3_assertions": "+1:CLEAR",
+      "sec4_emergence": "+1:CLEAR",
+      "validity": "VALID",
+      "soundness": "SOUND",
+      "t4_verdict": "+1:PROCEED"
+    },
+    "audit_contract": {
+      "class": "json_audit.contract",
+      "verify": true,
+      "validate": true,
+      "four_sections": true,
+      "proof_sheet": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    }
   },
   "block_5_closing": {
+    "_doc": {
+      "room": "BLOCK 5: CLOSING BLOCK (C.0..C.5 | Readiness, Quad-State Witness & Contract)",
+      "what": "Binds Proof Sheet readiness, quad-state exits, commit gate & triadic witness.",
+      "why": "Gives humans and validators one calm exit contract in strict RFC-8259 JSON.",
+      "how": "Keep witness_proceed..witness_halt & closing_contract synced with block_4_audit."
+    },
+    "_tiers": {
+      "min_req": ["c0_closing_ledger", "c1_readiness", "c5_triadic_witness", "closing_contract"],
+      "standard": ["_doc", "c2_quad_state_verdicts", "c3_earned_baton", "c4_commit_gate"],
+      "optional": ["status", "navigation"]
+    },
+    "c0_closing_ledger": {
+      "class": "json_closing.contract",
+      "flow": "PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS"
+    },
+    "c1_readiness": {
+      "is_ready": true,
+      "proof_bound": true,
+      "t4_state": "+1:PROCEED"
+    },
+    "c2_quad_state_verdicts": {
+      "proceed": "+1:PROCEED -> RFC-8259 valid, 3 tracks & 4 local seats sealed cleanly",
+      "await": "0:AWAIT -> Unpulled local seat skipped cleanly by :11435 TagCache",
+      "rollback": "-1:ROLLBACK -> Width > 100 cols or missing env_var/https rung caught",
+      "halt": "NULL:HALT -> RAM < 3072 MiB, VRAM < 350 MiB, or secret leak stops closed"
+    },
+    "c3_earned_baton": {
+      "status": "CONTINUITY_LADDER_SEALED",
+      "reconcile": "block_1 -> block_2 -> block_3 -> block_4 -> block_5"
+    },
+    "c4_commit_gate": {
+      "commit_mode": "pass_on",
+      "requires_valid_json": true,
+      "requires_zero_comments": true,
+      "requires_zero_secrets": true
+    },
+    "c5_triadic_witness": {
+      "witness_proceed": "Valid RFC-8259 5-Block ladder with 4-seat local continuity clear.",
+      "witness_await": "Healthy fallback standby when optional local seats are unpulled.",
+      "witness_rollback": "Broken track schema or missing local rung refused cleanly.",
+      "witness_halt": "Hardware reserve breach, illegal comments, or secret leak halts.",
+      "grounding_note": "Psalms 62:7 + Psalms 94:22 (<=100-col RFC-8259 JSON)"
+    },
+    "closing_contract": {
+      "class": "json_closing.contract",
+      "archetype": "data_contract",
+      "t4_state": "+1:PROCEED",
+      "t4_positions": 4,
+      "proof_bound": true,
+      "witness_states": 4,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    },
     "status": "CONTINUITY_LADDER_SEALED (+1:PROCEED)",
-    "navigation": "config/continuity_ladder.json -> era/proxy.go"
+    "navigation": "config/continuity_ladder.json -> era/common/types.go -> era/proxy/server.go"
   }
 }

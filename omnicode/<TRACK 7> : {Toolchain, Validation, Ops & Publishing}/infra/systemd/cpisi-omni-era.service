@@ -1,0 +1,287 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | SYSTEMD OMNI-ERA PROXY SERVICE          | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Tri-Aud | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX, 3-TIER LEGEND & 5-BLOCK SYSTEMD SERVICE MAP (M.0 -> M.1..M.9) | Z=0 INDEX ]-------------+ || [MIN/REQ] M.0   ||
+# || | - [tiers]  [MIN/REQ]=Core bedrock | [STD]=Recommended standard | [OPT/EXT]=Optional systemd unit drawer.         | || [M.0] TIER_KEY  ||
+# || | - [ladder] 5-Block OS Service Anatomy: B1=Metadata/Seal | B2=[Unit] | B3=[Service] | B4=T4 Audit | B5=[Install]. | || [M.0] HIERARCHY ||
+# || | - [syntax] Pure column-1 `#` comment framing (`143` cols); bare active INI lines (`<=100` cols, zero inline `#`).| || [M.0] SYNTAX    ||
+# || | - [M.1..6] Identity/Seams: @project..@wx_safe [MIN/REQ] + @format/@envelope/@tags [OPT/EXT].                     | || [M.0] ITEM_1    ||
+# || | - [M.7..9] Seal/Tri-Aud  : Track 3 KJV+WEB V2 seal, Everyday+Intermediate+Senior/CPI-SI brief & contract.        | || [M.0] ITEM_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [MIN/REQ] M1..3 ||
+# || | ---[ M.1.1: Project & Systemd Unit Lineage ([MIN/REQ]) ]-------------------------------------------------------- | || [M.1.1] LINEAGE ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 7>/infra/systemd/cpisi-omni-era.service                                                    | || [M.1] FILE      ||
+# || | ---[ M.2.1: Identity, Strata & Service Ontology ([STD]) ]------------------------------------------------------- | || [M.2.1] IDENT   ||
+# || | - - [ Group M.2.1.a: Canonical Identifiers & Layer Strata ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.2.1.a   ||
+# || | @id            omnicode.track7.infra.systemd.cpisi_omni_era_service                                              | || [M.2] ID        ||
+# || | @group         track7.infra.systemd                                                                              | || [M.2] GROUP     ||
+# || | @layer         Track 7 Layer 3 (Rank 3) - Systemd User Persistent `:11435` Open-Source-Era Continuity Proxy      | || [M.2] LAYER     ||
+# || | - - [ Group M.2.1.b: Archetype & Passive Service Unit Ontology ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.2.1.b   ||
+# || | @archetype     operational | systemd_service_unit | wx_safe                                                      | || [M.2] KIND      ||
+# || | @ontology      PASSIVE <unit> [ systemd_service_unit ] | 5-Block Column-1 `#` Vault (143 cols) | systemd >= 250  | || [M.2] ONTOLOGY  ||
+# || | ---[ M.3.1: Version, Coordinate & Provenance Lifecycle ([STD]) ]------------------------------------------------ | || [M.3.1] LIFE    ||
+# || | - - [ Group M.3.1.a: Version & Interface Revision Locks ] - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.3.1.a   ||
+# || | @version       0.2.0-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
+# || | @created       2026-12-30                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [MIN/REQ] M4..6 ||
+# || | ---[ M.4.1: Service Ownership & Maturity Posture ([MIN/REQ]) ]-------------------------------------------------- | || [M.4.1] ROLE    ||
+# || | @system        CPI-SI Open-Source-Era Persistent Continuity Proxy (`127.0.0.1:11435`)                            | || [M.4] SYSTEM    ||
+# || | @role          Run Preflight Gate & Serve Loopback `:11435` Cloud-to-Local Continuity Proxy With Untracked Keys  | || [M.4] ROLE      ||
+# || | @maturity      Option A 5-Block Active (V2-sealed; systemd-analyze + omnicheck framework verified)               | || [M.4] MATURITY  ||
+# || | ---[ M.5.1: Chassis Profile, Scale & Optional Unit Drawers ([STD]/[OPT/EXT]) ]---------------------------------- | || [M.5.1] CHASSIS ||
+# || | - - [ Group M.5.1.a: Core Systemd Unit Chassis & Hardening Posture ] - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
+# || | @chassis       systemd >=250 user | Type=simple | Loopback 127.0.0.1:11435 | Restart=on-failure | NoNewPriv=yes  | || [M.5] PROFILE   ||
+# || | @scale         O(1) persistent loopback router loading optional `~/.config/cpisi-era/keys.env` cleanly           | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - [ Group M.5.1.b: Optional Format, Envelope & Custom Tags ([OPT/EXT]) ] - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.b   ||
+# || | @format        systemd_service_unit                                                                              | || [OPT/EXT] FMT   ||
+# || | @envelope      NULL:HALT (2) | MIN=local_ollama_11434 | IDEAL=aistudio_free_tier | MAX=full_multi_tier_cascade   | || [OPT/EXT] ENV   ||
+# || | @tags          domain:systemd class:systemd_service_unit five_block:true wx_safe:true omni_era:true              | || [OPT/EXT] TAGS  ||
+# || | ---[ M.6.1: Directional Seams & Hard Service Invariants ([MIN/REQ]) ]------------------------------------------- | || [M.6.1] SEAMS   ||
+# || | @seams         in: ~/.config/cpisi-era/keys.env | out: .[open-source-era]/runners/run.sh -> 127.0.0.1:11435      | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (column-1 `#` comments; bare `<=100`-col INI lines; zero inline #). | || [M.6] INVAR 1   ||
+# || |                2. Optional EnvironmentFile=-%h/.config/cpisi-era/keys.env; zero secrets ever stored in git.      | || [M.6] INVAR 2   ||
+# || |                3. Binds strictly loopback 127.0.0.1:11435 and falls down gracefully to local Ollama :11434.      | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [MIN/REQ] M.7   ||
+# ||   : @scripture_kjv Leviticus 24:4                                                                                  : || [Z:-1] KJV (0)  ||
+# ||   :   "He shall order the lamps upon the pure candlestick before the LORD continually." [C14.48[-0+0-]]            : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Exodus 37:17                                                                                    : || [Z:-1] WEB (+1) ||
+# ||   :   "He made the lampstand of pure gold. He made the lampstand of beaten work... of one piece with it."          : || [Z:-1] LIGHT    ||
+# ||   :   [C10.191[+0--+]]                                                                                             : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Steady loopback service keeps cloud and local continuity lamps ordered continually              : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:f1074fd789505165e2e20df3:e833debfe275e54500faa0354d602c4fc2d1bd6950a61db9       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [STD] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Keeps Zed IDE, OpenCode, and Ghostty/Zellij connected to one calm local address       : || [M.8] HUMAN     ||
+# ||   :     (`127.0.0.1:11435`) that glides automatically from free Google AI Studio / cloud tiers down to local AI.   : || [M.8] HUMAN+    ||
+# ||   :   For Intermediate Developers: Maps `[Unit]` -> Block 2, `[Service]` -> Block 3 (`EnvironmentFile=-keys.env` + : || [M.8] INTERMED  ||
+# ||   :     `ExecCondition=--audit-only` + `ExecStart=proxy`), T4 journal checks -> Block 4 & `[Install]` -> Block 5.  : || [M.8] INTERMED+ ||
+# ||   :   For Senior Engineers & CPI-SI Agents: V2-sealed 5-Block OS user service (`systemd_service_unit`) binding     : || [M.8] ENGINE    ||
+# ||   :     the 0-dep Go `omni-era` continuity proxy & 3-MCP constellation across online and offline seasons cleanly.  : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [MIN/REQ] M.9   ||
+# ||   : @metadata_contract archetype=systemd_service_unit | modules=10 | seal=V2 | wx_safe=true | no_leak=true         : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                             : || [M.9] CONTRACT+ ||
+# ||   : Identity, 5-Block proxy service anatomy, key-vault isolation & V2 witness locked; yielding Static X to B2.     : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Systemd [Unit] Intake & Guards    | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 [Unit] Identity | O.2 Ordering | O.3 Condition Guard | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Systemd [Unit] Threshold Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------+ || [MIN/REQ] O.0   ||
+# || | - [class]  systemd_opening.service : Maps `[Unit]` metadata, network ordering & `ConditionPathExists` to Intake. | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [MIN/REQ] Unit Identity : Declares `Description=` and canonical Track 7 `Documentation=` URI.         | || [O.0] ITEM_1    ||
+# || | - [O.2]    [STD]     Baton Ordering: Orders `After=network-online.target` with `Wants=` for graceful start.      | || [O.0] ITEM_2    ||
+# || | - [O.3]    [MIN/REQ] 0:AWAIT Guard : `ConditionPathExists=%h/OmniCode/omnicode` skips cleanly when unmounted.    | || [O.0] ITEM_3    ||
+# || | - [O.5..6] [STD]     Tri-Aud/Gate  : Everyday + Intermediate + Senior/CPI-SI model & `@intake_posture`.          | || [O.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1..O.3: [MIN/REQ] Systemd [Unit] Identity, Ordering & 0:AWAIT Precondition | Z=0 THRESHOLD ]---------------+ || [MIN/REQ] O.1   ||
+# || | DOC: WHAT - Binds proxy description, network ordering, and workspace existence precondition cleanly.             | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Starts smoothly on user login and degrades to local Ollama `:11434` even if WAN is offline.          | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Clean column-1 INI directives (`<=100` cols, zero inline `#`) parsed natively by systemd user init.  | || [O.1] DOC_HOW   ||
+# || | ---[ O.1.1: Systemd [Unit] Intake Stanza (Emitted Directly Below Opening Floor) ]------------------------------- | || [O.1.1] UNIT    ||
+# || | - - [ Group O.1.1.a: Description, Network Ordering & Workspace Condition ] - - - - - - - - - - - - - - - - - -   | || [GRP] O.1.1.a   ||
+# || | DIRECTIVES: `[Unit]`, `Description=`, `Documentation=`, `After=network.target`, `ConditionPathExists=`.          | || [O.1] UNIT_DOC  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# ||   + - [ O.5: [STD] Tri-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - + || [STD] O.5 MODEL ||
+# ||   : For Everyday Builders: Starts Silas's local continuity router automatically when you log in, online or off.    : || [O.5] HUMAN     ||
+# ||   : For Intermediate Developers: Uses `After=network.target` so offline boots still bind `127.0.0.1:11435` onto    : || [O.5] INTERMED  ||
+# ||   :   local Ollama `:11434`, while `ConditionPathExists` holds cleanly at `0:AWAIT` if the workspace is unmounted. : || [O.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Governs `systemd_opening.service` (`ConditionPathExists` intake guard)   : || [O.5] ENGINE    ||
+# ||   :   with pure column-1 `#` framing and zero inline comments ahead of Block 3 `[Service]` execution.              : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: [MIN/REQ] Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] O.6   ||
+# ||   : @intake_posture class=systemd_opening.service | wx_safe=true | zero_inline_hash=true | ceiling_cols=100        : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ no_leak=true | audience=tri | schema_tier=standard | subsections=1 | groups=1                 : || [O.6] PROMISE+  ||
+# ||   : Equilibrium Confirmed: `[Unit]` identity, network baton & `0:AWAIT` path guard locked ahead of `[Service]`.    : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+[Unit]
+Description=CPI-SI Open-Source-Era Continuity Proxy (127.0.0.1:11435)
+Documentation=https://github.com/Novaking34/OmniCode_Framework
+After=network.target
+ConditionPathExists=%h/OmniCode/omnicode
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Systemd [Service] Proxy Execution           | [Z:+1] BODY   || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] Key Vault & Proxy Exec | [B.2] Sandbox & T4 Exit Bindings | [B.3] WHY & Contract || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & [Service] Execution Map (class=systemd_body.service | B.1..B.2 -> B.3) | Z=0 INDEX ]---+ || [MIN/REQ] B.0   ||
+# || | - [class]  systemd_body.service : Maps `[Service]` key-vault env, preflight `--audit-only`, `serve` & T4 exits.  | || [B.0] HOST_CLS  ||
+# || | - [B.1]    [MIN/REQ] [Square]   Key Vault & Exec: `Type=simple`, `EnvironmentFile=-keys.env`, `runners/run.sh`.  | || [B.0] ITEM_1    ||
+# || | - [B.2]    [STD]     <Triangle> Chassis & T4    : `Restart=on-failure`, `RestartPreventExitStatus=2`, sandbox.   | || [B.0] ITEM_2    ||
+# || | - [B.3]    [MIN/REQ] {Circle}   Tri-Aud/Seal    : Everyday + Intermediate + Senior/CPI-SI WHY & `@body_contract`.| || [B.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [MIN/REQ] [Service] Untracked Key Vault, Preflight Gate & `:11435` Proxy | Z=0 WORKFLOW ]---------------+ || [MIN/REQ] B.1   ||
+# || | DOC: WHAT - Loads optional `~/.config/cpisi-era/keys.env`, runs `--audit-only`, and serves `127.0.0.1:11435`.    | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps API keys strictly outside git while giving Zed, OpenCode & TUI one always-on local endpoint.   | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Clean column-1 INI lines (`<=100` cols, zero inline `#`) anchored at `omnicode/.[open-source-era]`.  | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Systemd [Service] Operational & T4 Exit Stanza (Emitted Directly Below Body Floor) ]---------------- | || [B.1.1] SVC     ||
+# || | - - [ Group B.1.1.a: Simple Daemon, Optional Key Vault, Preflight, Restart & Journal Telemetry ] - - - - - - -   | || [GRP] B.1.1.a   ||
+# || | DIRECTIVES: `Type=simple`, `WorkingDirectory`, `EnvironmentFile=-`, `ExecCondition`, `ExecStart`, T4 exits.      | || [B.1] SVC_DOC   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# ||   + - [ B.3: [MIN/REQ] {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - + || [MIN/REQ] B.3   ||
+# ||   : For Everyday Builders: Runs silently in the background, reads your local key file safely, and restarts if cut. : || [B.3] HUMAN     ||
+# ||   : For Intermediate Developers: Uses `EnvironmentFile=-%h/.config/cpisi-era/keys.env` (dash ignores missing file),: || [B.3] INTERMED  ||
+# ||   :   gates startup on `runners/run.sh --audit-only`, and serves `127.0.0.1:11435` logging to `journalctl --user`. : || [B.3] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Governs `systemd_body.service` binding `Restart=on-failure`, exit `2`    : || [B.3] ENGINE    ||
+# ||   :   (`RestartPreventExitStatus=2` for `NULL:HALT`), `NoNewPrivileges=yes`, and `SyslogIdentifier=cpisi-omni-era`.: || [B.3] ENGINE+   ||
+# ||   : @body_contract class=toml_body | archetype=operational | wx_safe=true | zero_inline_hash=true                  : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ no_leak=true | audience=tri | schema_tier=standard | subsections=1 | groups=1                  : || [B.3] CONTRACT+ ||
+# ||   : Operational `[Service]` proxy daemon, key-vault env & T4 exits locked; yielding baton to Block 4 Audit Bench.  : || [B.3] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+[Service]
+Type=simple
+WorkingDirectory=%h/OmniCode/omnicode/.[open-source-era]
+EnvironmentFile=-%h/.config/cpisi-era/keys.env
+ExecCondition=/usr/bin/env bash runners/run.sh --audit-only
+ExecStart=/usr/bin/env bash runners/run.sh serve
+Restart=on-failure
+RestartSec=3s
+RestartPreventExitStatus=2
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cpisi-omni-era
+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Systemd Proxy QA Bench     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Verify | [A.2] Validate | [A.3] Triad+DAR | [A.4] Emerge | [A.5] Proof | [A.6]    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Systemd Proxy Bench (class=systemd_audit.service | A.0 -> A.1..A.6 | AUDIT->CLOSE) ]---------+ || [MIN/REQ] A.0   ||
+# || | - [class]   systemd_audit.service : Non-destructive proxy unit verification, T4 exit map & Proof Sheet bench.    | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [MIN/REQ] [VERIFY]   Always Pass  : `systemd-analyze --user verify` exits `0` with zero syntax err.  | || [A.0] STEP_1    ||
+# || | - [A.2]     [MIN/REQ] [VALIDATE] Never Fail   : `ExecCondition --audit-only` & `EnvironmentFile=-` stay safe.    | || [A.0] STEP_2    ||
+# || | - [A.3]     [STD]     [ASSERT]   Signal Triad : Quad-State POSIX exits `0/1/2` + `DAR_MAP 1..4` journal table.   | || [A.0] STEP_3    ||
+# || | - [A.4]     [STD]     [EMERGE]   Loopback     : `:11435` `/v1/models` live check across online & offline tiers.  | || [A.0] STEP_4    ||
+# || | - [A.5]     [MIN/REQ] [PROOF]    Proof Sheet  : Valid + Sound static/runtime verification receipt pre-Closing.   | || [A.0] STEP_5    ||
+# || | - [A.6]     [MIN/REQ] [WHY]      Tri-Aud/Seal : Everyday + Intermediate + Senior/CPI-SI WHY & `@audit_contract`. | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [MIN/REQ] [VERIFY] Section 1 - Always Pass (Systemd INI & Framework Verification) | Z=0 ALWAYS_PASS ]---+ || [MIN/REQ] A.1   ||
+# || | DOC: WHAT - Verifies clean column-1 `#` comments, zero inline `#`, and `systemd-analyze --user verify` pass.     | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Invalid unit stanzas prevent the systemd user daemon from serving `127.0.0.1:11435` on login.        | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Static verify via `systemd-analyze --user verify` and `omnicheck framework -v` with zero writes.     | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Static Unit Syntax & Framework Verification Checks ]------------------------------------------------ | || [A.1.1] VERIFY  ||
+# || | - - [ Group A.1.1.a: `systemd-analyze --user verify` & `omnicheck framework` ] - - - - - - - - - - - - - - - -   | || [GRP] A.1.1.a   ||
+# || | VERIFY_1  : `systemd-analyze --user verify cpisi-omni-era.service` exits `0` with zero unit syntax errors.       | || [A.1] VER_1     ||
+# || | VERIFY_2  : `omnicheck framework -v` + `omnicheck seal --verify` score `5/5 +1:STANDARD` with V2 HMAC96 green.   | || [A.1] VER_2     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [MIN/REQ] [VALIDATE] Section 2 - Never Fail (Key Vault & Preflight Guard) | Z=0 NEVER_FAIL ]------------+ || [MIN/REQ] A.2   ||
+# || | DOC: WHAT - Ensures optional `EnvironmentFile=-keys.env` tolerates missing keys and `--audit-only` gates start.  | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Missing cloud API keys must never block offline local Ollama `:11434` fallback or leak secrets.      | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforced live by `-` optional env prefix, `ExecCondition`, `ConditionPathExists`, and NoNewPrivs.    | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Preflight & Secret Quarantine Checks ]-------------------------------------------------- | || [A.2.1] VALID   ||
+# || | - - [ Group A.2.1.a: Optional Vault, Preflight Condition & Sandbox Invariants ] - - - - - - - - - - - - - - - -  | || [GRP] A.2.1.a   ||
+# || | VALIDATE_1: Missing `%h/.config/cpisi-era/keys.env` falls cleanly down to local Ollama (`0:AWAIT` cloud tiers).  | || [A.2] VAL_1     ||
+# || | VALIDATE_2: Failed `ExecCondition --audit-only` blocks `serve`; `NoNewPrivileges=yes` & loopback-only locked.    | || [A.2] VAL_2     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [STD] [ASSERT] Section 3 - Quad-State T4 Exit Lattice & DAR_MAP | Z=0 ASSERTIONS ]----------------------+ || [STD] A.3 TRIAD ||
+# || | DOC: WHAT - Maps systemd POSIX exit codes (`0`/`1`/`2`) onto OmniCode T4 states and 4 `DAR_MAP` repair targets.  | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Turns `journalctl --user -u cpisi-omni-era` failures directly into localized Block repairs.          | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Pairs `Restart=on-failure`, `RestartPreventExitStatus=2`, and `SyslogIdentifier` with DAR table.     | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Four-Signal Quad & O(1) Service DAR_MAP Table ]----------------------------------------------------- | || [A.3.1] DAR_MAP ||
+# || | - - [ Group A.3.1.a: Signal Semantics & Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.3.1.a   ||
+# || | SIGNALS  : +1:CLEAR (serve up) | 0:CATCH (Condition/offline) | -1:THROW (exit 1) | NULL:TRIPWIRE (exit 2)        | || [A.3] SIG_QUAD  ||
+# || | DAR_MAP 1: sec=A.1 | code=E-FRWK-0102 | target=ini_syntax_err   | res=R20 | restore=remove inline #   | halt=2   | || [A.3] DAR_1     ||
+# || | DAR_MAP 2: sec=A.2 | code=E-ERA-0604  | target=audit_only_fail  | res=R10 | restore=run doctor/audit  | halt=1   | || [A.3] DAR_2     ||
+# || | DAR_MAP 3: sec=A.3 | code=E-ERA-0501  | target=t4_halt_exit_2   | res=R15 | restore=inspect journal   | halt=2   | || [A.3] DAR_3     ||
+# || | DAR_MAP 4: sec=A.4 | code=W-ERA-0701  | target=port_11435_busy  | res=R5  | restore=systemctl restart | halt=1   | || [A.3] DAR_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [STD] [EMERGE] Section 4 - Loopback Endpoint & IDE Parity | Z=0 EMERGENCE ]-----------------------------+ || [STD] A.4 EMRG  ||
+# || | DOC: WHAT - Verifies `http://127.0.0.1:11435/v1/models` responds live for Zed, OpenCode, Continue & Zellij TUI.  | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Gives every local editor and terminal one stable continuity URL independent of upstream API outages. | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Checked via `curl -fsS http://127.0.0.1:11435/v1/models` + `systemctl --user is-active`.             | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Loopback Readiness & Client Composition ]---------------------------------------------- | || [A.4.1] EMERGE  ||
+# || | - - [ Group A.4.1.a: Loopback `:11435` Model Roster & User Unit Parity ] - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
+# || | EMERGE_1  : `curl -fsS http://127.0.0.1:11435/v1/models` returns `silas-gemma` & local Ollama seats cleanly.     | || [A.4] EMRG_1    ||
+# || | EMERGE_2  : `omnicheck track -v` sweeps `cpisi-omni-era.service` at `5/5 +1:STANDARD` with V2 HMAC96 green.      | || [A.4] EMRG_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [MIN/REQ] [PROOF] Systemd Proxy Proof Sheet | Z=0 PROOF_SHEET ]-----------------------------------------+ || [MIN/REQ] A.5   ||
+# || | DOC: WHAT - Synthesizes Sections A.1..A.4 into one deterministic Proof Sheet receipt ahead of `[Install]`.       | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Certifies syntax validity, key-vault isolation, and loopback readiness before user-login activation. | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Reconciled with Block 5 `C.3` Proof Card and verified by `omnicheck framework -v` & `seal --verify`. | || [A.5] DOC_HOW   ||
+# || | ---[ A.5.1: Valid & Sound Proof Sheet Receipt ]----------------------------------------------------------------- | || [A.5.1] PROOF   ||
+# || | - - [ Group A.5.1.a: Quad-Section Proxy Service Proof Verdict ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.5.1.a   ||
+# || | PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | VALIDITY=VALID | SOUNDNESS=SOUND    | || [A.5] PROOF_1   ||
+# || | T4_VERDICT : +1:PROCEED (systemd-analyze --user verify=0 | omnicheck framework=5/5 +1:STANDARD | seal=V2)        | || [A.5] PROOF_2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [MIN/REQ] [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - -+ || [MIN/REQ] A.6   ||
+# ||   : For Everyday Builders: Guarantees the background AI continuity router starts safely and never leaks API keys.  : || [A.6] HUMAN     ||
+# ||   : For Intermediate Developers: Pairs `systemd-analyze --user verify` with `ExecCondition=--audit-only`, optional : || [A.6] INTERMED  ||
+# ||   :   `EnvironmentFile=-keys.env`, and `journalctl --user -u cpisi-omni-era` diagnostics on exit `1` or `2`.       : || [A.6] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Non-destructive `systemd_audit.service` bench enforcing 4-section proofs : || [A.6] ENGINE    ||
+# ||   :   and loopback-only hardening ahead of Block 5 `[Install]` target enablement and MillenniumOS portability.     : || [A.6] ENGINE+   ||
+# ||   : @audit_contract class=systemd_audit.service | archetype=operational | verify=true | validate=true              : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | proof_sheet=true | dar_table=true | no_leak=true     : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | audience=tri | schema_tier=standard | subsections=5 | groups=5         : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [V-SPACE] +1 COMMIT | CLOSING --> RETURN | Systemd [Install] & Seal         | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+# || Level 2 Gates: [C.0] Index | [C.1] [Install] Commit | [C.2] Witness | [C.3] Proof Card | [C.4] WHY | [C.5] 3rd Key   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: Closing Index & Systemd [Install] Commit Gate (class=systemd_closing.service | C.1..C.5) | Z=0 INDEX ]--+ || [MIN/REQ] C.0   ||
+# || | - [class]  systemd_closing.service : Maps `[Install]` enablement, T4 witness states & 3rd-key seal to Closing.   | || [C.0] HOST_CLS  ||
+# || | - [C.1]    [MIN/REQ] [Install]     : Registers `WantedBy=default.target` on user session login (`+1:PROCEED`).   | || [C.0] ITEM_1    ||
+# || | - [C.2]    [STD]     Witness Quad  : Locks `+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT` proxy states.     | || [C.0] ITEM_2    ||
+# || | - [C.3]    [STD]     Proof Card    : Reconciles Block 1 (`M.7`), Block 4 (`A.5`) & live `:11435` `/v1/models`.   | || [C.0] ITEM_3    ||
+# || | - [C.4..5] [MIN/REQ] WHY & 3rd Key : Tri-Audience closing brief, `@closing_contract` & derived Track 3 3rd key.  | || [C.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [MIN/REQ] Systemd [Install] User-Session Commit Stanza | Z=0 COMMIT_GATE ]------------------------------+ || [MIN/REQ] C.1   ||
+# || | DOC: WHAT - Binds this verified `:11435` continuity proxy service to `default.target` on user session login.     | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - `[Install]` IS Block 5 Closing: only after Blocks 1..4 pass does systemd start the proxy at login.   | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Clean column-1 INI lines (`<=100` cols, zero inline `#`) enabled via `systemctl --user enable`.      | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Systemd [Install] Target Binding ]------------------------------------------------------------------ | || [C.1.1] INST    ||
+# || | - - [ Group C.1.1.a: Default User-Session Target Commitment ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.1.1.a   ||
+[Install]
+WantedBy=default.target
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [STD] Quad-State Witness Switch & C.3 Proof Card Reconciliation | Z=0 WITNESS ]-------------------------+ || [STD] C.2..C.3  ||
+# || | ---[ C.2.1: Four Operational Proxy Service Witness States ]--------------------------------------------------- | || [C.2.1] SWITCH  ||
+# || | - - [ Group C.2.1.a: Quad-State Proxy Runtime Mapping ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
+# || | +1:PROCEED : `ExecCondition=--audit-only` clears and `127.0.0.1:11435` serves cloud & local model cascade live.  | || [C.2] PROCEED   ||
+# || | 0:AWAIT    : `ConditionPathExists` unmet or no cloud API keys configured; degrades cleanly onto local Ollama.    | || [C.2] AWAIT     ||
+# || | -1:ROLLBACK: `ExecStart` exits `1` on transient failure; restarts after `3s` logged under `cpisi-omni-era`.      | || [C.2] ROLLBACK  ||
+# || | NULL:HALT  : `ExecCondition` or `ExecStart` exits `2`; `RestartPreventExitStatus=2` stops blind restart loops.   | || [C.2] HALT      ||
+# || | ---[ C.3.1: Static Proof Card & MillenniumOS Service Projection ]----------------------------------------------- | || [C.3.1] CARD    ||
+# || | - - [ Group C.3.1.a: Block 1..5 Structural Closure & Future Transpilation Seam ] - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
+# || | PROOF_CARD : unit=cpisi-omni-era.service | blocks=5/5 | bind=127.0.0.1:11435 | status=READY                      | || [C.3] CARD_1    ||
+# || | PROJECTION : B1=Identity | B2=[Unit]/AWAIT | B3=[Service]/Keys+Serve | B4=T4/DAR | B5=[Install]/Commit (M-OS).   | || [C.3] CARD_2    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# ||   + - [ C.4: [MIN/REQ] Tri-Audience WHY & Closing Contract (CLOSING --> RETURN) | Z=-1 SANCTUARY ] - - - - - - - - + || [MIN/REQ] C.4   ||
+# ||   : For Everyday Builders: Starts your unified local + free-cloud AI router automatically whenever you sign in.    : || [C.4] HUMAN     ||
+# ||   : For Intermediate Developers: Places `[Install]` inside Block 5 Closing so login enablement follows `[Unit]`    : || [C.4] INTERMED  ||
+# ||   :   intake, `[Service]` optional key vault + proxy serve, and Block 4 syntax/DAR audit in strict causal order.   : || [C.4] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Completes `systemd_closing.service` with V2 cryptographic sealing,       : || [C.4] ENGINE    ||
+# ||   :   untracked key isolation, and clean 5-Block portability to future MillenniumOS continuity daemons.            : || [C.4] ENGINE+   ||
+# ||   : @closing_contract class=systemd_closing.service | archetype=operational | t4_states=4 | third_key=true         : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ wx_safe=true | zero_inline_hash=true | no_leak=true | audience=tri | schema_tier=standard   : || [C.4] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [MIN/REQ] Triadic 3rd Key Closing Witness (M.7 KJV + WEB --> C.5) | Z=-1 SANCTUARY ] - - - - - - - - -+ || [MIN/REQ] C.5   ||
+# ||   : @scripture_third_key Ephesians 1:1 (open:WEB) [C120.56[-+--+]]                                                 : || [C.5] 3RD_KEY   ||
+# ||   : Grounded in Leviticus 24:4 (KJV) & Exodus 37:17 (WEB); service sealed & ready (CPI- : -SI CLEAR:AWAIT)         : || [C.5] WITNESS   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

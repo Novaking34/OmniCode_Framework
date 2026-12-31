@@ -271,15 +271,26 @@ pub fn run_fault_json_and_bad_arg(dir: &TempDirGuard) -> (i32, i32, String) {   
     (bad_code, flt_code, flt_out)                                                                                    // | || [B.2] FJ_RET    ||
 }                                                                                                                    // | || [B.2] FN_FJE    ||
 /**
- * Spawns `omnicheck` in `-q` (quiet), `-s` (summary), and `-v` (verbose) modes on `self-audit`.
+ * Spawns `omnicheck` in `-q` (quiet), `-s` (summary), and `-v` (verbose) on `.cargo/config.toml`.
  *
- * Returns `(quiet_out, summary_out, verbose_out)` after asserting exit `0` polarity in Block 4.
+ * # Arguments
+ * None (targets live `omnicode/.cargo/config.toml` from `omnicode/`).
+ *
+ * # Returns
+ * `((quiet_code, quiet_out), (summary_code, summary_out), (verbose_code, verbose_out))`.
+ *
+ * # Panics & Invariants
+ * Panics only if spawning the compiled `omnicheck` binary fails; keeps polarity checks fast
+ * without repeating full 169-file `self-audit` sweeps three extra times.
+ *
+ * # Diagnostic & DAR Codes
+ * - Verifies clean `+1:PROCEED` verbosity scaling (`0` errors across `-q`, `-s`, and `-v`).
  */                                                                                                                  // | || [B.2] DOC_VP    ||
 #[must_use]                                                                                                          // | || [B.2] MU_VP     ||
 pub fn run_verbosity_polarity_probes() -> ((i32, String), (i32, String), (i32, String)) {                            // | || [B.2] FN_VP     ||
-    let (cq, oq, _) = run_bin("omnicheck", &["-q", "self-audit"]);                                                   // | || [B.2] VP_Q      ||
-    let (cs, os, _) = run_bin("omnicheck", &["-s", "self-audit"]);                                                   // | || [B.2] VP_S      ||
-    let (cv, ov, _) = run_bin("omnicheck", &["-v", "self-audit"]);                                                   // | || [B.2] VP_V      ||
+    let (cq, oq, _) = run_bin("omnicheck", &["-q", "toml", ".cargo/config.toml"]);                                   // | || [B.2] VP_Q      ||
+    let (cs, os, _) = run_bin("omnicheck", &["-s", "toml", ".cargo/config.toml"]);                                   // | || [B.2] VP_S      ||
+    let (cv, ov, _) = run_bin("omnicheck", &["-v", "toml", ".cargo/config.toml"]);                                   // | || [B.2] VP_V      ||
     ((cq, oq), (cs, os), (cv, ov))                                                                                   // | || [B.2] VP_RET    ||
 }                                                                                                                    // | || [B.2] FN_VPE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||

@@ -2073,6 +2073,26 @@ fn validate_audit_class_value(                                                  
                     "(allowed: [\"config\", \"tooling\"])"), s));                                                    // | || [B.3] VAC_JC6B  ||
             }                                                                                                        // | || [B.3] VAC_JC7   ||
         }                                                                                                            // | || [B.3] VAC_JCE   ||
+        MetadataFileKind::Asm => {                                                                                   // | || [B.3] VAC_AS0   ||
+            let subs = &["nasm", "gas", "boot", "probe", "include"][..];                                             // | || [B.3] VAC_AS1   ||
+            if root != "asm_audit" {                                                                                 // | || [B.3] VAC_AS2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_AS3   ||
+                    "@audit_contract declares unknown ASM class '{v}' (expected asm_audit.*)"));                     // | || [B.3] VAC_AS4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VAC_AS5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_AS6   ||
+                    "@audit_contract declares unknown ASM subclass '{s}' ({subs:?})"));                              // | || [B.3] VAC_AS7   ||
+            }                                                                                                        // | || [B.3] VAC_AS8   ||
+        }                                                                                                            // | || [B.3] VAC_ASE   ||
+        MetadataFileKind::Ld => {                                                                                    // | || [B.3] VAC_LD0   ||
+            let subs = &["linker", "kernel", "firmware", "script"][..];                                              // | || [B.3] VAC_LD1   ||
+            if root != "ld_audit" {                                                                                  // | || [B.3] VAC_LD2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_LD3   ||
+                    "@audit_contract declares unknown LD class '{v}' (expected ld_audit.*)"));                       // | || [B.3] VAC_LD4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VAC_LD5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VAC_LD6   ||
+                    "@audit_contract declares unknown LD subclass '{s}' ({subs:?})"));                               // | || [B.3] VAC_LD7   ||
+            }                                                                                                        // | || [B.3] VAC_LD8   ||
+        }                                                                                                            // | || [B.3] VAC_LDE   ||
         MetadataFileKind::Generic | MetadataFileKind::Adoc | MetadataFileKind::Md => {}                              // | || [B.3] VAC_GN    ||
         MetadataFileKind::Cmake => validate_cmake_audit_class(                                                       // | || [B.3] VAC_CM    ||
             v, root, sub, cmake_mod, rules, prof),                                                                   // | || [B.3] VAC_CM1   ||

@@ -133,9 +133,9 @@ climbing higher.
 
 ### Verified Track 0..7 Bounds
 
-- [x] `103/103` Track 0 Wave-D bedrock headers (`0` stubs, `bedrock.h` `0xFFFF`, `117` CTests).
-- [x] `131/131` `v0.2.0-dev` living schemas across `16` families (`24` `fmt` profiles / `108` tpl).
-- [x] `8-Floor CMake House` + V2-sealed `Makefile` pair & `.devcontainer/` verified via `omni`.
+* [x] `103/103` Track 0 Wave-D bedrock headers (`0` stubs, `bedrock.h` `0xFFFF`, `117` CTests).
+* [x] `131/131` `v0.2.0-dev` living schemas across `16` families (`24` `fmt` profiles / `108` tpl).
+* [x] `8-Floor CMake House` + V2-sealed `Makefile` pair & `.devcontainer/` verified via `omni`.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
@@ -163,8 +163,11 @@ Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`
 (`9`), `tablet` (`5`), `makefile` (`9`), `c` (`24`), `rust` (`17` incl. `RustBin`), `go` (`13`),
 `adoc` (`2`), `md` (`2`), `shell` (`9`), `json` (`2`), `jsonc` (`2`), `omni` (`5`), and `tape`
 (`5`), wired into minimal-root `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Rungs
-`0..8` + Wings `7A..7C` `0x07FF`, `23` auditors, `24` `fmt/` profiles / `108` embedded templates
-with in-process cache, `1,113` Mode A / `1,107` Mode B Rust tests):
+`0..12` + Wings `7A..7C` `0x7FFF`, `294/294` crate `.rs` at `5/5 +1:STANDARD`, `346` DAR codes,
+`32` CLI commands, `7` `omnitool` stages, `23` auditors, `24` `fmt/` profiles / `108` embedded
+templates, `5` in-process caches + `[profile.dev] opt-level = 1` (`~7.0x` test speedup), dual
+`README.{adoc,md}` manuals, `0x0FFE` Clean Water Filter, `1,173` Mode A / `1,167` Mode B tests,
+finishing `omnicheck -> infra/omni -> omniscaffold` before returning to Track 0):
 
 1. **Copy One Block at a Time:** `metadata -> opening -> body -> audit -> closing` directly from
    `validator/templates/` at most **one block (`Block 1..5`) per file per turn**, slimming
@@ -187,6 +190,14 @@ with in-process cache, `1,113` Mode A / `1,107` Mode B Rust tests):
 5. **`-1:OUTDATED` Forward-Motion Law (`Matthew 9:17`, `Luke 9:62`):** Untouched prior-generation
    files route cleanly to `-1:OUTDATED` (`errors=0`, `PROCEED`); newly created or actively
    refactored rooms MUST advance to `+1:STANDARD` ([journals/][silas-journals] `journal_040`).
+6. **`Makefile`-First Local-Era Execution, 5-Block Systemd & Siloed Track 7 Go Suites:** Route
+   workspace tasks through canonical allowlisted `Makefile` verbs (`omni_act(action="make")`) and
+   Track 7 `omniscaffold` instead of ad-hoc terminal scripts. Keep Track 7 Go tools
+   (`infra/{omni,links,bridge}`, `publishing/pdf_pipeline`) strictly siloed with individual
+   4-Stage Clean Water Filter `tests/{common,functional,unit,integrated,system}/` suites, and
+   run host continuity (`cpisi-wifi-guard.{service,timer}`, `cpisi-omni-era.service` on `:11435`)
+   as V2-sealed 5-Block systemd units loading cloud keys strictly from untracked
+   `~/.config/cpisi-era/keys.env` ([journals/][silas-journals] `journal_044`).
 
 ### Seven-Phase Adaptive Wave Flow (Causal Order)
 
@@ -301,9 +312,9 @@ For targeted `Ring 0..2` checks ([cpi-si-testing-and-dar][sk-dar]), invoke
 
 ### 4.3 Falsification Criteria
 
-- [x] `make makefile-audit`, `makefile-ready`, `cmake-audit`, and `track-fast` exit `0`.
-- [x] `103/103` Wave-D headers + `117/117` GCC/Clang/Release CTests & Rust suites pass green.
-- [x] `domain_compass` YAML, `cpi-si audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
+* [x] `make makefile-audit`, `makefile-ready`, `cmake-audit`, and `track-fast` exit `0`.
+* [x] `103/103` Wave-D headers + `117/117` GCC/Clang/Release CTests & Rust suites pass green.
+* [x] `domain_compass` YAML, `cpi-si audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
 

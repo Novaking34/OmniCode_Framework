@@ -186,8 +186,9 @@ hard `<= 100`-col ceiling across all lines, pure 7-bit printable ASCII, Unix LF)
 6. **Block 5 (`C.0..C.4`) Closing Statement:** List all four `T4` closing states, `#anchor`
    sibling `xref:` links, `Appendix A`, globally unique `[bibliography]` keys (`[[[key,N]]]`),
    dual-audience `// WHY:`, exact `:closing-contract:`, and derived 3rd key `[quote]` + comments.
-7. **Folder `README.adoc` Companions (e.g. `omnicode/.cargo/README.adoc`):** Pair manifests/`.slate`
-   with `100`-col tagged open-border `README.adoc` covering Tri-Audience onboarding, mechanics, and
+7. **Folder & Crate `README.adoc` Companions (e.g. `omnicode/.cargo/README.adoc`,
+   `validator/omnicheck/README.adoc`):** Pair manifests/`.slate`/`README.md` with `100`-col tagged
+   open-border `README.adoc` covering Tri-Audience onboarding, full CLI/auditor mechanics, and
    real counterexamples (`xref:` sibling links, `0` `adocweave`/`asciidoctor` warnings, V2 sealed).
 
 ## 2. `ALGO-02 V2` Scripture Sealing Rhythm

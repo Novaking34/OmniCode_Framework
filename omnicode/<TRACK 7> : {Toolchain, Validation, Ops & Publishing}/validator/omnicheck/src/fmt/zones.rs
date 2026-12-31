@@ -326,22 +326,40 @@ pub fn parse_tolerance_value(raw: &str) -> Result<usize, &'static str> {        
     Ok(val)                                                                                                        // ==| || [B.1] PT_RET    ||
 }                                                                                                                    // | || [B.1] FN_PTE    ||
 /**
- * Splits leading Option A comment prefix (`"// "`, `"# "`, or `""`).
+ * Splits leading and optional trailing Option A comment envelopes (`"// "`, `"# "`, `"; "`,
+ * C-block open/close, or `""`).
  *
  * # Arguments
  * - `line`: Trimmed-LF source line to split.
  *
  * # Returns
- * Tuple `(prefix, remainder)` preserving exact byte slices.
+ * Tuple `(prefix, inner, suffix)` preserving exact byte slices.
+ */                                                                                                                  // | || [B.1] DOC_SE    ||
+pub(super) fn split_comment_envelope(line: &str) -> (&str, &str, &str) {                                             // | || [B.1] FN_SE     ||
+    if let Some(rest) = line.strip_prefix("// ") {                                                                   // | || [B.1] SE_1      ||
+        ("// ", rest, "")                                                                                            // | || [B.1] SE_1R     ||
+    } else if let Some(rest) = line.strip_prefix("# ") {                                                             // | || [B.1] SE_2      ||
+        ("# ", rest, "")                                                                                             // | || [B.1] SE_2R     ||
+    } else if let Some(rest) = line.strip_prefix("; ") {                                                             // | || [B.1] SE_3      ||
+        ("; ", rest, "")                                                                                             // | || [B.1] SE_3R     ||
+    } else if let Some(inner) = line.strip_prefix("/* ").and_then(|s| s.strip_suffix(" */")) {                       // | || [B.1] SE_4      ||
+        ("/* ", inner, " */")                                                                                        // | || [B.1] SE_4R     ||
+    } else {                                                                                                         // | || [B.1] SE_5      ||
+        ("", line, "")                                                                                             // ==| || [B.1] SE_5R     ||
+    }                                                                                                                // | || [B.1] SE_END    ||
+}                                                                                                                    // | || [B.1] FN_SEE    ||
+/**
+ * Splits leading Option A comment prefix (`"// "`, `"# "`, `"; "`, C-block, or `""`).
+ *
+ * # Arguments
+ * - `line`: Trimmed-LF source line to split.
+ *
+ * # Returns
+ * Tuple `(prefix, remainder)` with any matching C-block closing suffix stripped cleanly.
  */                                                                                                                  // | || [B.1] DOC_SP    ||
 pub(super) fn split_comment_prefix(line: &str) -> (&str, &str) {                                                     // | || [B.1] FN_SP     ||
-    if let Some(rest) = line.strip_prefix("// ") {                                                                   // | || [B.1] SP_1      ||
-        ("// ", rest)                                                                                                // | || [B.1] SP_1R     ||
-    } else if let Some(rest) = line.strip_prefix("# ") {                                                             // | || [B.1] SP_2      ||
-        ("# ", rest)                                                                                                 // | || [B.1] SP_2R     ||
-    } else {                                                                                                         // | || [B.1] SP_3      ||
-        ("", line)                                                                                                 // ==| || [B.1] SP_3R     ||
-    }                                                                                                                // | || [B.1] SP_END    ||
+    let (prefix, inner, _) = split_comment_envelope(line);                                                           // | || [B.1] SP_ENV    ||
+    (prefix, inner)                                                                                                // ==| || [B.1] SP_RET    ||
 }                                                                                                                    // | || [B.1] FN_SPE    ||
 /**
  * Returns `true` if `line` is a horizontal Option A hull or `<FRAME>` cap.
@@ -458,7 +476,7 @@ pub(super) fn has_contract_marker_line(line: &str, tok: &str) -> bool {         
     if tok == "@metadata_contract" {                                                                                 // | || [B.2] CM_M0     ||
         let inner = line                                                                                             // | || [B.2] CM_M1A    ||
             .trim()                                                                                                  // | || [B.2] CM_M1B    ||
-            .trim_start_matches(['/', '#', '*', ' '])                                                                // | || [B.2] CM_M1C    ||
+            .trim_start_matches(['/', '#', ';', '*', ' '])                                                           // | || [B.2] CM_M1C    ||
             .trim_start_matches([' ', '|', ':']);                                                                    // | || [B.2] CM_M1     ||
         return inner.starts_with(tok);                                                                               // | || [B.2] CM_M2     ||
     }                                                                                                                // | || [B.2] CM_ME     ||
@@ -584,7 +602,9 @@ pub(super) fn has_block_marker_line(line: &str, marker: &str) -> bool {         
     is_block_banner_line(line, marker)                                                                               // | || [B.2] BM_1      ||
         || (line.contains("||") && line.contains(marker))                                                            // | || [B.2] BM_2      ||
         || line.trim_start().starts_with(&format!("// {marker}"))                                                    // | || [B.2] BM_3      ||
-        || line.trim_start().starts_with(&format!("# {marker}"))                                                   // ==| || [B.2] BM_4      ||
+        || line.trim_start().starts_with(&format!("# {marker}"))                                                     // | || [B.2] BM_4      ||
+        || line.trim_start().starts_with(&format!("; {marker}"))                                                     // | || [B.2] BM_5      ||
+        || line.trim_start().starts_with(&format!("/* {marker}"))                                                  // ==| || [B.2] BM_6      ||
 }                                                                                                                    // | || [B.2] FN_BME    ||
 /**
  * Checks whether `line` contains compact `Z:+1`/`Z:0`/`Z:-1` or `Z=` equivalent.
@@ -853,6 +873,10 @@ mod tests {                                                                     
         assert!(!has_contract_marker_line(prose_ln, "@metadata_contract"));                                          // | || [A.4] T3_4      ||
         let tag = extract_block1_at_tag_key("// || | @project OmniCode |", 143);                                     // | || [A.4] T3_5A     ||
         assert_eq!(tag.as_deref(), Some("project"));                                                                 // | || [A.4] T3_5      ||
+        assert_eq!(split_comment_envelope("; || x ||"), ("; ", "|| x ||", ""));                                      // | || [A.4] T3_6      ||
+        assert_eq!(split_comment_envelope("/* || x || */"), ("/* ", "|| x ||", " */"));                              // | || [A.4] T3_7      ||
+        assert!(has_contract_marker_line("; || : @metadata_contract a=1 :", "@metadata_contract"));                  // | || [A.4] T3_8      ||
+        assert!(has_block_marker_line("; BLOCK 1: METADATA", "BLOCK 1:"));                                           // | || [A.4] T3_9      ||
     }                                                                                                                // | || [A.4] FN_T3E    ||
     /**
      * Section 4 (Emergence): Verifies 1x Proof Sheet, Flight Card, and `0x0002` baton commit.

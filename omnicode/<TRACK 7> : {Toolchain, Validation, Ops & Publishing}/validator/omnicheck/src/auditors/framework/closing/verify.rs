@@ -580,7 +580,8 @@ fn collect_closing_gaps(                                                        
     }                                                                                                                // | || [B.2] CCG_DDE   ||
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::Makefile                  // | || [B.2] CCG_CD0   ||
         | MetadataFileKind::C | MetadataFileKind::Rust                                                               // | || [B.2] CCG_CD1   ||
-        | MetadataFileKind::Go | MetadataFileKind::Shell)                                                            // | || [B.2] CCG_CD1B  ||
+        | MetadataFileKind::Go | MetadataFileKind::Shell                                                             // | || [B.2] CCG_CD1B  ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] CCG_CD1C  ||
         && profile.detected_vault_cols == rules.vault_cols                                                           // | || [B.2] CCG_CD2   ||
     {                                                                                                                // | || [B.2] CCG_CD3   ||
         if !profile.declared_contract.contains_key("class") {                                                        // | || [B.2] CCG_CD4   ||
@@ -596,7 +597,8 @@ fn collect_closing_gaps(                                                        
                 profile.observed_witness_states.len()));                                                             // | || [B.2] CCG_CDC   ||
         }                                                                                                            // | || [B.2] CCG_CDD   ||
         if matches!(kind, MetadataFileKind::Cmake | MetadataFileKind::Makefile | MetadataFileKind::C                 // | || [B.2] CCG_CDE   ||
-            | MetadataFileKind::Rust | MetadataFileKind::Go | MetadataFileKind::Shell)                               // | || [B.2] CCG_CDF   ||
+            | MetadataFileKind::Rust | MetadataFileKind::Go | MetadataFileKind::Shell                                // | || [B.2] CCG_CDF   ||
+            | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                          // | || [B.2] CCG_CDFB  ||
         {                                                                                                            // | || [B.2] CCG_CDG   ||
             if !profile.has_room_doc {                                                                               // | || [B.2] CCG_CDH   ||
                 gaps.push("room-doc (missing room-welded DOC: WHAT/WHY/HOW lines)".into());                          // | || [B.2] CCG_CDI   ||
@@ -676,7 +678,8 @@ fn collect_v02_closing_gaps(                                                    
         MetadataFileKind::Toml | MetadataFileKind::Slate | MetadataFileKind::Frame                                   // | || [B.2] V02_T0B   ||
         | MetadataFileKind::Tablet | MetadataFileKind::Cmake | MetadataFileKind::Makefile                            // | || [B.2] V02_T1    ||
         | MetadataFileKind::C | MetadataFileKind::Rust | MetadataFileKind::Go                                        // | || [B.2] V02_T2    ||
-        | MetadataFileKind::Shell | MetadataFileKind::Jsonc);                                                        // | || [B.2] V02_T2B   ||
+        | MetadataFileKind::Shell | MetadataFileKind::Jsonc                                                          // | || [B.2] V02_T2B   ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld);                                                             // | || [B.2] V02_T2C   ||
     if !tracked || !profile.has_140_frame { return; }                                                                // | || [B.2] V02_SK    ||
     if let Some(cls) = profile.declared_contract.get("class").map(String::as_str) {                                  // | || [B.2] V02_C0    ||
         if kind == MetadataFileKind::Tablet && !cls.starts_with("tablet_closing.") {                                 // | || [B.2] V02_C1    ||

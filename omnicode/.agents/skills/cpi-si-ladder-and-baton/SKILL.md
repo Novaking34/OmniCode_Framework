@@ -256,10 +256,11 @@ A Proof Sheet is an **executable interlocking switch**, not decorative prose:
   `earned_baton` strictly when `validity > 0 && t4_verdict >= 0:AWAIT`, withholding `0` on
   `-1:ROLLBACK` or `-2:HALT`.
 * **Single-Pass Closing & Fail-Fast Interlocks:** Block 5 `C.1 [PLAY]` and `C.4 [COMMIT]` consume
-  that single `A.5` Proof Sheet (`1x`). Across Track 7 rungs (`Rung 0` `build.rs` `0x0001` ..
-  `Rung 8` `auditors/` + Wings `7A..7C` `0x07FF`, paired with 4-Stage Clean Water Filter `0x07FE`),
-  upper rungs check child `earned_baton != 0` in `O(1)` first while `fmt::profiles` memoizes all
-  `24` profiles (`108` templates) in-process via `OnceLock` and `(len, mtime)` disk stamps.
+  that single `A.5` Proof Sheet (`1x`). Across Track 7 rungs (`Rungs 0..12` + Wings `7A..7C`
+  `0x7FFF` / `0x3FFF` `build.rs`, paired with 4-Stage Clean Water Filter `0x0FFE`), upper rungs
+  check child `earned_baton != 0` in `O(1)` first while `5` in-process caches (`fmt` profiles,
+  `RuleSet` disk parity, aligned Scripture corpus, indexed ledger, bounded Mode A V2 unseal) pair
+  with external `infra/omni` downward-DAG slice batons.
 <!-- ------------------------------------------------------------------ end::theorem-mechanics[] -->
 <!-- ---[ T.3: FIELD LAWS & SEAMS ]---------------------------------------- tag::theorem-seams[] -->
 

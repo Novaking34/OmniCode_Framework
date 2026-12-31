@@ -497,6 +497,12 @@ fn verify_opening_class_policy(                                                 
             profile, "json_opening", &["contract", "registry"], "JSON", hard_errors),                                // | || [B.2] VCP_JS1   ||
         MetadataFileKind::Jsonc => verify_static_class(                                                              // | || [B.2] VCP_JC0   ||
             profile, "jsonc_opening", &["config", "tooling"], "JSONC", hard_errors),                                 // | || [B.2] VCP_JC1   ||
+        MetadataFileKind::Asm => verify_static_class(                                                                // | || [B.2] VCP_AS0   ||
+            profile, "asm_opening", &["nasm", "gas", "boot", "probe", "include"], "ASM",                             // | || [B.2] VCP_AS1   ||
+            hard_errors),                                                                                            // | || [B.2] VCP_AS2   ||
+        MetadataFileKind::Ld => verify_static_class(                                                                 // | || [B.2] VCP_LD0   ||
+            profile, "ld_opening", &["linker", "kernel", "firmware", "script"], "LD",                                // | || [B.2] VCP_LD1   ||
+            hard_errors),                                                                                            // | || [B.2] VCP_LD2   ||
         _ => {}                                                                                                      // | || [B.2] VCP_OT    ||
     }                                                                                                                // | || [B.2] VCP_MTE   ||
 }                                                                                                                    // | || [B.2] FN_VCPE   ||
@@ -1206,7 +1212,10 @@ fn collect_opening_gaps(                                                        
         if rules.open_require_intake_posture && profile.declared_posture.is_empty() {                                // | || [B.2] COG_IP0   ||
             gaps.push("intake-posture (@intake_posture t=0 declaration)".into());                                    // | || [B.2] COG_IP1   ||
         }                                                                                                            // | || [B.2] COG_IPE   ||
-        if profile.has_140_vestibule && !gaps.is_empty()                                                             // | || [B.2] COG_IH0   ||
+        let pre_v02_asm = kind == MetadataFileKind::Asm                                                              // | || [B.2] COG_IHA   ||
+            && !profile.declared_posture.contains_key("class")                                                       // | || [B.2] COG_IHB   ||
+            && !profile.declared_posture.contains_key("schema_tier");                                                // | || [B.2] COG_IHC   ||
+        if profile.has_140_vestibule && !gaps.is_empty() && !pre_v02_asm                                             // | || [B.2] COG_IH0   ||
             && !matches!(kind, MetadataFileKind::Shell | MetadataFileKind::Jsonc)                                    // | || [B.2] COG_IH1   ||
         {                                                                                                            // | || [B.2] COG_IH2   ||
             hard_errors.push((None, DIAG_OPEN_INCOMPLETE_HULL, format!(                                              // | || [B.2] COG_IH3   ||
@@ -1220,7 +1229,8 @@ fn collect_opening_gaps(                                                        
         if rules.open_require_room_doc && profile.has_140_vestibule                                                  // | || [B.2] COG_RD0   ||
             && matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake                                       // | || [B.2] COG_RD1   ||
                 | MetadataFileKind::Makefile | MetadataFileKind::C | MetadataFileKind::Rust                          // | || [B.2] COG_RD2   ||
-                | MetadataFileKind::Go | MetadataFileKind::Shell)                                                    // | || [B.2] COG_RD2B  ||
+                | MetadataFileKind::Go | MetadataFileKind::Shell                                                     // | || [B.2] COG_RD2B  ||
+                | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                      // | || [B.2] COG_RD2C  ||
             && (!profile.has_room_connected_doc || profile.has_detached_doc_subbox)                                  // | || [B.2] COG_RD3   ||
         {                                                                                                            // | || [B.2] COG_RD4   ||
             gaps.push(concat!("room-doc (weld DOC: WHAT/WHY/HOW inside Z=0 chambers; ",                              // | || [B.2] COG_RD5A  ||
@@ -1239,7 +1249,8 @@ fn collect_opening_gaps(                                                        
         if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate | MetadataFileKind::Frame                 // | || [B.2] COG_V20   ||
             | MetadataFileKind::Tablet | MetadataFileKind::Cmake | MetadataFileKind::Makefile                        // | || [B.2] COG_V21   ||
             | MetadataFileKind::C | MetadataFileKind::Rust                                                           // | || [B.2] COG_V22   ||
-            | MetadataFileKind::Go | MetadataFileKind::Shell)                                                        // | || [B.2] COG_V22B  ||
+            | MetadataFileKind::Go | MetadataFileKind::Shell                                                         // | || [B.2] COG_V22B  ||
+            | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                          // | || [B.2] COG_V22C  ||
             && profile.has_140_vestibule && hard_errors.is_empty()                                                   // | || [B.2] COG_V23   ||
         {                                                                                                            // | || [B.2] COG_V24   ||
             collect_v02_opening_gaps(kind, profile, gaps);                                                           // | || [B.2] COG_V25   ||

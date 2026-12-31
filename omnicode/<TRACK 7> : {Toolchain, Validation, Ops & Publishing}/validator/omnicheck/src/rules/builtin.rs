@@ -489,6 +489,12 @@ impl RuleSet {                                                                  
                 "makefile_closing", "gnu_makefile", "gnu_makefile_forwarder",                                        // | || [B.2] F_060B    ||
             ]),                                                                                                      // | || [B.2] F_060E    ||
             makefile_subclasses: owned_str_vec(&["hub", "forwarder"]),                                               // | || [B.2] F_061     ||
+            asm_dialects: owned_str_vec(&["nasm", "gas"]),                                                           // | || [B.2] F_061A    ||
+            asm_require_wx_stack: true,                                                                              // | || [B.2] F_061B    ||
+            asm_zero_heap: true,                                                                                     // | || [B.2] F_061C    ||
+            ld_require_entry: true,                                                                                  // | || [B.2] F_061D    ||
+            ld_forbid_rwx_phdr: true,                                                                                // | || [B.2] F_061E    ||
+            ld_require_sections: true,                                                                               // | || [B.2] F_061F    ||
             adoc_max_line_cols: 100,                                                                                 // | || [B.2] F_062     ||
             adoc_border_style: "open".to_string(),                                                                   // | || [B.2] F_063     ||
             adoc_ceiling_cols: 100,                                                                                  // | || [B.2] F_064     ||

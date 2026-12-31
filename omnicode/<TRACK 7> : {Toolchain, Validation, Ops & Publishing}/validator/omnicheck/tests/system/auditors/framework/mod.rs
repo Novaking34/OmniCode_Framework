@@ -429,7 +429,7 @@ pub fn eval_live_workspace_four_grains() -> (usize, usize, bool, bool) {        
     let Some(repo) = omni.parent() else { return (0, 0, false, false); };                                            // | || [B.2] LV_RP     ||
     let rules = RuleSet::builtin_rev5();                                                                             // | || [B.2] LV_RL     ||
     let targets = [                                                                                                  // | || [B.2] LV_T0     ||
-        (repo.join("scripts/agy_cloud_setup.sh"), MetadataFileKind::Shell),                                          // | || [B.2] LV_T1     ||
+        (track7_dir().join("infra/scripts/agy_cloud_setup.sh"), MetadataFileKind::Shell),                            // | || [B.2] LV_T1     ||
         (repo.join(".devcontainer/setup_workstation_parity.sh"), MetadataFileKind::Shell),                           // | || [B.2] LV_T1B    ||
         (omni.join(".agents/tools/cpi-si/runners/run.sh"), MetadataFileKind::Shell),                                 // | || [B.2] LV_T2     ||
         (omni.join(".agents/tools/cpi-si/runners/hook.sh"), MetadataFileKind::Shell),                                // | || [B.2] LV_T3     ||

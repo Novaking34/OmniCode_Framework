@@ -854,7 +854,21 @@ mod tests {                                                                     
         assert_eq!(r_tpl.body_standard, 1);                                                                          // | || [A.4] T3_A3     ||
         assert_eq!(r_tpl.audit_standard, 1);                                                                         // | || [A.4] T3_A4     ||
         assert_eq!(r_tpl.closing_standard, 1);                                                                       // | || [A.4] T3_A5     ||
-        let t7_path = manifest_dir.join("../../track.frame");                                                        // | || [A.4] T3_T7P    ||
+        let t7_rel = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.frame";                            // | || [A.4] T3_T7R0   ||
+        let mut t7_path = manifest_dir.join("../../track.frame");                                                    // | || [A.4] T3_T7P    ||
+        if !t7_path.is_file() {                                                                                      // | || [A.4] T3_T7F0   ||
+            let seeds = [                                                                                            // | || [A.4] T3_T7F1   ||
+                std::env::var_os("OMNICODE_WORKSPACE_ROOT").map(std::path::PathBuf::from),                           // | || [A.4] T3_T7F2   ||
+                std::env::current_dir().ok(),                                                                        // | || [A.4] T3_T7F3   ||
+            ];                                                                                                       // | || [A.4] T3_T7F4   ||
+            'find_t7: for seed in seeds.into_iter().flatten() {                                                      // | || [A.4] T3_T7F5   ||
+                for anc in seed.ancestors() {                                                                        // | || [A.4] T3_T7F6   ||
+                    for cand in [anc.join(t7_rel), anc.join("omnicode").join(t7_rel)] {                              // | || [A.4] T3_T7F7   ||
+                        if cand.is_file() { t7_path = cand; break 'find_t7; }                                        // | || [A.4] T3_T7F8   ||
+                    }                                                                                                // | || [A.4] T3_T7F9   ||
+                }                                                                                                    // | || [A.4] T3_T7FA   ||
+            }                                                                                                        // | || [A.4] T3_T7FB   ||
+        }                                                                                                            // | || [A.4] T3_T7FE   ||
         let t7_raw = std::fs::read(&t7_path).expect("read Track 7 track.frame");                                     // | || [A.4] T3_T7R    ||
         let mut r_t7 = CheckReport::default();                                                                       // | || [A.4] T3_R7     ||
         audit_frame_content(&t7_path, &t7_raw, &mut r_t7);                                                           // | || [A.4] T3_C7     ||

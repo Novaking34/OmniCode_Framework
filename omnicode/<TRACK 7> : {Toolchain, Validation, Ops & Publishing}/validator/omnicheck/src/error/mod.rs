@@ -415,24 +415,36 @@ pub struct ErrorHubProofSheet {                                                 
 // || | - - [ Group B.1.1.a: Curated Rung-1A..1C Symbol Exports ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
 pub use self::codes::{                                                                                               // | || [B.1] EXP_C0    ||
     ALL_RUNG0_TO_6_DIAG_CODES, ALL_RUNG7A_FMT_DIAG_CODES, ALL_RUNG7_LANG_DIAG_CODES,                                 // | || [B.1] EXP_C1    ||
-    ALL_RUNG8_TRACK_DIAG_CODES, CODES_BATON_BIT, CODES_INTERFACE_REV, CODES_MODULE_ID,                               // | || [B.1] EXP_C1A   ||
-    CODES_SEALED, CodesFlightCard, CodesProofSheet, CodesStatus,                                                     // | || [B.1] EXP_C1B   ||
-    DIAG_ASCII_BANNER_OVER, DIAG_ASCII_CRLF, DIAG_ASCII_NON_ASCII, DIAG_ASCII_SELF_AUDIT,                            // | || [B.1] EXP_C2    ||
-    DIAG_AUDT_BANNER_MISSING, DIAG_AUDT_CLASS_CONFLICT, DIAG_AUDT_CONTRACT_DRIFT,                                    // | || [B.1] EXP_C2A   ||
-    DIAG_AUDT_DESTRUCTIVE_LEAK, DIAG_AUDT_GEOMETRY_DRIFT, DIAG_AUDT_SELF_AUDIT_HALT,                                 // | || [B.1] EXP_C2B   ||
-    DIAG_BODY_BANNER_MISSING, DIAG_BODY_CLASS_CONFLICT, DIAG_BODY_CONTRACT_DRIFT,                                    // | || [B.1] EXP_C2C   ||
-    DIAG_BODY_GEOMETRY_DRIFT, DIAG_BODY_SELF_AUDIT_HALT, DIAG_BODY_TEST_LEAK,                                        // | || [B.1] EXP_C3    ||
-    DIAG_BUILD_BAD_SUFFIX, DIAG_BUILD_DIR_COLLIDE, DIAG_BUILD_MODA_PROCEED, DIAG_BUILD_MODB_AWAIT,                   // | || [B.1] EXP_C3A   ||
-    DIAG_BUILD_PATH_TRAVERSAL, DIAG_BUILD_PREFLIGHT_HALT, DIAG_CLOS_BANNER_MISSING,                                  // | || [B.1] EXP_C3B   ||
-    DIAG_CLOS_CLASS_CONFLICT, DIAG_CLOS_CONTRACT_DRIFT, DIAG_CLOS_GEOMETRY_DRIFT,                                    // | || [B.1] EXP_C3C   ||
-    DIAG_CLOS_LEAK_OR_COMMIT, DIAG_CLOS_SELF_AUDIT_HALT, DIAG_COMMON_HUB_EMPTY,                                      // | || [B.1] EXP_C3D   ||
-    DIAG_COMMON_HUB_HALT, DIAG_COMMON_HUB_PARTIAL, DIAG_COMMON_HUB_REGISTRY,                                         // | || [B.1] EXP_C3E   ||
-    DIAG_CONTRACT_BAD_CLASS, DIAG_CONTRACT_BAD_HIERARCHY, DIAG_CONTRACT_BAD_KV,                                      // | || [B.1] EXP_C3F   ||
-    DIAG_CONTRACT_SELF_AUDIT, DIAG_CORE_BAD_SCOPE, DIAG_CORE_BAD_TRYTE5, DIAG_CORE_BANNER_OVERFLOW,                  // | || [B.1] EXP_C4    ||
-    DIAG_CORE_CRLF_LINE_ENDING, DIAG_CORE_FIVE_BLOCK_ORDER, DIAG_CORE_INVALID_UTF8,                                  // | || [B.1] EXP_C4A   ||
-    DIAG_CORE_LINE_OVER_MAX, DIAG_CORE_NON_ASCII, DIAG_CORE_SELF_AUDIT, DIAG_CORE_SELF_AUDIT_HALT,                   // | || [B.1] EXP_C4B   ||
-    DIAG_CORE_ZERO_SUBCODE, DIAG_CORE_ZONE3_REFACTOR, DIAG_CORE_ZONE4_GUTTER_CUT,                                    // | || [B.1] EXP_C4C   ||
-    DIAG_ERROR_HUB_EMPTY, DIAG_ERROR_HUB_HALT, DIAG_ERROR_HUB_PARTIAL, DIAG_ERROR_HUB_REGISTRY,                      // | || [B.1] EXP_C4D   ||
+    ALL_RUNG8_TRACK_DIAG_CODES, ALL_RUNG9_TO_11_CLI_DIAG_CODES, CODES_BATON_BIT,                                     // | || [B.1] EXP_C1A   ||
+    CODES_INTERFACE_REV, CODES_MODULE_ID, CODES_SEALED, CodesFlightCard, CodesProofSheet,                            // | || [B.1] EXP_C1B   ||
+    CodesStatus, DIAG_ASCII_BANNER_OVER, DIAG_ASCII_CRLF, DIAG_ASCII_NON_ASCII,                                      // | || [B.1] EXP_C2    ||
+    DIAG_ASCII_SELF_AUDIT, DIAG_AUDT_BANNER_MISSING, DIAG_AUDT_CLASS_CONFLICT,                                       // | || [B.1] EXP_C2A   ||
+    DIAG_AUDT_CONTRACT_DRIFT, DIAG_AUDT_DESTRUCTIVE_LEAK, DIAG_AUDT_GEOMETRY_DRIFT,                                  // | || [B.1] EXP_C2B   ||
+    DIAG_AUDT_SELF_AUDIT_HALT, DIAG_BODY_BANNER_MISSING, DIAG_BODY_CLASS_CONFLICT,                                   // | || [B.1] EXP_C2C   ||
+    DIAG_BODY_CONTRACT_DRIFT, DIAG_BODY_GEOMETRY_DRIFT, DIAG_BODY_SELF_AUDIT_HALT,                                   // | || [B.1] EXP_C3    ||
+    DIAG_BODY_TEST_LEAK, DIAG_BUILD_BAD_SUFFIX, DIAG_BUILD_DIR_COLLIDE,                                              // | || [B.1] EXP_C3A   ||
+    DIAG_BUILD_MODA_PROCEED, DIAG_BUILD_MODB_AWAIT, DIAG_BUILD_PATH_TRAVERSAL,                                       // | || [B.1] EXP_C3B   ||
+    DIAG_BUILD_PREFLIGHT_HALT, DIAG_CLI_ARGS_BAD_ARITY, DIAG_CLI_ARGS_BAD_VALUE,                                     // | || [B.1] EXP_K01   ||
+    DIAG_CLI_ARGS_SELF_AUDIT_HALT, DIAG_CLI_ARGS_UNKNOWN_FLAG, DIAG_CLI_BUNDLE_EMPTY_DIR,                            // | || [B.1] EXP_K02   ||
+    DIAG_CLI_BUNDLE_READ_FAIL, DIAG_CLI_BUNDLE_SELF_AUDIT_HALT, DIAG_CLI_BUNDLE_SKIP_NOTICE,                         // | || [B.1] EXP_K03   ||
+    DIAG_CLI_CATALOG_ARITY_MISMATCH, DIAG_CLI_CATALOG_HELP_TOPIC,                                                    // | || [B.1] EXP_K04   ||
+    DIAG_CLI_CATALOG_SELF_AUDIT_HALT, DIAG_CLI_CATALOG_UNKNOWN_CMD, DIAG_CLI_CHAIN_LIST_AWAIT,                       // | || [B.1] EXP_K05   ||
+    DIAG_CLI_CHAIN_SELF_AUDIT_HALT, DIAG_CLI_CHAIN_STAGE_ROLLBACK, DIAG_CLI_CHAIN_UNKNOWN_STAGE,                     // | || [B.1] EXP_K06   ||
+    DIAG_CLI_DISPATCH_FILE_READ, DIAG_CLI_DISPATCH_SELF_AUDIT_HALT,                                                  // | || [B.1] EXP_K07   ||
+    DIAG_CLI_DISPATCH_TEMPLATE_ERR, DIAG_CLI_DISPATCH_VERDICT_FAIL, DIAG_CLI_HUB_EMPTY,                              // | || [B.1] EXP_K08   ||
+    DIAG_CLI_HUB_HALT, DIAG_CLI_HUB_PARTIAL, DIAG_CLI_HUB_REGISTRY, DIAG_CLI_RENDER_HELP_AWAIT,                      // | || [B.1] EXP_K09   ||
+    DIAG_CLI_RENDER_SELF_AUDIT_HALT, DIAG_CLI_RENDER_STRICT_PROMOTE, DIAG_CLI_RENDER_WRITE_FAIL,                     // | || [B.1] EXP_K10   ||
+    DIAG_CLI_SEAL_LEDGER_OR_TOKEN, DIAG_CLI_SEAL_MISSING_STORE, DIAG_CLI_SEAL_PREMINT_REJECT,                        // | || [B.1] EXP_K11   ||
+    DIAG_CLI_SEAL_SELF_AUDIT_HALT, DIAG_CLOS_BANNER_MISSING, DIAG_CLOS_CLASS_CONFLICT,                               // | || [B.1] EXP_C3C   ||
+    DIAG_CLOS_CONTRACT_DRIFT, DIAG_CLOS_GEOMETRY_DRIFT, DIAG_CLOS_LEAK_OR_COMMIT,                                    // | || [B.1] EXP_C3D   ||
+    DIAG_CLOS_SELF_AUDIT_HALT, DIAG_COMMON_HUB_EMPTY, DIAG_COMMON_HUB_HALT,                                          // | || [B.1] EXP_C3E   ||
+    DIAG_COMMON_HUB_PARTIAL, DIAG_COMMON_HUB_REGISTRY, DIAG_CONTRACT_BAD_CLASS,                                      // | || [B.1] EXP_C3F   ||
+    DIAG_CONTRACT_BAD_HIERARCHY, DIAG_CONTRACT_BAD_KV, DIAG_CONTRACT_SELF_AUDIT,                                     // | || [B.1] EXP_C4    ||
+    DIAG_CORE_BAD_SCOPE, DIAG_CORE_BAD_TRYTE5, DIAG_CORE_BANNER_OVERFLOW,                                            // | || [B.1] EXP_C4A   ||
+    DIAG_CORE_CRLF_LINE_ENDING, DIAG_CORE_FIVE_BLOCK_ORDER, DIAG_CORE_INVALID_UTF8,                                  // | || [B.1] EXP_C4B   ||
+    DIAG_CORE_LINE_OVER_MAX, DIAG_CORE_NON_ASCII, DIAG_CORE_SELF_AUDIT, DIAG_CORE_SELF_AUDIT_HALT,                   // | || [B.1] EXP_C4C   ||
+    DIAG_CORE_ZERO_SUBCODE, DIAG_CORE_ZONE3_REFACTOR, DIAG_CORE_ZONE4_GUTTER_CUT,                                    // | || [B.1] EXP_C4D   ||
+    DIAG_ERROR_HUB_EMPTY, DIAG_ERROR_HUB_HALT, DIAG_ERROR_HUB_PARTIAL, DIAG_ERROR_HUB_REGISTRY,                      // | || [B.1] EXP_C4D2  ||
     DIAG_FMT_ASSESS_DRIFTED_POSTURE, DIAG_FMT_ASSESS_FRAGMENT_NOTICE,                                                // | || [B.1] EXP_FM01  ||
     DIAG_FMT_ASSESS_LANDMARK_MISSING, DIAG_FMT_ASSESS_SELF_AUDIT_HALT,                                               // | || [B.1] EXP_FM02  ||
     DIAG_FMT_ENGINE_DRIFT_PENDING, DIAG_FMT_ENGINE_IO_READ_WRITE, DIAG_FMT_ENGINE_SELF_AUDIT_HALT,                   // | || [B.1] EXP_FM03  ||
@@ -446,17 +458,21 @@ pub use self::codes::{                                                          
     DIAG_FMT_ZONES_SELF_AUDIT_HALT, DIAG_FRWK_HUB_EMPTY, DIAG_FRWK_HUB_HALT,                                         // | || [B.1] EXP_C4E   ||
     DIAG_FRWK_HUB_PARTIAL, DIAG_FRWK_HUB_REGISTRY,                                                                   // | || [B.1] EXP_C4E2  ||
     DIAG_LANG_ADOC_BORDER_OR_LINK, DIAG_LANG_ADOC_HEADER_OR_SEAM, DIAG_LANG_ADOC_SELF_AUDIT_HALT,                    // | || [B.1] EXP_L01   ||
-    DIAG_LANG_ADOC_TOOL_RENDER, DIAG_LANG_CMAKE_FLOOR_OR_GUARD, DIAG_LANG_CMAKE_FORBIDDEN_CALL,                      // | || [B.1] EXP_L02   ||
-    DIAG_LANG_CMAKE_REGISTRY_PARITY, DIAG_LANG_CMAKE_SELF_AUDIT_HALT, DIAG_LANG_C_DOCSTRING_DRIFT,                   // | || [B.1] EXP_L03   ||
+    DIAG_LANG_ADOC_TOOL_RENDER, DIAG_LANG_ASM_DIRECTIVE_OR_BITS, DIAG_LANG_ASM_DOCBLOCK_WARN,                        // | || [B.1] EXP_L01B  ||
+    DIAG_LANG_ASM_SELF_AUDIT_HALT, DIAG_LANG_ASM_WX_STACK_OR_ALLOC, DIAG_LANG_CMAKE_FLOOR_OR_GUARD,                  // | || [B.1] EXP_L02   ||
+    DIAG_LANG_CMAKE_FORBIDDEN_CALL, DIAG_LANG_CMAKE_REGISTRY_PARITY,                                                 // | || [B.1] EXP_L02B  ||
+    DIAG_LANG_CMAKE_SELF_AUDIT_HALT, DIAG_LANG_C_DOCSTRING_DRIFT,                                                    // | || [B.1] EXP_L03   ||
     DIAG_LANG_C_FORBIDDEN_CONSTRUCT, DIAG_LANG_C_HEADER_GUARD, DIAG_LANG_C_SELF_AUDIT_HALT,                          // | || [B.1] EXP_L04   ||
     DIAG_LANG_GO_CGO_OR_EXT_DEP, DIAG_LANG_GO_DOCSTRING_WARN, DIAG_LANG_GO_PACKAGE_OR_LEAK,                          // | || [B.1] EXP_L05   ||
     DIAG_LANG_GO_SELF_AUDIT_HALT, DIAG_LANG_JSONC_ROOT_OR_BLOCK_CMT,                                                 // | || [B.1] EXP_L06   ||
     DIAG_LANG_JSONC_SELF_AUDIT_HALT, DIAG_LANG_JSONC_STRIPPED_SYNTAX,                                                // | || [B.1] EXP_L07   ||
     DIAG_LANG_JSONC_WALL_OR_KEY_LEAK, DIAG_LANG_JSON_BLOCK_SPINE, DIAG_LANG_JSON_SECRET_OR_WIDTH,                    // | || [B.1] EXP_L08   ||
     DIAG_LANG_JSON_SELF_AUDIT_HALT, DIAG_LANG_JSON_SYNTAX_OR_COMMENT,                                                // | || [B.1] EXP_L09   ||
-    DIAG_LANG_MAKE_CLASS_OR_FORWARD, DIAG_LANG_MAKE_PHONY_OR_SHELL, DIAG_LANG_MAKE_RECIPE_OR_TAB,                    // | || [B.1] EXP_L10   ||
-    DIAG_LANG_MAKE_SELF_AUDIT_HALT, DIAG_LANG_MD_BORDER_OR_FENCE, DIAG_LANG_MD_FRONTMATTER_OR_SEAM,                  // | || [B.1] EXP_L11   ||
-    DIAG_LANG_MD_LINK_OR_LEAK, DIAG_LANG_MD_SELF_AUDIT_HALT, DIAG_LANG_RUST_DOCSTRING_WARN,                          // | || [B.1] EXP_L12   ||
+    DIAG_LANG_LD_ASSERT_OR_DOC_WARN, DIAG_LANG_LD_ENTRY_OR_SECTIONS, DIAG_LANG_LD_SELF_AUDIT_HALT,                   // | || [B.1] EXP_L09B  ||
+    DIAG_LANG_LD_WX_OR_OVERLAP, DIAG_LANG_MAKE_CLASS_OR_FORWARD, DIAG_LANG_MAKE_PHONY_OR_SHELL,                      // | || [B.1] EXP_L10   ||
+    DIAG_LANG_MAKE_RECIPE_OR_TAB, DIAG_LANG_MAKE_SELF_AUDIT_HALT, DIAG_LANG_MD_BORDER_OR_FENCE,                      // | || [B.1] EXP_L11   ||
+    DIAG_LANG_MD_FRONTMATTER_OR_SEAM, DIAG_LANG_MD_LINK_OR_LEAK, DIAG_LANG_MD_SELF_AUDIT_HALT,                       // | || [B.1] EXP_L11B  ||
+    DIAG_LANG_RUST_DOCSTRING_WARN,                                                                                   // | || [B.1] EXP_L12   ||
     DIAG_LANG_RUST_GEOMETRY_OR_LEAK, DIAG_LANG_RUST_SELF_AUDIT_HALT, DIAG_LANG_RUST_UNSAFE_OR_DEP,                   // | || [B.1] EXP_L13   ||
     DIAG_LANG_SHELL_DOCBLOCK_WARN, DIAG_LANG_SHELL_PYTHON_FORBIDDEN,                                                 // | || [B.1] EXP_L14   ||
     DIAG_LANG_SHELL_SELF_AUDIT_HALT, DIAG_LANG_SHELL_SHEBANG_OR_STRICT,                                              // | || [B.1] EXP_L15   ||
@@ -464,9 +480,13 @@ pub use self::codes::{                                                          
     DIAG_LANG_TOML_SYNTAX_OR_KEY, DIAG_LANG_TRAD_HUB_EMPTY, DIAG_LANG_TRAD_HUB_HALT,                                 // | || [B.1] EXP_L17   ||
     DIAG_LANG_TRAD_HUB_PARTIAL, DIAG_LANG_TRAD_HUB_REGISTRY, DIAG_LEX_DEPTH_OVERFLOW,                                // | || [B.1] EXP_C4F   ||
     DIAG_LEX_MALFORMED_FENCE, DIAG_LEX_SELF_AUDIT, DIAG_LEX_UNCLOSED_BLOCK,                                          // | || [B.1] EXP_C4G   ||
-    DIAG_META_BANNER_MISSING, DIAG_META_EMPTY_TAG, DIAG_META_GEOMETRY_DRIFT,                                         // | || [B.1] EXP_C4H   ||
-    DIAG_META_MINIMAL_NOTICE, DIAG_META_MISALIGNED, DIAG_META_OUTDATED_NOTICE,                                       // | || [B.1] EXP_C4I   ||
-    DIAG_META_SELF_AUDIT_HALT, DIAG_META_WX_VIOLATION, DIAG_OMNI_ASM_MODAL_OR_CONTAINER,                             // | || [B.1] EXP_N01   ||
+    DIAG_LIB_INVARIANTS_HALT, DIAG_LIB_PREFLIGHT_ROLLBACK, DIAG_LIB_RULE_PARITY_DRIFT,                               // | || [B.1] EXP_K12   ||
+    DIAG_LIB_SELF_READ_FAIL, DIAG_MAIN_BIN_PREFLIGHT_HALT, DIAG_MAIN_BIN_PROCEED,                                    // | || [B.1] EXP_K13   ||
+    DIAG_MAIN_BIN_ROLLBACK, DIAG_MAIN_BIN_USAGE, DIAG_META_BANNER_MISSING, DIAG_META_EMPTY_TAG,                      // | || [B.1] EXP_C4H   ||
+    DIAG_META_GEOMETRY_DRIFT, DIAG_META_MINIMAL_NOTICE, DIAG_META_MISALIGNED,                                        // | || [B.1] EXP_C4I   ||
+    DIAG_META_OUTDATED_NOTICE, DIAG_META_SELF_AUDIT_HALT, DIAG_META_WX_VIOLATION,                                    // | || [B.1] EXP_K14   ||
+    DIAG_OMNITOOL_BIN_PREFLIGHT_HALT, DIAG_OMNITOOL_BIN_PROCEED, DIAG_OMNITOOL_BIN_ROLLBACK,                         // | || [B.1] EXP_K15   ||
+    DIAG_OMNITOOL_BIN_USAGE, DIAG_OMNI_ASM_MODAL_OR_CONTAINER,                                                       // | || [B.1] EXP_N01   ||
     DIAG_OMNI_ASM_SELF_AUDIT_HALT, DIAG_OMNI_ASM_TRANSITION_OR_LANE, DIAG_OMNI_ASM_WX_OR_CLASS,                      // | || [B.1] EXP_N02   ||
     DIAG_OMNI_BRIDGE_DELEGATE_FAIL, DIAG_OMNI_BRIDGE_EXT_UNKNOWN, DIAG_OMNI_BRIDGE_PAIR_DRIFT,                       // | || [B.1] EXP_N03   ||
     DIAG_OMNI_BRIDGE_SELF_AUDIT_HALT, DIAG_OMNI_FRAME_HULL_OR_BEAM,                                                  // | || [B.1] EXP_N04   ||

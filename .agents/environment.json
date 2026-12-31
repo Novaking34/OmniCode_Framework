@@ -1,9 +1,9 @@
 {
-  "install": "git submodule update --init --recursive && bash scripts/agy_cloud_setup.sh --calibrate",
+  "install": "git submodule update --init --recursive && bash \"omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh\" --calibrate",
   "terminals": [
     {
       "name": "CPI-SI Session Boot & Chassis Card",
-      "command": "bash scripts/agy_cloud_setup.sh --status",
+      "command": "bash \"omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh\" --status",
       "autoRestart": false
     }
   ],
@@ -17,18 +17,18 @@
     "coordinate": "20% of Cycle 0 toward 1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-12-21",
-    "updated": "2026-12-27",
+    "updated": "2026-12-30",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "repository": "https://github.com/Novaking34/OmniCode_Framework",
     "role": "Init Submodules, Calibrate MIN/IDEAL/MAX, Align 4-Lang + Asciidoctor + SQLite3/FTS5 & Build Mode A/B omnicheck",
     "m0_json_grain_contract": {
       "format": "RFC_8259_NATIVE_5BLOCK_JSON",
-      "antigravity_schema_compat": "Preserves exact top-level install and terminals keys (autoRestart=false for one-shot boot) while embedding strict RFC 8259 block_1_metadata..block_5_closing blocks actively read and audited by scripts/agy_cloud_setup.sh.",
+      "antigravity_schema_compat": "Preserves exact top-level install and terminals keys (autoRestart=false for one-shot boot) while embedding strict RFC 8259 block_1_metadata..block_5_closing blocks actively read and audited by Track 7 infra/scripts/agy_cloud_setup.sh.",
       "room_commenting_layer": "Uses co-located _doc objects (room/what/why/how) as strict RFC 8259 equivalents of Option A walls so jq and Antigravity Remote Agents parse with zero errors."
     },
     "seams": {
       "agent_contract": "AGENTS.md",
-      "bootstrap_script": "scripts/agy_cloud_setup.sh",
+      "bootstrap_script": "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh",
       "devcontainer": ".devcontainer/devcontainer.json",
       "gitmodules": ".gitmodules",
       "ci_workflow": ".github/workflows/bridge-links-check.yml",
@@ -51,7 +51,7 @@
       "room": "O.1..O.4 Reference Workstation Baseline & Toolchain Floor",
       "what": "Pins the physical Inspiron 16 5640 Linux workstation reference specs and required 4-Language toolchain minimums.",
       "why": "Allows cloud sandboxes, GitHub Codespaces, and CI runners to calibrate as closely as possible to local hardware truth.",
-      "how": "scripts/agy_cloud_setup.sh reads these bounds via jq (with safe integer fallbacks) before provisioning or tuning."
+      "how": "Track 7 infra/scripts/agy_cloud_setup.sh reads these bounds via jq (with safe integer fallbacks) before provisioning or tuning."
     },
     "reference_workstation": {
       "hostname": "professorseanex-Inspiron-16-5640",
@@ -188,13 +188,13 @@
       "room": "A.1..A.5 Environment Verification, Security Tripwires & Proof Sheet",
       "what": "Pins non-destructive audit commands, secret-hygiene tripwires, and 4-Signal T4 verdicts.",
       "why": "Ensures cloud sandboxes verify 5-Block integrity and never leak secrets or breach cgroup memory bounds.",
-      "how": "Executed via bash scripts/agy_cloud_setup.sh --audit-only and jq -e ."
+      "how": "Executed via Track 7 infra/scripts/agy_cloud_setup.sh --audit-only and jq -e ."
     },
     "audit_commands": {
       "json_syntax": "jq -e . .agents/environment.json",
-      "non_destructive_audit": "bash scripts/agy_cloud_setup.sh --audit-only",
-      "status_card": "bash scripts/agy_cloud_setup.sh --status",
-      "cloud_safe_verify": "bash scripts/agy_cloud_setup.sh --verify",
+      "non_destructive_audit": "bash \"omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh\" --audit-only",
+      "status_card": "make cloud-status",
+      "cloud_safe_verify": "bash \"omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh\" --verify",
       "sqlite3_fts5": "sqlite3 :memory: \"CREATE VIRTUAL TABLE _t USING fts5(x); SELECT sqlite_version();\"",
       "submodules_check": "test -f FaithNet/README.md && test -f Tenebris-and-Lux/README.md",
       "track3_scripture_study": "omnicode/target/release/omnicheck seal --study \"Proverbs 27:17\" --limit 1"
@@ -224,7 +224,7 @@
     "_doc": {
       "room": "C.1..C.5 Runtime Outputs, PC Airlock Handoff & Closing Seal",
       "what": "Records generated gitignored chassis calibration artifacts and downstream consumers.",
-      "why": "Closes the environment contract cleanly into scripts/agy_cloud_setup.sh and every remote agent session.",
+      "why": "Closes the environment contract cleanly into Track 7 infra/scripts/agy_cloud_setup.sh and every remote agent session.",
       "how": "Outputs omnicode/target/cloud_chassis_env.sh and cloud_chassis_card.json on --calibrate."
     },
     "runtime_outputs": {
@@ -237,7 +237,7 @@
       "antigravity_mobile_android_ios",
       "github_codespaces",
       "github_actions_ci",
-      "scripts/agy_cloud_setup.sh"
+      "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/scripts/agy_cloud_setup.sh"
     ],
     "t4_verdict": "+1:PROCEED",
     "closing_signal": "CPI- : -SI (CLEAR:AWAIT)"

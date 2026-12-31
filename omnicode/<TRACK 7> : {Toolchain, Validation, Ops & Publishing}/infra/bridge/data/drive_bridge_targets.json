@@ -1,0 +1,819 @@
+{
+  "block_1_metadata": {
+    "_doc": {
+      "room": "BLOCK 1: METADATA VAULT (M.0..M.9 | 59-Target Drive Bridge Contract JSON)",
+      "what": "Declares identity, seams, invariants & V2 witness for the 59-target Drive manifest.",
+      "why": "Pure RFC-8259 JSON keeps targets machine-parseable while staying 5-Block auditable.",
+      "how": "Maintain ordered block_1_metadata..block_5_closing keys; verify via jq & omnicheck."
+    },
+    "_tiers": {
+      "min_req": [
+        "project", "file", "id", "version", "role", "wx_safe", "invariants", "scripture_witness"
+      ],
+      "standard": [
+        "m0_index", "group", "layer", "archetype", "coordinate", "interface_rev", "created",
+        "updated", "author", "repository", "system", "maturity", "chassis", "scale", "seams",
+        "tri_audience", "metadata_contract"
+      ],
+      "optional": ["envelope", "tags"]
+    },
+    "m0_index": {
+      "grain": "STRUCTURED_JSON_OBJECT",
+      "rfc_standard": "RFC_8259_COMMENTLESS",
+      "blocks": [
+        "block_1_metadata",
+        "block_2_opening",
+        "block_3_body",
+        "block_4_audit",
+        "block_5_closing"
+      ]
+    },
+    "project": "OmniCode Framework / MillenniumOS (Big House Ecosystem)",
+    "file": "<TRACK 7>/infra/bridge/data/drive_bridge_targets.json",
+    "id": "omnicode.track7.infra.bridge.data.drive_bridge_targets",
+    "group": "track7.infra.bridge",
+    "layer": "Track 7 Layer 3 (Rank 3) - Sovereign 59-Target Drive Bridge Manifest Contract",
+    "archetype": "json_contract | bridge_manifest | sha256_wal_registry | wx_safe",
+    "version": "0.2.0-dev",
+    "coordinate": "20% of Cycle 0 toward 1.0.0",
+    "interface_rev": "Rev 5",
+    "created": "2026-12-16",
+    "updated": "2026-12-30",
+    "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
+    "repository": "https://github.com/Novaking34/OmniCode_Framework",
+    "system": "OmniCode Track 7 Living Drive Bridge (59 Workspace Targets + Atomic WAL)",
+    "role": "Canonical 59-Target Registry for Drive Docs, Raw Packs, Lang Ref & .links/ Mirrors",
+    "maturity": "RFC-8259 5-Block Active (<=100 cols; zero comments; V2-sealed +1:STANDARD)",
+    "chassis": "pure-json | RFC-8259 | 7-bit-ASCII | LF | wx_safe=true | zero-secrets",
+    "scale": "O(N=59) deterministic workspace-to-Drive SHA-256 WAL targets across 6 Drive folders",
+    "wx_safe": true,
+    "envelope": {
+      "halt": -2,
+      "min": "1 valid Drive target entry",
+      "ideal": "exact 59 workspace-owned Drive targets",
+      "max": "bounded per-folder Living Bridge manifest"
+    },
+    "tags": [
+      "domain:json",
+      "class:json_contract",
+      "rfc8259:true",
+      "wx_safe:true"
+    ],
+    "seams": {
+      "template_source": "validator/templates/json/contract_wireframe.json",
+      "consumer": "infra/bridge/internal/bridge/manifest.go",
+      "wal_output": "omnicode/target/drive_bridge_wal.json"
+    },
+    "invariants": [
+      "1. Strictly valid RFC-8259 JSON (jq empty exit 0; zero comments; <= 100 cols).",
+      "2. Preserves all 59 Drive target IDs, folder IDs, gcp_project_id & wal_rel_path verbatim.",
+      "3. Pack 07_antigravity_skills_and_bridge.md stays owned externally by agy-bridge.",
+      "4. Zero OAuth secrets or tokens stored here; Drive IDs are public workspace coordinates."
+    ],
+    "scripture_witness": {
+      "scripture_kjv": "1 Chronicles 15:2",
+      "scripture_kjv_text": "Then David said, None ought to carry the ark of God but Levites...",
+      "scripture_web": "Numbers 4:25",
+      "scripture_web_text": "they shall carry the curtains of the tabernacle, and the Tent of...",
+      "principle": "Appointed target registries carry living bridge packs safely without drift",
+      "scripture_seal": "OMNI-SEAL-V2:O:f6706f78ad634f11a13fc8e6:d10368e2e04da3b93b00af45fd94ce3df4c8aafff751251f"
+    },
+    "tri_audience": {
+      "everyday_builders": "Lists every synced Drive file so only changed items upload safely.",
+      "intermediate_developers": "Maps 59 local files to Drive Docs/Raw IDs & 6 parent folders.",
+      "senior_engineers_and_agents": "V2-sealed RFC-8259 5-Block JSON contract for infra/bridge."
+    },
+    "metadata_contract": {
+      "archetype": "json_metadata.contract",
+      "grain": "structured_json_object",
+      "rfc8259": true,
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    }
+  },
+  "block_2_opening": {
+    "_doc": {
+      "room": "BLOCK 2: OPENING BLOCK (O.0..O.6 | Bridge Scope, Airlock, Pins & Group Counts)",
+      "what": "Pins target totals (59), 6 Drive folders, GCP project & W^X zero-secret bounds.",
+      "why": "Detects dropped targets or folder drift immediately before reading Block 3 rows.",
+      "how": "Keep pins.expected_targets equal to block_3_body.targets.length at all times."
+    },
+    "_tiers": {
+      "min_req": ["o0_index", "scope", "pins", "intake_posture"],
+      "standard": ["_doc", "airlock", "group_counts", "tri_audience_model"],
+      "optional": ["notes"]
+    },
+    "o0_index": {
+      "class": "json_opening.contract",
+      "chambers": [
+        "scope", "airlock", "pins", "group_counts", "tri_audience_model", "intake_posture"
+      ]
+    },
+    "scope": {
+      "surfaces": ["local_workstation", "ci_runner", "google_drive_living_bridge"],
+      "read_only_data": true,
+      "secrets_permitted": false
+    },
+    "airlock": {
+      "wx_safe": true,
+      "python_allowed": false,
+      "zero_deps": true,
+      "rfc8259_strict": true
+    },
+    "pins": {
+      "interface_rev": 5,
+      "max_line_cols": 100,
+      "expected_targets": 59,
+      "expected_folders": 6,
+      "wal_schema_version": "1.2.0"
+    },
+    "group_counts": {
+      "knowledge_docs": 8,
+      "knowledge_raw": 9,
+      "lang_ref_docs": 4,
+      "lang_ref_raw": 4,
+      "links_root": 9,
+      "links_batches": 25
+    },
+    "notes": "Pack 07_antigravity_skills_and_bridge.md stays externally owned by agy-bridge.",
+    "tri_audience_model": {
+      "everyday_builders": "Shows exact counts across all 6 synced Drive groups upfront.",
+      "intermediate_developers": "Pins target count (59), folder count (6) & WAL schema v1.2.0.",
+      "senior_engineers_and_agents": "Locks Static Hemisphere X manifest bounds ahead of Block 3."
+    },
+    "intake_posture": {
+      "class": "json_opening.contract",
+      "wx_safe": true,
+      "python_allowed": false,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    }
+  },
+
+  "block_3_body": {
+    "_doc": {
+      "room": "BLOCK 3: BODY BLOCK (B.0..B.3 | GCP Project, WAL Path, 6 Folders & 59 Targets)",
+      "what": "Hosts the authoritative 59 workspace-owned Drive targets & 6 Drive folder IDs.",
+      "why": "Single-source target registry consumed by infra/bridge with zero hardcoded IDs.",
+      "how": "Preserve every Drive ID, parent folder & local_path verbatim inside <= 100 cols."
+    },
+    "_tiers": {
+      "min_req": [
+        "b0_order_map", "gcp_project_id", "wal_rel_path", "folders", "targets", "body_contract"
+      ],
+      "standard": ["_doc", "tri_audience_why"],
+      "optional": []
+    },
+    "b0_order_map": {
+      "class": "json_body.contract",
+      "sections": [
+        "gcp_project_id",
+        "wal_rel_path",
+        "folders",
+        "targets",
+        "tri_audience_why",
+        "body_contract"
+      ]
+    },
+    "gcp_project_id": "gen-lang-client-0301097218",
+    "wal_rel_path": "omnicode/target/drive_bridge_wal.json",
+    "folders": {
+      "bridge_root": "1Uwd8C7IKhxcXe92EiboYFiknplrDk2L_",
+      "knowledge_docs": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+      "knowledge_raw": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh",
+      "lang_ref": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+      "links_batches": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI",
+      "links_root": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+    },
+    "targets": [
+      {
+        "id": "kp_doc_01",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/01_bios_identity_and_host.md",
+        "drive_id": "1kJ027XoMX9OLm17yq1Xaxx5q8tKfh274u7DBObKvr8Y",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "01 - BIOS Identity, Voice & Host Calibration"
+      },
+      {
+        "id": "kp_doc_02",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/02_silas_workshop_journals.md",
+        "drive_id": "1w_b2rPwpap8s71W6DhFEi6tAbNn6w1eyAJM9ArF8gcE",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "02 - Silas Oren Reflective & Architecture Journals"
+      },
+      {
+        "id": "kp_doc_03",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/03_living_grammar_and_lineage.md",
+        "drive_id": "1T1f8M_ZirLvXAYNCy-ERzWizRWwwhRT1XCE0KMVQ0Y8",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "03 - OmniCode Living Grammar & Provenance Lineage"
+      },
+      {
+        "id": "kp_doc_04",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/04_plans_and_offshoots.md",
+        "drive_id": "1xdH2htBy6vc8Jtnwo022AZU1cX7PoZAhCHqLuK-BkUM",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "04 - Active Runway, Vision & Offshoot Plans"
+      },
+      {
+        "id": "kp_doc_05",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/05_empirical_reports_and_skills.md",
+        "drive_id": "1DWdzWlN7IxgceEpj6SGyYbId77Cc-A5z5QrfdzhPMY4",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "05 - Empirical Dissertation Reports & Operational Skills"
+      },
+      {
+        "id": "kp_doc_06",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part01.md",
+        "drive_id": "1yg1yczXYi4FT0_KiYUM7ua7drX02idrkt5lJMVF1uCw",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "06 - OmniCode Language Specs & Track Architecture (Part 01)"
+      },
+      {
+        "id": "kp_doc_06_p2",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part02.md",
+        "drive_id": "1nCR12KEOJrY17OpPFHMfNEAqkjYrOLZ7JP5ayxno1mo",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "06 - OmniCode Language Specs & Track Architecture (Part 02)"
+      },
+      {
+        "id": "kp_doc_08",
+        "group": "knowledge_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/target/knowledge_pack/08_visual_repo_atlas.md",
+        "drive_id": "13dJofgzAKYJy364TH9dHdE5ctahGbWwUCQ-KeGlnwn4",
+        "parent_folder_id": "1uxBbvIEiAeXLIFY0piXDmCKeZl9BEoG1",
+        "title": "08 - Big House Visual Repo Atlas & Static GitHub Links"
+      },
+      {
+        "id": "kp_raw_01",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/01_bios_identity_and_host.md",
+        "drive_id": "1eE03CUpEDZJudwkB-vFl1VM7ONXWYAAU",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_02",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/02_silas_workshop_journals.md",
+        "drive_id": "1CtDN2vupKppYCzqOHzo73UneFTpsIM4m",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_03",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/03_living_grammar_and_lineage.md",
+        "drive_id": "1shrYDQBO_Kup_mM5WnNr5u_nd0uECk1N",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_04",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/04_plans_and_offshoots.md",
+        "drive_id": "18iQtfnx2lJzrygj9veMoa-2un87X7TxO",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_05",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/05_empirical_reports_and_skills.md",
+        "drive_id": "13iRzUjL6gfLzGDxljscoe2IWiQcV0F0H",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_06",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part01.md",
+        "drive_id": "1tMuutuYwVaB6rX7FyQmlE03G7rheYmOX",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_06_p2",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/06_omnicode_tracks_and_docs_part02.md",
+        "drive_id": "1e5J8uBJ0nrpEbHmxvqlDCLdc5-l-a6F7",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_08",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/08_visual_repo_atlas.md",
+        "drive_id": "1Ur5fL2kVHDekg_vjR2eL2PXa5q8Di4Gv",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "kp_raw_manifest",
+        "group": "knowledge_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/target/knowledge_pack/KNOWLEDGE_PACK_MANIFEST.json",
+        "drive_id": "1CZsQY5rzsE9MpUid2pZgvyqEUf7v_Xbg",
+        "parent_folder_id": "1RpEwqbKafnAalVB3TOogt46aeLYBDyfh"
+      },
+      {
+        "id": "lang_doc_syntax",
+        "group": "lang_ref_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/.agents/language/reference/SYNTAX.md",
+        "drive_id": "1uqbLkZSUI521K8mDoRgxsHXDKZDiEDWANchfWDuJgMU",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+        "title": "SYNTAX"
+      },
+      {
+        "id": "lang_doc_keyword",
+        "group": "lang_ref_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/.agents/language/reference/KEYWORD.md",
+        "drive_id": "11HhBUwIMzWwygCG3G8tq-qWp6pmKkqd-oezL8WdRrqg",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+        "title": "KEYWORD"
+      },
+      {
+        "id": "lang_doc_terminology",
+        "group": "lang_ref_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/.agents/language/reference/TERMINOLOGY.md",
+        "drive_id": "1tVf1wECpeFvSabr1kUeUsIhqUmJexsVMKuQB5VUpk_A",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+        "title": "TERMINOLOGY"
+      },
+      {
+        "id": "lang_doc_grammar",
+        "group": "lang_ref_docs",
+        "kind": "gdoc",
+        "local_path": "omnicode/.agents/language/reference/GRAMMAR.md",
+        "drive_id": "11coasptDsIWsWoQiMQnH4-K30iAvQEmesSefwJ0_Jm4",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk",
+        "title": "GRAMMAR"
+      },
+      {
+        "id": "lang_raw_syntax",
+        "group": "lang_ref_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/.agents/language/reference/SYNTAX.md",
+        "drive_id": "1oHBwSRIVA3-CT6kX1cuB9BFzoQcddTmE",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+      },
+      {
+        "id": "lang_raw_keyword",
+        "group": "lang_ref_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/.agents/language/reference/KEYWORD.md",
+        "drive_id": "1L4PNLJc2Ein2uODrE3Aprc1wVffFtEFv",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+      },
+      {
+        "id": "lang_raw_terminology",
+        "group": "lang_ref_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/.agents/language/reference/TERMINOLOGY.md",
+        "drive_id": "1KVlfjyqMZp4ctPvQAzBpIZ9a2g03Z0or",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+      },
+      {
+        "id": "lang_raw_grammar",
+        "group": "lang_ref_raw",
+        "kind": "gdrive_raw",
+        "local_path": "omnicode/.agents/language/reference/GRAMMAR.md",
+        "drive_id": "1D3swk_URKLdYo_7Ryj7gFWTSA4xSBpWk",
+        "parent_folder_id": "180HgXJlXrJUtfGwbNIe1s-8QTolUHcgk"
+      },
+      {
+        "id": "links_root_01",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/01_clean_room_track0_bedrock.md",
+        "drive_id": "1tNXYesSnXCAmPXbOjx2JcKm7HEqghmKz",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_02",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/02_clean_room_track7_and_build_house.md",
+        "drive_id": "1pk6HepQeLsS6ZCYLvBDyTIt4eomIvwIA",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_03",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/03_portable_bios_and_living_language.md",
+        "drive_id": "11UXxVLa36njSac-Ri_Y906yWkmzs9BsV",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_04",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/04_legacy_root_tracks_and_manuals.md",
+        "drive_id": "12b84m_z3rIBjpfFlrC3ShvuvqU4EWS5H",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_05",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/05_sovereign_submodules_faithnet_and_tenebris.md",
+        "drive_id": "1tb7WoqqAIMFCHleBE8LUSX7IMq8t2dLl",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_cleanroom_urls",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/ALL_CLEANROOM_RAW_URLS.txt",
+        "drive_id": "1TirFcPhA3u-lDGZDqng7WPJCJJcfC3Fi",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_tracked_urls",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/ALL_TRACKED_RAW_URLS.txt",
+        "drive_id": "1JgOKxdlAXOKiZHaaysWCo20kfOmNzdrV",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_manifest",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/MANIFEST.json",
+        "drive_id": "1R9-8_ct0eDS5cUi4E-npwKMWzaCo-qDF",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_root_readme",
+        "group": "links_root",
+        "kind": "gdrive_raw",
+        "local_path": ".links/README.md",
+        "drive_id": "1zJjCIVV61blUqs4wUkpDMWWyBYLuSh47",
+        "parent_folder_id": "1ToDdqBkxB_MVn6ZDU6Sqbpm_PC-0G6DV"
+      },
+      {
+        "id": "links_batch_00",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_00_golden_core_40.txt",
+        "drive_id": "19HKo7W2C96rsItHw4Iu7icshjn2IElXu",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_01_p1",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_01_track0_manifests_data_config_p1.txt",
+        "drive_id": "1ga9JXh3bzVWgj_IEUdE_-_YaeTmw37su",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_01_p2",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_01_track0_manifests_data_config_p2.txt",
+        "drive_id": "12CWB1VY-AyuTMAeZ9zUAGODCmUw1-wio",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_02",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_02_track0_headers_floors_0_to_2.txt",
+        "drive_id": "1PKuOWkWrIJoR0yW7UmoH438cEFe56cqz",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_03_p1",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p1.txt",
+        "drive_id": "1g10Ne2hpxM0zzKubKz6Y_bygV-pNYPVP",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_03_p2",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p2.txt",
+        "drive_id": "1jo7Rwh68X3gCfELikxHAH5a_slHnLvmO",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_03_p3",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify_p3.txt",
+        "drive_id": "1Y-y58QpRtXU_zIcD2AZNjxKdGWQwq-VH",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_04_p1",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_04_track0_rust_mirrors_p1.txt",
+        "drive_id": "1ladWUaUIGMwaTPMYj2T-oy4kPNLHbBet",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_04_p2",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_04_track0_rust_mirrors_p2.txt",
+        "drive_id": "1C2lYSWZjpfDP0Wwx9OBS0csY0bLusXSu",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p1",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p1.txt",
+        "drive_id": "1g_Y86YHdI10pGx-2gGsSIA0rHviRfb1q",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p2",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p2.txt",
+        "drive_id": "1tMx33KZWKj3FehZs2-LynYBCwsokxq3x",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p3",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p3.txt",
+        "drive_id": "17QKtuxNAsgItsYeXUB0LFbQuYum2O9kH",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p4",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p4.txt",
+        "drive_id": "1HCmBOAhf0X3LRJFkEpRRDjLOgrh7JWHU",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p5",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p5.txt",
+        "drive_id": "1HeZ5u8gSalvfjj9sTbOcVY3IoG_EK_m6",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_05_p6",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_05_build_house_vscode_and_track7_p6.txt",
+        "drive_id": "1nQ03nqJZfweH64YZPjjoaCBJSooaJYnw",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_06",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_06_omnicode_library_docs.txt",
+        "drive_id": "1YffEX0tFjWJw-bO-K8UToPr7vkxe6by4",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_07_p1",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p1.txt",
+        "drive_id": "13U33bed3YY9A1Go1PwSIbUZWbbqsl6wf",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_07_p2",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p2.txt",
+        "drive_id": "1wUJpHgK1uuq_3ZGfFIZTKRMeyFOT0Tho",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_07_p3",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p3.txt",
+        "drive_id": "1mNUA63534pTeLwqhIYkbQ_el6tNaaynj",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_07_p4",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p4.txt",
+        "drive_id": "1QZwqZhomWvzHJBloCUbR-qPnwRa9uzvN",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_07_p5",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p5.txt",
+        "drive_id": "1CM4ORHHqkMBwrbeq35UB8TBgRlVXYEtk",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_07_p6",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p6.txt",
+        "drive_id": "11pMWyJlJATp3VU2TWUKBkK0RLj7EjhwT",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_07_p7",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_07_bios_language_games_and_skills_p7.txt",
+        "drive_id": "1k4_PoF1hQn4NXCIwmoEuXl2bk_JvullZ",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_08_p1",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt",
+        "drive_id": "1sNj_FCpTO18GNkcLZ9y0hq1lJEVw7AMu",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      },
+      {
+        "id": "links_batch_08_p2",
+        "group": "links_batches",
+        "kind": "gdrive_raw",
+        "local_path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p2.txt",
+        "drive_id": "1w3rQg7KBKYDtxmHvmL1lm-O2W9scr7y1",
+        "parent_folder_id": "1GIaCOjmetpT8igLG0PPK72srfzItA5mI"
+      }
+    ],
+    "tri_audience_why": {
+      "everyday_builders": "Holds all 59 synced Drive targets in one organized, readable block.",
+      "intermediate_developers": "Exports GCP project, WAL path, 6 folders & 59 target rows.",
+      "senior_engineers_and_agents": "Binds Drive bridge rows cleanly to json_body.contract."
+    },
+    "body_contract": {
+      "class": "json_body.contract",
+      "archetype": "data_contract",
+      "wx_safe": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    }
+  },
+
+  "block_4_audit": {
+    "_doc": {
+      "room": "BLOCK 4: AUDIT PROCEDURES BLOCK (A.0..A.6 | 4-Section Verification & Proof Sheet)",
+      "what": "Declares 4-section verification checks, DAR repair links & Proof Sheet posture.",
+      "why": "Pure JSON cannot run code, so Block 4 pins exact checks external auditors verify.",
+      "how": "Run jq empty, omnicheck json -v, and infra/bridge -race unit tests against rows."
+    },
+    "_tiers": {
+      "min_req": [
+        "a0_qa_index", "a1_always_pass", "a2_never_fail", "a5_proof_sheet", "audit_contract"
+      ],
+      "standard": ["_doc", "a3_live_invariants", "a4_emergence_probes"],
+      "optional": ["dar_map"]
+    },
+    "a0_qa_index": {
+      "class": "json_audit.contract",
+      "sections": [
+        "a1_always_pass", "a2_never_fail", "a3_live_invariants", "a4_emergence_probes"
+      ]
+    },
+    "a1_always_pass": [
+      "jq empty exits 0 with zero parse errors or trailing commas.",
+      "All five ordered root keys block_1_metadata..block_5_closing exist.",
+      "All 59 targets and 6 Drive folders parse cleanly via infra/bridge LoadManifest."
+    ],
+    "a2_never_fail": [
+      "Rejects //, /* */, or # comment lines inside pure RFC-8259 JSON.",
+      "Rejects hardcoded OAuth tokens, passwords, API keys, or secret dumps.",
+      "Rejects target count drift from 59 or folder count drift from 6."
+    ],
+    "a3_live_invariants": {
+      "rfc8259_valid": true,
+      "zero_comments": true,
+      "max_line_cols": 100,
+      "zero_secrets": true,
+      "python_allowed": false,
+      "expected_targets": 59,
+      "expected_folders": 6
+    },
+    "a4_emergence_probes": [
+      "omnicheck json -v passes with 0 errors and grades +1:STANDARD.",
+      "infra/bridge --self-test & go test -race verify LoadManifest + atomic save parity."
+    ],
+    "dar_map": [
+      { "sec": "A.1", "diag": "E-LANG-1001", "target": "rfc8259", "restore": "jq empty" },
+      { "sec": "A.2", "diag": "E-LANG-1002", "target": "5block", "restore": "order B1..B5" },
+      { "sec": "A.3", "diag": "E-LANG-1003", "target": "width", "restore": "<= 100 & 0 sec" },
+      { "sec": "A.4", "diag": "E-LANG-1004", "target": "targets", "restore": "verify 59 rows" }
+    ],
+    "a5_proof_sheet": {
+      "sec1_always_pass": "+1:CLEAR",
+      "sec2_never_fail": "+1:CLEAR",
+      "sec3_assertions": "+1:CLEAR",
+      "sec4_emergence": "+1:CLEAR",
+      "validity": "VALID",
+      "soundness": "SOUND",
+      "t4_verdict": "+1:PROCEED"
+    },
+    "audit_contract": {
+      "class": "json_audit.contract",
+      "verify": true,
+      "validate": true,
+      "four_sections": true,
+      "proof_sheet": true,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    }
+  },
+
+  "block_5_closing": {
+    "_doc": {
+      "room": "BLOCK 5: CLOSING BLOCK (C.0..C.5 | Readiness, Quad-State Witness & Contract)",
+      "what": "Binds Proof Sheet readiness, quad-state exits, commit gate & triadic witness.",
+      "why": "Gives humans and validators one calm exit summary without breaking RFC-8259 JSON.",
+      "how": "Keep witness_proceed..witness_halt & closing_contract synced with block_4_audit."
+    },
+    "_tiers": {
+      "min_req": ["c0_closing_ledger", "c1_readiness", "c5_triadic_witness", "closing_contract"],
+      "standard": ["_doc", "c2_quad_state_verdicts", "c3_earned_baton", "c4_commit_gate"],
+      "optional": ["handoff_notes"]
+    },
+    "c0_closing_ledger": {
+      "class": "json_closing.contract",
+      "flow": "PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS"
+    },
+    "c1_readiness": {
+      "is_ready": true,
+      "proof_bound": true,
+      "t4_state": "+1:PROCEED"
+    },
+    "c2_quad_state_verdicts": {
+      "proceed": "+1:PROCEED -> RFC-8259 valid, all 5 blocks ordered & 59 targets verified",
+      "await": "0:AWAIT -> read-only --status or --dry-run inspection resting with zero writes",
+      "rollback": "-1:ROLLBACK -> target count drift, missing Drive ID, or line > 100 cols caught",
+      "halt": "NULL:HALT -> invalid JSON syntax, illegal comments, or secret leak tripped"
+    },
+    "c3_earned_baton": {
+      "status": "DRIVE_BRIDGE_TARGETS_CONTRACT_SEALED",
+      "reconcile": "block_1 -> block_2 -> block_3 -> block_4 -> block_5"
+    },
+    "c4_commit_gate": {
+      "commit_mode": "pass_on",
+      "requires_valid_json": true,
+      "requires_zero_comments": true,
+      "requires_zero_secrets": true
+    },
+    "c5_triadic_witness": {
+      "witness_proceed": "Valid RFC-8259 5-Block JSON holding all 59 Living Bridge targets.",
+      "witness_await": "Read-only inspection resting calmly without mutating Drive targets.",
+      "witness_rollback": "Missing required block, target ID, or folder ID caught cleanly.",
+      "witness_halt": "Illegal comment syntax, malformed JSON, or secret leak stops closed.",
+      "scripture_third_key": "Genesis 30:32 (open:WEB) [C3.133[00++0]]"
+    },
+    "handoff_notes": "Consumed by Track 7 infra/bridge; atomic saves preserve 5-Block envelope.",
+    "closing_contract": {
+      "class": "json_closing.contract",
+      "archetype": "data_contract",
+      "t4_state": "+1:PROCEED",
+      "t4_positions": 4,
+      "proof_bound": true,
+      "witness_states": 4,
+      "no_leak": true,
+      "audience": "tri",
+      "schema_tier": "standard"
+    }
+  }
+}

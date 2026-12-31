@@ -8,11 +8,11 @@
     // @id            root.ide.vscode_tasks
     // @layer         Root Developer Workstation Task Runner (Track 0 / 7 / BIOS)
     // @archetype     ide_config | operational | jsonc
-    // @version       0.1.3-dev
-    // @coordinate    13% of Cycle 0 toward 1.0.0
+    // @version       0.2.0-dev
+    // @coordinate    20% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
     // @created       2026-12-14
-    // @updated       2026-12-16
+    // @updated       2026-12-29
     // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
@@ -64,7 +64,7 @@
             "problemMatcher": ["$gcc", "$rustc"]
         },
         {
-            "label": "OmniCode: Track 0 CTest Matrix (57 Probes)",
+            "label": "OmniCode: Track 0 CTest Matrix (117 Probes)",
             "type": "shell",
             "command": "make ctest",
             "options": { "cwd": "${workspaceFolder}" },
@@ -89,7 +89,7 @@
             "problemMatcher": []
         },
         {
-            "label": "OmniCode: Audit 7-Floor CMake House",
+            "label": "OmniCode: Audit 10-Floor CMake House",
             "type": "shell",
             "command": "make cmake-audit",
             "options": { "cwd": "${workspaceFolder}" },
@@ -107,7 +107,7 @@
             "problemMatcher": ["$gcc"]
         },
         {
-            "label": "Track 0: CTest Generated-Config Seam (159 Valves)",
+            "label": "Track 0: CTest Generated-Config Seam (328 Valves)",
             "type": "shell",
             "command": "make ctest-config",
             "options": { "cwd": "${workspaceFolder}" },
@@ -249,7 +249,7 @@
         {
             "label": "Links: Refresh .links/ GitHub Static Atlas",
             "type": "shell",
-            "command": "go run scripts/sync_links.go",
+            "command": "make links-sync",
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": ["$go"]
         },
@@ -268,16 +268,16 @@
             "problemMatcher": []
         },
         {
-            "label": "Bridge: Hardened 50-Target Sync Status",
+            "label": "Bridge: Hardened 59-Target Sync Status",
             "type": "shell",
-            "command": "go run scripts/sync_drive_bridge.go --status",
+            "command": "make bridge-status",
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": ["$go"]
         },
         {
-            "label": "Bridge: Hardened 50-Target Sync Push",
+            "label": "Bridge: Hardened 59-Target Sync Push",
             "type": "shell",
-            "command": "go run scripts/sync_drive_bridge.go --sync",
+            "command": "make bridge-sync",
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": ["$go"]
         },
@@ -308,7 +308,17 @@
         {
             "label": "Submodule [Tenebris-and-Lux]: Build & CTest",
             "type": "shell",
-            "command": "cmake --build Tenebris-and-Lux/build --parallel && ctest --test-dir Tenebris-and-Lux/build --output-on-failure",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "Tenebris-and-Lux/build",
+                "--parallel",
+                "&&",
+                "ctest",
+                "--test-dir",
+                "Tenebris-and-Lux/build",
+                "--output-on-failure"
+            ],
             "options": { "cwd": "${workspaceFolder}" },
             "group": "test",
             "problemMatcher": ["$gcc"]
@@ -326,42 +336,90 @@
         {
             "label": "Build: Track 0 Rust Binaries (Debug)",
             "type": "shell",
-            "command": "CARGO_TARGET_DIR=\"${workspaceFolder}/omnicode/target\" cargo build --manifest-path \"${workspaceFolder}/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml\" --bins",
-            "options": { "cwd": "${workspaceFolder}" },
+            "command": "cargo",
+            "args": [
+                "build",
+                "--bins",
+                "--manifest-path",
+                "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": { "CARGO_TARGET_DIR": "${workspaceFolder}/omnicode/target" }
+            },
             "group": "build",
             "problemMatcher": ["$rustc"]
         },
         {
             "label": "Build: Track 7 omnicheck (Debug)",
             "type": "shell",
-            "command": "CARGO_TARGET_DIR=\"${workspaceFolder}/omnicode/target\" cargo build --manifest-path \"${workspaceFolder}/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml\"",
-            "options": { "cwd": "${workspaceFolder}" },
+            "command": "cargo",
+            "args": [
+                "build",
+                "--manifest-path",
+  "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": { "CARGO_TARGET_DIR": "${workspaceFolder}/omnicode/target" }
+            },
             "group": "build",
             "problemMatcher": ["$rustc"]
         },
 
-        // --- 3.9 Open-Source-Era Continuity Substrate (Gemma 4 / Qwen 3.5) ---
+        // --- 3.9 Open-Source-Era Continuity Substrate (3-MCP & 4-Seat Local) ---
         {
-            "label": "Open-Era: Doctor & Continuity Ladder Status",
+            "label": "Open-Era: Doctor & 3-MCP Status",
             "type": "shell",
-            "command": "\"${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh\" doctor",
+            "command": "bash",
+            "args": ["omnicode/.[open-source-era]/runners/run.sh", "doctor"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Open-Era: List 10 OmniCode MCP Tools",
+            "type": "shell",
+            "command": "bash",
+            "args": ["omnicode/.[open-source-era]/runners/run.sh", "omnicode", "list"],
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": []
         },
         {
             "label": "Open-Era: Sync .agents Cognitive BIOS",
             "type": "shell",
-            "command": "\"${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh\" sync-bios",
+            "command": "bash",
+            "args": ["omnicode/.[open-source-era]/runners/run.sh", "sync-bios"],
             "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": []
         },
         {
             "label": "Open-Era: Launch Continuity Router (:11435)",
             "type": "shell",
-            "command": "\"${workspaceFolder}/omnicode/.[open-source-era]/runners/run.sh\" serve",
+            "command": "bash",
+            "args": ["omnicode/.[open-source-era]/runners/run.sh", "serve"],
             "options": { "cwd": "${workspaceFolder}" },
             "isBackground": true,
             "problemMatcher": []
+        },
+        {
+            "label": "Open-Era: Launch Standalone TUI Workbench",
+            "type": "shell",
+            "command": "bash",
+            "args": ["omnicode/.[open-source-era]/runners/tui.sh", "--launch"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Open-Era: Go 4-Tier Clean Water Tests (-race)",
+            "type": "shell",
+            "command": "go",
+            "args": ["test", "-v", "-count=1", "-race", "./tests/..."],
+            "options": {
+                "cwd": "${workspaceFolder}/omnicode/.[open-source-era]",
+                "env": { "GOPROXY": "off", "CGO_ENABLED": "0" }
+            },
+            "group": "test",
+            "problemMatcher": ["$go"]
         }
     ]
 
@@ -370,14 +428,14 @@
     // ( JSONC Syntax, Path Portability & Pre-Launch Label Parity )
     // =========================================================================
     // Verify valid JSONC & zero hardcoded user-home paths:
-    //   grep -v '^[[:space:]]*//' .vscode/tasks.json | grep -n '/home/' || echo "PASS"
+    //   grep -v '^[[:space:]]*//' .vscode/tasks.json | grep -n '/home/' ; echo "CHECK_DONE"
 
     // =========================================================================
     // BLOCK 5: CLOSING BLOCK
     // ( Workbench Task Guarantee & Status Seal )
     // =========================================================================
     // - Exposes 35 canonical tasks across OmniCode Tracks 0/7, BIOS, .links/,
-    //   Hardened 50-Target Bridge, Level 2 Sandbox, FaithNet, Tenebris & LLDB.
+    //   Hardened 59-Target Bridge, Level 2 Sandbox, FaithNet, Tenebris & LLDB.
     // - Portable ${workspaceFolder} paths; zero source-tree target leakage.
     // Status: VSCODE_TASKS_SEALED (+1:PROCEED)
     // =========================================================================

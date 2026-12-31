@@ -145,32 +145,33 @@ pub const FMT_TYPES_REV: u32 = 5;                                               
  */                                                                                                                  // | || [O.2] DOC_BIT   ||
 pub const FMT_TYPES_BIT: u32 = 0x0001;                                                                             // ==| || [O.2] PIN_BIT   ||
 /**
- * Total count of active Option A formatter template profiles (`24`).
+ * Total count of active Option A formatter template profiles (`27`).
  *
  * # Value & Invariants
- * Covers all `20` prior profiles plus `Shell`, `ShellRunner`, `Omni`, and `Tape` (`24`).
+ * Covers all `24` prior profiles plus `Asm` (NASM), `AsmGas` (GNU GAS), and `Ld` (`27`).
  */                                                                                                                  // | || [O.2] DOC_CNT   ||
-pub const ACTIVE_FMT_PROFILE_COUNT: usize = 24;                                                                    // ==| || [O.2] PIN_CNT   ||
+pub const ACTIVE_FMT_PROFILE_COUNT: usize = 27;                                                                    // ==| || [O.2] PIN_CNT   ||
 /**
- * Total count of unique canonical Option A template files embedded across `24` profiles (`108`).
+ * Total count of unique canonical Option A template files embedded across `27` profiles (`123`).
  *
  * # Value & Invariants
- * Expands prior `89` unique templates by `+9` shell, `+5` omni, and `+5` tape files (`108`).
+ * Expands prior `108` unique templates by `+5` NASM, `+5` GAS, and `+5` LD files (`123`).
  */                                                                                                                  // | || [O.2] DOC_TPL   ||
-pub const ACTIVE_FMT_TEMPLATE_FILES: usize = 108;                                                                  // ==| || [O.2] PIN_TPL   ||
+pub const ACTIVE_FMT_TEMPLATE_FILES: usize = 123;                                                                  // ==| || [O.2] PIN_TPL   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Core Formatter Enums (`TemplateFamily`, `FmtMode`, `FmtTier`) | Z=0 ENUMS ]----------------------------+ || [O.3] ENUMS     ||
-// || | DOC: WHAT - Defines `TemplateFamily` (24), `TemplateSource`, `TemplatePosture`, `FmtMode`, and `FmtTier`.       | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Defines `TemplateFamily` (27), `TemplateSource`, `TemplatePosture`, `FmtMode`, and `FmtTier`.       | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives every Wing 7A leaf and `src/cli/` one canonical set of formatter domain enums.                | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - Plain Rust enums with full multi-line docstrings cleanly inside `O.3.1`.                            | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: Template Family, Source, Posture, Mode & Tier Enums ([MIN/REQ]) ]---------------------------------- | || [O.3.1] ENUMS   ||
-// || | - - [ Group O.3.1.a: 24-Variant `TemplateFamily` & Provenance/Mode/Tier Enums ] - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
+// || | - - [ Group O.3.1.a: 27-Variant `TemplateFamily` & Provenance/Mode/Tier Enums ] - - - - - - - - - - - - - - -   | || [GRP] O.3.1.a   ||
 /**
  * Template language family selecting target comment markers, bare-line exemptions, and goals.
  *
  * # Variants
- * Covers all `24` Option A template profiles across Rust (4), C/C++ (2), TOML (3), CMake (2),
- * Go (3), Frame (1), Slate (2), Tablet (1), Makefile (2), Shell (2), Omni (1), and Tape (1).
+ * Covers all `27` Option A template profiles across Rust (4), C/C++ (2), TOML (3), CMake (2),
+ * Go (3), Frame (1), Slate (2), Tablet (1), Makefile (2), Shell (2), Omni (1), Tape (1),
+ * Assembly NASM/GAS (2), and Linker Scripts (1).
  */                                                                                                                  // | || [O.3] DOC_TF    ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]                                                                // | || [O.3] TF_DRV    ||
 pub enum TemplateFamily {                                                                                            // | || [O.3] TF_DEF    ||
@@ -183,7 +184,7 @@ pub enum TemplateFamily {                                                       
     RustTest,                                                                                                        // | || [O.3] TF_03V    ||
     /** Rust thin CLI binary entrypoint Option A (`main.rs` / `src/bin/<name>.rs`). */                               // | || [O.3] TF_04     ||
     RustBin,                                                                                                         // | || [O.3] TF_04V    ||
-    /** C/C++/ASM Option A (`//` frame, `__ASSEMBLER__` / `extern "C"` & `C.1 [EXEC]`). */                           // | || [O.3] TF_05     ||
+    /** C/C++ Option A (`//` frame, `__ASSEMBLER__` / `extern "C"` & `C.1 [EXEC]`). */                               // | || [O.3] TF_05     ||
     C,                                                                                                               // | || [O.3] TF_05V    ||
     /** C/C++ split-guard sub-orchestrator Option A (`*_sub_orchestrator.{h,hpp}`). */                               // | || [O.3] TF_06     ||
     CSubOrchestrator,                                                                                                // | || [O.3] TF_06V    ||
@@ -223,6 +224,12 @@ pub enum TemplateFamily {                                                       
     Omni,                                                                                                            // | || [O.3] TF_23V    ||
     /** Native OmniCode `.tape` 5-stage keyword ribbon Option A (`#` hull, passive IR). */                           // | || [O.3] TF_24     ||
     Tape,                                                                                                            // | || [O.3] TF_24V    ||
+    /** NASM/Intel assembly Option A (`;` hull/rail, `.asm`/`.nasm`/`.inc`, `C.1 [EXEC]`). */                        // | || [O.3] TF_25     ||
+    Asm,                                                                                                             // | || [O.3] TF_25V    ||
+    /** GNU GAS assembly Option A (C-block hull/rail, `.s`/`.S`, `C.1 [EXEC]`). */                                   // | || [O.3] TF_26     ||
+    AsmGas,                                                                                                          // | || [O.3] TF_26V    ||
+    /** GNU ld / LLVM lld linker script Option A (C-block hull/rail, `.ld`/`.lds`, passive). */                      // | || [O.3] TF_27     ||
+    Ld,                                                                                                              // | || [O.3] TF_27V    ||
 }                                                                                                                  // ==| || [O.3] TF_END    ||
 /**
  * Origin from which a target template profile was loaded.
@@ -615,8 +622,24 @@ impl TemplateFamily {                                                           
             Self::ShellRunner => "shell_runner",                                                                     // | || [B.1] STR_22    ||
             Self::Omni => "omni",                                                                                    // | || [B.1] STR_23    ||
             Self::Tape => "tape",                                                                                    // | || [B.1] STR_24    ||
+            Self::Asm => "asm",                                                                                      // | || [B.1] STR_25    ||
+            Self::AsmGas => "asm_gas",                                                                               // | || [B.1] STR_26    ||
+            Self::Ld => "ld",                                                                                        // | || [B.1] STR_27    ||
         }                                                                                                            // | || [B.1] STR_ME    ||
     }                                                                                                                // | || [B.1] FN_STRE   ||
+    /**
+     * Returns optional trailing comment closer required on closed Option A frames.
+     *
+     * # Returns
+     * C-block closing suffix (`" *"` + `'/'`) for `AsmGas` and `Ld`, or `""` for all others.
+     */                                                                                                              // | || [B.1] DOC_SFX   ||
+    #[must_use]                                                                                                      // | || [B.1] MU_SFX    ||
+    pub const fn comment_suffix(self) -> &'static str {                                                              // | || [B.1] FN_SFX    ||
+        match self {                                                                                                 // | || [B.1] SFX_M     ||
+            Self::AsmGas | Self::Ld => " */",                                                                        // | || [B.1] SFX_CB    ||
+            _ => "",                                                                                                 // | || [B.1] SFX_OT    ||
+        }                                                                                                          // ==| || [B.1] SFX_ME    ||
+    }                                                                                                                // | || [B.1] FN_SFXE   ||
     /**
      * Selects the canonical [`TemplateFamily`] from target file extension, basename, or directory.
      *
@@ -667,6 +690,10 @@ impl TemplateFamily {                                                           
             };                                                                                                       // | || [B.1] FP_SH7    ||
         }                                                                                                            // | || [B.1] FP_SHE    ||
         if ext.eq_ignore_ascii_case("rs") {                                                                          // | || [B.1] FP_RS0    ||
+            let parent_is_bin = path.parent()                                                                        // | || [B.1] FP_PB0    ||
+                .and_then(|p| p.file_name())                                                                         // | || [B.1] FP_PB1    ||
+                .and_then(|s| s.to_str())                                                                            // | || [B.1] FP_PB2    ||
+                .is_some_and(|s| s.eq_ignore_ascii_case("bin"));                                                     // | || [B.1] FP_PB3    ||
             if name.eq_ignore_ascii_case("mod.rs") || name.eq_ignore_ascii_case("lib.rs")                            // | || [B.1] FP_RS1    ||
                 || stem.ends_with("_mod_hub")                                                                        // | || [B.1] FP_RS2    ||
             {                                                                                                        // | || [B.1] FP_RS3    ||
@@ -674,7 +701,8 @@ impl TemplateFamily {                                                           
             } else if stem.ends_with("_test") || stem.ends_with("_unit") || has_dir("tests") {                       // | || [B.1] FP_RS5    ||
                 Self::RustTest                                                                                       // | || [B.1] FP_RS6    ||
             } else if name.eq_ignore_ascii_case("main.rs")                                                           // | || [B.1] FP_RS7    ||
-                || stem.ends_with("_bin") || has_dir("bin")                                                          // | || [B.1] FP_RS8    ||
+                || name.eq_ignore_ascii_case("build.rs")                                                             // | || [B.1] FP_RS7B   ||
+                || stem.ends_with("_bin") || parent_is_bin                                                           // | || [B.1] FP_RS8    ||
             {                                                                                                        // | || [B.1] FP_RS9    ||
                 Self::RustBin                                                                                        // | || [B.1] FP_RSA    ||
             } else {                                                                                                 // | || [B.1] FP_RSB    ||
@@ -701,7 +729,6 @@ impl TemplateFamily {                                                           
         } else if ext.eq_ignore_ascii_case("h") || ext.eq_ignore_ascii_case("hpp")                                   // | || [B.1] FP_C0     ||
             || ext.eq_ignore_ascii_case("hh") || ext.eq_ignore_ascii_case("c")                                       // | || [B.1] FP_C1     ||
             || ext.eq_ignore_ascii_case("cc") || ext.eq_ignore_ascii_case("cpp")                                     // | || [B.1] FP_C2     ||
-            || ext.eq_ignore_ascii_case("s") || ext.eq_ignore_ascii_case("asm")                                      // | || [B.1] FP_C3     ||
         {                                                                                                            // | || [B.1] FP_C4     ||
             let is_hdr = ext.eq_ignore_ascii_case("h") || ext.eq_ignore_ascii_case("hpp")                            // | || [B.1] FP_C5     ||
                 || ext.eq_ignore_ascii_case("hh");                                                                   // | || [B.1] FP_C6     ||
@@ -710,6 +737,14 @@ impl TemplateFamily {                                                           
             } else {                                                                                                 // | || [B.1] FP_C9     ||
                 Self::C                                                                                              // | || [B.1] FP_CA     ||
             }                                                                                                        // | || [B.1] FP_CE     ||
+        } else if ext.eq_ignore_ascii_case("asm") || ext.eq_ignore_ascii_case("nasm")                                // | || [B.1] FP_AS0    ||
+            || ext.eq_ignore_ascii_case("inc")                                                                       // | || [B.1] FP_AS1    ||
+        {                                                                                                            // | || [B.1] FP_AS2    ||
+            Self::Asm                                                                                                // | || [B.1] FP_AS3    ||
+        } else if ext.eq_ignore_ascii_case("s") {                                                                    // | || [B.1] FP_GS0    ||
+            Self::AsmGas                                                                                             // | || [B.1] FP_GS1    ||
+        } else if ext.eq_ignore_ascii_case("ld") || ext.eq_ignore_ascii_case("lds") {                                // | || [B.1] FP_LD0    ||
+            Self::Ld                                                                                                 // | || [B.1] FP_LD1    ||
         } else if ext.eq_ignore_ascii_case("cmake") {                                                                // | || [B.1] FP_K0     ||
             if is_cmake_module_path(path) { Self::CmakeModule } else { Self::Cmake }                                 // | || [B.1] FP_K1     ||
         } else if ext.eq_ignore_ascii_case("tablet") {                                                               // | || [B.1] FP_TB0    ||
@@ -903,7 +938,7 @@ const _: () = assert!(core::mem::align_of::<FmtTypesFlightCard>() == 4);        
 const _: () = assert!(core::mem::size_of::<FmtTypesProofSheet>() == 16);                                             // | || [A.1] SZ_PS     ||
 const _: () = assert!(core::mem::align_of::<FmtTypesProofSheet>() == 4);                                             // | || [A.1] AL_PS     ||
 const _: () = assert!(FMT_TYPES_REV == 5 && FMT_TYPES_BIT == 0x0001);                                                // | || [A.1] PIN_REV   ||
-const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 24 && ACTIVE_FMT_TEMPLATE_FILES == 108);                           // | || [A.1] PIN_CNT   ||
+const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123);                           // | || [A.1] PIN_CNT   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_D0    ||
     DIAG_FMT_TYPES_COUNT_DRIFT.subcode == 101                                                                        // | || [A.1] PIN_D1A   ||
         && DIAG_FMT_TYPES_POSTURE_DRIFT.subcode == 102                                                               // | || [A.1] PIN_D1B   ||
@@ -930,7 +965,7 @@ pub const fn fmt_types_static_proof() -> bool {                                 
     core::mem::size_of::<FmtTypesFlightCard>() == 12                                                                 // | || [A.1] SP_FC     ||
         && core::mem::size_of::<FmtTypesProofSheet>() == 16                                                          // | || [A.1] SP_PS     ||
         && FMT_TYPES_REV == 5 && FMT_TYPES_BIT == 0x0001                                                             // | || [A.1] SP_REV    ||
-        && ACTIVE_FMT_PROFILE_COUNT == 24 && ACTIVE_FMT_TEMPLATE_FILES == 108                                        // | || [A.1] SP_CNT    ||
+        && ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123                                        // | || [A.1] SP_CNT    ||
         && is_complete_profile_count(ACTIVE_FMT_PROFILE_COUNT)                                                     // ==| || [A.1] SP_OK     ||
 }                                                                                                                    // | || [A.1] FN_SPE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
@@ -975,6 +1010,8 @@ pub fn fmt_types_self_audit() -> Result<(), &'static str> {                     
         ("Makefile.forwarder", TemplateFamily::MakefileForwarder),                                                   // | || [A.2] SA_CB     ||
         ("setup.sh", TemplateFamily::Shell), ("runners/run.sh", TemplateFamily::ShellRunner),                        // | || [A.2] SA_CC     ||
         ("a.omni", TemplateFamily::Omni), ("a.tape", TemplateFamily::Tape),                                          // | || [A.2] SA_CD     ||
+        ("boot.asm", TemplateFamily::Asm), ("entry.S", TemplateFamily::AsmGas),                                      // | || [A.2] SA_CD1    ||
+        ("kernel.ld", TemplateFamily::Ld),                                                                           // | || [A.2] SA_CD2    ||
     ];                                                                                                               // | || [A.2] SA_CE     ||
     if !is_complete_profile_count(cases.len()) { return Err("E-FMT-0101"); }                                         // | || [A.2] SA_LN     ||
     for (p, want) in cases {                                                                                         // | || [A.2] SA_LP     ||
@@ -1048,6 +1085,14 @@ mod tests {                                                                     
         let runner = TemplateFamily::for_path(Path::new("foo_runner.sh"));                                           // | || [A.4] T1_5A     ||
         assert_eq!(runner, TemplateFamily::ShellRunner);                                                             // | || [A.4] T1_5      ||
         assert_eq!(TemplateFamily::ShellRunner.as_str(), "shell_runner");                                            // | || [A.4] T1_6      ||
+        assert_eq!(TemplateFamily::for_path(Path::new("x.asm")), TemplateFamily::Asm);                               // | || [A.4] T1_7      ||
+        assert_eq!(TemplateFamily::for_path(Path::new("x.inc")), TemplateFamily::Asm);                               // | || [A.4] T1_8      ||
+        assert_eq!(TemplateFamily::for_path(Path::new("x.S")), TemplateFamily::AsmGas);                              // | || [A.4] T1_9      ||
+        assert_eq!(TemplateFamily::for_path(Path::new("x.s")), TemplateFamily::AsmGas);                              // | || [A.4] T1_A      ||
+        assert_eq!(TemplateFamily::for_path(Path::new("x.ld")), TemplateFamily::Ld);                                 // | || [A.4] T1_B      ||
+        assert_eq!(TemplateFamily::AsmGas.comment_suffix(), " */");                                                  // | || [A.4] T1_C      ||
+        assert_eq!(TemplateFamily::Ld.comment_suffix(), " */");                                                      // | || [A.4] T1_D      ||
+        assert_eq!(TemplateFamily::Asm.comment_suffix(), "");                                                        // | || [A.4] T1_E      ||
     }                                                                                                                // | || [A.4] FN_T1E    ||
     /**
      * Section 2 (Never Fail): Verifies degraded count states map cleanly onto Halt/Rollback/Await.
@@ -1057,9 +1102,9 @@ mod tests {                                                                     
      */                                                                                                              // | || [A.4] DOC_T2    ||
     #[test]                                                                                                          // | || [A.4] ATTR_T2   ||
     fn test_fmt_types_sec2_never_fail_degraded_states() {                                                            // | || [A.4] FN_T2     ||
-        assert_eq!(fmt_types_eval_status(24, 0), FmtTypesStatus::Halt);                                              // | || [A.4] T2_1      ||
-        assert_eq!(fmt_types_eval_status(0, 24), FmtTypesStatus::Rollback);                                          // | || [A.4] T2_2      ||
-        assert_eq!(fmt_types_eval_status(20, 24), FmtTypesStatus::Await);                                            // | || [A.4] T2_3      ||
+        assert_eq!(fmt_types_eval_status(27, 0), FmtTypesStatus::Halt);                                              // | || [A.4] T2_1      ||
+        assert_eq!(fmt_types_eval_status(0, 27), FmtTypesStatus::Rollback);                                          // | || [A.4] T2_2      ||
+        assert_eq!(fmt_types_eval_status(20, 27), FmtTypesStatus::Await);                                            // | || [A.4] T2_3      ||
         assert_eq!(fmt_types_dar_subcode(FmtTypesStatus::Halt), 104);                                                // | || [A.4] T2_4      ||
         assert_eq!(fmt_types_dar_subcode(FmtTypesStatus::Rollback), 101);                                            // | || [A.4] T2_5      ||
         assert!(!is_complete_profile_count(20));                                                                     // | || [A.4] T2_6      ||

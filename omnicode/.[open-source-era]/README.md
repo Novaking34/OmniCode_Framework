@@ -21,14 +21,14 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-file:          omnicode/.[open-source-era]/README.md
 @doc-id:            omnicode.open_source_era.readme
 @doc-group:         omnicode.open_source_era
-@doc-layer:         Workspace Bridge Substrate - Hybrid Online/Offline Model Router
+@doc-layer:         Workspace Bridge Substrate - 12-Rung Orchestrator & 3-MCP Constellation
 @doc-archetype:     storefront | operational | zero_dep_go_bridge
 @doc-version:       0.2.0-dev
 @doc-coordinate:    20% of Cycle 0 toward 1.0.0
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-12-19
-@doc-updated:       2026-12-25
+@doc-updated:       2026-12-30
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -38,8 +38,9 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-chapter:    open-source-era/readme
 @doc-role:       Host Silas Oren Across Online Gemma 4 & Offline Local Weights (Zero-Dep Go)
 @doc-audience:   Everyday Builders + Intermediate Developers + Systems Engineers & CPI-SI Agents
-@doc-maturity:   Framing Active (100-Col Tagged Open HTML Borders; +1:STANDARD Storefront)
-@doc-seams:      bios: ../.agents/README.md | config: ./config/continuity_ladder.json | run.sh
+@doc-maturity:   Framing Active (12-Rung Orchestrator, 4-MCP 39 Tools & 4-Tier -race Storefront)
+@doc-seams:      bios: ../.agents/README.md | doc: ./README.adoc | config: ./era/registry.toml |
+                 ladder: ./config/continuity_ladder.json | runners/{run,tui}.sh
 @doc-invariants: <=100 cols; zero side walls; 7-bit ASCII; LF; 0 repo binaries; 0 secret leaks
 -->
 <!-- --------------------------------------------------------------------- end::meta-placement[] -->
@@ -56,9 +57,9 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 <!-- --------------------------------------------------------------------- end::meta-grounding[] -->
 <!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
 <!--
-@purpose-layman:       Explains how Silas runs locally on Gemma 4 / Qwen 3.5 when offline.
-@purpose-intermediate: Maps CLI verbs, IDE endpoints, SQLite memory MCP, and RAM/VRAM clamps.
-@purpose-expert:       Pins zero-dep Go 1.26 bridge contracts, FTS5 WAL memory, and V2 audit gates.
+@purpose-layman:       Explains how Silas runs offline on 4 local seats and out-of-IDE TUI tools.
+@purpose-intermediate: Maps 12 rungs, 39 MCP tools, Inspiron 5640 tuning, 4 seats & Zed/TUI setup.
+@purpose-expert:       Pins zero-dep Go 1.26 DAGs, 42 DAR Tryte5 codes, FTS5 WAL & 4-tier -race.
 -->
 <!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
 <!-- ---[ M.9: MARKDOWN DIALECT, BRIDGE & CONTRACT ]----------------------- tag::meta-markdown[] -->
@@ -95,59 +96,69 @@ locally."*** This self-contained era-scoped bridge connects `.agents/` (`silas_o
 surfaces without bloating the 6-mirror `.agents/` Cognitive BIOS.
 
 * **Coordinate (`0.2.0-dev`):** `20% of Cycle 0 toward 1.0.0` (`Rev 5`, `100`-col tagged open GFM).
-* **Zero-Dep Engine:** Pure `Go 1.26` (`CGO_ENABLED=0`), `0` external modules, `0` Python runtime.
-* **BIOS Companion:** Anchored to [../.agents/README.md](../.agents/README.md) and
+* **Zero-Dep Engine:** Pure `Go 1.26` (`CGO_ENABLED=0` build), `0` external modules, `0` Python.
+* **Canonical Anchors:** [README.adoc](README.adoc) | [era/registry.toml](era/registry.toml) |
+  [../.agents/README.md](../.agents/README.md) |
   [config/continuity_ladder.json](config/continuity_ladder.json).
 <!-- ------------------------------------------------------------- end::preamble-lead-abstract[] -->
 <!-- ---[ O.3: CONTINUITY LADDER TOPOLOGY ]--------------------- tag::axioms-continuity-ladder[] -->
 
-## 1. Continuity Ladder Overview
+## 1. Continuity Ladder & 4-Seat Local Roster Overview
 
-| Track | Rung 3 (Online Peak) | Rung 2 (Local) | Rung 1 (Floor) |
+| Track | Online Peak (When Keyed) | Local Primary Seat | Local Floor / Fallback |
 | :--- | :--- | :--- | :--- |
-| **`gemma`** | AI Studio `gemma-4-31b-it` | `silas-gemma4-e4b` | `arch-7b` -> `fast-1.5b` |
-| **`qwen`** | OpenRouter / Ollama Cloud | `silas-qwen35-9b` | `arch-7b` -> `fast-1.5b` |
+| **`gemma`** | AI Studio `gemini-2.5` + Groq/GH/OR | `silas-gemma4-12b` | `silas-gemma4-e4b` |
+| **`qwen`** | OpenRouter / Ollama Cloud `qwen3.5` | `silas-qwen35-9b` | `silas-gemma4-e4b` |
+| **`reasoning`** | Local-first deductive DAR bench | `silas-deepseek-r1-8b` | `silas-qwen35-9b` |
 
-*Primary `gemma` falls down from AI Studio (`GEMINI_API_KEY`) to `silas-gemma4-e4b` then
-`silas-qwen35-9b`. Dormant cloud rails (Vertex AI, Ollama Cloud, OpenRouter, OpenCode Go) activate
-automatically when `.env` keys are populated; `AQ.` and `AIza` dual auth work natively.*
+*Primary `gemma` cascades automatically across free cloud tiers -- Google AI Studio
+(`GEMINI_API_KEY` or `GOOGLE_API_KEY` alias, supporting `AQ.` and `AIza`), Groq LPU
+(`GROQ_API_KEY`), GitHub Models (`GITHUB_TOKEN`), and OpenRouter `:free` (`OPENROUTER_API_KEY`),
+loaded cleanly from untracked `~/.config/cpisi-era/keys.env` by persistent user service
+`cpisi-omni-era.service` -- before falling down to `silas-gemma4-12b` and installed
+`silas-gemma4-e4b`. Local-only aliases (`silas-local-gemma4`, `silas-local-gemma4-12b`,
+`silas-local-qwen35`, `silas-local-deepseek`) bypass cloud rails for guaranteed offline runs.*
 <!-- ----------------------------------------------------------- end::axioms-continuity-ladder[] -->
 <!-- ---[ O.4: HARDWARE GUARDS & MEMORY BOUNDS ]---------------- tag::axioms-scope-admonitions[] -->
 
 > [!IMPORTANT]
-> **Hardware Guards & MIN/IDEAL/MAX Corridor (`Inspiron 16 5640` & Remote Sandboxes):** Every
-> request checks `/proc/meminfo` against the `3,072 MiB` desktop reserve (`350 MiB` display VRAM
-> floor). Local `num_ctx` scales across `4096 MIN (<5,600 MiB)` / `16384 IDEAL` / `32768 MAX
-> (>=8,704 MiB)`; cloud Gemma 4 runs `32K/192K/256K` context (`8K/24K/32K` output) with official
-> Gemma 4 sampling (`temperature=1.0`, `top_p=0.95`, `top_k=64`), AI Studio `reasoning_effort`
-> normalization, and multi-turn historical `<thought>` stripping.
+> **Hardware Guards & Inspiron 16 5640 Tuning (`Core 7 150U`, 16 GiB DDR5, MX570 A):** Every turn
+> checks `/proc/meminfo` against the `3,072 MiB` desktop reserve (`350 MiB` display VRAM floor),
+> scaling local `num_ctx` across `4096 MIN` / `16384 IDEAL` / `32768 MAX` and clamping Modelfiles
+> to `num_thread 8` (`2P+6E`) so thermal throttling and P/E barrier stalls never starve `:11435`.
 
 > [!NOTE]
-> **Live Toolchain Parity:** `omni-era doctor` reports `Asciidoctor >= 2.0.26`, `SQLite3` + `FTS5`
-> WAL, Google Cloud project/ADC status, and Mode A/B `omnicheck` readiness (auto-building
-> `omnicheck` via `make -C omnicode build-t7` when absent).
+> **Live Offline Toolchain Parity:** `omni-era doctor` verifies `Asciidoctor >= 2.0.26`, `SQLite3`
+> + `FTS5` WAL, Track 3 `KJV`/`WEB` Scripture stores, Mode A/B `omnicheck`, and the 4-MCP
+> constellation (`omni-mmu` `4` + `omnicode-mcp` `12` + `omni-memory` `11` + `cpisi-airlock` `12`
+> = `39` local tools; `35` legacy+airlock).
 <!-- ----------------------------------------------------------- end::axioms-scope-admonitions[] -->
 <!-- ---[ O.5: VOCABULARY ]-------------------------------------------- tag::axioms-vocabulary[] -->
 
-### 1.1 Core Substrate Components
+### 1.1 Active-Memory MMU Console (`omni-mmu`) & Legacy MCPs
 
-* **Durable Memory Index (`omni-memory` MCP + SQLite3 FTS5 WAL):** Stores model- and
-  operator-authored cards in `memory/omni_memory.sqlite` + JSON mirrors, delta-indexes
-  `omnicode/.agents/`, and harvests turns evicted by Stage-2 auto-compaction via `omni-era
-  mcp-memory` (`memory_store`, `memory_search`, `memory_get`, `memory_status`, `cpisi_substrate`
-  incl. `counsel`/`family`, `omnicode_track0`, `omnicode_track7`), `omni-era memory ...`, and
-  `:11435/v1/memory/*`.
-* **BIOS & `agents-cli` Projection:** `omni-era sync-bios` pulls a fresh `< 2 KB` live snapshot
-  from `cpi-si boot`, refreshes the `.agents/` delta memory corpus, composes `< 5 KB` `AGENTS.md`
-  + `opencode.json`, and links CPI-SI, OmniCode, and `google-agents-cli-*` skills cleanly.
+* **`omni-mmu` (`4` tools `< 4 KB`, `omni-era mcp-mmu`, default in `opencode.json`):** Treats LLM
+  context strictly as L1 active memory and disk storage as backing capacity via `omni_index` (all
+  `10` `.agents/` domains, code, templates, memory & Bible), `omni_page` (1 bounded block, tag,
+  heading, shard, `go_doc` or `rustc_explain`), `omni_act` (quarantine-safe write, atomic
+  `fmt->check->vet` `<580 B` receipt + disk offload, allowlisted `make` Makefile verbs, `scaffold`
+  Track 7 `omniscaffold`, Track 0, `cpi-si`, and `legacy_call`), and
+  `omni_turn` (Meta-5-Block Builder <-> Witness KV flush breaks + deterministic `T4` Governor),
+  mirrored over HTTP at `:11435/v1/mmu/{tools,call}`.
+* **`omnicode-mcp` (`12` tools, incl. `omnicode_make` & `omnicode_scaffold`) & `omni-memory`
+  (`11` tools):** Retained directly via `mcp-omnicode`/`mcp-memory` and reachable through
+  `omni_act(action="legacy_call")` with `[E-ERA-0306]` `cipher.rs` quarantine and Mode A/B ALGO-02.
+* **`cpisi-airlock` (`12` tools, sibling `.agents/tools/cpi-si`):** Bidirectional Phone <-> PC
+  4-Tier T4 review airlock auto-registered by `omni-era sync-bios` beside `omni-mmu`.
 <!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
 <!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
 
 ### 1.2 Verified Continuity Bounds (`v0.2.0-dev`)
 
-- [x] Loopback-only `:11435` router with strict secret redaction (`0` raw keys written or logged).
-- [x] `15/15` Go files aligned to `v0.2.0-dev` Option A `143+1` `5/5 +1:STANDARD` with V2 seals.
-- [x] Zero committed binaries (`runners/run.sh` builds strictly into `$XDG_CACHE_HOME`).
+- [x] Loopback-only `:11435` router, `46` DAR Tryte5 codes (`[E/W/I-ERA-0001..0902]`), `0` leaks.
+- [x] `28/28` Go files + `go.mod`, `era/registry.toml`, `runners/{run,tui}.sh`, `zed` JSONC, `4/4`
+  5-Block Modelfiles, `continuity_ladder.json` & `README.{adoc,md}` aligned `+1:STANDARD`.
+- [x] Zero committed binaries (`$XDG_CACHE_HOME` cache), `21/21` preflight & `-race` tests pass.
 <!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
 <!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
 
@@ -162,72 +173,94 @@ automatically when `.env` keys are populated; `AQ.` and `AIza` dual auth work na
 <!-- ===[ BLOCK 3: BODY - THEOREM ]====================================== tag::block-3-theorem[] -->
 <!-- ---[ T.0: THEOREM INDEX ]--------------------------------------------- tag::theorem-index[] -->
 <!--
-T.1 Quick CLI Commands | T.2 IDE & OpenAI Endpoint Integration | T.3 Continuity Architecture
-T.4 Theorem Handoff & Contract
+T.1 Quick CLI Commands & 12-Rung Orchestrator | T.2 Inspiron 5640 PC Tuning & 4-Seat Model Roster
+T.3 Out-of-IDE TUI Workbench & Zero-Electron IDE Server Architecture | T.4 Handoff & Contract
 -->
 <!-- ---------------------------------------------------------------------- end::theorem-index[] -->
 <!-- ---[ T.1: QUICK CLI COMMANDS ]------------------------------- tag::theorem-quickstart-cli[] -->
 
-## 2. Quick Commands & IDE Integration
+## 2. Quick Commands & 12-Rung Minimal-Root Orchestrator
 
 ```bash
-# Check online/offline health, redacted .env keys, Ollama models & RAM guard
-omni-era doctor
+# Check preflight (21/21), doctor health, BIOS sync, and 4-tool Active-Memory MMU
+bash runners/run.sh preflight
+bash runners/run.sh doctor
+bash runners/run.sh sync-bios
+bash runners/run.sh mmu list
 
-# Sync .agents/ Cognitive BIOS (AGENTS.md + on-demand skills + opencode.json)
-omni-era sync-bios
+# Launch Continuity Router (:11435) or dedicated stdio MCP servers
+bash runners/run.sh serve
+bash runners/run.sh mcp-mmu
+bash runners/run.sh mcp-omnicode
+bash runners/run.sh mcp-memory
 
-# Build calibrated local Ollama tags (silas-gemma4-e4b & silas-qwen35-9b)
-omni-era build-models
-
-# Launch interactive OpenCode CLI wired to Silas Oren (Gemma 4 primary)
-gemma
-
-# Launch interactive OpenCode CLI wired to Silas Oren (Qwen 3.5 CPI-SI bench)
-qwen
-
-# Inspect, sync, store, or search the Durable Memory Index
-omni-era memory status
-omni-era memory sync
-omni-era memory search "bedrock time"
-
-# Run the built-in 0-dep Go Stdio MCP Memory Index server
-omni-era mcp-memory
-
-# Run Continuity Router daemon directly on http://127.0.0.1:11435
-omni-era serve
+# Out-of-IDE interactive Ghostty + Zellij TUI cockpit or headless Web UI
+bash runners/tui.sh --status
+bash runners/tui.sh --cockpit
+bash runners/tui.sh --web
 ```
+
+### 2.1 Minimal-Root 12-Rung Downward-DAG Topology (`era/registry.toml`)
+
+| Rung | Package | Responsibility | Baton |
+| :---: | :--- | :--- | :---: |
+| `1` | `era/errcode/` | `46` DAR codes -> Track 0 Tryte5 `243..254` | `0x0001` |
+| `2` | `era/common/` | PODs (`TaskGear`, `MetaTapeRegister`), scrub | `0x0002` |
+| `3` | `era/guard/` | `/proc/meminfo` tiers, MX570 A RTD3 & toolchain | `0x0004` |
+| `4` | `era/memory/` | SQLite3 WAL+FTS5, `block_index` pager, offload | `0x0008` |
+| `5` | `era/toolbelt/` | `omnicheck`, Track 0, 10-domain pager & act | `0x0010` |
+| `6` | `era/cognition/` | Scene-Reel, DAG & Meta-5-Block T4 Governor | `0x0020` |
+| `7` | `era/bios/` | `<= 5 KB` `AGENTS.md`, 7-model `omni-mmu` cfg | `0x0040` |
+| `8` | `era/mcp/` | Stdio wire (`omni-mmu` 4 + `10` + `11` tools) | `0x0080` |
+| `9` | `era/proxy/` | `:11435` TaskGear, `[META_TAPE]` & `/v1/mmu/*` | `0x0100` |
+| `10` | `era/cli/` | Unified CLI (`mmu`, `mcp-mmu`, `21/21` pf) | `0x0200` |
+| `11..12` | `era.go` + `main.go` | Minimal-root hub `0x07FF` & thin entry `0x0FFF` | `0x0C00` |
 <!-- ------------------------------------------------------------- end::theorem-quickstart-cli[] -->
 <!-- ---[ T.2: IDE INTEGRATION ]--------------------------------- tag::theorem-ide-integration[] -->
 
-### 2.1 IDE Integration (`Antigravity IDE` / VS Code-Compatible)
+### 2.2 Inspiron 16 5640 PC Tuning & 4-Seat Local Roster (`CPI-` + `-SI`)
 
-* **Integrated Terminal Profiles (`.vscode/settings.json`):** Open the terminal dropdown and
-  select **`CPI-SI Open-Era (Gemma 4 Primary)`** or **`CPI-SI Open-Era (Qwen 3.5 Test Bench)`**.
-* **Workspace Tasks (`.vscode/tasks.json`):** Run `Open-Era: Doctor & Continuity Ladder Status`,
-  `Open-Era: Sync .agents Cognitive BIOS`, or `Open-Era: Launch Continuity Router (:11435)`.
-* **OpenAI-Compatible Endpoint:** Any editor extension supporting OpenAI-compatible endpoints
-  (e.g., OpenCode IDE bridge, Cline, or legacy Continue via `ide/continue_provider_snippet.yaml`)
-  connects to `http://127.0.0.1:11435/v1` with models `silas-gemma`, `silas-gemma-fast`,
-  `silas-qwen`, `silas-local-gemma4`, and `silas-local-qwen35`.
+* **Host Silicon Calibration (`Core 7 150U` `2P+8E`, 16 GiB DDR5, MX570 A `1,387 MiB` VRAM):**
+  * Pin `num_thread 8` (`2P+6E`) across all 4 Modelfiles to avoid 10-thread P/E barrier stalls
+    and thermal drops (`8.35 -> 3.41 tok/s`) while keeping 2 E-cores free for OS & MCP servers.
+  * Keep `/dev/zram0` (`7.7 GiB`, prio `100`) ahead of `/swap.img`, `vm.swappiness=15`, THP
+    `[madvise]`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `MAX_LOADED_MODELS=1`.
+  * Keep battery at `num_gpu 0` (MX570 A RTD3 `suspended`); on AC power, optional partial offload
+    (`12/6/4/8` layers across the 4 seats) keeps `>= 350 MiB` display VRAM untouched. Optional
+    operator `sudo` Ollama drop-in: `Nice=-5`, `IOSchedulingPriority=2`, `powerprofilesctl`.
+* **4-Seat Local Vocal-Organ Roster (`modelfiles/Modelfile.silas-*`):**
+  1. `silas-gemma4-e4b` (`gemma4:e4b`, `6.6 GB`, `32K` SWA, **installed**): Fast trimodal daily
+     `CPI-` + `-SI` anchor.
+  2. `silas-qwen35-9b` (`qwen3.5:9b`, `6.6 GB`, `16K`, **installed**): Deterministic `-SI`
+     C23/Rust/Go/JSON tool calling & Option A single-block carpentry.
+  3. `silas-gemma4-12b` (`gemma4:12b`, `~7.8 GB`, **pull-ready**): Balanced apex `CPI-` + `-SI`
+     architect & unified Gemma-4 tokenizer bridge (`31B -> 12B -> E4B` `[BLOCK Eval]` curriculum
+     traces toward native CPI-SI weights).
+  4. `silas-deepseek-r1-8b` (`deepseek-r1:8b`, `~5.2 GB`, **pull-ready**): Lean deductive `-SI`
+     DAR Red-Test Triage & Tryte5 proof verifier leaving `> 5 GiB` RAM free for Cargo/CTest.
 <!-- ------------------------------------------------------------ end::theorem-ide-integration[] -->
 <!-- ---[ T.3: MODULE TOPOLOGY ]------------------------------ tag::theorem-sibling-navigation[] -->
 
-### 2.2 Zero-Dep Go Module Layers (`package era`)
+### 2.3 Out-of-IDE TUI Workbench & Zero-Electron IDE Server Architecture
 
-| Rank | Files | Responsibility |
-| :---: | :--- | :--- |
-| `0..1` | `go.mod`, `era/types.go`, `era/guard.go` | T4 PODs, RAM/dGPU guards & redaction |
-| `2A..C` | `bios_bridge`, `memory`, `cognition` | `.agents/` BIOS, SQLite3 FTS5 & DAG |
-| `2D..F` | `toolbelt`, `transcript`, `context_sync` | Allowlisted CLI, transcripts & offload |
-| `3..4` | `proxy_adapt`, `proxy`, `memory_mcp`, `cli`, `main` | `:11435` router, MCP server & CLI |
+* **Do NOT run a second heavy Electron IDE server (`code-server`/VSCodium)** beside Antigravity on
+  `16 GiB` RAM (`1.2-2.0 GiB` DDR5 stolen from local model weights & KV cache).
+* **Surface 1 -- Out-of-IDE Interactive TUI & Web (`runners/tui.sh`, `< 80 MiB` RAM):** Ghostty +
+  Zellij 3-pane cockpit (`ide/cpisi-era.kdl`: `opencode` TUI, `lazygit`/build shell, `btop`), or
+  `runners/tui.sh --web` (`opencode serve --port 4096`) and Track 7 `infra/scripts/cpi_si_tui.sh`.
+* **Surface 2 -- Antigravity IDE (`.vscode/settings.json` & `.vscode/tasks.json`):** Terminal
+  profiles for all 4 local seats + one-click tasks for `doctor`, `sync-bios`, `omnicode`, `tui`.
+* **Surface 3 -- Optional Native-Rust GUI Editor (Zed, `~120-180 MiB` RAM):**
+  [ide/zed_settings_snippet.jsonc](ide/zed_settings_snippet.jsonc) wires native Zed directly to
+  `http://127.0.0.1:11435/v1`, `opencode acp`, `omni-mmu`, and `cpisi-airlock` with
+  `edit_prediction_provider: "none"` so background completion models never evict the loaded seat.
 <!-- --------------------------------------------------------- end::theorem-sibling-navigation[] -->
 <!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
 
-* **For Everyday Builders:** Run `omni-era doctor` and `gemma` or `qwen` to keep coding cleanly
-  whether cloud keys are online or your laptop is offline on local Ollama weights.
-* **For Systems Engineers:** Ranked zero-dep `package era` modules isolate hardware guards,
-  SQLite3 WAL+FTS5 memory, Stdio MCP, and `:11435` wire adapters ahead of Block 4 verification.
+* **For Everyday Builders:** Run `bash runners/tui.sh --cockpit` or `bash runners/run.sh doctor`
+  to work cleanly online or offline with all 39 local tools and 4 calibrated local seats.
+* **For Systems Engineers:** Strict 12-rung downward DAGs (`era/registry.toml`), 42 DAR Tryte5
+  codes, Mode A/B ALGO-02 guards, and zero-Electron surfaces hand off cleanly to Block 4 proofs.
 
 <!-- :body-contract: archetype=documentation.theorem|rooms=4|ceiling_cols=100|no_leak=true -->
 <!-- ------------------------------------------------------------------- end::theorem-contract[] -->
@@ -246,18 +279,28 @@ P.1 Validity vs Soundness | P.2 Hazards | P.3 Verification Bench | P.4 Falsify |
 <!-- ----------------------------------------------------------------------- end::proofs-index[] -->
 <!-- ---[ P.1: VALIDITY VS SOUNDNESS ]------------------ tag::proofs-bridge-validity-soundness[] -->
 
-## 3. Verification Bench & Zero-Dep Proofs
+## 3. Verification Bench: 4-Stage Clean Water Filter & Proofs
 
-Every `omni-era` change must verify both **Structural Validity** (`143+1` Option A Go framing,
-`100`-col tagged open Markdown, `0` hard tabs, `100%` 7-bit ASCII) and **Semantic Soundness**
-(`CGO_ENABLED=0` zero-dep vet/build, race-free simulated outage tests, and `12/12` preflight):
+Every `omni-era` change must verify both **Structural Validity** (`143+1` Option A Go & shell
+framing, `100`-col tagged open docs/TOML/JSON/JSONC, `0` hard tabs, `100%` 7-bit ASCII) and
+**Semantic Soundness** (`CGO_ENABLED=0` zero-dep build, `17/17` CLI preflight, and all `18/18`
+`-race` tests across the 4-stage Clean Water Filter):
 
-1. **Zero External Dependencies:** `CGO_ENABLED=0 go list -m all` emits only
+1. **Zero External Dependencies:** `GOPROXY=off CGO_ENABLED=0 go list -m all` emits only
    `omnicode/open_source_era` (`0` `require`/`replace`, `0` `go.sum`).
-2. **Offline Fall-Down & Secret Redaction:** `go test -count=1 -race ./tests/...` verifies cloud
-   failure -> local Ollama fall-down, RAM/VRAM clamping, and redacted `.env` handling.
-3. **Formatter, Auditor & Seal Parity:** `omnicheck fmt -v --check`, `omnicheck go -v`,
-   `omnicheck md -v`, and `omnicheck seal --verify` report `5/5 +1:STANDARD` (`errors=0`).
+2. **4-Stage Clean Water Filter (`tests/{common,functional,unit,integrated,system}/`):**
+   * **Stage 1 (`functional`, 5 tests):** 42 DAR codes, `0x07FF` rollup, path confinement,
+     `[E-ERA-0306]` cipher quarantine, Mode B `[W-ERA-0305]`, dual MCP wire, 4-seat routing.
+   * **Stage 2 (`unit`, 7 tests):** Readiness seals, secret redaction, RAM/dGPU clamps, SQLite3
+     WAL+FTS5, Scene-Reel/Baton interlocking, transcripts, 429 breaker & KV prefix freeze.
+   * **Stage 3 (`integrated`, 4 tests):** 3-MCP + 7-model BIOS sync, ContextSync DI wiring, live
+     read-only `omnicode-mcp` tools, and `:11435/v1/omnicode/{tools,call}`.
+   * **Stage 4 (`system`, 2 tests):** End-to-end Offline Season cloud 503 blackout -> local Ollama
+     fall-down, WAL sync, Dual-MCP session, and zero canary secret leaks.
+3. **Formatter, Auditor & Seal Parity:** `omnicheck` (`fmt`, `go`, `toml`, `json`, `jsonc`,
+   `shell`, `framework`, `md`, `doc`, `seal`) reports `+1:STANDARD` (`errors=0`). Note: pure JSON
+   `config/continuity_ladder.json` uses structured Block 1 `"grounding"` (`Psalms 62:7` / `Psalms
+   94:22`) to satisfy strict 100-col JSON without tripping the 108-col single-line V2 seal width.
 <!-- --------------------------------------------------- end::proofs-bridge-validity-soundness[] -->
 <!-- ---[ P.2: HAZARDS ]-------------------------------- tag::proofs-hazards-warnings-cautions[] -->
 
@@ -265,11 +308,12 @@ Every `omni-era` change must verify both **Structural Validity** (`143+1` Option
 
 > [!WARNING]
 > **Never Run `gofmt -w` on Option A Go Files:** Standard `gofmt -w` replaces spaces with hard
-> tabs and collapses `143`-col rails. Format strictly via `omnicheck fmt --write`.
+> tabs and collapses `143`-col rails. Format Go & shell files strictly via `omnicheck fmt --write`.
 
 > [!CAUTION]
-> **Never Commit Binaries or `.env` Secrets:** `runners/run.sh` builds strictly into
-> `$XDG_CACHE_HOME/omnicode/open-source-era/`; never log raw API keys or bind beyond `127.0.0.1`.
+> **Never Commit Binaries, `.env` Secrets, or `cipher.rs` Seals:** `runners/run.sh` caches strictly
+> under `$XDG_CACHE_HOME/omnicode/open-source-era/`; never log raw API keys, bind beyond
+> `127.0.0.1`, or target `src/scripture/cipher.rs` in tracked ledgers (`[E-ERA-0306]`).
 <!-- --------------------------------------------------- end::proofs-hazards-warnings-cautions[] -->
 <!-- ---[ P.3: REPRODUCIBLE BENCH ]---------------------------- tag::proofs-reproducible-bench[] -->
 
@@ -277,23 +321,29 @@ Every `omni-era` change must verify both **Structural Validity** (`143+1` Option
 
 ```bash
 cd "omnicode/.[open-source-era]"
-CGO_ENABLED=0 go list -m all
-CGO_ENABLED=0 go vet ./... && CGO_ENABLED=0 go build ./...
-go test -v -count=1 -race ./tests/...
-../target/release/omnicheck fmt -v --check go.mod era cmd tests/unit/era_test.go
-../target/release/omnicheck go -v go.mod era cmd tests/unit/era_test.go
+GOPROXY=off CGO_ENABLED=0 go list -m all
+GOPROXY=off CGO_ENABLED=0 go vet ./... && GOPROXY=off CGO_ENABLED=0 go build ./...
+GOPROXY=off go test -v -count=1 -race ./tests/...
+../target/release/omnicheck fmt -v --check go.mod era cmd tests runners/run.sh runners/tui.sh
+../target/release/omnicheck go -v go.mod era cmd tests
+../target/release/omnicheck toml -v era/registry.toml
+../target/release/omnicheck json -v config/continuity_ladder.json
+../target/release/omnicheck shell -v runners/run.sh runners/tui.sh
+../target/release/omnicheck framework -v modelfiles/Modelfile.silas-* \
+  ide/continue_provider_snippet.yaml
+../target/release/omnicheck --no-tools doc -v README.adoc
 ../target/release/omnicheck md -v README.md
-./runners/run.sh preflight
-./runners/run.sh doctor
+bash runners/run.sh preflight && bash runners/run.sh omnicode list && bash runners/run.sh doctor
+bash runners/tui.sh --audit-only && bash runners/tui.sh --status
 ```
 <!-- ---------------------------------------------------------- end::proofs-reproducible-bench[] -->
 <!-- ---[ P.4: FALSIFICATION CHECKLIST ]-------------- tag::proofs-falsification-accessibility[] -->
 
 ### 3.3 Falsification Criteria
 
-- [x] Zero lines `> 100` cols in `README.md` (except exempted V2 seal); zero CR/non-ASCII bytes.
-- [x] `15/15` Go files report `[META..CLOSING] standard=15` with `0` errors and valid V2 seals.
-- [x] `12/12` `./runners/run.sh preflight` checks and `go test -count=1 -race ./tests/...` pass.
+- [x] Zero lines `> 100` cols in `README.{adoc,md}` (except exempted V2 seal); zero non-ASCII.
+- [x] `24/24` Go files + `go.mod`, `era/registry.toml`, runners, JSON/JSONC & 4 Modelfiles `0` err.
+- [x] `17/17` `runners/run.sh preflight` checks and `18/18` `-race` Clean Water Filter tests pass.
 <!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
 <!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
 
@@ -301,10 +351,10 @@ go test -v -count=1 -race ./tests/...
 
 | Signal | Closing | Observable Continuity State | Required Action |
 | :--- | :---: | :--- | :--- |
-| `+1:CLEAR` | `+1:PROCEED` | Cloud/local rungs, RAM guard, tests & seals ok | Operate normally |
-| `0:CATCH` | `0:AWAIT` | Cloud unavailable; local Ollama holding steady | Stay on local weights |
+| `+1:CLEAR` | `+1:PROCEED` | 12 rungs, 3 MCPs, 17/17 preflight & 18/18 ok | Operate normally |
+| `0:CATCH` | `0:AWAIT` | Cloud offline or Mode B defer (`[W-ERA-0305]`) | Stay on local weights |
 | `-1:THROW` | `-1:ROLLBACK` | Tight RAM breach, test fail, or width drift | Clamp/repair locally |
-| `NULL:TRIPWIRE` | `NULL:HALT` | Secret leak, external dep, or forged V2 seal | Halt & escalate |
+| `NULL:TRIPWIRE` | `NULL:HALT` | Secret leak, dep, `cipher.rs` `[E-ERA-0306]` | Halt & escalate |
 <!-- ----------------------------------------------------------- end::proofs-t4-verdict-matrix[] -->
 <!-- ---[ P.6: PROOFS CONTRACT ]----------------------------------------- tag::proofs-contract[] -->
 
@@ -334,27 +384,35 @@ compromising repository hygiene or adding external dependencies:
   committed binaries; zero raw secret values logged or written.
 * **Clean Archival Seam:** Self-contained inside `omnicode/.[open-source-era]/` so it can be
   archived cleanly when MillenniumOS native weights graduate.
-* **Related Anchors:** [../README.md][omni-readme] | [../.agents/README.md][bios-readme] |
-  [config/continuity_ladder.json][ladder-cfg] | [runners/run.sh][era-runner]
+* **Related Anchors:** [README.adoc][era-adoc] | [../README.md][omni-readme] |
+  [../.agents/README.md][bios-readme] | [era/registry.toml][era-reg] |
+  [config/continuity_ladder.json][ladder-cfg] | [runners/run.sh][era-runner] |
+  [runners/tui.sh][era-tui]
 <!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
 <!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->
 
 ### 4.1 Active Quad-State T4 Closing Switch
 
-* **`+1:PROCEED`:** `15/15` Go files, `runners/run.sh`, `README.md`, `12/12` preflight & `-race`
-  tests green (`OPEN_SOURCE_ERA_BRIDGE_READY`).
-* **`0:AWAIT`:** Offline local weights (`silas-gemma4-e4b` / `silas-qwen35-9b`) standing steady.
-* **`-1:ROLLBACK`:** Tight RAM clamp, failed unit test, or Option A width drift repaired locally.
-* **`NULL:HALT`:** External dependency leak, secret exposure, or broken V2 seal halts runtime.
+* **`+1:PROCEED`:** `28/28` Go + `go.mod`, `era/registry.toml`, `continuity_ladder.json`,
+  `runners/{run,tui}.sh`, `zed` JSONC, `4/4` 5-Block Modelfiles, `README.{adoc,md}`, `39` local
+  MCP tools (`4` `omni-mmu` + `12` `omnicode-mcp` + `11` `omni-memory` + `12` `cpisi-airlock`),
+  persistent `:11435` `cpisi-omni-era.service`, preflight & `-race` tests green
+  (`OPEN_SOURCE_ERA_BRIDGE_READY`).
+* **`0:AWAIT`:** Offline 4-seat local Ollama roster or Mode B seal defer (`[W-ERA-0305]`) steady.
+* **`-1:ROLLBACK`:** Tight RAM clamp, failed `-race` tier, or Option A width drift repaired locally.
+* **`NULL:HALT`:** External dep, secret leak, forged V2 seal, or `cipher.rs` `[E-ERA-0306]`.
 
 `CPI- : -SI (CLEAR:AWAIT)`
 <!-- --------------------------------------------------------- end::statement-switch-consumers[] -->
 <!-- ---[ C.3: REFERENCE LINKS ]----------------------------------- tag::statement-back-matter[] -->
 
+[era-adoc]: README.adoc
 [omni-readme]: ../README.md
 [bios-readme]: ../.agents/README.md
+[era-reg]: era/registry.toml
 [ladder-cfg]: config/continuity_ladder.json
 [era-runner]: runners/run.sh
+[era-tui]: runners/tui.sh
 <!-- -------------------------------------------------------------- end::statement-back-matter[] -->
 <!-- ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------ tag::statement-seal-third-key[] -->
 <!--

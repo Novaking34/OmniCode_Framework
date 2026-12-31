@@ -18,7 +18,7 @@
 // || | @file          omnicode/.[open-source-era]/cmd/omni-era/main.go                                                 | || [M.1] FILE      ||
 // || | @id            omnicode.open_source_era.cmd.main                                                                | || [M.2] ID        ||
 // || | @group         omnicode.open_source_era                                                                         | || [M.2] GROUP     ||
-// || | @layer         Workspace Bridge Rank 5 - Thin OS Executable Entrypoint                                          | || [M.2] LAYER     ||
+// || | @layer         Workspace Bridge Rung 12 (`0x0800`, Full `0x0FFF`) - Thin OS Executable Entrypoint               | || [M.2] LAYER     ||
 // || | @archetype     go_cmd | operational | std_only | zero_deps | cgo_disabled | tier_1_working                      | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> [ go_cli_conductor ] | Option A 143+1 LF = 144 B | Go 1.26                              | || [M.2] ONTOLOGY  ||
 // || | - - [ Group M.1.1.b: Version, Coordinate & Provenance ] - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.1.1.b   ||
@@ -26,7 +26,7 @@
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-19                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-29                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -34,15 +34,15 @@
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | ---[ M.4.1: Architectural Role, Chassis Envelope & Go Seams ([MIN/REQ]) ]-------------------------------------- | || [M.4.1] ROLE_SM ||
 // || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
-// || | @system        OmniCode Open-Source-Era Continuity Router & .agents/ BIOS Bridge (`omni-era`)                   | || [M.4] SYSTEM    ||
-// || | @role          Boot Thin `omni-era` Binary Under Sandwich-Effect Block 4 Preflight Gate                         | || [M.4] ROLE      ||
+// || | @system        OmniCode Open-Source-Era Continuity Router, BIOS Bridge & OmniCode MCP (`omni-era`)              | || [M.4] SYSTEM    ||
+// || | @role          Boot Thin `omni-era` Binary Over Minimal-Root `era` Hub (`0x07FF -> 0x0FFF`) Under Block 4 Gate  | || [M.4] ROLE      ||
 // || | @maturity      Option A Living Schema (143+1 LF = 144 B; +1:STANDARD BlockUnit & WholeFile)                     | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | external OS cache binary                     | || [M.5] PROFILE   ||
 // || | @scale         O(1) CLI startup wrapper delegating directly into `omnicode/open_source_era/era`                 | || [M.5] SCALE     ||
 // || | @format        go_cli_conductor                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
-// || | @tags          domain:cli class:go_metadata.cmd schema_tier:standard binary:omni_era cgo:false                  | || [EXT] CUSTOM    ||
+// || | @tags          domain:cli class:go_metadata.cmd schema_tier:standard rung:12 baton:0x0800 full:0x0FFF           | || [EXT] CUSTOM    ||
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
 // || | @seams         in: os.Args + stdin/env | out: $XDG_CACHE_HOME/omnicode/open-source-era/omni-era -> era          | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; 4-level Sub->Group).     | || [M.6] INVAR 1   ||
@@ -138,6 +138,10 @@ const (                                                                         
     MainMaxCap uint32 = 256                                                                                          // | || [PIN] MAX=256   ||
     // MainBufferCap selects the active default capacity bounded to MainIdealCap (64).                               // | || [O.3] DOC_BUFC  ||
     MainBufferCap uint32 = 64                                                                                        // | || [DFLT] BUF=64   ||
+    // MainBatonBit is the disjoint Rung-12 earned baton bit for the CLI binary (0x0800).                            // | || [O.3] DOC_BAT   ||
+    MainBatonBit uint32 = 0x0800                                                                                   // ==| || [PIN] BIT=0x800 ||
+    // MainFullModuleMask locks the complete 12-rung cumulative baton bitmask (0x0FFF).                              // | || [O.3] DOC_FULL  ||
+    MainFullModuleMask uint32 = 0x0FFF                                                                             // ==| || [PIN] FULL=0FFF ||
     // MainExitProceed is the POSIX exit code for +1:PROCEED (0).                                                    // | || [O.3] DOC_EP    ||
     MainExitProceed int = 0                                                                                        // ==| || [EXIT] PROCEED  ||
     // MainExitAwait is the POSIX exit code for 0:AWAIT clean rest (0).                                              // | || [O.3] DOC_EA    ||
@@ -331,6 +335,8 @@ func VerifyMainCalipers() bool {                                                
         MainIdealCap <= MainMaxCap &&                                                                                // | || [A.1] ENV_HI    ||
         MainBufferCap >= MainFallbackMinCap &&                                                                       // | || [A.1] CORR_MIN  ||
         MainBufferCap <= MainMaxCap &&                                                                               // | || [A.1] CORR_MAX  ||
+        MainBatonBit == 0x0800 && MainFullModuleMask == 0x0FFF &&                                                    // | || [A.1] BAT_PIN   ||
+        era.EraHubSealed == 1 && (era.RollupBatonMask()|MainBatonBit) == MainFullModuleMask &&                       // | || [A.1] HUB_PIN   ||
         MainExitProceed == 0 && MainExitAwait == 0 && MainExitRollback == 1 && MainExitHalt == 2 &&                  // | || [A.1] EXIT_PIN  ||
         MainErrOk == 0 && MainErrFault != 0 && MainErrTripwire != 0 &&                                               // | || [A.1] ERR_PIN   ||
         MainStatusProceed == 1 && MainStatusAwait == 0 &&                                                            // | || [A.1] T4_PIN1   ||
@@ -351,7 +357,7 @@ func MainBoundsProbe(capVal uint32) MainStatusCode {                            
     }                                                                                                                // | || [A.2] CORR_END  ||
     return MainStatusProceed                                                                                         // | || [A.2] CORR_OK   ||
 }                                                                                                                    // | || [A.2] BP_END    ||
-// PreflightMain checks binary calipers, LaunchCfg fault paths, and `era.PreflightEraCLI()`.                         // | || [A.2] DOC_PF    ||
+// PreflightMain checks binary calipers, LaunchCfg bounds, and era.PreflightAll (0x0FFF).                            // | || [A.2] DOC_PF    ||
 // Returns nil on pass or a diagnostic error mapping to MainErrTripwire [E-ERA-0002].                                // | || [A.2] DOC_PF2   ||
 func PreflightMain() error {                                                                                         // | || [A.2] FN_PF     ||
     if !VerifyMainCalipers() {                                                                                       // | || [A.2] CAL_CHK   ||
@@ -366,7 +372,14 @@ func PreflightMain() error {                                                    
         LaunchProtocolStatus(&over) != MainStatusRollback {                                                          // | || [A.2] CHK_LPS2  ||
         return errors.New("main preflight failed: LaunchCfg bounds invariant drifted")                               // | || [A.2] ERR_VLC   ||
     }                                                                                                                // | || [A.2] END_VLC   ||
-    return era.PreflightEraCLI()                                                                                   // ==| || [A.2] PF_RUN    ||
+    mask, err := era.PreflightAll()                                                                                  // | || [A.2] PF_RUN    ||
+    if err != nil {                                                                                                  // | || [A.2] PF_ERR    ||
+        return err                                                                                                   // | || [A.2] PF_RET    ||
+    }                                                                                                                // | || [A.2] PF_ERND   ||
+    if (mask | MainBatonBit) != MainFullModuleMask {                                                                 // | || [A.2] PF_MK     ||
+        return errors.New("main preflight failed: full 0x0FFF baton mask incomplete")                                // | || [A.2] PF_MKE    ||
+    }                                                                                                                // | || [A.2] PF_MKND   ||
+    return nil                                                                                                     // ==| || [A.2] PF_OK     ||
 }                                                                                                                    // | || [A.2] PF_END    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Assertions, Signal Triad & DAR Map | AUDIT --> CLOSING ]----------------------+ || [A.3] TRIAD     ||
@@ -462,7 +475,7 @@ func BuildMainProofSheet(cfg *LaunchCfg) MainProofSheet {                       
     var baton uint32                                                                                                 // | || [A.5] PS_BTA    ||
     esc := MainErrFault                                                                                              // | || [A.5] PS_ESA    ||
     if validOK && t4 >= int8(MainStatusAwait) {                                                                      // | || [A.5] PS_CLR    ||
-        baton = 1                                                                                                    // | || [A.5] PS_BT1    ||
+        baton = MainFullModuleMask                                                                                   // | || [A.5] PS_BT1    ||
         esc = MainErrOk                                                                                              // | || [A.5] PS_ES0    ||
     } else if t4 <= int8(MainStatusHalt) {                                                                           // | || [A.5] PS_HLT    ||
         esc = MainErrTripwire                                                                                        // | || [A.5] PS_ES2    ||

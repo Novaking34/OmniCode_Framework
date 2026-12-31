@@ -121,8 +121,11 @@
 // || | DOC: HOW  - Explicit named imports confined strictly to `O.2.1` with zero leakage into later blocks.            | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Sealed Downward Bindings ([MIN/REQ]) ]------------------------------------------------------------- | || [O.2.1] CORE_FW ||
 // || | - - [ Group O.2.1.a: Standard FS/Path, Rung 1..3 Seals & Rung 4A..4E Parsers ] - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+use std::collections::BTreeMap;                                                                                      // | || [O.2] USE_MAP   ||
 use std::fs;                                                                                                         // | || [O.2] USE_FS    ||
 use std::path::{Path, PathBuf};                                                                                      // | || [O.2] USE_PATH  ||
+use std::sync::{Mutex, OnceLock};                                                                                    // | || [O.2] USE_SYNC  ||
+use std::time::UNIX_EPOCH;                                                                                           // | || [O.2] USE_TIME  ||
 use super::builtin::BUILTIN_SEALED;                                                                                  // | || [O.2] USE_BLT   ||
 use super::schema::{RuleSet, RuleSource, SCHEMA_SEALED};                                                             // | || [O.2] USE_SCH   ||
 use super::tablet_loader::{                                                                                          // | || [O.2] USE_TB0   ||
@@ -685,7 +688,76 @@ where                                                                           
     if let Some(raw) = bytes { parser(raw, out) } else { Ok(()) }                                                    // | || [B.3] POP_BD    ||
 }                                                                                                                    // | || [B.3] FN_POPE   ||
 /**
+ * Snapshot of clean `CheckReport` counters, notes, and traces captured from one cached rule load.
+ */                                                                                                                  // | || [B.3] DOC_CRD   ||
+#[derive(Clone)]                                                                                                     // | || [B.3] CRD_DRV   ||
+struct CachedRuleDelta {                                                                                             // | || [B.3] CRD_DEF   ||
+    items_checked: usize,                                                                                            // | || [B.3] CRD_IC    ||
+    meta: [usize; 4],                                                                                                // | || [B.3] CRD_MT    ||
+    opening: [usize; 4],                                                                                             // | || [B.3] CRD_OP    ||
+    body: [usize; 4],                                                                                                // | || [B.3] CRD_BD    ||
+    audit: [usize; 4],                                                                                               // | || [B.3] CRD_AU    ||
+    closing: [usize; 4],                                                                                             // | || [B.3] CRD_CL    ||
+    notes: Vec<String>,                                                                                              // | || [B.3] CRD_NT    ||
+    traces: Vec<String>,                                                                                             // | || [B.3] CRD_TR    ||
+}                                                                                                                    // | || [B.3] CRD_END   ||
+/**
+ * Captures all counters, notes, and traces from a freshly probed clean `CheckReport`.
+ */                                                                                                                  // | || [B.3] DOC_CAP   ||
+fn capture_rule_delta(r: &CheckReport) -> CachedRuleDelta {                                                          // | || [B.3] FN_CAP    ||
+    CachedRuleDelta {                                                                                                // | || [B.3] CAP_0     ||
+        items_checked: r.items_checked,                                                                              // | || [B.3] CAP_IC    ||
+        meta: [r.metadata_standard, r.metadata_minimal, r.metadata_outdated, r.metadata_misaligned],                 // | || [B.3] CAP_MT    ||
+        opening: [r.opening_standard, r.opening_minimal, r.opening_outdated, r.opening_misaligned],                  // | || [B.3] CAP_OP    ||
+        body: [r.body_standard, r.body_minimal, r.body_outdated, r.body_misaligned],                                 // | || [B.3] CAP_BD    ||
+        audit: [r.audit_standard, r.audit_minimal, r.audit_outdated, r.audit_misaligned],                            // | || [B.3] CAP_AU    ||
+        closing: [r.closing_standard, r.closing_minimal, r.closing_outdated, r.closing_misaligned],                  // | || [B.3] CAP_CL    ||
+        notes: r.notes.clone(),                                                                                      // | || [B.3] CAP_NT    ||
+        traces: r.traces.clone(),                                                                                    // | || [B.3] CAP_TR    ||
+    }                                                                                                                // | || [B.3] CAP_E     ||
+}                                                                                                                    // | || [B.3] FN_CAPE   ||
+/**
+ * Replays a cached clean `CachedRuleDelta` onto the caller's `CheckReport` in `O(1)`.
+ */                                                                                                                  // | || [B.3] DOC_APP   ||
+fn apply_rule_delta(d: &CachedRuleDelta, out: &mut CheckReport) {                                                    // | || [B.3] FN_APP    ||
+    out.items_checked += d.items_checked;                                                                            // | || [B.3] APP_IC    ||
+    out.metadata_standard += d.meta[0];                                                                              // | || [B.3] APP_M0    ||
+    out.metadata_minimal += d.meta[1];                                                                               // | || [B.3] APP_M1    ||
+    out.metadata_outdated += d.meta[2];                                                                              // | || [B.3] APP_M2    ||
+    out.metadata_misaligned += d.meta[3];                                                                            // | || [B.3] APP_M3    ||
+    out.opening_standard += d.opening[0];                                                                            // | || [B.3] APP_O0    ||
+    out.opening_minimal += d.opening[1];                                                                             // | || [B.3] APP_O1    ||
+    out.opening_outdated += d.opening[2];                                                                            // | || [B.3] APP_O2    ||
+    out.opening_misaligned += d.opening[3];                                                                          // | || [B.3] APP_O3    ||
+    out.body_standard += d.body[0];                                                                                  // | || [B.3] APP_B0    ||
+    out.body_minimal += d.body[1];                                                                                   // | || [B.3] APP_B1    ||
+    out.body_outdated += d.body[2];                                                                                  // | || [B.3] APP_B2    ||
+    out.body_misaligned += d.body[3];                                                                                // | || [B.3] APP_B3    ||
+    out.audit_standard += d.audit[0];                                                                                // | || [B.3] APP_A0    ||
+    out.audit_minimal += d.audit[1];                                                                                 // | || [B.3] APP_A1    ||
+    out.audit_outdated += d.audit[2];                                                                                // | || [B.3] APP_A2    ||
+    out.audit_misaligned += d.audit[3];                                                                              // | || [B.3] APP_A3    ||
+    out.closing_standard += d.closing[0];                                                                            // | || [B.3] APP_C0    ||
+    out.closing_minimal += d.closing[1];                                                                             // | || [B.3] APP_C1    ||
+    out.closing_outdated += d.closing[2];                                                                            // | || [B.3] APP_C2    ||
+    out.closing_misaligned += d.closing[3];                                                                          // | || [B.3] APP_C3    ||
+    out.notes.extend(d.notes.iter().cloned());                                                                       // | || [B.3] APP_NT    ||
+    out.traces.extend(d.traces.iter().cloned());                                                                     // | || [B.3] APP_TR    ||
+}                                                                                                                    // | || [B.3] FN_APPE   ||
+/**
+ * Reads `(byte_len, mtime_nanos)` for a single rule file, returning `None` when absent.
+ */                                                                                                                  // | || [B.3] DOC_RFS   ||
+fn rule_file_stamp(p: &Path) -> Option<(u64, u128)> {                                                                // | || [B.3] FN_RFS    ||
+    let meta = fs::metadata(p).ok()?;                                                                                // | || [B.3] RFS_MT    ||
+    let ns = meta.modified().ok()?.duration_since(UNIX_EPOCH).ok()?.as_nanos();                                      // | || [B.3] RFS_NS    ||
+    Some((meta.len(), ns))                                                                                           // | || [B.3] RFS_RET   ||
+}                                                                                                                    // | || [B.3] FN_RFSE   ||
+/**
  * Audits and loads paired `.toml`/`.tablet` rule contracts using an injected `pre_audit` callback.
+ *
+ * Clean (`0`-issue) `DiskParity` loads are memoized in-process keyed by canonical directory,
+ * callback pointer identity, and `(len, mtime_nanos)` stamps across all 14 rule files, replaying
+ * exact `CheckReport` counters, notes, and traces on hit while invalidating immediately on edit.
  *
  * # Arguments
  * - `rules_dir`: Directory holding the `2` mandatory + `5` optional rule capsule pairs.
@@ -709,6 +781,10 @@ pub fn load_ruleset_from_dir_with(                                              
     pre_audit: RuleFilePreAuditor,                                                                                   // | || [B.3] FN_LRW3   ||
     report: &mut CheckReport,                                                                                        // | || [B.3] FN_LRW4   ||
 ) -> (RuleSet, RuleSource) {                                                                                         // | || [B.3] FN_LRW5   ||
+    type RuleCacheKey = (PathBuf, usize, [Option<(u64, u128)>; 14]);                                                 // | || [B.3] LRW_CKT   ||
+    type RuleCacheVal = (RuleSet, CachedRuleDelta);                                                                  // | || [B.3] LRW_CVT   ||
+    static RULESET_DISK_CACHE: OnceLock<Mutex<BTreeMap<RuleCacheKey, RuleCacheVal>>> =                               // | || [B.3] LRW_CS0   ||
+        OnceLock::new();                                                                                             // | || [B.3] LRW_CS1   ||
     let bootstrap = RuleSet::builtin_rev5();                                                                         // | || [B.3] LRW_BS    ||
     let rulers_tm_p = resolve_rule_file(rules_dir, "structural_rulers", "toml");                                     // | || [B.3] LRW_P0    ||
     let rulers_tb_p = resolve_rule_file(rules_dir, "structural_rulers", "tablet");                                   // | || [B.3] LRW_P1    ||
@@ -729,41 +805,72 @@ pub fn load_ruleset_from_dir_with(                                              
     let close_tm_p = resolve_rule_file(rules_dir, "closing_standard", "toml");                                       // | || [B.3] LRW_P12   ||
     let close_tb_p = resolve_rule_file(rules_dir, "closing_standard", "tablet");                                     // | || [B.3] LRW_P13   ||
     let has_close = close_tm_p.is_file() || close_tb_p.is_file();                                                    // | || [B.3] LRW_HC    ||
-    let rt = read_checked_rule_file(&rulers_tm_p, false, &bootstrap, pre_audit, report);                             // | || [B.3] LRW_R0    ||
-    let rtab = read_checked_rule_file(&rulers_tb_p, true, &bootstrap, pre_audit, report);                            // | || [B.3] LRW_R1    ||
-    let pt = read_checked_rule_file(&pol_tm_p, false, &bootstrap, pre_audit, report);                                // | || [B.3] LRW_R2    ||
-    let ptab = read_checked_rule_file(&pol_tb_p, true, &bootstrap, pre_audit, report);                               // | || [B.3] LRW_R3    ||
+    let stamps: [Option<(u64, u128)>; 14] = [                                                                        // | || [B.3] LRW_ST0   ||
+        rule_file_stamp(&rulers_tm_p), rule_file_stamp(&rulers_tb_p),                                                // | || [B.3] LRW_ST1   ||
+        rule_file_stamp(&pol_tm_p), rule_file_stamp(&pol_tb_p),                                                      // | || [B.3] LRW_ST2   ||
+        rule_file_stamp(&meta_tm_p), rule_file_stamp(&meta_tb_p),                                                    // | || [B.3] LRW_ST3   ||
+        rule_file_stamp(&open_tm_p), rule_file_stamp(&open_tb_p),                                                    // | || [B.3] LRW_ST4   ||
+        rule_file_stamp(&body_tm_p), rule_file_stamp(&body_tb_p),                                                    // | || [B.3] LRW_ST5   ||
+        rule_file_stamp(&audit_tm_p), rule_file_stamp(&audit_tb_p),                                                  // | || [B.3] LRW_ST6   ||
+        rule_file_stamp(&close_tm_p), rule_file_stamp(&close_tb_p),                                                  // | || [B.3] LRW_ST7   ||
+    ];                                                                                                               // | || [B.3] LRW_STE   ||
+    let cache_key = if stamps[0].is_some() && stamps[1].is_some()                                                    // | || [B.3] LRW_CK0   ||
+        && stamps[2].is_some() && stamps[3].is_some()                                                                // | || [B.3] LRW_CK1   ||
+    {                                                                                                                // | || [B.3] LRW_CKB   ||
+        let canon = fs::canonicalize(rules_dir).unwrap_or_else(|_| rules_dir.to_path_buf());                         // | || [B.3] LRW_CK2   ||
+        Some((canon, pre_audit as usize, stamps))                                                                    // | || [B.3] LRW_CK3   ||
+    } else {                                                                                                         // | || [B.3] LRW_CKN0  ||
+        None                                                                                                         // | || [B.3] LRW_CKN1  ||
+    };                                                                                                               // | || [B.3] LRW_CKE   ||
+    if let Some(ref key) = cache_key {                                                                               // | || [B.3] LRW_CH0   ||
+        let lock = RULESET_DISK_CACHE.get_or_init(|| Mutex::new(BTreeMap::new()));                                   // | || [B.3] LRW_CH1   ||
+        if let Ok(guard) = lock.lock() && let Some((rs, delta)) = guard.get(key) {                                   // | || [B.3] LRW_CH2   ||
+            apply_rule_delta(delta, report);                                                                         // | || [B.3] LRW_CH3   ||
+            return (rs.clone(), RuleSource::DiskParity(rules_dir.to_path_buf()));                                    // | || [B.3] LRW_CH4   ||
+        }                                                                                                            // | || [B.3] LRW_CH5   ||
+    }                                                                                                                // | || [B.3] LRW_CHE   ||
+    let mut probe = CheckReport::default();                                                                          // | || [B.3] LRW_PRB   ||
+    let rt = read_checked_rule_file(&rulers_tm_p, false, &bootstrap, pre_audit, &mut probe);                         // | || [B.3] LRW_R0    ||
+    let rtab = read_checked_rule_file(&rulers_tb_p, true, &bootstrap, pre_audit, &mut probe);                        // | || [B.3] LRW_R1    ||
+    let pt = read_checked_rule_file(&pol_tm_p, false, &bootstrap, pre_audit, &mut probe);                            // | || [B.3] LRW_R2    ||
+    let ptab = read_checked_rule_file(&pol_tb_p, true, &bootstrap, pre_audit, &mut probe);                           // | || [B.3] LRW_R3    ||
     let mt = has_meta                                                                                                // | || [B.3] LRW_R4A   ||
-        .then(|| read_checked_rule_file(&meta_tm_p, false, &bootstrap, pre_audit, report))                           // | || [B.3] LRW_R4B   ||
+        .then(|| read_checked_rule_file(&meta_tm_p, false, &bootstrap, pre_audit, &mut probe))                       // | || [B.3] LRW_R4B   ||
         .flatten();                                                                                                  // | || [B.3] LRW_R4    ||
     let mtab = has_meta                                                                                              // | || [B.3] LRW_R5A   ||
-        .then(|| read_checked_rule_file(&meta_tb_p, true, &bootstrap, pre_audit, report))                            // | || [B.3] LRW_R5B   ||
+        .then(|| read_checked_rule_file(&meta_tb_p, true, &bootstrap, pre_audit, &mut probe))                        // | || [B.3] LRW_R5B   ||
         .flatten();                                                                                                  // | || [B.3] LRW_R5    ||
     let ot = has_open                                                                                                // | || [B.3] LRW_R6A   ||
-        .then(|| read_checked_rule_file(&open_tm_p, false, &bootstrap, pre_audit, report))                           // | || [B.3] LRW_R6B   ||
+        .then(|| read_checked_rule_file(&open_tm_p, false, &bootstrap, pre_audit, &mut probe))                       // | || [B.3] LRW_R6B   ||
         .flatten();                                                                                                  // | || [B.3] LRW_R6    ||
     let otab = has_open                                                                                              // | || [B.3] LRW_R7A   ||
-        .then(|| read_checked_rule_file(&open_tb_p, true, &bootstrap, pre_audit, report))                            // | || [B.3] LRW_R7B   ||
+        .then(|| read_checked_rule_file(&open_tb_p, true, &bootstrap, pre_audit, &mut probe))                        // | || [B.3] LRW_R7B   ||
         .flatten();                                                                                                  // | || [B.3] LRW_R7    ||
     let bt = has_body                                                                                                // | || [B.3] LRW_R8A   ||
-        .then(|| read_checked_rule_file(&body_tm_p, false, &bootstrap, pre_audit, report))                           // | || [B.3] LRW_R8B   ||
+        .then(|| read_checked_rule_file(&body_tm_p, false, &bootstrap, pre_audit, &mut probe))                       // | || [B.3] LRW_R8B   ||
         .flatten();                                                                                                  // | || [B.3] LRW_R8    ||
     let btab = has_body                                                                                              // | || [B.3] LRW_R9A   ||
-        .then(|| read_checked_rule_file(&body_tb_p, true, &bootstrap, pre_audit, report))                            // | || [B.3] LRW_R9B   ||
+        .then(|| read_checked_rule_file(&body_tb_p, true, &bootstrap, pre_audit, &mut probe))                        // | || [B.3] LRW_R9B   ||
         .flatten();                                                                                                  // | || [B.3] LRW_R9    ||
     let qt = has_audit                                                                                               // | || [B.3] LRW_R10A  ||
-        .then(|| read_checked_rule_file(&audit_tm_p, false, &bootstrap, pre_audit, report))                          // | || [B.3] LRW_R10B  ||
+        .then(|| read_checked_rule_file(&audit_tm_p, false, &bootstrap, pre_audit, &mut probe))                      // | || [B.3] LRW_R10B  ||
         .flatten();                                                                                                  // | || [B.3] LRW_R10   ||
     let qtab = has_audit                                                                                             // | || [B.3] LRW_R11A  ||
-        .then(|| read_checked_rule_file(&audit_tb_p, true, &bootstrap, pre_audit, report))                           // | || [B.3] LRW_R11B  ||
+        .then(|| read_checked_rule_file(&audit_tb_p, true, &bootstrap, pre_audit, &mut probe))                       // | || [B.3] LRW_R11B  ||
         .flatten();                                                                                                  // | || [B.3] LRW_R11   ||
     let clt = has_close                                                                                              // | || [B.3] LRW_R12A  ||
-        .then(|| read_checked_rule_file(&close_tm_p, false, &bootstrap, pre_audit, report))                          // | || [B.3] LRW_R12B  ||
+        .then(|| read_checked_rule_file(&close_tm_p, false, &bootstrap, pre_audit, &mut probe))                      // | || [B.3] LRW_R12B  ||
         .flatten();                                                                                                  // | || [B.3] LRW_R12   ||
     let cltab = has_close                                                                                            // | || [B.3] LRW_R13A  ||
-        .then(|| read_checked_rule_file(&close_tb_p, true, &bootstrap, pre_audit, report))                           // | || [B.3] LRW_R13B  ||
+        .then(|| read_checked_rule_file(&close_tb_p, true, &bootstrap, pre_audit, &mut probe))                       // | || [B.3] LRW_R13B  ||
         .flatten();                                                                                                  // | || [B.3] LRW_R13   ||
+    let flush_probe = |prb: CheckReport, dst: &mut CheckReport| {                                                    // | || [B.3] LRW_FL0   ||
+        let d = capture_rule_delta(&prb);                                                                            // | || [B.3] LRW_FL1   ||
+        apply_rule_delta(&d, dst);                                                                                   // | || [B.3] LRW_FL2   ||
+        dst.issues.extend(prb.issues);                                                                               // | || [B.3] LRW_FL3   ||
+    };                                                                                                               // | || [B.3] LRW_FLE   ||
     let (Some(rt), Some(rtab), Some(pt), Some(ptab)) = (rt, rtab, pt, ptab) else {                                   // | || [B.3] LRW_REQ   ||
+        flush_probe(probe, report);                                                                                  // | || [B.3] LRW_FB1A  ||
         return (bootstrap, RuleSource::BuiltinRev5);                                                                 // | || [B.3] LRW_FB1   ||
     };                                                                                                               // | || [B.3] LRW_RQE   ||
     if (has_meta && (mt.is_none() || mtab.is_none()))                                                                // | || [B.3] LRW_O1    ||
@@ -772,6 +879,7 @@ pub fn load_ruleset_from_dir_with(                                              
         || (has_audit && (qt.is_none() || qtab.is_none()))                                                           // | || [B.3] LRW_O4    ||
         || (has_close && (clt.is_none() || cltab.is_none()))                                                         // | || [B.3] LRW_O5    ||
     {                                                                                                                // | || [B.3] LRW_OC    ||
+        flush_probe(probe, report);                                                                                  // | || [B.3] LRW_FB2A  ||
         return (bootstrap, RuleSource::BuiltinRev5);                                                                 // | || [B.3] LRW_FB2   ||
     }                                                                                                                // | || [B.3] LRW_OE    ||
     let mut from_toml = RuleSet::builtin_rev5();                                                                     // | || [B.3] LRW_FT    ||
@@ -794,7 +902,8 @@ pub fn load_ruleset_from_dir_with(                                              
     if let Err(err) = toml_res {                                                                                     // | || [B.3] LRW_TE    ||
         let tkt = make_parity_ticket(DIAG_RULE_PARITY_PARSE_FAIL, "RULES_TOML_PARSE");                               // | || [B.3] LRW_TTK   ||
         let msg = format!("TOML rule parse error: {err}");                                                           // | || [B.3] LRW_TMS   ||
-        report.push_dar_issue(&rulers_tm_p, None, Severity::Error, tkt, msg);                                        // | || [B.3] LRW_TPS   ||
+        probe.push_dar_issue(&rulers_tm_p, None, Severity::Error, tkt, msg);                                         // | || [B.3] LRW_TPS   ||
+        flush_probe(probe, report);                                                                                  // | || [B.3] LRW_TFBA  ||
         return (bootstrap, RuleSource::BuiltinRev5);                                                                 // | || [B.3] LRW_TFB   ||
     }                                                                                                                // | || [B.3] LRW_TEE   ||
     let tab_res = parse_structural_rulers_tablet(&rtab, &mut from_tablet)                                            // | || [B.3] LRW_B0    ||
@@ -817,26 +926,36 @@ pub fn load_ruleset_from_dir_with(                                              
     if let Err(err) = tab_res {                                                                                      // | || [B.3] LRW_BE    ||
         let tkt = make_parity_ticket(DIAG_RULE_PARITY_PARSE_FAIL, "RULES_TABLET_PARSE");                             // | || [B.3] LRW_BTK   ||
         let msg = format!(".tablet rule parse error: {err}");                                                        // | || [B.3] LRW_BMS   ||
-        report.push_dar_issue(&rulers_tb_p, None, Severity::Error, tkt, msg);                                        // | || [B.3] LRW_BPS   ||
+        probe.push_dar_issue(&rulers_tb_p, None, Severity::Error, tkt, msg);                                         // | || [B.3] LRW_BPS   ||
+        flush_probe(probe, report);                                                                                  // | || [B.3] LRW_BFBA  ||
         return (bootstrap, RuleSource::BuiltinRev5);                                                                 // | || [B.3] LRW_BFB   ||
     }                                                                                                                // | || [B.3] LRW_BEE   ||
     if let Err(msg) = diff_ruleset_parity(&from_toml, &from_tablet) {                                                // | || [B.3] LRW_DF    ||
         let tkt = make_parity_ticket(DIAG_RULE_PARITY_MISMATCH, "RULES_PAIR_SYNC");                                  // | || [B.3] LRW_DTK   ||
-        report.push_dar_issue(rules_dir, None, Severity::Error, tkt, msg);                                           // | || [B.3] LRW_DPS   ||
+        probe.push_dar_issue(rules_dir, None, Severity::Error, tkt, msg);                                            // | || [B.3] LRW_DPS   ||
     }                                                                                                                // | || [B.3] LRW_DFE   ||
     if from_toml != bootstrap {                                                                                      // | || [B.3] LRW_TR    ||
-        report.push_trace(                                                                                           // | || [B.3] LRW_T1A   ||
+        probe.push_trace(                                                                                            // | || [B.3] LRW_T1A   ||
             "rules",                                                                                                 // | || [B.3] LRW_T1B   ||
             rules_dir,                                                                                               // | || [B.3] LRW_T1C   ||
             "loaded custom .toml == .tablet parity ruleset (diverges from builtin-rev5)",                            // | || [B.3] LRW_T1D   ||
         );                                                                                                           // | || [B.3] LRW_T1E   ||
     } else {                                                                                                         // | || [B.3] LRW_TEL   ||
-        report.push_trace(                                                                                           // | || [B.3] LRW_T2A   ||
+        probe.push_trace(                                                                                            // | || [B.3] LRW_T2A   ||
             "rules",                                                                                                 // | || [B.3] LRW_T2B   ||
             rules_dir,                                                                                               // | || [B.3] LRW_T2C   ||
             "loaded .toml == .tablet == builtin-rev5 parity=exact",                                                  // | || [B.3] LRW_T2D   ||
         );                                                                                                           // | || [B.3] LRW_T2E   ||
     }                                                                                                                // | || [B.3] LRW_TRE   ||
+    let clean_delta = probe.issues.is_empty().then(|| capture_rule_delta(&probe));                                   // | || [B.3] LRW_CLD   ||
+    flush_probe(probe, report);                                                                                      // | || [B.3] LRW_FLF   ||
+    if let (Some(key), Some(delta)) = (cache_key, clean_delta) {                                                     // | || [B.3] LRW_SV0   ||
+        let lock = RULESET_DISK_CACHE.get_or_init(|| Mutex::new(BTreeMap::new()));                                   // | || [B.3] LRW_SV1   ||
+        if let Ok(mut guard) = lock.lock() {                                                                         // | || [B.3] LRW_SV2   ||
+            if guard.len() >= 32 { guard.clear(); }                                                                  // | || [B.3] LRW_SV3   ||
+            guard.insert(key, (from_toml.clone(), delta));                                                           // | || [B.3] LRW_SV4   ||
+        }                                                                                                            // | || [B.3] LRW_SV5   ||
+    }                                                                                                                // | || [B.3] LRW_SVE   ||
     (from_toml, RuleSource::DiskParity(rules_dir.to_path_buf()))                                                     // | || [B.3] LRW_RET   ||
 }                                                                                                                    // | || [B.3] FN_LRWE   ||
 /**

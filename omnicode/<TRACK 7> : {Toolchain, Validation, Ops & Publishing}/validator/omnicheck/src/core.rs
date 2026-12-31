@@ -2139,7 +2139,7 @@ fn scan_sovereign_card_close(                                                   
         }                                                                                                            // | || [B.2] SCC_WE    ||
         let framed_row = (line.contains("# | ||") || line.contains("// | ||")                                        // | || [B.2] SCC_FR1   ||
             || line.contains("| ||"))                                                                                // | || [B.2] SCC_FR1B  ||
-            && line.ends_with("||");                                                                                 // | || [B.2] SCC_FR2   ||
+            && (line.ends_with("||") || line.ends_with("|| */"));                                                    // | || [B.2] SCC_FR2   ||
         if in_multiline_doc {                                                                                        // | || [B.2] SCC_MI    ||
             if line.contains("*/") {                                                                                 // | || [B.2] SCC_MC    ||
                 in_multiline_doc = false;                                                                            // | || [B.2] SCC_MF    ||

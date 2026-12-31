@@ -115,7 +115,7 @@ pub use super::types::{                                                         
 use super::zones::{                                                                                                  // | || [O.1] USE_ZN0   ||
     extract_block1_at_tag_key, extract_chamber_markers, has_contract_marker_line,                                    // | || [O.1] USE_ZN1   ||
     has_z_relief_line, is_bare_shebang_line, is_bedrock_chamber, is_hull_cap_candidate,                              // | || [O.1] USE_ZN2   ||
-    split_active_code_marker, split_comment_prefix,                                                                  // | || [O.1] USE_ZN3   ||
+    split_active_code_marker, split_comment_envelope,                                                                // | || [O.1] USE_ZN3   ||
 };                                                                                                                   // | || [O.1] USE_ZNE   ||
 use crate::common::lex::is_multiline_doc_window_open;                                                                // | || [O.1] USE_LEX   ||
 use crate::common::paths::{is_c_sub_orchestrator_path, is_makefile_forwarder_path};                                  // | || [O.1] USE_PTH   ||
@@ -325,6 +325,30 @@ pub(super) const EMBEDDED_TAPE_BLOCKS: [&str; 5] = [                            
     include_str!("../../../templates/tape/audit_block.tape"),                                                        // | || [O.2] E24_4     ||
     include_str!("../../../templates/tape/closing_block.tape"),                                                      // | || [O.2] E24_5     ||
 ];                                                                                                                   // | || [O.2] E24_E     ||
+/** Embedded compile-time NASM/Intel `.asm` 5-Block Option A templates. */                                           // | || [O.2] DOC_E25   ||
+pub(super) const EMBEDDED_ASM_BLOCKS: [&str; 5] = [                                                                  // | || [O.2] E25_0     ||
+    include_str!("../../../templates/asm/metadata_block.asm"),                                                       // | || [O.2] E25_1     ||
+    include_str!("../../../templates/asm/opening_block.asm"),                                                        // | || [O.2] E25_2     ||
+    include_str!("../../../templates/asm/body_block.asm"),                                                           // | || [O.2] E25_3     ||
+    include_str!("../../../templates/asm/audit_block.asm"),                                                          // | || [O.2] E25_4     ||
+    include_str!("../../../templates/asm/closing_block.asm"),                                                        // | || [O.2] E25_5     ||
+];                                                                                                                   // | || [O.2] E25_E     ||
+/** Embedded compile-time GNU GAS `.S`/`.s` 5-Block Option A templates. */                                           // | || [O.2] DOC_E26   ||
+pub(super) const EMBEDDED_ASM_GAS_BLOCKS: [&str; 5] = [                                                              // | || [O.2] E26_0     ||
+    include_str!("../../../templates/asm/metadata_block_gas.S"),                                                     // | || [O.2] E26_1     ||
+    include_str!("../../../templates/asm/opening_block_gas.S"),                                                      // | || [O.2] E26_2     ||
+    include_str!("../../../templates/asm/body_block_gas.S"),                                                         // | || [O.2] E26_3     ||
+    include_str!("../../../templates/asm/audit_block_gas.S"),                                                        // | || [O.2] E26_4     ||
+    include_str!("../../../templates/asm/closing_block_gas.S"),                                                      // | || [O.2] E26_5     ||
+];                                                                                                                   // | || [O.2] E26_E     ||
+/** Embedded compile-time GNU ld / LLVM lld `.ld` 5-Block Option A templates. */                                     // | || [O.2] DOC_E27   ||
+pub(super) const EMBEDDED_LD_BLOCKS: [&str; 5] = [                                                                   // | || [O.2] E27_0     ||
+    include_str!("../../../templates/ld/metadata_block.ld"),                                                         // | || [O.2] E27_1     ||
+    include_str!("../../../templates/ld/opening_block.ld"),                                                          // | || [O.2] E27_2     ||
+    include_str!("../../../templates/ld/body_block.ld"),                                                             // | || [O.2] E27_3     ||
+    include_str!("../../../templates/ld/audit_block.ld"),                                                            // | || [O.2] E27_4     ||
+    include_str!("../../../templates/ld/closing_block.ld"),                                                          // | || [O.2] E27_5     ||
+];                                                                                                                   // | || [O.2] E27_E     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Revision Pins & Relative Disk Template Path Tables (`24` Profiles) | Z=0 PATHS ]-----------------------+ || [O.3] PATHS     ||
 // || | DOC: WHAT - Pins `FMT_PROFILES_REV == 5`, `FMT_PROFILES_BIT == 0x0004` & all 24 disk path arrays.               | || [O.3] DOC_WHAT  ||
@@ -447,11 +471,24 @@ const TAPE_TPL: [&str; 5] = [                                                   
     "tape/metadata_block.tape", "tape/opening_block.tape", "tape/body_block.tape",                                   // | || [O.3] F24_1     ||
     "tape/audit_block.tape", "tape/closing_block.tape",                                                              // | || [O.3] F24_2     ||
 ];                                                                                                                   // | || [O.3] F24_E     ||
+const ASM_TPL: [&str; 5] = [                                                                                         // | || [O.3] F25_0     ||
+    "asm/metadata_block.asm", "asm/opening_block.asm", "asm/body_block.asm",                                         // | || [O.3] F25_1     ||
+    "asm/audit_block.asm", "asm/closing_block.asm",                                                                  // | || [O.3] F25_2     ||
+];                                                                                                                   // | || [O.3] F25_E     ||
+const ASM_GAS_TPL: [&str; 5] = [                                                                                     // | || [O.3] F26_0     ||
+    "asm/metadata_block_gas.S", "asm/opening_block_gas.S", "asm/body_block_gas.S",                                   // | || [O.3] F26_1     ||
+    "asm/audit_block_gas.S", "asm/closing_block_gas.S",                                                              // | || [O.3] F26_2     ||
+];                                                                                                                   // | || [O.3] F26_E     ||
+const LD_TPL: [&str; 5] = [                                                                                          // | || [O.3] F27_0     ||
+    "ld/metadata_block.ld", "ld/opening_block.ld", "ld/body_block.ld",                                               // | || [O.3] F27_1     ||
+    "ld/audit_block.ld", "ld/closing_block.ld",                                                                      // | || [O.3] F27_2     ||
+];                                                                                                                   // | || [O.3] F27_E     ||
 const ALL_DISK_TEMPLATE_GROUPS: [[&str; 5]; ACTIVE_FMT_PROFILE_COUNT] = [                                            // | || [O.3] ALL_0     ||
     RUST_TPL, RUST_MOD_HUB_TPL, RUST_TEST_TPL, RUST_BIN_TPL, C_TPL, C_SUB_ORCH_TPL,                                  // | || [O.3] ALL_1     ||
     TOML_TPL, TOML_CARGO_TPL, TOML_CARGO_CFG_TPL, CMAKE_TPL, CMAKE_MOD_TPL, GO_TPL,                                  // | || [O.3] ALL_2     ||
     GO_MOD_TPL, GO_CMD_TPL, FRAME_TPL, SLATE_TPL, SLATE_CMAKE_TPL, TABLET_TPL,                                       // | || [O.3] ALL_3     ||
     MAKEFILE_TPL, MAKEFILE_FWD_TPL, SHELL_TPL, SHELL_RUNNER_TPL, OMNI_TPL, TAPE_TPL,                                 // | || [O.3] ALL_4     ||
+    ASM_TPL, ASM_GAS_TPL, LD_TPL,                                                                                    // | || [O.3] ALL_5     ||
 ];                                                                                                                   // | || [O.3] ALL_E     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: `FmtTemplateSet` (24 Profiles) & 12B/16B Leaf PODs | Z=0 TYPES ]---------------------------------------+ || [O.4] TYPES     ||
@@ -517,6 +554,12 @@ pub struct FmtTemplateSet {                                                     
     pub omni: FmtTemplateProfile,                                                                                    // | || [O.4] S23V      ||
     /** Target profile derived from `templates/tape/{metadata..closing}_block.tape`. */                              // | || [O.4] S24       ||
     pub tape: FmtTemplateProfile,                                                                                    // | || [O.4] S24V      ||
+    /** Target profile derived from `templates/asm/{metadata..closing}_block.asm`. */                                // | || [O.4] S25       ||
+    pub asm: FmtTemplateProfile,                                                                                     // | || [O.4] S25V      ||
+    /** Target profile derived from `templates/asm/{metadata..closing}_block_gas.S`. */                              // | || [O.4] S26       ||
+    pub asm_gas: FmtTemplateProfile,                                                                                 // | || [O.4] S26V      ||
+    /** Target profile derived from `templates/ld/{metadata..closing}_block.ld`. */                                  // | || [O.4] S27       ||
+    pub ld: FmtTemplateProfile,                                                                                      // | || [O.4] S27V      ||
 }                                                                                                                  // ==| || [O.4] SET_END   ||
 // || | - - [ Group O.4.1.b: `FmtProfilesStatus`, 12B Card & 16B Proof Sheet ] - - - - - - - - - - - - - - - - - - - -  | || [GRP] O.4.1.b   ||
 /**
@@ -737,7 +780,7 @@ impl FmtTemplateProfile {                                                       
             .map(|l| l.strip_suffix('\r').unwrap_or(l))                                                              // | || [B.2] CP_2      ||
             .find(|l| {                                                                                              // | || [B.2] CP_3      ||
                 is_hull_cap_candidate(l) && {                                                                        // | || [B.2] CP_4      ||
-                    let (_, rest) = split_comment_prefix(l);                                                         // | || [B.2] CP_5      ||
+                    let (_, rest, _) = split_comment_envelope(l);                                                    // | || [B.2] CP_5      ||
                     rest.len() > 2 && rest[1..rest.len() - 1].contains('+')                                          // | || [B.2] CP_6      ||
                 }                                                                                                    // | || [B.2] CP_7      ||
             })                                                                                                       // | || [B.2] CP_8      ||
@@ -750,17 +793,18 @@ impl FmtTemplateProfile {                                                       
             .ok_or_else(|| {                                                                                         // | || [B.2] CP_F      ||
                 format!("template ({}) block 1 missing hull cap", family.as_str())                                   // | || [B.2] CP_G      ||
             })?;                                                                                                     // | || [B.2] CP_END    ||
-        let (prefix, rest) = split_comment_prefix(cap);                                                              // | || [B.2] PR_SP     ||
+        let (prefix, rest, suffix) = split_comment_envelope(cap);                                                    // | || [B.2] PR_SP     ||
         let target_cols = cap.len();                                                                                 // | || [B.2] PR_TC     ||
+        let eff_cols = target_cols.saturating_sub(suffix.len());                                                     // | || [B.2] PR_EC     ||
         let inner = &rest[1..rest.len() - 1];                                                                        // | || [B.2] PR_IN     ||
         let plus_pos = inner.find('+').ok_or_else(|| {                                                               // | || [B.2] PR_P0     ||
             format!("template ({}) cap lacks central + joint", family.as_str())                                      // | || [B.2] PR_P1     ||
         })?;                                                                                                         // | || [B.2] PR_PE     ||
         let pillar_idx = prefix.len() + 1 + plus_pos;                                                                // | || [B.2] PR_PI     ||
-        if pillar_idx < 4 || target_cols <= pillar_idx + 4 {                                                         // | || [B.2] PR_B0     ||
+        if pillar_idx < 4 || eff_cols <= pillar_idx + 4 {                                                            // | || [B.2] PR_B0     ||
             return Err(format!("template ({}) cap geometry out of bounds", family.as_str()));                        // | || [B.2] PR_B1     ||
         }                                                                                                            // | || [B.2] PR_BE     ||
-        let right_cap_len = target_cols - pillar_idx;                                                                // | || [B.2] PR_RC     ||
+        let right_cap_len = eff_cols - pillar_idx;                                                                   // | || [B.2] PR_RC     ||
         let gutter_width = right_cap_len - 4;                                                                        // | || [B.2] PR_GW     ||
         let room_right_idx = pillar_idx - 2;                                                                         // | || [B.2] PR_RM     ||
         let mut block_markers = Vec::with_capacity(5);                                                               // | || [B.2] BM_V      ||
@@ -778,6 +822,7 @@ impl FmtTemplateProfile {                                                       
                     | TemplateFamily::RustModHub | TemplateFamily::RustTest                                          // | || [B.2] DW_3A     ||
                     | TemplateFamily::RustBin | TemplateFamily::Go                                                   // | || [B.2] DW_3B     ||
                     | TemplateFamily::GoMod | TemplateFamily::GoCmd                                                  // | || [B.2] DW_4      ||
+                    | TemplateFamily::AsmGas | TemplateFamily::Ld                                                    // | || [B.2] DW_5      ||
             );                                                                                                       // | || [B.2] DW_E      ||
             let mut in_multiline_doc = false;                                                                        // | || [B.2] DW_FL     ||
             for (lno, raw) in block_txt.lines().enumerate() {                                                        // | || [B.2] LN_LP     ||
@@ -840,7 +885,7 @@ impl FmtTemplateProfile {                                                       
                         ));                                                                                          // | || [B.2] LN_C5     ||
                     }                                                                                                // | || [B.2] LN_C6     ||
                 } else if &b[pillar_idx..pillar_idx + 2] != b"||"                                                    // | || [B.2] LN_P0     ||
-                    || &b[target_cols - 2..target_cols] != b"||"                                                     // | || [B.2] LN_P1     ||
+                    || &b[eff_cols - 2..eff_cols] != b"||" || !line.ends_with(suffix)                                // | || [B.2] LN_P1     ||
                 {                                                                                                    // | || [B.2] LN_P2     ||
                     return Err(format!(                                                                              // | || [B.2] LN_P3     ||
                         "template ({}) pillar misaligned at {}:{}",                                                  // | || [B.2] LN_P4A    ||
@@ -1036,6 +1081,9 @@ impl FmtTemplateSet {                                                           
             shell_runner: load(TemplateFamily::ShellRunner, EMBEDDED_SHELL_RUNNER_BLOCKS)?,                          // | || [B.3] EMB_22    ||
             omni: load(TemplateFamily::Omni, EMBEDDED_OMNI_BLOCKS)?,                                                 // | || [B.3] EMB_23    ||
             tape: load(TemplateFamily::Tape, EMBEDDED_TAPE_BLOCKS)?,                                                 // | || [B.3] EMB_24    ||
+            asm: load(TemplateFamily::Asm, EMBEDDED_ASM_BLOCKS)?,                                                    // | || [B.3] EMB_25    ||
+            asm_gas: load(TemplateFamily::AsmGas, EMBEDDED_ASM_GAS_BLOCKS)?,                                         // | || [B.3] EMB_26    ||
+            ld: load(TemplateFamily::Ld, EMBEDDED_LD_BLOCKS)?,                                                       // | || [B.3] EMB_27    ||
         })                                                                                                         // ==| || [B.3] EMB_RET   ||
     }                                                                                                                // | || [B.3] FN_EMUE   ||
     /**
@@ -1117,6 +1165,9 @@ impl FmtTemplateSet {                                                           
             shell_runner: load_disk_profile(dir, TemplateFamily::ShellRunner, SHELL_RUNNER_TPL)?,                    // | || [B.3] DIR_22    ||
             omni: load_disk_profile(dir, TemplateFamily::Omni, OMNI_TPL)?,                                           // | || [B.3] DIR_23    ||
             tape: load_disk_profile(dir, TemplateFamily::Tape, TAPE_TPL)?,                                           // | || [B.3] DIR_24    ||
+            asm: load_disk_profile(dir, TemplateFamily::Asm, ASM_TPL)?,                                              // | || [B.3] DIR_25    ||
+            asm_gas: load_disk_profile(dir, TemplateFamily::AsmGas, ASM_GAS_TPL)?,                                   // | || [B.3] DIR_26    ||
+            ld: load_disk_profile(dir, TemplateFamily::Ld, LD_TPL)?,                                                 // | || [B.3] DIR_27    ||
         })                                                                                                         // ==| || [B.3] DIR_RET   ||
     }                                                                                                                // | || [B.3] FN_DIUE   ||
     /**
@@ -1172,6 +1223,9 @@ impl FmtTemplateSet {                                                           
             TemplateFamily::ShellRunner => &self.shell_runner,                                                       // | || [B.3] PFP_22    ||
             TemplateFamily::Omni => &self.omni,                                                                      // | || [B.3] PFP_23    ||
             TemplateFamily::Tape => &self.tape,                                                                      // | || [B.3] PFP_24    ||
+            TemplateFamily::Asm => &self.asm,                                                                        // | || [B.3] PFP_25    ||
+            TemplateFamily::AsmGas => &self.asm_gas,                                                                 // | || [B.3] PFP_26    ||
+            TemplateFamily::Ld => &self.ld,                                                                          // | || [B.3] PFP_27    ||
         }                                                                                                            // | || [B.3] PFP_ME    ||
     }                                                                                                                // | || [B.3] FN_PFPE   ||
     /**
@@ -1222,6 +1276,7 @@ impl FmtTemplateSet {                                                           
             (&self.makefile, true), (&self.makefile_forwarder, true),                                                // | || [B.3] ALL_7     ||
             (&self.shell, true), (&self.shell_runner, true),                                                         // | || [B.3] ALL_8     ||
             (&self.omni, false), (&self.tape, false),                                                                // | || [B.3] ALL_9     ||
+            (&self.asm, true), (&self.asm_gas, true), (&self.ld, false),                                             // | || [B.3] ALL_A     ||
         ]                                                                                                          // ==| || [B.3] ALL_RET   ||
     }                                                                                                                // | || [B.3] FN_ALLE   ||
 }                                                                                                                    // | || [B.3] IMPL_SETE ||
@@ -1288,7 +1343,7 @@ const _: () = assert!(core::mem::size_of::<FmtProfilesProofSheet>() == 16);     
 const _: () = assert!(core::mem::align_of::<FmtProfilesProofSheet>() == 4);                                          // | || [A.1] AL_PS     ||
 const _: () = assert!(FMT_PROFILES_REV == 5 && FMT_PROFILES_BIT == 0x0004);                                          // | || [A.1] PIN_REV   ||
 const _: () = assert!(ALL_DISK_TEMPLATE_GROUPS.len() == ACTIVE_FMT_PROFILE_COUNT);                                   // | || [A.1] PIN_GRP   ||
-const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 24 && ACTIVE_FMT_TEMPLATE_FILES == 108);                           // | || [A.1] PIN_CNT   ||
+const _: () = assert!(ACTIVE_FMT_PROFILE_COUNT == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123);                           // | || [A.1] PIN_CNT   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_D0    ||
     DIAG_FMT_PROF_MISSING_CAP_OR_BLK.subcode == 301                                                                  // | || [A.1] PIN_D1A   ||
         && DIAG_FMT_PROF_GEOM_OR_DOC_ERR.subcode == 302                                                              // | || [A.1] PIN_D1B   ||
@@ -1315,7 +1370,7 @@ pub const fn fmt_profiles_static_proof() -> bool {                              
     core::mem::size_of::<FmtProfilesFlightCard>() == 12                                                              // | || [A.1] SP_FC     ||
         && core::mem::size_of::<FmtProfilesProofSheet>() == 16                                                       // | || [A.1] SP_PS     ||
         && FMT_PROFILES_REV == 5 && FMT_PROFILES_BIT == 0x0004                                                       // | || [A.1] SP_REV    ||
-        && ALL_DISK_TEMPLATE_GROUPS.len() == 24 && ACTIVE_FMT_TEMPLATE_FILES == 108                                // ==| || [A.1] SP_CNT    ||
+        && ALL_DISK_TEMPLATE_GROUPS.len() == 27 && ACTIVE_FMT_TEMPLATE_FILES == 123                                // ==| || [A.1] SP_CNT    ||
 }                                                                                                                    // | || [A.1] FN_SPE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] All-24 Embedded Catalog & Unique-File Self-Audit | Z=0 VALIDATE ]---------------------------+ || [A.2] VALIDATE  ||
@@ -1351,7 +1406,9 @@ pub fn profiles_self_audit() -> Result<(), &'static str> {                      
     let all = set.all_profiles_with_exec();                                                                          // | || [A.2] SA_ALL    ||
     if !is_complete_profile_count(all.len()) { return Err("E-FMT-0304"); }                                           // | || [A.2] SA_CNT    ||
     for (prof, want_exec) in all {                                                                                   // | || [A.2] SA_LP     ||
-        if prof.target_cols != 143 || prof.pillar_idx != 122 || prof.room_right_idx != 120 {                         // | || [A.2] SA_DIM    ||
+        let want_p = 122 - prof.family.comment_suffix().len();                                                       // | || [A.2] SA_WP     ||
+        let want_r = want_p - 2;                                                                                     // | || [A.2] SA_WR     ||
+        if prof.target_cols != 143 || prof.pillar_idx != want_p || prof.room_right_idx != want_r {                   // | || [A.2] SA_DIM    ||
             return Err("E-FMT-0302");                                                                                // | || [A.2] SA_DIME   ||
         }                                                                                                            // | || [A.2] SA_DIMC   ||
         if prof.block_markers.len() != 5 || prof.bedrock_chambers.is_empty() {                                       // | || [A.2] SA_BLK    ||
@@ -1416,11 +1473,16 @@ mod tests {                                                                     
         let emb = FmtTemplateSet::load_embedded().expect("embedded");                                                // | || [A.4] T1_1      ||
         assert!(emb.shell.expects_exec_port && emb.shell_runner.expects_exec_port);                                  // | || [A.4] T1_2      ||
         assert!(!emb.omni.expects_exec_port && !emb.tape.expects_exec_port);                                         // | || [A.4] T1_3      ||
+        assert!(emb.asm.expects_exec_port && emb.asm_gas.expects_exec_port);                                         // | || [A.4] T1_3B     ||
+        assert!(!emb.ld.expects_exec_port);                                                                          // | || [A.4] T1_3C     ||
         if let Some(dir) = discover_default_templates_dir() {                                                        // | || [A.4] T1_4      ||
             let dsk = FmtTemplateSet::load_from_dir(&dir).expect("disk");                                            // | || [A.4] T1_5      ||
             assert!(emb.shell.same_target_shape(&dsk.shell));                                                        // | || [A.4] T1_6      ||
             assert!(emb.omni.same_target_shape(&dsk.omni));                                                          // | || [A.4] T1_7      ||
             assert!(emb.tape.same_target_shape(&dsk.tape));                                                          // | || [A.4] T1_8      ||
+            assert!(emb.asm.same_target_shape(&dsk.asm));                                                            // | || [A.4] T1_8A     ||
+            assert!(emb.asm_gas.same_target_shape(&dsk.asm_gas));                                                    // | || [A.4] T1_8B     ||
+            assert!(emb.ld.same_target_shape(&dsk.ld));                                                              // | || [A.4] T1_8C     ||
         }                                                                                                            // | || [A.4] T1_9      ||
     }                                                                                                                // | || [A.4] FN_T1E    ||
     /**
@@ -1436,8 +1498,8 @@ mod tests {                                                                     
         );                                                                                                           // | || [A.4] T2_3      ||
         assert!(bad.is_err());                                                                                       // | || [A.4] T2_4      ||
         assert!(FmtTemplateSet::load_from_dir(Path::new("/nonexistent_omni_tpl_dir")).is_err());                     // | || [A.4] T2_5      ||
-        assert_eq!(fmt_profiles_eval_status(24, 0), FmtProfilesStatus::Halt);                                        // | || [A.4] T2_6      ||
-        assert_eq!(fmt_profiles_eval_status(0, 24), FmtProfilesStatus::Rollback);                                    // | || [A.4] T2_7      ||
+        assert_eq!(fmt_profiles_eval_status(27, 0), FmtProfilesStatus::Halt);                                        // | || [A.4] T2_6      ||
+        assert_eq!(fmt_profiles_eval_status(0, 27), FmtProfilesStatus::Rollback);                                    // | || [A.4] T2_7      ||
     }                                                                                                                // | || [A.4] FN_T2E    ||
     /**
      * Section 3 (Invariants): Verifies content-aware subclass promotion (`Shell -> ShellRunner`).
@@ -1452,6 +1514,9 @@ mod tests {                                                                     
         assert_eq!(p.family, TemplateFamily::ShellRunner);                                                           // | || [A.4] T3_3      ||
         assert_eq!(set.profile_for_path(Path::new("a.omni")).family, TemplateFamily::Omni);                          // | || [A.4] T3_4      ||
         assert_eq!(set.profile_for_path(Path::new("a.tape")).family, TemplateFamily::Tape);                          // | || [A.4] T3_5      ||
+        assert_eq!(set.profile_for_path(Path::new("boot.asm")).family, TemplateFamily::Asm);                         // | || [A.4] T3_6      ||
+        assert_eq!(set.profile_for_path(Path::new("entry.S")).family, TemplateFamily::AsmGas);                       // | || [A.4] T3_7      ||
+        assert_eq!(set.profile_for_path(Path::new("kernel.ld")).family, TemplateFamily::Ld);                         // | || [A.4] T3_8      ||
     }                                                                                                                // | || [A.4] FN_T3E    ||
     /**
      * Section 4 (Emergence): Verifies 1x Proof Sheet, Flight Card, and `0x0004` baton commit.

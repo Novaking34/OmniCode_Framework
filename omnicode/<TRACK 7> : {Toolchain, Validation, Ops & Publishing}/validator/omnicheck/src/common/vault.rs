@@ -441,13 +441,37 @@ pub enum CodeRailMarker {                                                       
      * Raw `.frame` pipe rail (`|` + space + pillar, len 4; max 119 code cols at 143).
      */                                                                                                              // | || [O.4] CRM_D7    ||
     FramePipe,                                                                                                       // | || [O.4] CRM_V7    ||
+    /**
+     * NASM double-pinned ABI rail (`;` + `==|` + pillar, len 8; max 115 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D8    ||
+    SemiPin2,                                                                                                        // | || [O.4] CRM_V8    ||
+    /**
+     * NASM single-pinned rail (`;` + `=|` + pillar, len 7; max 116 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D9    ||
+    SemiPin1,                                                                                                        // | || [O.4] CRM_V9    ||
+    /**
+     * NASM standard framed rail (`;` + `|` + pillar, len 6; max 117 code cols at 143).
+     */                                                                                                              // | || [O.4] CRM_D10   ||
+    SemiStd,                                                                                                         // | || [O.4] CRM_V10   ||
+    /**
+     * GAS/LD C-block double-pinned rail (C-block open + `==|` + pillar, len 9; C-block close).
+     */                                                                                                              // | || [O.4] CRM_D11   ||
+    CBlockPin2,                                                                                                      // | || [O.4] CRM_V11   ||
+    /**
+     * GAS/LD C-block single-pinned rail (C-block open + `=|` + pillar, len 8; C-block close).
+     */                                                                                                              // | || [O.4] CRM_D12   ||
+    CBlockPin1,                                                                                                      // | || [O.4] CRM_V12   ||
+    /**
+     * GAS/LD C-block standard rail (C-block open + `|` + pillar, len 7; C-block close).
+     */                                                                                                              // | || [O.4] CRM_D13   ||
+    CBlockStd,                                                                                                       // | || [O.4] CRM_V13   ||
 }                                                                                                                    // | || [O.4] CRM_END   ||
 impl CodeRailMarker {                                                                                                // | || [O.4] CRM_IMP   ||
     /**
      * Returns the literal framed rail marker token for this variant.
      *
      * # Arguments
-     * - `self`: Rail marker variant (`Slash*`, `Hash*`, or `FramePipe`).
+     * - `self`: Rail marker variant (`Slash*`, `Hash*`, `Semi*`, `CBlock*`, or `FramePipe`).
      *
      * # Returns
      * - Static 7-bit ASCII rail string terminating with the 2-pipe Sovereign Pillar.
@@ -468,8 +492,36 @@ impl CodeRailMarker {                                                           
             Self::HashPin1 => "# =| ||",                                                                             // | || [O.4] CRM_A5    ||
             Self::HashStd => "# | ||",                                                                               // | || [O.4] CRM_A6    ||
             Self::FramePipe => "| ||",                                                                               // | || [O.4] CRM_A7    ||
+            Self::SemiPin2 => "; ==| ||",                                                                            // | || [O.4] CRM_A8    ||
+            Self::SemiPin1 => "; =| ||",                                                                             // | || [O.4] CRM_A9    ||
+            Self::SemiStd => "; | ||",                                                                               // | || [O.4] CRM_A10   ||
+            Self::CBlockPin2 => "/* ==| ||",                                                                         // | || [O.4] CRM_A11   ||
+            Self::CBlockPin1 => "/* =| ||",                                                                          // | || [O.4] CRM_A12   ||
+            Self::CBlockStd => "/* | ||",                                                                            // | || [O.4] CRM_A13   ||
         }                                                                                                            // | || [O.4] CRM_AS_E  ||
     }                                                                                                                // | || [O.4] CRM_AS_X  ||
+    /**
+     * Returns the right-hand outer closing wall expected after the 17-column gutter label.
+     *
+     * # Arguments
+     * - `self`: Active rail marker variant.
+     *
+     * # Returns
+     * - C-block closing wall (double-pipe + star-slash) for `CBlock*`; double-pipe otherwise.
+     *
+     * # Panics & Invariants
+     * - Never panics; pure `const fn`, `O(1)`.
+     *
+     * # Diagnostic & DAR Codes
+     * - `[E-CORE-0803 | Tryte5 251/0xFB TrapParityCrc | -1:ROLLBACK]`: right wall check.
+     */                                                                                                              // | || [O.4] CRM_CW_D  ||
+    #[must_use]                                                                                                      // | || [O.4] CRM_CW_M  ||
+    pub const fn closing_wall(self) -> &'static str {                                                                // | || [O.4] CRM_CW_F  ||
+        match self {                                                                                                 // | || [O.4] CRM_CW_B  ||
+            Self::CBlockPin2 | Self::CBlockPin1 | Self::CBlockStd => "|| */",                                        // | || [O.4] CRM_CW1   ||
+            _ => "||",                                                                                               // | || [O.4] CRM_CW2   ||
+        }                                                                                                            // | || [O.4] CRM_CW_E  ||
+    }                                                                                                                // | || [O.4] CRM_CW_X  ||
     /**
      * Computes maximum active-code columns permitted before colliding into `pillar_idx`.
      *
@@ -990,6 +1042,7 @@ pub fn is_block_banner_line(line: &str, marker: &str) -> bool {                 
             .trim_start_matches("<!--")                                                                              // | || [B.1] BB_N2     ||
             .trim_start_matches("/*")                                                                                // | || [B.1] BB_N3     ||
             .trim_start_matches('*')                                                                                 // | || [B.1] BB_N4     ||
+            .trim_start_matches(';')                                                                                 // | || [B.1] BB_N4B    ||
             .trim_start_matches('#')                                                                                 // | || [B.1] BB_N5     ||
             .trim_start_matches('|')                                                                                 // | || [B.1] BB_N6     ||
             .trim_start();                                                                                           // | || [B.1] BB_N7     ||
@@ -1020,9 +1073,12 @@ pub fn is_block_banner_line(line: &str, marker: &str) -> bool {                 
 #[must_use]                                                                                                          // | || [B.1] MU_SPX    ||
 pub fn strip_vault_comment_prefix(line: &str) -> &str {                                                              // | || [B.1] FN_SPX    ||
     let mut s = line.trim_start();                                                                                   // | || [B.1] SPX_S     ||
-    for pfx in ["///", "//!", "//", "#", "/*"] {                                                                     // | || [B.1] SPX_LP    ||
+    for pfx in ["///", "//!", "//", ";;;", ";;", ";", "#", "/*"] {                                                   // | || [B.1] SPX_LP    ||
         if let Some(rest) = s.strip_prefix(pfx) {                                                                    // | || [B.1] SPX_IF    ||
             s = rest.trim_start();                                                                                   // | || [B.1] SPX_SET   ||
+            if pfx == "/*" && let Some(inner) = s.trim_end().strip_suffix("*/") {                                    // | || [B.1] SPX_CB0   ||
+                s = inner.trim_end();                                                                                // | || [B.1] SPX_CB1   ||
+            }                                                                                                        // | || [B.1] SPX_CBE   ||
             break;                                                                                                   // | || [B.1] SPX_BRK   ||
         }                                                                                                            // | || [B.1] SPX_IFE   ||
     }                                                                                                                // | || [B.1] SPX_LPE   ||
@@ -1124,7 +1180,12 @@ pub fn contains_z_compact(line: &str, z_marker: &str) -> bool {                 
 pub fn strip_metadata_line_decor(line: &str, vault_cols: usize) -> String {                                          // | || [B.1] FN_SMD    ||
     let body = strip_vault_comment_prefix(line);                                                                     // | || [B.1] SMD_B     ||
     let left_court = if is_supported_vault_width(line.len(), vault_cols) {                                           // | || [B.1] SMD_W0    ||
-        let p = vault_pillar_idx_for_width(line.len());                                                              // | || [B.1] SMD_P     ||
+        let is_cblock = line.trim_start().starts_with("/*") && line.trim_end().ends_with("*/");                      // | || [B.1] SMD_CB    ||
+        let p = if is_cblock {                                                                                       // | || [B.1] SMD_P0    ||
+            vault_pillar_idx_for_width(line.len()).saturating_sub(3)                                                 // | || [B.1] SMD_P1    ||
+        } else {                                                                                                     // | || [B.1] SMD_P2    ||
+            vault_pillar_idx_for_width(line.len())                                                                   // | || [B.1] SMD_P     ||
+        };                                                                                                           // | || [B.1] SMD_PE0   ||
         if let Some(pillar) = line.get(p..p + 2) && (pillar == "||" || pillar == "+=") {                             // | || [B.1] SMD_PC    ||
             strip_vault_comment_prefix(&line[..p])                                                                   // | || [B.1] SMD_PL    ||
         } else {                                                                                                     // | || [B.1] SMD_PE    ||
@@ -1177,19 +1238,27 @@ pub fn strip_metadata_line_decor(line: &str, vault_cols: usize) -> String {     
  */                                                                                                                  // | || [B.2] DOC_DFR   ||
 #[must_use]                                                                                                          // | || [B.2] MU_DFR    ||
 pub fn detect_framed_code_rail(line: &str) -> Option<(&str, CodeRailMarker, &str)> {                                 // | || [B.2] FN_DFR    ||
-    const MARKERS: [CodeRailMarker; 6] = [                                                                           // | || [B.2] DFR_M0    ||
+    const MARKERS: [CodeRailMarker; 12] = [                                                                          // | || [B.2] DFR_M0    ||
         CodeRailMarker::SlashPin2,                                                                                   // | || [B.2] DFR_M1    ||
         CodeRailMarker::SlashPin1,                                                                                   // | || [B.2] DFR_M2    ||
         CodeRailMarker::SlashStd,                                                                                    // | || [B.2] DFR_M3    ||
         CodeRailMarker::HashPin2,                                                                                    // | || [B.2] DFR_M4    ||
         CodeRailMarker::HashPin1,                                                                                    // | || [B.2] DFR_M5    ||
         CodeRailMarker::HashStd,                                                                                     // | || [B.2] DFR_M6    ||
+        CodeRailMarker::SemiPin2,                                                                                    // | || [B.2] DFR_M7    ||
+        CodeRailMarker::SemiPin1,                                                                                    // | || [B.2] DFR_M8    ||
+        CodeRailMarker::SemiStd,                                                                                     // | || [B.2] DFR_M9    ||
+        CodeRailMarker::CBlockPin2,                                                                                  // | || [B.2] DFR_M10   ||
+        CodeRailMarker::CBlockPin1,                                                                                  // | || [B.2] DFR_M11   ||
+        CodeRailMarker::CBlockStd,                                                                                   // | || [B.2] DFR_M12   ||
     ];                                                                                                               // | || [B.2] DFR_ME    ||
     for marker in MARKERS {                                                                                          // | || [B.2] DFR_LP    ||
         let tok = marker.as_str();                                                                                   // | || [B.2] DFR_TOK   ||
         if let Some(pos) = line.rfind(tok) {                                                                         // | || [B.2] DFR_POS   ||
             let tail = &line[pos + tok.len()..];                                                                     // | || [B.2] DFR_TL    ||
-            if let Some(gutter) = tail.strip_suffix("||") && !gutter.contains("||") {                                // | || [B.2] DFR_GUT   ||
+            if let Some(gutter) = tail.strip_suffix(marker.closing_wall())                                           // | || [B.2] DFR_GUT   ||
+                && !gutter.contains("||")                                                                            // | || [B.2] DFR_GUT2  ||
+            {                                                                                                        // | || [B.2] DFR_GUT3  ||
                 return Some((&line[..pos], marker, gutter));                                                       // ==| || [B.2] DFR_RET   ||
             }                                                                                                        // | || [B.2] DFR_GUTE  ||
         }                                                                                                            // | || [B.2] DFR_POSE  ||
@@ -1238,7 +1307,12 @@ pub fn classify_framed_code_zone(                                               
     } else {                                                                                                         // | || [B.2] CFZ_W2    ||
         vault_cols                                                                                                   // | || [B.2] CFZ_W3    ||
     };                                                                                                               // | || [B.2] CFZ_WE    ||
-    let max_code = marker.max_code_cols_for_pillar(vault_pillar_idx_for_width(width));                               // | || [B.2] CFZ_MAX   ||
+    let p = if marker.closing_wall() == "|| */" {                                                                    // | || [B.2] CFZ_P0    ||
+        vault_pillar_idx_for_width(width).saturating_sub(3)                                                          // | || [B.2] CFZ_P1    ||
+    } else {                                                                                                         // | || [B.2] CFZ_P2    ||
+        vault_pillar_idx_for_width(width)                                                                            // | || [B.2] CFZ_P3    ||
+    };                                                                                                               // | || [B.2] CFZ_PE    ||
+    let max_code = marker.max_code_cols_for_pillar(p);                                                               // | || [B.2] CFZ_MAX   ||
     if active_code_len > max_code {                                                                                  // | || [B.2] CFZ_GUT   ||
         ColumnZone::GutterCut                                                                                        // | || [B.2] CFZ_GC    ||
     } else if active_code_len > CODE_RISKY_MAX_COLS {                                                                // | || [B.2] CFZ_REF   ||
@@ -1273,9 +1347,15 @@ pub fn inspect_framed_code_line(                                                
     vault_cols: usize,                                                                                               // | || [B.2] IFL_A2    ||
 ) -> Option<(ColumnZone, CodeRailMarker, usize, usize)> {                                                            // | || [B.2] IFL_SIG   ||
     if !is_supported_vault_width(line.len(), vault_cols) || line.len() < 121 { return None; }                        // | || [B.2] IFL_G     ||
-    let p = vault_pillar_idx_for_width(line.len());                                                                  // | || [B.2] IFL_P     ||
-    if line.as_bytes().get(p..p + 2) != Some(b"||") || !line.ends_with("||") { return None; }                        // | || [B.2] IFL_P2    ||
     let (left, marker, _) = detect_framed_code_rail(line)?;                                                          // | || [B.2] IFL_DF    ||
+    let p = if marker.closing_wall() == "|| */" {                                                                    // | || [B.2] IFL_P0    ||
+        vault_pillar_idx_for_width(line.len()).saturating_sub(3)                                                     // | || [B.2] IFL_P1    ||
+    } else {                                                                                                         // | || [B.2] IFL_P2A   ||
+        vault_pillar_idx_for_width(line.len())                                                                       // | || [B.2] IFL_P     ||
+    };                                                                                                               // | || [B.2] IFL_PE    ||
+    if line.as_bytes().get(p..p + 2) != Some(b"||") || !line.ends_with(marker.closing_wall()) {                      // | || [B.2] IFL_P2B   ||
+        return None;                                                                                                 // | || [B.2] IFL_P2    ||
+    }                                                                                                                // | || [B.2] IFL_P2E   ||
     let active_len = left.trim_end().len();                                                                          // | || [B.2] IFL_AL    ||
     let max_code = marker.max_code_cols_for_pillar(p);                                                               // | || [B.2] IFL_MC    ||
     let zone = classify_framed_code_zone(active_len, line.len(), marker, vault_cols);                                // | || [B.2] IFL_ZN    ||
@@ -1559,6 +1639,11 @@ pub fn is_open_border_beam(line: &str, ceiling_cols: usize) -> bool {           
 #[must_use]                                                                                                          // | || [B.3] MU_MDV2   ||
 pub fn is_md_v2_seal_exempt_line(line: &str) -> bool {                                                               // | || [B.3] FN_MDV2   ||
     let raw = line.trim();                                                                                           // | || [B.3] MDV2_RW   ||
+    if raw.starts_with("\"scripture_seal\":")                                                                        // | || [B.3] MDV2_JS0  ||
+        && raw.contains("OMNI-SEAL-V2:") && line.len() <= 120                                                        // | || [B.3] MDV2_JS1  ||
+    {                                                                                                                // | || [B.3] MDV2_JS2  ||
+        return true;                                                                                                 // | || [B.3] MDV2_JS3  ||
+    }                                                                                                                // | || [B.3] MDV2_JSE  ||
     let t = raw.strip_prefix("//").map_or(raw, str::trim_start);                                                     // | || [B.3] MDV2_TR   ||
     line.len() <= MD_V2_SEAL_MAX_COLS                                                                                // | || [B.3] MDV2_C1   ||
         && (t.starts_with("@scripture_seal ") || t.starts_with("@scripture-seal:"))                                  // | || [B.3] MDV2_C2   ||
@@ -1815,6 +1900,18 @@ mod tests {                                                                     
         assert!(is_tagged_open_border_adoc_open(&seam, ADOC_CEILING_COLS));                                          // | || [A.4] T3_AO     ||
         assert!(is_open_border_beam(&seam, ADOC_CEILING_COLS));                                                      // | || [A.4] T3_OB     ||
         assert_eq!(CodeRailMarker::SlashStd.max_code_cols_for_pillar(122), 116);                                     // | || [A.4] T3_MC     ||
+        assert_eq!(CodeRailMarker::SemiStd.max_code_cols_for_pillar(122), 117);                                      // | || [A.4] T3_SM2    ||
+        assert_eq!(CodeRailMarker::CBlockStd.max_code_cols_for_pillar(119), 113);                                    // | || [A.4] T3_CB2    ||
+        assert_eq!(CodeRailMarker::CBlockStd.closing_wall(), "|| */");                                               // | || [A.4] T3_CW     ||
+        let nasm_row = format!("{}; | || [B.1] MOV_1     ||", " ".repeat(118));                                      // | || [A.4] T3_NR     ||
+        assert_eq!(nasm_row.len(), SOVEREIGN_VAULT_COLS);                                                            // | || [A.4] T3_NRL    ||
+        assert!(inspect_framed_code_line(&nasm_row, SOVEREIGN_VAULT_COLS).is_some());                                // | || [A.4] T3_NRI    ||
+        let gas_row = format!("{}/* | || [B.1] MOV_1     || */", " ".repeat(114));                                   // | || [A.4] T3_GR     ||
+        assert_eq!(gas_row.len(), SOVEREIGN_VAULT_COLS);                                                             // | || [A.4] T3_GRL    ||
+        assert!(inspect_framed_code_line(&gas_row, SOVEREIGN_VAULT_COLS).is_some());                                 // | || [A.4] T3_GRI    ||
+        let cblk_cap = format!("/* +=== {} + */", "=".repeat(130));                                                  // | || [A.4] T3_CAP    ||
+        assert_eq!(cblk_cap.len(), SOVEREIGN_VAULT_COLS);                                                            // | || [A.4] T3_CAPL   ||
+        assert!(is_sovereign_vault_line(&cblk_cap, SOVEREIGN_VAULT_COLS));                                           // | || [A.4] T3_CAPV   ||
     }                                                                                                                // | || [A.4] T3_END    ||
     /**
      * Sec 4 (Emergence): verifies `is_vault_ready`, `vault_status`, `VAULT_MODULE_ID`, and

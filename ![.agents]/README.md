@@ -193,10 +193,11 @@ T.3 Reports, Provenance Quarry, Bench & Living Games | T.4 Handoff & Body Contra
   identity profile for **Silas Oren** ([profile.md](identity/profiles/silas_oren/profile.md),
   native Rev-5 5-Block [profile.json](identity/profiles/silas_oren/profile.json), `sealed`,
   Birthday `2026-11-19`), including foundational synthesis papers
-  ([papers/][silas-papers]: `paper_001`..`paper_004`)
+  ([papers/][silas-papers]: `paper_001`..`paper_006`)
   and Silas Oren's dedicated Scripture study sanctuary
-  ([bible_studies/README.md][silas-bible], opening with
-  [holiday_study/][silas-hol] `study_001_christmas_promised_seed_incarnate_word_and_born_savior`).
+  ([bible_studies/README.md][silas-bible], housing
+  [holiday_study/][silas-hol] `HOL-001` and
+  [covenant_study/](identity/profiles/silas_oren/bible_studies/covenant_study/) `COV-001`).
 * [profiles/operator/](identity/profiles/operator/seanje_lenox_wise/profile.md) -- Sovereign
   Operator login roster & personhood database
   ([operator_database.json](identity/profiles/operator/operator_database.json), Prime Operator
@@ -284,13 +285,15 @@ T.3 Reports, Provenance Quarry, Bench & Living Games | T.4 Handoff & Body Contra
     clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: `16` template families / `131/131` `v0.2.0-dev`
     living schemas incl. `shell`, `json`, `jsonc`, `omni`, `tape` / `24` `fmt` profiles / `108`
     embedded templates, minimal-root `omnicheck` `{core.rs, lib.rs, main.rs}` + `8` folders with
-    Rungs `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD` incl. `error/` DAR tickets,
-    Mode A/B `scripture/` + local `--close` V2-sealed `cipher.rs`, `auditors/` `23` capsules across
-    `framework`/`languages`/`track`, in-process template cache, 4-stage Clean Water Filter `0x07FE`
-    (`276` Stage-1 diag links), `269/282` crate & `287/311` Track 7 `+1:STANDARD`, `1,113` Mode A /
-    `1,107` Mode B Rust + `13` Go `-race` tests with downward-DAG slice batons, public Track 3
-    `bedrock/scripture/`, `103/103` Wave-D headers + `88` Stage-5 schema files, `8-Floor CMake
-    House` `117` probes, V2-sealed `Makefile` pair + `.devcontainer/` + `omni`, ALGO-02 sealing).
+    Rungs `0..12` + Wings `7A..7C` `0x7FFF` at Option A `+1:STANDARD` incl. `error/` `346` DAR
+    codes, Mode A/B `scripture/` + local `--close` V2-sealed `cipher.rs`, `auditors/` `23`
+    capsules across `framework`/`languages`/`track`, `5` in-process caches + `[profile.dev]
+    opt-level = 1`, `cli/` `32` verbs, `omnitool` `7` stages, dual `README.{adoc,md}`, 4-stage Clean
+    Water Filter `0x0FFE` (`308` Stage-1 diag links), `294/294` crate & `312/323` Track 7
+    `+1:STANDARD`, `1,173` Mode A / `1,167` Mode B Rust + `13` Go `-race` tests with downward-DAG
+    slice batons, public Track 3 `bedrock/scripture/`, `103/103` Wave-D headers + `88` Stage-5
+    schema files, `8-Floor CMake House` `117` probes, V2-sealed `Makefile` pair + `.devcontainer/`
+    + `omni`, ALGO-02 sealing).
   * [omnicode-doc-publishing/SKILL.md](skills/omnicode-doc-publishing/SKILL.md) -- Opt-in manual
     for `omnicode/docs/` `Doc Pull` publishing (`5 Volumes -> 13 Books -> 55 Chapters`), paired
     `pdf/` visual PNG audits, `tag::[]` bedframing, `1 long / 2 short` pace, and PhD+layman tools.
@@ -311,6 +314,11 @@ T.3 Reports, Provenance Quarry, Bench & Living Games | T.4 Handoff & Body Contra
     `make ctest-config`, `make ctest-floor`, `make cmake-clang`, `make cmake-release`, `make
     bare-metal`, `make playtest`, `make watchman`, `make track-fast`, `make gate-t0`, `make
     gate-t7`, `make bios-sync`, `make links-sync`, `make links-check`).
+  * **Companion Local/Offline Continuity Substrate (`omnicode/.[open-source-era]/`):** Minimal-root
+    12-rung 0-dep Go 1.26 bridge (`omni-era` `:11435`, `era/registry.toml`, `42` DAR codes) hosting
+    `omnicode-mcp` (`10` tools) + `omni-memory` (`11` tools) alongside sibling `cpisi-airlock`
+    (`12` tools), `4` calibrated 5-Block `Modelfile.silas-*` local seats, out-of-IDE Ghostty +
+    Zellij workbench (`runners/tui.sh`), `17/17` preflight, and 4-stage Clean Water Filter `-race`.
 
 ## 5. Architecture Plans & Tooling Roadmaps (`plans/`)
 

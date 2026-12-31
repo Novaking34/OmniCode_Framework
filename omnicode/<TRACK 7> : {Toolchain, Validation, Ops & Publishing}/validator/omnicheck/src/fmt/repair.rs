@@ -109,7 +109,7 @@
  */                                                                                                                  // | || [O.1] DOC_END   ||
 use super::types::{FmtTemplateProfile, FmtTier};                                                                     // | || [O.1] USE_TYP   ||
 use super::zones::{                                                                                                  // | || [O.1] USE_ZN0   ||
-    MAX_FMT_TOLERANCE, is_hull_cap_candidate, is_tier3_immutable_line, split_comment_prefix,                         // | || [O.1] USE_ZN1   ||
+    MAX_FMT_TOLERANCE, is_hull_cap_candidate, is_tier3_immutable_line, split_comment_envelope,                       // | || [O.1] USE_ZN1   ||
 };                                                                                                                   // | || [O.1] USE_ZNE   ||
 use crate::core::{LEGACY_VAULT_COLS, MAX_LINE_COLS, detect_framed_code_rail};                                        // | || [O.1] USE_CORE  ||
 use crate::error::{                                                                                                  // | || [O.1] USE_ERR0  ||
@@ -330,15 +330,19 @@ pub(super) fn is_clean_option_a_line(                                           
     profile: &FmtTemplateProfile,                                                                                    // | || [B.1] FN_CLN2   ||
     enforce_cap_junction: bool,                                                                                      // | || [B.1] FN_CLN3   ||
 ) -> bool {                                                                                                          // | || [B.1] FN_CLN    ||
-    if line.len() != profile.target_cols || !line.is_ascii() { return false; }                                       // | || [B.1] CLN_W     ||
+    let sfx = profile.family.comment_suffix();                                                                       // | || [B.1] CLN_SX    ||
+    if line.len() != profile.target_cols || !line.is_ascii() || !line.ends_with(sfx) {                               // | || [B.1] CLN_W0    ||
+        return false;                                                                                                // | || [B.1] CLN_W1    ||
+    }                                                                                                                // | || [B.1] CLN_W     ||
+    let eff_cols = profile.target_cols - sfx.len();                                                                  // | || [B.1] CLN_EC    ||
     let b = line.as_bytes();                                                                                         // | || [B.1] CLN_B     ||
     let p = profile.pillar_idx;                                                                                      // | || [B.1] CLN_P     ||
     if is_hull_cap_candidate(line) {                                                                                 // | || [B.1] CLN_C0    ||
-        let (prefix, _) = split_comment_prefix(line);                                                                // | || [B.1] CLN_C1    ||
+        let (prefix, _, _) = split_comment_envelope(line);                                                           // | || [B.1] CLN_C1    ||
         if enforce_cap_junction && !prefix.is_empty() { return b[p] == b'+'; }                                       // | || [B.1] CLN_C2    ||
         return b[p] == b'=' || b[p] == b'+';                                                                         // | || [B.1] CLN_C3    ||
     }                                                                                                                // | || [B.1] CLN_CE    ||
-    &b[p..p + 2] == b"||" && &b[profile.target_cols - 2..profile.target_cols] == b"||"                             // ==| || [B.1] CLN_RET   ||
+    &b[p..p + 2] == b"||" && &b[eff_cols - 2..eff_cols] == b"||"                                                   // ==| || [B.1] CLN_RET   ||
 }                                                                                                                    // | || [B.1] FN_CLNE   ||
 /**
  * Normalizes outer gutter payload into an exact `width`-byte ` <label> ` slice.
@@ -386,20 +390,23 @@ pub(super) fn try_repair_hull_cap(                                              
     profile: &FmtTemplateProfile,                                                                                    // | || [B.1] FN_CAP2   ||
     enforce_cap_junction: bool,                                                                                      // | || [B.1] FN_CAP3   ||
 ) -> Result<Option<String>, (String, FmtTier)> {                                                                     // | || [B.1] FN_CAP    ||
-    let (prefix, rest) = split_comment_prefix(line);                                                                 // | || [B.1] CAP_SP    ||
+    let (prefix, rest, suffix) = split_comment_envelope(line);                                                       // | || [B.1] CAP_SP    ||
     let is_cap = rest.starts_with("+===") || rest.starts_with("+==[");                                               // | || [B.1] CAP_IS    ||
     if !(is_cap && rest.ends_with('+') && rest.len() >= MIN_HULL_CAP_LEN) {                                          // | || [B.1] CAP_G0    ||
         return Ok(None);                                                                                             // | || [B.1] CAP_G1    ||
     }                                                                                                                // | || [B.1] CAP_GE    ||
+    let eff_cols = profile.target_cols - suffix.len();                                                               // | || [B.1] CAP_EC    ||
     let inner = &rest[1..rest.len() - 1];                                                                            // | || [B.1] CAP_IN    ||
     if inner.bytes().all(|b| b == b'=') {                                                                            // | || [B.1] CAP_E0    ||
         if enforce_cap_junction && !prefix.is_empty() {                                                              // | || [B.1] CAP_E1    ||
             let left_eq = profile.pillar_idx - prefix.len() - 1;                                                     // | || [B.1] CAP_E2    ||
             let right_eq = profile.right_cap_len - 2;                                                                // | || [B.1] CAP_E3    ||
-            return Ok(Some(format!("{prefix}+{}+{}+", "=".repeat(left_eq), "=".repeat(right_eq))));                  // | || [B.1] CAP_E4    ||
+            return Ok(Some(format!(                                                                                  // | || [B.1] CAP_E4A   ||
+                "{prefix}+{}+{}+{suffix}", "=".repeat(left_eq), "=".repeat(right_eq)                                 // | || [B.1] CAP_E4B   ||
+            )));                                                                                                     // | || [B.1] CAP_E4    ||
         }                                                                                                            // | || [B.1] CAP_E5    ||
-        let eq_count = profile.target_cols - prefix.len() - 2;                                                       // | || [B.1] CAP_E6    ||
-        return Ok(Some(format!("{prefix}+{}+", "=".repeat(eq_count))));                                              // | || [B.1] CAP_E7    ||
+        let eq_count = eff_cols - prefix.len() - 2;                                                                  // | || [B.1] CAP_E6    ||
+        return Ok(Some(format!("{prefix}+{}+{suffix}", "=".repeat(eq_count))));                                      // | || [B.1] CAP_E7    ||
     }                                                                                                                // | || [B.1] CAP_EE    ||
     let label_end = if inner.starts_with("==[") {                                                                    // | || [B.1] CAP_L0    ||
         inner.find(']').map_or(inner.len(), |i| i + 1)                                                               // | || [B.1] CAP_L1    ||
@@ -424,7 +431,8 @@ pub(super) fn try_repair_hull_cap(                                              
             let fill_left = pillar_eq_len - label_end;                                                               // | || [B.1] CAP_PF    ||
             let target_right = profile.right_cap_len - 2;                                                            // | || [B.1] CAP_PG    ||
             return Ok(Some(format!(                                                                                  // | || [B.1] CAP_PH    ||
-                "{prefix}+{label_prefix}{}+{}+", "=".repeat(fill_left), "=".repeat(target_right),                    // | || [B.1] CAP_PI    ||
+                "{prefix}+{label_prefix}{}+{}+{suffix}",                                                             // | || [B.1] CAP_PIA   ||
+                "=".repeat(fill_left), "=".repeat(target_right),                                                     // | || [B.1] CAP_PI    ||
             )));                                                                                                     // | || [B.1] CAP_PJ    ||
         }                                                                                                            // | || [B.1] CAP_PK    ||
     }                                                                                                                // | || [B.1] CAP_PE    ||
@@ -488,7 +496,8 @@ pub(super) fn check_or_repair_active_line(                                      
     let gutter = normalize_gutter(gutter_raw, profile.gutter_width)                                                  // | || [B.1] ACT_GT0   ||
         .map_err(|e| (e, FmtTier::Tier2ReportOnly))?;                                                                // | || [B.1] ACT_GT1   ||
     let pad = target_left_len - code_len;                                                                            // | || [B.1] ACT_PD    ||
-    Ok(Some(format!("{code_trimmed}{}{marker_str}{gutter}||", " ".repeat(pad))))                                   // ==| || [B.1] ACT_RET   ||
+    let close = marker.closing_wall();                                                                               // | || [B.1] ACT_CW    ||
+    Ok(Some(format!("{code_trimmed}{}{marker_str}{gutter}{close}", " ".repeat(pad))))                              // ==| || [B.1] ACT_RET   ||
 }                                                                                                                    // | || [B.1] FN_ACTE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Pattern 3 Hull Interior Row Repairers | Z=0 INTERIOR ]--------------------------------------+ || [B.2] INTERIOR  ||
@@ -732,7 +741,7 @@ pub(super) fn try_repair_hull_interior(                                         
     line: &str,                                                                                                      // | || [B.2] FN_HI1    ||
     profile: &FmtTemplateProfile,                                                                                    // | || [B.2] FN_HI2    ||
 ) -> Result<Option<String>, (String, FmtTier)> {                                                                     // | || [B.2] FN_HI     ||
-    let (prefix, rest) = split_comment_prefix(line);                                                                 // | || [B.2] HI_SP     ||
+    let (prefix, rest, suffix) = split_comment_envelope(line);                                                       // | || [B.2] HI_SP     ||
     let Some(after_left) = rest.strip_prefix("||") else { return Ok(None); };                                        // | || [B.2] HI_AL     ||
     let Some(without_right_wall) = after_left.strip_suffix("||") else { return Ok(None); };                          // | || [B.2] HI_RW     ||
     let Some(pillar_rel) = without_right_wall.rfind("||") else { return Ok(None); };                                 // | || [B.2] HI_PR     ||
@@ -782,7 +791,7 @@ pub(super) fn try_repair_hull_interior(                                         
             "unrecognized drifted hull interior row".to_string(), FmtTier::Tier2ReportOnly,                          // | || [B.2] HI_DV1    ||
         ));                                                                                                          // | || [B.2] HI_DV     ||
     };                                                                                                               // | || [B.2] HI_DE2    ||
-    Ok(Some(format!("{prefix}||{repaired_mid}||{outer_gutter}||")))                                                // ==| || [B.2] HI_RET    ||
+    Ok(Some(format!("{prefix}||{repaired_mid}||{outer_gutter}||{suffix}")))                                        // ==| || [B.2] HI_RET    ||
 }                                                                                                                    // | || [B.2] FN_HIE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Pure Quad-State Repair Status Selector | Z=0 STATUS ]-----------------------------------------+ || [B.3] STATUS    ||
@@ -987,6 +996,12 @@ mod tests {                                                                     
         let cap = format!("// +{}=", "=".repeat(115)) + "+===================+";                                     // | || [A.4] T1_2      ||
         let fixed_cap = try_repair_hull_cap(&cap, &set.rust, true).expect("cap").expect("some");                     // | || [A.4] T1_3      ||
         assert_eq!(fixed_cap.len(), 143);                                                                            // | || [A.4] T1_4      ||
+        let asm_ln = "ret ; ==| || [B.1] RET ||";                                                                    // | || [A.4] T1_4A     ||
+        let asm_fx = check_or_repair_active_line(asm_ln, &set.asm).expect("asm").expect("some");                     // | || [A.4] T1_4B     ||
+        assert_eq!(asm_fx.len(), 143);                                                                               // | || [A.4] T1_4C     ||
+        let gas_ln = "ret /* ==| || [B.1] RET || */";                                                                // | || [A.4] T1_4D     ||
+        let gas_fx = check_or_repair_active_line(gas_ln, &set.asm_gas).expect("gas").expect("some");                 // | || [A.4] T1_4E     ||
+        assert_eq!(gas_fx.len(), 143);                                                                               // | || [A.4] T1_4F     ||
         assert_eq!(normalize_gutter("[TAG]", 17).expect("gut").len(), 17);                                           // | || [A.4] T1_5      ||
     }                                                                                                                // | || [A.4] FN_T1E    ||
     /**

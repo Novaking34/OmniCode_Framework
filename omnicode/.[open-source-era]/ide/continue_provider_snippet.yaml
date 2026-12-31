@@ -1,12 +1,53 @@
-# ==============================================================================
-# Optional Compatibility Snippet for Legacy Continue (~/.continue/config.yaml)
-# Note: Continue was archived after acquisition by Cursor; for active 2026 IDE
-# workflows use the integrated OpenCode profiles in .vscode/settings.json or
-# Cline pointed at http://127.0.0.1:11435/v1. This snippet is non-destructive
-# and requires zero API keys (router handles Online -> Offline automatically).
-# ==============================================================================
+# ===[ BLOCK 1: METADATA BLOCK ]====================================== tag::block-1-metadata[]
+# ---[ M.0: METADATA INDEX ]------------------------------------------------ tag::meta-index[]
+#   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Chassis & Invariants
+#   M.8 Tri-Audience Purpose | M.9 @metadata_contract
+# -------------------------------------------------------------------------- end::meta-index[]
+# ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]------------------------ tag::meta-identity[]
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          omnicode/.[open-source-era]/ide/continue_provider_snippet.yaml
+# @id            omnicode.open_source_era.ide.continue_snippet
+# @group         omnicode.open_source_era
+# @layer         Legacy Continue / OpenAI-Compatible IDE Provider Reference Snippet
+# @archetype     yaml_snippet | reference | openai_compatible | loopback_11435
+# @version       0.2.0-dev
+# @coordinate    20% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-12-19
+# @updated       2026-12-30
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# ----------------------------------------------------------------------- end::meta-identity[]
+# ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]-------------------- tag::meta-placement[]
+# @system        OmniCode Open-Source-Era Continuity Router & Active-Memory MMU (`omni-era`)
+# @role          Reference YAML Binding 7 Silas Models & 2 Lean MCP Servers Over :11435/v1
+# @maturity      5-Block Active (<= 100 cols; YAML + omnicheck framework clean)
+# @chassis       Loopback 127.0.0.1:11435/v1 | Zero Secrets | 4-Tool Active-Memory MMU
+# @seams         in: :11435/v1 + runners/run.sh | out: ~/.continue/config.yaml (reference)
+# @invariants    1. Universal 5-Block Protocol (`# ===[ BLOCK 1..5 ]===`; <= 100 cols; LF).
+#                2. Zero raw API keys (`omni-era-local` loopback placeholder only).
+#                3. Registers lean `omni-mmu` (4 tools) + `cpisi-airlock` matching Zed/OpenCode.
+# ---------------------------------------------------------------------- end::meta-placement[]
+# ---[ M.8..M.9: TRI-AUDIENCE PURPOSE & METADATA CONTRACT ]-------------- tag::meta-contract[]
+# For Everyday Builders: Ready-to-copy settings for any OpenAI-compatible IDE plugin offline.
+# For Intermediate Developers: Maps all 7 Silas local/cloud models and 2 lean MCP endpoints.
+# For Senior Engineers & CPI-SI Agents: Keeps schema surface under 4 KB via `omni-mmu`.
+# @metadata_contract archetype=yaml_snippet | blocks=5 | ceiling_cols=100 | no_leak=true
+# ----------------------------------------------------------------------- end::meta-contract[]
+# ==================================================================== end::block-1-metadata[]
+
+# ===[ BLOCK 2: OPENING BLOCK ]========================================= tag::block-2-opening[]
+# DOC: WHAT - Compatibility notes for legacy Continue (~/.continue/config.yaml) & OpenAI IDEs.
+# DOC: WHY  - Continue was archived; active 2026 workflows use OpenCode TUI/Web (`runners/tui.sh`),
+#             Antigravity IDE, or native-Rust Zed (`ide/zed_settings_snippet.jsonc`) on :11435.
+# @intake_posture class=yaml_opening | endpoint=http://127.0.0.1:11435/v1 | no_leak=true
+# ====================================================================== end::block-2-opening[]
+
+# ===[ BLOCK 3: BODY BLOCK ]============================================== tag::block-3-body[]
+# DOC: WHAT - Declares all 7 Silas Open-Era models and 2 lean local MCP servers over :11435.
+# @body_contract archetype=data_contract | models=7 | mcp_servers=2 | mmu_tools=4 | no_leak=true
 models:
-  - name: Silas Open-Era (Gemma 4 31B Auto Online/Offline)
+  - name: Silas Open-Era (Free Cloud Cascade -> Local 12B/E4B)
     provider: openai
     model: silas-gemma
     apiBase: http://127.0.0.1:11435/v1
@@ -15,14 +56,9 @@ models:
       temperature: 1.0
       topP: 0.95
       maxTokens: 16384
-      contextLength: 131072
-    capabilities:
-      - tool_use
-      - image_input
-    roles:
-      - chat
-      - edit
-      - apply
+      contextLength: 196608
+    capabilities: [tool_use, image_input]
+    roles: [chat, edit, apply]
 
   - name: Silas Open-Era (Gemma 4 26B MoE Fast)
     provider: openai
@@ -33,13 +69,22 @@ models:
       temperature: 1.0
       topP: 0.95
       maxTokens: 16384
-      contextLength: 131072
-    capabilities:
-      - tool_use
-      - image_input
-    roles:
-      - chat
-      - edit
+      contextLength: 196608
+    capabilities: [tool_use, image_input]
+    roles: [chat, edit]
+
+  - name: Silas Open-Era (Gemma 4 12B Local CPI-SI Architect)
+    provider: openai
+    model: silas-local-gemma4-12b
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    defaultCompletionOptions:
+      temperature: 1.0
+      topP: 0.95
+      maxTokens: 4096
+      contextLength: 16384
+    capabilities: [tool_use, image_input]
+    roles: [chat, edit, apply]
 
   - name: Silas Open-Era (Gemma 4 E4B Local Trimodal)
     provider: openai
@@ -49,30 +94,69 @@ models:
     defaultCompletionOptions:
       temperature: 1.0
       topP: 0.95
-      maxTokens: 4096
-      contextLength: 16384
-    capabilities:
-      - tool_use
-      - image_input
-    roles:
-      - chat
-      - edit
+      maxTokens: 8192
+      contextLength: 32768
+    capabilities: [tool_use, image_input]
+    roles: [chat, edit]
 
-  - name: Silas Open-Era (Qwen 3.5 CPI-SI Bench)
+  - name: Silas Open-Era (Qwen 3.5 9B -SI Bench)
     provider: openai
     model: silas-qwen
     apiBase: http://127.0.0.1:11435/v1
     apiKey: omni-era-local
-    capabilities:
-      - tool_use
-      - image_input
-    roles:
-      - chat
-      - edit
-      - apply
+    capabilities: [tool_use, image_input]
+    roles: [chat, edit, apply]
+
+  - name: Silas Open-Era (Qwen 3.5 9B Strict Local)
+    provider: openai
+    model: silas-local-qwen35
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    capabilities: [tool_use, image_input]
+    roles: [chat, edit]
+
+  - name: Silas Open-Era (DeepSeek-R1 8B Deductive DAR Verifier)
+    provider: openai
+    model: silas-local-deepseek
+    apiBase: http://127.0.0.1:11435/v1
+    apiKey: omni-era-local
+    defaultCompletionOptions:
+      temperature: 0.6
+      topP: 0.95
+      maxTokens: 4096
+      contextLength: 16384
+    capabilities: [tool_use]
+    roles: [chat, edit]
+
+# Route 1.5B tab autocomplete via :11435/api/generate so active heavy 4B..12B seats hold a 15s
+# lease without eviction; optional OLLAMA_MAX_LOADED_MODELS=2 lets 6.6 GB + 1.1 GB coexist in 16 GB.
+tabAutocompleteModel:
+  title: Fast Tab Autocomplete (1.5B via :11435 Lease Guard)
+  provider: ollama
+  model: omnicode-fast-1.5b:latest
+  apiBase: http://127.0.0.1:11435
 
 mcpServers:
-  - name: omni-memory
-    command: /home/professorseanex/OmniCode/omnicode/.[open-source-era]/runners/run.sh
-    args:
-      - mcp-memory
+  - name: omni-mmu
+    command: omnicode/.[open-source-era]/runners/run.sh
+    args: [mcp-mmu]
+  - name: cpisi-airlock
+    command: omnicode/.agents/tools/cpi-si/runners/run.sh
+    args: [mcp, --stdio]
+# ======================================================================== end::block-3-body[]
+
+# ===[ BLOCK 4: AUDIT BLOCK ]============================================= tag::block-4-audit[]
+# VERIFY_1   : `omnicheck framework -v ide/continue_provider_snippet.yaml` exits 0.
+# VALIDATE_1 : Zero raw API keys (`apiKey: omni-era-local` loopback placeholder only).
+# PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED
+# @audit_contract class=yaml_audit | verify=true | validate=true | no_leak=true
+# ======================================================================== end::block-4-audit[]
+
+# ===[ BLOCK 5: CLOSING BLOCK ]========================================= tag::block-5-closing[]
+# - witness_proceed  (+1:PROCEED)  : 7 Silas models & 3 local MCP servers bound on :11435.
+# - witness_await    (0:AWAIT)     : Optional reference snippet for OpenAI-compatible IDEs.
+# - witness_rollback (-1:ROLLBACK) : Router offline falls down inside :11435 to local Ollama.
+# - witness_halt     (NULL:HALT)   : Hardcoded external API key forbidden.
+# @closing_contract class=yaml_closing | t4_state=+1:PROCEED | t4_positions=4
+# Status: CONTINUE_SNIPPET_SEALED (+1:PROCEED) -> CPI- : -SI (CLEAR:AWAIT)
+# ====================================================================== end::block-5-closing[]

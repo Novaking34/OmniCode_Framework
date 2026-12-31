@@ -251,25 +251,67 @@ pub fn manifest_dir() -> PathBuf {                                              
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))                                                                        // | || [B.1] MD_RET    ||
 }                                                                                                                    // | || [B.1] FN_MDE    ||
 /**
+ * Discovers the clean-room `omnicode/` workspace root across env, manifest, and cwd ancestors.
+ *
+ * # Arguments
+ * None (inspects `OMNICODE_WORKSPACE_ROOT`, `CARGO_MANIFEST_DIR`, and `std::env::current_dir`).
+ *
+ * # Returns
+ * `Some(PathBuf)` pointing to the `omnicode/` directory holding Track 0 and Track 7, else `None`.
+ */                                                                                                                  // | || [B.1] DOC_DSC   ||
+fn discover_omnicode_root() -> Option<PathBuf> {                                                                     // | || [B.1] FN_DSC    ||
+    let t7_rel = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.toml";                                 // | || [B.1] DSC_T7    ||
+    let t0_rel = "<TRACK 0> : {Silicon, Boot & Hardware Probes}";                                                    // | || [B.1] DSC_T0    ||
+    let seeds = [                                                                                                    // | || [B.1] DSC_S0    ||
+        std::env::var_os("OMNICODE_WORKSPACE_ROOT").map(PathBuf::from),                                              // | || [B.1] DSC_S1    ||
+        Some(manifest_dir()),                                                                                        // | || [B.1] DSC_S2    ||
+        std::env::current_dir().ok(),                                                                                // | || [B.1] DSC_S3    ||
+    ];                                                                                                               // | || [B.1] DSC_SE    ||
+    for seed in seeds.into_iter().flatten() {                                                                        // | || [B.1] DSC_L0    ||
+        for anc in seed.ancestors() {                                                                                // | || [B.1] DSC_L1    ||
+            if anc.join(t7_rel).is_file() && anc.join(t0_rel).is_dir() {                                             // | || [B.1] DSC_C1    ||
+                return Some(anc.to_path_buf());                                                                      // | || [B.1] DSC_R1    ||
+            }                                                                                                        // | || [B.1] DSC_E1    ||
+            let nested = anc.join("omnicode");                                                                       // | || [B.1] DSC_N0    ||
+            if nested.join(t7_rel).is_file() && nested.join(t0_rel).is_dir() {                                       // | || [B.1] DSC_C2    ||
+                return Some(nested);                                                                                 // | || [B.1] DSC_R2    ||
+            }                                                                                                        // | || [B.1] DSC_E2    ||
+        }                                                                                                            // | || [B.1] DSC_LE1   ||
+    }                                                                                                                // | || [B.1] DSC_LE0   ||
+    None                                                                                                             // | || [B.1] DSC_NONE  ||
+}                                                                                                                    // | || [B.1] FN_DSCE   ||
+/**
  * Returns the Track 7 root directory containing `track.toml` and `TRACK.adoc`.
  */                                                                                                                  // | || [B.1] DOC_T7    ||
 #[must_use]                                                                                                          // | || [B.1] MU_T7     ||
 pub fn track7_dir() -> PathBuf {                                                                                     // | || [B.1] FN_T7     ||
-    manifest_dir()                                                                                                   // | || [B.1] T7_0      ||
-        .parent()                                                                                                    // | || [B.1] T7_1      ||
-        .and_then(Path::parent)                                                                                      // | || [B.1] T7_2      ||
-        .expect("validator/omnicheck must sit inside Track 7 root")                                                  // | || [B.1] T7_3      ||
-        .to_path_buf()                                                                                               // | || [B.1] T7_4      ||
+    if let Some(local) = manifest_dir().parent().and_then(Path::parent) {                                            // | || [B.1] T7_L0     ||
+        if local.join("track.toml").is_file() {                                                                      // | || [B.1] T7_L1     ||
+            return local.to_path_buf();                                                                              // | || [B.1] T7_L2     ||
+        }                                                                                                            // | || [B.1] T7_L3     ||
+    }                                                                                                                // | || [B.1] T7_LE     ||
+    omnicode_root().join("<TRACK 7> : {Toolchain, Validation, Ops & Publishing}")                                    // | || [B.1] T7_RET    ||
 }                                                                                                                    // | || [B.1] FN_T7E    ||
 /**
  * Returns the clean-room `omnicode/` workspace root directory.
  */                                                                                                                  // | || [B.1] DOC_OR    ||
 #[must_use]                                                                                                          // | || [B.1] MU_OR     ||
 pub fn omnicode_root() -> PathBuf {                                                                                  // | || [B.1] FN_OR     ||
-    track7_dir()                                                                                                     // | || [B.1] OR_0      ||
-        .parent()                                                                                                    // | || [B.1] OR_1      ||
-        .expect("Track 7 root must sit inside omnicode/")                                                            // | || [B.1] OR_2      ||
-        .to_path_buf()                                                                                               // | || [B.1] OR_3      ||
+    let t0_rel = "<TRACK 0> : {Silicon, Boot & Hardware Probes}";                                                    // | || [B.1] OR_T0     ||
+    let parent_root = manifest_dir()                                                                                 // | || [B.1] OR_P0     ||
+        .parent()                                                                                                    // | || [B.1] OR_P1     ||
+        .and_then(Path::parent)                                                                                      // | || [B.1] OR_P2     ||
+        .and_then(Path::parent)                                                                                      // | || [B.1] OR_P3     ||
+        .map(Path::to_path_buf);                                                                                     // | || [B.1] OR_P4     ||
+    if let Some(ref p) = parent_root {                                                                               // | || [B.1] OR_C0     ||
+        if p.join(t0_rel).is_dir() {                                                                                 // | || [B.1] OR_C1     ||
+            return p.clone();                                                                                        // | || [B.1] OR_C2     ||
+        }                                                                                                            // | || [B.1] OR_C3     ||
+    }                                                                                                                // | || [B.1] OR_CE     ||
+    if let Some(found) = discover_omnicode_root() {                                                                  // | || [B.1] OR_D0     ||
+        return found;                                                                                                // | || [B.1] OR_D1     ||
+    }                                                                                                                // | || [B.1] OR_DE     ||
+    parent_root.expect("Track 7 root must sit inside omnicode/")                                                     // | || [B.1] OR_RET    ||
 }                                                                                                                    // | || [B.1] FN_ORE    ||
 /**
  * Returns the Track 0 root directory (`<TRACK 0> : {Silicon, Boot & Hardware Probes}`).
@@ -283,6 +325,10 @@ pub fn track0_dir() -> PathBuf {                                                
  */                                                                                                                  // | || [B.1] DOC_RL    ||
 #[must_use]                                                                                                          // | || [B.1] MU_RL     ||
 pub fn rules_dir() -> PathBuf {                                                                                      // | || [B.1] FN_RL     ||
+    let local = manifest_dir().join("../rules");                                                                     // | || [B.1] RL_LOC    ||
+    if local.is_dir() {                                                                                              // | || [B.1] RL_C0     ||
+        return local;                                                                                                // | || [B.1] RL_C1     ||
+    }                                                                                                                // | || [B.1] RL_CE     ||
     track7_dir().join("validator/rules")                                                                             // | || [B.1] RL_RET    ||
 }                                                                                                                    // | || [B.1] FN_RLE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -344,6 +390,9 @@ impl Drop for TempDirGuard {                                                    
 }                                                                                                                    // | || [B.2] IMPL_DE   ||
 /**
  * Resolves the compiled debug/release executable path for `omnicheck` or `omnitool`.
+ *
+ * Checks `CARGO_BIN_EXE_<name>`, `CARGO_TARGET_DIR`, active test-binary sibling target directories,
+ * and finally `omnicode_root()/target/{debug,release}` so isolated Mode B runs use Mode B bins.
  */                                                                                                                  // | || [B.2] DOC_RB    ||
 #[must_use]                                                                                                          // | || [B.2] MU_RB     ||
 pub fn resolve_bin(name: &str) -> PathBuf {                                                                          // | || [B.2] FN_RB     ||
@@ -354,6 +403,29 @@ pub fn resolve_bin(name: &str) -> PathBuf {                                     
             return p;                                                                                                // | || [B.2] RB_E3     ||
         }                                                                                                            // | || [B.2] RB_E4     ||
     }                                                                                                                // | || [B.2] RB_EE     ||
+    if let Ok(tdir) = std::env::var("CARGO_TARGET_DIR") {                                                            // | || [B.2] RB_T0     ||
+        let base = PathBuf::from(tdir);                                                                              // | || [B.2] RB_T1     ||
+        for sub in ["debug", "release"] {                                                                            // | || [B.2] RB_T2     ||
+            let cand = base.join(sub).join(name);                                                                    // | || [B.2] RB_T3     ||
+            if cand.is_file() {                                                                                      // | || [B.2] RB_T4     ||
+                return cand;                                                                                         // | || [B.2] RB_T5     ||
+            }                                                                                                        // | || [B.2] RB_T6     ||
+        }                                                                                                            // | || [B.2] RB_T7     ||
+    }                                                                                                                // | || [B.2] RB_TE     ||
+    if let Ok(exe) = std::env::current_exe() {                                                                       // | || [B.2] RB_X0     ||
+        if let Some(dir) = exe.parent() {                                                                            // | || [B.2] RB_X1     ||
+            let sib = dir.join(name);                                                                                // | || [B.2] RB_X2     ||
+            if sib.is_file() {                                                                                       // | || [B.2] RB_X3     ||
+                return sib;                                                                                          // | || [B.2] RB_X4     ||
+            }                                                                                                        // | || [B.2] RB_X5     ||
+            if let Some(up) = dir.parent() {                                                                         // | || [B.2] RB_X6     ||
+                let up_bin = up.join(name);                                                                          // | || [B.2] RB_X7     ||
+                if up_bin.is_file() {                                                                                // | || [B.2] RB_X8     ||
+                    return up_bin;                                                                                   // | || [B.2] RB_X9     ||
+                }                                                                                                    // | || [B.2] RB_XA     ||
+            }                                                                                                        // | || [B.2] RB_XB     ||
+        }                                                                                                            // | || [B.2] RB_XC     ||
+    }                                                                                                                // | || [B.2] RB_XE     ||
     let debug_fallback = omnicode_root().join("target/debug").join(name);                                            // | || [B.2] RB_DBG    ||
     if debug_fallback.is_file() {                                                                                    // | || [B.2] RB_D0     ||
         return debug_fallback;                                                                                       // | || [B.2] RB_D1     ||

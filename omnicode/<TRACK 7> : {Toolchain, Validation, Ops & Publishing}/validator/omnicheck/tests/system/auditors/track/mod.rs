@@ -101,6 +101,7 @@
  * links) strictly in-memory (`0` subprocs) while running live `omnicheck --no-tools track -v`
  * tests inside Block 4 `A.4`.
  */                                                                                                                  // | || [O.1] DOC_END   ||
+use std::sync::OnceLock;                                                                                             // | || [O.1] USE_OL    ||
 use crate::common::{                                                                                                 // | || [O.1] USE_CM0   ||
     self, CleanWaterFilterReceipt, FILTER_TIER_SYSTEM, assert_proof_released,                                        // | || [O.1] USE_CM1   ||
     assert_tryte5_polarity, make_filter_receipt,                                                                     // | || [O.1] USE_CM2   ||
@@ -335,6 +336,56 @@ pub fn sys_track_filter_receipt() -> CleanWaterFilterReceipt {                  
         TRACK_CRATE_BATON_RUNG8, s1, s2, s3, s4,                                                                     // | || [B.3] FR_M2     ||
     )                                                                                                              // ==| || [B.3] FR_ME     ||
 }                                                                                                                    // | || [B.3] FN_FRE    ||
+/**
+ * Runs live `omnicheck --no-tools track -v <TRACK 0>` once per test process and caches its output.
+ *
+ * # Arguments
+ * None (targets `common::track0_dir()` from `omnicode/`).
+ *
+ * # Returns
+ * Shared static `(exit_code, stdout)` receipt reused across Stage-4 `track` and `auditors` tests.
+ *
+ * # Panics & Invariants
+ * Panics only if spawning the compiled `omnicheck` binary fails; executes strictly inside live
+ * Block 4 `#[test]` hooks and never inside `sys_track_filter_receipt()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Verifies `+1:PROCEED` (`0` errors across `[E-TRCK-0501..0604]`).
+ */                                                                                                                  // | || [B.3] DOC_SW0   ||
+#[must_use]                                                                                                          // | || [B.3] MU_SW0    ||
+pub fn live_track0_no_tools_sweep() -> &'static (i32, String) {                                                      // | || [B.3] FN_SW0    ||
+    static SWEEP: OnceLock<(i32, String)> = OnceLock::new();                                                         // | || [B.3] SW0_OL    ||
+    SWEEP.get_or_init(|| {                                                                                           // | || [B.3] SW0_IN0   ||
+        let t0 = common::track0_dir().display().to_string();                                                         // | || [B.3] SW0_IN1   ||
+        let (code, out, _) = common::run_bin("omnicheck", &["--no-tools", "track", "-v", &t0]);                      // | || [B.3] SW0_IN2   ||
+        (code, out)                                                                                                  // | || [B.3] SW0_IN3   ||
+    })                                                                                                               // | || [B.3] SW0_INE   ||
+}                                                                                                                    // | || [B.3] FN_SW0E   ||
+/**
+ * Runs live `omnicheck --no-tools track -v <TRACK 7>` once per test process and caches its output.
+ *
+ * # Arguments
+ * None (targets `common::track7_dir()` from `omnicode/`).
+ *
+ * # Returns
+ * Shared static `(exit_code, stdout)` receipt reused across Stage-4 `track` and `auditors` tests.
+ *
+ * # Panics & Invariants
+ * Panics only if spawning the compiled `omnicheck` binary fails; executes strictly inside live
+ * Block 4 `#[test]` hooks and never inside `sys_track_filter_receipt()`.
+ *
+ * # Diagnostic & DAR Codes
+ * - Verifies `+1:PROCEED` (`0` errors across `[E-TRCK-0501..0604]`).
+ */                                                                                                                  // | || [B.3] DOC_SW7   ||
+#[must_use]                                                                                                          // | || [B.3] MU_SW7    ||
+pub fn live_track7_no_tools_sweep() -> &'static (i32, String) {                                                      // | || [B.3] FN_SW7    ||
+    static SWEEP: OnceLock<(i32, String)> = OnceLock::new();                                                         // | || [B.3] SW7_OL    ||
+    SWEEP.get_or_init(|| {                                                                                           // | || [B.3] SW7_IN0   ||
+        let t7 = common::track7_dir().display().to_string();                                                         // | || [B.3] SW7_IN1   ||
+        let (code, out, _) = common::run_bin("omnicheck", &["--no-tools", "track", "-v", &t7]);                      // | || [B.3] SW7_IN2   ||
+        (code, out)                                                                                                  // | || [B.3] SW7_IN3   ||
+    })                                                                                                               // | || [B.3] SW7_INE   ||
+}                                                                                                                    // | || [B.3] FN_SW7E   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ B.4: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] B.4 WHY  ||
 // ||   : For Everyday Builders: Confirms Track 0 and Track 7 paths stand ready in memory before live CLI tests fire.   : || [B.4] HUMAN     ||
@@ -436,12 +487,10 @@ pub const fn sys_track_triad_gate(st: SysTrackStatus) -> (i8, u8, u16) {        
 // || | - - [ Group A.4.1.a: Live Track 0 / Track 7 CLI & Fast Receipt Verification ] - - - - - - - - - - - - - - - -   | || [GRP] A.4.1.a   ||
 #[test]                                                                                                              // | || [A.4] T1_ATTR   ||
 fn test_sys_track_sec1_always_pass_live_track0_and_track7_cli() {                                                    // | || [A.4] T1_FN     ||
-    let t0 = common::track0_dir().display().to_string();                                                             // | || [A.4] T1_T0     ||
-    let (c0, o0, _) = common::run_bin("omnicheck", &["--no-tools", "track", "-v", &t0]);                             // | || [A.4] T1_R0     ||
+    let (c0, ref o0) = *live_track0_no_tools_sweep();                                                                // | || [A.4] T1_R0     ||
     assert_eq!(c0, 0, "Track 0 CLI track sweep failed:\n{o0}");                                                      // | || [A.4] T1_A1     ||
     assert!(o0.contains("VERDICT: +1:PROCEED") && o0.contains("[policy-pair]"));                                     // | || [A.4] T1_A2     ||
-    let t7 = common::track7_dir().display().to_string();                                                             // | || [A.4] T1_T7     ||
-    let (c7, o7, _) = common::run_bin("omnicheck", &["--no-tools", "track", "-v", &t7]);                             // | || [A.4] T1_R7     ||
+    let (c7, ref o7) = *live_track7_no_tools_sweep();                                                                // | || [A.4] T1_R7     ||
     assert_eq!(c7, 0, "Track 7 CLI track sweep failed:\n{o7}");                                                      // | || [A.4] T1_A3     ||
     assert!(o7.contains("VERDICT: +1:PROCEED"));                                                                     // | || [A.4] T1_A4     ||
 }                                                                                                                    // | || [A.4] T1_END    ||

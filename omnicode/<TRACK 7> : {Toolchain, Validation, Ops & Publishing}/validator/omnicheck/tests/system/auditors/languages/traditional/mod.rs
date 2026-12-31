@@ -522,7 +522,7 @@ const _: () = assert!(                                                          
     SYS_TRADITIONAL_REV == 5 && SYS_TRADITIONAL_BATON_BIT == 0x0100                                                  // | || [A.1] REV_1     ||
         && SYS_TRADITIONAL_DIAG_LINKS == 8                                                                           // | || [A.1] REV_1B    ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
-const _: () = assert!(TRADITIONAL_SEALED == 1 && TRADITIONAL_FULL_CHILD_MASK == 0x07FF);                           // ==| || [A.1] SEAL_PIN  ||
+const _: () = assert!(TRADITIONAL_SEALED == 1 && TRADITIONAL_FULL_CHILD_MASK == 0x1FFF);                           // ==| || [A.1] SEAL_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] QTA_0     ||
     SYS_TRADITIONAL_SECTIONS == 4 && SYS_TRADITIONAL_TEST_COUNT == 4                                                 // | || [A.1] QTA_1     ||
         && SYS_TRADITIONAL_STATIC_ASSERTS == 6                                                                       // | || [A.1] QTA_1B    ||

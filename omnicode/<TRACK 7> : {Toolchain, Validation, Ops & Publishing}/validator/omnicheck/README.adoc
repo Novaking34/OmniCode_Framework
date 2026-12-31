@@ -1,0 +1,880 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+= `omnicheck` & `omnitool` -- Track 7 Zero-Dependency Framework Linter & Toolchain Manual
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.2.0-dev, 2026-12-30
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Tri-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: <TRACK 7> : {Toolchain, Validation, Ops & Publishing}
+:doc-file: validator/omnicheck/README.adoc
+:doc-id: omnicode.track7.validator.omnicheck.readme.adoc
+:doc-group: track7.validator.omnicheck
+:doc-layer: Track 7 Layer 1 - Standalone Framework Linter & Unified Toolchain Canonical Manual
+:doc-archetype: documentation | crate-manual | validator-architecture | framework-linter
+:doc-version: 0.2.0-dev
+:doc-coordinate: 20% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-29
+:doc-updated: 2026-12-30
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: track-7-publishing-and-validation
+:doc-chapter: validator/omnicheck
+:doc-role: Canonical Operator, CLI, Auditor, Formatter, Seal & Caching Manual for omnicheck
+:doc-audience: Everyday Builders + Intermediate Developers + Senior Engineers & CPI-SI Agents
+:doc-maturity: Option A Open-Border Active (100-Col Tagged Ceiling/Floor; Pass-2 0x7FFF Sealed)
+:doc-seams: twin: README.md | cargo: Cargo.toml | slate: cargo.slate | reg: src/registry.toml | \
+  track: ../../TRACK.adoc | rules: ../rules/ | templates: ../templates/ | ledger: ../ledger/
+:doc-invariants: <=100 cols; zero side walls; 7-bit ASCII; Unix LF; 0 external crates; V2 seal
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: 1 Samuel 2:35
+:scripture-kjv-text: And I will raise me up a faithful priest, that shall do according to that \
+  which is in mine heart and in my mind: and I will build him a sure house; and he shall walk \
+  before mine anointed for ever.
+:scripture-web: Psalms 93:5
+:scripture-web-text: Your statutes stand firm. Holiness adorns your house, Yahweh, forevermore.
+:scripture-principle: Faithful framework linting and firm statutes build a sure house across \
+  every OmniCode language and track before compilation or cross-language transpilation.
+:seal-head: OMNI-SEAL-V2:O:3a1be22f062f0d95e8eea01d
+:seal-body: f38a59cfbd74ddf21b5c6b64da0ef90a412006a1a301db18
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains clearly what omnicheck and omnitool inspect, how to run safe single \
+  commands, and how green/red verdicts keep every OmniCode file clean without guesswork.
+:purpose-intermediate: Documents all 34 omnicheck verbs, 7 omnitool stages, global flags, 25 \
+  auditors, 27 Option A fmt profiles, Mode A/B ALGO-02 sealing, and 5 in-process caches.
+:purpose-expert: Pins minimal-root Rung 0..12 + Wing 7A..7C (0x7FFF) architecture, 354 Tryte5 \
+  DAR codes, 0x0FFE 4-tier Clean Water Filter, Framework IR invariants, and Mode A/B parity.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph ([quote]) | O.2 Lead, Tri-Audience Abstract & toc::[] | O.3 Backend Conditionals
+// O.4 Scope & Ground Rules | O.5 Shared Vocabulary | O.6 Fixed Format Bounds | O.7 Tri-Audience Box
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TABLE OF CONTENTS ]--------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+`omnicheck` is OmniCode's zero-dependency Rust 2024 *Framework Linter*, Option A auto-formatter,
+and offline ALGO-02 Scripture ledger tool, paired with the unified `omnitool` 7-stage CLI. Before
+inner Track 1+ AST or semantic linters exist, `omnicheck` proves the 5-Block architectural frame
+of every source, schema, config, and documentation artifact across 18 file families.
+
+[abstract]
+--
+icon:book[] *For Everyday Builders ({doc-version}, `{doc-status}`):* {purpose-layman} +
+icon:wrench[] *For Intermediate Developers:* {purpose-intermediate} +
+icon:compass[] *For Senior Engineers & CPI-SI Agents:* {purpose-expert}
+--
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & EDITION NOTES ]----------------------- tag::preamble-book-conditionals[]
+
+ifdef::backend-pdf[]
+_Print Edition:_ Compiled from `{doc-id}` (`{doc-version}`, `{doc-interface-rev}`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Live clean-room manual at `{doc-file}` (`{doc-coordinate}`).
+endif::[]
+
+'''
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & GROUND RULES ]--------------------------------- tag::axioms-scope-admonitions[]
+
+[#axioms-scope]
+== Framework Linting Scope, Boundaries, and Operating Laws
+
+This manual documents the standalone Rust crate at `validator/omnicheck/`, pairing 1:1 with
+link:README.md[README.md], link:Cargo.toml[Cargo.toml], link:cargo.slate[cargo.slate],
+link:src/registry.toml[src/registry.toml], and xref:../../TRACK.adoc[Track 7 TRACK.adoc].
+Together, `omnicheck` and `omnitool` act as Track 7's structural gatekeeper across every Track in
+the Big House ecosystem.
+
+[NOTE]
+====
+*Framework Linting First, AST Linting Later:* `omnicheck` does not yet compile or type-check inner
+host-language ASTs (that work belongs to Track 1+ compiler phases). Instead, it verifies the
+*Universal 5-Block coordinate lattice* (`Metadata -> Opening -> Body -> Audit -> Closing`),
+`143+1` / `100`-col geometry, boundary contracts, `354` Tryte5 DAR diagnostic codes, and triadic
+`OMNI-SEAL-V2` seals across every language -- turning heterogeneous files into one uniform
+Framework Intermediate Representation (Framework IR) ready for cross-language transpilation.
+====
+
+[IMPORTANT]
+====
+*Zero External Crates & Mode A / Mode B Parity:* Both `[dependencies]` and `[dev-dependencies]`
+stay strictly empty (`std` only, `#![forbid(unsafe_code)]`). Local workstations compile in
+*Mode A* when `.gitignore`d `src/scripture/cipher.rs` is present (`0` rows in public ledger);
+cloud sandboxes and public clones compile and pass all `1,215` public tests cleanly in *Mode B*
+without `cipher.rs`, deferring ALGO-02 V2 minting/reminting to local PC sign-off.
+====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+[#axioms-vocabulary]
+=== Shared Vocabulary Across Three Reader Lanes
+
+[horizontal,labelwidth=26,itemwidth=74]
+((Framework Linter)):: A structural auditor verifying 5-Block boundaries, contracts, geometry,
+and witness seals across 18 file families ahead of language compilers.(((Validator, Framework)))
+((Option A Sovereign Frame)):: Closed-wall source/schema geometry locked to exact `143` visible
+ASCII columns + `1` LF (`144 B`), active code `+<= 100+` cols before `// | ||`.(((Geometry, OptA)))
+((Three-Tier Grading)):: Classifying every block against living templates as `[MIN/REQ]` minimal,
+`[STD]` standard (`+1:STANDARD`), `[OPT/EXT]` extended, or `-1:OUTDATED`.(((Grading, Tiers)))
+((Mode A vs Mode B)):: Compile-time `build.rs` probe (`omni_has_local_cipher`) enabling sovereign
+local V2 sealing in Mode A while keeping public study/verification open in Mode B.(((Seal, Mode)))
+((Clean Water Filter)):: Four-tier test ladder (`0x0FFE`: `functional -> unit -> integrated ->
+system`) filtering surface debris before deep unit and system proofs run.(((Testing, Filter)))
+((Tryte5 DAR Code)):: Structured `6B` diagnostic preset (`E/W/I/T-<DOM>-<NNNN>`) mapping every
+fault onto one of 13 disjoint Tryte5 sentinels (`243..255`) and a T4 posture.(((DAR, Tryte5)))
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[]
+
+[#axioms-bounds]
+=== Fixed Clean-Room Crate Bounds (`v0.2.0-dev`)
+
+* [*] Minimal crate root locked to `{core.rs, lib.rs, main.rs}` + `8` domain folders (`Rungs 0..12`
+  + `Wings 7A..7C`, `0x7FFF` crate baton / `0x3FFF` build-time Proof Sheet).
+* [*] `306/306` Mode A (`305/305` public) `.rs` files score `5/5 +1:STANDARD` with `0` errors,
+  `0` external crates, `0` `unsafe` blocks, and `0` clippy or rustdoc warnings.
+* [*] `34` `omnicheck` CLI commands, `7` `omnitool` stages, `25` active auditors, `27` Option A
+  `fmt` profiles (`123` embedded / `146/146` disk living schemas across `18` families).
+* [*] `354` Tryte5-mapped DAR presets, `5` in-process mtime/bounded caches, `[profile.dev]
+  opt-level = 1`, and `1,221` Mode A / `1,215` Mode B tests passing cleanly.
+* [*] Line ceiling strictly `+<= 100+` ASCII cols in `.adoc`/`.md` manuals and exact `143+1 LF =
+  144 B` Option A walls across Rust, C, Go, TOML, CMake, Makefile, Shell, and OmniCode files.
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// ---[ O.7: TRI-AUDIENCE MENTAL MODEL & POSTURE ]----------------------- tag::axioms-mental-model[]
+
+.How Three Readers Walk `omnicheck` & `omnitool`
+****
+[discrete]
+=== Choosing Your Entry Rung
+
+If you are an *everyday builder*, jump straight to <<theorem-cli-catalog,Complete CLI & `omnitool`
+Reference>> and run `omnicheck status`, `omnicheck fmt --check`, or `omnitool gate` to see instant
+green/red health without studying internal Rust modules.
+
+If you are an *intermediate developer*, read <<theorem-auditors,The 25 Auditors & 3-Tier Grading>>,
+<<theorem-fmt-profiles,The 27 Option A Formatter Profiles>>, and <<theorem-seal-workflow,Mode A/B
+ALGO-02 Sealing>> to wire new files, directory bundles, templates, and Scripture seals cleanly.
+
+If you are a *senior engineer or CPI-SI agent*, inspect <<theorem-topology,Minimal-Root Topology>>,
+<<theorem-caching-dar,Five In-Process Caches & 354 Tryte5 DAR Codes>>, and the Mode A/B benchmark
+proofs inside <<proofs-bench,Reproducible Mode A & Mode B Bench>>.
+****
+
+// Everyday builders and systems architects share one settled ground before Block 3 begins.
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Minimal-Root Topology (Rungs 0..12) | T.2 Complete 34-Verb CLI & 7-Stage omnitool Reference
+// T.3 25 Active Auditors & 3-Tier Grading | T.4 27 Option A fmt Profiles & Sanctuary Locks
+// T.5 Mode A/B ALGO-02 Sealing & cipher.rs | T.6 5 In-Process Caches, 354 DAR & 0x0FFE Filter
+// T.7 Tri-Audience Handoff & :body-contract:
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: MINIMAL-ROOT TOPOLOGY ]---------------------------------------- tag::theorem-topology[]
+
+[#theorem-topology]
+== Minimal-Root Crate Architecture (`Rungs 0..12` + `Wings 7A..7C`)
+
+`omnicheck` keeps its crate root strictly minimal: three orchestrator files (`src/core.rs`,
+`src/lib.rs`, `src/main.rs`) plus `8` domain folders orchestrated strictly downward as an acyclic
+DAG (`src/registry.toml`). Every rung synthesizes an executable `16B` `*ProofSheet` POD and
+`12B` `*FlightCard` POD in Block 4 `A.5` before releasing its disjoint bit into the `0x7FFF` crate
+baton (and `0x3FFF` compile-time Proof Sheet inside `build.rs`):
+
+[source,text]
+----
+  R0 error (354 DAR) -> R1 common (IO/Text) -> R2 core (5-Block)
+       -> R3 rules (7 Twins) -> R4-5 scripture (Mode A/B)
+       -> R6 framework (5) -> R7A-C auditors (13 Trad + 6 Omni + Track)
+       -> R8 fmt (27 Profiles) -> R9 cli (34 Verbs, 7 Stages)
+       -> R10-12 omnitool / lib.rs / main.rs -> 0x0FFE 4-Tier Filter
+----
+
+.Minimal-Root Module Ladder (`validator/omnicheck/src/registry.toml`)
+[cols="<2,<2,<4,<2",options="header",stripes=even]
+|===
+| Rung (Bit) | Path | Owned Responsibility & Live Scope (`v0.2.0-dev`) | Baton / Count
+
+| `R0 (0x0001)`
+| `src/error/`
+| `354` Tryte5 DAR presets, `6B` `OmniDiagCode`, `DarRepairTicket` & structured logs
+| `354` codes
+
+| `R1 (0x0002)`
+| `src/common/`
+| Pure ASCII scans, line geometry, decor parsers, safe path walkers & I/O helpers
+| `std`-only
+
+| `R2 (0x0004)`
+| `src/core.rs`
+| `CheckReport`, `ScopeMode` (`Auto`/`Whole`/`Block`), `SOVEREIGN_VAULT_COLS` (`143`)
+| 5-Block core
+
+| `R3 (0x0008)`
+| `src/rules/`
+| `RuleSet::builtin_rev5()`, `.toml == .tablet == builtin` parity + disk parity cache
+| `7` twins (`14`)
+
+| `R4-5 (0x0030)`
+| `src/scripture/`
+| Track 3 `KJV`/`WEB` canon, Cube math, BM25/PMI study, ledger index & Mode A/B seam
+| `8` pub + `cipher`
+
+| `R6 (0x0040)`
+| `src/auditors/framework/`
+| `5` Universal Block capsules (`metadata`, `opening`, `body`, `audit`, `closing`)
+| `5` capsules
+
+| `R7A (0x0080)`
+| `src/fmt/`
+| `6`-leaf Option A formatter (`types..engine`), `27` profiles, `123` cached templates
+| `27` / `123`
+
+| `R7B (0x0100)`
+| `src/auditors/languages/`
+| `13` traditional (`adoc..ld`) + `6` OmniCode (`tablet..omni_tape`) auditor capsules
+| `19` capsules
+
+| `R7C (0x0200)`
+| `src/auditors/track/`
+| Whole-track `track.toml` policy sweep, `track.frame` parity & `auditors/mod.rs` hub
+| `25` total
+
+| `R9 (0x0800)`
+| `src/cli/`
+| `7`-leaf POSIX CLI (`catalog`, `args`, `render`, `dispatch`, `fmt`, `seal`, `toolchain`)
+| `34` verbs
+
+| `R10-12 (0x7000)`
+| `src/bin/`, `lib.rs`, `main.rs`
+| `omnitool` (`7` stages), crate facade (`lib.rs`), `omnicheck` binary & `build.rs`
+| `0x7FFF` full
+|===
+// ------------------------------------------------------------------------- end::theorem-topology[]
+// ---[ T.2: COMPLETE CLI & OMNITOOL REFERENCE ]------------------------- tag::theorem-cli-catalog[]
+
+[#theorem-cli-catalog]
+== Complete `omnicheck` CLI (34 Verbs) & `omnitool` (7 Stages) Reference
+
+Both executables share `src/cli/` so global flags, output formats, directory-bundle discovery, and
+exit codes behave identically across standalone `omnicheck` calls and chained `omnitool` runs.
+
+=== Shared Global Flags, Output Formats, Scopes, and POSIX Exit Codes
+
+* *Verbosity & Strictness:* `-v` / `--verbose` emits per-file `[TRACE]` provenance and `[META]`..
+  `[CLOSING]` tier summaries; `-q` / `--quiet` suppresses informational cards and non-blocking
+  warnings; `-s` / `--strict` promotes warnings into `-1:ROLLBACK` (`exit 1`).
+* *External Tool Control & Rules:* `--no-tools` skips optional external compilers (`asciidoctor`,
+  `gcc`/`g++`) for fast offline structural checks; `--rules <dir>` overrides default
+  `validator/rules/` auto-discovery.
+* *Output Formats (`-f` / `--format`):* `text` (default multi-line cards and traces), `compact`
+  (single summary footer plus blocking errors), and `json` (deterministic single-line 7-bit ASCII
+  JSON emitting `command`, `verdict`, `checked`, `errors`, `warnings`, and structured `issues`).
+* *Audit Granularity (`--scope` / `--block`):* `--scope=auto` (default: infers single-block
+  templates vs whole files), `--scope=whole` (enforces complete 5-Block spine), and `--scope=block`
+  (or shorthand `--block`: audits standalone single-block template/fragment files cleanly).
+* *Deterministic Exit Codes:* `0` (`EXIT_PROCEED`, `+1:PROCEED` or read-only `0:AWAIT` inquiry),
+  `1` (`EXIT_ROLLBACK`, structural/policy error or strict warning), and `2` (`EXIT_USAGE`, unknown
+  flag, malformed syntax, invalid arity, or preflight `NULL:HALT` tripwire).
+
+=== All 34 `omnicheck` Commands Grouped by `CliCommandFamily`
+
+.Complete 34-Command `omnicheck` Registry (`src/cli/catalog.rs`)
+[cols="<2,<2,<2,<4",options="header",stripes=even]
+|===
+| Family (Count) | Command (Aliases) | Usage | Verification Duty
+
+| *System (5)*
+| `status`
+| `status`
+| Run crate self-audit, rule parity check, and print telemetry card
+
+| *System*
+| `self-audit`
+| `self-audit`
+| Run 4-section fixture, rule, and full crate self-audit
+
+| *System*
+| `auditors`
+| `auditors`
+| List all 25 active auditors and 27 Option A `fmt` profiles
+
+| *System*
+| `version` / `help`
+| `version`, `help [cmd]`
+| Print Rev 5 platform identity or full / per-command usage guide
+
+| *Traditional (13)*
+| `doc` (`adoc`), `md`
+| `doc`/`md <path...>`
+| Audit 100-col open-border AsciiDoc & Markdown, links, fences & seals
+
+| *Traditional*
+| `toml`, `cmake`
+| `toml`/`cmake <path...>`
+| Audit Cargo/workspace TOML & 8-Floor CMake orchestrators/modules
+
+| *Traditional*
+| `make` (`makefile`)
+| `make <path...>`
+| Audit GNU Makefiles (`Hub`/`Forwarder`, literal tab recipes & `+*.mk+`)
+
+| *Traditional*
+| `shell` (`sh`)
+| `shell <path...>`
+| Audit POSIX/Bash scripts & OS runners (Option A 5-Block & safety)
+
+| *Traditional*
+| `json`, `jsonc`
+| `json`/`jsonc <path...>`
+| Audit strict RFC-8259 JSON schemas & JSONC devcontainer/IDE configs
+
+| *Traditional*
+| `rust`, `c`, `go`
+| `rust`/`c`/`go <path...>`
+| Audit Option A Rust, C/C++ bedrock & 0-dep Go 1.26 (`go.mod`)
+
+| *Traditional*
+| `asm` (`nasm`, `gas`), `ld` (`linker`)
+| `asm`/`ld <path...>`
+| Audit NASM/GAS assembly (`+W^X+` stack, zero-heap) & GNU ld/lld scripts
+
+| *OmniCode (6)*
+| `tablet`, `frame`, `slate`
+| `<cmd> <path...>`
+| Audit `.tablet` vaults, `.frame` track envelopes & passive `.slate`
+
+| *OmniCode*
+| `omni`, `tape`, `omni-tape`
+| `<cmd> <path...>`
+| Audit `.omni` specs, passive `.tape` streams & paired `+W^X+` bridges
+
+| *Framework (6)*
+| `framework` (`fw`)
+| `framework <path...>`
+| Run all 5 Universal Block capsules (`B1..B5`) over any file or dir
+
+| *Framework*
+| `metadata` (`meta`), `opening` (`open`), `body`, `audit`, `closing` (`close`)
+| `<block> <path...>`
+| Audit a single Universal Block (`B1..B5`) capsule directly
+
+| *Track (1)*
+| `track`
+| `track <track_dir>`
+| Sweep whole Track directory driven by `track.toml` & `track.frame`
+
+| *Tooling (3)*
+| `rules`
+| `rules [dir]`
+| Verify `.toml == .tablet == RuleSet::builtin_rev5()` parity
+
+| *Tooling*
+| `fmt`
+| `fmt [--check\|--diff\|--write] <path...>`
+| Template-driven 143-col Option A formatter across 24 profiles
+
+| *Tooling*
+| `seal`
+| `seal (--study\|--ground\|--mint\|--remint\|--verify)`
+| Study Track 3 Scripture, mint, remint, or verify ALGO-02 V2 seals
+|===
+
+=== Unified `omnitool` Top-Level Commands & 7 Ordered Stages
+
+`omnitool` layers multi-stage Track 7 automation directly on top of `omnicheck::cli` (`src/cli/
+toolchain.rs` + `src/bin/omnitool/`):
+
+* *Top-Level Verbs (7):* `omnitool check <omnicheck args...>` (transparent pass-through preserving
+  leading global flags), `omnitool all` (runs baseline `status -> rules` gate chain),
+  `omnitool gate [track_dir]` (runs `status -> rules -> optional track <dir>` composite gate),
+  `omnitool stages` (prints all `7` registered stages in text/compact/JSON), `omnitool status`,
+  `omnitool version`, and `omnitool help`.
+* *Seven Registered Ordered Stages (`TOOLCHAIN_STAGES`):* (1) `status` -> (2) `self-audit` ->
+  (3) `rules` -> (4) `auditors` -> (5) `fmt` -> (6) `seal` -> (7) `track`.
+// ---------------------------------------------------------------------- end::theorem-cli-catalog[]
+// ---[ T.3: TWENTY-THREE AUDITORS & 3-TIER GRADING ]----------------------- tag::theorem-auditors[]
+
+[#theorem-auditors]
+== The 25 Active Auditors, Directory Bundles & Three-Tier Grading
+
+Every auditor capsule registers in `ACTIVE_AUDITORS` (`25/25` exact 1:1 coverage verified at
+compile and self-audit time): `5` *Framework* capsules (`metadata`, `opening`, `body`, `audit`,
+`closing`), `13` *Traditional* capsules (`adoc`, `md`, `toml`, `cmake`, `makefile`, `shell`,
+`json`, `jsonc`, `rust_src`, `c_src`, `go_src`, `asm`, `ld`), `6` *OmniCode* capsules (`tablet`,
+`frame`, `slate`, `omni`, `tape`, `omni_tape`), and `1` *Track* capsule (`track`).
+
+* *Directory-Bundle Discovery:* Passing any directory path (for example `omnicheck toml -v .cargo`
+  or `omnicheck fmt --check validator/omnicheck/src`) transparently walks the tree, logs which
+  files match the requested auditor and which sibling files are skipped, and audits every eligible
+  target without brittle shell globs.
+* *Three-Tier Living Schema Grading:* Each block (`B1..B5`) grades against living rules as:
+  `+1:STANDARD` (satisfies all `[MIN/REQ]` + `[STD]` chambers, 4-level `Subsection -> Group`
+  hierarchy, and optional `[OPT/EXT]` drawers cleanly), `0:MINIMAL` (satisfies bare `[MIN/REQ]`
+  floor), `-1:OUTDATED` (error-free prior-generation artifact cleanly preserved under the
+  Forward-Motion Law, emitting `errors=0` / `+1:PROCEED` until actively refactored), or
+  `NULL:MISALIGNED` (broken geometry, missing required tag, leak, or invalid seal -> `-1:ROLLBACK`).
+// ------------------------------------------------------------------------- end::theorem-auditors[]
+// ---[ T.4: TWENTY-FOUR OPTION A FMT PROFILES ]------------------------ tag::theorem-fmt-profiles[]
+
+[#theorem-fmt-profiles]
+== Option A Formatting (`27` Profiles, `123` Embedded / `146` Disk Schemas)
+
+`omnicheck fmt` reconciles source and config files against authoritative living templates under
+`validator/templates/` (`146/146` disk schemas across `18` families: `adoc` `2`, `asm` `10`,
+`c` `24`, `cmake` `9`, `frame` `5`, `go` `13`, `json` `2`, `jsonc` `2`, `ld` `5`, `makefile` `9`,
+`md` `2`, `omni` `5`, `rust` `17`, `shell` `9`, `slate` `9`, `tablet` `5`, `tape` `5`, `toml`
+`13`). Inside the crate, `27` Option A `TemplateFamily` profiles embed `123` templates via
+`include_str!`:
+
+.All 27 Embedded Option A `fmt` Profiles (`src/fmt/profiles.rs`)
+[cols="<2,<5,<1",options="header",stripes=even]
+|===
+| Family Group | Registered `TemplateFamily` Profiles | Count
+
+| *C / C++*
+| `C` (standard leaf/header), `CSubOrch` (split sub-orchestrator header)
+| `2`
+
+| *ASM / Linker*
+| `Asm` (NASM `; ====`/`// | ||`), `AsmGas` (GAS `/* ==== */`), `Ld` (GNU `ld`/LLVM `lld`)
+| `3`
+
+| *Rust 2024*
+| `Rust` (lib leaf), `RustModHub`, `RustBin` (`main.rs` / `omnitool.rs`), `RustTest`
+| `4`
+
+| *Go 1.26*
+| `Go` (package leaf), `GoCmd` (`cmd/` main), `GoMod` (`go.mod`)
+| `3`
+
+| *TOML & Build*
+| `Toml`, `TomlCargo`, `TomlCargoConfig`, `CMake`, `CMakeModule`, `Makefile`, `MakefileForwarder`
+| `7`
+
+| *Shell*
+| `Shell` (standard POSIX/Bash script), `ShellRunner` (thin external-cache OS runner)
+| `2`
+
+| *OmniCode Native*
+| `Frame`, `Slate`, `SlateCmake`, `Tablet`, `Omni`, `Tape`
+| `6`
+|===
+
+=== Three-Tier Formatting Sanctuary & `60/40` Alignment Scoring
+
+1. *Tier 1 (`AutoFixable`):* Pure horizontal rail padding before `// | ||` / `# | ||`, exact
+   `143`-col frame walls, and trailing whitespace cleanup -- applied atomically by `fmt --write`
+   without ever altering executable semantics.
+2. *Tier 2 (`ReportOnly`):* Active code exceeding `100` cols (`Zone3:Refactor`), multi-line
+   docstrings exceeding `100` cols, or unclosed docstring blocks -- reported with exact line
+   numbers so humans/agents refactor intentionally rather than auto-wrapping syntax blindly.
+3. *Tier 3 (`SanctuaryLocked`):* Block 1 `M.7` Scripture witnesses, `@scripture_seal` lines, and
+   Block 5 `@scripture_third_key` lines -- strictly immutable to `fmt` (`is_tier3_locked_line`).
+   Overall alignment blends `60%` Bedrock anchor match + `40%` Extension chamber parity.
+// --------------------------------------------------------------------- end::theorem-fmt-profiles[]
+// ---[ T.5: MODE A/B ALGO-02 SCRIPTURE SEALING ]---------------------- tag::theorem-seal-workflow[]
+
+[#theorem-seal-workflow]
+== Mode A vs. Mode B `ALGO-02 V2` Scripture Sealing & `cipher.rs` Stewardship
+
+`src/scripture/` anchors every tracked file to offline public-domain Track 3 Scripture (`KJV` +
+`WEB`) while maintaining a strict compile-time separation (`build.rs` emits `omni_has_local_cipher`
+iff `.gitignore`d `src/scripture/cipher.rs` exists):
+
+* *Public Open Tooling (Mode A & Mode B):* `seal --study "<query>" [--unclaimed]`, `seal --ground
+  "<concept>"` (4-stage integer Okapi BM25 + parallel KJV/WEB PMI + `0:SELAH_DEFER` humility
+  boundary), `seal --verify <paths...>`, Cube coordinate math (`C<book>.<pos>[trits]`), and ledger
+  combinator validation (`[OPEN]`, `[KJV-ANCHOR]`, `[WEB-LINK]`, and `13` barred `243..=255`
+  Tryte5 cross-lock sentinel verses) run identically in both Mode A and Mode B.
+* *Local Sovereign Sealing (Mode A Only):* `seal --mint [--open|--close]` and `seal --remint
+  <files...> [ledger]` invoke local `src/scripture/cipher.rs` to compute hardened
+  `OMNI-SEAL-V2:<O|C|X>:<24hex>:<48hex>` HMAC96 seals and derive the Block 5 3rd-key witness. In
+  Mode B, mint/remint cleanly refuses with `[W-SEAL-0701 | 0:AWAIT]` so cloud sandboxes defer V2
+  sealing to PC Airlock sign-off without breaking builds or public tests.
+* *Hidden-Chamber `cipher.rs` Stewardship:* `.gitignore`d `src/scripture/cipher.rs` still meets
+  `100%` Option A `143+1` `5/5 +1:STANDARD` using `--close` V2 sealing against an immediately
+  deleted `/tmp` ledger (`0` rows ever written into tracked `scripture_hash_ledger.toml`).
+// -------------------------------------------------------------------- end::theorem-seal-workflow[]
+// ---[ T.6: CACHING, 346 DAR CODES & CLEAN WATER FILTER ]--------------- tag::theorem-caching-dar[]
+
+[#theorem-caching-dar]
+== Five In-Process Caches, `354` Tryte5 DAR Codes & `0x0FFE` Clean Water Filter
+
+To keep `omnicheck` crisp both during single CLI invocations and across `1,221`-test runs, `v0.2.0`
+pairs *five in-process caches* with Cargo dev optimization (`[profile.dev] opt-level = 1`) and
+Track 7's external Go `infra/omni` slice batons:
+
+.Five In-Process Caches Inside `validator/omnicheck` + External `infra/omni` Layer
+[cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Cache Layer | Source File | Cache Key & Invalidation | Performance Impact
+
+| *1. `fmt` Profile Cache*
+| `src/fmt/profiles.rs`
+| `OnceLock` keyed by `(dir, profile, len, mtime)` across `27` profiles / `123` templates
+| Avoids re-parsing disk templates on every formatted file
+
+| *2. `RuleSet` Disk Parity Cache*
+| `src/rules/parity.rs`
+| `OnceLock<Mutex<BTreeMap>>` keyed by canonical dir + `(len, mtime)` of all `14` rule files
+| Replays exact `CheckReport` counters/notes/traces in O(1)
+
+| *3. Parallel Scripture Corpus Cache*
+| `src/scripture/study.rs`
+| `Arc<Vec<PreparedParallelRow>>` keyed by CSV `(len, mtime)` with pre-lowercased text + coords
+| Eliminates `31,102` row parses & `124k` allocations per query
+
+| *4. Indexed Read-Only Ledger Cache*
+| `src/scripture/ledger.rs`
+| `OnceLock<Mutex<BTreeMap>>` keyed by `(path, len, mtime)` with `BTreeMap` ref/file indexes
+| Turns `--study`/`--verify` ledger queries into O(log N) lookups
+
+| *5. Mode A V2 Unseal Cache*
+| `src/scripture/cipher_seam.rs`
+| Bounded (`+<= 4096+` entries) `OnceLock<Mutex<BTreeMap>>` keyed by token + witnesses + digest
+| Memoizes repeated V2 cryptographic unseals across sweeps
+
+| *External Slice Batons*
+| `infra/omni/baton.go`
+| Content-SHA256 tool stamps + `9` downward-DAG per-domain slice batons (`target/test_batons/`)
+| Skips unchanged lower rungs in O(1) across `make gate-t7`
+|===
+
+=== `354` Tryte5 DAR Presets & `0x0FFE` Four-Tier Clean Water Filter
+
+* *Structured DAR Telemetry (`src/error/`):* Every diagnostic emits a `6B` `OmniDiagCode`
+  (`E/W/I/T-<DOM>-<NNNN>`) bound to one of `13` disjoint Tryte5 sentinels (`243..255`), a `T4`
+  verdict (`+1/0/-1/-2`), a `DarRepairTicket`, and structured log records (`354` total presets,
+  incl. `1301..1304` ASM & `1401..1404` LD).
+* *`0x0FFE` 4-Tier Clean Water Filter (`tests/{functional,unit,integrated,system}/`):* Mirrors
+  `src/` at four distinct altitudes: Stage 1 *Functional* (`316` tests / `316` diag links, `1:1`
+  to source files), Stage 2 *Unit* (`154` tests / `76` diag links, folder meshes), Stage 3
+  *Integrated* (`56` tests / `88` diag links, cross-rung ladders), and Stage 4 *System* (`56`
+  tests / `86` diag links, live CLI/workspace sweeps) alongside `619` `--lib` + `20` `--bins`
+  in-crate tests (`1,221` Mode A / `1,215` Mode B total).
+// ---------------------------------------------------------------------- end::theorem-caching-dar[]
+// ---[ T.7: THEOREM HANDOFF & CONTRACT ]----------------------------------- tag::theorem-contract[]
+
+// Written for everyday builders running safe gates and for systems architects verifying DAR code.
+Every operational surface across `T.1..T.6` -- `Rungs 0..12`, `34` CLI verbs, `7` `omnitool`
+stages, `25` auditors, `27` Option A profiles, Mode A/B ALGO-02 sealing, `5` in-process caches,
+`354` DAR codes, and `0x0FFE` Clean Water Filter tests -- now stands ready for Block 4 proof.
+
+// :body-contract: archetype=documentation.theorem|rooms=7|ceiling_cols=100|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY: Everyday builders and Systems architects verify omnicheck across Mode A/B and 4 test tiers.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Validity vs Soundness & Counterexample | P.2 Hazards (WARNING/CAUTION) | P.3 Mode A/B Bench
+// P.4 Falsification Criteria | P.5 Quad-State T4 Proof Matrix | P.6 Proofs Handoff & Contract
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS & COUNTEREXAMPLE ]------- tag::proofs-bridge-validity-soundness[]
+
+[#proofs-bridge]
+== Verification Proofs, Caching Benchmarks, and Falsification
+
+`omnicheck` earns `+1:CLEAR` strictly when both *Structural Validity* (zero lines `> 143` cols in
+Option A code, `+<= 100+` cols in open-border docs, `0` external crates, `0` `unsafe` blocks, `5/5
++1:STANDARD` across `306/306` Mode A / `305/305` public `.rs` files, zero clippy or rustdoc
+warnings) and *Semantic Soundness* (`1,221` Mode A / `1,215` Mode B tests green across `0x0FFE`,
+verified ALGO-02 V2 seals, `0` `cipher.rs` public ledger rows) hold simultaneously.
+
+.Worked Counterexample: Block-Scope Guard Fix on Single-Block Templates
+====
+Before `Rung 9` closure, `omni/verify.rs` and `tape/verify.rs` invoked all five framework block
+auditors without checking `scope.has_block(1..=5)`. Running:
+
+[source,bash]
+----
+./target/release/omnicheck --block omni validator/templates/omni/metadata_block.omni
+----
+
+failed on absent Blocks `2..5` despite `--block` scope. Adding explicit `scope.has_block(n)`
+guards plus per-block `.tape` spine filtering restored single-block template verification across
+all `18` families with zero regression on whole-file checks.
+====
+
+.Baseline In-Process Caching & Test Optimization Speedup (Mode A Pre-ASM 1,173-Test Baseline)
+[cols="<3,<2,<2,<2",options="header",stripes=even]
+|===
+| Verification Suite (`cargo test`) | Pre-Cache | Optimized (`opt-level=1` + 5 Caches) | Speedup
+
+| `--lib` (`587` tests)
+| `~39.3s`
+| `7.93s`
+| `~5.0x`
+
+| `--test functional_tests` (`308` tests)
+| `~39.4s`
+| `3.37s`
+| `~11.7x`
+
+| `--test unit_tests` (`146` tests)
+| `~8.1s`
+| `2.64s`
+| `~3.1x`
+
+| `--test integrated_tests` (`56` tests)
+| `~39.8s`
+| `4.02s`
+| `~9.9x`
+
+| `--test system_tests` (`56` tests)
+| `~104.6s`
+| `15.13s`
+| `~6.9x`
+
+| *Combined 5-Suite Runtime*
+| *`~231.2s`*
+| *`33.09s`*
+| *`~7.0x`*
+|===
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: HAZARDS - WARNING & CAUTION ]------------------ tag::proofs-hazards-warnings-cautions[]
+
+[#proofs-hazards]
+=== Failure Traps and Sovereignty Boundaries
+
+[WARNING%unbreakable]
+====
+*Rebuild Release Binaries After Any Template Edit:* Living disk templates under `../templates/`
+embed at compile time via `include_str!` inside `src/fmt/profiles.rs`. Always rebuild release
+binaries (`cargo build --release --bins`) after editing any template so `omnicheck fmt` and
+`system_tests` match live disk templates cleanly.
+====
+
+[CAUTION%unbreakable]
+====
+*Isolate Mode B Target & Guard `cipher.rs`:* Never run Mode B builds against the shared Mode A
+`omnicode/target/` directory -- always pass an isolated `CARGO_TARGET_DIR="/tmp/.../target"`.
+Never commit local `src/scripture/cipher.rs` or record any `cipher.rs` entry inside the tracked
+`validator/ledger/scripture_hash_ledger.toml`.
+====
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE VERIFICATION BENCH ]--------------------- tag::proofs-reproducible-bench[]
+
+[#proofs-bench]
+=== Reproducible Mode A & Mode B Verification Bench
+
+Run the following native shell commands from `omnicode/` (zero Python):
+
+.Live Mode A Crate, Doc, Seal & Master Gate Bench
+[source,bash,linenums]
+----
+OC="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck"
+export CARGO_TARGET_DIR="$PWD/target"
+
+cargo build --manifest-path "$OC/Cargo.toml" --release --bins       # <1>
+cargo test --manifest-path "$OC/Cargo.toml" --all-targets           # <2>
+cargo clippy --manifest-path "$OC/Cargo.toml" --all-targets \
+  -- -D warnings                                                    # <3>
+RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path \
+  "$OC/Cargo.toml" --no-deps --document-private-items               # <4>
+./target/release/omnicheck rust "$OC/build.rs" "$OC/src" "$OC/tests" # <5>
+./target/release/omnicheck doc -v "$OC/README.adoc"                 # <6>
+./target/release/omnicheck md -v "$OC/README.md"                    # <7>
+./target/release/omnicheck seal --verify "$OC/README.adoc" \
+  "$OC/README.md" "$OC/Cargo.toml" "$OC/cargo.slate"                # <8>
+----
+<1> Rebuilds release `omnicheck` and `omnitool` binaries with latest embedded templates & caches.
+<2> Runs all `1,221` Mode A tests (`--lib`, `--bins`, `functional`, `unit`, `integrated`, `system`).
+<3> Certifies zero Clippy warnings across library, binaries, and all four test suites.
+<4> Certifies complete private and public rustdoc documentation with zero broken intra-doc links.
+<5> Audits all crate Rust files (`306/306` Mode A) for `5/5 +1:STANDARD` Option A conformance.
+<6> Audits this canonical `README.adoc` (`100`-col open-border AsciiDoc, `5/5 +1:STANDARD`).
+<7> Audits the paired `README.md` storefront manual (`100`-col open-border Markdown).
+<8> Cryptographically verifies `ALGO-02 V2` seals against Track 7's hash ledger.
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+[#proofs-falsification]
+=== Falsification Criteria
+
+* [*] *Zero External Dependencies & Zero Unsafe:* `Cargo.toml` and `cargo.slate` keep both
+  `[dependencies]` and `[dev-dependencies]` empty, and `#![forbid(unsafe_code)]` holds crate-wide.
+* [*] *Full `5/5 +1:STANDARD` Crate Parity:* `306/306` Mode A (`305/305` public) `.rs` files plus
+  `Cargo.toml`, `cargo.slate`, `README.adoc`, and `README.md` pass with `0` errors.
+* [*] *Mode A / Mode B Parity & Zero Ledger Leaks:* All `1,221` Mode A tests and all `1,215`
+  isolated Mode B tests pass, while `grep -ic "cipher.rs" ../ledger/scripture_hash_ledger.toml`
+  returns `0`.
+* [ ] *Falsification Rule (Active Watch):* Any cache hit altering `CheckReport` counters, any
+  broken `ALGO-02 V2` seal, any clippy/rustdoc warning, or any leaked dependency immediately
+  falsifies `+1:CLEAR` into `-1:ROLLBACK` or `NULL:HALT`.
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 PROOF MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+[#proofs-t4-matrix]
+=== Quad-State T4 Validator Proof Matrix
+
+.Quad-State T4 `omnicheck` / `omnitool` Proof Matrix
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable Crate State | Required Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| `0x7FFF`, `306/306` std, `5` caches, Mode A/B (`1,221`/`1,215`) & V2 seals all green.
+| Release crate baton and advance downstream Track 7 (`infra/omni` / `omniscaffold`) or Track 0.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| Mode B cloud sandbox compiling & passing `1,215` public tests without local `cipher.rs`.
+| Proceed with structural work cleanly and defer ALGO-02 V2 mint/remint to PC Airlock sign-off.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Framing drift, `> 100`-col Tier-2 code, clippy/doc warning, or DAR fault (`E-CLI/FMT/LANG`).
+| Repair strictly one block at a time, rebuild release binaries, remint V2, and re-verify.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| External crate added, `unsafe` block introduced, tampered V2 seal, or `cipher.rs` ledger leak.
+| Hard lock gate immediately and escalate to operator inspection before any build advances.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+
+Every architectural, CLI, auditor, formatter, sealing, and caching claim across `P.1..P.5` has
+faced live compilation, `1,221`-test execution, and cryptographic verification ahead of Block 5.
+
+// :audit-contract: archetype=proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Premise Verdict Statements | C.2 Downstream Consumers, T4 Switch & 3rd Key Quote
+// C.3 Appendix A (CLI Cheatsheet) & Bibliography | C.4 Reconciliation & Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICT STATEMENTS ]-------------------------- tag::statement-premise-verdict[]
+
+[#statement-verdict]
+== Closing Statement: Verified Track 7 Framework Linter Foundation
+
+Passing Blocks `1..4` locks four structural guarantees for Track 7 and the Track `0..6` layers
+built directly on top of `omnicheck` and `omnitool`:
+
+1. *Framework Linting Establishes a Uniform Coordinate IR:* Proving identical 5-Block boundaries,
+   contracts, and `16B` Proof Sheets across `18` file families turns heterogeneous source trees
+   into one aligned Framework Intermediate Representation ahead of Track 1+ AST compilation and
+   cross-language transpilation (`Metadata -> Opening -> Body -> Audit -> Closing`).
+2. *Zero-Dependency Sovereignty Across Mode A & Mode B:* Compiling strictly against Rust `std`
+   with `#![forbid(unsafe_code)]` preserves local ALGO-02 V2 sealing while allowing cloud sandboxes
+   to compile and verify `1,215` public checks offline (cf. <<omnicode_rust2024>>).
+3. *Structured DAR Partnership (`354` Codes & `0x0FFE` Filter):* Every structural drift localizes
+   to exact `(File, Block, Chamber, Tryte5 Code)` coordinates across `functional -> unit ->
+   integrated -> system` tiers before faulty edits propagate downstream (cf. <<omnicode_algo02>>).
+4. *Measured `~7.0x` Runtime Acceleration Without Weakening Proofs:* Five in-process mtime/bounded
+   caches, `[profile.dev] opt-level = 1`, and deduplicated live Track sweeps shrink full 5-suite
+   test latency from `~231.2s` to `33.09s` while keeping every single assertion intact.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & T4 CLOSING SWITCH ]---------------------- tag::statement-switch-consumers[]
+
+[#statement-handoff]
+=== Downstream Consumers, Active T4 Switch, and Closing Witness
+
+[horizontal,labelwidth=26,itemwidth=74]
+Track 7 `infra/omni`:: Orchestrates `omnicheck` & `omnitool` under content-SHA256 tool stamps and
+`9` downward-DAG per-domain slice batons (`target/test_batons/`).
+Staged `omniscaffold/`:: Future template instantiator & block copier consuming the verified `146`
+living schemas and `27` Option A `fmt` profiles (`validator/omniscaffold/`).
+Track 0 Silicon Bedrock:: Consumes `omnicheck c`, `asm`, `ld`, `fmt`, `toml`, `tablet`, and `seal`
+during upcoming Post-Wave-D `prelude/` modularization (`1A+2A+3B`) and Floor `0 -> 6` URUO passes.
+Crate Companions:: Pairs 1:1 with link:README.md[README.md], link:Cargo.toml[Cargo.toml],
+link:cargo.slate[cargo.slate], link:src/registry.toml[src/registry.toml], and
+xref:../../TRACK.adoc[TRACK.adoc].
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** `0x7FFF` crate baton, `306/306` `.rs` `+1:STANDARD`, `5` caches, Mode A/B
+  (`1,221`/`1,215`) & `ALGO-02 V2` seals all verified green.
+* **`0:AWAIT`:** Mode B cloud sandbox running public checks cleanly while deferring V2 minting.
+* **`-1:ROLLBACK`:** Any framing drift, clippy/doc warning, or DAR fault returns to single-block
+  repair and re-verification.
+* **`NULL:HALT`:** Any external crate, `unsafe` block, tampered seal, or `cipher.rs` ledger leak
+  hard-locks the gate immediately.
+
+[quote, "Exodus 9:5 (WEB) -- Derived Block 5 Third Key [C7.46[-0+-0]]"]
+____
+Yahweh appointed a set time, saying, "Tomorrow Yahweh shall do this thing in the land."
+____
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: APPENDIX A & BIBLIOGRAPHY ]------------------------------- tag::statement-back-matter[]
+
+[appendix]
+[#appendix-cli-cheatsheet]
+== Everyday Operator CLI Cheatsheet (`omnicheck` & `omnitool`)
+
+.Compact Daily Commands (Run From `omnicode/`)
+[source,bash]
+----
+BIN="./target/release/omnicheck"
+TOOL="./target/release/omnitool"
+
+"$BIN" status                              # Telemetry & self-audit
+"$BIN" auditors                            # List 25 auditors / 27 fmt
+"$BIN" rules -v                            # Verify 7 rule twins
+"$BIN" fmt --check validator/omnicheck/src # Check 143+1 Option A
+"$BIN" fmt --write <file>                  # Apply Tier-1 padding
+"$BIN" --block asm validator/templates/asm
+"$BIN" --block ld validator/templates/ld
+"$BIN" --block omni validator/templates/omni
+"$BIN" seal --study "plumb line" --unclaimed
+"$BIN" seal --verify <file...>             # Verify ALGO-02 V2 seals
+"$TOOL" stages && "$TOOL" gate             # List stages & run gate
+----
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[omnicode_rust2024,1]]] The Rust Project Developers. _The Rust Edition Guide: Rust 2024_.
+  Rust Foundation Documentation, 2024.
+* [[[omnicode_algo02,2]]] CreativeWorkzStudio LLC (Seanje Lenox-Wise & Silas Oren). _ALGO-02:
+  Scripture Dual-Witness Hash Ledger Algorithm & Mode A/B Specification_. OmniCode BIOS, 2026.
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// WHY: Everyday builders and Systems architects confirm Block 5 matches Block 1 and V2 seals 1:1.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Exodus 9:5 (open:WEB) [C7.46[-0+-0]]
+// :scripture-third-key-text: "Yahweh appointed a set time, saying, \"Tomorrow Yahweh shall do
+//   this thing in the land.\""
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

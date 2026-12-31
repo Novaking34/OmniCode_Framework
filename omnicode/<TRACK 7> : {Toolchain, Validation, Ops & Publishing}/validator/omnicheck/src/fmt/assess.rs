@@ -299,7 +299,8 @@ pub(super) fn is_segment_option_a_framed(                                       
         let wide_cap = is_hull_cap_candidate(t)                                                                      // | || [B.1] SEG_WC0   ||
             && t.len() >= profile.room_right_idx                                                                     // | || [B.1] SEG_WC1   ||
             && t.len() != LEGACY_VAULT_COLS;                                                                         // | || [B.1] SEG_WC2   ||
-        let framed_rail = (t.ends_with("||") || detect_framed_code_rail(t).is_some())                                // | || [B.1] SEG_FR0   ||
+        let framed_rail = (t.ends_with("||") || t.ends_with("|| */")                                                 // | || [B.1] SEG_FR0A  ||
+            || detect_framed_code_rail(t).is_some())                                                                 // | || [B.1] SEG_FR0   ||
             && t.len().abs_diff(profile.target_cols) <= tolerance;                                                   // | || [B.1] SEG_FR1   ||
         wide_cap || framed_rail                                                                                      // | || [B.1] SEG_OR    ||
     })                                                                                                             // ==| || [B.1] SEG_RET   ||

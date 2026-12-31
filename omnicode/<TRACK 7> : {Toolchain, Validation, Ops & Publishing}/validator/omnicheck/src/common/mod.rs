@@ -500,9 +500,10 @@ pub use self::paths::{                                                          
     PATHS_FLAG_JSONC, PATHS_FLAG_SHELL, PATHS_FLAG_TEMPLATES, PATHS_MAX_REL_DEPTH, PATHS_MODULE_ID,                  // | || [B.1] EXP_P2B   ||
     PATHS_REV, PATHS_SEALED, PathsFlightCard, PathsProofSheet, PathsStatus, can_commit_paths_card,                   // | || [B.1] EXP_P3    ||
     commit_normalized_ext, eval_path_target_status, execute_path_check, has_parent_traversal,                        // | || [B.1] EXP_P4    ||
-    is_c_sub_orchestrator_path, is_cargo_config_toml_path, is_cargo_manifest_toml_path,                              // | || [B.1] EXP_P5    ||
-    is_cargo_strict_toml_path, is_cmake_module_path, is_json_path, is_jsonc_path,                                    // | || [B.1] EXP_P6    ||
-    is_makefile_forwarder_path, is_paths_ready, is_shell_script_path, is_template_schema_buffer,                     // | || [B.1] EXP_P7    ||
+    is_asm_path, is_c_sub_orchestrator_path, is_cargo_config_toml_path,                                              // | || [B.1] EXP_P5    ||
+    is_cargo_manifest_toml_path, is_cargo_strict_toml_path, is_cmake_module_path, is_gas_asm_path,                   // | || [B.1] EXP_P6    ||
+    is_json_path, is_jsonc_path, is_linker_script_path, is_makefile_forwarder_path,                                  // | || [B.1] EXP_P6B   ||
+    is_nasm_asm_path, is_paths_ready, is_shell_script_path, is_template_schema_buffer,                               // | || [B.1] EXP_P7    ||
     is_templates_dir_path, lower_extension, paths_flight_card, paths_proof_sheet, paths_self_audit,                  // | || [B.1] EXP_P8    ||
     paths_static_proof, paths_status, paths_triad_gate, project_paths_diag_tag,                                      // | || [B.1] EXP_P9    ||
     project_paths_rail_label, project_paths_tryte5,                                                                  // | || [B.1] EXP_P10   ||

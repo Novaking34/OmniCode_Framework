@@ -123,13 +123,13 @@ validator crates never tangle with legacy host scaffolding or opaque scripts:
   only (`python_allowed = false`).
 * *Honest Active vs. Staged Separation:* Today, *Track 0* (Wave D closed: `103/103` headers, `0`
   stubs, `88` Stage-5 schema files, `328` valves, `599` error codes, `117` CTest probes), *Track 3*
-  (`KJV`/`WEB` Scripture Bedrock), *Track 7* (minimal-root `omnicheck` Rungs `0..8` + Wings
-  `7A..7C` `0x07FF` at Option A `+1:STANDARD`: `23` auditors, `131/131` `v0.2.0-dev` living
-  templates across `16` families, `24` `fmt` profiles / `108` embedded, Mode A/B `scripture/`, `7`
-  rule pairs, staged `validator/omniscaffold/`, Go `omni` conductor with downward-DAG slice
+  (`KJV`/`WEB` Scripture Bedrock), *Track 7* (minimal-root `omnicheck` Rungs `0..12` + Wings
+  `7A..7C` `0x7FFF` at Option A `+1:STANDARD`: `294/294` crate `.rs`, `346` DAR codes, `32` CLI
+  verbs, `23` auditors, `131/131` `v0.2.0-dev` living templates across `16` families, `24` `fmt`
+  profiles / `108` embedded, Mode A/B `scripture/`, `7` rule pairs, `7` `omnitool` stages,
+  `README.md`, staged `validator/omniscaffold/`, Go `omni` conductor with downward-DAG slice
   batons), the *8-Floor CMake House*, V2-sealed *Makefiles*, and the *Portable Cognitive BIOS*
-  (`.agents/`) are active; final-stretch Rungs `9..11` (`cli/`, `lib.rs`, `main.rs`, `omnitool`),
-  `infra/omni/` uplift, and Tracks `1, 2, 4, 5, 6` remain staged cleanly.
+  (`.agents/`) are active; `infra/omni/` uplift and Tracks `1, 2, 4, 5, 6` remain staged cleanly.
 * *Literacy Contract:* Every volume explicitly separates *`[STANDARD OS BEDROCK]`* (universal PC
   physics, POSIX `/proc`, C ABI, CMake/Cargo) from *`[OMNICODE ENHANCEMENT]`* (balanced ternary
   `T4`, `5-Block Rev 5`, `FNP/1`, `DAR`, `ALGO-02`, and `cornerstone_cartridge_v1`).
@@ -153,9 +153,10 @@ green stages in `O(1)` while re-running any modified seam.(((Build, Earned Baton
   verified green on disk.
 * [*] Workspace `.cargo/`, `8-Floor CMake House` (`cmake/`), V2-sealed `Makefile` pair, and Track
   7 `14` rule files (`7` pairs) + `131/131` upgraded `v0.2.0-dev` living templates across `16`
-  families (`24` `fmt` profiles / `108` embedded, minimal-root `omnicheck` Rungs `0..8` + Wings
-  `7A..7C` `0x07FF`, `23` auditors, 4-stage Clean Water Filter `0x07FE`, `1,113` Mode A / `1,107`
-  Mode B Rust + `13` Go `-race` tests) verified at `0` errors.
+  families (`24` `fmt` profiles / `108` embedded, minimal-root `omnicheck` Rungs `0..12` + Wings
+  `7A..7C` `0x7FFF`, `294/294` crate `.rs`, `23` auditors, `346` DAR codes, `32` CLI verbs,
+  4-stage Clean Water Filter `0x0FFE`, `1,173` Mode A / `1,167` Mode B Rust + `13` Go `-race`
+  tests) verified at `0` errors.
 * [ ] Post-Wave-D slow block-by-block C header polish and Track `1..6` runtime graduation stay
   honestly parked at `0:AWAIT`.
 
@@ -229,13 +230,14 @@ drivers -> security -> services -> bridges`).
 | *Vol 7*
 | *Active*
 | xref:{t7-spec}[Track 7: Toolchain, Validation, Ops & Publishing]
-| Minimal-root Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Mode A/B
-`scripture/`, `23` auditors, Rungs `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD`,
-in-process template cache, 4-stage Clean Water Filter `0x07FE`, `1,113` Mode A / `1,107` Mode B
-tests) + `omnitool`, staged `omniscaffold/`, `7` rule pairs (`14` files), `131/131` `v0.2.0-dev`
-living templates across `16` families (`24` `fmt` profiles / `108` embedded), Go `1.26.8` `omni`
-conductor (`baton.go` downward-DAG slice batons, `13` `-race` tests) & publishing (`standards ->
-validator -> publishing -> infra -> archives`). Final-stretch Rungs `9..11` uplift `cli/` & roots.
+| Minimal-root Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, `346` DAR codes,
+Mode A/B `scripture/`, `23` auditors, `32` CLI verbs, Rungs `0..12` + Wings `7A..7C` `0x7FFF` at
+Option A `+1:STANDARD`, `294/294` crate `.rs`, in-process template cache, `README.md`, 4-stage
+Clean Water Filter `0x0FFE`, `1,173` Mode A / `1,167` Mode B tests) + `omnitool` (`7` stages),
+staged `omniscaffold/`, `7` rule pairs (`14` files), `131/131` `v0.2.0-dev` living templates
+across `16` families (`24` `fmt` profiles / `108` embedded), Go `1.26.8` `omni` conductor
+(`baton.go` downward-DAG slice batons, `13` `-race` tests) & publishing (`standards -> validator
+-> publishing -> infra -> archives`).
 |===
 // ------------------------------------------------------------------------- end::omnicode-volumes[]
 // ---[ T.2: WORKSPACE BUILD SPINE ]------------------------------------------ tag::omnicode-spine[]
@@ -383,14 +385,14 @@ This cover contract is falsified (`-1:ROLLBACK` or `NULL:HALT`) if any of the fo
 == Closing Statement: Active T4 Switch and Connected Anchors
 
 * **`+1:PROCEED`:** Track `0` Wave D bedrock (`103/103` headers, `117` CTest probes), Track `3`
-  Scripture store, Track `7` minimal-root `omnicheck` Rungs `0..8` + Wings `7A..7C` (`0x07FF`
-  Option A `+1:STANDARD`, `23` auditors, `131/131` templates across `16` families, `24` `fmt`
-  profiles / `108` embedded, 4-stage Clean Water Filter `0x07FE`, `1,113` Mode A / `1,107` Mode B
-  Rust + `13` Go `-race` tests with downward-DAG slice batons, staged `omniscaffold/`), the
-  `8-Floor CMake House`, V2-sealed Makefiles & `README.{adoc,md}`, and `.agents/` BIOS are green.
-* **`0:AWAIT`:** Final-stretch Rungs `9..11` (`cli/`, `lib.rs`, `main.rs`, `omnitool`),
-  `infra/omni/` uplift, staged organic skeletons (`Tracks 1, 2, 4, 5, 6`), and Post-Wave-D polish
-  hold calmly in equilibrium.
+  Scripture store, Track `7` minimal-root `omnicheck` Rungs `0..12` + Wings `7A..7C` (`0x7FFF`
+  Option A `+1:STANDARD`, `294/294` crate `.rs`, `346` DAR codes, `32` CLI verbs, `23` auditors,
+  `131/131` templates across `16` families, `24` `fmt` profiles / `108` embedded, `7` `omnitool`
+  stages, `README.md`, 4-stage Clean Water Filter `0x0FFE`, `1,173` Mode A / `1,167` Mode B Rust +
+  `13` Go `-race` tests with downward-DAG slice batons, staged `omniscaffold/`), the `8-Floor
+  CMake House`, V2-sealed Makefiles & `README.{adoc,md}`, and `.agents/` BIOS are green.
+* **`0:AWAIT`:** Staged `omniscaffold/`, `infra/omni/` uplift, staged organic skeletons (`Tracks
+  1, 2, 4, 5, 6`), and Post-Wave-D polish hold calmly in equilibrium.
 * **`-1:ROLLBACK` / `NULL:HALT`:** Any broken link, stale count, operational Python script, or
   invalid `ALGO-02` seal blocks release before inconsistency reaches published volumes.
 // ---------------------------------------------------------------- end::statement-premise-verdict[]

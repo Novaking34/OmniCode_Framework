@@ -974,7 +974,8 @@ fn scan_block5_slice(                                                           
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);                                           // | || [B.2] SB5_CL    ||
         parse_closing_contract_directives(raw_line, &clean, &mut prof.declared_contract);                            // | || [B.2] SB5_CD    ||
         if prof.detected_vault_cols == rules.vault_cols                                                              // | || [B.2] SB5_BG    ||
-            && raw_line.ends_with("||                 ||")                                                           // | || [B.2] SB5_BG0   ||
+            && (raw_line.ends_with("||                 ||")                                                          // | || [B.2] SB5_BG0   ||
+                || raw_line.ends_with("||                 || */"))                                                   // | || [B.2] SB5_BG0B  ||
         {                                                                                                            // | || [B.2] SB5_BGB   ||
             prof.blank_gutter_lines += 1;                                                                            // | || [B.2] SB5_BG1   ||
         }                                                                                                            // | || [B.2] SB5_BGE   ||
@@ -1077,6 +1078,9 @@ fn scan_block5_slice(                                                           
         prof.has_content = true;                                                                                     // | || [B.2] SB5_HC    ||
         if !prof.has_140_frame { prof.has_legacy_active_code = true; }                                               // | || [B.2] SB5_LG    ||
         let alow = active.to_ascii_lowercase();                                                                      // | || [B.2] SB5_ALW   ||
+        if matches!(kind, MetadataFileKind::Asm | MetadataFileKind::Ld)                                              // | || [B.2] SB5_AL0   ||
+            && (alow.contains("flight_card") || alow.contains("_fc_"))                                               // | || [B.2] SB5_AL1   ||
+        { prof.observed_flight_card = true; }                                                                        // | || [B.2] SB5_AL2   ||
         if kind == MetadataFileKind::Shell { inspect_shell_block5_line(active, prof); }                              // | || [B.2] SB5_SH    ||
         if has_closing_block_leak(&alow, kind) { prof.has_block_leakage = true; }                                    // | || [B.2] SB5_LK    ||
         scan_closing_profiles_and_state(                                                                             // | || [B.2] SB5_PF    ||
@@ -1586,6 +1590,20 @@ fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option
         }                                                                                                            // | || [B.2] EAC_CD2E  ||
         return Some(c);                                                                                              // | || [B.2] EAC_CD3   ||
     }                                                                                                                // | || [B.2] EAC_CDE   ||
+    if matches!(kind, MetadataFileKind::Asm | MetadataFileKind::Ld) {                                                // | || [B.2] EAC_AL0   ||
+        let mut c = raw_line;                                                                                        // | || [B.2] EAC_AL1   ||
+        for sep in ["; ==| ||", "; | ||", "/* ==| ||", "/* | ||", "// | ||"] {                                       // | || [B.2] EAC_AL2   ||
+            if let Some((l, _)) = c.split_once(sep) { c = l; break; }                                                // | || [B.2] EAC_AL3   ||
+        }                                                                                                            // | || [B.2] EAC_AL4   ||
+        let c = c.trim();                                                                                            // | || [B.2] EAC_AL5   ||
+        let is_cpp = c.starts_with("#include") || c.starts_with("#define")                                           // | || [B.2] EAC_AL6   ||
+            || c.starts_with("#if") || c.starts_with("#endif");                                                      // | || [B.2] EAC_AL7   ||
+        let is_asm_hash = kind == MetadataFileKind::Asm && c.starts_with('#') && !is_cpp;                            // | || [B.2] EAC_AL7B  ||
+        if c.is_empty() || c.starts_with(';') || c.starts_with("/*") || c.starts_with('*')                           // | || [B.2] EAC_AL8   ||
+            || c.starts_with("//") || is_asm_hash                                                                    // | || [B.2] EAC_AL9   ||
+        { return None; }                                                                                             // | || [B.2] EAC_ALA   ||
+        return Some(c);                                                                                              // | || [B.2] EAC_ALB   ||
+    }                                                                                                                // | || [B.2] EAC_ALE   ||
     let c = raw_line.split_once("# | ||").map_or(raw_line, |(l, _)| l).trim();                                       // | || [B.2] EAC_HS0   ||
     if c.is_empty() || c.starts_with('#') { return None; }                                                           // | || [B.2] EAC_HS1   ||
     let act = strip_unquoted_hash(c).trim();                                                                         // | || [B.2] EAC_HS2   ||
@@ -1627,6 +1645,10 @@ fn has_closing_block_leak(alow: &str, kind: MetadataFileKind) -> bool {         
             || tr.starts_with("add_test(")                                                                           // | || [B.2] HCL_CM2B  ||
             || (tr.starts_with("omnicode_add_") && tr.contains("_probe("));                                          // | || [B.2] HCL_CM3   ||
     }                                                                                                                // | || [B.2] HCL_CME   ||
+    if kind == MetadataFileKind::Asm {                                                                               // | || [B.2] HCL_AS0   ||
+        return tr.starts_with("%error") || tr.starts_with(".error")                                                  // | || [B.2] HCL_AS1   ||
+            || tr.ends_with("_self_audit:");                                                                         // | || [B.2] HCL_AS2   ||
+    }                                                                                                                // | || [B.2] HCL_ASE   ||
     false                                                                                                            // | || [B.2] HCL_FL    ||
 }                                                                                                                    // | || [B.2] FN_HCLE   ||
 /**
@@ -1828,6 +1850,26 @@ fn validate_closing_class_value(                                                
                     "(allowed: [\"config\", \"tooling\"])"), s));                                                    // | || [B.3] VCC_JC4C  ||
             }                                                                                                        // | || [B.3] VCC_JC5   ||
         }                                                                                                            // | || [B.3] VCC_JCE   ||
+        MetadataFileKind::Asm => {                                                                                   // | || [B.3] VCC_AS0   ||
+            let subs = &["nasm", "gas", "boot", "probe", "include"][..];                                             // | || [B.3] VCC_AS1   ||
+            if root != "asm_closing" {                                                                               // | || [B.3] VCC_AS2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_AS3   ||
+                    "@closing_contract declares unknown ASM class '{v}' (expected asm_closing.*)"));                 // | || [B.3] VCC_AS4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VCC_AS5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_AS6   ||
+                    "@closing_contract declares unknown ASM subclass '{s}' ({subs:?})"));                            // | || [B.3] VCC_AS7   ||
+            }                                                                                                        // | || [B.3] VCC_AS8   ||
+        }                                                                                                            // | || [B.3] VCC_ASE   ||
+        MetadataFileKind::Ld => {                                                                                    // | || [B.3] VCC_LD0   ||
+            let subs = &["linker", "kernel", "firmware", "script"][..];                                              // | || [B.3] VCC_LD1   ||
+            if root != "ld_closing" {                                                                                // | || [B.3] VCC_LD2   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_LD3   ||
+                    "@closing_contract declares unknown LD class '{v}' (expected ld_closing.*)"));                   // | || [B.3] VCC_LD4   ||
+            } else if let Some(s) = sub && !subs.contains(&s) {                                                      // | || [B.3] VCC_LD5   ||
+                prof.contradictions.push(format!(                                                                    // | || [B.3] VCC_LD6   ||
+                    "@closing_contract declares unknown LD subclass '{s}' ({subs:?})"));                             // | || [B.3] VCC_LD7   ||
+            }                                                                                                        // | || [B.3] VCC_LD8   ||
+        }                                                                                                            // | || [B.3] VCC_LDE   ||
         MetadataFileKind::Generic | MetadataFileKind::Adoc | MetadataFileKind::Md => {}                              // | || [B.3] VCC_GN    ||
         MetadataFileKind::Cmake => validate_cmake_closing_class(                                                     // | || [B.3] VCC_CM    ||
             v, root, sub, cmake_mod, rules, prof),                                                                   // | || [B.3] VCC_CM1   ||

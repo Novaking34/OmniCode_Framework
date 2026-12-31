@@ -583,6 +583,12 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "makefile_require_oneshell" => {                                                                         // | || [B.2] LP_44A    ||
                 out.makefile_require_oneshell = parse_bool_field(&v, &k)?;                                           // | || [B.2] LP_44B    ||
             }                                                                                                        // | || [B.2] LP_44E    ||
+            "asm_dialects" => out.asm_dialects = split_tablet_pipe_list(&v),                                         // | || [B.2] LP_45     ||
+            "asm_require_wx_stack" => out.asm_require_wx_stack = parse_bool_field(&v, &k)?,                          // | || [B.2] LP_46     ||
+            "asm_zero_heap" => out.asm_zero_heap = parse_bool_field(&v, &k)?,                                        // | || [B.2] LP_47     ||
+            "ld_require_entry" => out.ld_require_entry = parse_bool_field(&v, &k)?,                                  // | || [B.2] LP_48     ||
+            "ld_forbid_rwx_phdr" => out.ld_forbid_rwx_phdr = parse_bool_field(&v, &k)?,                              // | || [B.2] LP_49     ||
+            "ld_require_sections" => out.ld_require_sections = parse_bool_field(&v, &k)?,                            // | || [B.2] LP_50     ||
             _ => {}                                                                                                  // | || [B.2] LP_OT     ||
         }                                                                                                            // | || [B.2] LP_ME     ||
     }                                                                                                                // | || [B.2] LP_LE     ||

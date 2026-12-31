@@ -577,7 +577,8 @@ fn collect_audit_gaps(                                                          
     }                                                                                                                // | || [B.2] CAG_QT2F  ||
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::Makefile                  // | || [B.2] CAG_CD0   ||
         | MetadataFileKind::C | MetadataFileKind::Rust                                                               // | || [B.2] CAG_CD1   ||
-        | MetadataFileKind::Go | MetadataFileKind::Shell)                                                            // | || [B.2] CAG_CD1B  ||
+        | MetadataFileKind::Go | MetadataFileKind::Shell                                                             // | || [B.2] CAG_CD1B  ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] CAG_CD1C  ||
         && profile.has_140_frame                                                                                     // | || [B.2] CAG_CD2   ||
     {                                                                                                                // | || [B.2] CAG_CD3   ||
         if !profile.declared_contract.contains_key("class") {                                                        // | || [B.2] CAG_CD4   ||
@@ -673,7 +674,8 @@ fn collect_v02_audit_gaps(                                                      
         MetadataFileKind::Toml | MetadataFileKind::Slate | MetadataFileKind::Frame                                   // | || [B.2] V02_T0B   ||
         | MetadataFileKind::Tablet | MetadataFileKind::Cmake | MetadataFileKind::Makefile                            // | || [B.2] V02_T1    ||
         | MetadataFileKind::C | MetadataFileKind::Rust | MetadataFileKind::Go                                        // | || [B.2] V02_T2    ||
-        | MetadataFileKind::Shell | MetadataFileKind::Jsonc);                                                        // | || [B.2] V02_T2B   ||
+        | MetadataFileKind::Shell | MetadataFileKind::Jsonc                                                          // | || [B.2] V02_T2B   ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld);                                                             // | || [B.2] V02_T2C   ||
     if !tracked || !profile.has_140_frame { return; }                                                                // | || [B.2] V02_SK    ||
     if let Some(cls) = profile.declared_contract.get("class").map(String::as_str) {                                  // | || [B.2] V02_C0    ||
         if kind == MetadataFileKind::Tablet && !cls.starts_with("tablet_audit.") {                                   // | || [B.2] V02_C1    ||

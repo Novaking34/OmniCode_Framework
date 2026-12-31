@@ -26,7 +26,7 @@
 # || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -35,7 +35,7 @@
 # || | ---[ M.4.1: Architectural Role, Chassis Envelope & Structural Seams ]------------------------------------------- | || [M.4.1] ROLE_SM ||
 # || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.4.1.a   ||
 # || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                           | || [M.4] SYSTEM    ||
-# || | @role          Declare Colon-Free Workspace Aliases, Track Manifests & 19-Floor CMake/Ninja Build Presets        | || [M.4] ROLE      ||
+# || | @role          Declare Colon-Free Workspace Aliases, Track Manifests & 10-Floor CMake/Ninja Build Presets        | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Target)                                            | || [M.4] MATURITY  ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero-deps | zero_shebang                           | || [M.5] PROFILE   ||
 # || | @scale         O(T + P) over workspace Tracks and configured CMake preset entries                                | || [M.5] SCALE     ||
@@ -61,15 +61,15 @@
 # ||   :   number according to the ordinance concerning them, continually before Yahweh;" [C45.79[-+++0]]               : || [Z:-1] LIGHT+   ||
 # ||   :   Coordinates: [C75.207[+0+--]] (Isaiah 40:12) | [C45.79[-+++0]] (1 Chronicles 23:31) dual-witness anchor      : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Exact measured presets preserve clean workspace builds without hard-coded local paths.          : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:ea6ca0acac7431b92786733e:aeda029ca6b6b405f8a54cc8c06a59f0655e6a8601f9fabb       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:f6d7f0a90506d699e12bf327:97aafadcee27fda57c5b59cab47dcfb49c25fbcb505ddead       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Keeps all build folders, Track short names (`t0`, `t7`), and compiler choices in one  : || [M.8] HUMAN     ||
 # ||   :     readable file so you can type `omni build t0` instead of remembering long CMake commands.                  : || [M.8] HUMAN+    ||
-# ||   :   For Intermediate Developers: Organizes 3 tiers, 2 surfaces, 2 tracks & 4 GCC/Clang Ninja presets across      : || [M.8] INTERMED  ||
-# ||   :     19 Track 0 CTest floors (`target/.aliases/track0`) cleanly inside `v0.2.0` Subsection->Group walls.        : || [M.8] INTERMED+ ||
+# ||   :   For Intermediate Developers: Organizes 3 tiers, 2 surfaces, 2 tracks & 7 GCC/Clang Ninja presets across      : || [M.8] INTERMED  ||
+# ||   :     Track 0 (`117` probes) & Track 7 (`10` probes) cleanly inside `v0.2.0` Subsection->Group walls.            : || [M.8] INTERMED+ ||
 # ||   :   For Senior Engineers & CPI-SI Agents: Replaces host-coupled CMakePresets.json with an Option A W^X TOML      : || [M.8] ENGINE    ||
 # ||   :     contract parsed cleanly by zero-dep Go 1.26 (`internal/presets`), binding decoupled `.aliases/` symlinks.  : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
@@ -245,7 +245,7 @@ alias = "track7"                                                                
 track_number = 7                                                                                                      # | || [B.3.1] T7_NUM  ||
 dir_prefix = "<TRACK 7>"                                                                                              # | || [B.3.1] T7_PRE  ||
 kind = "rust_go"                                                                                                      # | || [B.3.1] T7_KND  ||
-cmake_preset = ""                                                                                                     # | || [B.3.1] T7_PRST ||
+cmake_preset = "track7-gcc-ninja"                                                                                     # | || [B.3.1] T7_PRST ||
 cargo_manifest = "validator/omnicheck/Cargo.toml"                                                                     # | || [B.3.1] T7_CRG  ||
 go_module = "infra/omni"                                                                                              # | || [B.3.1] T7_GO   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -293,14 +293,43 @@ c_compiler = "clang"                                                            
 cxx_compiler = "clang++"                                                                                              # | || [B.4.2] CP3_CXX ||
 build_type = "Release"                                                                                                # | || [B.4.2] CP3_TYP ||
 use_alias = true                                                                                                      # | || [B.4.2] CP3_ALS ||
+# || | ---[ B.4.3: Track 7 Debug & Release Ninja Presets (10 Polyglot Probes) ]---------------------------------------- | || [B.4.3] T7_CFG  ||
+# || | - - [ Group B.4.3.a: Track 7 GCC, Clang & Release Presets ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.4.3.a   ||
+[[cmake_presets]]                                                                                                     # | || [B.4.3] CP_4    ||
+name = "track7-gcc-ninja"                                                                                             # | || [B.4.3] CP4_NM  ||
+track = "t7"                                                                                                          # | || [B.4.3] CP4_TRK ||
+generator = "Ninja"                                                                                                   # | || [B.4.3] CP4_GEN ||
+build_dir = "target/cmake_track7"                                                                                     # | || [B.4.3] CP4_BDR ||
+c_compiler = "gcc"                                                                                                    # | || [B.4.3] CP4_CC  ||
+cxx_compiler = "g++"                                                                                                  # | || [B.4.3] CP4_CXX ||
+build_type = "Debug"                                                                                                  # | || [B.4.3] CP4_TYP ||
+use_alias = true                                                                                                      # | || [B.4.3] CP4_ALS ||
+[[cmake_presets]]                                                                                                     # | || [B.4.3] CP_5    ||
+name = "track7-clang-ninja"                                                                                           # | || [B.4.3] CP5_NM  ||
+track = "t7"                                                                                                          # | || [B.4.3] CP5_TRK ||
+generator = "Ninja"                                                                                                   # | || [B.4.3] CP5_GEN ||
+build_dir = "target/cmake_track7_clang"                                                                               # | || [B.4.3] CP5_BDR ||
+c_compiler = "clang"                                                                                                  # | || [B.4.3] CP5_CC  ||
+cxx_compiler = "clang++"                                                                                              # | || [B.4.3] CP5_CXX ||
+build_type = "Debug"                                                                                                  # | || [B.4.3] CP5_TYP ||
+use_alias = true                                                                                                      # | || [B.4.3] CP5_ALS ||
+[[cmake_presets]]                                                                                                     # | || [B.4.3] CP_6    ||
+name = "track7-gcc-ninja-release"                                                                                     # | || [B.4.3] CP6_NM  ||
+track = "t7"                                                                                                          # | || [B.4.3] CP6_TRK ||
+generator = "Ninja"                                                                                                   # | || [B.4.3] CP6_GEN ||
+build_dir = "target/cmake_track7_release"                                                                             # | || [B.4.3] CP6_BDR ||
+c_compiler = "gcc"                                                                                                    # | || [B.4.3] CP6_CC  ||
+cxx_compiler = "g++"                                                                                                  # | || [B.4.3] CP6_CXX ||
+build_type = "Release"                                                                                                # | || [B.4.3] CP6_TYP ||
+use_alias = true                                                                                                      # | || [B.4.3] CP6_ALS ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
 # ||   + - [ B.5: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Keeps Track definitions and GCC/Clang CMake build recipes clean and portable.           : || [B.5] HUMAN     ||
-# ||   : For Intermediate Developers: Groups 3 tiers, 2 surfaces, 2 tracks & 4 Debug/Release Ninja presets cleanly into : || [B.5] INTERMED  ||
-# ||   :   6 subsections/groups covering all 19 Track 0 CTest floors and Track 7 Go/Rust baton lanes.                   : || [B.5] INTERMED+ ||
-# ||   : For Senior Engineers & CPI-SI Agents: Binds 3 tiers, 2 surfaces, 2 tracks & 4 Ninja presets cleanly.           : || [B.5] ENGINE    ||
+# ||   : For Intermediate Developers: Groups 3 tiers, 2 surfaces, 2 tracks & 7 Debug/Release Ninja presets cleanly into : || [B.5] INTERMED  ||
+# ||   :   7 subsections/groups covering Track 0 (`117` probes) and Track 7 (`10` probes) baton lanes.                  : || [B.5] INTERMED+ ||
+# ||   : For Senior Engineers & CPI-SI Agents: Binds 3 tiers, 2 surfaces, 2 tracks & 7 Ninja presets cleanly.           : || [B.5] ENGINE    ||
 # ||   : @body_contract class=toml_body.config | archetype=data_contract | tiers=3 | surfaces=2 | no_leak=true          : || [B.5] CONTRACT  ||
-# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                                 : || [B.5] CONTR_2   ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=7 | groups=7                                 : || [B.5] CONTR_2   ||
 # ||   : Body preset tables sealed with 0 blank gutters, DOC & subsections inside 143+1 cols; yielding to Block 4.      : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -357,7 +386,7 @@ omnicheck_toml = "../../../target/release/omnicheck toml data/presets/presets.to
 omnicheck_seal = "../../../target/release/omnicheck seal --verify data/presets/presets.toml"                          # | || [A.3.1] SEALCHK ||
 omnicheck_fmt = "../../../target/release/omnicheck fmt -v --check data/presets/presets.toml"                          # | || [A.3.1] FMT_CHK ||
 go_test_presets = "go test ./internal/presets ./tests/unit"                                                           # | || [A.3.1] GOTEST  ||
-relational_invariant = "presets.toml (tiers=3, surfaces=2, tracks=2, presets=4) == internal/presets"                  # | || [A.3.1] REL_INV ||
+relational_invariant = "presets.toml (tiers=3, surfaces=2, tracks=2, presets=7) == internal/presets"                  # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
@@ -465,7 +494,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks runner presets for O
 # || | - - [ Group C.3.1.a: Proof Sheet & Coordinate Reconciliation ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.3.1.a   ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.4 (3 tiers | 2 surfaces | 2 tracks | 4 presets)"                                           # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.4 (3 tiers | 2 surfaces | 2 tracks | 7 presets)"                                           # | || [C.3.1] BODY    ||
 coordinate = "v0.2.0-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||

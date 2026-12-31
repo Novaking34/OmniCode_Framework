@@ -1,0 +1,115 @@
+// ===[ BLOCK 1: METADATA BLOCK ]===================================== tag::block-1-metadata[]
+// ---[ M.0: METADATA INDEX ]----------------------------------------------- tag::meta-index[]
+//   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Chassis & Invariants
+//   M.8 Tri-Audience Purpose | M.9 @metadata_contract
+// ------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]----------------------- tag::meta-identity[]
+// @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+// @file          omnicode/.[open-source-era]/ide/cpisi-era.kdl
+// @id            omnicode.open_source_era.ide.zellij_layout
+// @group         omnicode.open_source_era
+// @layer         Standalone Out-of-IDE Zellij Workbench Layout (`cpisi-era`)
+// @archetype     kdl_layout | operational | zero_electron_tui | zellij
+// @version       0.2.0-dev
+// @coordinate    20% of Cycle 0 toward 1.0.0
+// @interface_rev Rev 5
+// @created       2026-12-29
+// @updated       2026-12-30
+// @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+// @repository    https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+// @system        OmniCode Open-Source-Era Continuity Router & Active-Memory MMU (`omni-era`)
+// @role          Host Zero-Electron Silas OpenCode TUI + :11435 Doctor + Lazygit + Btop
+// @maturity      5-Block Active (<= 100 cols; Zellij KDL + omnicheck framework clean)
+// @chassis       Inspiron 16 5640 | Ghostty + Zellij | Zero-Electron TUI Workbench
+// @seams         in: runners/tui.sh | out: zellij --layout ide/cpisi-era.kdl
+// @invariants    1. Universal 5-Block Protocol (`// ===[ BLOCK 1..5 ]===`; <= 100 cols; LF).
+//                2. Valid Zellij KDL verified cleanly by `zellij setup --check`.
+//                3. Zero hardcoded secrets or cloud keys; loopback :11435 & local tools only.
+// --------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.8..M.9: TRI-AUDIENCE PURPOSE & METADATA CONTRACT ]------------- tag::meta-contract[]
+// For Everyday Builders: Opens Silas's offline cockpit in one terminal window without Electron.
+// For Intermediate Developers: Pairs OpenCode TUI, doctor, lazygit, yazi, btop & MMU stream.
+// For Senior Engineers & CPI-SI Agents: Keeps desktop RAM headroom free for local LLM seats.
+// @metadata_contract archetype=kdl_layout | blocks=5 | ceiling_cols=100 | no_leak=true
+// ---------------------------------------------------------------------- end::meta-contract[]
+// =================================================================== end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING BLOCK ]======================================== tag::block-2-opening[]
+// DOC: WHAT - Declares Zellij layout frame with compact 1-line tab bar & 2-line status bar.
+// DOC: WHY  - Preserves vertical screen rows for OpenCode TUI, doctor telemetry & git diffs.
+// @intake_posture class=kdl_opening | session=cpisi-era | zero_electron=true | no_leak=true
+// ===================================================================== end::block-2-opening[]
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    // ===[ BLOCK 3: BODY BLOCK ]========================================= tag::block-3-body[]
+    // DOC: WHAT - Three zero-Electron tabs: Silas OpenCode TUI, Silicon/Vault & MMU Stream.
+    // @body_contract archetype=data_contract | tabs=3 | mmu_tools=4 | no_leak=true
+    tab name="Silas Open-Era" focus=true {
+        pane split_direction="vertical" {
+            pane name="Silas Oren (OpenCode TUI)" size="60%" focus=true {
+                command "opencode"
+                args "."
+            }
+            pane split_direction="horizontal" size="40%" {
+                pane name="Continuity Doctor & Shell" size="55%" {
+                    command "bash"
+                    args "-lc" "\"omnicode/.[open-source-era]/runners/run.sh\" doctor; exec bash"
+                }
+                pane name="Diff Review (lazygit)" size="45%" {
+                    command "lazygit"
+                }
+            }
+        }
+    }
+
+    tab name="Silicon & Vault" {
+        pane split_direction="vertical" {
+            pane name="Vault Navigator (yazi)" size="55%" {
+                command "yazi"
+            }
+            pane name="RAM / CPU / Thermal (btop)" size="45%" {
+                command "btop"
+            }
+        }
+    }
+
+    tab name="MMU & Stream" {
+        pane split_direction="horizontal" {
+            pane name="Active-Memory MMU (4 Tools)" size="50%" {
+                command "bash"
+                args "-lc" "\"omnicode/.[open-source-era]/runners/run.sh\" mmu list; exec bash"
+            }
+            pane name="Live Router Stream" size="50%" {
+                command "bash"
+                args "-lc" "tail -n 40 -F \"omnicode/.[open-source-era]/transcripts/LIVE_ROUTER_STREAM.md\" 2>/dev/null || exec bash"
+            }
+        }
+    }
+    // =================================================================== end::block-3-body[]
+
+    // ===[ BLOCK 4: AUDIT BLOCK ]======================================== tag::block-4-audit[]
+    // VERIFY_1   : `zellij setup --check` validates KDL syntax cleanly.
+    // VALIDATE_1 : `runners/tui.sh --audit-only` verifies layout path without launching.
+    // PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED
+    // @audit_contract class=kdl_audit | verify=true | validate=true | no_leak=true
+    // =================================================================== end::block-4-audit[]
+
+    // ===[ BLOCK 5: CLOSING BLOCK ]====================================== tag::block-5-closing[]
+    // - witness_proceed  (+1:PROCEED)  : Zellij `cpisi-era` running OpenCode TUI + Doctor.
+    // - witness_await    (0:AWAIT)     : Standby until Operator runs `runners/tui.sh --launch`.
+    // - witness_rollback (-1:ROLLBACK) : Missing zellij falls back cleanly to direct opencode.
+    // - witness_halt     (NULL:HALT)   : Corrupt KDL rejected by `zellij setup --check`.
+    // @closing_contract class=kdl_closing | t4_state=+1:PROCEED | t4_positions=4
+    // =================================================================== end::block-5-closing[]
+}

@@ -1159,10 +1159,7 @@ func Track7RungSlices(                                                          
     tDom := func(name string) string {                                                                               // | || [B.2.2] FN_TDOM ||
         return hd(filepath.Join(tierDir, name), "semantic", rsExt, nil)                                              // | || [B.2.2] DO_TDOM ||
     }                                                                                                                // | || [B.2.2] END_TD  ||
-    skipCli := func(rel string) bool {                                                                               // | || [B.2.2] SK_CLI0 ||
-        return rel == "cli" || strings.HasPrefix(rel, "cli/")                                                        // | || [B.2.2] SK_CLI1 ||
-    }                                                                                                                // | || [B.2.2] SK_CLIE ||
-    tRunner := hd(tierDir, "semantic", rsExt, skipCli)                                                               // | || [B.2.2] T_RUN   ||
+    tRunner := hd(tierDir, "semantic", rsExt, nil)                                                                   // | || [B.2.2] T_RUN   ||
     if firstErr != nil {                                                                                             // | || [B.2.2] CHK_TE  ||
         return nil, firstErr                                                                                         // | || [B.2.2] RET_TE  ||
     }                                                                                                                // | || [B.2.2] END_TE  ||
@@ -1182,9 +1179,9 @@ func Track7RungSlices(                                                          
         mk("auditors", t7CombineDigests(tier+":auditors",                                                            // | || [B.2.2] S_T7A   ||
             cTrack, tCommon, tDom("auditors")), "auditors::"),                                                       // | || [B.2.2] S_T7    ||
         mk("cli", t7CombineDigests(tier+":cli",                                                                      // | || [B.2.2] S_T8A   ||
-            cLib, tCommon, tDom("cli")), "cli::"),                                                                   // | || [B.2.2] S_T8    ||
+            cLib, tLedger, tCommon, tDom("cli")), "cli::"),                                                          // | || [B.2.2] S_T8    ||
         mk("runner", t7CombineDigests(tier+":runner",                                                                // | || [B.2.2] S_T9A   ||
-            cTrack, tLedger, tCommon, tRunner), runFilter),                                                          // | || [B.2.2] S_T9    ||
+            cLib, tLedger, tCommon, tRunner), runFilter),                                                            // | || [B.2.2] S_T9    ||
     }, nil                                                                                                           // | || [B.2.2] END_TRS ||
 }                                                                                                                    // | || [B.2.2] TRS_FIN ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||

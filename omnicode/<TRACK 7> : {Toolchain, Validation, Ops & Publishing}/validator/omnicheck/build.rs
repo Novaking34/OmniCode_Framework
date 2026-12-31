@@ -35,7 +35,7 @@
 // || | ---[ M.4.1: Architectural Role, Chassis Envelope & Rust Seams ([MIN/REQ]) ]------------------------------------ | || [M.4.1] ROLE_SM ||
 // || | - - [ Group M.4.1.a: System Role, Maturity & Chassis Profile ] - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.a   ||
 // || | @system        OmniCode Clean-Room Track 7 Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
-// || | @role          Probe Local Cipher & Sealed Rung 0..8 Foundation (`0x07FF`) & Emit Cargo Directives              | || [M.4] ROLE      ||
+// || | @role          Probe Local Cipher & Sealed Rung 0..11 Foundation (`0x3FFF`) & Emit Cargo Directives             | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Rung-0 Build Binary)                              | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only | zero_unsafe | zero_heap | repr_c                                | || [M.5] PROFILE   ||
 // || | @scale         O(1) stack-only path sanity & metadata existence probe at Cargo build time                       | || [M.5] SCALE     ||
@@ -44,7 +44,7 @@
 // || | @envelope      NULL:HALT (-2) | MIN=1 (Mode B) | IDEAL=2 (Mode A/B) | MAX=4 (T4)                                | || [EXT] ENVELOPE  ||
 // || | @tags          domain:build class:rust_metadata.bin schema_tier:standard                                        | || [EXT] CUSTOM    ||
 // || | - - [ Group M.4.1.b: Directional Seams & Hard Invariants ] - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] M.4.1.b   ||
-// || | @seams         probes: cipher.rs + Rung 0..8 (0x07FF, 134 files) | emits: cfg + OMNI_SEALED_FOUNDATION_MASK     | || [M.6] WIRING    ||
+// || | @seams         probes: cipher.rs + Rung 0..11 (0x3FFF, 148 files) | emits: cfg + OMNI_SEALED_FOUNDATION_MASK    | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; <=100 active; multi-line rustdoc).     | || [M.6] INVAR 1   ||
 // || |                2. Path-existence probe only: never opens, reads, or prints private `cipher.rs` key bytes.       | || [M.6] INVAR 2   ||
 // || |                3. Emits Cargo directives strictly via Block 5 C.4 atomic commit gate on `>= 0:AWAIT` only.      | || [M.6] INVAR 3   ||
@@ -104,14 +104,14 @@
  * public/cloud repository builds (Mode B) compile without manual flags.
  *
  * ### For Systems Programmers & CPI-SI DAR Agents
- * Stands as Rung `0` (`0x0001`) in `src/registry.toml` guarding sealed Rungs `1..8`
+ * Stands as Rung `0` (`0x0001`) in `src/registry.toml` guarding sealed Rungs `1..11`
  * (`src/error/`, `src/common/`, `src/core.rs`, `src/rules/`, `src/scripture/`, `src/fmt/`,
- * `src/auditors/framework/`, `src/auditors/languages/`, `src/auditors/track/`, and
- * `src/auditors/mod.rs`, cumulative `0x07FF`). Performs strictly path validation and filesystem
- * metadata inspection -- private cipher bytes are never opened or read.
+ * `src/auditors/`, `src/cli/`, `src/lib.rs`, `src/main.rs`, and `src/bin/omnitool*`, cumulative
+ * `0x3FFF`). Performs strictly path validation and filesystem metadata inspection -- private
+ * cipher bytes are never opened or read.
  *
  * ### Diagnostic & DAR Codes (1:1 Mirror of `src/error/codes.rs::DIAG_BUILD_*` & `sentinels.toml`)
- * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed      | +1:PROCEED | exit 0]`: Mode A + `0x07FF` ok.
+ * - `[I-SEAL-0001 | Tryte5 246/0xF6 Proceed      | +1:PROCEED | exit 0]`: Mode A + `0x3FFF` ok.
  * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await        | 0:AWAIT    | exit 0]`: Mode B public standby.
  * - `[E-SEAL-0003 | Tryte5 251/0xFB TrapParityCrc| -1:ROLLBACK| exit 1]`: Bad probe suffix.
  * - `[E-SEAL-0004 | Tryte5 248/0xF8 TrapBus      | -1:ROLLBACK| exit 1]`: Dir or foundation miss.
@@ -291,10 +291,40 @@ pub const SEALED_BATON_WING7C_OMNICODE: u32 = 0x0200;                           
  */                                                                                                                  // | || [O.3] DOC_BR8   ||
 pub const SEALED_BATON_RUNG8_TRACK: u32 = 0x0400;                                                                    // | || [PIN] BATON_R8  ||
 /**
- * Cumulative sealed foundation baton spanning Rungs `0..8` (`0x07FF`).
+ * Earned Rung-9 crate baton bit matching `src/cli/` (`0x0800`).
  *
  * # Value & Invariants
- * - Exact bitwise union `0x0001..=0x0400 == 0x07FF` (Rung `9` `src/cli/` `0x0800` next).
+ * - Fixed at `0x0800` (`u32`), ORed into [`SEALED_FOUNDATION_MASK`] (`0x3FFF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0004 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: missing Rung-9 file in foundation.
+ */                                                                                                                  // | || [O.3] DOC_BR9   ||
+pub const SEALED_BATON_RUNG9_CLI: u32 = 0x0800;                                                                      // | || [PIN] BATON_R9  ||
+/**
+ * Earned Rung-10 crate baton bit matching `src/lib.rs` (`0x1000`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x1000` (`u32`), ORed into [`SEALED_FOUNDATION_MASK`] (`0x3FFF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0004 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: missing Rung-10 file in foundation.
+ */                                                                                                                  // | || [O.3] DOC_BR10  ||
+pub const SEALED_BATON_RUNG10_LIB: u32 = 0x1000;                                                                     // | || [PIN] BATON_R10 ||
+/**
+ * Earned Rung-11 crate baton bit matching `src/main.rs` & `src/bin/omnitool*` (`0x2000`).
+ *
+ * # Value & Invariants
+ * - Fixed at `0x2000` (`u32`), ORed into [`SEALED_FOUNDATION_MASK`] (`0x3FFF`).
+ *
+ * # Diagnostic & DAR Codes
+ * - `[E-SEAL-0004 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: missing Rung-11 file in foundation.
+ */                                                                                                                  // | || [O.3] DOC_BR11  ||
+pub const SEALED_BATON_RUNG11_BINS: u32 = 0x2000;                                                                    // | || [PIN] BATON_R11 ||
+/**
+ * Cumulative sealed foundation baton spanning Rungs `0..11` (`0x3FFF`).
+ *
+ * # Value & Invariants
+ * - Exact bitwise union `0x0001..=0x2000 == 0x3FFF` (Rung `12` `tests/` `0x4000` -> `0x7FFF`).
  * - Verified compile-time in Block 4 `A.1` and emitted via [`FOUNDATION_MASK_ENV_DIRECTIVE`].
  *
  * # Diagnostic & DAR Codes
@@ -310,9 +340,12 @@ pub const SEALED_FOUNDATION_MASK: u32 = BUILD_BATON_RUNG0                       
     | SEALED_BATON_WING7A_FMT                                                                                        // | || [PIN] FMK_7A    ||
     | SEALED_BATON_WING7B_TRADITIONAL                                                                                // | || [PIN] FMK_7B    ||
     | SEALED_BATON_WING7C_OMNICODE                                                                                   // | || [PIN] FMK_7C    ||
-    | SEALED_BATON_RUNG8_TRACK;                                                                                    // ==| || [PIN] FMK=07FF  ||
+    | SEALED_BATON_RUNG8_TRACK                                                                                       // | || [PIN] FMK_8     ||
+    | SEALED_BATON_RUNG9_CLI                                                                                         // | || [PIN] FMK_9     ||
+    | SEALED_BATON_RUNG10_LIB                                                                                        // | || [PIN] FMK_10    ||
+    | SEALED_BATON_RUNG11_BINS;                                                                                    // ==| || [PIN] FMK=3FFF  ||
 /**
- * Cargo `rustc-env` directive publishing the verified `0x07FF` sealed foundation baton.
+ * Cargo `rustc-env` directive publishing the verified `0x3FFF` sealed foundation baton.
  *
  * # Value & Invariants
  * - Fixed ASCII Cargo directive printed strictly by Block 5 `C.4` [`commit_build_directives`].
@@ -321,18 +354,18 @@ pub const SEALED_FOUNDATION_MASK: u32 = BUILD_BATON_RUNG0                       
  * - `[I-SEAL-0001 | Tryte5 246]` / `[I-SEAL-0002 | Tryte5 245]` (emitted on committed builds).
  */                                                                                                                  // | || [O.3] DOC_FENV  ||
 pub const FOUNDATION_MASK_ENV_DIRECTIVE: &str =                                                                      // | || [PIN] FENV_0    ||
-    "cargo::rustc-env=OMNI_SEALED_FOUNDATION_MASK=0x07FF";                                                           // | || [PIN] FENV_1    ||
+    "cargo::rustc-env=OMNI_SEALED_FOUNDATION_MASK=0x3FFF";                                                           // | || [PIN] FENV_1    ||
 /**
- * Watched Rung `0..8` foundation paths passed to `cargo::rerun-if-changed=...`.
+ * Watched Rung `0..11` foundation paths passed to `cargo::rerun-if-changed=...`.
  *
  * # Value & Invariants
- * - Exact `12` crate-relative paths (`build.rs`, `src/registry.toml`, Rungs `1..=8`); never
+ * - Exact `16` crate-relative paths (`build.rs`, `src/registry.toml`, Rungs `1..=11`); never
  *   contains absolute paths or `..` traversal segments.
  *
  * # Diagnostic & DAR Codes
  * - `[E-CLI-0006 | Tryte5 243/0xF3 Halt | NULL:HALT]`: suppressed if preflight commit gate fails.
  */                                                                                                                  // | || [O.3] DOC_FWP   ||
-pub const FOUNDATION_WATCH_PATHS: [&str; 12] = [                                                                     // | || [PIN] FWP_0     ||
+pub const FOUNDATION_WATCH_PATHS: [&str; 16] = [                                                                     // | || [PIN] FWP_0     ||
     "build.rs",                                                                                                      // | || [PIN] FWP_1     ||
     "src/registry.toml",                                                                                             // | || [PIN] FWP_2     ||
     "src/error",                                                                                                     // | || [PIN] FWP_3     ||
@@ -345,20 +378,24 @@ pub const FOUNDATION_WATCH_PATHS: [&str; 12] = [                                
     "src/auditors/languages",                                                                                        // | || [PIN] FWP_10    ||
     "src/auditors/track",                                                                                            // | || [PIN] FWP_11    ||
     "src/auditors/mod.rs",                                                                                           // | || [PIN] FWP_12    ||
+    "src/cli",                                                                                                       // | || [PIN] FWP_13    ||
+    "src/lib.rs",                                                                                                    // | || [PIN] FWP_14    ||
+    "src/main.rs",                                                                                                   // | || [PIN] FWP_15    ||
+    "src/bin",                                                                                                       // | || [PIN] FWP_16    ||
 ];                                                                                                                   // | || [PIN] FWP_E     ||
 /**
- * One hundred thirty-four sealed public foundation files watched by [`probe_foundation_rungs`].
+ * One hundred fifty-six sealed public foundation files watched by [`probe_foundation_rungs`].
  *
  * # Value & Invariants
- * - Exact `134` tracked crate-relative paths across `registry.toml`, Rungs `1..=6` (`49`), Wing
- *   `7A` (`7`), Wings `7B..7C` (`71`), and Rung `8` (`7`); deliberately excludes `.gitignore`d
- *   `src/scripture/cipher.rs` so Mode B stays green.
+ * - Exact `156` tracked crate-relative paths across `registry.toml`, Rungs `1..=8` (`141`),
+ *   Rung `9` `src/cli/` (`8`), Rung `10` `src/lib.rs` (`1`), and Rung `11` bins (`5`);
+ *   deliberately excludes `.gitignore`d `src/scripture/cipher.rs` so Mode B stays green.
  *
  * # Diagnostic & DAR Codes
  * - `[E-SEAL-0004 | Tryte5 248/0xF8 TrapBus | -1:ROLLBACK]`: any listed public file missing.
  * - `[I-SEAL-0002 | Tryte5 245/0xF5 Await | 0:AWAIT]`: clean Mode B standby without `cipher.rs`.
  */                                                                                                                  // | || [O.3] DOC_SFF   ||
-pub const SEALED_FOUNDATION_FILES: [&str; 134] = [                                                                   // | || [PIN] SFF_0     ||
+pub const SEALED_FOUNDATION_FILES: [&str; 156] = [                                                                   // | || [PIN] SFF_0     ||
     "src/registry.toml",                                                                                             // | || [PIN] SFF_1     ||
     "src/error/codes.rs",                                                                                            // | || [PIN] SFF_2     ||
     "src/error/dar_ticket.rs",                                                                                       // | || [PIN] SFF_3     ||
@@ -412,6 +449,10 @@ pub const SEALED_FOUNDATION_FILES: [&str; 134] = [                              
     "src/auditors/languages/traditional/adoc/scan.rs",                                                               // | || [PIN] SFF_51    ||
     "src/auditors/languages/traditional/adoc/verify.rs",                                                             // | || [PIN] SFF_52    ||
     "src/auditors/languages/traditional/adoc/mod.rs",                                                                // | || [PIN] SFF_53    ||
+    "src/auditors/languages/traditional/asm/types.rs",                                                               // | || [PIN] SFF_53A   ||
+    "src/auditors/languages/traditional/asm/scan.rs",                                                                // | || [PIN] SFF_53B   ||
+    "src/auditors/languages/traditional/asm/verify.rs",                                                              // | || [PIN] SFF_53C   ||
+    "src/auditors/languages/traditional/asm/mod.rs",                                                                 // | || [PIN] SFF_53D   ||
     "src/auditors/languages/traditional/c/types.rs",                                                                 // | || [PIN] SFF_54    ||
     "src/auditors/languages/traditional/c/scan.rs",                                                                  // | || [PIN] SFF_55    ||
     "src/auditors/languages/traditional/c/verify.rs",                                                                // | || [PIN] SFF_56    ||
@@ -432,6 +473,10 @@ pub const SEALED_FOUNDATION_FILES: [&str; 134] = [                              
     "src/auditors/languages/traditional/jsonc/scan.rs",                                                              // | || [PIN] SFF_71    ||
     "src/auditors/languages/traditional/jsonc/verify.rs",                                                            // | || [PIN] SFF_72    ||
     "src/auditors/languages/traditional/jsonc/mod.rs",                                                               // | || [PIN] SFF_73    ||
+    "src/auditors/languages/traditional/ld/types.rs",                                                                // | || [PIN] SFF_73A   ||
+    "src/auditors/languages/traditional/ld/scan.rs",                                                                 // | || [PIN] SFF_73B   ||
+    "src/auditors/languages/traditional/ld/verify.rs",                                                               // | || [PIN] SFF_73C   ||
+    "src/auditors/languages/traditional/ld/mod.rs",                                                                  // | || [PIN] SFF_73D   ||
     "src/auditors/languages/traditional/makefile/types.rs",                                                          // | || [PIN] SFF_74    ||
     "src/auditors/languages/traditional/makefile/scan.rs",                                                           // | || [PIN] SFF_75    ||
     "src/auditors/languages/traditional/makefile/verify.rs",                                                         // | || [PIN] SFF_76    ||
@@ -493,6 +538,20 @@ pub const SEALED_FOUNDATION_FILES: [&str; 134] = [                              
     "src/auditors/track/sweep.rs",                                                                                   // | || [PIN] SFF_132   ||
     "src/auditors/track/mod.rs",                                                                                     // | || [PIN] SFF_133   ||
     "src/auditors/mod.rs",                                                                                           // | || [PIN] SFF_134   ||
+    "src/cli/catalog.rs",                                                                                            // | || [PIN] SFF_135   ||
+    "src/cli/args.rs",                                                                                               // | || [PIN] SFF_136   ||
+    "src/cli/bundles.rs",                                                                                            // | || [PIN] SFF_137   ||
+    "src/cli/render.rs",                                                                                             // | || [PIN] SFF_138   ||
+    "src/cli/seal_cmd.rs",                                                                                           // | || [PIN] SFF_139   ||
+    "src/cli/dispatch.rs",                                                                                           // | || [PIN] SFF_140   ||
+    "src/cli/toolchain.rs",                                                                                          // | || [PIN] SFF_141   ||
+    "src/cli/mod.rs",                                                                                                // | || [PIN] SFF_142   ||
+    "src/lib.rs",                                                                                                    // | || [PIN] SFF_143   ||
+    "src/main.rs",                                                                                                   // | || [PIN] SFF_144   ||
+    "src/bin/omnitool/stages.rs",                                                                                    // | || [PIN] SFF_145   ||
+    "src/bin/omnitool/runner.rs",                                                                                    // | || [PIN] SFF_146   ||
+    "src/bin/omnitool/mod.rs",                                                                                       // | || [PIN] SFF_147   ||
+    "src/bin/omnitool.rs",                                                                                           // | || [PIN] SFF_148   ||
 ];                                                                                                                   // | || [PIN] SFF_E     ||
 /**
  * Watched scripture folder passed to `cargo::rerun-if-changed=...`.
@@ -1109,9 +1168,9 @@ pub fn probe_cipher_status(rel_path: &str) -> BuildStatus {                     
 const _: () = assert!(                                                                                               // | || [A.1] REV_OPEN  ||
     BUILD_INTERFACE_REV == 5                                                                                         // | || [A.1] REV_V5    ||
         && BUILD_BATON_RUNG0 == 0x0001                                                                               // | || [A.1] REV_R0    ||
-        && SEALED_FOUNDATION_MASK == 0x07FF                                                                          // | || [A.1] REV_FMK   ||
-        && FOUNDATION_WATCH_PATHS.len() == 12                                                                        // | || [A.1] REV_FWP   ||
-        && SEALED_FOUNDATION_FILES.len() == 134                                                                      // | || [A.1] REV_SFF   ||
+        && SEALED_FOUNDATION_MASK == 0x3FFF                                                                          // | || [A.1] REV_FMK   ||
+        && FOUNDATION_WATCH_PATHS.len() == 16                                                                        // | || [A.1] REV_FWP   ||
+        && SEALED_FOUNDATION_FILES.len() == 156                                                                      // | || [A.1] REV_SFF   ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(BUILD_EXIT_OK == 0 && BUILD_EXIT_ROLLBACK == 1 && BUILD_EXIT_HALT == 2);                     // ==| || [A.1] EXIT_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] T5_OPEN   ||
@@ -1126,8 +1185,8 @@ const _: () = assert!(core::mem::size_of::<BuildProofSheet>() == 16);           
  *
  * # Value & Invariants
  * - Evaluates at compile time to `true` iff `BUILD_INTERFACE_REV == 5`, `BUILD_BATON_RUNG0 ==
- *   0x0001`, `SEALED_FOUNDATION_MASK == 0x07FF`, `FOUNDATION_WATCH_PATHS.len() == 12`,
- *   `SEALED_FOUNDATION_FILES.len() == 134`, POSIX exits `0/1/2`, and 12B/16B POD sizes hold.
+ *   0x0001`, `SEALED_FOUNDATION_MASK == 0x3FFF`, `FOUNDATION_WATCH_PATHS.len() == 16`,
+ *   `SEALED_FOUNDATION_FILES.len() == 156`, POSIX exits `0/1/2`, and 12B/16B POD sizes hold.
  * - Consumed in `A.5` [`build_proof_sheet`] at zero runtime cost.
  *
  * # Diagnostic & DAR Codes
@@ -1135,9 +1194,9 @@ const _: () = assert!(core::mem::size_of::<BuildProofSheet>() == 16);           
  */                                                                                                                  // | || [A.1] DOC_SPOK  ||
 pub const BUILD_STATIC_PROOF_OK: bool = BUILD_INTERFACE_REV == 5                                                     // | || [A.1] SPOK_1    ||
     && BUILD_BATON_RUNG0 == 0x0001                                                                                   // | || [A.1] SPOK_2    ||
-    && SEALED_FOUNDATION_MASK == 0x07FF                                                                              // | || [A.1] SPOK_2B   ||
-    && FOUNDATION_WATCH_PATHS.len() == 12                                                                            // | || [A.1] SPOK_2C   ||
-    && SEALED_FOUNDATION_FILES.len() == 134                                                                          // | || [A.1] SPOK_2D   ||
+    && SEALED_FOUNDATION_MASK == 0x3FFF                                                                              // | || [A.1] SPOK_2B   ||
+    && FOUNDATION_WATCH_PATHS.len() == 16                                                                            // | || [A.1] SPOK_2C   ||
+    && SEALED_FOUNDATION_FILES.len() == 156                                                                          // | || [A.1] SPOK_2D   ||
     && BUILD_EXIT_OK == 0                                                                                            // | || [A.1] SPOK_3    ||
     && BUILD_EXIT_ROLLBACK == 1                                                                                      // | || [A.1] SPOK_4    ||
     && BUILD_EXIT_HALT == 2                                                                                          // | || [A.1] SPOK_5    ||
@@ -1183,7 +1242,7 @@ pub fn build_self_audit() -> Result<(), &'static str> {                         
         || !ENABLE_CFG_DIRECTIVE.starts_with("cargo::rustc-cfg=")                                                    // | || [A.2] SA_ENA    ||
         || !FOUNDATION_MASK_ENV_DIRECTIVE                                                                            // | || [A.2] SA_FENV1  ||
             .starts_with("cargo::rustc-env=OMNI_SEALED_FOUNDATION_MASK=")                                            // | || [A.2] SA_FENV2  ||
-        || SEALED_FOUNDATION_MASK != 0x07FF                                                                          // | || [A.2] SA_FMK    ||
+        || SEALED_FOUNDATION_MASK != 0x3FFF                                                                          // | || [A.2] SA_FMK    ||
         || verify_foundation_slice(&["src/nonexistent_foundation_probe.rs"])                                         // | || [A.2] SA_VFS    ||
         || BUILD_DIAG_MODA_PROCEED != "I-SEAL-0001"                                                                  // | || [A.2] SA_D1     ||
         || BUILD_DIAG_MODB_AWAIT != "I-SEAL-0002"                                                                    // | || [A.2] SA_D2     ||
@@ -1360,7 +1419,7 @@ mod tests {                                                                     
      * - Panics via `assert_eq!`/`assert!` if Proof Sheet escalation codes or baton gating drift.
      *
      * # Diagnostic & DAR Codes
-     * - Exercises clean `0x07FF` baton plus escalation subcodes `3` (`[E-SEAL-0003]`) & `5`
+     * - Exercises clean `0x3FFF` baton plus escalation subcodes `3` (`[E-SEAL-0003]`) & `5`
      *   (`[E-CLI-0005]`).
      */                                                                                                              // | || [A.4] DOC_T4    ||
     #[test]                                                                                                          // | || [A.4] T4_ATTR   ||
@@ -1517,7 +1576,7 @@ pub fn build_proof_sheet(rel_path: &str) -> BuildProofSheet {                   
  * Populates a 12-byte stack [`BuildFlightCard`] from Block 4 `A.5` [`build_proof_sheet`] (`1x`).
  *
  * Evaluates Block 4 criteria once (`1x`) without re-running `build_self_audit()`. Sets
- * `baton_mask = SEALED_FOUNDATION_MASK` (`0x07FF`) strictly when `ps.earned_baton != 0`.
+ * `baton_mask = SEALED_FOUNDATION_MASK` (`0x3FFF`) strictly when `ps.earned_baton != 0`.
  *
  * # Arguments
  * - `rel_path`: Candidate crate-relative path to `cipher.rs` or `MODE_B_STANDBY_TOKEN`.
@@ -1529,7 +1588,7 @@ pub fn build_proof_sheet(rel_path: &str) -> BuildProofSheet {                   
  * - Never panics; single-pass `1x` synthesis, `ALLOC_ZERO_HEAP`, metadata-only stat calls.
  *
  * # Diagnostic & DAR Codes
- * - `[I-SEAL-0001 | 246]` / `[I-SEAL-0002 | 245]` -> `baton_mask = 0x07FF`, `exit_code = 0`.
+ * - `[I-SEAL-0001 | 246]` / `[I-SEAL-0002 | 245]` -> `baton_mask = 0x3FFF`, `exit_code = 0`.
  * - `[E-SEAL-0003 | 251]` / `[E-SEAL-0004 | 248]` -> `baton_mask = 0`, `exit_code = 1`.
  * - `[E-CLI-0005 | 255]` / `[E-CLI-0006 | 243]` -> `baton_mask = 0`, `exit_code = 2`.
  */                                                                                                                  // | || [C.1] DOC_FC    ||
@@ -1635,7 +1694,7 @@ fn main() -> ExitCode {                                                         
 // || | DOC: HOW  - Const projectors walk `Closing <-- Audit <-- Probe` onto `CLEAR/THROW/TRIP`, `243..255` & tags.     | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions & Live DAR Projectors ([MIN/REQ]) ]------------------------------- | || [C.2.1] POS_HDR ||
 // || | - - [ Group C.2.1.a: Quad-State Exits, Reverse-Walk Rails & Projection Functions ] - - - - - - - - - - - - - -  | || [GRP] C.2.1.a   ||
-// || | - proceed  : +1:PROCEED   ( Mode A: `I-SEAL-0001` / Tryte5 `246` -> emits cfg & exits `0`, baton `0x07FF` )     | || [C.2] POS_1     ||
+// || | - proceed  : +1:PROCEED   ( Mode A: `I-SEAL-0001` / Tryte5 `246` -> emits cfg & exits `0`, baton `0x3FFF` )     | || [C.2] POS_1     ||
 // || | - await    : 0:AWAIT      ( Mode B: `I-SEAL-0002` / Tryte5 `245` -> skips cfg & exits `0` cleanly )             | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Bad suffix `E-SEAL-0003` / dir `E-SEAL-0004` -> `exit 1` with DAR trace )           | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Traversal `E-CLI-0005` / preflight `E-CLI-0006` -> locks build closed, `exit 2` )   | || [C.2] POS_4     ||
@@ -1754,7 +1813,7 @@ pub const BUILD_MODULE_ID: &str = "omnicode.track7.validator.omnicheck.build";  
  * Earned compile-time baton certifying Block 1..5 Rung-0 build closure (`1`).
  *
  * # Value & Invariants
- * - Strictly `1`; checked in [`can_commit_build`] alongside `SEALED_FOUNDATION_MASK` (`0x07FF`).
+ * - Strictly `1`; checked in [`can_commit_build`] alongside `SEALED_FOUNDATION_MASK` (`0x3FFF`).
  *
  * # Diagnostic & DAR Codes
  * - Non-`1` value trips `[E-CLI-0006 | Tryte5 243/0xF3 Halt]`.
@@ -1776,7 +1835,7 @@ pub const BUILD_SEALED: u32 = 1;                                                
  *
  * # Returns
  * - `true` strictly when `BUILD_SEALED == 1`, `BUILD_STATIC_PROOF_OK`, `card.rev == 5`,
- *   `card.baton_mask == 0x07FF`, `card.reserved == 0`, `card.macro_cpi > 0`, and `micro_si >= 0`.
+ *   `card.baton_mask == 0x3FFF`, `card.reserved == 0`, `card.macro_cpi > 0`, and `micro_si >= 0`.
  *
  * # Panics & Invariants
  * - Never panics; pure `const fn`, `O(1)`, `ALLOC_ZERO_HEAP`.
@@ -1800,7 +1859,7 @@ pub const fn can_commit_build(card: &BuildFlightCard) -> bool {                 
  * Atomically verifies [`can_commit_build`] (earned `A.5` proof baton) and emits Cargo directives.
  *
  * Emits `cargo::rerun-if-changed` across `FOUNDATION_WATCH_PATHS`, `src/scripture`, and
- * `src/scripture/cipher.rs`, plus `FOUNDATION_MASK_ENV_DIRECTIVE` (`0x07FF`) and
+ * `src/scripture/cipher.rs`, plus `FOUNDATION_MASK_ENV_DIRECTIVE` (`0x3FFF`) and
  * `CHECK_CFG_DIRECTIVE` on both `+1:PROCEED` and `0:AWAIT`, and emits `ENABLE_CFG_DIRECTIVE`
  * strictly when `card.micro_si == +1` (Mode A). Refuses `-1:ROLLBACK` and `NULL:HALT` cleanly.
  *

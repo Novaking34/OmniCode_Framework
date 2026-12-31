@@ -156,10 +156,10 @@ go 1.26.0                                                                       
 // || | DOC: HOW  - Comment-only manifest contract so `go.mod` stays 100% valid to the native Go toolchain.             | || [B.1] DOC_HOW   ||
 // || | ---[ B.1.1: Downward Package Layers ([MIN/REQ]) ]-------------------------------------------------------------- | || [B.1.1] PKGS    ||
 // || | - - [ Group B.1.1.a: Foundation, Engines, Proxy, CLI & Verification Suites ] - - - - - - - - - - - - - - - - -  | || [GRP] B.1.1.a   ||
-// || | layer.rank0_1    : era/types.go (T4 & ladder PODs), era/guard.go (workspace, .env redaction, RAM & dGPU guard)  | || [B.1] LAYER_0   ||
-// || | layer.rank2      : era/{bios_bridge,context_sync,transcript,memory,cognition,toolbelt}.go (BIOS & SQLite WAL)   | || [B.1] LAYER_1   ||
-// || | layer.rank3_4    : era/{proxy_adapt,proxy,memory_mcp,cli}.go (:11435 router, stdio MCP server & CLI verbs)      | || [B.1] LAYER_2   ||
-// || | layer.bin_tests  : cmd/omni-era/main.go (external-cache CLI binary) & tests/unit/era_test.go (4-sec `-race`)    | || [B.1] LAYER_3   ||
+// || | layer.rung1_3    : era/errcode (DAR codes), era/common (types/helpers), era/guard (host/env/RAM/dGPU guard)     | || [B.1] LAYER_0   ||
+// || | layer.rung4_7    : era/memory (WAL/sync/transcript), era/toolbelt (T7/T0/BIOS), era/cognition, era/bios         | || [B.1] LAYER_1   ||
+// || | layer.rung8_11   : era/mcp (omnicode-mcp + omni-memory), era/proxy (:11435), era/cli, era/era.go (root hub)     | || [B.1] LAYER_2   ||
+// || | layer.bin_tests  : cmd/omni-era/main.go (Rung 12) & tests/{common,functional,unit,integrated,system}/ (`-race`) | || [B.1] LAYER_3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Go 1.26 Standard Library Surface Budget | Z=0 STDLIB ]--------------------------------------+ || [B.2] STDLIB    ||
 // || | DOC: WHAT - Inventories the approved Go standard-library packages used across this module (`0` external deps).  | || [B.2] DOC_WHAT  ||

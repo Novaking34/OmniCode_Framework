@@ -529,7 +529,8 @@ fn collect_body_gaps(                                                           
     if rules.body_require_contract && profile.declared_contract.is_empty() {                                         // | || [B.2] CBG_CT0   ||
         gaps.push("body-contract (@body_contract declaration)".into());                                              // | || [B.2] CBG_CT1   ||
     }                                                                                                                // | || [B.2] CBG_CTE   ||
-    if profile.has_140_frame && !gaps.is_empty()                                                                     // | || [B.2] CBG_IH0   ||
+    let pre_v02_asm = kind == MetadataFileKind::Asm && profile.declared_contract.is_empty();                         // | || [B.2] CBG_IHA   ||
+    if profile.has_140_frame && !gaps.is_empty() && !pre_v02_asm                                                     // | || [B.2] CBG_IH0   ||
         && !matches!(kind, MetadataFileKind::Shell | MetadataFileKind::Jsonc)                                        // | || [B.2] CBG_IH1   ||
     {                                                                                                                // | || [B.2] CBG_IH2   ||
         hard_errors.push((None, DIAG_BODY_CLASS_CONFLICT, format!(                                                   // | || [B.2] CBG_IH3   ||
@@ -581,7 +582,8 @@ fn collect_v02_body_gaps(                                                       
     { gaps.push("org-chart-shapes (legacy B.0 missing [Square]/<Triangle>/{Circle} tags)".into()); }                 // | || [B.2] V02_SHE   ||
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::Makefile                  // | || [B.2] V02_CD0   ||
         | MetadataFileKind::C | MetadataFileKind::Rust                                                               // | || [B.2] V02_CD1   ||
-        | MetadataFileKind::Go | MetadataFileKind::Shell)                                                            // | || [B.2] V02_CD1B  ||
+        | MetadataFileKind::Go | MetadataFileKind::Shell                                                             // | || [B.2] V02_CD1B  ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] V02_CD1C  ||
     {                                                                                                                // | || [B.2] V02_CD2   ||
         if !profile.declared_contract.contains_key("class") {                                                        // | || [B.2] V02_CL    ||
             gaps.push("body-class (missing class=... in @body_contract)".into());                                    // | || [B.2] V02_CL1   ||
@@ -615,7 +617,8 @@ fn collect_v02_body_gaps(                                                       
     if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate | MetadataFileKind::Frame                     // | || [B.2] V02_K0    ||
         | MetadataFileKind::Tablet | MetadataFileKind::Cmake | MetadataFileKind::Makefile                            // | || [B.2] V02_K1    ||
         | MetadataFileKind::C | MetadataFileKind::Rust                                                               // | || [B.2] V02_K2    ||
-        | MetadataFileKind::Go | MetadataFileKind::Shell)                                                            // | || [B.2] V02_K2B   ||
+        | MetadataFileKind::Go | MetadataFileKind::Shell                                                             // | || [B.2] V02_K2B   ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] V02_K2C   ||
     {                                                                                                                // | || [B.2] V02_KB    ||
         if let Some(cls) = profile.declared_class() {                                                                // | || [B.2] V02_KC0   ||
             if kind == MetadataFileKind::Tablet && !cls.starts_with("tablet_body.") {                                // | || [B.2] V02_KC1   ||

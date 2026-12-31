@@ -126,7 +126,9 @@
 // || | - - [ Group O.2.1.a: Standard Collections, Path & Rung 1..3 Interlock Imports ] - - - - - - - - - - - - - - -   | || [GRP] O.2.1.a   ||
 use std::collections::BTreeMap;                                                                                      // | || [O.2] USE_MAP   ||
 use std::path::Path;                                                                                                 // | || [O.2] USE_PATH  ||
-use crate::common::{is_json_path, is_jsonc_path, is_shell_script_path};                                              // | || [O.2] USE_CMN   ||
+use crate::common::{                                                                                                 // | || [O.2] USE_CM0   ||
+    is_asm_path, is_json_path, is_jsonc_path, is_linker_script_path, is_shell_script_path,                           // | || [O.2] USE_CM1   ||
+};                                                                                                                   // | || [O.2] USE_CMN   ||
 use crate::core::{CORE_SEALED, GroupCoord, MetadataTier, SubsectionCoord};                                           // | || [O.2] USE_CORE  ||
 pub use crate::error::{                                                                                              // | || [O.2] USE_E0    ||
     DIAG_META_BANNER_MISSING, DIAG_META_EMPTY_TAG, DIAG_META_GEOMETRY_DRIFT,                                         // | || [O.2] USE_E1    ||
@@ -161,15 +163,15 @@ pub const METADATA_TYPES_REV: u32 = 5;                                          
  */                                                                                                                  // | || [O.3] DOC_BTN   ||
 pub const METADATA_TYPES_BATON_BIT: u32 = 0x01;                                                                    // ==| || [PIN] BIT=0x01  ||
 /**
- * Total supported [`MetadataFileKind`] variants (`16`, routing unknown text to `Generic`).
+ * Total supported [`MetadataFileKind`] variants (`18`, routing unknown text to `Generic`).
  *
  * # Value & Invariants
- * Fixed to `16u8`; stamped into [`MetadataTypesFlightCard`] and verified in Block 4 calipers.
+ * Fixed to `18u8`; stamped into [`MetadataTypesFlightCard`] and verified in Block 4 calipers.
  *
  * # Diagnostic & DAR Codes
  * - `[E-META-0108 | Tryte5 243/0xF3 Halt | NULL:HALT]`: Kind count drift halts types commit.
  */                                                                                                                  // | || [O.3] DOC_KC    ||
-pub const METADATA_FILE_KIND_COUNT: u8 = 16;                                                                       // ==| || [PIN] KINDS=16  ||
+pub const METADATA_FILE_KIND_COUNT: u8 = 18;                                                                       // ==| || [PIN] KINDS=18  ||
 /**
  * Total supported [`FrameworkGrain`] physical framing categories (`4`).
  *
@@ -323,9 +325,17 @@ pub enum MetadataFileKind {                                                     
      */                                                                                                              // | || [O.4] FK_D15    ||
     Jsonc,                                                                                                           // | || [O.4] FK_V15    ||
     /**
-     * Non-templated plain-text file evaluated via universal 5-Block banners (`.gitignore`).
+     * NASM or GNU GAS assembly source or include (`.asm`, `.nasm`, `.inc`, `.s`, `.S`).
      */                                                                                                              // | || [O.4] FK_D16    ||
-    Generic,                                                                                                         // | || [O.4] FK_V16    ||
+    Asm,                                                                                                             // | || [O.4] FK_V16    ||
+    /**
+     * GNU `ld` or LLVM `lld` linker script (`.ld`, `.lds`).
+     */                                                                                                              // | || [O.4] FK_D17    ||
+    Ld,                                                                                                              // | || [O.4] FK_V17    ||
+    /**
+     * Non-templated plain-text file evaluated via universal 5-Block banners (`.gitignore`).
+     */                                                                                                              // | || [O.4] FK_D18    ||
+    Generic,                                                                                                         // | || [O.4] FK_V18    ||
 }                                                                                                                    // | || [O.4] FK_END    ||
 /**
  * Extracted Block 1 and Block 5 Sovereign Metadata attributes for a single file.
@@ -760,6 +770,12 @@ impl MetadataFileKind {                                                         
         if is_json_path(path) {                                                                                      // | || [B.2] FP_JS     ||
             return Self::Json;                                                                                       // | || [B.2] FP_JSR    ||
         }                                                                                                            // | || [B.2] FP_JSE    ||
+        if is_asm_path(path) {                                                                                       // | || [B.2] FP_ASM    ||
+            return Self::Asm;                                                                                        // | || [B.2] FP_ASMR   ||
+        }                                                                                                            // | || [B.2] FP_ASME   ||
+        if is_linker_script_path(path) {                                                                             // | || [B.2] FP_LD     ||
+            return Self::Ld;                                                                                         // | || [B.2] FP_LDR    ||
+        }                                                                                                            // | || [B.2] FP_LDE    ||
         match path.extension().and_then(|s| s.to_str()).unwrap_or("") {                                              // | || [B.2] FP_MT     ||
             "adoc" => Self::Adoc,                                                                                    // | || [B.2] FP_AD     ||
             "md" | "markdown" => Self::Md,                                                                           // | || [B.2] FP_MD     ||
@@ -798,7 +814,8 @@ impl MetadataFileKind {                                                         
             Self::Json => FrameworkGrain::StructuredJsonObject,                                                      // | || [B.2] GR_JS     ||
             Self::Generic => FrameworkGrain::GenericFiveBlockBanner,                                                 // | || [B.2] GR_GN     ||
             Self::Toml | Self::Tablet | Self::Frame | Self::Slate | Self::Cmake                                      // | || [B.2] GR_CL0    ||
-            | Self::Makefile | Self::Rust | Self::Go | Self::C | Self::OmniTape | Self::Shell => {                   // | || [B.2] GR_CL1    ||
+            | Self::Makefile | Self::Rust | Self::Go | Self::C | Self::OmniTape | Self::Shell                        // | || [B.2] GR_CL1    ||
+            | Self::Asm | Self::Ld => {                                                                              // | || [B.2] GR_CL1B   ||
                 FrameworkGrain::ClosedOptionAVault                                                                   // | || [B.2] GR_CL2    ||
             }                                                                                                        // | || [B.2] GR_CLE    ||
         }                                                                                                            // | || [B.2] GR_MTE    ||
@@ -903,6 +920,8 @@ impl MetadataFileKind {                                                         
             Self::Shell => "shell",                                                                                  // | || [B.2] ST_SH     ||
             Self::Json => "json",                                                                                    // | || [B.2] ST_JS     ||
             Self::Jsonc => "jsonc",                                                                                  // | || [B.2] ST_JC     ||
+            Self::Asm => "asm",                                                                                      // | || [B.2] ST_ASM    ||
+            Self::Ld => "ld",                                                                                        // | || [B.2] ST_LD     ||
             Self::Generic => "generic",                                                                              // | || [B.2] ST_GN     ||
         }                                                                                                            // | || [B.2] ST_MTE    ||
     }                                                                                                                // | || [B.2] FN_STE    ||
@@ -1014,7 +1033,7 @@ pub const fn eval_metadata_types_status(kind: Option<MetadataFileKind>) -> Metad
 // || | - - [ Group A.1.1.a: Six Zero-Cost Compile-Time Rung-6A Types Calipers ] - - - - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(CORE_SEALED == 1);                                                                           // ==| || [A.1] CORE_PIN  ||
 const _: () = assert!(METADATA_TYPES_REV == 5 && METADATA_TYPES_BATON_BIT == 0x01);                                // ==| || [A.1] REV_PIN   ||
-const _: () = assert!(METADATA_FILE_KIND_COUNT == 16 && FRAMEWORK_GRAIN_COUNT == 4);                               // ==| || [A.1] CNT_PIN   ||
+const _: () = assert!(METADATA_FILE_KIND_COUNT == 18 && FRAMEWORK_GRAIN_COUNT == 4);                               // ==| || [A.1] CNT_PIN   ||
 const _: () = assert!(core::mem::size_of::<MetadataTypesFlightCard>() == 12);                                      // ==| || [A.1] FC_PIN    ||
 const _: () = assert!(core::mem::size_of::<MetadataTypesProofSheet>() == 16);                                      // ==| || [A.1] PS_PIN    ||
 const _: () = assert!(                                                                                               // | || [A.1] DG_PIN0   ||
@@ -1040,7 +1059,7 @@ const _: () = assert!(                                                          
 #[must_use]                                                                                                          // | || [A.1] MU_SP     ||
 pub const fn metadata_types_static_proof() -> bool {                                                                 // | || [A.1] FN_SP     ||
     CORE_SEALED == 1 && METADATA_TYPES_REV == 5 && METADATA_TYPES_BATON_BIT == 0x01                                  // | || [A.1] SP_1      ||
-        && METADATA_FILE_KIND_COUNT == 16 && FRAMEWORK_GRAIN_COUNT == 4                                              // | || [A.1] SP_2      ||
+        && METADATA_FILE_KIND_COUNT == 18 && FRAMEWORK_GRAIN_COUNT == 4                                              // | || [A.1] SP_2      ||
         && core::mem::size_of::<MetadataTypesFlightCard>() == 12                                                     // | || [A.1] SP_3      ||
         && core::mem::size_of::<MetadataTypesProofSheet>() == 16                                                   // ==| || [A.1] SP_RET    ||
 }                                                                                                                    // | || [A.1] FN_SPE    ||
@@ -1078,6 +1097,11 @@ pub fn metadata_types_self_audit() -> Result<(), &'static str> {                
         || MetadataFileKind::from_path(Path::new(".devcontainer/devcontainer.json"))                                 // | || [A.2] SA_DC     ||
             != MetadataFileKind::Jsonc                                                                               // | || [A.2] SA_DCB    ||
         || MetadataFileKind::from_path(Path::new(".gitignore")) != MetadataFileKind::Generic                         // | || [A.2] SA_GN     ||
+        || MetadataFileKind::from_path(Path::new("boot.asm")) != MetadataFileKind::Asm                               // | || [A.2] SA_ASM1   ||
+        || MetadataFileKind::from_path(Path::new("entry.S")) != MetadataFileKind::Asm                                // | || [A.2] SA_ASM2   ||
+        || MetadataFileKind::from_path(Path::new("kernel.ld")) != MetadataFileKind::Ld                               // | || [A.2] SA_LD     ||
+        || MetadataFileKind::Asm.grain() != FrameworkGrain::ClosedOptionAVault                                       // | || [A.2] SA_GASM   ||
+        || MetadataFileKind::Ld.grain() != FrameworkGrain::ClosedOptionAVault                                        // | || [A.2] SA_GLD    ||
         || MetadataFileKind::Shell.grain() != FrameworkGrain::ClosedOptionAVault                                     // | || [A.2] SA_G1     ||
         || MetadataFileKind::Jsonc.grain() != FrameworkGrain::OpenTaggedBorder                                       // | || [A.2] SA_G2     ||
         || MetadataFileKind::Json.grain() != FrameworkGrain::StructuredJsonObject                                    // | || [A.2] SA_G3     ||
@@ -1160,6 +1184,11 @@ mod tests {                                                                     
         assert_eq!(MetadataFileKind::Json.shape_tag(), "json");                                                      // | || [A.4] T1_6      ||
         assert_eq!(MetadataFileKind::Jsonc.shape_tag(), "jsonc");                                                    // | || [A.4] T1_7      ||
         assert_eq!(MetadataFileKind::Generic.shape_tag(), "generic");                                                // | || [A.4] T1_8      ||
+        assert_eq!(MetadataFileKind::from_path(Path::new("boot.asm")), MetadataFileKind::Asm);                       // | || [A.4] T1_9      ||
+        assert_eq!(MetadataFileKind::from_path(Path::new("stub.S")), MetadataFileKind::Asm);                         // | || [A.4] T1_10     ||
+        assert_eq!(MetadataFileKind::from_path(Path::new("link.ld")), MetadataFileKind::Ld);                         // | || [A.4] T1_11     ||
+        assert_eq!(MetadataFileKind::Asm.shape_tag(), "asm");                                                        // | || [A.4] T1_12     ||
+        assert_eq!(MetadataFileKind::Ld.shape_tag(), "ld");                                                          // | || [A.4] T1_13     ||
     }                                                                                                                // | || [A.4] T1_END    ||
     /**
      * Section 2 (`Never Fail`) inline test ensuring unknown extensions never map to `Toml`.

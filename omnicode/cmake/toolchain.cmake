@@ -28,14 +28,14 @@
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-30                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | ---[ M.4.1: System Ownership & Maturity Posture ]--------------------------------------------------------------- | || [M.4.1] ROLE    ||
 # || | @system        OmniCode Shared CMake House (Floor 0 Toolchain & T4 Axiom Provider)                               | || [M.4] SYSTEM    ||
-# || | @role          Configure CheckLinkerFlag, sccache/mold, T4 Axioms, Reducer, Baton Guard & Guarded Std Binder     | || [M.4] ROLE      ||
+# || | @role          Configure CheckLinkerFlag, sccache/mold, T4 Axioms, Reducer, Baton, Std & Linker-Script Binders   | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; Floor 0 Shared Module Sealed)                                  | || [M.4] MATURITY  ||
 # || | ---[ M.5.1: Chassis Profile, Scale & Optional Build Drawers ]--------------------------------------------------- | || [M.5.1] CHASSIS ||
 # || | - - [ Group M.5.1.a: Core Chassis, Scale & W^X Passivity ] - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.5.1.a   ||
@@ -59,14 +59,14 @@
 # ||   : @scripture_web Proverbs 14:27                                                                                  : || [Z:-1] WEB (+1) ||
 # ||   :   "The fear of Yahweh is a fountain of life, turning people from the snares of death." [C69.36]                : || [Z:-1] LIGHT    ||
 # ||   : @principle     Strict zero-warning compiler flags spare noise while turning every build away from UB snares    : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:9596411b05051298a713717f:2161634eb76ae0bc122dbcb7ecd721a5149c0864c82d6407       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:de87d46f1aa769f5e89387a8:34cecdc5e68a23fb5aa336e24f93056bfa91e6b8f3003f54       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -  + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Sets shared compiler safety switches, compile DB export, T4 verdict rules, and local  : || [M.8] HUMAN     ||
 # ||   :     accelerators (`sccache`, `mold`) once so every Track inherits clean defaults without config drift.         : || [M.8] HUMAN+    ||
-# ||   :   For Intermediate Developers: Exports `omnicode_t4_reduce`, `omnicode_bind_polyglot_std` &                    : || [M.8] INTERMED  ||
-# ||   :     `omnicode_verify_ready_baton` at shared Floor 0 (`rank=0`) for all 8 CMake House floors (`0..7`).          : || [M.8] INTERMED+ ||
+# ||   :   For Intermediate Developers: Exports `omnicode_t4_reduce`, `omnicode_bind_polyglot_std`,                     : || [M.8] INTERMED  ||
+# ||   :     `omnicode_verify_ready_baton` & `omnicode_bind_linker_script` at Floor 0 (`rank=0`) for Floors 0..9.       : || [M.8] INTERMED+ ||
 # ||   :   For Senior Engineers & CPI-SI Agents: Centralizes `CheckLinkerFlag` (guarded on `ENABLED_LANGUAGES`), T4     : || [M.8] ENGINE    ||
 # ||   :     axioms, `OMNI_BASE_STRICT_FLAGS`, and 4-state `omnicode_bind_polyglot_std()` at Logical Floor 0 inside     : || [M.8] ENGINE+   ||
 # ||   :     `include_guard(GLOBAL)` without stealing `project()` or `include(CTest)`.                                  : || [M.8] ENGINE2   ||
@@ -200,10 +200,10 @@ endif()                                                                         
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Order & Floor 0 Cog Map (class=cmake_body.module | B.1..B.2 -> B.3) | Z=0 NAVIGATION ]---------+ || [B.0] ORG CHART ||
 # || | B.0 Internal Flow (Y-Space):                                                                                     | || [B.0] FLOW      ||
-# || |   [O.6] -> [B.1] Flags + omnicode_t4_reduce() -> [B.2] bind_polyglot_std() + verify_ready_baton() -> [B.3]       | || [B.0] PIPELINE  ||
+# || |   [O.6] -> [B.1] Flags + omnicode_t4_reduce() -> [B.2] bind_std + verify_baton + bind_ld -> [B.3]                | || [B.0] PIPELINE  ||
 # || | - [B.1] [Square] Flags & Reducer    : Composes strict flags (`B.1.1`) and 4-state `omnicode_t4_reduce` (`B.1.2`).| || [B.0] ITEM_1    ||
-# || | - [B.2] <Triangle> Binder & Baton   : `omnicode_bind_polyglot_std` (`B.2.1`) & `verify_ready_baton` (`B.2.2`).   | || [B.0] ITEM_2    ||
-# || | - [B.3] {Circle} Dual WHY           : Everyday + Architect contract locking `exported_cogs` and `t4_rails` seam. | || [B.0] ITEM_3    ||
+# || | - [B.2] <Triangle> Binders & Baton  : `bind_polyglot_std` (B.2.1), `verify_ready_baton` (B.2.2), `bind_ld` (2.3).| || [B.0] ITEM_2    ||
+# || | - [B.3] {Circle} Dual WHY           : Everyday + Architect contract locking `exported_cogs=4` & `t4_rails` seam. | || [B.0] ITEM_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Strict Warning Flag Sets & Shared T4 Reducer | Z=0 FLAGS_REDUCE ]------------------------------+ || [B.1] FLAG_RED  ||
 # || | DOC: WHAT - Builds `OMNI_STRICT_*` flag lists & defines `omnicode_t4_reduce(s1 s2 s3 s4 out_v out_val out_snd)`. | || [B.1] DOC_WHAT  ||
@@ -252,14 +252,14 @@ function(omnicode_t4_reduce sec1 sec2 sec3 sec4 out_verdict out_validity out_sou
     endif()                                                                                                           # | || [B.1.2] END_LAT ||
 endfunction()                                                                                                         # | || [B.1.2] END_RED ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# || +---[ B.2: <Triangle> Domain-Guarded Std Binder & Shared Baton Verifier (4-State) | Z=0 BINDER_COG ]---------------+ || [B.2] BINDER    ||
-# || | DOC: WHAT - Locks strict C/CXX/ASM standards (`B.2.1`) & verifies upstream Floor readiness batons (`B.2.2`).     | || [B.2] DOC_WHAT  ||
-# || | DOC: WHY  - Eliminates copy-pasted baton regex checks across Floors 1..7 & guards dialects via `NULL:TRIPWIRE`.  | || [B.2] DOC_WHY   ||
-# || | DOC: HOW  - Checks `lang_kind`/std/`TARGET` (`B.2.1`) & validates `ready && (+1:PROCEED|0:AWAIT)` (`B.2.2`).     | || [B.2] DOC_HOW   ||
+# || +---[ B.2: <Triangle> Domain-Guarded Std, Baton & Linker-Script Binders (4-State) | Z=0 BINDER_COG ]---------------+ || [B.2] BINDER    ||
+# || | DOC: WHAT - Locks C/CXX/ASM/NASM stds (`B.2.1`), verifies batons (`B.2.2`), & binds linker scripts (`B.2.3`).    | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates copy-pasted baton regex checks across Floors 1..9 & guards dialects/LD via `TRIPWIRE`.    | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Checks `lang_kind`/std/`TARGET` (`B.2.1`), `ready` (`B.2.2`), & `ld.bfd -T` + `LINK_DEPENDS` (2.3).  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Guarded Language Dialect & Linker Binder (`omnicode_bind_polyglot_std`) ]--------------------------- | || [B.2.1] FN_BND  ||
 # || | - - [ Group B.2.1.a: Domain-Guarded Standard, Flags & Fast Linker ] - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.1.a   ||
 function(omnicode_bind_polyglot_std target_name lang_kind std_ver)                                                    # | || [B.2.1] SIG_BND ||
-    if(NOT lang_kind MATCHES "^(C|CXX|ASM)$")                                                                         # | || [B.2.1] CHK_LNG ||
+    if(NOT lang_kind MATCHES "^(C|CXX|ASM|ASM_NASM)$")                                                                # | || [B.2.1] CHK_LNG ||
         set(OMNI_TOOLCHAIN_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                      # | || [B.2.1] TRP_LNG ||
         set(OMNI_TOOLCHAIN_LAST_DAR "B.2.1:invalid_lang:${lang_kind}" PARENT_SCOPE)                                   # | || [B.2.1] DAR_LNG ||
         return()                                                                                                      # | || [B.2.1] RET_LNG ||
@@ -290,7 +290,7 @@ function(omnicode_bind_polyglot_std target_name lang_kind std_ver)              
     endif()                                                                                                           # | || [B.2.1] END_TGT ||
     set_target_properties("${target_name}" PROPERTIES                                                                 # | || [B.2.1] PROPS_A ||
         "${std_prop}" "${std_ver}" "${req_prop}" ON "${ext_prop}" OFF)                                                # | || [B.2.1] PROPS_B ||
-    if(lang_kind STREQUAL "ASM")                                                                                      # | || [B.2.1] OPT_ASM ||
+    if(lang_kind STREQUAL "ASM" OR lang_kind STREQUAL "ASM_NASM")                                                     # | || [B.2.1] OPT_ASM ||
         target_compile_options("${target_name}" PRIVATE                                                               # | || [B.2.1] CMP_AB  ||
             $<$<COMPILE_LANGUAGE:C>:${OMNI_STRICT_WARNING_FLAGS} ${OMNI_STRICT_C_FLAGS}>)                             # | || [B.2.1] CMP_AE  ||
     elseif(lang_kind STREQUAL "CXX")                                                                                  # | || [B.2.1] OPT_CXX ||
@@ -300,7 +300,8 @@ function(omnicode_bind_polyglot_std target_name lang_kind std_ver)              
         target_compile_options("${target_name}" PRIVATE                                                               # | || [B.2.1] CMP_CB  ||
             ${OMNI_STRICT_WARNING_FLAGS} ${OMNI_STRICT_C_FLAGS})                                                      # | || [B.2.1] CMP_CE  ||
     endif()                                                                                                           # | || [B.2.1] END_OPT ||
-    if(OMNI_USE_FAST_LINKER)                                                                                          # | || [B.2.1] LNK_IF  ||
+    get_target_property(_omni_custom_ld "${target_name}" OMNI_CUSTOM_LINKER_SCRIPT)                                   # | || [B.2.1] GET_LD  ||
+    if(OMNI_USE_FAST_LINKER AND NOT _omni_custom_ld)                                                                  # | || [B.2.1] LNK_IF  ||
         if(lang_kind STREQUAL "CXX" AND OMNI_HAS_CXX_LD_MOLD)                                                         # | || [B.2.1] LNK_X   ||
             target_link_options("${target_name}" PRIVATE -fuse-ld=mold)                                               # | || [B.2.1] MOLD_X  ||
         elseif(NOT lang_kind STREQUAL "CXX" AND OMNI_HAS_C_LD_MOLD)                                                   # | || [B.2.1] LNK_C   ||
@@ -326,19 +327,41 @@ function(omnicode_verify_ready_baton ready_val state_val out_ok_var)            
         set(OMNI_TOOLCHAIN_LAST_T4 "-1:THROW" PARENT_SCOPE)                                                           # | || [B.2.2] THW_NO  ||
     endif()                                                                                                           # | || [B.2.2] END_OK  ||
 endfunction()                                                                                                         # | || [B.2.2] END_BTN ||
-set(OMNI_TOOLCHAIN_BODY_T4 "+1:CLEAR")                                                                                # | || [B.2.2] BDY_ST  ||
+# || | ---[ B.2.3: Guarded GNU ld.bfd Linker-Script Binder (`omnicode_bind_linker_script`) ]--------------------------- | || [B.2.3] FN_LD   ||
+# || | - - [ Group B.2.3.a: Domain-Guarded Custom Linker-Script Attachment ] - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.2.3.a   ||
+function(omnicode_bind_linker_script target_name ld_script_abs)                                                       # | || [B.2.3] SIG_LD  ||
+    if(NOT TARGET "${target_name}")                                                                                   # | || [B.2.3] CHK_TGT ||
+        set(OMNI_TOOLCHAIN_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                      # | || [B.2.3] TRP_TGT ||
+        set(OMNI_TOOLCHAIN_LAST_DAR "B.2.3:missing_target:${target_name}" PARENT_SCOPE)                               # | || [B.2.3] DAR_TGT ||
+        return()                                                                                                      # | || [B.2.3] RET_TGT ||
+    endif()                                                                                                           # | || [B.2.3] END_TGT ||
+    if(NOT ld_script_abs OR NOT EXISTS "${ld_script_abs}")                                                            # | || [B.2.3] CHK_SCR ||
+        set(OMNI_TOOLCHAIN_LAST_T4 "-1:THROW" PARENT_SCOPE)                                                           # | || [B.2.3] THW_SCR ||
+        set(OMNI_TOOLCHAIN_LAST_DAR "B.2.3:missing_ld_script:${ld_script_abs}" PARENT_SCOPE)                          # | || [B.2.3] DAR_SCR ||
+        return()                                                                                                      # | || [B.2.3] RET_SCR ||
+    endif()                                                                                                           # | || [B.2.3] END_SCR ||
+    set_target_properties("${target_name}" PROPERTIES OMNI_CUSTOM_LINKER_SCRIPT TRUE)                                 # | || [B.2.3] SET_LDP ||
+    if(NOT WIN32 AND NOT APPLE)                                                                                       # | || [B.2.3] IF_ELF  ||
+        target_link_options("${target_name}" PRIVATE                                                                  # | || [B.2.3] LNK_OPT ||
+            "-fuse-ld=bfd" "-Wl,-T,${ld_script_abs}" "-Wl,-z,noexecstack")                                            # | || [B.2.3] LNK_BFD ||
+        set_property(TARGET "${target_name}" APPEND PROPERTY LINK_DEPENDS "${ld_script_abs}")                         # | || [B.2.3] LNK_DEP ||
+    endif()                                                                                                           # | || [B.2.3] END_ELF ||
+    set(OMNI_TOOLCHAIN_LAST_T4 "+1:CLEAR" PARENT_SCOPE)                                                               # | || [B.2.3] CLR_LD  ||
+    set(OMNI_TOOLCHAIN_LAST_DAR "" PARENT_SCOPE)                                                                      # | || [B.2.3] DAR_CLR ||
+endfunction()                                                                                                         # | || [B.2.3] END_LD  ||
+set(OMNI_TOOLCHAIN_BODY_T4 "+1:CLEAR")                                                                                # | || [B.2.3] BDY_ST  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [B.3] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Applies strict warnings, C/C++ standard rules, and fast linker flags safely via one     : || [B.3] HUMAN     ||
-# ||   :   shared binder helper instead of copy-pasting flag logic into every Track.                                    : || [B.3] HUMAN+    ||
-# ||   : For Intermediate Developers: Centralizes `OMNI_STRICT_*` flags, `omnicode_t4_reduce`, `bind_polyglot_std` &    : || [B.3] INTERMED  ||
-# ||   :   `verify_ready_baton` so Floors 1..7 never reimplement warning flags or T4 lattice reduction.                 : || [B.3] INTERMED+ ||
+# ||   : For Everyday Builders: Applies strict warnings, C/C++/ASM/NASM standards, and safe linker scripts via shared   : || [B.3] HUMAN     ||
+# ||   :   Floor 0 binders instead of copy-pasting compiler or linker flags into every Track.                           : || [B.3] HUMAN+    ||
+# ||   : For Intermediate Developers: Centralizes `OMNI_STRICT_*` flags, `omnicode_t4_reduce`, `bind_polyglot_std`,     : || [B.3] INTERMED  ||
+# ||   :   `verify_ready_baton` & `bind_linker_script` (`ld.bfd` + `LINK_DEPENDS`) across Floors 1..9 cleanly.          : || [B.3] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Keeps Floor 0 compiler flags, shared 4-state `omnicode_t4_reduce()`,     : || [B.3] ENGINE    ||
-# ||   :   and domain-guarded `omnicode_bind_polyglot_std()` (`NULL:TRIPWIRE` / `-1:THROW`) pure inside Y-Space.        : || [B.3] ENGINE+   ||
-# ||   : @body_contract class=cmake_body.module | archetype=operational | exported_cogs=3 | strict_flags=true           : || [B.3] CONTRACT  ||
+# ||   :   `omnicode_bind_polyglot_std()` (`ASM_NASM` safe) & `omnicode_bind_linker_script()` pure inside Y-Space.      : || [B.3] ENGINE+   ||
+# ||   : @body_contract class=cmake_body.module | archetype=operational | exported_cogs=4 | strict_flags=true           : || [B.3] CONTRACT  ||
 # ||   : @body_contract+ t4_rails=3 | cxx_rtti_off=true | cxx_exceptions_off=true | no_leak=true                        : || [B.3] CONTRACT+ ||
-# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=4 | groups=4                                 : || [B.3] CONTR_2   ||
-# ||   : Floor 0 strict warning cogs, reducer & guarded dialect binder sealed; yielding baton to Block 4 Audit Airlock. : || [B.3] HANDOFF   ||
+# ||   : @body_contract+ audience=tri | schema_tier=standard | subsections=5 | groups=5                                 : || [B.3] CONTR_2   ||
+# ||   : Floor 0 strict warning cogs, reducer, dialect & linker binders sealed; yielding baton to Block 4 Airlock.      : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
@@ -348,7 +371,7 @@ set(OMNI_TOOLCHAIN_BODY_T4 "+1:CLEAR")                                          
 # || +---[ A.0: QA INDEX & Floor 0 Toolchain Proof Bench (class=cmake_audit.module | A.0 -> A.1..A.6 | AUDIT->CLOSE) ]--+ || [A.0] QA_INDEX  ||
 # || | - [A.1] [VERIFY]     : Verifies `OMNI_BASE_STRICT_FLAGS`, warning flags >= 2, T4 axioms & firewall bounds.       | || [A.0] ITEM_1    ||
 # || | - [A.2] [VALIDATE]   : Live adversarial probes on `omnicode_bind_polyglot_std` & `omnicode_t4_reduce` domain.    | || [A.0] ITEM_2    ||
-# || | - [A.3] [ASSERT]     : Counts exported Floor 0 cogs (`3/3`) via live `COMMAND` inspection loop.                  | || [A.0] ITEM_3    ||
+# || | - [A.3] [ASSERT]     : Counts exported Floor 0 cogs (`4/4`) via live `COMMAND` inspection loop.                  | || [A.0] ITEM_3    ||
 # || | - [A.4] [EMERGE]     : Verifies 1-layer-up `ENABLED_LANGUAGES` alignment & elastic accelerator posture.          | || [A.0] ITEM_4    ||
 # || | - [A.5] [PROOF]      : Synthesizes `SEC1..SEC4` via `omnicode_t4_reduce` -> `OMNI_CMAKE_TOOLCHAIN_T4_VERDICT`.   | || [A.0] ITEM_5    ||
 # || | - [A.6] [WHY]        : Everyday + Verifier contract sealing Audit Airlock cleanly ahead of Block 5 Closing.      | || [A.0] ITEM_6    ||
@@ -472,20 +495,30 @@ if(_tc_sec1 STREQUAL "+1:CLEAR" OR _tc_sec1 STREQUAL "0:CATCH")                 
             set(_tc_dar_restore "restore B.2.2 omnicode_verify_ready_baton guard")                                    # | || [A.2.1] DR_A5   ||
             set(_tc_fault_msg "Adversarial baton verifier probe failed")                                              # | || [A.2.1] MSG_A5  ||
         endif()                                                                                                       # | || [A.2.1] END_A5  ||
+        omnicode_bind_linker_script("_omni_tc_absent" "__missing__.ld")                                               # | || [A.2.1] ADV_6   ||
+        if(_tc_sec2 STREQUAL "+1:CLEAR" AND NOT OMNI_TOOLCHAIN_LAST_T4 STREQUAL "NULL:TRIPWIRE")                      # | || [A.2.1] ADV_6C  ||
+            set(_tc_sec2 "-1:THROW")                                                                                  # | || [A.2.1] ADV_6F  ||
+            set(_tc_dar_sec "A.2")                                                                                    # | || [A.2.1] DS_A6   ||
+            set(_tc_dar_target "ld_binder_guard")                                                                     # | || [A.2.1] DT_A6   ||
+            set(_tc_dar_restore "restore B.2.3 omnicode_bind_linker_script tripwire")                                 # | || [A.2.1] DR_A6   ||
+            set(_tc_fault_msg                                                                                         # | || [A.2.1] MSG_A6A ||
+                "Adversarial ld binder absent-target probe escaped NULL:TRIPWIRE")                                    # | || [A.2.1] MSG_A6B ||
+        endif()                                                                                                       # | || [A.2.1] END_A6  ||
         set(OMNI_TOOLCHAIN_LAST_T4 "+1:CLEAR")                                                                        # | || [A.2] CLR_PRB   ||
         set(OMNI_TOOLCHAIN_LAST_DAR "")                                                                               # | || [A.2] CLR_DAR   ||
     endif()                                                                                                           # | || [A.2] END_CC    ||
 endif()                                                                                                               # | || [A.2] END_S2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 # || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Exported Floor 0 Cog Parity) | Z=0 ASSERTIONS ]-------------------+ || [A.3] ASSERT    ||
-# || | DOC: WHAT - Verifies all 3 exported Floor 0 cogs (`t4_reduce`, `bind_polyglot_std`, `verify_ready_baton`).       | || [A.3] DOC_WHAT  ||
-# || | DOC: WHY  - Downstream Floors 1..7 invoke all 3 helpers unconditionally once `OMNI_CMAKE_TOOLCHAIN_READY` clears.| || [A.3] DOC_WHY   ||
+# || | DOC: WHAT - Verifies all 4 exported Floor 0 cogs (`t4_reduce`, `bind_std`, `verify_baton`, `bind_linker_script`).| || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Downstream Floors 1..9 invoke all 4 helpers unconditionally once `OMNI_CMAKE_TOOLCHAIN_READY` clears.| || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Loops over canonical cog names counting live `COMMAND` symbols against `OMNI_TOOLCHAIN_EXPECTED`.    | || [A.3] DOC_HOW   ||
-# || | ---[ A.3.1: Live Exported Floor 0 Command Count Loop (EQUAL 3 Cogs) ]------------------------------------------- | || [A.3.1] LIVE_R  ||
+# || | ---[ A.3.1: Live Exported Floor 0 Command Count Loop (EQUAL 4 Cogs) ]------------------------------------------- | || [A.3.1] LIVE_R  ||
 # || | - - [ Group A.3.1.a: Dynamic Exported-Cog Verification Loop ] - - - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] A.3.1.a   ||
-set(OMNI_TOOLCHAIN_EXPECTED_COGS 3)                                                                                   # | || [A.3.1] EXP_N   ||
+set(OMNI_TOOLCHAIN_EXPECTED_COGS 4)                                                                                   # | || [A.3.1] EXP_N   ||
 set(_tc_observed_cogs 0)                                                                                              # | || [A.3] OBS_0     ||
-foreach(_tc_fn IN ITEMS omnicode_t4_reduce omnicode_bind_polyglot_std omnicode_verify_ready_baton)                    # | || [A.3] LP_FN     ||
+foreach(_tc_fn IN ITEMS omnicode_t4_reduce omnicode_bind_polyglot_std                                                 # | || [A.3] LP_FNA    ||
+    omnicode_verify_ready_baton omnicode_bind_linker_script)                                                          # | || [A.3] LP_FNB    ||
     if(COMMAND "${_tc_fn}")                                                                                           # | || [A.3] IF_FN     ||
         math(EXPR _tc_observed_cogs "${_tc_observed_cogs} + 1")                                                       # | || [A.3] INC_FN    ||
     endif()                                                                                                           # | || [A.3] END_IF    ||
@@ -495,7 +528,7 @@ if(NOT _tc_observed_cogs EQUAL OMNI_TOOLCHAIN_EXPECTED_COGS)                    
     if(NOT _tc_dar_sec)                                                                                               # | || [A.3] DAR_G3    ||
         set(_tc_dar_sec "A.3")                                                                                        # | || [A.3] DS_FN     ||
         set(_tc_dar_target "exported_cogs")                                                                           # | || [A.3] DT_FN     ||
-        set(_tc_dar_restore "restore B.1.2 and B.2.1..B.2.2 toolchain functions")                                     # | || [A.3] DR_FN     ||
+        set(_tc_dar_restore "restore B.1.2 and B.2.1..B.2.3 toolchain functions")                                     # | || [A.3] DR_FN     ||
         set(_tc_fault_msg                                                                                             # | || [A.3] MSG_FN1   ||
             "Toolchain cogs=${_tc_observed_cogs}/${OMNI_TOOLCHAIN_EXPECTED_COGS}")                                    # | || [A.3] MSG_FN2   ||
     endif()                                                                                                           # | || [A.3] END_D3    ||
@@ -520,7 +553,7 @@ endif()                                                                         
 # || | - - [ Group A.4.2.a: O(1) Floor 0 Repair Coordinates ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] A.4.2.a   ||
 # || | DAR_MAP 1: sec=A.1 -> target=strict_flags | fix=restore O.3/B.1.1 flags and T4 axioms in Block 2/3               | || [A.4.2] DAR_1   ||
 # || | DAR_MAP 2: sec=A.2 -> target=binder_guards | fix=repair B.2.1 domain guards or B.1.2 reducer lattice             | || [A.4.2] DAR_2   ||
-# || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.2 + B.2.1..B.2.2 function exports (`3/3`)              | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.2 + B.2.1..B.2.3 function exports (`4/4`)              | || [A.4.2] DAR_3   ||
 # || | DAR_MAP 4: sec=A.4 -> target=enabled_languages | fix=ensure parent root calls project(... C ...) first           | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
@@ -549,10 +582,10 @@ set(OMNI_CMAKE_TOOLCHAIN_FAULT_MSG "${_tc_fault_msg}")                          
 # ||   + - [ A.6: [WHY] Tri-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Tests compiler flags, T4 rules, and target binders with invalid inputs before any test  : || [A.6] HUMAN     ||
 # ||   :   or build target compiles, while letting optional tools like `sccache` stay absent gracefully.                : || [A.6] HUMAN+    ||
-# ||   : For Intermediate Developers: Exercises 8 live adversarial calls against `bind_polyglot_std`, `t4_reduce`, &    : || [A.6] INTERMED  ||
-# ||   :   `verify_ready_baton` and verifies `3/3` exported `COMMAND` symbols before Floor 0 releases its baton.        : || [A.6] INTERMED+ ||
+# ||   : For Intermediate Developers: Exercises 9 live adversarial calls against `bind_polyglot_std`, `t4_reduce`,      : || [A.6] INTERMED  ||
+# ||   :   `verify_ready_baton` & `bind_linker_script`, verifying `4/4` exported `COMMAND` symbols before baton pass.   : || [A.6] INTERMED+ ||
 # ||   : For Senior Engineers & CPI-SI Agents: Non-aborting Floor 0 Airlock proving adversarial `NULL:TRIPWIRE`/`-1`    : || [A.6] ENGINE    ||
-# ||   :   Body rejection, 3/3 cog presence, and `C` language intake before handing verdict + DAR to Block 5 Closing.   : || [A.6] ENGINE+   ||
+# ||   :   Body rejection, 4/4 cog presence, and `C` language intake before handing verdict + DAR to Block 5 Closing.   : || [A.6] ENGINE+   ||
 # ||   : @audit_contract class=cmake_audit.module | floor=0 | rank=0 | verify=true | validate=true | t4_tripwires=true  : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | never_fail_asserted=true | airlock_only=true | no_leak=true              : || [A.6] CONTR_2   ||
 # ||   : @audit_contract+ audience=tri | schema_tier=standard | subsections=6 | groups=6                                : || [A.6] CONTR_3   ||

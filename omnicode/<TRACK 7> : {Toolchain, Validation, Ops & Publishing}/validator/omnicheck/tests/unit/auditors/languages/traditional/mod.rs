@@ -148,7 +148,11 @@ pub mod rust;                                                                   
 /** Isolated Tier-2 unit mirror for `src/auditors/languages/traditional/shell/` (`0x0200`). */                       // | || [O.2] DOC_SH    ||
 pub mod shell;                                                                                                       // | || [O.2] MOD_SH    ||
 /** Isolated Tier-2 unit mirror for `src/auditors/languages/traditional/toml/` (`0x0400`). */                        // | || [O.2] DOC_TM    ||
-pub mod toml;                                                                                                      // ==| || [O.2] MOD_TM    ||
+pub mod toml;                                                                                                        // | || [O.2] MOD_TM    ||
+/** Isolated Tier-2 unit mirror for `src/auditors/languages/traditional/asm/` (`0x0800`). */                         // | || [O.2] DOC_ASM   ||
+pub mod asm;                                                                                                         // | || [O.2] MOD_ASM   ||
+/** Isolated Tier-2 unit mirror for `src/auditors/languages/traditional/ld/` (`0x1000`). */                          // | || [O.2] DOC_LD    ||
+pub mod ld;                                                                                                        // ==| || [O.2] MOD_LD    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Immutable Hub Revision & Baton Bitmask Pins | Z=0 PINS ]-----------------------------------------------+ || [REQ] O.3 PINS  ||
 // || | DOC: WHAT - Locks Rev 5, 11 active child bits (`0x0001..0x0400`), full `0x07FF` & family baton `0x0001`.        | || [O.3] DOC_WHAT  ||
@@ -192,16 +196,21 @@ pub const UNIT_TRAD_BIT_RUST: u32 = 0x0100;                                     
 pub const UNIT_TRAD_BIT_SHELL: u32 = 0x0200;                                                                         // | || [PIN] BIT_0200  ||
 /** Disjoint child bit assigned to `toml` (`0x0400`). */                                                             // | || [O.3] DOC_B11   ||
 pub const UNIT_TRAD_BIT_TOML: u32 = 0x0400;                                                                          // | || [PIN] BIT_0400  ||
+/** Disjoint child bit assigned to `asm` (`0x0800`). */                                                              // | || [O.3] DOC_B12   ||
+pub const UNIT_TRAD_BIT_ASM: u32 = 0x0800;                                                                           // | || [PIN] BIT_0800  ||
+/** Disjoint child bit assigned to `ld` (`0x1000`). */                                                               // | || [O.3] DOC_B13   ||
+pub const UNIT_TRAD_BIT_LD: u32 = 0x1000;                                                                            // | || [PIN] BIT_1000  ||
 /**
- * Complete cumulative mask certifying all 11 active traditional unit mirrors (`0x07FF`).
+ * Complete cumulative mask certifying all 13 active traditional unit mirrors (`0x1FFF`).
  *
  * # Value & Invariants
- * Bitwise OR across `UNIT_TRAD_BIT_ADOC..=UNIT_TRAD_BIT_TOML == 0x07FF`.
+ * Bitwise OR across `UNIT_TRAD_BIT_ADOC..=UNIT_TRAD_BIT_LD == 0x1FFF`.
  */                                                                                                                  // | || [O.3] DOC_FULL  ||
 pub const UNIT_TRADITIONAL_FULL_MASK: u32 = UNIT_TRAD_BIT_ADOC                                                       // | || [PIN] MSK_0     ||
     | UNIT_TRAD_BIT_C | UNIT_TRAD_BIT_CMAKE | UNIT_TRAD_BIT_GO                                                       // | || [PIN] MSK_1     ||
     | UNIT_TRAD_BIT_JSON | UNIT_TRAD_BIT_JSONC | UNIT_TRAD_BIT_MAKEFILE                                              // | || [PIN] MSK_2     ||
-    | UNIT_TRAD_BIT_MD | UNIT_TRAD_BIT_RUST | UNIT_TRAD_BIT_SHELL | UNIT_TRAD_BIT_TOML;                            // ==| || [PIN] MASK=07FF ||
+    | UNIT_TRAD_BIT_MD | UNIT_TRAD_BIT_RUST | UNIT_TRAD_BIT_SHELL                                                    // | || [PIN] MSK_3     ||
+    | UNIT_TRAD_BIT_TOML | UNIT_TRAD_BIT_ASM | UNIT_TRAD_BIT_LD;                                                   // ==| || [PIN] MASK=1FFF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Hub Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet PODs | Z=0 ONTOLOGY ]------------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `UnitTraditionalStatus`, 12B `UnitTraditionalFlightCard` & 16B `UnitTraditionalProofSheet`. | || [O.4] DOC_WHAT  ||
@@ -359,6 +368,8 @@ pub fn unit_traditional_active_mask() -> u32 {                                  
     let p_rs = rust::unit_rust_proof_sheet();                                                                        // | || [B.2] P_RS      ||
     let p_sh = shell::unit_shell_proof_sheet();                                                                      // | || [B.2] P_SH      ||
     let p_tm = toml::unit_toml_proof_sheet();                                                                        // | || [B.2] P_TM      ||
+    let p_as = asm::unit_asm_proof_sheet();                                                                          // | || [B.2] P_AS      ||
+    let p_ld = ld::unit_ld_proof_sheet();                                                                            // | || [B.2] P_LD      ||
     if p_ad.earned_baton != 0 && p_ad.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_ADOC; }                                // | || [B.2] SET_AD    ||
     if p_c.earned_baton != 0 && p_c.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_C; }                                     // | || [B.2] SET_C     ||
     if p_cm.earned_baton != 0 && p_cm.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_CMAKE; }                               // | || [B.2] SET_CM    ||
@@ -370,6 +381,8 @@ pub fn unit_traditional_active_mask() -> u32 {                                  
     if p_rs.earned_baton != 0 && p_rs.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_RUST; }                                // | || [B.2] SET_RS    ||
     if p_sh.earned_baton != 0 && p_sh.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_SHELL; }                               // | || [B.2] SET_SH    ||
     if p_tm.earned_baton != 0 && p_tm.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_TOML; }                                // | || [B.2] SET_TM    ||
+    if p_as.earned_baton != 0 && p_as.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_ASM; }                                 // | || [B.2] SET_AS    ||
+    if p_ld.earned_baton != 0 && p_ld.t4_verdict >= 0 { mask |= UNIT_TRAD_BIT_LD; }                                  // | || [B.2] SET_LD    ||
     mask                                                                                                           // ==| || [B.2] RET_MSK   ||
 }                                                                                                                    // | || [B.2] FN_MSKE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
@@ -438,7 +451,7 @@ pub const fn unit_traditional_eval_status(active: u32, expected: u32) -> UnitTra
 // || | ---[ A.1.1: Static Bitmask Disjointness, Leaf Seals & POD Calipers ([MIN/REQ]) ]------------------------------- | || [A.1.1] ASSERTS ||
 // || | - - [ Group A.1.1.a: Six Compile-Time Tier-2 Traditional Unit Hub Invariants ] - - - - - - - - - - - - - - - -  | || [GRP] A.1.1.a   ||
 const _: () = assert!(                                                                                               // | || [A.1] REV_0     ||
-    UNIT_TRADITIONAL_REV == 5 && UNIT_TRADITIONAL_FULL_MASK == 0x07FF                                                // | || [A.1] REV_1     ||
+    UNIT_TRADITIONAL_REV == 5 && UNIT_TRADITIONAL_FULL_MASK == 0x1FFF                                                // | || [A.1] REV_1     ||
         && UNIT_TRADITIONAL_BATON_BIT == 0x0001 && TRADITIONAL_SEALED == 1                                           // | || [A.1] REV_2     ||
 );                                                                                                                 // ==| || [A.1] REV_PIN   ||
 const _: () = assert!(                                                                                               // | || [A.1] DISJ_0    ||
@@ -447,16 +460,17 @@ const _: () = assert!(                                                          
         && UNIT_TRAD_BIT_JSON.count_ones() == 1 && UNIT_TRAD_BIT_JSONC.count_ones() == 1                             // | || [A.1] DISJ_3    ||
         && UNIT_TRAD_BIT_MAKEFILE.count_ones() == 1 && UNIT_TRAD_BIT_MD.count_ones() == 1                            // | || [A.1] DISJ_4    ||
         && UNIT_TRAD_BIT_RUST.count_ones() == 1 && UNIT_TRAD_BIT_SHELL.count_ones() == 1                             // | || [A.1] DISJ_5    ||
-        && UNIT_TRAD_BIT_TOML.count_ones() == 1 && UNIT_TRADITIONAL_FULL_MASK.count_ones() == 11                     // | || [A.1] DISJ_6    ||
+        && UNIT_TRAD_BIT_TOML.count_ones() == 1 && UNIT_TRAD_BIT_ASM.count_ones() == 1                               // | || [A.1] DISJ_6    ||
+        && UNIT_TRAD_BIT_LD.count_ones() == 1 && UNIT_TRADITIONAL_FULL_MASK.count_ones() == 13                       // | || [A.1] DISJ_7    ||
 );                                                                                                                 // ==| || [A.1] DISJ_PIN  ||
 const _: () = assert!(                                                                                               // | || [A.1] CNT_0     ||
-    TRADITIONAL_AUDITORS.len() == 11 && UNIT_TRADITIONAL_STAGED_DIRS.is_empty()                                      // | || [A.1] CNT_1     ||
-        && unit_traditional_total_dir_count() == 11 && adoc::UNIT_ADOC_SEALED == 1                                   // | || [A.1] CNT_2     ||
+    TRADITIONAL_AUDITORS.len() == 13 && UNIT_TRADITIONAL_STAGED_DIRS.is_empty()                                      // | || [A.1] CNT_1     ||
+        && unit_traditional_total_dir_count() == 13 && adoc::UNIT_ADOC_SEALED == 1                                   // | || [A.1] CNT_2     ||
         && c::UNIT_C_SEALED == 1 && cmake::UNIT_CMAKE_SEALED == 1 && go::UNIT_GO_SEALED == 1                         // | || [A.1] CNT_3     ||
         && json::UNIT_JSON_SEALED == 1 && jsonc::UNIT_JSONC_SEALED == 1                                              // | || [A.1] CNT_4     ||
         && makefile::UNIT_MAKEFILE_SEALED == 1 && md::UNIT_MD_SEALED == 1                                            // | || [A.1] CNT_5     ||
-        && rust::UNIT_RUST_SEALED == 1                                                                               // | || [A.1] CNT_5B    ||
-        && shell::UNIT_SHELL_SEALED == 1 && toml::UNIT_TOML_SEALED == 1                                              // | || [A.1] CNT_6     ||
+        && rust::UNIT_RUST_SEALED == 1 && shell::UNIT_SHELL_SEALED == 1                                              // | || [A.1] CNT_5B    ||
+        && toml::UNIT_TOML_SEALED == 1 && asm::UNIT_ASM_SEALED == 1 && ld::UNIT_LD_SEALED == 1                       // | || [A.1] CNT_6     ||
 );                                                                                                                 // ==| || [A.1] CNT_PIN   ||
 const _: () = assert!(std::mem::size_of::<UnitTraditionalFlightCard>() == 12);                                     // ==| || [A.1] FC_SIZE   ||
 const _: () = assert!(std::mem::size_of::<UnitTraditionalProofSheet>() == 16);                                     // ==| || [A.1] PS_SIZE   ||
@@ -499,6 +513,8 @@ pub fn unit_traditional_self_audit() -> Result<(), &'static str> {              
     rust::unit_rust_self_audit()?;                                                                                   // | || [A.2] SA_L9     ||
     shell::unit_shell_self_audit()?;                                                                                 // | || [A.2] SA_L10    ||
     toml::unit_toml_self_audit()?;                                                                                   // | || [A.2] SA_L11    ||
+    asm::unit_asm_self_audit()?;                                                                                     // | || [A.2] SA_L12    ||
+    ld::unit_ld_self_audit()?;                                                                                       // | || [A.2] SA_L13    ||
     let fm = UNIT_TRADITIONAL_FULL_MASK;                                                                             // | || [A.2] SA_FM     ||
     if unit_traditional_eval_status(fm, fm) != UnitTraditionalStatus::Proceed                                        // | || [A.2] SA_M0     ||
         || unit_traditional_eval_status(UNIT_TRAD_BIT_ADOC, fm) != UnitTraditionalStatus::Await                      // | || [A.2] SA_M1     ||
@@ -544,9 +560,9 @@ pub fn unit_traditional_triad_gate(expected_mask: u32) -> UnitTraditionalStatus 
 #[test]                                                                                                              // | || [A.4] T1_ATTR   ||
 fn test_unit_traditional_hub_sec1_always_pass_active_mask_and_staged_dirs() {                                        // | || [A.4] SEC1_PASS ||
     assert_eq!(unit_traditional_active_mask(), UNIT_TRADITIONAL_FULL_MASK);                                          // | || [A.4] T1_MSK    ||
-    assert_eq!(TRADITIONAL_AUDITORS.len(), 11);                                                                      // | || [A.4] T1_ACT    ||
+    assert_eq!(TRADITIONAL_AUDITORS.len(), 13);                                                                      // | || [A.4] T1_ACT    ||
     assert!(UNIT_TRADITIONAL_STAGED_DIRS.is_empty());                                                                // | || [A.4] T1_STG    ||
-    assert_eq!(unit_traditional_total_dir_count(), 11);                                                              // | || [A.4] T1_TOT    ||
+    assert_eq!(unit_traditional_total_dir_count(), 13);                                                              // | || [A.4] T1_TOT    ||
 }                                                                                                                    // | || [A.4] T1_END    ||
 #[test]                                                                                                              // | || [A.4] T2_ATTR   ||
 fn test_unit_traditional_hub_sec2_never_fail_withholds_on_zero_or_partial() {                                        // | || [A.4] SEC2_FAIL ||
@@ -564,7 +580,7 @@ fn test_unit_traditional_hub_sec3_invariants_ids_and_masks() {                  
     let unit_id = "omnicode.track7.validator.omnicheck.tests.unit.auditors.languages.traditional";                   // | || [A.4] T3_UID    ||
     assert_eq!(TRADITIONAL_MODULE_ID, src_id);                                                                       // | || [A.4] T3_SOK    ||
     assert_eq!(UNIT_TRADITIONAL_MODULE_ID, unit_id);                                                                 // | || [A.4] T3_UOK    ||
-    assert_eq!(UNIT_TRADITIONAL_FULL_MASK, 0x07FF);                                                                  // | || [A.4] T3_FM     ||
+    assert_eq!(UNIT_TRADITIONAL_FULL_MASK, 0x1FFF);                                                                  // | || [A.4] T3_FM     ||
     assert_tryte5_polarity(DIAG_LANG_TRAD_HUB_HALT, Tryte5Trunk::Halt, -2, "1201");                                  // | || [A.4] T3_D1     ||
     assert_tryte5_polarity(DIAG_LANG_TRAD_HUB_EMPTY, Tryte5Trunk::Rollback, -1, "1202");                             // | || [A.4] T3_D2     ||
     assert_tryte5_polarity(DIAG_LANG_TRAD_HUB_PARTIAL, Tryte5Trunk::Await, 0, "1203");                               // | || [A.4] T3_D3     ||
@@ -604,7 +620,7 @@ fn test_unit_traditional_hub_sec4_emergence_proof_and_commit() {                
  */                                                                                                                  // | || [A.5] DOC_PSF   ||
 #[must_use]                                                                                                          // | || [A.5] MU_PSF    ||
 pub fn unit_traditional_proof_sheet_for(expected_mask: u32) -> UnitTraditionalProofSheet {                           // | || [A.5] FN_PSF    ||
-    let sec1: i8 = if UNIT_TRADITIONAL_REV == 5 && unit_traditional_total_dir_count() == 11                          // | || [A.5] PS_S1A    ||
+    let sec1: i8 = if UNIT_TRADITIONAL_REV == 5 && unit_traditional_total_dir_count() == 13                          // | || [A.5] PS_S1A    ||
         && TRADITIONAL_SEALED == 1 && !TRADITIONAL_MODULE_ID.is_empty()                                              // | || [A.5] PS_S1B    ||
     { 1 } else { -2 };                                                                                               // | || [A.5] PS_S1     ||
     let active = unit_traditional_active_mask();                                                                     // | || [A.5] PS_ACT    ||
@@ -710,7 +726,7 @@ pub fn unit_traditional_flight_card() -> UnitTraditionalFlightCard {            
         expected_mask: UNIT_TRADITIONAL_FULL_MASK,                                                                   // | || [C.1] FC_EM     ||
         macro_cpi: ps.sec2_validate,                                                                                 // | || [C.1] FC_MC     ||
         micro_si: ps.t4_verdict,                                                                                     // | || [C.1] FC_MS     ||
-        child_count: 11,                                                                                             // | || [C.1] FC_CNT    ||
+        child_count: 13,                                                                                             // | || [C.1] FC_CNT    ||
         reserved: 0,                                                                                                 // | || [C.1] FC_PAD    ||
     }                                                                                                                // | || [C.1] FC_END    ||
 }                                                                                                                    // | || [C.1] FN_FCE    ||

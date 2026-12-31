@@ -49,7 +49,7 @@
 // ||   :   foreigner, and for him who is born in the land.'" [C16.91[0-0-0]]                                           : ||                 ||
 // ||   :   Coordinates: [C119.67[-+000]] (2 Corinthians 10:13) | [C16.91[0-0-0]] (Numbers 9:14) dual-witness anchor    : ||                 ||
 // ||   : @principle     One consistent TOML ordinance governs Track builds across compilers without external crates.   : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:24b4f08f7745df9e2e8080ae:2dfd4b4bba26ae0b904f338abf3703e3160fb0118b223269      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:eeeca9a58782d975344a5f26:15ae8b621c0b70b364c2f3af08de4e5f5907b31876777d7e      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
@@ -208,6 +208,7 @@ func DefaultManifest() Manifest {                                               
                 TrackNumber:   7,                                                                                    // | || [B.1] T7_NUM    ||
                 DirPrefix:     "<TRACK 7>",                                                                          // | || [B.1] T7_PRE    ||
                 Kind:          "rust_go",                                                                            // | || [B.1] T7_KIND   ||
+                CMakePreset:   "track7-gcc-ninja",                                                                   // | || [B.1] T7_CMK    ||
                 CargoManifest: "validator/omnicheck/Cargo.toml",                                                     // | || [B.1] T7_CRG    ||
                 GoModule:      "infra/omni",                                                                         // | || [B.1] T7_GO     ||
             },                                                                                                       // | || [B.1] TRK7_E    ||
@@ -253,6 +254,36 @@ func DefaultManifest() Manifest {                                               
                 BuildType:   "Release",                                                                              // | || [B.1] CP3_TY    ||
                 UseAlias:    true,                                                                                   // | || [B.1] CP3_AL    ||
             },                                                                                                       // | || [B.1] CP3_E     ||
+            {                                                                                                        // | || [B.1] CP4_B     ||
+                Name:        "track7-gcc-ninja",                                                                     // | || [B.1] CP4_NM    ||
+                Track:       "t7",                                                                                   // | || [B.1] CP4_TRK   ||
+                Generator:   "Ninja",                                                                                // | || [B.1] CP4_GEN   ||
+                BuildDir:    "target/cmake_track7",                                                                  // | || [B.1] CP4_BD    ||
+                CCompiler:   "gcc",                                                                                  // | || [B.1] CP4_CC    ||
+                CXXCompiler: "g++",                                                                                  // | || [B.1] CP4_CXX   ||
+                BuildType:   "Debug",                                                                                // | || [B.1] CP4_TY    ||
+                UseAlias:    true,                                                                                   // | || [B.1] CP4_AL    ||
+            },                                                                                                       // | || [B.1] CP4_E     ||
+            {                                                                                                        // | || [B.1] CP5_B     ||
+                Name:        "track7-clang-ninja",                                                                   // | || [B.1] CP5_NM    ||
+                Track:       "t7",                                                                                   // | || [B.1] CP5_TRK   ||
+                Generator:   "Ninja",                                                                                // | || [B.1] CP5_GEN   ||
+                BuildDir:    "target/cmake_track7_clang",                                                            // | || [B.1] CP5_BD    ||
+                CCompiler:   "clang",                                                                                // | || [B.1] CP5_CC    ||
+                CXXCompiler: "clang++",                                                                              // | || [B.1] CP5_CXX   ||
+                BuildType:   "Debug",                                                                                // | || [B.1] CP5_TY    ||
+                UseAlias:    true,                                                                                   // | || [B.1] CP5_AL    ||
+            },                                                                                                       // | || [B.1] CP5_E     ||
+            {                                                                                                        // | || [B.1] CP6_B     ||
+                Name:        "track7-gcc-ninja-release",                                                             // | || [B.1] CP6_NM    ||
+                Track:       "t7",                                                                                   // | || [B.1] CP6_TRK   ||
+                Generator:   "Ninja",                                                                                // | || [B.1] CP6_GEN   ||
+                BuildDir:    "target/cmake_track7_release",                                                          // | || [B.1] CP6_BD    ||
+                CCompiler:   "gcc",                                                                                  // | || [B.1] CP6_CC    ||
+                CXXCompiler: "g++",                                                                                  // | || [B.1] CP6_CXX   ||
+                BuildType:   "Release",                                                                              // | || [B.1] CP6_TY    ||
+                UseAlias:    true,                                                                                   // | || [B.1] CP6_AL    ||
+            },                                                                                                       // | || [B.1] CP6_E     ||
         },                                                                                                           // | || [B.1] END_CP    ||
     }                                                                                                                // | || [B.1] RET_END   ||
 }                                                                                                                    // | || [B.1] DEF_END   ||

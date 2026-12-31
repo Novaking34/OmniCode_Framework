@@ -355,7 +355,7 @@ func TestBatonSec3Track7RungConeIsolation(t *testing.T) {                       
     wr("t7/validator/omnicheck/tests/integrated/i.rs", "fn i() {}\n")                                                // | || [A.3.1] F_INT   ||
     sysMain := "mod cli; mod rules; mod fmt; mod auditors;\n"                                                        // | || [A.3.1] F_SMNS  ||
     wr("t7/validator/omnicheck/tests/system/main.rs", sysMain)                                                       // | || [A.3.1] F_SMN   ||
-    wr("t7/validator/omnicheck/tests/system/cli/cli.rs", "fn c() {}\n")                                              // | || [A.3.1] F_SCL   ||
+    wr("t7/validator/omnicheck/tests/system/cli/mod.rs", "fn c() {}\n")                                              // | || [A.3.1] F_SCL   ||
     wr("t7/validator/omnicheck/tests/system/rules/rules.rs", "fn r() {}\n")                                          // | || [A.3.1] F_SRL   ||
     wr("t7/validator/omnicheck/tests/system/fmt/mod.rs", "fn fm() {}\n")                                             // | || [A.3.1] F_SFM   ||
     wr("t7/validator/omnicheck/tests/system/auditors/auditors.rs", "fn a() {}\n")                                    // | || [A.3.1] F_SAU   ||

@@ -179,13 +179,13 @@ flowchart LR
 ```
 
 * **Minimal-Root `omnicheck` Rust Lane:** `{core.rs, lib.rs, main.rs}` + `8` folders, Pass-2 Rungs
-  `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD` incl. `error/` Tryte5 DAR tickets,
-  Mode A/B `scripture/` + local `--close` V2-sealed `cipher.rs`, `fmt/` (`24` profiles / `108`
-  embedded + in-process template cache), and `auditors/` (`23` capsules across `framework`,
-  `languages/{traditional,omnicode}`, `track`); `131/131` `v0.2.0-dev` living schemas across `16`
-  families (`shell`, `json`, `jsonc`, `omni`, `tape`), 4-stage Clean Water Filter `0x07FE` (`276`
-  Stage-1 diag links), and **`1,113` Mode A / `1,107` Mode B** Rust tests ([tools/cpi-si/][cli-doc]
-  runs `0`-dep Go `1.26.8` stdlib alongside Track 7 `omni` downward-DAG slice batons).
+  `0..12` + Wings `7A..7C` `0x7FFF` at Option A `+1:STANDARD` incl. `error/` (`346` Tryte5 DAR
+  codes), Mode A/B `scripture/` + local `--close` V2-sealed `cipher.rs`, `fmt/` (`24` profiles /
+  `108` embedded), `auditors/` (`23` capsules), `cli/` (`32` verbs), `bin/omnitool/` (`7` stages),
+  dual `README.{adoc,md}`, and `5` in-process caches + `[profile.dev] opt-level = 1`; `131/131`
+  `v0.2.0-dev` living schemas across `16` families, 4-stage Clean Water Filter `0x0FFE` (`308`
+  Stage-1 diag links), and **`1,173` Mode A / `1,167` Mode B** Rust tests ([tools/cpi-si/][cli-doc]
+  runs `0`-dep Go `1.26.8` stdlib; Track 7 closes `omnicheck -> infra/omni -> omniscaffold`).
 
 ### Why Compiled Languages Anchor the Line: The Compiler as Un-Gameable Teacher
 
@@ -276,13 +276,18 @@ Never burn `15k-40k+` `output_tokens` counting `143`-col space padding in head (
    `cpi-si family --brief <slug> --task "<task>" --scope "<paths>"` (5-Block contract, disjoint
    scope, Coordinator-only `ALGO-02` ledger sealing).
 7. **Minimal-Root Stubs, Hidden-Chamber `cipher.rs`, Executable `A.5` & Template Parity:** Lay
-   minimal-root stubs first, climb `src/registry.toml` rung-by-rung (`Rung 0` `0x0001` .. `Rung 8`
-   * Wings `7A..7C` `0x07FF`) with full error-coded docstrings (`<= 96` interior cols, zero `||`
-   inside prose), real executable code in `A.5` (`16B` `*ProofSheet`), `C.1`, `C.2`, and `C.4`, and
+   minimal-root stubs first, climb `src/registry.toml` rung-by-rung (`Rungs 0..12` + Wings
+   `7A..7C` `0x7FFF`) with full error-coded docstrings (`<= 96` interior cols, zero `||` inside
+   prose), real executable code in `A.5` (`16B` `*ProofSheet`), `C.1`, `C.2`, and `C.4`, and
    ephemeral `/tmp` `--close` V2 sealing on `.gitignore`d local `cipher.rs` (`0` rows in public
    ledger). Rebuild release `omnicheck` after any template edit and run `cargo doc -D warnings`,
    `cargo test`, `clippy -D warnings`, and isolated `CARGO_TARGET_DIR` Mode B tests
    ([journals/][silas-journals] `journal_039..041`).
+8. **Siloed Track 7 Go Modules & Untracked Local Key Vault (`journal_044`):** Keep Track 7 Go
+   utilities (`infra/{omni,links,bridge}`, `publishing/pdf_pipeline`) strictly siloed (zero
+   premature shared Go commons) with dedicated 4-Stage Clean Water Filter `-race` test suites,
+   and isolate cloud API keys strictly outside git under `~/.config/cpisi-era/keys.env` (`0600`)
+   loaded by V2-sealed user service `cpisi-omni-era.service` (`127.0.0.1:11435`).
 <!-- ---------------------------------------------------------------------- end::theorem-seams[] -->
 <!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
 

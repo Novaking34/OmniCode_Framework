@@ -2280,6 +2280,10 @@ fn verify_body_class_claim(                                                     
             cls, "json_body", &["contract", "registry"], "JSON", out),                                               // | || [B.3] VCC_JS2   ||
         MetadataFileKind::Jsonc => check_static_body_class(                                                          // | || [B.3] VCC_JC    ||
             cls, "jsonc_body", &["config", "tooling"], "JSONC", out),                                                // | || [B.3] VCC_JC2   ||
+        MetadataFileKind::Asm => check_static_body_class(                                                            // | || [B.3] VCC_AS0   ||
+            cls, "asm_body", &["nasm", "gas", "boot", "probe", "include"], "ASM", out),                              // | || [B.3] VCC_AS1   ||
+        MetadataFileKind::Ld => check_static_body_class(                                                             // | || [B.3] VCC_LD0   ||
+            cls, "ld_body", &["linker", "kernel", "firmware", "script"], "LD", out),                                 // | || [B.3] VCC_LD1   ||
         MetadataFileKind::Cmake => check_cmake_body_class(cls, cmake_mod, rules, out),                               // | || [B.3] VCC_CM    ||
         MetadataFileKind::Makefile => check_makefile_body_class(cls, path, rules, out),                              // | || [B.3] VCC_MK    ||
         MetadataFileKind::C => check_c_body_class(cls, path, rules, out),                                            // | || [B.3] VCC_C     ||

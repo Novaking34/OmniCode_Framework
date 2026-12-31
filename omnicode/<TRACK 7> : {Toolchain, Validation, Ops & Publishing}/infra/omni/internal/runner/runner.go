@@ -23,7 +23,7 @@
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-22                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-30                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -214,8 +214,16 @@ func writeHelp(out io.Writer) {                                                 
     _, _ = fmt.Fprintln(out, "  watchman              Run Track 0 track0_watchman sentinel")                         // | || [B.1] HLP_13A   ||
     _, _ = fmt.Fprintln(out, "  bare-metal            Check Track 0 no_std bare_metal target")                       // | || [B.1] HLP_13B   ||
     _, _ = fmt.Fprintln(out, "  ctest [label]         Build & run Track 0 CTest (optional label)")                   // | || [B.1] HLP_13C   ||
-    _, _ = fmt.Fprintln(out, "  cmake [audit|gcc|clang|release] Audit CMake House or run preset")                    // | || [B.1] HLP_13D   ||
+    _, _ = fmt.Fprintln(out, "  ctest-t7 [label]      Build & run Track 7 10-probe CTest matrix")                    // | || [B.1] HLP_13C2  ||
+    _, _ = fmt.Fprintln(out, "  cmake [audit|gcc|clang|release|t7-*] Audit 10-Floor House/preset")                   // | || [B.1] HLP_13D   ||
     _, _ = fmt.Fprintln(out, "  bios [audit|sync]     Audit CPI-SI BIOS or sync ![.agents] mirror")                  // | || [B.1] HLP_13E   ||
+    _, _ = fmt.Fprintln(out, "  links [check|sync|test] Manage static .links/ GitHub atlas")                         // | || [B.1] HLP_13E2  ||
+    _, _ = fmt.Fprintln(out, "  bridge [status|sync|pull|outbox|test] Drive WAL bridge ops")                         // | || [B.1] HLP_13E3  ||
+    _, _ = fmt.Fprintln(out, "  pdf [audit|export]    Verify or export NotebookLM PDF packs")                        // | || [B.1] HLP_13E4  ||
+    _, _ = fmt.Fprintln(out, "  mode-b                Run isolated Mode B Rust test check")                          // | || [B.1] HLP_13E5  ||
+    _, _ = fmt.Fprintln(out, "  cloud [status|audit|calibrate] Run agy_cloud_setup.sh ops")                          // | || [B.1] HLP_13E6  ||
+    _, _ = fmt.Fprintln(out, "  airlock-pickup [status|pickup|tunnel|install-systemd] Pickup ops")                   // | || [B.1] HLP_13E7  ||
+    _, _ = fmt.Fprintln(out, "  tui [status|self-audit] Inspect CPI-SI TUI workbench posture")                       // | || [B.1] HLP_13E8  ||
     _, _ = fmt.Fprintln(out, "  analyze [t0]          Run baton-staged gcc -fanalyzer + clang-tidy")                 // | || [B.1] HLP_13F   ||
     _, _ = fmt.Fprintln(out, "  verify [auto|t0|t7]   Run DAG-smart baton-gated full verification")                  // | || [B.1] HLP_13G   ||
     _, _ = fmt.Fprintln(out, "  baton [status|clean]  Inspect or clear test_batons receipts")                        // | || [B.1] HLP_13H   ||
@@ -644,6 +652,11 @@ func (c *Context) buildTrack(tid string) error {                                
         }                                                                                                            // | || [B.3] B_ENDR    ||
         return c.runCmd(td.AbsPath, nil, "cargo", args...)                                                           // | || [B.3] T0_CRG    ||
     case "t7":                                                                                                       // | || [B.3] BLD_T7    ||
+        if ts.CMakePreset != "" {                                                                                    // | || [B.3] T7_IFCMK  ||
+            if err := c.runCMakeBuild(ts, td); err != nil {                                                          // | || [B.3] T7_DOCMK  ||
+                return err                                                                                           // | || [B.3] T7_ERCMK  ||
+            }                                                                                                        // | || [B.3] T7_ENCMK  ||
+        }                                                                                                            // | || [B.3] T7_EDCMK  ||
         manifest := filepath.Join(td.AbsPath, ts.CargoManifest)                                                      // | || [B.3] T7_MAN    ||
         if err := c.runCmd(td.AbsPath, nil, "cargo", "build", "--manifest-path",                                     // | || [B.3] T7_CRG    ||
             manifest, "--release", "--bins"); err != nil {                                                           // | || [B.3] T7_C2     ||
@@ -1171,7 +1184,9 @@ func collectSealedFiles(trackDir string) ([]string, error) {                    
             return nil                                                                                               // | || [B.3] RET_SZ    ||
         }                                                                                                            // | || [B.3] END_SZ    ||
         raw, rdErr := os.ReadFile(p)                                                                                 // | || [B.3] RD_SRAW   ||
-        if rdErr == nil && bytes.Contains(raw, []byte("@scripture_seal OMNI-SEAL-")) {                               // | || [B.3] CHK_SEAL  ||
+        hasSeal := rdErr == nil && (bytes.Contains(raw, []byte("@scripture_seal OMNI-SEAL-")) ||                     // | || [B.3] CHK_SEAL1 ||
+            bytes.Contains(raw, []byte("\"scripture_seal\": \"OMNI-SEAL-")))                                         // | || [B.3] CHK_SEAL2 ||
+        if hasSeal {                                                                                                 // | || [B.3] CHK_SEAL  ||
             if !bytes.Contains(raw, []byte("<24-HEX-HMAC96>")) {                                                     // | || [B.3] NOT_PH    ||
                 files = append(files, p)                                                                             // | || [B.3] ADD_SL    ||
             }                                                                                                        // | || [B.3] END_NPH   ||
@@ -1536,6 +1551,9 @@ func PreflightRunner() error {                                                  
     if err := PreflightCommandsExt(); err != nil {                                                                   // | || [A.3.1] PF_EXT  ||
         return err                                                                                                   // | || [A.3.1] ERR_EXT ||
     }                                                                                                                // | || [A.3.1] END_EXT ||
+    if err := PreflightCommandsOps(); err != nil {                                                                   // | || [A.3.1] PF_OPS  ||
+        return err                                                                                                   // | || [A.3.1] ERR_OPS ||
+    }                                                                                                                // | || [A.3.1] END_OPS ||
     if err := PreflightConcurrency(); err != nil {                                                                   // | || [A.3.1] PF_CNC  ||
         return err                                                                                                   // | || [A.3.1] ERR_CNC ||
     }                                                                                                                // | || [A.3.1] END_CNC ||
@@ -1660,6 +1678,8 @@ func dispatchContext(ctx *Context) error {                                      
         return ctx.cmdPlaytest()                                                                                     // | || [C.1] D_PLY     ||
     case "ctest":                                                                                                    // | || [C.1] C_CTST    ||
         return ctx.cmdCTest()                                                                                        // | || [C.1] D_CTST    ||
+    case "ctest-t7":                                                                                                 // | || [C.1] C_CTT7    ||
+        return ctx.cmdCTestT7()                                                                                      // | || [C.1] D_CTT7    ||
     case "watchman":                                                                                                 // | || [C.1] C_WTCH    ||
         return ctx.cmdWatchman()                                                                                     // | || [C.1] D_WTCH    ||
     case "bare-metal", "bare_metal":                                                                                 // | || [C.1] C_BARE    ||
@@ -1668,6 +1688,20 @@ func dispatchContext(ctx *Context) error {                                      
         return ctx.cmdCMake()                                                                                        // | || [C.1] D_CMK     ||
     case "bios":                                                                                                     // | || [C.1] C_BIOS    ||
         return ctx.cmdBios()                                                                                         // | || [C.1] D_BIOS    ||
+    case "links":                                                                                                    // | || [C.1] C_LNK     ||
+        return ctx.cmdLinks()                                                                                        // | || [C.1] D_LNK     ||
+    case "bridge":                                                                                                   // | || [C.1] C_BRG     ||
+        return ctx.cmdBridge()                                                                                       // | || [C.1] D_BRG     ||
+    case "pdf":                                                                                                      // | || [C.1] C_PDF     ||
+        return ctx.cmdPDF()                                                                                          // | || [C.1] D_PDF     ||
+    case "mode-b":                                                                                                   // | || [C.1] C_MB      ||
+        return ctx.cmdModeB()                                                                                        // | || [C.1] D_MB      ||
+    case "cloud":                                                                                                    // | || [C.1] C_CLD     ||
+        return ctx.cmdCloud()                                                                                        // | || [C.1] D_CLD     ||
+    case "airlock-pickup":                                                                                           // | || [C.1] C_PKP     ||
+        return ctx.cmdAirlockPickup()                                                                                // | || [C.1] D_PKP     ||
+    case "tui":                                                                                                      // | || [C.1] C_TUI     ||
+        return ctx.cmdTUI()                                                                                          // | || [C.1] D_TUI     ||
     case "analyze":                                                                                                  // | || [C.1] C_ANLZ    ||
         return ctx.cmdAnalyze()                                                                                      // | || [C.1] D_ANLZ    ||
     case "verify":                                                                                                   // | || [C.1] C_VFY     ||

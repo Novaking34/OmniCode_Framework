@@ -57,7 +57,7 @@
 # ||   :    day, to do them."                                                                                           : || [Z:-1] LIGHT+   ||
 # ||   :   Coordinates: [C58.85] (Psalms 19:11) | [C21.19] (Deuteronomy 7:11) dual-witness policy coordinates           : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Explicit boundaries guard C, Rust, and tape without freezing Tier 1                             : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:6736fe972ff7e94566c57f50:362fdd64348a990deea72ef67447d765ccaea0b244ae8bba       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:b159f45fbbfbbb0cd8afee02:02b09d3d0a0ea111d7d52782f67f7cbc25a206039e1af48d       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (TRI-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
@@ -155,7 +155,9 @@ keep_tier1_unfrozen = true                                                      
 # || | - [B.8] {Circle}   TOML (`[toml_policy]`): Option 1 `#` Block 1 Vault & Static Hemisphere X parity checks.       | || [B.0] ROOM_8    ||
 # || | - [B.9] <Triangle> Markdown (`[md_policy]`): 100-col HTML open borders & 80-col legacy BIOS compat.              | || [B.0] ROOM_9    ||
 # || | - [B.10] <Triangle> Makefile (`[makefile_policy]`): Zero-tab `.RECIPEPREFIX := >`, `.ONESHELL:` & zero-Python.   | || [B.0] ROOM_10   ||
-# || | - [B.11] {Circle}  Tri-Audience WHY & `@body_contract` Sanctuary (`class=toml_body.rule`, `no_leak=true`).       | || [B.0] ROOM_11   ||
+# || | - [B.11] <Triangle> Assembly (`[asm_policy]`): NASM (`;`) & GAS (`/* */`) W^X `.note.GNU-stack` & zero-heap.     | || [B.0] ROOM_11   ||
+# || | - [B.12] <Triangle> Linker (`[ld_policy]`): `ENTRY(...)`, `SECTIONS` & zero `RWX` (`FLAGS(7)`) `PHDRS` guard.    | || [B.0] ROOM_12   ||
+# || | - [B.13] {Circle}  Tri-Audience WHY & `@body_contract` Sanctuary (`class=toml_body.rule`, `no_leak=true`).       | || [B.0] ROOM_13   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] C / C++ Freestanding & Polyglot Matrix Policy ([c_policy]) | Z=0 COGS ]------------------------+ || [B.1] C_POLICY  ||
 # || | DOC: WHAT - Pins supported ISO C/C++ editions, zero-heap layers, forbidden includes/allocs & doc markers.        | || [B.1] DOC_WHAT  ||
@@ -283,15 +285,37 @@ makefile_forbid_python = true                                                   
 makefile_require_recipeprefix = true                                                                                  # | || [B.10.1] RCP_RQ ||
 makefile_require_oneshell = true                                                                                      # | || [B.10.1] OSH_RQ ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.10] END      ||
-# ||   + - [ B.11: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.11] Z=-1 BOX ||
-# ||   : For Everyday Builders: Keeps each language checked by clear plain rules without mixing concerns cleanly.       : || [B.11] HUMAN    ||
-# ||   : For Intermediate Developers: Covers all 10 policy matrices (including `[makefile_policy]` zero-tab laws) so    : || [B.11] INTERMED ||
-# ||   :   every source, build, config, and documentation surface shares one explicit data-driven truth sheet.          : || [B.11] INTERMED+||
-# ||   : For Senior Engineers & CPI-SI Agents: Pins C/C++, Rust, Go, TOML, .tape, .adoc, .md & Makefile gates 1:1.      : || [B.11] ENGINE   ||
-# ||   : @body_contract class=toml_body.rule | archetype=data_contract | no_leak=true | audience=tri                    : || [B.11] CONTRACT ||
-# ||   : @body_contract+ schema_tier=standard | subsections=11 | groups=11                                              : || [B.11] CONTR_2  ||
-# ||   : Cross-language policy tables sealed cleanly with DOC & subsections; yielding cleanly to Block 4 QA bench.      : || [B.11] HANDOFF  ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.11] FLOOR    ||
+# || +---[ B.11: <Triangle> Assembly (NASM & GNU GAS) W^X & Zero-Heap Policy ([asm_policy]) | Z=0 COGS ]----------------+ || [B.11] ASM_POL  ||
+# || | DOC: WHAT - Pins NASM/GAS dialects, W^X non-executable `.note.GNU-stack` & freestanding zero-heap guardrails.    | || [B.11] DOC_WHAT ||
+# || | DOC: WHY  - Protects Track 0 bootloaders, hardware probes & low-level assembly from W^X or hosted-libc drift.    | || [B.11] DOC_WHY  ||
+# || | DOC: HOW  - Loaded into `RuleSet` for `traditional/asm` (`omnicheck asm`) & mirrored 1:1 in ROOM 3.11 tablet.    | || [B.11] DOC_HOW  ||
+# || | ---[ B.11.1: Assembly Dialects, W^X Stack & Zero-Heap Guards ([asm_policy]) ]----------------------------------- | || [B.11.1] ASM_TB ||
+# || | - - [ Group B.11.1.a: First-Class NASM & GNU GAS Assembly Laws ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.11.1.a  ||
+[asm_policy]                                                                                                          # | || [B.11.1] ASM_SC ||
+asm_dialects = ["nasm", "gas"]                                                                                        # | || [B.11.1] DIAL   ||
+asm_require_wx_stack = true                                                                                           # | || [B.11.1] WX_STK ||
+asm_zero_heap = true                                                                                                  # | || [B.11.1] ZERO_H ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.11] END      ||
+# || +---[ B.12: <Triangle> Linker Script (GNU ld / LLVM lld) W^X Memory-Map Policy ([ld_policy]) | Z=0 COGS ]----------+ || [B.12] LD_POL   ||
+# || | DOC: WHAT - Enforces explicit `ENTRY(...)`, `SECTIONS` layout & strict zero-`RWX` (`FLAGS(7)`) `PHDRS` hygiene.  | || [B.12] DOC_WHAT ||
+# || | DOC: WHY  - Guarantees bare-metal kernel/firmware ELF images separate `R E`, `R`, and `RW` segments cleanly.     | || [B.12] DOC_WHY  ||
+# || | DOC: HOW  - Loaded into `RuleSet` for `traditional/ld` (`omnicheck ld`) & mirrored 1:1 in ROOM 3.12 tablet.      | || [B.12] DOC_HOW  ||
+# || | ---[ B.12.1: Entry Symbol, Sections & W^X Program-Header Guards ([ld_policy]) ]--------------------------------- | || [B.12.1] LD_TB  ||
+# || | - - [ Group B.12.1.a: First-Class Linker Script Memory-Map Laws ] - - - - - - - - - - - - - - - - - - - - - - -  | || [GRP] B.12.1.a  ||
+[ld_policy]                                                                                                           # | || [B.12.1] LD_SC  ||
+ld_require_entry = true                                                                                               # | || [B.12.1] ENTRY  ||
+ld_forbid_rwx_phdr = true                                                                                             # | || [B.12.1] NO_RWX ||
+ld_require_sections = true                                                                                            # | || [B.12.1] SECT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.12] END      ||
+# ||   + - [ B.13: {Circle} Tri-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.13] Z=-1 BOX ||
+# ||   : For Everyday Builders: Keeps each language checked by clear plain rules without mixing concerns cleanly.       : || [B.13] HUMAN    ||
+# ||   : For Intermediate Developers: Covers all 12 policy matrices (including `[asm_policy]` and `[ld_policy]`) so     : || [B.13] INTERMED ||
+# ||   :   every source, assembly, linker, build, config, and doc surface shares one data-driven truth sheet.           : || [B.13] INTERMED+||
+# ||   : For Senior Engineers & CPI-SI Agents: Pins C, Rust, Go, TOML, .tape, .adoc, .md, Make, ASM & LD gates 1:1.     : || [B.13] ENGINE   ||
+# ||   : @body_contract class=toml_body.rule | archetype=data_contract | no_leak=true | audience=tri                    : || [B.13] CONTRACT ||
+# ||   : @body_contract+ schema_tier=standard | subsections=13 | groups=13                                              : || [B.13] CONTR_2  ||
+# ||   : Cross-language policy tables sealed cleanly with DOC & subsections; yielding cleanly to Block 4 QA bench.      : || [B.13] HANDOFF  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.13] FLOOR    ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
@@ -320,7 +344,7 @@ tape_spine_count = 5                                                            
 flow_op_count = 5                                                                                                     # | || [A.1.1] FLOWCNT ||
 config_op_count = 2                                                                                                   # | || [A.1.1] CFG_CNT ||
 schema_key_count = 6                                                                                                  # | || [A.1.1] SCH_CNT ||
-expected_policy_matrix_count = 10                                                                                     # | || [A.1.1] MTX_CNT ||
+expected_policy_matrix_count = 12                                                                                     # | || [A.1.1] MTX_CNT ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Policy Injection) | Z=0 NEVER_FAIL ]---------------------+ || [A.2] VALIDATE  ||

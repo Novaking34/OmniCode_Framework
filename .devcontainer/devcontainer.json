@@ -178,10 +178,10 @@
   //   DAR_MAP    : A.1=jq_strip@R20 | A.2=single_line_//_only@R10 | A.3=$schema@R15 | A.4=boot@R5
   // ---------------------------------------------------------------------- end::audit-checks[]
   "onCreateCommand": "git submodule update --init --recursive",
-  "updateContentCommand": "bash scripts/agy_cloud_setup.sh --calibrate",
+  "updateContentCommand": "bash omnicode/*TRACK*7*/infra/scripts/agy_cloud_setup.sh --calibrate",
   "postCreateCommand": "bash .devcontainer/setup_workstation_parity.sh --provision",
   "postStartCommand": {
-    "chassis": "bash scripts/agy_cloud_setup.sh --status",
+    "chassis": "bash omnicode/*TRACK*7*/infra/scripts/agy_cloud_setup.sh --status",
     "parity": "bash .devcontainer/setup_workstation_parity.sh --status"
   },
   // ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]-------------------------- tag::audit-contract[]

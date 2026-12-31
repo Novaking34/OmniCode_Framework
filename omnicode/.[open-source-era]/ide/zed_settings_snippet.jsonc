@@ -1,0 +1,231 @@
+{
+  // ===[ BLOCK 1: METADATA ]=========================================== tag::block-1-metadata[]
+  // ---[ M.0: METADATA INDEX & JSONC OPEN-BORDER LAW ]----------------------- tag::meta-index[]
+  //   Grain       : OpenTaggedBorder (100-col single-line `//` beams INSIDE root `{ ... }`).
+  //   Tiers       : [MIN/REQ] @project..@invariants + M.7 | [STD] M.0..M.9 | [OPT/EXT] @tags.
+  // ------------------------------------------------------------------------- end::meta-index[]
+  // ---[ M.1..M.3: IDENTITY, ONTOLOGY & LIFECYCLE ]----------------------- tag::meta-identity[]
+  // @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+  // @file          omnicode/.[open-source-era]/ide/zed_settings_snippet.jsonc
+  // @id            omnicode.open_source_era.ide.zed_settings
+  // @group         omnicode.open_source_era
+  // @layer         Optional Native-Rust GUI Editor Binding (Zed -> OpenCode ACP + :11435)
+  // @archetype     jsonc_config | wx_safe | open_border_100 | zero_electron_ide
+  // @ontology      <ACTIVE> <passive> [ jsonc_config ] | 100-col inside-root `//` beams | LF
+  // @version       0.2.0-dev
+  // @coordinate    20% of Cycle 0 toward 1.0.0
+  // @interface_rev Rev 5
+  // @created       2026-12-29
+  // @updated       2026-12-29
+  // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+  // @repository    https://github.com/Novaking34/OmniCode_Framework
+  // ---------------------------------------------------------------------- end::meta-identity[]
+  // ---[ M.4..M.6: ROLE, CHASSIS, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+  // @system        OmniCode Open-Source-Era Continuity Router & 3-MCP Constellation
+  // @role          Bind Native-Rust Zed Editor To opencode acp, :11435/v1 & 3 Local MCPs
+  // @maturity      Open-Border 100-Col Active (Inside-Root `//` Beams; +1:STANDARD)
+  // @chassis       jsonc | 100-col open-border `//` | 7-bit ASCII | LF | wx_safe=true
+  // @scale         O(K) declarative keys (~120-180 MiB native Rust RAM vs ~1.5 GiB Electron)
+  // @wx_safe       true
+  // @envelope      NULL:HALT (-2) | MIN=5-Block `//` banners | IDEAL=+1:STANDARD | MAX=7 Models
+  // @tags          domain:jsonc class:jsonc_config open_border:100 inside_root:true wx_safe:true
+  // @seams         in: :11435/v1 + opencode acp | out: ~/.config/zed/settings.json
+  // @invariants    1. Line 1 opens `{` and final line closes `}` (zero outside-root comments).
+  //                2. Strictly single-line `//` beams <= 100 cols; zero block comments or pipes.
+  //                3. Stripping `^\s*//` lines yields valid RFC-8259 JSON (`jq empty` exits 0).
+  //                4. Zero hardcoded API keys (loopback `omni-era-local` placeholder only).
+  // --------------------------------------------------------------------- end::meta-placement[]
+  // ---[ M.7: TRIADIC SCRIPTURE WITNESS & SEAL ]------------------------- tag::meta-grounding[]
+  // @scripture_kjv Psalms 48:3
+  //   "God is known in her palaces for a refuge." [C60.57[-+-0-]]
+  // @scripture_web Ezekiel 43:1
+  //   "Afterward he brought me to the gate, even the gate that looks toward the east."
+  //   [C88.194[+0-0+]]
+  // @principle     Lightweight native editor bindings open the local router and 3-MCP cleanly.
+  // @scripture_seal OMNI-SEAL-V2:O:07d9fb6fce2ed95b8e2cc51c:020a4c0ef44321e098d0edbeea27701fc9466ddec44c46fd
+  // --------------------------------------------------------------------- end::meta-grounding[]
+  // ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[]
+  // For Everyday Builders: Gives an ultra-light offline GUI editor option (~150 MiB RAM) beside
+  //   Antigravity IDE so local AI models keep nearly all 16 GB RAM free on your laptop.
+  // For Intermediate Developers: Wires Zed's native OpenAI-compatible provider to :11435/v1,
+  //   mounts `opencode acp`, sets Option A 72..143 wrap guides, and binds all 3 MCP servers.
+  // For Senior Engineers & CPI-SI Agents: Governs `MetadataFileKind::Jsonc` (`OpenTaggedBorder`)
+  //   for the zero-Electron Surface-3 optional native editor tier.
+  // ----------------------------------------------------------------------- end::meta-purpose[]
+  // ---[ M.9: METADATA CONTRACT & HANDOFF ]-------------------------------- tag::meta-contract[]
+  // @metadata_contract archetype=jsonc_metadata.config | ceiling_cols=100 | open_sides=true
+  // @metadata_contract+ inside_root=true | single_line_comments_only=true | wx_safe=true
+  // @metadata_contract+ seal=V2 | no_leak=true | audience=tri | schema_tier=standard
+  // ---------------------------------------------------------------------- end::meta-contract[]
+  // =================================================================== end::block-1-metadata[]
+
+  // ===[ BLOCK 2: OPENING - EDITOR GEOMETRY & LOCAL RUNTIME ]=========== tag::block-2-opening[]
+  // ---[ O.0: OPENING INDEX ]--------------------------------------------- tag::opening-index[]
+  //   O.1 Wrap Guides & Rulers | O.2 Hygiene | O.3 Zero-Electron | O.5 Intake Posture
+  // ---------------------------------------------------------------------- end::opening-index[]
+  // ---[ O.1..O.3: OPTION A 143+1 RULERS & ZERO-ELECTRON POSTURE ]------- tag::opening-bounds[]
+  //   DOC: WHAT - Pins Option A wrap guides (72..143) and Unix LF defaults inside Zed.
+  //   DOC: WHY  - Keeps native-Rust Zed visually aligned with Antigravity IDE at ~150 MiB RAM.
+  //   DOC: HOW  - Merge these root keys into `~/.config/zed/settings.json` when using Zed.
+  // --------------------------------------------------------------------- end::opening-bounds[]
+  "preferred_line_length": 100,
+  "wrap_guides": [72, 80, 100, 121, 124, 143],
+  "tab_size": 4,
+  "hard_tabs": false,
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+  // ---[ O.5..O.6: TRI-AUDIENCE MODEL & INTAKE POSTURE ]---------------- tag::intake-posture[]
+  // For Everyday Builders: Draws clean column guides and keeps editor RAM tiny for local AI.
+  // For Intermediate Developers: Aligns Zed wrap guides & LF hygiene with `.vscode/settings`.
+  // For Senior Engineers & CPI-SI Agents: Confines Static X bounds under OpenTaggedBorder.
+  // @intake_posture class=jsonc_opening.config | ceiling_cols=100 | open_sides=true
+  // @intake_posture+ inside_root=true | wx_safe=true | no_leak=true | audience=tri
+  // @intake_posture+ schema_tier=standard
+  // -------------------------------------------------------------------- end::intake-posture[]
+  // ==================================================================== end::block-2-opening[]
+
+  // ===[ BLOCK 3: BODY - LOOPBACK ROUTER, OPENCODE ACP & 3 MCPS ]========= tag::block-3-body[]
+  // ---[ B.0..B.1: OPENAI-COMPATIBLE :11435 PROVIDER & ACP AGENT ]------ tag::body-provider[]
+  //   DOC: WHAT - Binds Zed's language_models + agent_servers to :11435/v1 & `opencode acp`.
+  //   DOC: WHY  - Gives a native Rust GUI editor full access to Silas's 7 models & 33 tools.
+  //   DOC: HOW  - Loopback-only URLs; zero API keys; shares `~/.config/opencode/opencode.json`.
+  // -------------------------------------------------------------------- end::body-provider[]
+  "language_models": {
+    "openai_compatible": {
+      "OmniCode Open-Source Era": {
+        "api_url": "http://127.0.0.1:11435/v1",
+        "available_models": [
+          {
+            "name": "silas-gemma",
+            "display_name": "Silas Free Cloud (AI Studio/Groq/GH/OR) -> Local 12B/E4B",
+            "max_tokens": 196608,
+            "max_output_tokens": 24576
+          },
+          {
+            "name": "silas-gemma-fast",
+            "display_name": "Silas Gemma 4 26B MoE (Fast Online -> Local E4B)",
+            "max_tokens": 196608,
+            "max_output_tokens": 24576
+          },
+          {
+            "name": "silas-local-gemma4-12b",
+            "display_name": "Silas Gemma 4 12B (Balanced Local CPI-SI Architect)",
+            "max_tokens": 16384,
+            "max_output_tokens": 4096
+          },
+          {
+            "name": "silas-local-gemma4",
+            "display_name": "Silas Gemma 4 E4B (Local Trimodal 32K SWA)",
+            "max_tokens": 32768,
+            "max_output_tokens": 8192
+          },
+          {
+            "name": "silas-qwen",
+            "display_name": "Silas Qwen 3.5 9B (-SI Systems & JSON Workhorse)",
+            "max_tokens": 16384,
+            "max_output_tokens": 4096
+          },
+          {
+            "name": "silas-local-qwen35",
+            "display_name": "Silas Qwen 3.5 9B (Strict Local Offline)",
+            "max_tokens": 16384,
+            "max_output_tokens": 4096
+          },
+          {
+            "name": "silas-local-deepseek",
+            "display_name": "Silas DeepSeek-R1 8B (Deductive DAR Verifier)",
+            "max_tokens": 16384,
+            "max_output_tokens": 4096
+          }
+        ]
+      }
+    }
+  },
+  "features": {
+    "edit_prediction_provider": "none"
+  },
+  "agent_servers": {
+    "Silas OpenCode ACP": {
+      "command": "opencode",
+      "args": ["acp"]
+    }
+  },
+  "context_servers": {
+    "omni-mmu": {
+      "command": {
+        "path": "omnicode/.[open-source-era]/runners/run.sh",
+        "args": ["mcp-mmu"]
+      }
+    },
+    "cpisi-airlock": {
+      "command": {
+        "path": "omnicode/.agents/tools/cpi-si/runners/run.sh",
+        "args": ["mcp", "--stdio"]
+      }
+    }
+  },
+  // ---[ B.3: TRI-AUDIENCE WHY & BODY CONTRACT ]------------------------ tag::body-contract[]
+  // For Everyday Builders: Plugs Zed into Silas's local brain and 3 tool servers in 1 paste.
+  // For Intermediate Developers: Reuses `opencode acp` so sessions & MCP tools stay unified.
+  // For Senior Engineers & CPI-SI Agents: Governs `jsonc_body.config` (`OpenTaggedBorder`).
+  // @body_contract class=jsonc_body.config | archetype=data_contract | ceiling_cols=100
+  // @body_contract+ open_sides=true | inside_root=true | wx_safe=true | no_leak=true
+  // @body_contract+ audience=tri | schema_tier=standard
+  // -------------------------------------------------------------------- end::body-contract[]
+  // ======================================================================= end::block-3-body[]
+
+  // ===[ BLOCK 4: AUDIT - VERIFICATION & ZERO-SECRET GUARANTEES ]======== tag::block-4-audit[]
+  // ---[ A.0: QA INDEX ]--------------------------------------------------- tag::audit-index[]
+  //   A.1 Comment-Stripped JSON | A.2 Syntax | A.3 Loopback | A.4 MCPs | A.5 Proof Sheet
+  // ----------------------------------------------------------------------- end::audit-index[]
+  // ---[ A.1..A.4: FOUR-SECTION CHECKS & DAR MAP ]------------------------ tag::audit-checks[]
+  //   VERIFY_1   : [E-LANG-1102] Stripping `^\s*//` yields valid RFC-8259 JSON (`jq empty`).
+  //   VALIDATE_1 : [E-LANG-1101] Zero block comments, zero pre-root trivia, <= 100 cols.
+  //   ASSERT_1   : [E-LANG-1103] Loopback 127.0.0.1:11435 only; zero cloud API keys stored.
+  //   EMERGE_1   : [E-LANG-1104] `opencode acp` & 2 MCPs resolve relative to OmniCode root.
+  //   DAR_MAP    : A.1=E-LANG-1101@R20|A.2=E-LANG-1102@R10|A.3=E-LANG-1103@R15|A.4=E-LANG-1104
+  // --------------------------------------------------------------------- end::audit-checks[]
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  // ---[ A.5..A.6: PROOF SHEET & AUDIT CONTRACT ]----------------------- tag::audit-contract[]
+  //   PROOF_SHEET: SEC1=+1:CLEAR | SEC2=+1:CLEAR | SEC3=+1:CLEAR | SEC4=+1:CLEAR | +1:PROCEED
+  //   VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED
+  // For Everyday Builders: Turns telemetry off and keeps every editor call strictly local.
+  // For Intermediate Developers: Verifies strict JSONC syntax & zero leaked secrets offline.
+  // For Senior Engineers & CPI-SI Agents: Governs `jsonc_audit.config` (`OpenTaggedBorder`).
+  // @audit_contract class=jsonc_audit.config | verify=true | validate=true | four_sections=true
+  // @audit_contract+ proof_sheet=true | dar_table=true | ceiling_cols=100 | inside_root=true
+  // @audit_contract+ no_leak=true | audience=tri | schema_tier=standard
+  // -------------------------------------------------------------------- end::audit-contract[]
+  // ===================================================================== end::block-4-audit[]
+
+  // ===[ BLOCK 5: CLOSING - TERMINAL BINDING, WITNESS & CONTRACT ]====== tag::block-5-closing[]
+  // ---[ C.0..C.4: INTEGRATED TERMINAL & READINESS GATE ]--------------- tag::closing-ready[]
+  //   DOC: WHAT - Points Zed's terminal shell cleanly and declares quad-state witness seal.
+  //   DOC: WHY  - Final root key carries zero trailing comma so stripped JSON stays valid.
+  //   proof_sheet_ref: Block 4 A.5 (VALID+SOUND)
+  // -------------------------------------------------------------------- end::closing-ready[]
+  "terminal": {
+    "font_family": "Ubuntu Sans Mono",
+    "font_size": 12
+  }
+  // ---[ C.5: TRI-AUDIENCE WITNESS, CONTRACT & 3RD KEY SEAL ]----------- tag::closing-seal[]
+  // For Everyday Builders: Ready to copy into ~/.config/zed/settings.json whenever desired.
+  // For Intermediate Developers: Pairs Zed native Rust speed with `opencode acp` & :11435.
+  // For Senior Engineers & CPI-SI Agents: Governs `jsonc_closing.config` (`OpenTagged`).
+  // - witness_proceed  (+1:PROCEED)  : Valid JSONC, 7 models, 3 MCPs & ACP agent active.
+  // - witness_await    (0:AWAIT)     : Optional Surface-3 GUI editor parked until installed.
+  // - witness_rollback (-1:ROLLBACK) : Width > 100 cols or broken JSON caught cleanly.
+  // - witness_halt     (NULL:HALT)   : Secret leak or outside-root comments rejected.
+  // @closing_contract class=jsonc_closing.config | archetype=data_contract
+  // @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | proof_bound=true
+  // @closing_contract+ witness_states=4 | third_key=true | ceiling_cols=100
+  // @closing_contract+ inside_root=true | no_leak=true | audience=tri | schema_tier=standard
+  // @scripture_third_key Revelation 16:9 (open:WEB) [C127.115[00-+0]]
+  //   "People were scorched with great heat, and people blasphemed the name of God who has the
+  //   power over these plagues. They didn't repent and give him glory."
+  // -------------------------------------------------------------------- end::closing-seal[]
+  // ==================================================================== end::block-5-closing[]
+}

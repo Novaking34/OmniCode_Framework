@@ -1111,7 +1111,8 @@ fn collect_grain_gaps(                                                          
             MetadataFileKind::Toml | MetadataFileKind::Slate                                                         // | || [B.2] CGG_R1    ||
             | MetadataFileKind::Frame | MetadataFileKind::Tablet                                                     // | || [B.2] CGG_R1B   ||
             | MetadataFileKind::Cmake | MetadataFileKind::Makefile | MetadataFileKind::C                             // | || [B.2] CGG_R2    ||
-            | MetadataFileKind::Rust | MetadataFileKind::Go | MetadataFileKind::Shell);                              // | || [B.2] CGG_R3    ||
+            | MetadataFileKind::Rust | MetadataFileKind::Go | MetadataFileKind::Shell                                // | || [B.2] CGG_R3    ||
+            | MetadataFileKind::Asm | MetadataFileKind::Ld);                                                         // | || [B.2] CGG_R3B   ||
         if req_m0_m9 || meta.is_open_border_doc {                                                                    // | || [B.2] CGG_R4    ||
             let (target, pfx) = if req_m0_m9 && meta.has_140_vault_hull {                                            // | || [B.2] CGG_R5    ||
                 (&mut *legacy_gaps, "legacy:")                                                                       // | || [B.2] CGG_R5B   ||
@@ -1135,8 +1136,9 @@ fn collect_grain_gaps(                                                          
             }                                                                                                        // | || [B.2] CGG_NLE   ||
         }                                                                                                            // | || [B.2] CGG_RE2   ||
     }                                                                                                                // | || [B.2] CGG_VE    ||
-    if meta.has_140_vault_hull && !gaps.is_empty() && !pending_md && kind != MetadataFileKind::Shell                 // | || [B.2] CGG_IH0   ||
-        && kind != MetadataFileKind::Jsonc                                                                           // | || [B.2] CGG_IH1   ||
+    let pre_v02_asm = kind == MetadataFileKind::Asm && meta.metadata_contract_line.is_none();                        // | || [B.2] CGG_IHA   ||
+    if meta.has_140_vault_hull && !gaps.is_empty() && !pending_md && !pre_v02_asm                                    // | || [B.2] CGG_IH0   ||
+        && kind != MetadataFileKind::Shell && kind != MetadataFileKind::Jsonc                                        // | || [B.2] CGG_IH1   ||
     {                                                                                                                // | || [B.2] CGG_IH2   ||
         hard_errors.push((None, DIAG_META_MISALIGNED, format!(                                                       // | || [B.2] CGG_IH3   ||
             "Incomplete {}-col Sovereign Vault missing: {}",                                                         // | || [B.2] CGG_IH4   ||
@@ -1147,7 +1149,8 @@ fn collect_grain_gaps(                                                          
         MetadataFileKind::Toml | MetadataFileKind::Slate                                                             // | || [B.2] CGG_V21   ||
         | MetadataFileKind::Frame | MetadataFileKind::Tablet                                                         // | || [B.2] CGG_V21B  ||
         | MetadataFileKind::Cmake | MetadataFileKind::Makefile | MetadataFileKind::C                                 // | || [B.2] CGG_V22   ||
-        | MetadataFileKind::Rust | MetadataFileKind::Go)                                                             // | || [B.2] CGG_V23   ||
+        | MetadataFileKind::Rust | MetadataFileKind::Go                                                              // | || [B.2] CGG_V23   ||
+        | MetadataFileKind::Asm | MetadataFileKind::Ld)                                                              // | || [B.2] CGG_V23B  ||
         && meta.has_140_vault_hull && hard_errors.is_empty()                                                         // | || [B.2] CGG_V24   ||
     {                                                                                                                // | || [B.2] CGG_V25   ||
         let pairs = meta.metadata_contract_line.as_deref()                                                           // | || [B.2] CGG_V26   ||

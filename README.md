@@ -153,12 +153,12 @@ Versions are **macro state coordinates**, not raw commit counters: Slot 1 (`M`) 
 * `v0.1.2` (`12%`): Standalone engine decoupling & 5-Block validator seed.
 * `v0.1.3` (`13%`): Big House submodules mounted, root 5-Block Rev 5 manifests & FaithNet field kit.
 * **`v0.2.0-dev` (`20%` -- Active):** Clean-room `omnicode/` Wave D (`103/103` Track 0 headers),
-  `8-Floor CMake House` (`117` probes), Track 7 minimal-root `omnicheck` Rungs `0..8` + Wings
-  `7A..7C` (`0x07FF` Option A `+1:STANDARD`, `131/131` living templates across `16` families, `24`
-  `fmt` profiles / `108` embedded, `23` auditors, Mode A/B `scripture/`, 4-stage Clean Water Filter
-  `0x07FE`, `1,113` Mode A / `1,107` Mode B Rust + `13` Go `-race` tests with downward-DAG slice
-  batons, staged `omniscaffold/`), V2-sealed Makefiles & READMEs, remote sandbox parity, and
-  `59`-target bridge.
+  `8-Floor CMake House` (`117` probes), Track 7 minimal-root `omnicheck` Rungs `0..12` + Wings
+  `7A..7C` (`0x7FFF` Option A `+1:STANDARD`, `294/294` crate `.rs`, `346` DAR codes, `32` CLI
+  verbs, `131/131` living templates across `16` families, `24` `fmt` profiles / `108` embedded,
+  `23` auditors, Mode A/B `scripture/`, 4-stage Clean Water Filter `0x0FFE`, `1,173` Mode A /
+  `1,167` Mode B Rust + `13` Go `-race` tests with downward-DAG slice batons, staged
+  `omniscaffold/`), V2-sealed Makefiles & READMEs, remote sandbox parity, and `59`-target bridge.
 * `v1.0.0` (`100%`): First full stable revolution complete (`80` ticks ahead -- zero rush).
 <!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
 <!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
@@ -269,7 +269,8 @@ bash omnicode/.agents/tools/cpi-si/runners/run.sh audit
 * **Tenebris-and-Lux (`C23/C11`):**
   `(cd Tenebris-and-Lux && cmake -B build && ctest --test-dir build)`
 * **Legacy Root Host VM (`v0.1.3`):** `cargo test -- --test-threads=1` and `cargo run -- repl`
-* **Hardened Drive WAL Bridge (`59` targets):** `go run scripts/sync_drive_bridge.go --self-test`
+* **Hardened Drive WAL Bridge (`59` targets):** `make bridge-test` (`9/9` offline WAL self-test +
+  `4/4` Go `-race`)
 <!-- --------------------------------------------------------- end::theorem-sibling-navigation[] -->
 <!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
 
@@ -302,13 +303,13 @@ empirical floor preventing drift.
 
 * [x] Mount `FaithNet/` & `Tenebris-and-Lux/` submodules with standalone Zero-Brick & C23/C11 gates
 * [x] Establish clean-room `omnicode/` trunk (`Track 0` Wave D `103/103` headers, `88` Stage-5
-  schema files, `117` CTest probes, `8-Floor CMake House`)
+  schema files, `117` Track 0 + `10` Track 7 CTest probes, `10-Floor CMake House`)
 * [x] Graduate minimal-root zero-dep Rust `omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders,
-  Rungs `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD`, `error/` DAR tickets, Mode A/B
-  `scripture/`, in-process template cache, 4-stage Clean Water Filter `0x07FE`, `23` auditors, `14`
-  rule files, `131/131` `v0.2.0-dev` living templates across `16` families, `24` `fmt` profiles /
-  `108` embedded, `1,113` Mode A / `1,107` Mode B tests) & Go `omni` (`13` `-race` tests + slice
-  batons)
+  Rungs `0..12` + Wings `7A..7C` `0x7FFF` at Option A `+1:STANDARD`, `294/294` crate `.rs`, `346`
+  DAR codes, `32` CLI verbs, Mode A/B `scripture/`, in-process template cache, 4-stage Clean Water
+  Filter `0x0FFE`, `23` auditors, `14` rule files, `131/131` `v0.2.0-dev` living templates across
+  `16` families, `24` `fmt` profiles / `108` embedded, `7` `omnitool` stages, `README.md`, `1,173`
+  Mode A / `1,167` Mode B tests) & Go `omni` (`13` `-race` tests + slice batons)
 * [x] Seal root & `omnicode/Makefile` plus `omnicode/README.{adoc,md}` & root `README.md` (`V2`)
 * [x] Harden `59`-target Drive WAL bridge (`9/9` self-test, PGID timeouts, `32 KiB` delta cap,
   `.pack_inputs_cache.json`, read-only `.links/` default)
@@ -334,7 +335,7 @@ empirical floor preventing drift.
 ```bash
 ./omnicode/target/release/omnicheck md -v README.md omnicode/README.md AGENTS.md
 ./omnicode/target/release/omnicheck seal --verify README.md omnicode/README.md omnicode/README.adoc
-go run scripts/sync_drive_bridge.go --self-test
+make bridge-test && make links-test && make pdf-audit
 make makefile-audit && make -C omnicode gate-t7
 ```
 <!-- ---------------------------------------------------------- end::proofs-reproducible-bench[] -->

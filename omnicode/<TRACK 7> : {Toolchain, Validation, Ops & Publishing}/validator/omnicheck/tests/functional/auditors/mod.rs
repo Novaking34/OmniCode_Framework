@@ -165,8 +165,8 @@ pub const FUNC_AUDITORS_FULL_MASK: u32 = FUNC_AUDITORS_BIT_FRAMEWORK            
     | FUNC_AUDITORS_BIT_TRACK;                                                                                     // ==| || [PIN] MASK=0007 ||
 /** Cumulative Stage-1 baton across `framework (0x0040) | languages (0x0300) | track (0x0400)`. */                   // | || [O.3] DOC_BTN   ||
 pub const FUNC_AUDITORS_COMBINED_BATON: u32 = 0x0740;                                                              // ==| || [PIN] BTN=0740  ||
-/** Total coded links across `framework (30) + languages (80) + track (24) + portal (4) = 138`. */                   // | || [O.3] DOC_LNK   ||
-pub const FUNC_AUDITORS_EXPECTED_LINKS: u16 = 138;                                                                 // ==| || [PIN] LNK=138   ||
+/** Total coded links across `framework (30) + languages (88) + track (24) + portal (4) = 146`. */                   // | || [O.3] DOC_LNK   ||
+pub const FUNC_AUDITORS_EXPECTED_LINKS: u16 = 146;                                                                 // ==| || [PIN] LNK=146   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Portal Quad-State Status, 12B Rollup Flight Card & 16B Proof Sheet PODs | Z=0 ONTOLOGY ]---------------+ || [O.4] ONTOLOGY  ||
 // || | DOC: WHAT - Defines `FuncAuditorsStatus`, 12B FlightCard & 16B ProofSheet PODs.                                 | || [O.4] DOC_WHAT  ||
@@ -449,9 +449,9 @@ const _: () = assert!(FUNC_AUDITORS_REV == 5);                                  
 const _: () = assert!(                                                                                               // | || [A.1] SA_2A     ||
     FUNC_AUDITORS_FULL_MASK == 0x0007 && FUNC_AUDITORS_FULL_MASK == AUDITORS_FULL_WING_MASK                          // | || [A.1] SA_2B     ||
 );                                                                                                                 // ==| || [A.1] SA_2      ||
-const _: () = assert!(ACTIVE_AUDITORS.len() == 23 && AUDITORS_CAPSULE_COUNT == 23);                                // ==| || [A.1] SA_3      ||
+const _: () = assert!(ACTIVE_AUDITORS.len() == 25 && AUDITORS_CAPSULE_COUNT == 25);                                // ==| || [A.1] SA_3      ||
 const _: () = assert!(                                                                                               // | || [A.1] SA_4A     ||
-    FUNC_AUDITORS_COMBINED_BATON == 0x0740 && FUNC_AUDITORS_EXPECTED_LINKS == 138                                    // | || [A.1] SA_4B     ||
+    FUNC_AUDITORS_COMBINED_BATON == 0x0740 && FUNC_AUDITORS_EXPECTED_LINKS == 146                                    // | || [A.1] SA_4B     ||
 );                                                                                                                 // ==| || [A.1] SA_4      ||
 const _: () = assert!(std::mem::size_of::<FuncAuditorsFlightCard>() == 12);                                        // ==| || [A.1] SA_5      ||
 const _: () = assert!(std::mem::size_of::<FuncAuditorsProofSheet>() == 16);                                        // ==| || [A.1] SA_6      ||
@@ -473,7 +473,7 @@ const _: () = assert!(std::mem::size_of::<FuncAuditorsProofSheet>() == 16);     
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn func_auditors_self_audit() -> Result<(), &'static str> {                                                      // | || [A.2] FN_SA     ||
     if FUNC_AUDITORS_SEALED != 1 || FUNC_AUDITORS_MODULE_ID.is_empty()                                               // | || [A.2] SA_CHK1   ||
-        || ACTIVE_AUDITORS.len() != 23                                                                               // | || [A.2] SA_CHK2   ||
+        || ACTIVE_AUDITORS.len() != 25                                                                               // | || [A.2] SA_CHK2   ||
     {                                                                                                                // | || [A.2] SA_CHK3   ||
         return Err("functional auditors portal constants drifted");                                                  // | || [A.2] SA_ERR    ||
     }                                                                                                                // | || [A.2] SA_END1   ||
@@ -570,8 +570,10 @@ fn test_func_auditors_sec2_never_fail_rejects_broken_formats() {                
 }                                                                                                                    // | || [A.4] T2_END    ||
 #[test]                                                                                                              // | || [A.4] T3_ATTR   ||
 fn test_func_auditors_sec3_invariants_twenty_three_registered_and_polarities() {                                     // | || [A.4] T3_FN     ||
-    assert_eq!(ACTIVE_AUDITORS.len(), 23);                                                                           // | || [A.4] T3_L0     ||
+    assert_eq!(ACTIVE_AUDITORS.len(), 25);                                                                           // | || [A.4] T3_L0     ||
     for id in [                                                                                                      // | || [A.4] T3_LP0    ||
+        omnicheck::auditors::asm::ASM_AUDITOR_ID,                                                                    // | || [A.4] T3_LP0A   ||
+        omnicheck::auditors::ld::LD_AUDITOR_ID,                                                                      // | || [A.4] T3_LP0B   ||
         omnicheck::auditors::cmake::CMAKE_AUDITOR_ID,                                                                // | || [A.4] T3_LP1    ||
         omnicheck::auditors::md::MD_AUDITOR_ID,                                                                      // | || [A.4] T3_LP2    ||
         omnicheck::auditors::makefile::MAKEFILE_AUDITOR_ID,                                                          // | || [A.4] T3_LP3    ||

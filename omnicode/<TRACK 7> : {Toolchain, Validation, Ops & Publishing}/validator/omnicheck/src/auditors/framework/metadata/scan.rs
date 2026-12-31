@@ -1105,7 +1105,7 @@ fn extract_json_metadata(lines: &[&str], rules: &RuleSet, meta: &mut ExtractedMe
         for raw in &lines[b5..] {                                                                                    // | || [B.2] EJM_51    ||
             if let Some((k, v)) = parse_json_kv_line(raw) && k == "scripture_third_key" {                            // | || [B.2] EJM_52    ||
                 meta.has_block5_third_key = true;                                                                    // | || [B.2] EJM_53    ||
-                meta.block5_third_key_line = v;                                                                      // | || [B.2] EJM_54    ||
+                meta.block5_third_key_line = format!("@scripture_third_key {v}");                                    // | || [B.2] EJM_54    ||
             }                                                                                                        // | || [B.2] EJM_55    ||
         }                                                                                                            // | || [B.2] EJM_56    ||
     }                                                                                                                // | || [B.2] EJM_5E    ||
@@ -1357,7 +1357,6 @@ pub(crate) fn inspect_sovereign_140_span(                                       
 ) -> Vec<(usize, String)> {                                                                                          // | || [B.3] S140_SIG  ||
     let mut errs = Vec::new();                                                                                       // | || [B.3] S140_E    ||
     let p = vault_pillar_idx_for_width(vault_cols);                                                                  // | || [B.3] S140_P    ||
-    let pillar_col_1b = p + 1;                                                                                       // | || [B.3] S140_P1   ||
     let mut in_doc = false;                                                                                          // | || [B.3] S140_DOC  ||
     for (rel_idx, raw_line) in span.iter().enumerate() {                                                             // | || [B.3] S140_LP   ||
         let line_no = start_line_no + rel_idx;                                                                       // | || [B.3] S140_LN   ||
@@ -1406,25 +1405,30 @@ pub(crate) fn inspect_sovereign_140_span(                                       
         }                                                                                                            // | || [B.3] S140_WE   ||
         let b = raw_line.as_bytes();                                                                                 // | || [B.3] S140_B    ||
         let trimmed = strip_vault_comment_prefix(raw_line);                                                          // | || [B.3] S140_TR   ||
+        let is_cblock = raw_line.ends_with("|| */") || raw_line.ends_with("+ */");                                   // | || [B.3] S140_CB   ||
+        let lp = if is_cblock { p.saturating_sub(3) } else { p };                                                    // | || [B.3] S140_LP2  ||
+        let lp_col_1b = lp + 1;                                                                                      // | || [B.3] S140_L1B  ||
         if trimmed.starts_with("+==") {                                                                              // | || [B.3] S140_H0   ||
-            if !(b[p] == b'=' || b[p] == b'+') {                                                                     // | || [B.3] S140_H1   ||
+            if !(b[lp] == b'=' || b[lp] == b'+') {                                                                   // | || [B.3] S140_H1   ||
                 errs.push((line_no, format!(                                                                         // | || [B.3] S140_H2   ||
-                    "{label} horizontal hull malformed across col {pillar_col_1b} pillar joint")));                  // | || [B.3] S140_H3   ||
+                    "{label} horizontal hull malformed across col {lp_col_1b} pillar joint")));                      // | || [B.3] S140_H3   ||
             }                                                                                                        // | || [B.3] S140_H4   ||
             if !trimmed.ends_with('+') {                                                                             // | || [B.3] S140_H5   ||
                 errs.push((line_no, format!(                                                                         // | || [B.3] S140_H6   ||
                     "{label} horizontal hull missing closing '+' at col {vault_cols}")));                            // | || [B.3] S140_H6B  ||
             }                                                                                                        // | || [B.3] S140_H7   ||
         } else {                                                                                                     // | || [B.3] S140_R0   ||
-            let pillar = &raw_line[p..p + 2];                                                                        // | || [B.3] S140_R1   ||
+            let pillar = &raw_line[lp..lp + 2];                                                                      // | || [B.3] S140_R1   ||
             if pillar != "||" {                                                                                      // | || [B.3] S140_R2   ||
-                let p2 = pillar_col_1b + 1;                                                                          // | || [B.3] S140_R3A  ||
+                let p2 = lp_col_1b + 1;                                                                              // | || [B.3] S140_R3A  ||
                 let msg = format!(                                                                                   // | || [B.3] S140_R3B  ||
-                    "{label} missing col {pillar_col_1b}..{p2} gutter pillar `||` ('{pillar}')",                     // | || [B.3] S140_R3C  ||
+                    "{label} missing col {lp_col_1b}..{p2} gutter pillar `||` ('{pillar}')",                         // | || [B.3] S140_R3C  ||
                 );                                                                                                   // | || [B.3] S140_R3D  ||
                 errs.push((line_no, msg));                                                                           // | || [B.3] S140_R3E  ||
             }                                                                                                        // | || [B.3] S140_R4   ||
-            if !trimmed.ends_with("||") {                                                                            // | || [B.3] S140_R5   ||
+            let has_wall = if is_cblock { raw_line.ends_with("|| */") }                                              // | || [B.3] S140_R5A  ||
+                else { trimmed.ends_with("||") };                                                                    // | || [B.3] S140_R5B  ||
+            if !has_wall {                                                                                           // | || [B.3] S140_R5   ||
                 errs.push((line_no, format!(                                                                         // | || [B.3] S140_R6   ||
                     "{label} row missing right Outer Gutter wall `||` at col {vault_cols}")));                       // | || [B.3] S140_R7   ||
             }                                                                                                        // | || [B.3] S140_R8   ||
@@ -1577,7 +1581,9 @@ pub(crate) fn inspect_framed_image_span(                                        
     let mut zm1_open = 0usize;                                                                                       // | || [B.3] FI_ZM     ||
     for (rel_idx, &raw_line) in span.iter().enumerate() {                                                            // | || [B.3] FI_LP     ||
         let line_no = start_ln + rel_idx;                                                                            // | || [B.3] FI_LN     ||
-        if raw_line.len() != span_cols || raw_line.get(p..p + 2) != Some("||") { continue; }                         // | || [B.3] FI_SK     ||
+        let is_cblock = raw_line.ends_with("|| */") || raw_line.ends_with("+ */");                                   // | || [B.3] FI_CB     ||
+        let lp = if is_cblock { p.saturating_sub(3) } else { p };                                                    // | || [B.3] FI_LP2    ||
+        if raw_line.len() != span_cols || raw_line.get(lp..lp + 2) != Some("||") { continue; }                       // | || [B.3] FI_SK     ||
         let body = strip_vault_comment_prefix(raw_line);                                                             // | || [B.3] FI_BD     ||
         if !(body.starts_with("+==") || body.starts_with("||")) {                                                    // | || [B.3] FI_CD0    ||
             let mut handled = false;                                                                                 // | || [B.3] FI_CD1    ||
@@ -1618,7 +1624,7 @@ pub(crate) fn inspect_framed_image_span(                                        
             }                                                                                                        // | || [B.3] FI_BSE    ||
             continue;                                                                                                // | || [B.3] FI_CDC2   ||
         }                                                                                                            // | || [B.3] FI_CDE2   ||
-        let court = strip_vault_comment_prefix(&raw_line[..p]).trim();                                               // | || [B.3] FI_CT     ||
+        let court = strip_vault_comment_prefix(&raw_line[..lp]).trim();                                              // | || [B.3] FI_CT     ||
         let inner = court.trim_start_matches("||").trim();                                                           // | || [B.3] FI_IN     ||
         let is_z0_fl = inner.starts_with("+---") && !inner.contains('[') && inner.ends_with('+')                     // | || [B.3] FI_FL0    ||
             && inner.len() >= 6 && inner[1..inner.len() - 1].bytes().all(|b| b == b'-');                             // | || [B.3] FI_FL1    ||

@@ -293,6 +293,8 @@ Desktop.ini
 /omnicode/.\[open-source-era\]/.opencode/
 /omnicode/.\[open-source-era\]/memory/
 /omnicode/.\[open-source-era\]/transcripts/
+/omnicode/.\[open-source-era\]/scratchpads/active/*
+!/omnicode/.\[open-source-era\]/scratchpads/active/.gitkeep
 /omnicode/.\[open-source-era\]/AGENTS.md
 /omnicode/.\[open-source-era\]/opencode.json
 

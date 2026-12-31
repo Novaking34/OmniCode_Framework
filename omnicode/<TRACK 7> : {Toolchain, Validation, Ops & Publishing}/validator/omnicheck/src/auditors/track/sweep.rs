@@ -131,11 +131,13 @@ use super::polyglot::{                                                          
     TRACK_POLYGLOT_SEALED, sweep_cpp_header_with_includes, sweep_polyglot_header_with_includes,                      // | || [O.2] USE_PL1   ||
 };                                                                                                                   // | || [O.2] USE_PLE   ||
 use super::types::{CODE_LAYER_DIRS, TRACK_TYPES_SEALED, TrackLeafStatus};                                            // | || [O.2] USE_TY    ||
+use crate::auditors::framework::evaluate_framework_content_with_rules;                                               // | || [O.2] USE_FWK   ||
 use crate::auditors::languages::omnicode::frame::audit_frame_with_pair_with_rules;                                   // | || [O.2] USE_FRM   ||
 use crate::auditors::languages::omnicode::omni_tape::audit_omni_tape_content_with_rules;                             // | || [O.2] USE_OMT   ||
 use crate::auditors::languages::omnicode::slate::audit_slate_with_pair_with_rules;                                   // | || [O.2] USE_SLT   ||
 use crate::auditors::languages::omnicode::tablet::audit_tablet_with_pair_with_rules;                                 // | || [O.2] USE_TAB   ||
 use crate::auditors::languages::traditional::adoc::audit_adoc_content_with_rules;                                    // | || [O.2] USE_ADO   ||
+use crate::auditors::languages::traditional::asm::audit_asm_content_scoped_with_tools;                               // | || [O.2] USE_ASM   ||
 use crate::auditors::languages::traditional::c::audit_c_content_with_rules;                                          // | || [O.2] USE_CSRC  ||
 use crate::auditors::languages::traditional::cmake::{                                                                // | || [O.2] USE_CM0   ||
     audit_cmake_content_with_rules, audit_cmake_registry_parity,                                                     // | || [O.2] USE_CM1   ||
@@ -143,9 +145,13 @@ use crate::auditors::languages::traditional::cmake::{                           
 use crate::auditors::languages::traditional::go::{                                                                   // | || [O.2] USE_GO0   ||
     audit_go_content_with_rules, audit_go_mod_content_with_rules,                                                    // | || [O.2] USE_GO1   ||
 };                                                                                                                   // | || [O.2] USE_GOE   ||
+use crate::auditors::languages::traditional::json::audit_json_content_with_rules;                                    // | || [O.2] USE_JSN   ||
+use crate::auditors::languages::traditional::ld::audit_ld_content_with_rules;                                        // | || [O.2] USE_LD    ||
 use crate::auditors::languages::traditional::rust::audit_rust_content_with_rules;                                    // | || [O.2] USE_RS    ||
+use crate::auditors::languages::traditional::shell::audit_shell_content_with_rules;                                  // | || [O.2] USE_SHL   ||
 use crate::auditors::languages::traditional::toml::audit_toml_content_with_rules;                                    // | || [O.2] USE_TML   ||
-use crate::core::CheckReport;                                                                                        // | || [O.2] USE_CORE  ||
+use crate::auditors::metadata::MetadataFileKind;                                                                     // | || [O.2] USE_MFK   ||
+use crate::core::{CheckReport, ScopeMode};                                                                           // | || [O.2] USE_CORE  ||
 pub use crate::error::{                                                                                              // | || [O.2] RE_ER0    ||
     DIAG_TRCK_SWEEP_LAYER_FAULT, DIAG_TRCK_SWEEP_MANIFEST_MISSING, DIAG_TRCK_SWEEP_POLICY_PARITY,                    // | || [O.2] RE_ER1    ||
     DIAG_TRCK_SWEEP_SELF_AUDIT_HALT,                                                                                 // | || [O.2] RE_ER2    ||
@@ -363,6 +369,8 @@ pub fn sweep_track_layers_with(                                                 
     dedup_sorted(&mut scan_roots);                                                                                   // | || [B.1] LYR_DD0   ||
     let (mut rs_files, mut c_files, mut go_files) = (Vec::new(), Vec::new(), Vec::new());                            // | || [B.1] LYR_V1    ||
     let (mut go_mod_files, mut omni_files, mut tape_files) = (Vec::new(), Vec::new(), Vec::new());                   // | || [B.1] LYR_V2    ||
+    let (mut asm_files, mut ld_files) = (Vec::new(), Vec::new());                                                    // | || [B.1] LYR_V3    ||
+    let (mut sh_files, mut json_files, mut unit_files) = (Vec::new(), Vec::new(), Vec::new());                       // | || [B.1] LYR_V4    ||
     for dir in &scan_roots {                                                                                         // | || [B.1] LYR_CL0   ||
         collect_files_by_ext(dir, "rs", &mut rs_files);                                                              // | || [B.1] LYR_CL1   ||
         collect_files_by_ext(dir, "c", &mut c_files);                                                                // | || [B.1] LYR_CL2   ||
@@ -372,6 +380,17 @@ pub fn sweep_track_layers_with(                                                 
         collect_files_by_name(dir, "go.mod", &mut go_mod_files);                                                     // | || [B.1] LYR_CL6   ||
         collect_files_by_ext(dir, "omni", &mut omni_files);                                                          // | || [B.1] LYR_CL7   ||
         collect_files_by_ext(dir, "tape", &mut tape_files);                                                          // | || [B.1] LYR_CL8   ||
+        collect_files_by_ext(dir, "asm", &mut asm_files);                                                            // | || [B.1] LYR_CL9   ||
+        collect_files_by_ext(dir, "nasm", &mut asm_files);                                                           // | || [B.1] LYR_CL10  ||
+        collect_files_by_ext(dir, "inc", &mut asm_files);                                                            // | || [B.1] LYR_CL11  ||
+        collect_files_by_ext(dir, "s", &mut asm_files);                                                              // | || [B.1] LYR_CL12  ||
+        collect_files_by_ext(dir, "S", &mut asm_files);                                                              // | || [B.1] LYR_CL13  ||
+        collect_files_by_ext(dir, "ld", &mut ld_files);                                                              // | || [B.1] LYR_CL14  ||
+        collect_files_by_ext(dir, "lds", &mut ld_files);                                                             // | || [B.1] LYR_CL15  ||
+        collect_files_by_ext(dir, "sh", &mut sh_files);                                                              // | || [B.1] LYR_CL16  ||
+        collect_files_by_ext(dir, "json", &mut json_files);                                                          // | || [B.1] LYR_CL17  ||
+        collect_files_by_ext(dir, "service", &mut unit_files);                                                       // | || [B.1] LYR_CL18  ||
+        collect_files_by_ext(dir, "timer", &mut unit_files);                                                         // | || [B.1] LYR_CL19  ||
     }                                                                                                                // | || [B.1] LYR_CLE   ||
     let root_gomod = track_dir.join("go.mod");                                                                       // | || [B.1] LYR_GM0   ||
     if root_gomod.is_file() { go_mod_files.push(root_gomod); }                                                       // | || [B.1] LYR_GM1   ||
@@ -381,6 +400,11 @@ pub fn sweep_track_layers_with(                                                 
     dedup_sorted(&mut go_mod_files);                                                                                 // | || [B.1] LYR_D4    ||
     dedup_sorted(&mut omni_files);                                                                                   // | || [B.1] LYR_D5    ||
     dedup_sorted(&mut tape_files);                                                                                   // | || [B.1] LYR_D6    ||
+    dedup_sorted(&mut asm_files);                                                                                    // | || [B.1] LYR_D7    ||
+    dedup_sorted(&mut ld_files);                                                                                     // | || [B.1] LYR_D8    ||
+    dedup_sorted(&mut sh_files);                                                                                     // | || [B.1] LYR_D9    ||
+    dedup_sorted(&mut json_files);                                                                                   // | || [B.1] LYR_D10   ||
+    dedup_sorted(&mut unit_files);                                                                                   // | || [B.1] LYR_D11   ||
     for p in rs_files {                                                                                              // | || [B.1] LYR_RS0   ||
         if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_RS1   ||
             report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte placeholder source skipped");                 // | || [B.1] LYR_RS2   ||
@@ -401,6 +425,63 @@ pub fn sweep_track_layers_with(                                                 
             &p, rules, collected_docs, report, audit_go_mod_content_with_rules,                                      // | || [B.1] LYR_M1B   ||
         );                                                                                                           // | || [B.1] LYR_M1C   ||
     }                                                                                                                // | || [B.1] LYR_ME    ||
+    for p in asm_files {                                                                                             // | || [B.1] LYR_AS0   ||
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_AS1   ||
+            report.push_trace(                                                                                       // | || [B.1] LYR_AS2A  ||
+                "track-stub", &p, "0:AWAIT staged 0-byte assembly placeholder skipped",                              // | || [B.1] LYR_AS2B  ||
+            );                                                                                                       // | || [B.1] LYR_AS2   ||
+            continue;                                                                                                // | || [B.1] LYR_AS3   ||
+        }                                                                                                            // | || [B.1] LYR_AS4   ||
+        match fs::read(&p) {                                                                                         // | || [B.1] LYR_AS5   ||
+            Ok(bytes) => {                                                                                           // | || [B.1] LYR_AS6   ||
+                audit_asm_content_scoped_with_tools(                                                                 // | || [B.1] LYR_AS7A  ||
+                    &p, &bytes, run_external_tools, rules, ScopeMode::Auto, report,                                  // | || [B.1] LYR_AS7B  ||
+                );                                                                                                   // | || [B.1] LYR_AS7C  ||
+                collected_docs.push((p, bytes));                                                                     // | || [B.1] LYR_AS8   ||
+            }                                                                                                        // | || [B.1] LYR_AS9   ||
+            Err(e) => report.push_coded_error(                                                                       // | || [B.1] LYR_AS10  ||
+                &p, None, DIAG_TRCK_SWEEP_LAYER_FAULT, format!("Failed to read assembly file: {e}"),                 // | || [B.1] LYR_AS11  ||
+            ),                                                                                                       // | || [B.1] LYR_AS12  ||
+        }                                                                                                            // | || [B.1] LYR_AS13  ||
+    }                                                                                                                // | || [B.1] LYR_ASE   ||
+    for p in ld_files {                                                                                              // | || [B.1] LYR_LD0   ||
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_LD1   ||
+            report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte linker placeholder skipped");                 // | || [B.1] LYR_LD2   ||
+            continue;                                                                                                // | || [B.1] LYR_LD3   ||
+        }                                                                                                            // | || [B.1] LYR_LD4   ||
+        read_track_item_with_rules(&p, rules, collected_docs, report, audit_ld_content_with_rules);                  // | || [B.1] LYR_LD5   ||
+    }                                                                                                                // | || [B.1] LYR_LDE   ||
+    for p in sh_files {                                                                                              // | || [B.1] LYR_SH0   ||
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_SH1   ||
+            report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte shell placeholder skipped");                  // | || [B.1] LYR_SH2   ||
+            continue;                                                                                                // | || [B.1] LYR_SH3   ||
+        }                                                                                                            // | || [B.1] LYR_SH4   ||
+        read_track_item_with_rules(                                                                                  // | || [B.1] LYR_SH5A  ||
+            &p, rules, collected_docs, report, audit_shell_content_with_rules,                                       // | || [B.1] LYR_SH5B  ||
+        );                                                                                                           // | || [B.1] LYR_SH5C  ||
+    }                                                                                                                // | || [B.1] LYR_SHE   ||
+    for p in json_files {                                                                                            // | || [B.1] LYR_JS0   ||
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_JS1   ||
+            report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte JSON placeholder skipped");                   // | || [B.1] LYR_JS2   ||
+            continue;                                                                                                // | || [B.1] LYR_JS3   ||
+        }                                                                                                            // | || [B.1] LYR_JS4   ||
+        read_track_item_with_rules(                                                                                  // | || [B.1] LYR_JS5A  ||
+            &p, rules, collected_docs, report, audit_json_content_with_rules,                                        // | || [B.1] LYR_JS5B  ||
+        );                                                                                                           // | || [B.1] LYR_JS5C  ||
+    }                                                                                                                // | || [B.1] LYR_JSE   ||
+    for p in unit_files {                                                                                            // | || [B.1] LYR_UN0   ||
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {                                                            // | || [B.1] LYR_UN1   ||
+            report.push_trace("track-stub", &p, "0:AWAIT staged 0-byte unit placeholder skipped");                   // | || [B.1] LYR_UN2   ||
+            continue;                                                                                                // | || [B.1] LYR_UN3   ||
+        }                                                                                                            // | || [B.1] LYR_UN4   ||
+        read_track_item_with_rules(&p, rules, collected_docs, report, |up, bytes, rl, rep| {                         // | || [B.1] LYR_UN5A  ||
+            rep.items_checked += 1;                                                                                  // | || [B.1] LYR_UN5B  ||
+            let txt = String::from_utf8_lossy(bytes);                                                                // | || [B.1] LYR_UN5C  ||
+            let _ = evaluate_framework_content_with_rules(                                                           // | || [B.1] LYR_UN5D  ||
+                up, &txt, MetadataFileKind::Generic, rl, rep,                                                        // | || [B.1] LYR_UN5E  ||
+            );                                                                                                       // | || [B.1] LYR_UN5F  ||
+        });                                                                                                          // | || [B.1] LYR_UN5G  ||
+    }                                                                                                                // | || [B.1] LYR_UNE   ||
     let mut omni_stems = Vec::with_capacity(omni_files.len());                                                       // | || [B.1] LYR_OM0   ||
     for p in &omni_files {                                                                                           // | || [B.1] LYR_OM1   ||
         if let Ok(rel) = p.strip_prefix(track_dir) {                                                                 // | || [B.1] LYR_OM2   ||
@@ -617,12 +698,17 @@ pub fn audit_track_dir_with_options(                                            
             format!("Missing required Track Cargo manifest: {e}"),                                                   // | || [B.2] ATO_CG8   ||
         ),                                                                                                           // | || [B.2] ATO_CGE   ||
     }                                                                                                                // | || [B.2] ATO_CGX   ||
-    let cmake_path = cargo_toml.with_file_name("CMakeLists.txt");                                                    // | || [B.2] ATO_CM0   ||
+    let track_cmake = track_dir.join("CMakeLists.txt");                                                              // | || [B.2] ATO_CM0A  ||
+    let cmake_path = if track_cmake.is_file() {                                                                      // | || [B.2] ATO_CM0B  ||
+        track_cmake                                                                                                  // | || [B.2] ATO_CM0C  ||
+    } else {                                                                                                         // | || [B.2] ATO_CM0D  ||
+        cargo_toml.with_file_name("CMakeLists.txt")                                                                  // | || [B.2] ATO_CM0E  ||
+    };                                                                                                               // | || [B.2] ATO_CM0   ||
     if cmake_path.is_file() {                                                                                        // | || [B.2] ATO_CM1   ||
         match fs::read(&cmake_path) {                                                                                // | || [B.2] ATO_CM2   ||
             Ok(bytes) => {                                                                                           // | || [B.2] ATO_CM3   ||
                 audit_cmake_content_with_rules(&cmake_path, &bytes, &eff_rules, report);                             // | || [B.2] ATO_CM4   ||
-                root_docs.push((cmake_path, bytes));                                                                 // | || [B.2] ATO_CM5   ||
+                root_docs.push((cmake_path.clone(), bytes));                                                         // | || [B.2] ATO_CM5   ||
             }                                                                                                        // | || [B.2] ATO_CM6   ||
             Err(e) => report.push_coded_error(                                                                       // | || [B.2] ATO_CM7   ||
                 &cmake_path, None, DIAG_TRCK_SWEEP_POLICY_PARITY,                                                    // | || [B.2] ATO_CM8   ||
@@ -681,8 +767,10 @@ pub fn audit_track_dir_with_options(                                            
             audit_cmake_registry_parity(&shared_cmake, &policy.track_id, report);                                    // | || [B.2] ATO_WS41  ||
         }                                                                                                            // | || [B.2] ATO_WSE   ||
     }                                                                                                                // | || [B.2] ATO_CME   ||
-    for (slate_name, kind_label) in [("cargo.slate", "Cargo"), ("cmake.slate", "CMake")] {                           // | || [B.2] ATO_SL0   ||
-        let slate_path = cargo_toml.with_file_name(slate_name);                                                      // | || [B.2] ATO_SL1   ||
+    for (slate_name, kind_label, base_ref) in [                                                                      // | || [B.2] ATO_SL0A  ||
+        ("cargo.slate", "Cargo", &cargo_toml), ("cmake.slate", "CMake", &cmake_path),                                // | || [B.2] ATO_SL0B  ||
+    ] {                                                                                                              // | || [B.2] ATO_SL0   ||
+        let slate_path = base_ref.with_file_name(slate_name);                                                        // | || [B.2] ATO_SL1   ||
         if slate_path.is_file() {                                                                                    // | || [B.2] ATO_SL2   ||
             match fs::read(&slate_path) {                                                                            // | || [B.2] ATO_SL3   ||
                 Ok(bytes) => {                                                                                       // | || [B.2] ATO_SL4   ||

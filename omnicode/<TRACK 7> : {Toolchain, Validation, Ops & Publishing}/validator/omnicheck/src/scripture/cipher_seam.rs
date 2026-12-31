@@ -122,7 +122,13 @@
 // || | DOC: HOW  - Named downward imports; `super::cipher::*` referenced ONLY inside `#[cfg(omni_has_local_cipher)]`.  | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Standard-Library & Downward Scripture Imports ([MIN/REQ]) ]---------------------------------------- | || [O.2.1] IMPORTS ||
 // || | - - [ Group O.2.1.a: Path, Downward Rung-5A..5G Pins/Types & Error Codes ] - - - - - - - - - - - - - - - - - -  | || [GRP] O.2.1.a   ||
+#[cfg(omni_has_local_cipher)]                                                                                        // | || [O.2] CFG_MAP   ||
+use std::collections::BTreeMap;                                                                                      // | || [O.2] USE_MAP   ||
 use std::path::Path;                                                                                                 // | || [O.2] USE_PATH  ||
+#[cfg(omni_has_local_cipher)]                                                                                        // | || [O.2] CFG_PBF   ||
+use std::path::PathBuf;                                                                                              // | || [O.2] USE_PBF   ||
+#[cfg(omni_has_local_cipher)]                                                                                        // | || [O.2] CFG_SNC   ||
+use std::sync::{Mutex, OnceLock};                                                                                    // | || [O.2] USE_SYNC  ||
 use super::canon::CANON_SEALED;                                                                                      // | || [O.2] USE_CAN   ||
 use super::crypto::{CRYPTO_SEALED, SealMode, SealedToken};                                                           // | || [O.2] USE_CRY   ||
 use super::cube::{CUBE_SEALED, ThirdKeyWitness};                                                                     // | || [O.2] USE_CUB   ||
@@ -1033,10 +1039,32 @@ pub fn unseal_metadata_payload_v2_with_declared_third(                          
 ) -> Result<([u8; 24], ThirdKeyWitness, String), String> {                                                           // | || [B.2] W14_SIG   ||
     #[cfg(omni_has_local_cipher)]                                                                                    // | || [B.2] W14_CA    ||
     {                                                                                                                // | || [B.2] W14_A0    ||
-        super::cipher::unseal_metadata_payload_v2_with_declared_third(                                               // | || [B.2] W14_A1    ||
+        type UnsealV2Val = Result<([u8; 24], ThirdKeyWitness, String), String>;                                      // | || [B.2] W14_CT1   ||
+        type UnsealV2Key = (                                                                                         // | || [B.2] W14_CT2   ||
+            String, PathBuf, String, String, String, String, String, String,                                         // | || [B.2] W14_CT3   ||
+            String, [u8; 32], Option<String>,                                                                        // | || [B.2] W14_CT4   ||
+        );                                                                                                           // | || [B.2] W14_CT5   ||
+        type UnsealV2Map = BTreeMap<UnsealV2Key, UnsealV2Val>;                                                       // | || [B.2] W14_CT6   ||
+        static UNSEAL_V2_CACHE: OnceLock<Mutex<UnsealV2Map>> = OnceLock::new();                                      // | || [B.2] W14_CS    ||
+        let key: UnsealV2Key = (                                                                                     // | || [B.2] W14_K0    ||
+            token.to_string(), scripture_root.to_path_buf(), kjv.reference.clone(),                                  // | || [B.2] W14_K1    ||
+            kjv.text.clone(), web.reference.clone(), web.text.clone(),                                               // | || [B.2] W14_K2    ||
+            file_id.to_string(), group_tag.to_string(), principle.to_string(),                                       // | || [B.2] W14_K3    ||
+            *shape_digest, declared_third_line.map(ToString::to_string),                                             // | || [B.2] W14_K4    ||
+        );                                                                                                           // | || [B.2] W14_KE    ||
+        let lock = UNSEAL_V2_CACHE.get_or_init(|| Mutex::new(BTreeMap::new()));                                      // | || [B.2] W14_LK    ||
+        if let Ok(guard) = lock.lock() && let Some(hit) = guard.get(&key) {                                          // | || [B.2] W14_H0    ||
+            return hit.clone();                                                                                      // | || [B.2] W14_H1    ||
+        }                                                                                                            // | || [B.2] W14_HE    ||
+        let res = super::cipher::unseal_metadata_payload_v2_with_declared_third(                                     // | || [B.2] W14_A1    ||
             token, scripture_root, kjv, web, file_id, group_tag, principle, shape_digest,                            // | || [B.2] W14_A2    ||
             declared_third_line,                                                                                     // | || [B.2] W14_A3    ||
-        )                                                                                                            // | || [B.2] W14_A4    ||
+        );                                                                                                           // | || [B.2] W14_A4    ||
+        if let Ok(mut guard) = lock.lock() {                                                                         // | || [B.2] W14_S0    ||
+            if guard.len() >= 4096 { guard.clear(); }                                                                // | || [B.2] W14_S1    ||
+            guard.insert(key, res.clone());                                                                          // | || [B.2] W14_S2    ||
+        }                                                                                                            // | || [B.2] W14_SE    ||
+        res                                                                                                          // | || [B.2] W14_AR    ||
     }                                                                                                                // | || [B.2] W14_AE    ||
     #[cfg(not(omni_has_local_cipher))]                                                                               // | || [B.2] W14_CB    ||
     {                                                                                                                // | || [B.2] W14_B0    ||

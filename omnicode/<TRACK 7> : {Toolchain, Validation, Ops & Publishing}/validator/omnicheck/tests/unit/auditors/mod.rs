@@ -371,7 +371,7 @@ const _: () = assert!(UNIT_AUDITORS_REV == 5);                                  
 const _: () = assert!(                                                                                               // | || [A.1] SA_2A     ||
     UNIT_AUDITORS_FULL_MASK == 0x0007 && UNIT_AUDITORS_FULL_MASK == AUDITORS_FULL_WING_MASK                          // | || [A.1] SA_2B     ||
 );                                                                                                                 // ==| || [A.1] SA_2      ||
-const _: () = assert!(ACTIVE_AUDITORS.len() == 23 && AUDITORS_CAPSULE_COUNT == 23);                                // ==| || [A.1] SA_3      ||
+const _: () = assert!(ACTIVE_AUDITORS.len() == 25 && AUDITORS_CAPSULE_COUNT == 25);                                // ==| || [A.1] SA_3      ||
 const _: () = assert!(UNIT_AUDITORS_COMBINED_BATON == 0x0740);                                                     // ==| || [A.1] SA_4      ||
 const _: () = assert!(std::mem::size_of::<UnitAuditorsFlightCard>() == 12);                                        // ==| || [A.1] SA_5      ||
 const _: () = assert!(std::mem::size_of::<UnitAuditorsProofSheet>() == 16);                                        // ==| || [A.1] SA_6      ||
@@ -393,7 +393,7 @@ const _: () = assert!(std::mem::size_of::<UnitAuditorsProofSheet>() == 16);     
  */                                                                                                                  // | || [A.2] DOC_SA    ||
 pub fn unit_auditors_self_audit() -> Result<(), &'static str> {                                                      // | || [A.2] FN_SA     ||
     if UNIT_AUDITORS_SEALED != 1 || UNIT_AUDITORS_MODULE_ID.is_empty()                                               // | || [A.2] SA_CHK1   ||
-        || ACTIVE_AUDITORS.len() != 23 || AUDITORS_SEALED != 1                                                       // | || [A.2] SA_CHK2   ||
+        || ACTIVE_AUDITORS.len() != 25 || AUDITORS_SEALED != 1                                                       // | || [A.2] SA_CHK2   ||
     {                                                                                                                // | || [A.2] SA_CHK3   ||
         return Err("unit auditors portal constants drifted");                                                        // | || [A.2] SA_ERR    ||
     }                                                                                                                // | || [A.2] SA_END1   ||
@@ -438,8 +438,10 @@ pub const fn unit_auditors_triad_gate(st: UnitAuditorsStatus) -> (i8, u8, u16) {
 // || | - - [ Group A.4.1.a: 23 `ACTIVE_AUDITORS` & Three-Wing Convergence Tests ] - - - - - - - - - - - - - - - - - -  | || [GRP] A.4.1.a   ||
 #[test]                                                                                                              // | || [A.4] T1_ATTR   ||
 fn test_unit_auditors_sec1_always_pass_registry_entries() {                                                          // | || [A.4] T1_FN     ||
-    assert_eq!(ACTIVE_AUDITORS.len(), 23);                                                                           // | || [A.4] T1_LEN    ||
+    assert_eq!(ACTIVE_AUDITORS.len(), 25);                                                                           // | || [A.4] T1_LEN    ||
     for id in [                                                                                                      // | || [A.4] T1_LP0    ||
+        omnicheck::auditors::asm::ASM_AUDITOR_ID,                                                                    // | || [A.4] T1_LP0A   ||
+        omnicheck::auditors::ld::LD_AUDITOR_ID,                                                                      // | || [A.4] T1_LP0B   ||
         omnicheck::auditors::cmake::CMAKE_AUDITOR_ID,                                                                // | || [A.4] T1_LP1    ||
         omnicheck::auditors::md::MD_AUDITOR_ID,                                                                      // | || [A.4] T1_LP2    ||
         omnicheck::auditors::makefile::MAKEFILE_AUDITOR_ID,                                                          // | || [A.4] T1_LP3    ||
@@ -472,7 +474,7 @@ fn test_unit_auditors_sec2_never_fail_rejects_unknown_name() {                  
 #[test]                                                                                                              // | || [A.4] T3_ATTR   ||
 fn test_unit_auditors_sec3_invariants_module_id_and_count() {                                                        // | || [A.4] T3_FN     ||
     assert_eq!(AUDITORS_MODULE_ID, "omnicode.track7.validator.omnicheck.auditors");                                  // | || [A.4] T3_A1     ||
-    assert_eq!(ACTIVE_AUDITORS.len(), 23);                                                                           // | || [A.4] T3_A2     ||
+    assert_eq!(ACTIVE_AUDITORS.len(), 25);                                                                           // | || [A.4] T3_A2     ||
     assert_tryte5_polarity(DIAG_TRCK_SUITE_HALT, Tryte5Trunk::Halt, -2, "0701");                                     // | || [A.4] T3_P1     ||
     assert_tryte5_polarity(DIAG_TRCK_SUITE_EMPTY, Tryte5Trunk::Rollback, -1, "0702");                                // | || [A.4] T3_P2     ||
     assert_tryte5_polarity(DIAG_TRCK_SUITE_PARTIAL, Tryte5Trunk::Await, 0, "0703");                                  // | || [A.4] T3_P3     ||

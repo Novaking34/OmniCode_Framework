@@ -30,7 +30,7 @@
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | - - [ Group M.3.1.b: Authorship, Dates & Repository Origin ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] M.3.1.b   ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-23                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-29                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -49,9 +49,9 @@
 # || | @format        toml_cargo_manifest                                                                               | || [EXT] FORMAT    ||
 # || | @schema_kind   cargo_crate_slate                                                                                 | || [EXT] SCHEMA    ||
 # || | @envelope      NULL:HALT | MIN=16 | IDEAL=64 | MAX=256                                                           | || [EXT] ENVELOPE  ||
-# || | @tags          domain:toolchain lang:rust crate:omnicheck auditors:18 zero_deps:true                             | || [EXT] CUSTOM    ||
+# || | @tags          domain:toolchain lang:rust crate:omnicheck auditors:23 zero_deps:true                             | || [EXT] CUSTOM    ||
 # || | ---[ M.6.1: Directional Seams & Hard Invariants ]--------------------------------------------------------------- | || [M.6.1] SEAMS   ||
-# || | @seams         pairs: cargo.slate | track: ../../track.toml | doc: ../../TRACK.adoc                              | || [M.6] WIRING    ||
+# || | @seams         pairs: cargo.slate | docs: README.{md,adoc} | track: ../../track.toml | t7: ../../TRACK.adoc      | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B Vault; <=100 code; zero CR 0x0D).        | || [M.6] INVAR 1   ||
 # || |                2. `[dependencies]` and `[dev-dependencies]` empty; single-line description avoids string bleed.  | || [M.6] INVAR 2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -107,7 +107,7 @@ edition = "2024"                                                                
 rust-version = "1.93.1"                                                                                               # | || [O.1] MSRV      ||
 authors = ["ProfessorSeanEX", "Novaking34", "CreativeWorkzStudio LLC"]                                                # | || [O.1] AUTHORS   ||
 description = "Zero-dep Rev 5 validator (omnicheck) and unified Track 7 toolchain CLI"                                # | || [O.1] DESC      ||
-readme = "../../TRACK.adoc"                                                                                           # | || [O.1] README    ||
+readme = "README.md"                                                                                                  # | || [O.1] README    ||
 license = "MIT OR Apache-2.0"                                                                                         # | || [O.1] LICENSE   ||
 repository = "https://github.com/Novaking34/OmniCode_Framework"                                                       # | || [O.1] REPO      ||
 keywords = ["omnicode", "validator", "toolchain", "zero-deps", "rev5"]                                                # | || [O.1] KEYWORDS  ||
@@ -169,7 +169,7 @@ autoexamples = false                                                            
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Shared Core Library Target ([lib]) | Z=0 LIBRARY ]---------------------------------------------+ || [B.1] LIB_BOX   ||
 # || | DOC: WHAT - Declares the zero-dependency `omnicheck` Rust library entry point at `src/lib.rs`.                   | || [B.1] DOC_WHAT  ||
-# || | DOC: WHY  - All rule parsers, 18 active auditors & ALGO-02 ledger primitives live in one shared library crate.   | || [B.1] DOC_WHY   ||
+# || | DOC: WHY  - All rule parsers, 23 active auditors & ALGO-02 ledger primitives live in one shared library crate.   | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Audited as `lib=1` under `class=cargo_body` and paired 1:1 with sibling CLI binaries.                | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Library Target Manifest Entry ([lib]) ]------------------------------------------------------------- | || [B.1.1] LIB     ||
 # || | - - [ Group B.1.1.a: Shared Validator Core Library ([lib]) ] - - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] B.1.1.a   ||
@@ -375,7 +375,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || | ---[ C.1.1: Native Cargo Compilation Profiles ([profile.dev] / [profile.release]) ]----------------------------- | || [C.1.1] PROF_HD ||
 # || | - - [ Group C.1.1.a: Development Debug Profile ([profile.dev]) ] - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.a   ||
 [profile.dev]                                                                                                         # | || [C.1.1] DEV_SEC ||
-opt-level = 0                                                                                                         # | || [C.1.1] DEV_OPT ||
+opt-level = 1                                                                                                         # | || [C.1.1] DEV_OPT ||
 debug = true                                                                                                          # | || [C.1.1] DEV_DBG ||
 overflow-checks = true                                                                                                # | || [C.1.1] DEV_OVF ||
 # || | - - [ Group C.1.1.b: Release LTO Profile ([profile.release]) ] - - - - - - - - - - - - - - - - - - - - - - - -   | || [GRP] C.1.1.b   ||

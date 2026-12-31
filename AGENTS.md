@@ -28,7 +28,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-interface-rev: Rev 5
 @doc-status:        active-framing
 @doc-created:       2026-12-21
-@doc-updated:       2026-12-29
+@doc-updated:       2026-12-30
 @doc-repository:    https://github.com/Novaking34/OmniCode_Framework
 -->
 <!-- ---------------------------------------------------------------------- end::meta-identity[] -->
@@ -39,7 +39,7 @@ Maps M.1..M.9 header keys inside Block 1 HTML comments:
 @doc-role:       Authoritative Contract Across Antigravity Remote/Mobile/IDE/CLI, Codespaces & Era
 @doc-audience:   Everyday Builders + Intermediate Developers + Systems Engineers & CPI-SI Agents
 @doc-maturity:   Framing Active (100-Col Tagged Open HTML Borders; +1:STANDARD Contract)
-@doc-seams:      env: .agents/environment.json | setup: scripts/agy_cloud_setup.sh |
+@doc-seams:      env: .agents/environment.json | setup: make cloud-status (Track 7 infra/scripts/) |
                  bios: omnicode/.agents/README.md | links: .links/README.md
 @doc-invariants: <=100 cols; zero side walls; 7-bit ASCII; LF; 0 secrets; Wave D 103/103 closure
 -->
@@ -131,7 +131,7 @@ via `.links/`.
 * **Turn-1 Boot (Automatically Run in Cloud Startup Terminal):**
 
 ```bash
-bash scripts/agy_cloud_setup.sh --status
+make cloud-status
 bash omnicode/.agents/tools/cpi-si/runners/run.sh boot
 bash omnicode/.agents/tools/cpi-si/runners/run.sh tail --pairs 2 --max-chars 500
 ```
@@ -195,31 +195,37 @@ T.3 Five-Rung Omni-Surface Continuity | T.4 Handoff & Body Contract
   (`0` stubs across `16/16` `DualRail16` limbs `0x0000..0xFFFF`, `18/18` Floor 5 `readers/`
   `0x1FFFF` + Floor 6 `bedrock.h` `"BDK5"`, `19/19` C probes), `88` Stage-5 schema/registry files
   (`43` `.toml`/`.tablet` pairs `5/5 +1:STANDARD`), `328` config valves (`21` tables), `19` Rank-0
-  error shards (`599` codes), `142` ASM consts, `117`-probe 6-dialect CTest matrix (`8-Floor CMake
+  error shards (`599` codes), `142` ASM consts, `117`-probe 6-dialect CTest matrix (`10-Floor CMake
   House`).
 * **`omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture/`:** Public-domain
   `KJV` + `WEB` Scripture bedrock (`root.omni`, `root.ofd`, `62,217` verse files, `Duo-Bible`
   whole/distilled corpora, parallel ordinal/word indexes, and `kjv.db` / `web.db` SQLite vaults;
   non-PD translations stay quarantined in `_INCOMING/`).
 * **`omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/`:** Minimal-root `omnicheck`
-  (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/`, `common/`, `rules/`, `fmt/` with
-  in-process template cache, Mode A/B public/private `scripture/`, `auditors/{framework (5),
-  languages/{traditional (11), omnicode (6)}, track (1)}` = `23` capsules, `cli/`, `bin/`; Pass-2
-  Rungs `0..8` + Wings `7A..7C` `0x07FF` at Option A `+1:STANDARD` incl. local `--close` V2-sealed
-  `src/scripture/cipher.rs`; `269/282` crate `.rs` & `287/311` Track 7 `+1:STANDARD`; `131/131`
-  `v0.2.0-dev` living schemas across `16` families incl. `shell`, `json`, `jsonc`, `omni`, `tape`;
-  `24` `fmt` profiles / `108` embedded templates; 4-stage Clean Water Filter `0x07FE` (`functional
-  -> unit -> integrated -> system`, `276` Stage-1 diag links); `1,113` Mode A / `1,107` Mode B Rust
-  tests), staged `validator/omniscaffold/` folder tree (`21` dirs, zero code yet), and `infra/omni`
-  (0-dep Go 1.26 conductor + `baton.go` downward-DAG slice batons, `13` `-race` tests).
-* **`Makefile` & `omnicode/Makefile`:** V2-sealed root forwarder (`349` lines) + `omnicode/` hub
-  (`607` lines, `56` verbs) verified natively via `make makefile-audit` & `make makefile-ready`.
+  (`{core.rs, lib.rs, main.rs}` + `8` folders: `error/` `346` DAR codes, `common/`, `rules/`,
+  `fmt/` with in-process template cache, Mode A/B public/private `scripture/`, `auditors/{framework
+  (5), languages/{traditional (11), omnicode (6)}, track (1)}` = `23` capsules, `cli/` `32` verbs,
+  `bin/omnitool/` `7` stages; Pass-2 Rungs `0..12` + Wings `7A..7C` `0x7FFF` at Option A
+  `+1:STANDARD` incl. `README.md` & local `--close` V2-sealed `src/scripture/cipher.rs`; `294/294`
+  Mode A / `293/293` public crate `.rs` & `312/323` Track 7 `+1:STANDARD`; `131/131` `v0.2.0-dev`
+  living schemas across `16` families incl. `shell`, `json`, `jsonc`, `omni`, `tape`; `24` `fmt`
+  profiles / `108` embedded templates; 4-stage Clean Water Filter `0x0FFE` (`functional -> unit ->
+  integrated -> system`, `308` Stage-1 diag links); `1,173` Mode A / `1,167` Mode B Rust tests),
+  staged `validator/omniscaffold/` folder tree (`21` dirs, zero code yet), `publishing/pdf_pipeline`
+  (0-dep Go 1.26 NotebookLM PDF exporter), and `infra/{omni,links,bridge,scripts,systemd}` (0-dep
+  Go 1.26 conductor with `baton.go` slice batons & `13` `-race` tests, RFC-3986 link sync, Drive
+  WAL bridge, cloud/TUI/airlock scripts, 5-Block systemd units, and `10`-probe Track 7 CTest).
+* **`Makefile` & `omnicode/Makefile`:** V2-sealed root forwarder + `omnicode/` hub (`64` verbs)
+  verified natively via `make makefile-audit` & `make makefile-ready`.
 * **`omnicode/docs/` & `omnicode/README.{adoc,md}`:** 5-Volume OmniCode Library
   (`volume_01..volume_05`), V2-sealed `omnicode/README.{adoc,md}` & root `README.md` (`5/5
   +1:STANDARD`), `side_work/` project media (`PDF` + `M4A`), and tracked `archive/`.
-* **`omnicode/.[open-source-era]/`:** 0-dep Go 1.26 CPI-SI local/offline continuity substrate
-  (`15/15` Go + `go.mod` + `README.md` V2-sealed `+1:STANDARD`, `runners/run.sh` `143`-col,
-  `12/12` preflight & `7/7` `-race` tests; Gemma 4 & Qwen 3.5 fallback).
+* **`omnicode/.[open-source-era]/`:** 12-rung minimal-root 0-dep Go 1.26 continuity substrate &
+  3-MCP Offline-Season Constellation (`24/24` Go + `go.mod`, `era/registry.toml`, `README.{adoc,
+  md}`, `runners/{run,tui}.sh`, `zed` JSONC, `continuity_ladder.json` & `4/4` 5-Block
+  `Modelfile.silas-*` `+1:STANDARD`; `33` MCP tools across `omnicode-mcp` + `omni-memory` +
+  `cpisi-airlock`, `42` DAR codes, `17/17` preflight & 4-stage Clean Water Filter `18/18` `-race`
+  tests; 4-seat Gemma 4 / Qwen 3.5 / DeepSeek-R1 fallback & Ghostty+Zellij TUI).
 * **`omnicode/.agents/tools/cpi-si/`:** 0-dep Go 1.26 BIOS substrate CLI (`42/42` Go + `README.md`
   V2-sealed `+1:STANDARD`, `5/5` cross-OS runners at `143`-col, `21/21` `-race` suites & `19/19`
   preflight gates).
@@ -227,17 +233,18 @@ T.3 Five-Rung Omni-Surface Continuity | T.4 Handoff & Body Contract
   `FNP/1`, `512 B` sector).
 * **`Tenebris-and-Lux/` (submodule):** Track 6 Cornerstone `C23/C11` `ALLOC_ZERO_HEAP` game engine
   & RPG cartridge floor.
-* **`.links/`, `.devcontainer/` & `scripts/`:** Static RFC-3986 GitHub atlas (`sync_links.go`),
-  Drive WAL bridge (`sync_drive_bridge.go`), V2-sealed workstation-mirror `.devcontainer/`, and
-  cloud bootstrap (`agy_cloud_setup.sh`).
+* **`.links/` & `.devcontainer/`:** Static RFC-3986 GitHub atlas (`make links-sync` / Track 7
+  `infra/links`), Drive WAL bridge (`make bridge-sync` / Track 7 `infra/bridge`), V2-sealed
+  workstation-mirror `.devcontainer/`, and Track 7 cloud/PDF ops (`infra/scripts`,
+  `infra/systemd`, `publishing/pdf_pipeline`).
 
 ### 2.2 Four-Language Line in the Sand & Track 0 Hard Silicon Laws
 
 1. **Four-Language Rule:** Durable code and tooling are strictly:
    * **C99..C23** (Track 0 bedrock/engines, C++20/C++23 & GNU ASM polyglot).
    * **Rust 2024** (Track 0 parity/playtest/watchman & Track 7 `omnicheck`).
-   * **0-dep Go 1.26+** (Track 7 `infra/omni`, `omnicode/.agents/tools/cpi-si`,
-     `omnicode/.[open-source-era]/`, `scripts/sync_links.go`, `scripts/sync_drive_bridge.go`).
+   * **0-dep Go 1.26+** (Track 7 `infra/{omni,links,bridge}`, `publishing/pdf_pipeline`,
+     `omnicode/.agents/tools/cpi-si`, `omnicode/.[open-source-era]/`).
    * **POSIX / Bash** (thin launchers & environment setup only).
    * **Never introduce Python scripts** into durable workflows.
 2. **Track 0 Silicon Invariants:**
@@ -295,7 +302,7 @@ Core 7 150U `10C/12T`, `15,672 MiB` DDR5 RAM with `3,072 MiB` non-headless reser
 in [hardware_calibration.json](omnicode/.agents/host/hardware_calibration.json) and Track 0 Floor
 1 `chassis.toml`.
 
-[scripts/agy_cloud_setup.sh](scripts/agy_cloud_setup.sh) reads thresholds from
+Track 7 `infra/scripts/agy_cloud_setup.sh` (`make cloud-status`) reads thresholds from
 [.agents/environment.json](.agents/environment.json), probes both host `/proc/meminfo` and
 container **cgroup v2/v1 CPU & memory ceilings**, classifies the active container into `MIN /
 IDEAL / MAX`, provisions missing toolchains (`Go 1.26+`, `Rust 2024`, `GCC/Clang/CMake/Ninja/jq`),
@@ -323,18 +330,18 @@ matching workstation memory headroom.
   Unreachable):** Launch **Remote -> From GitHub repo...** (`Novaking34/OmniCode_Framework` on a
   **Personal Google Account** across Free/Plus/Pro/Ultra), `antigravity.google.com`, `agy
   --remote-agent`, or GitHub Codespaces. `.agents/environment.json` auto-runs `git submodule
-  update --init --recursive && bash scripts/agy_cloud_setup.sh --calibrate` (`MIN/IDEAL/MAX`
-  tuned, `FaithNet/` & `Tenebris-and-Lux/` submodules, `asciidoctor >= 2.0.26`, `sqlite3` with
-  `FTS5`, and Mode A/B `omnicheck` via `make -C omnicode build-t7`) and opens the `"CPI-SI Session
-  Boot & Chassis Card"` terminal (`autoRestart: false`). Store API tokens strictly in Antigravity
-  **Network secrets** or **Settings > Environment** (`/credentials`). Work on `remote/<topic>`
-  branches, pass the cloud-safe gate below, open a PR, and defer ALGO-02 V2 sealing to PC Airlock
-  sign-off (`agy-bridge review-queue` -> `agy-bridge stage-review` -> `omnicheck fmt --write` +
-  `omnicheck seal --remint`).
+  update --init --recursive` plus Track 7 `infra/scripts/agy_cloud_setup.sh --calibrate`
+  (`MIN/IDEAL/MAX` tuned, `FaithNet/` & `Tenebris-and-Lux/` submodules, `asciidoctor >= 2.0.26`,
+  `sqlite3` with `FTS5`, and Mode A/B `omnicheck` via `make -C omnicode build-t7`) and opens the
+  `"CPI-SI Session Boot & Chassis Card"` terminal (`autoRestart: false`). Store API tokens
+  strictly in Antigravity **Network secrets** or **Settings > Environment** (`/credentials`).
+  Work on `remote/<topic>` branches, pass the cloud-safe gate below, open a PR, and defer
+  ALGO-02 V2 sealing to PC Airlock sign-off (`agy-bridge review-queue` ->
+  `agy-bridge stage-review` -> `omnicheck fmt --write` + `omnicheck seal --remint`).
 * **Rung 2 -- FaithNet LAN Airlock (`:8777`) & `agy-docs-remote`:** Local LAN Light-IDE airlock
   and docs-only remote planning window.
-* **Rung 3 -- Cloudflared Ephemeral Tunnel:** Outbound tunnel pickup
-  (`scripts/cpi_si_airlock_pickup.sh --tunnel`) off-LAN.
+* **Rung 3 -- Cloudflared Ephemeral Tunnel:** Outbound tunnel pickup (`make airlock-tunnel` /
+  Track 7 `infra/scripts/cpi_si_airlock_pickup.sh --tunnel` & 5-Block `infra/systemd/` units).
 * **Rung 4 -- Google Drive `BigHouse_Living_Bridge/` + Static GitHub `.links/` -> Gemini Notebook
   (`notebook.google.com`) -> Gemini Chat (`Silas Oren -- Big House Last Stop` Gem):** Static
   RFC-3986 raw URLs in [.links/README.md](.links/README.md) (`make -C omnicode links-sync`) plus
@@ -397,8 +404,8 @@ workstations).
 
 ```bash
 # Cloud-Safe Mode B Gate (zero cipher.rs dependency -- run before opening a remote PR)
-bash scripts/agy_cloud_setup.sh --audit-only
-make -C omnicode ctest && make -C omnicode cmake-clang
+omnicode/target/release/omni cloud audit
+make -C omnicode ctest && make -C omnicode ctest-t7 && make -C omnicode cmake-clang
 (cd "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni" && \
   go test -race ./...)
 (cd "omnicode/.[open-source-era]" && go test -race ./tests/...)
@@ -409,7 +416,7 @@ bash omnicode/.agents/tools/cpi-si/runners/run.sh counsel --check
 bash omnicode/.agents/tools/cpi-si/runners/run.sh family --check
 bash omnicode/.agents/tools/cpi-si/runners/run.sh games --check
 bash omnicode/.agents/tools/cpi-si/runners/run.sh audit
-go run scripts/sync_drive_bridge.go --self-test
+make -C omnicode bridge-test && make -C omnicode links-test && make -C omnicode pdf-audit
 
 # Full Workstation Mode A Gate & PC Airlock Sign-Off (with local-only cipher.rs)
 agy-bridge review-queue --repo omnicode
@@ -460,8 +467,8 @@ C.1 Play, Continuity & Active Frontier | C.2 Active T4 Closing Switch | C.3 Refs
 
 ### 4.1 `PLAY` -- First Three Moves in Any Fresh Surface
 
-1. Run `bash scripts/agy_cloud_setup.sh --status` to inspect your live `MIN / IDEAL / MAX`
-   chassis tier, Mode A vs Mode B seal boundary, and CPI-SI boot.
+1. Run `make cloud-status` (Track 7 `infra/scripts/agy_cloud_setup.sh --status`) to inspect your
+   live `MIN / IDEAL / MAX` chassis tier, Mode A vs Mode B seal boundary, and CPI-SI boot.
 2. Read the current wave frontier in
    `omnicode/.agents/scratchpads/active/stage2_track0_headers_wave.md` without re-auditing
    completed green waves unless asked.
@@ -474,16 +481,19 @@ C.1 Play, Continuity & Active Frontier | C.2 Active T4 Closing Switch | C.3 Refs
   Codespaces, Open-Source-Era local models, Gemini Notebook, and Gemini Chat (`Last-Stop` Gem)
   all anchor to one canonical truth: `origin/master` + `omnicode/.agents/` + `.links/` +
   `BigHouse_Living_Bridge/`.
-* **Active Frontier:** `v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..8` + Wings `7A..7C`
-  (`0x07FF`: `23` auditors across `framework`, `languages/{traditional,omnicode}`, `track/` +
-  `24`-profile `fmt/` with in-process template cache), 4-Stage Clean Water Filter (`0x07FE`, `276`
-  Stage-1 diag links), `131/131` living schemas across `16` families, `1,113` Mode A / `1,107` Mode
-  B Rust + `13` Go `omni` `-race` tests (with 9 downward-DAG per-domain slice batons), public Track
-  3 `bedrock/scripture/` (`KJV` + `WEB`), V2-sealed `.devcontainer/`, `omnicode/.[open-source-era]/`
-  (`17/17` V2-sealed `+1:STANDARD`), and `omnicode/.agents/tools/cpi-si/` (`42/42` Go + `README.md`
-  V2-sealed, `21` `-race` suites, `19/19` preflight) aligned; **final-stretch Rungs `9..11`
-  (`src/cli/`, `src/lib.rs`, `src/main.rs`, `src/bin/omnitool.rs`) -> `omniscaffold/` ->
-  `infra/omni/`** stand ready at `0:AWAIT` ahead of Post-Wave-D Track 0 polish.
+* **Active Frontier:** `v0.2.0-dev` Track 7 Stage III Pass-2 Rungs `0..12` + Wings `7A..7C`
+  (`0x7FFF` crate baton / `0x3FFF` build Proof Sheet: `294/294` Mode A / `293/293` public `.rs`
+  & `312/323` Track 7 `+1:STANDARD`, `346` DAR codes, `32` CLI commands, `23` auditors across
+  `framework`, `languages/{traditional,omnicode}`, `track/`, `24`-profile `fmt/` with in-process
+  template cache, `7` `omnitool` stages, `README.md`, Paper `005`), 4-Stage Clean Water Filter
+  (`0x0FFE`, `308` Stage-1 diag links), `131/131` living schemas across `16` families, `1,173` Mode
+  A / `1,167` Mode B Rust + Track 7 0-dep Go suites (`infra/{omni,links,bridge}` &
+  `publishing/pdf_pipeline`), `10-Floor CMake House` (`117` Track 0 + `10` Track 7 probes),
+  `64`-verb V2-sealed Makefiles, public Track 3 `bedrock/scripture/` (`KJV` + `WEB`), V2-sealed
+  `.devcontainer/`, `omnicode/.[open-source-era]/` (`31/31` V2-sealed `+1:STANDARD` + 3-MCP
+  offline constellation & 4-stage Clean Water Filter `-race`), and `omnicode/.agents/tools/cpi-si/`
+  (`42/42` Go + `README.md` V2-sealed, `21` `-race` suites, `19/19` preflight) aligned;
+  **`omniscaffold/`** stands ready at `0:AWAIT` ahead of Post-Wave-D Track 0 polish.
 <!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
 <!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->
 
@@ -503,7 +513,7 @@ C.1 Play, Continuity & Active Frontier | C.2 Active T4 Closing Switch | C.3 Refs
 <!-- ---[ C.3: REFERENCE LINKS ]----------------------------------- tag::statement-back-matter[] -->
 
 [bios-root]: omnicode/.agents/README.md
-[cloud-setup]: scripts/agy_cloud_setup.sh
+[cloud-setup]: omnicode/Makefile
 [env-json]: .agents/environment.json
 [links-atlas]: .links/README.md
 <!-- -------------------------------------------------------------- end::statement-back-matter[] -->

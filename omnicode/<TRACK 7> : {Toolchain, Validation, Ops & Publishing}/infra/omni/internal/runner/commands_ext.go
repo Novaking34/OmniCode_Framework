@@ -23,7 +23,7 @@
 // || | @coordinate    20% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-12                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-23                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-30                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; 5/5 +1:STANDARD Target)                                       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | Go 1.26.8 stdlib-only | CGO_ENABLED=0 | static_binary                                | || [M.5] PROFILE   ||
-// || | @scale         O(P + F) over Track 0 CMake presets, 8 CMake House files & BIOS mirror files                     | || [M.5] SCALE     ||
+// || | @scale         O(P + F) over 6 CMake presets, 14 10-Floor CMake House files & BIOS mirror files                 | || [M.5] SCALE     ||
 // || | @format        go_vault_package                                                                                 | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> Option A 143+1 LF = 144 B                                 | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
@@ -106,6 +106,9 @@ const (                                                                         
     presetTrack0GCC     string = "track0-gcc-ninja"                                                                  // | || [O.2] PR_GCC    ||
     presetTrack0Clang   string = "track0-clang-ninja"                                                                // | || [O.2] PR_CLG    ||
     presetTrack0Release string = "track0-gcc-ninja-release"                                                          // | || [O.2] PR_REL    ||
+    presetTrack7GCC     string = "track7-gcc-ninja"                                                                  // | || [O.2] PR7_GCC   ||
+    presetTrack7Clang   string = "track7-clang-ninja"                                                                // | || [O.2] PR7_CLG   ||
+    presetTrack7Release string = "track7-gcc-ninja-release"                                                          // | || [O.2] PR7_REL   ||
     biosMirrorDirName   string = "![.agents]"                                                                        // | || [O.2] BIOS_MIR  ||
 )                                                                                                                    // | || [O.2] C_END     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -115,8 +118,8 @@ const (                                                                         
 // || | DOC: HOW  - Declares exported uint32 constants matching `runner.go` Rev 5 geometry invariants.                  | || [O.3] DOC_HOW   ||
 const (                                                                                                              // | || [O.3] P_BEG     ||
     ExtInterfaceRev    uint32 = 5                                                                                    // | || [O.3] REV5      ||
-    ExtCMakeHouseFiles uint32 = 8                                                                                    // | || [O.3] HOUSE_8   ||
-    ExtPresetLanes     uint32 = 3                                                                                    // | || [O.3] LANES_3   ||
+    ExtCMakeHouseFiles uint32 = 10                                                                                   // | || [O.3] HOUSE_10  ||
+    ExtPresetLanes     uint32 = 6                                                                                    // | || [O.3] LANES_6   ||
     ExtWordMinBits     uint32 = 16                                                                                   // | || [O.3] BIT_MIN   ||
     ExtTritMinLanes    uint32 = 8                                                                                    // | || [O.3] TRT_MIN   ||
 )                                                                                                                    // | || [O.3] P_END     ||
@@ -224,11 +227,11 @@ func (c *Context) cmdBareMetal() error {                                        
 }                                                                                                                    // | || [B.1.2] END_BM  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> CMake House Auditor, Isolated Preset Lanes & BIOS Mirror Sync | Z=0 CMAKE_BIOS ]------------+ || [B.2] CMK_BIOS  ||
-// || | DOC: WHAT - Audits the 8-Floor CMake House, runs isolated gcc/clang/release CMake+CTest, & audits/syncs BIOS.   | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Keeps primary `target/cmake_track0` warm during Clang/Release sweeps & enforces 0-drift BIOS parity.| || [B.2] DOC_WHY   ||
+// || | DOC: WHAT - Audits the 10-Floor CMake House, runs isolated Track 0/7 CMake+CTest, & audits/syncs BIOS.          | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps primary `target/cmake_track{0,7}` warm across sweeps & enforces 0-drift BIOS parity.          | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - Uses `presets.toml` isolated `build_dir` entries & pure stdlib file copy/verify for `![.agents]/`.  | || [B.2] DOC_HOW   ||
 // || | ---[ B.2.1: CMake House Audit & Isolated Preset Runners (`cmdCMake`, `runCMakePresetAndTest`) ]---------------- | || [B.2.1] CMAKE   ||
-func (c *Context) cmakeHouseFiles(t0Dir string) ([]string, string, string, string) {                                 // | || [B.2.1] FN_CHF  ||
+func (c *Context) cmakeHouseFiles(t0Dir, t7Dir string) ([]string, string, string, []string) {                        // | || [B.2.1] FN_CHF  ||
     cmkFiles := []string{                                                                                            // | || [B.2.1] SL_CMK  ||
         filepath.Join(c.Root, "cmake", "toolchain.cmake"),                                                           // | || [B.2.1] F0_TC   ||
         filepath.Join(c.Root, "cmake", "probe_factory.cmake"),                                                       // | || [B.2.1] F1_PF   ||
@@ -238,25 +241,35 @@ func (c *Context) cmakeHouseFiles(t0Dir string) ([]string, string, string, strin
         filepath.Join(c.Root, "cmake", "track_0", "asm_probes.cmake"),                                               // | || [B.2.1] F5_AP   ||
         filepath.Join(c.Root, "cmake", "track_0", "probe_matrix.cmake"),                                             // | || [B.2.1] F6_PM   ||
         filepath.Join(t0Dir, "CMakeLists.txt"),                                                                      // | || [B.2.1] F7_RT   ||
+        filepath.Join(c.Root, "cmake", "track_7", "polyglot_probes.cmake"),                                          // | || [B.2.1] F8_T7P  ||
+        filepath.Join(t7Dir, "CMakeLists.txt"),                                                                      // | || [B.2.1] F9_T7R  ||
     }                                                                                                                // | || [B.2.1] SL_END  ||
     regFile := filepath.Join(c.Root, "cmake", "registry.toml")                                                       // | || [B.2.1] REG_F   ||
     regFrame := filepath.Join(c.Root, "cmake", "registry.frame")                                                     // | || [B.2.1] FRM_F   ||
-    slateFile := filepath.Join(t0Dir, "cmake.slate")                                                                 // | || [B.2.1] SLT_F   ||
-    return cmkFiles, regFile, regFrame, slateFile                                                                    // | || [B.2.1] RET_CHF ||
+    slateFiles := []string{                                                                                          // | || [B.2.1] SLT_0   ||
+        filepath.Join(t0Dir, "cmake.slate"),                                                                         // | || [B.2.1] SLT_T0  ||
+        filepath.Join(t7Dir, "cmake.slate"),                                                                         // | || [B.2.1] SLT_T7  ||
+    }                                                                                                                // | || [B.2.1] SLT_E   ||
+    return cmkFiles, regFile, regFrame, slateFiles                                                                   // | || [B.2.1] RET_CHF ||
 }                                                                                                                    // | || [B.2.1] END_CHF ||
 func (c *Context) auditCMakeHouse() error {                                                                          // | || [B.2.1] FN_AUD  ||
-    _, td, err := c.track0Pair()                                                                                     // | || [B.2.1] GET_TD  ||
+    _, td0, err := c.track0Pair()                                                                                    // | || [B.2.1] GET_TD  ||
     if err != nil {                                                                                                  // | || [B.2.1] CHK_TD  ||
         return err                                                                                                   // | || [B.2.1] RET_TD  ||
     }                                                                                                                // | || [B.2.1] END_TD  ||
-    cmkFiles, regFile, regFrame, slateFile := c.cmakeHouseFiles(td.AbsPath)                                          // | || [B.2.1] GET_FLS ||
-    allEleven := append(append([]string{}, cmkFiles...), regFile, regFrame, slateFile)                               // | || [B.2.1] ALL_11  ||
+    td7, hasT7 := c.Tracks["t7"]                                                                                     // | || [B.2.1] GET_T7  ||
+    if !hasT7 {                                                                                                      // | || [B.2.1] CHK_T7  ||
+        return errors.New("track 7 unavailable for 10-Floor CMake House audit")                                      // | || [B.2.1] ERR_T7  ||
+    }                                                                                                                // | || [B.2.1] END_T7  ||
+    cmkFiles, regFile, regFrame, slateFiles := c.cmakeHouseFiles(td0.AbsPath, td7.AbsPath)                           // | || [B.2.1] GET_FLS ||
+    allFourteen := append(append([]string{}, cmkFiles...), regFile, regFrame)                                        // | || [B.2.1] ALL_14A ||
+    allFourteen = append(allFourteen, slateFiles...)                                                                 // | || [B.2.1] ALL_14B ||
     oc := c.omnicheckPath()                                                                                          // | || [B.2.1] OC_BIN  ||
-    fmtArgs := append([]string{"fmt", "--check"}, allEleven...)                                                      // | || [B.2.1] FMT_A   ||
+    fmtArgs := append([]string{"fmt", "--check"}, allFourteen...)                                                    // | || [B.2.1] FMT_A   ||
     if err := c.runCmd(c.Root, nil, oc, fmtArgs...); err != nil {                                                    // | || [B.2.1] RUN_FMT ||
         return err                                                                                                   // | || [B.2.1] ERR_FMT ||
     }                                                                                                                // | || [B.2.1] END_FMT ||
-    sealArgs := append([]string{"seal", "--verify"}, allEleven...)                                                   // | || [B.2.1] SL_A    ||
+    sealArgs := append([]string{"seal", "--verify"}, allFourteen...)                                                 // | || [B.2.1] SL_A    ||
     if err := c.runCmd(c.Root, nil, oc, sealArgs...); err != nil {                                                   // | || [B.2.1] RUN_SL  ||
         return err                                                                                                   // | || [B.2.1] ERR_SL  ||
     }                                                                                                                // | || [B.2.1] END_SL  ||
@@ -264,20 +277,24 @@ func (c *Context) auditCMakeHouse() error {                                     
     if err := c.runCmd(c.Root, nil, oc, cmkArgs...); err != nil {                                                    // | || [B.2.1] RUN_CMK ||
         return err                                                                                                   // | || [B.2.1] ERR_CMK ||
     }                                                                                                                // | || [B.2.1] END_CMK ||
+    if err := c.runCmd(c.Root, nil, oc, "toml", regFile); err != nil {                                               // | || [B.2.1] RUN_TML ||
+        return err                                                                                                   // | || [B.2.1] ERR_TML ||
+    }                                                                                                                // | || [B.2.1] END_TML ||
     if err := c.runCmd(c.Root, nil, oc, "frame", regFrame); err != nil {                                             // | || [B.2.1] RUN_FRM ||
         return err                                                                                                   // | || [B.2.1] ERR_FRM ||
     }                                                                                                                // | || [B.2.1] END_FRM ||
-    return c.runCmd(c.Root, nil, oc, "slate", slateFile)                                                             // | || [B.2.1] RUN_SLT ||
+    sltArgs := append([]string{"slate"}, slateFiles...)                                                              // | || [B.2.1] SLT_A   ||
+    return c.runCmd(c.Root, nil, oc, sltArgs...)                                                                     // | || [B.2.1] RUN_SLT ||
 }                                                                                                                    // | || [B.2.1] END_AUD ||
 func (c *Context) runCMakePresetAndTest(presetName string) error {                                                   // | || [B.2.1] FN_PRST ||
-    _, td, err := c.track0Pair()                                                                                     // | || [B.2.1] GET_PTD ||
-    if err != nil {                                                                                                  // | || [B.2.1] CHK_PTD ||
-        return err                                                                                                   // | || [B.2.1] RET_PTD ||
-    }                                                                                                                // | || [B.2.1] END_PTD ||
     cp, ok := presets.ResolveCMakePreset(c.Manifest, presetName)                                                     // | || [B.2.1] RES_CP  ||
     if !ok {                                                                                                         // | || [B.2.1] CHK_CP  ||
         return fmt.Errorf("cmake preset %q not found", presetName)                                                   // | || [B.2.1] ERR_CP  ||
     }                                                                                                                // | || [B.2.1] END_CP  ||
+    td, hasDir := c.Tracks[cp.Track]                                                                                 // | || [B.2.1] GET_PTD ||
+    if !hasDir {                                                                                                     // | || [B.2.1] CHK_PTD ||
+        return fmt.Errorf("track %q unavailable for preset %q", cp.Track, presetName)                                // | || [B.2.1] RET_PTD ||
+    }                                                                                                                // | || [B.2.1] END_PTD ||
     srcDir := td.AbsPath                                                                                             // | || [B.2.1] SRC_D   ||
     if cp.UseAlias {                                                                                                 // | || [B.2.1] IF_ALS  ||
         alDir, alErr := c.ensureTrackAlias(td)                                                                       // | || [B.2.1] ENS_AL  ||
@@ -327,8 +344,14 @@ func (c *Context) cmdCMake() error {                                            
         return c.runCMakePresetAndTest(presetTrack0Clang)                                                            // | || [B.2.1] D_CLG   ||
     case "release":                                                                                                  // | || [B.2.1] C_REL   ||
         return c.runCMakePresetAndTest(presetTrack0Release)                                                          // | || [B.2.1] D_REL   ||
+    case "t7-gcc":                                                                                                   // | || [B.2.1] C_7GCC  ||
+        return c.runCMakePresetAndTest(presetTrack7GCC)                                                              // | || [B.2.1] D_7GCC  ||
+    case "t7-clang":                                                                                                 // | || [B.2.1] C_7CLG  ||
+        return c.runCMakePresetAndTest(presetTrack7Clang)                                                            // | || [B.2.1] D_7CLG  ||
+    case "t7-release":                                                                                               // | || [B.2.1] C_7REL  ||
+        return c.runCMakePresetAndTest(presetTrack7Release)                                                          // | || [B.2.1] D_7REL  ||
     default:                                                                                                         // | || [B.2.1] C_DEF   ||
-        return fmt.Errorf("unknown cmake subcommand %q (expected audit, gcc, clang, release)",                       // | || [B.2.1] ERR_CM1 ||
+        return fmt.Errorf("unknown cmake subcommand %q (expected audit, gcc, clang, release, t7-*)",                 // | || [B.2.1] ERR_CM1 ||
             c.Opts.SubArg)                                                                                           // | || [B.2.1] ERR_CM2 ||
     }                                                                                                                // | || [B.2.1] END_SW  ||
 }                                                                                                                    // | || [B.2.1] END_CMK ||
@@ -473,9 +496,9 @@ func (c *Context) cmdBios() error {                                             
 // || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Extended Runner Cell Bench (class=go_pkg | A.0->A.1..A.6) | Z=0 BENCH ]---------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Always Pass  : `VerifyCommandsExtCalipers()` locks Rev 5, 8-Floor CMake count & corridor.    | || [A.0] ITEM_1    ||
+// || | - [A.1] [VERIFY]   Always Pass  : `VerifyCommandsExtCalipers()` locks Rev 5, 10-Floor CMake count & corridor.   | || [A.0] ITEM_1    ||
 // || | - [A.2] [VALIDATE] Never Fail   : `ProbeBiosSkipFilter()` proves machine-local host cards never leak on sync.   | || [A.0] ITEM_2    ||
-// || | - [A.3] [ASSERT]   Assertions   : `PreflightCommandsExt()` locks calipers, skip guards & 3 preset identifiers.  | || [A.0] ITEM_3    ||
+// || | - [A.3] [ASSERT]   Assertions   : `PreflightCommandsExt()` locks calipers, skip guards & 6 preset identifiers.  | || [A.0] ITEM_3    ||
 // || | - [A.4] [EMERGE]   Triad & DAR  : `CommandsExtTriadGate()` + `DAR_MAP 1..4` recovery coordinates.               | || [A.0] ITEM_4    ||
 // || | - [A.5] [PROOF]    Proof Sheet  : Synthesized VALID / SOUND proof record handed across Audit --> Closing.       | || [A.0] ITEM_5    ||
 // || | - [A.6] [WHY]      Dual WHY     : Everyday + Verifier contract (`class=go_audit`, `no_leak=true`).              | || [A.0] ITEM_6    ||
@@ -488,8 +511,8 @@ func (c *Context) cmdBios() error {                                             
 // VerifyCommandsExtCalipers checks immutable Rev 5, CMake House count, and corridor bounds.                         // | || [A.1.1] DOC_CAL ||
 func VerifyCommandsExtCalipers() bool {                                                                              // | || [A.1.1] FN_CAL  ||
     return ExtInterfaceRev == 5 &&                                                                                   // | || [A.1.1] REV_PIN ||
-        ExtCMakeHouseFiles == 8 &&                                                                                   // | || [A.1.1] HSE_PIN ||
-        ExtPresetLanes == 3 &&                                                                                       // | || [A.1.1] LNE_PIN ||
+        ExtCMakeHouseFiles == 10 &&                                                                                  // | || [A.1.1] HSE_PIN ||
+        ExtPresetLanes == 6 &&                                                                                       // | || [A.1.1] LNE_PIN ||
         (ExtWordMinBits/2) == ExtTritMinLanes &&                                                                     // | || [A.1.1] LAD_PIN ||
         ExtFallbackMinCap > 0 &&                                                                                     // | || [A.1.1] MIN_NZ  ||
         ExtFallbackMinCap <= ExtIdealCap &&                                                                          // | || [A.1.1] MID_PIN ||
@@ -530,7 +553,8 @@ func PreflightCommandsExt() error {                                             
         return err                                                                                                   // | || [A.3.1] ERR_SKP ||
     }                                                                                                                // | || [A.3.1] END_SKP ||
     if presetTrack0GCC == "" || presetTrack0Clang == "" || presetTrack0Release == "" ||                              // | || [A.3.1] CHK_PR1 ||
-        presetTrack0GCC == presetTrack0Clang || presetTrack0GCC == presetTrack0Release {                             // | || [A.3.1] CHK_PR2 ||
+        presetTrack7GCC == "" || presetTrack7Clang == "" || presetTrack7Release == "" ||                             // | || [A.3.1] CHK_PR2 ||
+        presetTrack0GCC == presetTrack0Clang || presetTrack0GCC == presetTrack7GCC {                                 // | || [A.3.1] CHK_PR3 ||
         return errors.New("commands_ext preflight failed: CMake preset lane pins drifted")                           // | || [A.3.1] ERR_PR  ||
     }                                                                                                                // | || [A.3.1] END_PR  ||
     return nil                                                                                                     // ==| || [A.3.1] PF_OK   ||

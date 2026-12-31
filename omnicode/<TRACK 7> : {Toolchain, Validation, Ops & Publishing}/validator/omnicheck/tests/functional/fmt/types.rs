@@ -275,18 +275,21 @@ pub struct FuncFmtTypesProofSheet {                                             
  */                                                                                                                  // | || [B.1] DOC_CLN   ||
 #[must_use]                                                                                                          // | || [B.1] MU_CLN    ||
 pub fn sample_clean_fmt_types_probes() -> bool {                                                                     // | || [B.1] FN_CLN    ||
-    let cnt_ok = ACTIVE_FMT_PROFILE_COUNT == 24                                                                      // | || [B.1] CLN_C1    ||
-        && ACTIVE_FMT_TEMPLATE_FILES == 108                                                                          // | || [B.1] CLN_C2    ||
+    let cnt_ok = ACTIVE_FMT_PROFILE_COUNT == 27                                                                      // | || [B.1] CLN_C1    ||
+        && ACTIVE_FMT_TEMPLATE_FILES == 123                                                                          // | || [B.1] CLN_C2    ||
         && is_complete_profile_count(ACTIVE_FMT_PROFILE_COUNT);                                                      // | || [B.1] CLN_C3    ||
     let route_ok = TemplateFamily::for_path(Path::new("scripts/tool.sh")) == TemplateFamily::Shell                   // | || [B.1] CLN_R1    ||
         && TemplateFamily::for_path(Path::new("runners/run.sh")) == TemplateFamily::ShellRunner                      // | || [B.1] CLN_R2    ||
         && TemplateFamily::for_path(Path::new("ir/core.omni")) == TemplateFamily::Omni                               // | || [B.1] CLN_R3    ||
         && TemplateFamily::for_path(Path::new("ir/core.tape")) == TemplateFamily::Tape                               // | || [B.1] CLN_R4    ||
+        && TemplateFamily::for_path(Path::new("boot/a.asm")) == TemplateFamily::Asm                                  // | || [B.1] CLN_R4B   ||
+        && TemplateFamily::for_path(Path::new("boot/a.S")) == TemplateFamily::AsmGas                                 // | || [B.1] CLN_R4C   ||
+        && TemplateFamily::for_path(Path::new("link/k.ld")) == TemplateFamily::Ld                                    // | || [B.1] CLN_R4D   ||
         && TemplateFamily::for_path(Path::new("src/main.rs")) == TemplateFamily::RustBin;                            // | || [B.1] CLN_R5    ||
     let enums_ok = FmtMode::Check != FmtMode::Write                                                                  // | || [B.1] CLN_E1    ||
         && FmtTier::Tier1AutoFix != FmtTier::Tier3Locked                                                             // | || [B.1] CLN_E2    ||
         && TemplatePosture::OnTemplate != TemplatePosture::DriftedTemplate                                           // | || [B.1] CLN_E3    ||
-        && fmt_types_eval_status(24, 24) == FmtTypesStatus::Proceed;                                                 // | || [B.1] CLN_E4    ||
+        && fmt_types_eval_status(27, 27) == FmtTypesStatus::Proceed;                                                 // | || [B.1] CLN_E4    ||
     cnt_ok && route_ok && enums_ok                                                                                 // ==| || [B.1] CLN_RET   ||
 }                                                                                                                    // | || [B.1] FN_CLNE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -309,9 +312,9 @@ pub fn sample_clean_fmt_types_probes() -> bool {                                
 #[must_use]                                                                                                          // | || [B.2] MU_FLT    ||
 pub fn sample_fault_fmt_types_probes() -> bool {                                                                     // | || [B.2] FN_FLT    ||
     let neg_ok = !is_complete_profile_count(20)                                                                      // | || [B.2] FLT_N1    ||
-        && fmt_types_eval_status(0, 24) == FmtTypesStatus::Rollback                                                  // | || [B.2] FLT_N2    ||
-        && fmt_types_eval_status(20, 24) == FmtTypesStatus::Await                                                    // | || [B.2] FLT_N3    ||
-        && fmt_types_eval_status(24, 0) == FmtTypesStatus::Halt;                                                     // | || [B.2] FLT_N4    ||
+        && fmt_types_eval_status(0, 27) == FmtTypesStatus::Rollback                                                  // | || [B.2] FLT_N2    ||
+        && fmt_types_eval_status(20, 27) == FmtTypesStatus::Await                                                    // | || [B.2] FLT_N3    ||
+        && fmt_types_eval_status(27, 0) == FmtTypesStatus::Halt;                                                     // | || [B.2] FLT_N4    ||
     let codes_ok = DIAG_FMT_TYPES_COUNT_DRIFT.is_valid()                                                             // | || [B.2] FLT_C1    ||
         && DIAG_FMT_TYPES_POSTURE_DRIFT.is_valid()                                                                   // | || [B.2] FLT_C2    ||
         && DIAG_FMT_TYPES_LEGACY_AWAIT.is_valid()                                                                    // | || [B.2] FLT_C3    ||
