@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/decisions/006_ambient_tailwind_nested_reel_sink_and_discretionary_tuneup/decision_record.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/decisions/006_ambient_tailwind_nested_reel_sink_and_discretionary_tuneup/post_clarity_review.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md
@@ -42,4 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_038_v020_uruo_game_dev_schemas_word_first_inquiry_and_family_subagents.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_039_omnicheck_minimal_root_dar_agent_and_turbo_stub_discipline.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_040_pass1_honest_mirror_outdated_forward_motion_and_block_copy_scaffolder.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_041_christmas_foundation_rungs0_to_5_clean_water_filter_and_hidden_cipher_stewardship.md

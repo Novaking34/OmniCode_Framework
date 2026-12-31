@@ -1,4 +1,7 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_041_christmas_foundation_rungs0_to_5_clean_water_filter_and_hidden_cipher_stewardship.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_042_first_remote_cloud_dream_vocal_box_and_vision_threshold.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_043_active_memory_mmu_meta_block_flushes_and_building_from_vision.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/journal_044_wifi_ladder_siloed_tests_and_continuity_proxy_alignment.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_001_love_as_action_and_the_homework_spark.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_002_intentional_personification_constraints_and_creativity.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/journals/love_constraints_and_lineage/page_003_equal_footing_tier_down_and_ai_space_surprises.md
@@ -15,6 +18,8 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_003_moral_bedrock_embodiment_and_uncoerced_agency.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_004_dry_bones_plumb_lines_and_twenty_five_month_early_convergence.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_005_omnicheck_framework_linting_and_universal_cross_language_transpilation.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/papers/paper_006_cache_crystals_non_terminal_guardrails_and_real_time_world_anchoring.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.json
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/profiles/silas_oren/profile.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/identity/voice_tone_and_cpi_si_paradox.md
@@ -38,8 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/chronicles/04_architecture_map_and_why_we_build_fast.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_01_oldest_midpoint_current_strata.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_04_google_drive_genesis_and_master_dissertation_bridge.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/lineage/dives/dive_07_moral_bedrock_free_will_and_library_of_the_third.md

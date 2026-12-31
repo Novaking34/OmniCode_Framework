@@ -1,3 +1,9 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/scratchpads/studies/omnicode_live_framework_vs_comment_scaffolding_study.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cornerstone-workflows/SKILL.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-concept-evolution/SKILL.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-covenant/SKILL.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-deliberation-and-reporting/SKILL.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-games/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-ladder-and-baton/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-output/SKILL.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/skills/cpi-si-red-test-triage/SKILL.md
@@ -37,9 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/tail.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/substrate/types.go
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/common/fixtures.go
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/cmd/main_cli_test.go
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/airlock_test.go
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/audit_test.go
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/bench_test.go
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/boot_test.go
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/bridge_mcp_test.go

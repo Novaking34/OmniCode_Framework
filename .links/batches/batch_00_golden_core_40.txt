@@ -1,7 +1,7 @@
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/README.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/AGENTS.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.agents/environment.json
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/agy_cloud_setup.sh
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/infra/scripts/agy_cloud_setup.sh
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/Makefile
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/Makefile
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/.gitmodules

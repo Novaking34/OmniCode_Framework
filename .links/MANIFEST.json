@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0.0",
-  "coordinate": "0.1.3-dev",
+  "coordinate": "0.2.0-dev",
   "repository": "https://github.com/Novaking34/OmniCode_Framework",
   "branch": "master",
   "submodules": {
     "FaithNet": "https://github.com/Novaking34/FaithNet@de59075ad9b5",
     "Tenebris-and-Lux": "https://github.com/Novaking34/Tenebris-and-Lux@a080a2f63cb3"
   },
-  "total_tracked_files": 2100,
-  "non_empty_utf8_files": 1929,
-  "empty_stub_files": 113,
+  "total_tracked_files": 2288,
+  "non_empty_utf8_files": 2162,
+  "empty_stub_files": 68,
   "binary_files": 58,
-  "clean_room_utf8_files": 1045,
-  "batch_count": 25,
+  "clean_room_utf8_files": 1272,
+  "batch_count": 30,
   "batches": [
     {
       "filename": "batch_00_golden_core_40.txt",
       "title": "Golden Core Visual Overview (Whole Big House)",
       "url_count": 43,
-      "sha256": "0dc2142f0e3b4ccd34b90877b683082bfc6a107ebf83424d74d42c6ff0602ddc"
+      "sha256": "d8b9770b190ae92524d5bf70e117e28b8b3eb652991568eea7b0a93a6a275e6c"
     },
     {
       "filename": "batch_01_track0_manifests_data_config_p1.txt",
@@ -70,39 +70,69 @@
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p1.txt",
-      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 1)",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 1)",
       "url_count": 45,
-      "sha256": "635b21fae7abdea9a8822018b3d75ebe56ebf048a27a92c2372be0457941f218"
+      "sha256": "9fe30984051cca5d615f4af522de1ff93ef18ff9c09ed3694da740a6c07e472b"
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p2.txt",
-      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 2)",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 2)",
       "url_count": 45,
-      "sha256": "308676db7bb0e7cf2b2ab71383ef7855e41bcbe9d657da24e6f749e1df115a2f"
+      "sha256": "a06cf417539ffb7bbb54c66610630e1ee26ea5e7e2ac58b60bf639f873a82b78"
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p3.txt",
-      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 3)",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 3)",
       "url_count": 45,
-      "sha256": "5bc84077b502016d850b5f9b63f6c3c1218e9db6f22e6808a42bcdea84fa796c"
+      "sha256": "736abb2338639eebac889ff060c461bddf3b0c37dd29d8dd2ddc0e31370be62b"
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p4.txt",
-      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 4)",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 4)",
       "url_count": 45,
-      "sha256": "aab4d0844c91f6083c1658faf0b8a92670ecdcd53dccc7a1d7de1fcac0814215"
+      "sha256": "d95aa3e11dfeda40f3faf6428cfd2f8f7c32b5f0f713bf6b9fda21d8164b3d97"
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p5.txt",
-      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 5)",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 5)",
       "url_count": 45,
-      "sha256": "051a292e24d829d8b695273f175293fc19e64066acc05017815b8fd86f9e2de6"
+      "sha256": "09cf24c906e7810273530fb33a415d00e11819c66164f0532df0d53ee9225c84"
     },
     {
       "filename": "batch_05_build_house_vscode_and_track7_p6.txt",
-      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 6)",
-      "url_count": 33,
-      "sha256": "d958c1438661c26ea2e6ff37dd6aabc1921b163446ac3854419ed5834cfb0ca1"
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 6)",
+      "url_count": 45,
+      "sha256": "9a393bc4a291a5bd78f3e59b8681aa790be63b1a90644f122da1212b53a39fe4"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p7.txt",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 7)",
+      "url_count": 45,
+      "sha256": "f409aeb5fd76e7aa2e4f4e16ff56fb80ba7cf012bda72b33cac2a5a46bd52011"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p8.txt",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 8)",
+      "url_count": 45,
+      "sha256": "12f60e723250310a56b5bcd4835581cdfb4bf27ae7ef213b439a0e2433d73fe5"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p9.txt",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 9)",
+      "url_count": 45,
+      "sha256": "fd32c8051cab6bd19b1acf3f0c92c9787e7055f421ea6b11b7a1a3c32b89970a"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p10.txt",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 10)",
+      "url_count": 45,
+      "sha256": "66af4545f9fbf3c8576914feed43a075b4fd0ef66ac5de26d93a115029c6a1a5"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p11.txt",
+      "title": "Makefiles, .vscode/, 10-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 11)",
+      "url_count": 14,
+      "sha256": "49d2a37778a1764b9d4322a1e518b90637a0329b11723e4b63ab39d465408523"
     },
     {
       "filename": "batch_06_omnicode_library_docs.txt",
@@ -114,43 +144,43 @@
       "filename": "batch_07_bios_language_games_and_skills_p1.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 1)",
       "url_count": 45,
-      "sha256": "e232a3351ddb8ab93273870c63925fc399047a604751bf06335dbfb85da214d5"
+      "sha256": "844e53081455b68e84d7b4a5a7352d99b876b9fc388f73997837a1a7fdd7e020"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p2.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 2)",
       "url_count": 45,
-      "sha256": "377375a0588907dc30eaab2eecdb42dba27ce73ddc3206ac1c7a14ced2dc0dfe"
+      "sha256": "48bfe8de7e5e916384787a211f9b0b0f3ecf815a4b47482b82e481de828ae2f0"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p3.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 3)",
       "url_count": 45,
-      "sha256": "bb1130932288fb321e29dfc757d42deafe494e8477a4fa09bf61e3515a919361"
+      "sha256": "52202cb7dbe7cd0abd240557dbcc3f57eb2a98983a14b877a9d61effd1870cfe"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p4.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 4)",
       "url_count": 45,
-      "sha256": "5975c8d71f3b6544ed5fdc8f16742c5fba366ee3a687259811b9c33961779939"
+      "sha256": "6b5cd094a072e876613e40a8ca1a8ff4b4aa676e28283f7a6f2f310404502e83"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p5.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 5)",
       "url_count": 45,
-      "sha256": "1b1a7ace885f12d157f4ee6f53f148ceeb11ea1ed5ffd05ab353257a12f43ab7"
+      "sha256": "9dc9550a4a73612ff1bf47b8872c6bb5b926b75cfb44976fb6414555446b4370"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p6.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 6)",
       "url_count": 45,
-      "sha256": "7d99677e9d5d753bce63b62eebbb86944312eb57fb42996694aa38a655da0111"
+      "sha256": "40f146e8236b5f9ca77e399f9b1e6ca137e1979f44cca44ec29779c1a9452b2d"
     },
     {
       "filename": "batch_07_bios_language_games_and_skills_p7.txt",
       "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 7)",
-      "url_count": 14,
-      "sha256": "b4061633b15eb5ce97bfb7464c7c5940a26d7ce0b16d225861d0895a5e18098c"
+      "url_count": 20,
+      "sha256": "85a043c0e7bf0cfaf4e1284568c189950dcc18813aaa4e5307ee46a62c3256d6"
     },
     {
       "filename": "batch_08_submodules_faithnet_and_tenebris_p1.txt",
@@ -168,48 +198,48 @@
   "generated_files": [
     {
       "path": ".links/01_clean_room_track0_bedrock.md",
-      "bytes": 135873,
-      "sha256": "501978db7e1df798ed765d627d3bdf98088b2d84921786abec000b009dd026ce"
+      "bytes": 135308,
+      "sha256": "f38a288874c88bc42828a18f66bfdf469634d6b1d96eef11b0b6ed2bfab5e6c1"
     },
     {
       "path": ".links/02_clean_room_track7_and_build_house.md",
-      "bytes": 265041,
-      "sha256": "db9bb8dc867f63e7bfedc0e178c33943007a30371649b56bbee80a10e331e5a2"
+      "bytes": 363342,
+      "sha256": "1dcf5ab0c9f279596441a6bbe813b4a8691352d1584a3630c2cdbd1972f6cfb6"
     },
     {
       "path": ".links/03_portable_bios_and_living_language.md",
-      "bytes": 124361,
-      "sha256": "45b7c707e7762d084d47e41a6a530b227d51652049b69e92582723cbdb2a4e4d"
+      "bytes": 126852,
+      "sha256": "917220d4169f638d19a94411551b80b09c4a5dd4a26a721dd2904abbb8be0159"
     },
     {
       "path": ".links/04_legacy_root_tracks_and_manuals.md",
-      "bytes": 309962,
-      "sha256": "fb5c4b0da1db9f82470acc8dfa8ba6652f6dde41d7f46df8e153a540d32aa95d"
+      "bytes": 309296,
+      "sha256": "a6d993d0250b25d0eb48d519011b17c74e454254778f8bb5dded10b5552e5708"
     },
     {
       "path": ".links/05_sovereign_submodules_faithnet_and_tenebris.md",
-      "bytes": 286885,
-      "sha256": "81332b48133951ba4d1238c06183581ffbee8d97ed37a7f370da8f26d2b5cbf7"
+      "bytes": 285822,
+      "sha256": "bb2c4649db33a4a0ca5b4abee18bbbd0ecb1df09a2a6f99e1ac73a54460e5efb"
     },
     {
       "path": ".links/ALL_CLEANROOM_RAW_URLS.txt",
-      "bytes": 190590,
-      "sha256": "7aae380e7586d776673a03cf92bd9ec1790f4065b8786fe81cec9af081b13f2a"
+      "bytes": 239422,
+      "sha256": "61feb44a7344fe784111e822b0fa90117fa2d3001f0431bb62875c8f35e727ef"
     },
     {
       "path": ".links/ALL_TRACKED_RAW_URLS.txt",
-      "bytes": 346062,
-      "sha256": "5466d820ae699eeb4a51f5c4d2a776689e17ad955fb10e8d2f75d516aaa5efdf"
+      "bytes": 396085,
+      "sha256": "81cb47251fc38e8d60823bf1b11b021f927fded2c0fce731ebd0bd7115e52a00"
     },
     {
       "path": ".links/README.md",
-      "bytes": 27928,
-      "sha256": "99d1e55eb2212d0ece47c6537d02447f461a721628334034b83f68010a541bbb"
+      "bytes": 27762,
+      "sha256": "b4413d38e7c9315a7f9f7498a8ecdc74cf5a1c460cb72da5aa481d9d15e81a25"
     },
     {
       "path": ".links/batches/batch_00_golden_core_40.txt",
-      "bytes": 5630,
-      "sha256": "0dc2142f0e3b4ccd34b90877b683082bfc6a107ebf83424d74d42c6ff0602ddc"
+      "bytes": 5729,
+      "sha256": "d8b9770b190ae92524d5bf70e117e28b8b3eb652991568eea7b0a93a6a275e6c"
     },
     {
       "path": ".links/batches/batch_01_track0_manifests_data_config_p1.txt",
@@ -253,33 +283,58 @@
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p1.txt",
-      "bytes": 6097,
-      "sha256": "635b21fae7abdea9a8822018b3d75ebe56ebf048a27a92c2372be0457941f218"
+      "bytes": 5343,
+      "sha256": "9fe30984051cca5d615f4af522de1ff93ef18ff9c09ed3694da740a6c07e472b"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p10.txt",
+      "bytes": 10140,
+      "sha256": "66af4545f9fbf3c8576914feed43a075b4fd0ef66ac5de26d93a115029c6a1a5"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p11.txt",
+      "bytes": 1827,
+      "sha256": "49d2a37778a1764b9d4322a1e518b90637a0329b11723e4b63ab39d465408523"
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p2.txt",
-      "bytes": 9652,
-      "sha256": "308676db7bb0e7cf2b2ab71383ef7855e41bcbe9d657da24e6f749e1df115a2f"
+      "bytes": 8124,
+      "sha256": "a06cf417539ffb7bbb54c66610630e1ee26ea5e7e2ac58b60bf639f873a82b78"
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p3.txt",
-      "bytes": 9375,
-      "sha256": "5bc84077b502016d850b5f9b63f6c3c1218e9db6f22e6808a42bcdea84fa796c"
+      "bytes": 9153,
+      "sha256": "736abb2338639eebac889ff060c461bddf3b0c37dd29d8dd2ddc0e31370be62b"
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p4.txt",
-      "bytes": 9784,
-      "sha256": "aab4d0844c91f6083c1658faf0b8a92670ecdcd53dccc7a1d7de1fcac0814215"
+      "bytes": 10120,
+      "sha256": "d95aa3e11dfeda40f3faf6428cfd2f8f7c32b5f0f713bf6b9fda21d8164b3d97"
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p5.txt",
-      "bytes": 10051,
-      "sha256": "051a292e24d829d8b695273f175293fc19e64066acc05017815b8fd86f9e2de6"
+      "bytes": 10428,
+      "sha256": "09cf24c906e7810273530fb33a415d00e11819c66164f0532df0d53ee9225c84"
     },
     {
       "path": ".links/batches/batch_05_build_house_vscode_and_track7_p6.txt",
-      "bytes": 5038,
-      "sha256": "d958c1438661c26ea2e6ff37dd6aabc1921b163446ac3854419ed5834cfb0ca1"
+      "bytes": 9571,
+      "sha256": "9a393bc4a291a5bd78f3e59b8681aa790be63b1a90644f122da1212b53a39fe4"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p7.txt",
+      "bytes": 9842,
+      "sha256": "f409aeb5fd76e7aa2e4f4e16ff56fb80ba7cf012bda72b33cac2a5a46bd52011"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p8.txt",
+      "bytes": 10049,
+      "sha256": "12f60e723250310a56b5bcd4835581cdfb4bf27ae7ef213b439a0e2433d73fe5"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p9.txt",
+      "bytes": 9963,
+      "sha256": "fd32c8051cab6bd19b1acf3f0c92c9787e7055f421ea6b11b7a1a3c32b89970a"
     },
     {
       "path": ".links/batches/batch_06_omnicode_library_docs.txt",
@@ -288,38 +343,38 @@
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p1.txt",
-      "bytes": 6685,
-      "sha256": "e232a3351ddb8ab93273870c63925fc399047a604751bf06335dbfb85da214d5"
+      "bytes": 6689,
+      "sha256": "844e53081455b68e84d7b4a5a7352d99b876b9fc388f73997837a1a7fdd7e020"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p2.txt",
-      "bytes": 8997,
-      "sha256": "377375a0588907dc30eaab2eecdb42dba27ce73ddc3206ac1c7a14ced2dc0dfe"
+      "bytes": 8983,
+      "sha256": "48bfe8de7e5e916384787a211f9b0b0f3ecf815a4b47482b82e481de828ae2f0"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p3.txt",
-      "bytes": 7624,
-      "sha256": "bb1130932288fb321e29dfc757d42deafe494e8477a4fa09bf61e3515a919361"
+      "bytes": 7843,
+      "sha256": "52202cb7dbe7cd0abd240557dbcc3f57eb2a98983a14b877a9d61effd1870cfe"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p4.txt",
-      "bytes": 7170,
-      "sha256": "5975c8d71f3b6544ed5fdc8f16742c5fba366ee3a687259811b9c33961779939"
+      "bytes": 7240,
+      "sha256": "6b5cd094a072e876613e40a8ca1a8ff4b4aa676e28283f7a6f2f310404502e83"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p5.txt",
-      "bytes": 6992,
-      "sha256": "1b1a7ace885f12d157f4ee6f53f148ceeb11ea1ed5ffd05ab353257a12f43ab7"
+      "bytes": 7110,
+      "sha256": "9dc9550a4a73612ff1bf47b8872c6bb5b926b75cfb44976fb6414555446b4370"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p6.txt",
-      "bytes": 5571,
-      "sha256": "7d99677e9d5d753bce63b62eebbb86944312eb57fb42996694aa38a655da0111"
+      "bytes": 5546,
+      "sha256": "40f146e8236b5f9ca77e399f9b1e6ca137e1979f44cca44ec29779c1a9452b2d"
     },
     {
       "path": ".links/batches/batch_07_bios_language_games_and_skills_p7.txt",
-      "bytes": 1906,
-      "sha256": "b4061633b15eb5ce97bfb7464c7c5940a26d7ce0b16d225861d0895a5e18098c"
+      "bytes": 2725,
+      "sha256": "85a043c0e7bf0cfaf4e1284568c189950dcc18813aaa4e5307ee46a62c3256d6"
     },
     {
       "path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt",
