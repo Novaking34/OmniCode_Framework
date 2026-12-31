@@ -13,6 +13,10 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/omnicode_v1_clean_room_runway.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/sovereign_ecosystem_bridge_and_offshoots_plan.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/toolchain_rust_port_phases_2_to_4.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/track0_bedrock_polish_and_rust_parity_plan.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/track0_boot_and_kernel_nucleus_plan.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/track0_hal_surfaces_and_probes_plan.md
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/active/track0_master_post_wave_d_to_boot_plan.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/completed/toolchain_rust_foundation_phases_1_to_1_5.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/completed/track7_adoc_and_md_validator_alignment_plan.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/plans/plan-templates/architectural_vision_plan.template.md
@@ -39,7 +43,3 @@ https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md
 https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/faithnet_day1_field_reflections_and_synthesis.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/gemini_agents_tui_workbench_and_gated_continuous_loop_report.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/interrupted_bridge_sync_wal_ratchet_and_level2_sandbox_report.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/light_ide_overlay_three_rung_continuity_and_phone_ping_report.md
-https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/reports/field_and_monographs/omnicode_v0_1_3_track7_tablet_and_modular_reflections.md
